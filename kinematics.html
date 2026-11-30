@@ -1,0 +1,517 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>html{color-scheme:dark}body{margin:0}[hidden]{display:none!important}img{max-width:100%}.skip{position:absolute;left:-999px;top:0;background:#38bdf8;color:#06101f;padding:.6rem 1rem;z-index:100;border-radius:0 0 10px 0;font:700 14px Inter,system-ui,sans-serif}.skip:focus{left:0}:focus-visible{outline:2px solid #38bdf8;outline-offset:2px}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}.hublink{position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:50;background:var(--card,#16203a);color:var(--fg,#e8ecf8);border:1px solid var(--line,#334);padding:.55rem .9rem;border-radius:999px;font:600 13px Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 16px #0008}.wx{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:.6rem 0}.wx>summary{cursor:pointer;padding:.75rem .9rem;display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}.wxb{padding:0 .9rem .9rem;line-height:1.55}.wxb p{margin:.5rem 0}.wxb ol{margin:.4rem 0;padding-left:1.3rem}.wxb ol li{margin:.2rem 0}.wans{border-left:3px solid var(--v,#34d399);padding-left:.7rem}
+.intro{display:grid;gap:.4rem;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem;margin:1rem 0}.intro p{margin:0}.secdone{margin-top:1rem;padding-top:.7rem;border-top:1px dashed var(--line)}.secdone button{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:.5rem 1rem;font:600 13px Inter,system-ui,sans-serif;cursor:pointer;min-height:44px}.secdone button[aria-pressed=true]{border-color:var(--v,#34d399);color:var(--v,#34d399)}.secdone span{font-size:12px;opacity:.75;margin-left:.6rem}
+.btn-reset{background:var(--surface,var(--card));color:inherit;border:1px solid var(--line);border-radius:999px;padding:.6rem 1.1rem;font:inherit;cursor:pointer;min-height:44px}.btn-reset:hover{border-color:var(--a,#38bdf8)}
+</style>
+<title>Kinematics Lab Notes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: sticky chapter nav, then one wide column of colour-coded sections, each with a live diagram or simulator. */
+:root{
+  --bg:#f3f5fb; --surface:#ffffff; --fg:#131a2c; --muted:#56627f; --line:#dbe1ef; --soft:#eaeef8;
+  --s:#2257de; --v:#0a8667; --a:#d4500a; --t:#7536dc; --g:#c4235b;
+  --f-head:'Space Grotesk',system-ui,sans-serif; --f-body:'Inter',system-ui,sans-serif; --f-mono:'JetBrains Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0c111f; --surface:#151c31; --fg:#e8ecf8; --muted:#9ba6c6; --line:#263050; --soft:#1c2540;
+  --s:#78a2ff; --v:#3ed6ab; --a:#ff9650; --t:#bb93ff; --g:#ff78a5; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c111f; --surface:#151c31; --fg:#e8ecf8; --muted:#9ba6c6; --line:#263050; --soft:#1c2540;
+  --s:#78a2ff; --v:#3ed6ab; --a:#ff9650; --t:#bb93ff; --g:#ff78a5; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--f-body);padding-block:0 4rem;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.wrap{max-width:980px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-head);line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,6vw,3.4rem);letter-spacing:-.02em}
+h2{font-size:clamp(1.5rem,4vw,2.1rem);letter-spacing:-.01em}
+h3{font-size:1.1rem}
+p{margin:.6rem 0;max-width:68ch}
+.k{color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent);padding:.02em .35em;border-radius:5px;font-weight:600;white-space:nowrap}
+.k.s{--c:var(--s)}.k.v{--c:var(--v)}.k.a{--c:var(--a)}.k.t{--c:var(--t)}.k.g{--c:var(--g)}
+.mono,.eq{font-family:var(--f-mono)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line);margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:.5rem max(16px,env(safe-area-inset-left,0px));}
+nav .row{max-width:980px;margin:0 auto;display:flex;gap:.4rem;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;color:var(--fg);text-decoration:none;font-size:.85rem;font-weight:500;padding:.35rem .8rem;border-radius:99px;background:var(--soft)}
+nav a:hover,nav a:focus-visible{outline:2px solid var(--s);outline-offset:1px}
+header.hero{padding-block:2.2rem 1rem}
+.eyebrow{font:500 .75rem var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.1rem}
+.legend span{font-size:.9rem}
+section{padding-block:2.6rem 0;scroll-margin-top:3.6rem}
+.sub{color:var(--muted)}
+.grid{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:1rem}
+.grid>*{min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem}
+.card.def{border-top:4px solid var(--c)}
+.card.def.s{--c:var(--s)}.card.def.v{--c:var(--v)}.card.def.a{--c:var(--a)}
+.card h3{color:var(--c)}
+.eq{display:block;background:var(--soft);border-radius:10px;padding:.6rem .8rem;margin:.5rem 0;font-size:.95rem;overflow-x:auto;white-space:nowrap}
+.tag{display:inline-block;font:500 .7rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;padding:.1rem .5rem;border-radius:99px;background:var(--soft);color:var(--muted)}
+figure{margin:1rem 0;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:.8rem}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:.85rem;color:var(--muted);margin-top:.4rem}
+svg text{fill:currentColor;font:11.5px var(--f-body)}
+.ctrl{display:grid;gap:.6rem 1.2rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin:.8rem 0}
+.ctrl label{display:flex;flex-direction:column;font-size:.85rem;font-weight:500;gap:.15rem}
+.ctrl output{font-family:var(--f-mono);color:var(--muted)}
+input[type=range]{width:100%;accent-color:var(--s)}
+.read{display:flex;flex-wrap:wrap;gap:.5rem}
+.read .k{font-family:var(--f-mono);font-size:.9rem}
+.btns{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}
+button{font:500 .9rem var(--f-body);color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.45rem .9rem;cursor:pointer}
+button:hover{border-color:var(--s)}button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--s);outline-offset:2px}
+button.on{background:var(--s);border-color:var(--s);color:var(--bg)}
+.pick{margin-top:.8rem;padding:.8rem 1rem;border-radius:12px;background:var(--soft);min-height:4.5rem}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 .75rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.scroll{overflow-x:auto}
+.flip{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--g);border-radius:12px;padding:.8rem 1rem;text-align:left;width:100%;font:inherit;cursor:pointer;display:block}
+.flip b{display:block;font-family:var(--f-head);color:var(--g)}
+.flip .fix{display:none;margin-top:.4rem;color:var(--fg)}
+.flip[aria-expanded=true] .fix{display:block}
+.flip[aria-expanded=true]{border-left-color:var(--v)}
+.flip[aria-expanded=true] b{color:var(--v)}
+.hint{font-size:.8rem;color:var(--muted)}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.7rem 1rem;margin-top:.7rem}
+summary{cursor:pointer;font-weight:600}
+details .ans{margin-top:.5rem;padding:.6rem .8rem;background:var(--soft);border-radius:10px}
+.check{display:flex;gap:.6rem;align-items:flex-start;padding:.45rem 0;border-bottom:1px solid var(--line)}
+.check input{margin-top:.3rem;width:1.1rem;height:1.1rem;accent-color:var(--v)}
+.bar{height:10px;background:var(--soft);border-radius:99px;overflow:hidden;margin:.5rem 0}
+.bar i{display:block;height:100%;width:0;background:var(--v);transition:width .3s}
+.cheat{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.cheat ul{margin:.3rem 0 0;padding-left:1.1rem}
+footer{margin-top:3rem;color:var(--muted);font-size:.85rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.mcq{border:1px solid color-mix(in srgb,currentColor 20%,transparent);border-radius:14px;padding:1rem;margin:.8rem 0;background:var(--soft)}
+.mcq .tag{font-size:.78rem;opacity:.85;display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.mcq .b{font-weight:700;padding:.05rem .5rem;border-radius:999px;border:1px solid currentColor}
+.mcq .b.o{color:var(--v)}.mcq .b.m{color:var(--a)}
+.mcq .opts{display:grid;gap:.45rem;margin-top:.7rem}
+.mcq button.o{text-align:left;font:inherit;color:inherit;background:transparent;border:1.5px solid color-mix(in srgb,currentColor 25%,transparent);border-radius:10px;padding:.55rem .7rem;cursor:pointer;min-width:0;overflow-wrap:anywhere}
+.mcq button.o.right{border-color:var(--v);background:color-mix(in srgb,var(--v) 18%,transparent)}
+.mcq button.o.wrong{border-color:var(--a);background:color-mix(in srgb,var(--a) 18%,transparent)}
+.mcq .why{margin-top:.7rem;display:none}.mcq.done .why{display:block}
+</style>
+
+<div class="wrap">
+<a class="skip" href="#intro">Skip to the notes</a><header class="hero">
+  <div class="eyebrow">Cambridge AS Level Physics 9702 · Topic 2.1</div>
+  <h1>Kinematics, with the colours on</h1>
+  <p class="sub">Every quantity has one colour all the way through this page. Spot the colour and you know what the symbol means before you read the sentence. Drag the sliders to see the maths move.</p>
+  <div class="legend">
+    <span class="k s">s displacement (m)</span>
+    <span class="k v">u, v velocity (m s⁻¹)</span>
+    <span class="k a">a acceleration (m s⁻²)</span>
+    <span class="k t">t time (s)</span>
+    <span class="k g">g = 9.81 m s⁻²</span>
+  </div>
+</header>
+
+<nav aria-label="Chapter sections"><div class="row">
+  <a href="#map">Syllabus</a><a href="#defs">Definitions</a><a href="#graphs">Graphs</a><a href="#suvat">SUVAT</a><a href="#fall">Free fall</a><a href="#exp">Find g</a><a href="#proj">Projectiles</a><a href="#worked">Worked</a><a href="#cover">Coverage</a><a href="#pp">Past papers</a><a href="#sq">Paper 2</a><a href="#traps">Traps</a><a href="#practice">Practice</a><a href="#cheat">Cheat sheet</a>
+</div></nav>
+
+<section id="intro"><h2>Before you start</h2><div class="intro"><p><b>Why it matters.</b> Kinematics describes motion without asking what causes it. The graphs and equations here are used in every later chapter.</p><p><b>You should already know.</b> Chapter 1: units, vectors and components. Rearranging equations.</p><p><b>How to use this page.</b> Read the section, try its lab, then mark it as read. Your marks are saved in this browser and counted on the hub.</p></div></section>
+
+<section id="map">
+  <h2>Syllabus checklist</h2>
+  <p class="sub">Topic 2.1 has nine learning outcomes. Tick each one when you can do it without your notes. Ticks are saved in this browser.</p>
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+  <div class="hint" id="barText"></div>
+  <div class="card" id="los"></div>
+  <div class="scroll card" style="margin-top:.9rem"><table>
+    <tr><th>Paper</th><th>What Kinematics looks like</th></tr>
+    <tr><td>Paper 1 (MCQ)</td><td>Read a graph, pick the SUVAT equation, one-step projectile ideas.</td></tr>
+    <tr><td>Paper 2 (structured)</td><td>Multi-part: derive, calculate, sketch a graph, explain a projectile path.</td></tr>
+    <tr><td>Paper 3 (practical)</td><td>Experiments such as timing a falling ball. Table, graph, gradient, uncertainty.</td></tr>
+    <tr><td>Paper 4 (A2)</td><td>Kinematics returns inside forces, fields and circular motion.</td></tr>
+  </table></div>
+  <p class="hint">Check the exact paper details against the current Cambridge syllabus for your exam year.</p>
+</section>
+
+<section id="defs">
+  <h2>The big six definitions</h2>
+  <p class="sub">Two of each kind: one with direction, one without.</p>
+  <div class="grid">
+    <div class="card def s"><h3>Displacement <span class="tag">vector</span></h3><p>Straight-line distance from start to finish, with direction.</p><span class="eq">distance ≥ |displacement|</span></div>
+    <div class="card def v"><h3>Velocity <span class="tag">vector</span></h3><p>Rate of change of <span class="k s">displacement</span>.</p><span class="eq">v = Δs / Δt</span></div>
+    <div class="card def a"><h3>Acceleration <span class="tag">vector</span></h3><p>Rate of change of <span class="k v">velocity</span>.</p><span class="eq">a = (v − u) / t</span></div>
+    <div class="card"><h3>Distance <span class="tag">scalar</span></h3><p>Total length of path travelled. Never negative.</p></div>
+    <div class="card"><h3>Speed <span class="tag">scalar</span></h3><p>Rate of change of distance. Average speed = total distance ÷ total time.</p></div>
+    <div class="card"><h3>Uniform</h3><p>Constant <span class="k a">a</span> means the <span class="k v">v</span>–<span class="k t">t</span> graph is a straight line. Every SUVAT equation needs this.</p></div>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 640 170" role="img" aria-label="A runner goes 60 m east then 20 m back west: distance 80 m, displacement 40 m east">
+      <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0L8,4L0,8z" fill="currentColor"/></marker></defs>
+      <line x1="40" y1="110" x2="600" y2="110" stroke="currentColor" stroke-opacity=".3"/>
+      <circle cx="80" cy="110" r="6" fill="var(--s)"/><text x="80" y="136" text-anchor="middle">start</text>
+      <circle cx="440" cy="110" r="6" fill="var(--a)"/><text x="440" y="136" text-anchor="middle">turn (60 m)</text>
+      <circle cx="320" cy="110" r="6" fill="var(--v)"/><text x="320" y="136" text-anchor="middle">finish (40 m)</text>
+      <path d="M80 98 Q260 40 440 98" fill="none" stroke="var(--a)" stroke-width="3" marker-end="url(#ar)"/>
+      <path d="M440 122 Q380 150 320 122" fill="none" stroke="var(--a)" stroke-width="3" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+      <line x1="80" y1="86" x2="320" y2="86" stroke="var(--s)" stroke-width="4" marker-end="url(#ar)"/>
+      <text x="200" y="76" text-anchor="middle" style="fill:var(--s);font-weight:600">displacement 40 m east</text>
+      <text x="260" y="38" text-anchor="middle" style="fill:var(--a);font-weight:600">distance 60 + 20 = 80 m</text>
+    </svg>
+    <figcaption>Same trip, two answers. Distance counts every metre walked. Displacement only cares where you ended up relative to the start.</figcaption>
+  </figure>
+  <div class="card"><b>Sign rule:</b> pick one direction as positive at the start and never change it. For vertical motion, <b>up is positive</b>, so <span class="k a">a</span> = −<span class="k g">g</span> the whole way, going up and coming down.</div>
+</section>
+
+<section id="graphs">
+  <h2>Motion graphs: gradient and area</h2>
+  <div class="scroll card"><table>
+    <tr><th>Graph</th><th>Gradient gives</th><th>Area gives</th></tr>
+    <tr><td><span class="k s">s</span>–<span class="k t">t</span></td><td><span class="k v">velocity</span></td><td>nothing useful</td></tr>
+    <tr><td><span class="k v">v</span>–<span class="k t">t</span></td><td><span class="k a">acceleration</span></td><td><span class="k s">displacement</span></td></tr>
+    <tr><td><span class="k a">a</span>–<span class="k t">t</span></td><td>nothing useful</td><td>change in <span class="k v">velocity</span></td></tr>
+  </table></div>
+  <h3 style="margin-top:1.4rem">Graph explorer</h3>
+  <p class="sub">Change the start speed, acceleration and time. All three graphs redraw from the same motion. The shaded area on v–t is the displacement.</p>
+  <div class="ctrl">
+    <label>Start velocity u <output id="gu"></output><input type="range" id="u" min="-20" max="30" step="1" value="5"></label>
+    <label>Acceleration a <output id="ga"></output><input type="range" id="a" min="-10" max="10" step="0.5" value="2"></label>
+    <label>Time t <output id="gt"></output><input type="range" id="tm" min="1" max="10" step="0.5" value="6"></label>
+  </div>
+  <div class="read" id="gread"></div>
+  <div class="grid" id="gfigs">
+    <figure><svg id="g1" viewBox="0 0 300 190" role="img" aria-label="Displacement against time graph"></svg><figcaption>Curve. Dashed tangent = velocity now.</figcaption></figure>
+    <figure><svg id="g2" viewBox="0 0 300 190" role="img" aria-label="Velocity against time graph"></svg><figcaption>Straight line. Slope = a, shaded area = s.</figcaption></figure>
+    <figure><svg id="g3" viewBox="0 0 300 190" role="img" aria-label="Acceleration against time graph"></svg><figcaption>Flat line. Shaded area = change in v.</figcaption></figure>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>Reading shapes</h3><p>s–t flat: at rest. s–t straight: constant <span class="k v">v</span>. s–t curving up: speeding up. s–t curving over to a peak: turning back.</p></div>
+    <div class="card"><h3>Below the axis</h3><p>Area under the t-axis on v–t is negative displacement. For distance, add the areas as positives. For displacement, subtract.</p></div>
+    <div class="card"><h3>Bouncing ball</h3><p>v–t is a sawtooth with a constant gradient of −g. v flips sign at each bounce, and the peaks shrink because energy is lost.</p></div>
+  </div>
+</section>
+
+<section id="suvat">
+  <h2>SUVAT: the four equations</h2>
+  <p class="sub">Only for constant acceleration in a straight line. Five variables, each equation misses exactly one.</p>
+  <div class="grid">
+    <div class="card"><span class="eq"><span class="k v">v</span> = <span class="k v">u</span> + <span class="k a">a</span><span class="k t">t</span></span><span class="tag">no s</span><p class="hint">From the definition of acceleration.</p></div>
+    <div class="card"><span class="eq"><span class="k s">s</span> = ½(<span class="k v">u</span> + <span class="k v">v</span>)<span class="k t">t</span></span><span class="tag">no a</span><p class="hint">Area of the v–t trapezium.</p></div>
+    <div class="card"><span class="eq"><span class="k s">s</span> = <span class="k v">u</span><span class="k t">t</span> + ½<span class="k a">a</span><span class="k t">t</span>²</span><span class="tag">no v</span><p class="hint">Substitute v = u + at into the trapezium.</p></div>
+    <div class="card"><span class="eq"><span class="k v">v</span>² = <span class="k v">u</span>² + 2<span class="k a">a</span><span class="k s">s</span></span><span class="tag">no t</span><p class="hint">Eliminate t from the first two.</p></div>
+  </div>
+  <figure>
+    <svg viewBox="0 0 640 220" role="img" aria-label="v-t graph: a line from u rising to v over time t, split into a rectangle u times t and a triangle half a t squared">
+      <defs><marker id="ar2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0L8,4L0,8z" fill="currentColor"/></marker></defs>
+      <line x1="70" y1="190" x2="70" y2="20" stroke="currentColor" marker-end="url(#ar2)"/>
+      <line x1="70" y1="190" x2="600" y2="190" stroke="currentColor" marker-end="url(#ar2)"/>
+      <text x="58" y="26" text-anchor="end">v</text><text x="598" y="208" text-anchor="end">t</text>
+      <rect x="70" y="120" width="360" height="70" fill="var(--s)" fill-opacity=".28"/>
+      <polygon points="70,120 430,120 430,40" fill="var(--a)" fill-opacity=".28"/>
+      <line x1="70" y1="120" x2="430" y2="40" stroke="var(--v)" stroke-width="3.5"/>
+      <text x="250" y="160" text-anchor="middle" style="fill:var(--s);font-weight:600">rectangle: u × t</text>
+      <text x="340" y="112" text-anchor="middle" style="fill:var(--a);font-weight:600">triangle: ½ × t × at</text>
+      <text x="62" y="124" text-anchor="end">u</text><text x="438" y="36">v = u + at</text>
+      <line x1="430" y1="190" x2="430" y2="120" stroke="currentColor" stroke-dasharray="3 3" stroke-opacity=".5"/>
+      <text x="430" y="206" text-anchor="middle">t</text>
+    </svg>
+    <figcaption>Total area = ut + ½at². That one picture gives you the derivation for the exam.</figcaption>
+  </figure>
+
+  <h3>Which equation?</h3>
+  <p class="sub">Tap the variable you neither know nor need.</p>
+  <div class="btns" id="pickBtns">
+    <button data-m="s"><span class="k s">s</span></button><button data-m="u"><span class="k v">u</span></button><button data-m="v"><span class="k v">v</span></button><button data-m="a"><span class="k a">a</span></button><button data-m="t"><span class="k t">t</span></button>
+  </div>
+  <div class="pick" id="pick" aria-live="polite">Pick one above.</div>
+
+  <div class="card" style="margin-top:1rem"><h3>5-step method</h3>
+    <ol style="margin:.4rem 0 0;padding-left:1.2rem"><li>Draw the situation. Choose positive.</li><li>List the SUVAT values, with signs.</li><li>Mark the unknown you want.</li><li>Pick the equation missing the one you neither have nor want.</li><li>Rearrange, calculate, check the sign and size make sense.</li></ol>
+  </div>
+</section>
+
+<section id="fall">
+  <h2>Free fall</h2>
+  <p>Ignore air resistance and every object near Earth accelerates downward at <span class="k g">g = 9.81 m s⁻²</span>. With up positive, <span class="k a">a = −9.81</span> for the whole flight.</p>
+  <figure>
+    <svg viewBox="0 0 640 260" role="img" aria-label="Ball thrown upward: velocity u at launch, zero at the top, minus u on return to the same height, acceleration always minus g">
+      <defs><marker id="ar3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0L8,4L0,8z" fill="currentColor"/></marker></defs>
+      <line x1="40" y1="230" x2="600" y2="230" stroke="currentColor" stroke-opacity=".4"/>
+      <path d="M150 230 C150 20 190 20 190 230" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="4 4"/>
+      <line x1="300" y1="230" x2="300" y2="40" stroke="currentColor" stroke-opacity=".15"/>
+      <circle cx="300" cy="230" r="8" fill="var(--v)"/><line x1="300" y1="205" x2="300" y2="150" stroke="var(--v)" stroke-width="4" marker-end="url(#ar3)"/>
+      <text x="316" y="190" style="fill:var(--v);font-weight:600">launch: v = +u</text>
+      <circle cx="300" cy="40" r="8" fill="var(--t)"/>
+      <text x="316" y="44" style="fill:var(--t);font-weight:600">top: v = 0, still a = −g</text>
+      <line x1="300" y1="62" x2="300" y2="100" stroke="var(--a)" stroke-width="4" marker-end="url(#ar3)" transform="translate(40,0)"/>
+      <text x="350" y="86" style="fill:var(--a);font-weight:600">a = −g, always down</text>
+      <circle cx="500" cy="230" r="8" fill="var(--s)"/><text x="400" y="222" style="fill:var(--s);font-weight:600">back down: v = −u</text>
+      <text x="40" y="22">up = positive</text><line x1="30" y1="170" x2="30" y2="60" stroke="currentColor" marker-end="url(#ar3)"/>
+    </svg>
+    <figcaption>Going up takes the same time as coming down to the same height, and the speeds match at every height.</figcaption>
+  </figure>
+  <div class="grid">
+    <div class="card"><h3>Thrown up at u</h3><span class="eq">time up = u/g</span><span class="eq">max height = u²/2g</span><span class="eq">time of flight = 2u/g</span></div>
+    <div class="card"><h3>Dropped from h</h3><span class="eq">t = √(2h/g)</span><span class="eq">v = √(2gh)</span><p class="hint">u = 0 makes the equations short.</p></div>
+    <div class="card"><h3>Worked example</h3><p>Ball thrown up at 15 m s⁻¹. Height = 15² / (2 × 9.81) = <b>11.5 m</b>. Time up = 15 / 9.81 = <b>1.53 s</b>. Total flight = <b>3.06 s</b>.</p></div>
+  </div>
+</section>
+
+<section id="exp">
+  <h2>Experiment: measure g</h2>
+  <p class="sub">Learning outcome (h). Press Drop and watch the timer. Starts when the electromagnet switches off, stops when the ball hits the trapdoor. Shown at quarter speed.</p>
+  <div class="ctrl"><label>Drop height h <output id="hout"></output><input type="range" id="h" min="0.5" max="2" step="0.1" value="1.2"></label></div>
+  <div class="btns"><button id="drop">Drop the ball</button></div>
+  <figure>
+    <svg id="rig" viewBox="0 0 640 300" role="img" aria-label="Apparatus: electromagnet at the top, ball, metre rule, trapdoor switch at the bottom, timer"></svg>
+    <figcaption id="rigcap">Timer reads 0.000 s.</figcaption>
+  </figure>
+  <div class="grid">
+    <div class="card"><h3>Method</h3><ol style="margin:.3rem 0 0;padding-left:1.1rem"><li>Measure h from the bottom of the ball to the trapdoor, with a rule.</li><li>Switch off the magnet. Timer starts, ball falls.</li><li>Ball opens the trapdoor, timer stops. Read t.</li><li>Repeat for 6+ heights, repeat each and average t.</li></ol></div>
+    <div class="card"><h3>Analysis</h3><span class="eq"><span class="k s">h</span> = ½ <span class="k g">g</span> <span class="k t">t</span>²</span><p>Plot <span class="k s">h</span> against <span class="k t">t²</span>. A straight line through the origin has <b>gradient = g/2</b>, so <b>g = 2 × gradient</b>.</p></div>
+    <div class="card"><h3>Reduce error</h3><p>Reaction time is not an issue with an electronic timer. Use a larger h so t is bigger and the percentage uncertainty falls. Measure h with a long rule at eye level. Use a dense ball to cut air resistance. Check for residual magnetism holding the ball a moment too long.</p></div>
+  </div>
+  <div class="card" style="margin-top:.9rem"><h3>Light gate alternative</h3><p>Ball of diameter d passes through a gate in time Δt, so v = d/Δt. Drop from several heights s, then plot <span class="k v">v²</span> against <span class="k s">s</span>. Since v² = 2gs, the gradient is <b>2g</b>.</p></div>
+</section>
+
+<section id="proj">
+  <h2>Projectile motion</h2>
+  <p>Split the motion in two. Horizontally there is no force, so <span class="k v">v<sub>x</sub></span> stays constant. Vertically, <span class="k a">a = −g</span>. The two motions are independent and share only the time <span class="k t">t</span>.</p>
+  <div class="ctrl">
+    <label>Launch speed u <output id="pu"></output><input type="range" id="pus" min="5" max="40" step="1" value="25"></label>
+    <label>Angle θ <output id="pa"></output><input type="range" id="pas" min="5" max="85" step="1" value="35"></label>
+  </div>
+  <div class="btns"><button id="ghost" aria-pressed="false">Show angle 90° − θ</button></div>
+  <div class="read" id="pread"></div>
+  <figure><svg id="pj" viewBox="0 0 640 260" role="img" aria-label="Projectile path for the chosen speed and angle"></svg>
+    <figcaption>Level ground only. The dashed path is the complementary angle. Same range, different height and time.</figcaption></figure>
+  <div class="grid">
+    <div class="card"><h3>Horizontal</h3><span class="eq"><span class="k v">v<sub>x</sub></span> = u cosθ (constant)</span><span class="eq">x = u cosθ · <span class="k t">t</span></span></div>
+    <div class="card"><h3>Vertical</h3><span class="eq"><span class="k v">v<sub>y</sub></span> = u sinθ − <span class="k g">g</span><span class="k t">t</span></span><span class="eq">y = u sinθ · <span class="k t">t</span> − ½<span class="k g">g</span><span class="k t">t</span>²</span></div>
+    <div class="card"><h3>Results (level ground)</h3><span class="eq">T = 2u sinθ / g</span><span class="eq">H = u² sin²θ / 2g</span><span class="eq">R = u² sin2θ / g</span><p class="hint">Max range at 45°.</p></div>
+  </div>
+  <div class="card" style="margin-top:.9rem"><b>At the top:</b> only <span class="k v">v<sub>y</sub></span> is zero. The speed there is u cosθ, not zero. Kinetic energy at the top is cos²θ × the launch kinetic energy.</div>
+  <div class="card" style="margin-top:.9rem"><b>Horizontal launch from height h:</b> fall time t = √(2h/g) (same as dropping it). Range = u × t. A ball rolled off a table at 3.0 m s⁻¹ from 0.80 m lands t = 0.40 s later, 1.2 m away.</div>
+</section>
+
+<section id="worked"><h2>Worked examples</h2><p class="sub">Five examples from basic to exam style. Each one gives the approach, the working, why the method works and the mistake to avoid. Try it first, then open it.</p><details class="wx"><summary><b>Example 1</b> <span class="tag">Basic</span> Car accelerating from rest</summary><div class="wxb"><p><b>Question.</b> A car accelerates uniformly from rest to 27 m s⁻¹ in 6.0 s. Find its acceleration and the distance travelled.</p><p><b>Given.</b> u = 0, v = 27 m s⁻¹, t = 6.0 s.</p><p><b>Approach.</b> Use a = (v − u)/t, then s = ½(u + v)t because a is known only through v and t.</p><ol><li>a = (27 − 0)/6.0 = 4.5 m s⁻².</li><li>s = ½ × (0 + 27) × 6.0 = 81 m.</li></ol><p><b>Why it works.</b> Uniform acceleration means the average velocity is the mean of u and v.</p><p class="wans"><b>Answer.</b> <b>a = 4.5 m s⁻², s = 81 m</b>.</p><p><b>Common mistake.</b> Using s = vt, which assumes 27 m s⁻¹ the whole time.</p></div></details><details class="wx"><summary><b>Example 2</b> <span class="tag">Intermediate</span> Stopping distance</summary><div class="wxb"><p><b>Question.</b> A driver at 20 m s⁻¹ takes 0.60 s to react, then brakes with a deceleration of 6.0 m s⁻². Find the total stopping distance.</p><p><b>Given.</b> u = 20 m s⁻¹, reaction time 0.60 s, a = −6.0 m s⁻².</p><p><b>Approach.</b> Split the motion: constant speed during reaction, then uniform deceleration.</p><ol><li>Thinking distance = 20 × 0.60 = 12 m.</li><li>Braking: 0 = 20² + 2(−6.0)s, so s = 400/12 = 33.3 m.</li><li>Total = 12 + 33.3 = 45 m.</li></ol><p><b>Why it works.</b> The car does not slow down until the brakes act, so the two phases need different equations.</p><p class="wans"><b>Answer.</b> <b>45 m</b>.</p><p><b>Common mistake.</b> Using the deceleration for the reaction time as well.</p></div></details><details class="wx"><summary><b>Example 3</b> <span class="tag">Graph</span> Areas and gradients on a v–t graph</summary><div class="wxb"><p><b>Question.</b> A velocity–time graph rises uniformly from 0 to 12 m s⁻¹ in 4.0 s, stays at 12 m s⁻¹ for 6.0 s, then falls uniformly to 0 in 3.0 s. Find each acceleration, the total distance and the average speed.</p><p><b>Given.</b> Three straight sections.</p><p><b>Approach.</b> Gradient gives acceleration, area gives distance.</p><ol><li>Accelerations: 12/4.0 = 3.0 m s⁻²; 0; −12/3.0 = −4.0 m s⁻².</li><li>Areas: ½ × 4.0 × 12 = 24 m; 12 × 6.0 = 72 m; ½ × 3.0 × 12 = 18 m.</li><li>Total distance = 114 m in 13 s, so average speed = 114/13 = 8.8 m s⁻¹.</li></ol><p><b>Why it works.</b> Gradient is Δv/Δt and area is v × t, which are the definitions of a and s.</p><p class="wans"><b>Answer.</b> <b>3.0, 0, −4.0 m s⁻²; 114 m; 8.8 m s⁻¹</b>.</p><p><b>Common mistake.</b> Averaging 0 and 12 for the whole journey.</p></div></details><details class="wx"><summary><b>Example 4</b> <span class="tag">Challenging</span> Ball thrown up from a height</summary><div class="wxb"><p><b>Question.</b> A ball is thrown vertically upwards at 15 m s⁻¹ from 2.0 m above the ground. Find the time to hit the ground and the greatest height above the ground.</p><p><b>Given.</b> u = +15 m s⁻¹, a = −9.81 m s⁻², final displacement −2.0 m.</p><p><b>Approach.</b> Take up as positive. Use s = ut + ½at² for the time and v² = u² + 2as for the height.</p><ol><li>−2.0 = 15t − 4.905t², so 4.905t² − 15t − 2.0 = 0.</li><li>t = (15 + √(225 + 39.2)) / 9.81 = 3.19 s (reject the negative root).</li><li>Height gained: 15² / (2 × 9.81) = 11.5 m, so the greatest height is 13.5 m.</li></ol><p><b>Why it works.</b> Gravity acts the whole time, upwards and downwards, so one equation covers the whole flight.</p><p class="wans"><b>Answer.</b> <b>t = 3.2 s; greatest height 13.5 m</b> above the ground.</p><p><b>Common mistake.</b> Using +9.81 with up positive, or forgetting the 2.0 m starting height.</p></div></details><details class="wx"><summary><b>Example 5</b> <span class="tag">Exam style</span> Projectile on level ground</summary><div class="wxb"><p><b>Question.</b> A ball is kicked at 18 m s⁻¹ at 35° above the horizontal. Ignoring air resistance, find the time of flight, the range and the greatest height.</p><p><b>Given.</b> u = 18 m s⁻¹, θ = 35°.</p><p><b>Approach.</b> Resolve into components. Vertical gives the time and height. Horizontal gives the range.</p><ol><li>uₓ = 18 cos 35° = 14.7 m s⁻¹; uᵧ = 18 sin 35° = 10.3 m s⁻¹.</li><li>Time: 0 = 10.3t − 4.905t², so t = 2 × 10.3 / 9.81 = 2.1 s.</li><li>Range = 14.7 × 2.1 = 31 m.</li><li>Height = 10.3² / (2 × 9.81) = 5.4 m.</li></ol><p><b>Why it works.</b> Horizontal and vertical motions are independent and share only the time.</p><p class="wans"><b>Answer.</b> <b>2.1 s, 31 m, 5.4 m</b>.</p><p><b>Common mistake.</b> Giving the projectile a horizontal acceleration or using 18 m s⁻¹ in the vertical equation.</p></div></details></section>
+
+<section id="cover">
+  <h2>Syllabus coverage and must-know statements</h2>
+  <p class="sub">Topic 2 is one part, 2.1. Each row says where this page covers the skill. The cards below fill wording the exam likes to ask for.</p>
+  <div class="scroll card"><table><tr><th>Syllabus part</th><th>Skill</th><th>Covered in</th></tr><tr><td>2.1 Equations of motion</td><td>Define the six quantities</td><td><a href="#defs">Definitions</a></td></tr><tr><td>2.1 Equations of motion</td><td>Graphs: gradient and area</td><td><a href="#graphs">Motion graphs</a></td></tr><tr><td>2.1 Equations of motion</td><td>Derive and use the equations</td><td><a href="#suvat">SUVAT</a></td></tr><tr><td>2.1 Equations of motion</td><td>Free fall and experiment for g</td><td><a href="#exp">Measure g</a></td></tr><tr><td>2.1 Equations of motion</td><td>Projectile motion</td><td><a href="#proj">Projectiles</a></td></tr></table></div>
+  <div class="cheat" style="margin-top:.9rem"><div class="card"><span class="tag">Graph rules</span><p style="margin:.4rem 0 0">Gradient of displacement–time = velocity. Gradient of velocity–time = acceleration. Area under velocity–time = displacement.</p></div><div class="card"><span class="tag">Free fall</span><p style="margin:.4rem 0 0">With air resistance negligible, every object falls with the same acceleration g = 9.81 m s⁻² downwards, whatever its mass.</p></div><div class="card"><span class="tag">Measuring g</span><p style="margin:.4rem 0 0">Timing methods include a ticker-timer or a stroboscopic photo; a light gate and data logger is the modern choice. Plot a straight-line graph and take the gradient.</p></div><div class="card"><span class="tag">Projectiles</span><p style="margin:.4rem 0 0">Horizontal and vertical motions are independent: constant horizontal velocity, vertical acceleration g. Time links the two.</p></div></div>
+  <p class="hint">Mapping checked against the official Cambridge 9702 (2025 to 2027) learning outcomes, paraphrased. Always confirm the exact wording in your own copy.</p>
+</section>
+
+<section id="pp">
+  <h2>Past-paper multiple choice</h2>
+  <p class="sub">10 Paper 1 style questions on this chapter, adapted from topical sets of real Cambridge 9702 questions. Tap an answer to see why. Every answer here is <span class="k a">my working</span>: I calculated it and could not open an official key, so check it against your own mark scheme. Questions that needed a diagram are left out.</p>
+  <div class="ctrl"><label>Show <select id="ppf"><option value="all">All 10</option><option value="Concepts">Concepts</option><option value="Free fall">Free fall</option><option value="Graphs">Graphs</option><option value="Projectile">Projectile</option><option value="SUVAT">SUVAT</option></select></label></div>
+  <div class="read" id="ppscore"></div>
+  <div id="ppq"></div>
+  <button class="btn-reset" id="ppreset" type="button">Reset answers</button>
+</section>
+
+<section id="sq"><h2>Structured questions (Paper 2)</h2><p class="sub">Real 9702/22 questions with the official mark scheme. Wording is paraphrased and a few diagram-based parts are left out or described in words. Try each part on paper first, then open the answer. Marks are shown on each part.</p><h3 style="margin-top:1.4rem">Q1. Child on a scooter (4 marks)</h3><p class="sub"><span class="k v">official mark scheme</span> Oct/Nov 2024, 9702/22 (variant 2), Q2(c) and (d)(ii). A child rides down a slope. At A her speed is 0.60 m s⁻¹ and her acceleration down the slope is a constant 0.85 m s⁻². She reaches B after 3.7 s. From B she brakes so her velocity stays constant for a further 18 m to C.</p><details><summary>(c) Calculate the distance x from A to B. <span class="k s">2 marks</span></summary><div class="ans">s = ut + ½at² = 0.60 × 3.7 + ½ × 0.85 × 3.7² = 2.22 + 5.82 = <b>8.0 m</b>.</div></details><details><summary>(d)(ii) Sketch kinetic energy against distance from A, from x to x + 18 m. <span class="k s">3 marks</span></summary><div class="ans">The graph starts at A (distance 0) with a <b>positive, non-zero</b> kinetic energy, because she is already moving at 0.60 m s⁻¹. Since v² = u² + 2as, v² and so KE rise <b>linearly with distance</b>: a straight line with positive gradient up to x. From x to x + 18 m the speed is constant, so draw a <b>horizontal line</b>. Do not start at the origin and do not draw a curve.</div></details><h3 style="margin-top:1.4rem">Q2. Bouncing ball: heights (3 marks)</h3><p class="sub"><span class="k v">official mark scheme</span> May/June 2025, 9702/22 (variant 2), Q4(c). A 0.25 kg ball is dropped from height h₁. It hits the ground at 5.2 m s⁻¹ and leaves it at 3.6 m s⁻¹, then rises to height h₂. Air resistance is negligible.</p><details><summary>(c) Calculate h₂ / h₁. <span class="k s">3 marks</span></summary><div class="ans">Falling: h₁ = v²/2g = 5.2² / (2 × 9.81) = 1.38 m. Rising: h₂ = 3.6² / (2 × 9.81) = 0.66 m. Ratio = 0.66 / 1.38 = <b>0.48</b>. Shortcut: g cancels, so the ratio is (3.6/5.2)² = 0.48.</div></details></section>
+
+<section id="traps">
+  <h2>Examiner traps</h2>
+  <p class="sub">Tap a card to flip it from the mistake to the fix.</p>
+  <div class="grid" id="traps_g"></div>
+  <h3 style="margin-top:1.4rem">Command words</h3>
+  <div class="scroll card"><table>
+    <tr><th>Word</th><th>What to do</th></tr>
+    <tr><td><b>Show that</b></td><td>Work to the given answer with every line. Quote the value to one more s.f. than the given one.</td></tr>
+    <tr><td><b>Determine</b></td><td>Use data or a graph, with working, to find a value.</td></tr>
+    <tr><td><b>Calculate</b></td><td>Numerical answer with working and unit.</td></tr>
+    <tr><td><b>Derive</b></td><td>Start from the definitions. State what each symbol is.</td></tr>
+    <tr><td><b>Sketch</b></td><td>Shape, intercepts and labelled axes. Scale not needed.</td></tr>
+    <tr><td><b>Explain</b></td><td>Give the physics reason, not just the outcome.</td></tr>
+  </table></div>
+</section>
+
+<section id="practice">
+  <h2>Practice questions</h2>
+  <p class="sub">Try each on paper first, then open the answer. Use g = 9.81 m s⁻².</p>
+  <div id="qs"></div>
+</section>
+
+<section id="cheat">
+  <h2>One-page cheat sheet</h2>
+  <div class="cheat">
+    <div class="card"><h3>Equations</h3><ul class="mono" style="font-size:.88rem;list-style:none;padding:0"><li>v = u + at</li><li>s = ½(u + v)t</li><li>s = ut + ½at²</li><li>v² = u² + 2as</li></ul><p class="hint">Constant a only.</p></div>
+    <div class="card"><h3>Graphs</h3><ul><li>s–t gradient = v</li><li>v–t gradient = a</li><li>v–t area = s</li><li>a–t area = Δv</li></ul></div>
+    <div class="card"><h3>Free fall</h3><ul><li>a = −g = −9.81 m s⁻²</li><li>time up = u/g</li><li>H = u²/2g</li><li>Same time up and down</li></ul></div>
+    <div class="card"><h3>Projectile</h3><ul><li>v<sub>x</sub> constant</li><li>T = 2u sinθ/g</li><li>H = u² sin²θ/2g</li><li>R = u² sin2θ/g</li><li>Top: v = u cosθ</li></ul></div>
+    <div class="card"><h3>Find g</h3><ul><li>h vs t²: gradient = g/2</li><li>v² vs s: gradient = 2g</li><li>Bigger h cuts % error</li></ul></div>
+    <div class="card"><h3>Before you hand in</h3><ul><li>Sign and direction stated?</li><li>Unit written?</li><li>S.f. match the data?</li><li>Answer sensible in size?</li></ul></div>
+  </div>
+  <p class="hint">Check the data page in your own paper for the printed value of g.</p>
+</section>
+
+<footer>Built from the Cambridge 9702 AS Level syllabus (Topic 2.1), published examiner reports and revision sites such as Physics &amp; Maths Tutor and Save My Exams. Worked answers were checked by computing them. Your full written version is in the Docs copy.</footer>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const G=9.81;
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* ---------- syllabus checklist ---------- */
+const CH='kin';function loAll(){try{return JSON.parse(store.get('asp-lo')||'{}')}catch(e){return {}}}
+function loSave(arr){const a=loAll(),old=a[CH]||[];a[CH]=arr.map((c,i)=>c?'done':(old[i]==='done'?'none':(old[i]||'none')));store.set('asp-lo',JSON.stringify(a));}
+const LOs=["2.1.1 Define and use distance, displacement, speed, velocity and acceleration", "2.1.2 Use graphs to represent displacement, speed, velocity and acceleration", "2.1.3 Find displacement from the area under a velocity–time graph", "2.1.4 Find velocity from the gradient of a displacement–time graph", "2.1.5 Find acceleration from the gradient of a velocity–time graph", "2.1.6 Derive the equations for uniformly accelerated motion in a straight line", "2.1.7 Solve problems using these equations, including free fall without air resistance", "2.1.8 Describe an experiment to determine the acceleration of free fall", "2.1.9 Describe motion with uniform velocity in one direction and uniform acceleration in a perpendicular direction"];
+const lo=$('los');
+LOs.forEach((t,i)=>{const l=document.createElement('label');l.className='check';
+  l.innerHTML=`<input type="checkbox" data-i="${i}"><span><b class="mono">(${'abcdefghi'[i]})</b> ${t}</span>`;lo.appendChild(l);});
+function progress(){const all=[...lo.querySelectorAll('input')];const n=all.filter(c=>c.checked).length;
+  $('bar').style.width=(n/all.length*100)+'%';$('barText').textContent=n+' of '+all.length+' outcomes ticked';
+  loSave(all.map(c=>c.checked));}
+try{const sv=loAll()[CH]||[];lo.querySelectorAll('input').forEach((c,i)=>c.checked=sv[i]==='done');}catch(e){}
+lo.addEventListener('change',progress);progress();
+
+/* ---------- motion graph explorer ---------- */
+function plot(id,f,T,col,lab,opt={}){
+  const W=300,H=190,l=40,r=12,tp=16,b=26,N=60,ys=[];
+  for(let i=0;i<=N;i++)ys.push(f(T*i/N));
+  let lo=Math.min(0,...ys),hi=Math.max(0,...ys);if(hi-lo<1e-6){lo-=1;hi+=1;}
+  const pad=(hi-lo)*.1;lo-=lo<0?pad:0;hi+=hi>0?pad:0;
+  const X=t=>l+t/T*(W-l-r),Y=y=>tp+(hi-y)/(hi-lo)*(H-tp-b);
+  const pts=ys.map((y,i)=>X(T*i/N).toFixed(1)+','+Y(y).toFixed(1));
+  let s=`<line x1="${l}" y1="${tp-4}" x2="${l}" y2="${H-b}" stroke="currentColor" stroke-opacity=".5"/><line x1="${l}" y1="${Y(0)}" x2="${W-r}" y2="${Y(0)}" stroke="currentColor" stroke-opacity=".5"/>`;
+  if(opt.shade)s+=`<polygon points="${X(0)},${Y(0)} ${pts.join(' ')} ${X(T)},${Y(0)}" fill="${opt.shade}" fill-opacity=".3"/>`;
+  s+=`<polyline points="${pts.join(' ')}" fill="none" stroke="${col}" stroke-width="3" stroke-linejoin="round"/>`;
+  if(opt.tan!==undefined){const t0=T*.45,y1=f(T),y0=y1-opt.tan*(T-t0);
+    s+=`<line x1="${X(t0)}" y1="${Y(y0)}" x2="${X(T)}" y2="${Y(y1)}" stroke="var(--v)" stroke-width="2.5" stroke-dasharray="5 4"/>`;}
+  s+=`<circle cx="${X(T)}" cy="${Y(f(T))}" r="4.5" fill="${col}"/>`;
+  s+=`<text x="${l+4}" y="${tp+2}" style="fill:${col};font-weight:600">${lab}</text><text x="${W-r}" y="${H-8}" text-anchor="end">t / s</text><text x="${X(T)}" y="${H-b+13}" text-anchor="middle">${T}</text><text x="${l-4}" y="${Y(0)+4}" text-anchor="end">0</text>`;
+  $(id).innerHTML=s;}
+function graphs(){
+  const u=+$('u').value,a=+$('a').value,T=+$('tm').value;
+  $('gu').textContent=u+' m/s';$('ga').textContent=a+' m/s²';$('gt').textContent=T+' s';
+  const v=u+a*T,s=u*T+.5*a*T*T;
+  plot('g1',t=>u*t+.5*a*t*t,T,'var(--s)','s / m',{tan:v});
+  plot('g2',t=>u+a*t,T,'var(--v)','v / m s⁻¹',{shade:'var(--s)'});
+  plot('g3',t=>a,T,'var(--a)','a / m s⁻²',{shade:'var(--v)'});
+  $('gread').innerHTML=`<span class="k v">v = ${v.toFixed(1)} m/s</span><span class="k s">s = ${s.toFixed(1)} m</span><span class="k a">Δv = ${(a*T).toFixed(1)} m/s</span>`;}
+['u','a','tm'].forEach(i=>$(i).addEventListener('input',graphs));graphs();
+
+/* ---------- which equation ---------- */
+const EQ={s:['v = u + at','Missing s: you have u, v, a, t and nothing about displacement.'],
+ u:['s = vt − ½at²','Missing u: the start speed is neither given nor wanted. Rare, but valid.'],
+ v:['s = ut + ½at²','Missing v: the final speed is neither given nor wanted.'],
+ a:['s = ½(u + v)t','Missing a: use it when a is not given and not asked for.'],
+ t:['v² = u² + 2as','Missing t: no time in the data or the question.']};
+$('pickBtns').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  [...$('pickBtns').children].forEach(x=>x.classList.toggle('on',x===b));
+  const m=b.dataset.m;$('pick').innerHTML=`<div class="eq" style="display:inline-block">${EQ[m][0]}</div><p style="margin:.3rem 0 0">${EQ[m][1]}</p>`;});
+
+/* ---------- drop experiment ---------- */
+let raf=0;
+function rig(y,done){
+  const h=+$('h').value,top=50,bot=250,sc=(bot-top)/2.0,hp=h*sc,ballY=top+y*sc;
+  $('hout').textContent=h.toFixed(1)+' m';
+  $('rig').innerHTML=`
+  <rect x="270" y="${top-34}" width="60" height="22" rx="4" fill="var(--t)" fill-opacity=".85"/><text x="300" y="${top-19}" text-anchor="middle" style="fill:#fff;font-weight:600">magnet</text>
+  <line x1="150" y1="${top}" x2="150" y2="${bot+10}" stroke="currentColor" stroke-width="2"/>
+  ${Array.from({length:11},(_,i)=>{const yy=top+i*sc*.2;return `<line x1="150" y1="${yy}" x2="${i%5==0?166:158}" y2="${yy}" stroke="currentColor"/>`}).join('')}
+  <text x="142" y="${top+4}" text-anchor="end">0</text><text x="142" y="${top+2*sc+4}" text-anchor="end">2 m</text>
+  <line x1="200" y1="${top}" x2="200" y2="${top+hp}" stroke="var(--s)" stroke-width="3"/>
+  <line x1="190" y1="${top}" x2="210" y2="${top}" stroke="var(--s)" stroke-width="3"/><line x1="190" y1="${top+hp}" x2="210" y2="${top+hp}" stroke="var(--s)" stroke-width="3"/>
+  <text x="218" y="${top+hp/2+4}" style="fill:var(--s);font-weight:600">h = ${h.toFixed(1)} m</text>
+  <circle cx="300" cy="${Math.min(top+10+ballY-top,top+hp-8)}" r="9" fill="var(--g)"/>
+  <rect x="270" y="${top+hp}" width="60" height="8" fill="var(--a)"/><text x="345" y="${top+hp+8}" style="fill:var(--a);font-weight:600">trapdoor switch</text>
+  <rect x="470" y="110" width="130" height="60" rx="8" fill="var(--soft)" stroke="currentColor" stroke-opacity=".4"/>
+  <text x="535" y="130" text-anchor="middle">timer</text><text x="535" y="156" text-anchor="middle" style="font:600 20px var(--f-mono)">${(y===0&&!done?0:done||0).toFixed(3)}</text>`;
+}
+function drop(){
+  cancelAnimationFrame(raf);const h=+$('h').value,T=Math.sqrt(2*h/G),t0=performance.now(),slow=4;
+  function step(now){const t=Math.min((now-t0)/1000/slow,T);const y=.5*G*t*t;
+    rig(y,t);$('rigcap').textContent=`Timer reads ${t.toFixed(3)} s.`;
+    if(t<T)raf=requestAnimationFrame(step);else $('rigcap').textContent=`Timer reads ${T.toFixed(3)} s. g = 2h/t² = ${(2*h/T/T).toFixed(2)} m s⁻². Real experiments scatter around this.`;}
+  raf=requestAnimationFrame(step);}
+$('drop').addEventListener('click',drop);
+$('h').addEventListener('input',()=>{cancelAnimationFrame(raf);rig(0,0);$('rigcap').textContent='Timer reads 0.000 s.';});
+rig(0,0);
+
+/* ---------- projectile ---------- */
+let ghost=false;
+function proj(){
+  const u=+$('pus').value,th=+$('pas').value;$('pu').textContent=u+' m/s';$('pa').textContent=th+'°';
+  const rad=d=>d*Math.PI/180,calc=d=>({T:2*u*Math.sin(rad(d))/G,H:u*u*Math.sin(rad(d))**2/(2*G),R:u*u*Math.sin(2*rad(d))/G});
+  const m=calc(th),c=calc(90-th);
+  const W=640,Hh=260,L=30,B=232,Tp=24;
+  const sc=Math.min((W-L-30)/Math.max(m.R,1),(B-Tp)/Math.max(m.H,ghost?c.H:0,1));
+  const path=(d,mm)=>{const p=[];for(let i=0;i<=60;i++){const t=mm.T*i/60;p.push((L+u*Math.cos(rad(d))*t*sc).toFixed(1)+','+(B-(u*Math.sin(rad(d))*t-.5*G*t*t)*sc).toFixed(1));}return p.join(' ');};
+  let s=`<line x1="${L-10}" y1="${B}" x2="${W-10}" y2="${B}" stroke="currentColor" stroke-opacity=".5"/>`;
+  if(ghost)s+=`<polyline points="${path(90-th,c)}" fill="none" stroke="var(--t)" stroke-width="2.5" stroke-dasharray="6 5"/>`;
+  s+=`<polyline points="${path(th,m)}" fill="none" stroke="var(--a)" stroke-width="3.5"/>`;
+  const ax=L+m.R/2*sc,ay=B-m.H*sc;
+  s+=`<line x1="${ax}" y1="${ay}" x2="${ax}" y2="${B}" stroke="var(--s)" stroke-dasharray="3 4"/><circle cx="${ax}" cy="${ay}" r="5" fill="var(--a)"/>`;
+  s+=`<text x="${ax+8}" y="${ay-6}" style="fill:var(--a);font-weight:600">top: speed ${(u*Math.cos(rad(th))).toFixed(1)} m/s, a = −g</text>`;
+  s+=`<text x="${ax+6}" y="${(ay+B)/2}" style="fill:var(--s);font-weight:600">H</text>`;
+  s+=`<line x1="${L}" y1="${B+14}" x2="${L+m.R*sc}" y2="${B+14}" stroke="var(--v)" stroke-width="3"/><text x="${L+m.R*sc/2}" y="${B+27}" text-anchor="middle" style="fill:var(--v);font-weight:600">R</text>`;
+  s+=`<line x1="${L}" y1="${B}" x2="${L+Math.cos(rad(th))*50}" y2="${B-Math.sin(rad(th))*50}" stroke="var(--g)" stroke-width="3"/><text x="${L+56}" y="${B-4}" style="fill:var(--g);font-weight:600">θ</text>`;
+  $('pj').innerHTML=s;
+  $('pread').innerHTML=`<span class="k t">T = ${m.T.toFixed(2)} s</span><span class="k s">H = ${m.H.toFixed(1)} m</span><span class="k v">R = ${m.R.toFixed(1)} m</span>`+(ghost?`<span class="k t">90−θ: T = ${c.T.toFixed(2)} s, H = ${c.H.toFixed(1)} m, R = ${c.R.toFixed(1)} m</span>`:'');
+}
+$('pus').addEventListener('input',proj);$('pas').addEventListener('input',proj);
+$('ghost').addEventListener('click',e=>{ghost=!ghost;e.currentTarget.classList.toggle('on',ghost);e.currentTarget.setAttribute('aria-pressed',ghost);proj();});
+proj();
+
+/* ---------- traps ---------- */
+const TR=[["Using SUVAT on a changing acceleration","Check a is constant first. If a changes, break the motion into stages, or use the graph."],
+["Flipping signs halfway","Choose up = positive once. Then a = −g on the way up and on the way down."],
+["Distance when they ask displacement","Displacement is a vector from start to finish. A return trip to the start has displacement 0."],
+["Saying the ball has zero speed at the top of a projectile path","Only v<sub>y</sub> = 0. The speed is u cosθ."],
+["Using R = u² sin2θ / g for a cliff launch","That formula needs the same launch and landing height. Otherwise solve t from the vertical motion."],
+["Using the area on an a–t graph as displacement","Area under a–t is Δv. Area under v–t is displacement."],
+["Using g = 10 in a 'show that'","Use 9.81 unless told otherwise, and give the answer to one more s.f. than the printed value."],
+["Starting 'show that' from the answer","Begin from an equation, substitute data, and reach the given value line by line."]];
+$('traps_g').innerHTML=TR.map(t=>`<button class="flip" aria-expanded="false"><b>${t[0]}</b><span class="fix">${t[1]}</span><span class="hint">Tap to flip</span></button>`).join('');
+$('traps_g').addEventListener('click',e=>{const b=e.target.closest('.flip');if(b)b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true');});
+
+/* ---------- practice ---------- */
+const Q=[
+["A car starts from rest and accelerates uniformly at 3.0 m s⁻² for 8.0 s. Find its final speed and the distance covered.","v = u + at = 0 + 3.0 × 8.0 = <b>24 m s⁻¹</b>. s = ½at² = ½ × 3.0 × 8.0² = <b>96 m</b>."],
+["A ball is thrown vertically up at 15 m s⁻¹. Find the maximum height and the total time of flight.","H = u²/2g = 225 / 19.62 = <b>11.5 m</b>. Time up = 15/9.81 = 1.53 s, so total = <b>3.06 s</b>."],
+["A stone is dropped from a bridge 45 m above water. How long to land, and how fast is it moving?","t = √(2h/g) = √(90/9.81) = <b>3.03 s</b>. v = gt = <b>29.7 m s⁻¹</b>."],
+["A car travelling at 25 m s⁻¹ brakes to rest in 50 m. Find the acceleration and the braking time.","v² = u² + 2as: 0 = 625 + 100a, so a = <b>−6.25 m s⁻²</b>. t = (v−u)/a = <b>4.0 s</b>."],
+["A v–t graph rises from 0 to 10 m s⁻¹ in 5 s, stays constant for 10 s, then falls to 0 in 5 s. Find the distance and the average speed.","Trapezium area = ½ (20 + 10) × 10 = <b>150 m</b>. Average speed = 150 / 20 = <b>7.5 m s⁻¹</b>."],
+["A ball is kicked at 20 m s⁻¹ at 30° above level ground. Find the time of flight, maximum height and range.","T = 2 × 20 × sin30° / 9.81 = <b>2.04 s</b>. H = 400 × 0.25 / 19.62 = <b>5.10 m</b>. R = 400 × sin60° / 9.81 = <b>35.3 m</b>."],
+["In a drop experiment a graph of h against t² has gradient 4.9 m s⁻². Find g.","h = ½gt², so gradient = g/2. g = 2 × 4.9 = <b>9.8 m s⁻²</b>."]];
+$('qs').innerHTML=Q.map((q,i)=>`<details><summary>Q${i+1}. ${q[0]}</summary><div class="ans">${q[1]}</div></details>`).join('');
+
+/* past-paper quiz */
+const PP=[{"s": "Topical set (adapted)", "q": "", "t": "Free fall", "stem": "An object of mass 5.6 g falls vertically at a constant speed in air. What is the approximate drag force on it?", "o": ["0 N", "0.056 N", "56 N", "0.11 N"], "a": 1, "w": "Constant speed means zero resultant force, so drag = weight = 0.0056 × 9.81 = 0.055 N. The 0 N option is the trap: drag is not zero, the resultant is.", "k": "M"}, {"s": "Topical set (adapted)", "q": "", "t": "Free fall", "stem": "An object is released from rest and falls in air before reaching terminal velocity. How do its speed and acceleration change?", "o": ["speed constant, acceleration constant", "speed constant, acceleration decreases", "speed increases, acceleration constant", "speed increases, acceleration decreases"], "a": 3, "w": "Drag grows with speed, so the resultant force shrinks. Acceleration decreases towards zero while speed keeps rising to its terminal value.", "k": "M"}, {"s": "Topical set (adapted)", "q": "", "t": "Free fall", "stem": "A ball is thrown vertically upwards at 20 m s⁻¹. Ignoring air resistance, what is its maximum height?", "o": ["10 m", "20 m", "41 m", "82 m"], "a": 1, "w": "v² = u² + 2as gives 0 = 20² − 2 × 9.81 × h, so h = 400 / 19.62 = 20.4 m, about 20 m.", "k": "M"}, {"s": "Topical set (adapted)", "q": "", "t": "Free fall", "stem": "A stone is dropped from rest. It falls 4.9 m in the first second. How far does it fall in the next second?", "o": ["4.9 m", "9.8 m", "15 m", "20 m"], "a": 2, "w": "After 2 s it has fallen ½ × 9.81 × 4 = 19.6 m. The second second adds 19.6 − 4.9 = 14.7 m, about 15 m. Distance is not proportional to time.", "k": "M"}, {"s": "Topical set (adapted)", "q": "", "t": "SUVAT", "stem": "A car accelerates uniformly from rest to 24 m s⁻¹ in 8.0 s, then travels at 24 m s⁻¹ for 12 s. What is the total distance?", "o": ["290 m", "380 m", "480 m", "580 m"], "a": 1, "w": "Phase 1: ½ × 24 × 8.0 = 96 m (average speed, not final speed). Phase 2: 24 × 12 = 288 m. Total 384 m, about 380 m.", "k": "M"}, {"s": "Topical set (adapted)", "q": "", "t": "SUVAT", "stem": "A car travelling at 15 m s⁻¹ brakes with a constant deceleration of 5.0 m s⁻². What is its stopping distance?", "o": ["3.0 m", "11 m", "23 m", "45 m"], "a": 2, "w": "v² = u² + 2as gives 0 = 15² − 2 × 5.0 × s, so s = 225 / 10 = 22.5 m.", "k": "M"}, {"s": "Topical set (adapted)", "q": "", "t": "Graphs", "stem": "Which statement about a velocity–time graph is correct?", "o": ["The gradient gives displacement", "The area under it gives acceleration", "The gradient gives acceleration and the area gives displacement", "The gradient gives displacement and the area gives acceleration"], "a": 2, "w": "Gradient of v–t = Δv/Δt = acceleration. Area under v–t = v × t = displacement. Swapping them is the classic mix-up.", "k": "M"}, {"s": "Topical set (adapted)", "q": "", "t": "Graphs", "stem": "What does the gradient of a displacement–time graph represent?", "o": ["acceleration", "velocity", "speed only", "distance"], "a": 1, "w": "Δs/Δt is velocity. A negative gradient means motion in the negative direction, so it is velocity, not just speed.", "k": "M"}, {"s": "Topical set (adapted)", "q": "", "t": "Projectile", "stem": "A ball is kicked horizontally at 20 m s⁻¹ from the top of a 45 m cliff. Ignoring air resistance, how far from the base of the cliff does it land?", "o": ["30 m", "45 m", "61 m", "90 m"], "a": 2, "w": "Vertical: 45 = ½ × 9.81 × t², so t = 3.03 s. Horizontal speed stays 20 m s⁻¹, so x = 20 × 3.03 = 61 m.", "k": "M"}, {"s": "Topical set (adapted)", "q": "", "t": "Concepts", "stem": "A runner completes one 400 m lap of a track in 50 s. What are the average speed and average velocity?", "o": ["8.0 m s⁻¹ and 8.0 m s⁻¹", "8.0 m s⁻¹ and 0", "0 and 8.0 m s⁻¹", "0 and 0"], "a": 1, "w": "Speed = distance / time = 400 / 50 = 8.0 m s⁻¹. She finishes where she started, so displacement and average velocity are zero.", "k": "M"}];
+const ppKey='pp-kinematics';const ppState={};try{Object.assign(ppState,JSON.parse(store.get(ppKey)||'{}'));}catch(e){}
+function ppRender(){const f=$('ppf').value,box=$('ppq');box.innerHTML='';let n=0,ok=0;
+  PP.forEach((q,i)=>{if(f!=='all'&&q.t!==f)return;const done=ppState[i]!==undefined;
+    const d=document.createElement('div');d.className='mcq'+(done?' done':'');
+    d.innerHTML=`<div class="tag"><b>Q${i+1}</b><span class="b m">my working</span><span>${q.t}</span></div><p style="margin:.5rem 0 0">${q.stem}</p><div class="opts">${q.o.map((o,j)=>`<button class="o ${done?(j===q.a?'right':(j===ppState[i]?'wrong':'')):''}" data-i="${i}" data-j="${j}"><b>${'ABCD'[j]}</b> ${o}</button>`).join('')}</div><div class="why"><b>${done?(ppState[i]===q.a?'Correct.':'Not quite. The answer is '+'ABCD'[q.a]+'.'):''}</b> ${q.w}</div>`;
+    box.appendChild(d);});
+  Object.keys(ppState).forEach(k=>{if(PP[k]&&(f==='all'||PP[k].t===f)){n++;if(ppState[k]===PP[k].a)ok++;}});
+  try{const _a=JSON.parse(store.get('asp-quiz')||'{}');let _c=0,_n=0;Object.keys(ppState).forEach(k=>{if(PP[k]){_n++;if(ppState[k]===PP[k].a)_c++;}});_a[CH]={answered:_n,correct:_c,total:PP.length};store.set('asp-quiz',JSON.stringify(_a));}catch(e){}
+const tot=PP.filter(q=>f==='all'||q.t===f).length;$('ppscore').innerHTML='<span class="k v">score: '+ok+' / '+n+' answered</span> <span class="k s">'+tot+' questions in this set</span>';}
+$('ppq').addEventListener('click',e=>{const b=e.target.closest('button.o');if(!b)return;const i=+b.dataset.i;if(ppState[i]!==undefined)return;ppState[i]=+b.dataset.j;store.set(ppKey,JSON.stringify(ppState));ppRender();});
+$('ppf').addEventListener('input',ppRender);
+$('ppreset').addEventListener('click',()=>{Object.keys(ppState).forEach(k=>delete ppState[k]);store.set(ppKey,'{}');ppRender();});
+ppRender();
+</script>
+<script>
+(function(){var CH="kin";
+function g(k){try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return {}}}
+function s(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function has(k,id){var a=g(k)[CH]||[];return a.indexOf(id)>-1}
+function add(k,id,on){var o=g(k),a=o[CH]||[],i=a.indexOf(id);if(on&&i<0)a.push(id);if(!on&&i>-1)a.splice(i,1);o[CH]=a;s(k,o)}
+document.querySelectorAll('section[id]').forEach(function(sec){
+ if(!sec.querySelector('h2'))return;var id=sec.id;
+ var d=document.createElement('div');d.className='secdone';var b=document.createElement('button');b.type='button';
+ function paint(){var on=has('asp-sec',id);b.setAttribute('aria-pressed',on);b.textContent=on?'✓ Section marked as read':'Mark this section as read'}
+ b.addEventListener('click',function(){add('asp-sec',id,!has('asp-sec',id));paint()});paint();d.appendChild(b);sec.appendChild(d);
+ if(sec.querySelector('input[type=range]'))sec.addEventListener('input',function(e){if(e.isTrusted&&e.target.type==='range')add('asp-sim',id,true)});
+});})();
+</script>
+<a class="hublink" href="index.html" aria-label="Back to the study hub">← Hub</a><script defer src="config.js"></script><script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script defer src="sync.js"></script></body></html>

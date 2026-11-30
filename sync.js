@@ -1,0 +1,233 @@
+/* AS Physics Hub: accounts and cloud sync (Supabase). Loaded on every page.
+   Works without any backend: when config.js has no keys, or the library cannot load,
+   everything stays in this browser exactly as before. */
+(function(){'use strict';
+const LOC={"u": ["1.1.1", "1.1.2", "1.2.1", "1.2.2", "1.2.3", "1.2.4", "1.3.1", "1.3.2", "1.3.3", "1.4.1", "1.4.2", "1.4.3"], "kin": ["2.1.1", "2.1.2", "2.1.3", "2.1.4", "2.1.5", "2.1.6", "2.1.7", "2.1.8", "2.1.9"], "dyn": ["3.1.1", "3.1.2", "3.1.3", "3.1.4", "3.1.5", "3.1.6", "3.2.1", "3.2.2", "3.2.3", "3.3.1", "3.3.2", "3.3.3", "3.3.4"], "stat": ["4.1.1", "4.1.2", "4.1.3", "4.1.4", "4.2.1", "4.2.2", "4.2.3", "4.3.1", "4.3.2", "4.3.3", "4.3.4", "4.3.5", "4.3.6"], "wep": ["5.1.1", "5.1.2", "5.1.3", "5.1.4", "5.1.5", "5.1.6", "5.1.7", "5.2.1", "5.2.2", "5.2.3", "5.2.4"]};
+const CFG=window.ASP_CONFIG||{};
+const SYNC_KEYS=['asp-lo','asp-sec','asp-sim','asp-quiz','asp-hq','asp-qh','asp-bm','asp-notes','asp-papers','asp-open','asp-last','asp-ws','asp-wslimit'];
+const CHAPS=Object.keys(LOC);
+const PK={objective_progress:['chapter','objective_code'],section_progress:['chapter','section_id','kind'],quiz_results:['chapter','source'],quiz_attempts:['id'],bookmarks:['item_id'],notes:['chapter'],paper_records:['id'],preferences:['key']};
+const TABLES=Object.keys(PK);
+const PREF={'asp-open':'opened','asp-last':'last','asp-ws':'worksheets','asp-wslimit':'worksheet_limit'};
+const rawSet=Storage.prototype.setItem,rawRemove=Storage.prototype.removeItem;
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{rawSet.call(localStorage,k,v)}catch(e){}},del(k){try{rawRemove.call(localStorage,k)}catch(e){}}};
+const jget=(k,d)=>{try{const v=ls.get(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
+const configured=!!(CFG.SUPABASE_URL&&CFG.SUPABASE_ANON_KEY&&/^https:\/\//.test(CFG.SUPABASE_URL));
+let sb=null,user=null,suppress=false,snap=new Map(),flushing=false,flushTimer=null,retryTimer=null,retryN=0,lastPull=0,booted=false;
+let state={mode:'guest',msg:'',pending:0,lastSaved:null,needsImport:false};
+const listeners=new Set();
+function emit(){state.pending=Object.keys(getDirty()).length;listeners.forEach(f=>{try{f(state)}catch(e){}});paintPill();window.dispatchEvent(new CustomEvent('asp-status',{detail:state}));}
+function setState(m,msg){state.mode=m;state.msg=msg||'';emit();}
+
+/* ---------- canonical rows ---------- */
+const iso=t=>new Date(t).toISOString();
+function newId(){try{return crypto.randomUUID()}catch(e){return 'id-'+Date.now().toString(36)+Math.random().toString(36).slice(2,10)}}
+function ensureIds(){ // give old past-paper records and bookmarks stable ids
+  const L=jget('asp-papers',null);if(Array.isArray(L)){let ch=false;L.forEach((p,i)=>{if(!p.id){p.id=newId();ch=true}if(!p.at){p.at=Date.now()+i;ch=true}});if(ch)ls.set('asp-papers',JSON.stringify(L));}
+}
+function localRows(){
+  const m=new Map();const add=(k,t,row)=>m.set(k,{t,row});
+  const lo=jget('asp-lo',{});CHAPS.forEach(c=>{(lo[c]||[]).forEach((st,i)=>{const code=LOC[c][i];if(code&&st&&st!=='none')add('lo|'+c+'|'+code,'objective_progress',{chapter:c,objective_code:code,status:st});});});
+  [['asp-sec','read'],['asp-sim','lab']].forEach(([key,kind])=>{const o=jget(key,{});CHAPS.forEach(c=>{(o[c]||[]).forEach(id=>add('sec|'+c+'|'+id+'|'+kind,'section_progress',{chapter:c,section_id:String(id),kind}));});});
+  const q=jget('asp-quiz',{});CHAPS.forEach(c=>{const v=q[c];if(v&&(v.answered||v.total))add('qr|'+c+'|chapter','quiz_results',{chapter:c,source:'chapter',answered:v.answered|0,correct:v.correct|0,total:v.total|0,attempts:0,best:null,last:null,wrong_ids:[]});});
+  const h=jget('asp-hq',{});CHAPS.forEach(c=>{const v=h[c];if(v&&v.attempts)add('qr|'+c+'|hub','quiz_results',{chapter:c,source:'hub',answered:0,correct:0,total:0,attempts:v.attempts|0,best:v.best==null?null:v.best|0,last:v.last==null?null:String(v.last).slice(0,12),wrong_ids:v.wrong||[]});});
+  (jget('asp-qh',[])||[]).forEach(a=>{if(a&&a.id)add('qa|'+a.id,'quiz_attempts',{id:String(a.id),chapter:a.ch,score:a.score|0,total:a.total|0,wrong_ids:a.wrong||[],taken_at:iso(a.at||Date.now())});});
+  (jget('asp-bm',[])||[]).forEach(b=>{if(b&&b.id)add('bm|'+b.id,'bookmarks',{item_id:String(b.id),label:String(b.label||b.id).slice(0,200)});});
+  const n=jget('asp-notes',{});CHAPS.forEach(c=>{if(n[c]&&String(n[c]).trim())add('nt|'+c,'notes',{chapter:c,body:String(n[c]).slice(0,20000)});});
+  (jget('asp-papers',[])||[]).forEach(p=>{if(p&&p.id)add('pp|'+p.id,'paper_records',{id:String(p.id),paper:p.paper||'',session:p.session||'',question:p.q||'',chapter:p.ch||null,objective_code:p.obj||null,score:p.score||'',needs_revision:!!p.rev,notes:p.notes||'',created_at:iso(p.at||Date.now())});});
+  Object.entries(PREF).forEach(([k,pk])=>{const v=jget(k,undefined);if(v!==undefined&&v!==null)add('pf|'+pk,'preferences',{key:pk,value:v});});
+  return m;
+}
+function cloudKey(t,r){switch(t){
+  case 'objective_progress':return 'lo|'+r.chapter+'|'+r.objective_code;
+  case 'section_progress':return 'sec|'+r.chapter+'|'+r.section_id+'|'+r.kind;
+  case 'quiz_results':return 'qr|'+r.chapter+'|'+r.source;
+  case 'quiz_attempts':return 'qa|'+r.id;case 'bookmarks':return 'bm|'+r.item_id;case 'notes':return 'nt|'+r.chapter;
+  case 'paper_records':return 'pp|'+r.id;case 'preferences':return 'pf|'+r.key;}}
+function applyRows(map){ // rebuild local keys from merged rows
+  const lo={},sec={},sim={},qz={},hq={},qh=[],bm=[],nt={},pp=[],pf={};
+  CHAPS.forEach(c=>{lo[c]=LOC[c].map(()=>'none');});
+  map.forEach(({t,row,ts,at})=>{
+    if(t==='objective_progress'){const i=(LOC[row.chapter]||[]).indexOf(row.objective_code);if(i>=0)lo[row.chapter][i]=row.status;}
+    else if(t==='section_progress'){const o=row.kind==='read'?sec:sim;(o[row.chapter]=o[row.chapter]||[]).push(row.section_id);}
+    else if(t==='quiz_results'){if(row.source==='chapter')qz[row.chapter]={answered:row.answered,correct:row.correct,total:row.total};else hq[row.chapter]={attempts:row.attempts,best:row.best||0,last:row.last,wrong:row.wrong_ids||[]};}
+    else if(t==='quiz_attempts')qh.push({id:row.id,ch:row.chapter,score:row.score,total:row.total,wrong:row.wrong_ids||[],at:Date.parse(row.taken_at)||ts});
+    else if(t==='bookmarks')bm.push({id:row.item_id,label:row.label,at:at||ts});
+    else if(t==='notes')nt[row.chapter]=row.body;
+    else if(t==='paper_records')pp.push({id:row.id,paper:row.paper||'',session:row.session||'',q:row.question||'',ch:row.chapter||'',obj:row.objective_code||'',score:row.score||'',rev:!!row.needs_revision,notes:row.notes||'',at:Date.parse(row.created_at)||ts});
+    else if(t==='preferences')pf[row.key]=row.value;
+  });
+  suppress=true;
+  try{
+    const w=(k,v)=>{const s=JSON.stringify(v);if(ls.get(k)!==s)ls.set(k,s);};
+    w('asp-lo',lo);w('asp-sec',sec);w('asp-sim',sim);w('asp-quiz',qz);w('asp-hq',hq);
+    qh.sort((a,b)=>a.at-b.at);w('asp-qh',qh);bm.sort((a,b)=>a.at-b.at);w('asp-bm',bm);w('asp-notes',nt);pp.sort((a,b)=>a.at-b.at);w('asp-papers',pp);
+    Object.entries(PREF).forEach(([k,pk])=>{if(pk in pf)w(k,pf[pk]);else ls.del(k);});
+  }finally{suppress=false;}
+  snap=localRows();
+}
+
+/* ---------- dirty list (unsynced changes) ---------- */
+const getDirty=()=>jget('asp-dirty',{})||{};
+const setDirty=d=>ls.set('asp-dirty',JSON.stringify(d));
+function onLocalChange(){
+  if(!user||suppress||state.needsImport)return;
+  const now=localRows(),d=getDirty(),t=Date.now();let ch=false;
+  now.forEach((v,k)=>{const o=snap.get(k);if(!o||JSON.stringify(o.row)!==JSON.stringify(v.row)){d[k]={op:'up',ts:t};ch=true;}});
+  snap.forEach((v,k)=>{if(!now.has(k)){d[k]={op:'del',ts:t,t:v.t,row:v.row};ch=true;}});
+  snap=now;
+  if(ch){setDirty(d);setState('pending','Saving soon');clearTimeout(flushTimer);flushTimer=setTimeout(flush,1800);}
+}
+Storage.prototype.setItem=function(k,v){rawSet.call(this,k,v);if(this===window.localStorage&&SYNC_KEYS.includes(k)){if(user)onLocalChange();}};
+Storage.prototype.removeItem=function(k){rawRemove.call(this,k);if(this===window.localStorage&&SYNC_KEYS.includes(k)){if(user)onLocalChange();}};
+
+/* ---------- talking to the database ---------- */
+function friendly(err){const m=(err&&(err.message||err.error_description||''))+'';const s=err&&err.status;
+  if(/failed to fetch|networkerror|load failed|network request/i.test(m))return "Can't reach the server. Check your internet connection.";
+  if(/invalid login/i.test(m))return 'That email and password do not match an account.';
+  if(/email not confirmed/i.test(m))return 'Please confirm your email first. Check your inbox for the link.';
+  if(/already registered|already been registered/i.test(m))return 'An account with this email already exists. Try logging in instead.';
+  if(/password should be at least|weak/i.test(m))return 'Choose a longer password (at least 8 characters).';
+  if(s===429||/rate limit|too many/i.test(m))return 'Too many attempts. Please wait a minute and try again.';
+  if(/valid email|invalid email|unable to validate email/i.test(m))return 'Please enter a valid email address.';
+  if(/same password|different from the old/i.test(m))return 'Your new password must be different from the old one.';
+  if(/session|jwt|not authenticated|expired/i.test(m))return 'Your login has expired. Please log in again.';
+  return m||'Something went wrong. Please try again.';}
+async function fetchAll(){
+  const cloud=new Map();
+  const res=await Promise.all(TABLES.map(t=>sb.from(t).select('*').limit(5000)));
+  res.forEach((r,i)=>{if(r.error)throw r.error;r.data.forEach(row=>{const t=TABLES[i];const k=cloudKey(t,row);cloud.set(k,{t,row:cleanRowKeep(t,row),ts:Date.parse(row.updated_at)||0,at:Date.parse(row.created_at||row.taken_at||'')||0});});});
+  return cloud;}
+function cleanRowKeep(t,r){const o={};Object.keys(r).forEach(k=>{if(k!=='user_id'&&k!=='updated_at')o[k]=r[k];});return o;}
+async function pull(importMode){
+  const cloud=await fetchAll();const local=localRows();const dirty=getDirty();const out=new Map();let kept=0;
+  const keys=new Set([...cloud.keys(),...local.keys()]);
+  keys.forEach(k=>{const c=cloud.get(k),l=local.get(k),d=dirty[k];
+    if(importMode){if(c)out.set(k,Object.assign({},c));else if(l){out.set(k,{t:l.t,row:l.row,ts:Date.now()});dirty[k]={op:'up',ts:Date.now()};}return;}
+    if(d){
+      if(c&&c.ts>d.ts){out.set(k,c);delete dirty[k];}
+      else{kept++;if(d.op==='up'&&l)out.set(k,{t:l.t,row:l.row,ts:d.ts});}
+    }else if(c)out.set(k,c);
+  });
+  Object.keys(dirty).forEach(k=>{if(!keys.has(k))delete dirty[k];});
+  // deletions made on this device but not yet sent stay deleted: nothing to add to `out`
+  const before=SYNC_KEYS.map(k=>ls.get(k)).join('|');
+  applyRows(out);setDirty(dirty);
+  const changed=before!==SYNC_KEYS.map(k=>ls.get(k)).join('|');
+  lastPull=Date.now();
+  return changed;}
+async function flush(){
+  if(!user||!sb||flushing)return;
+  const d=getDirty(),keys=Object.keys(d);if(!keys.length){setState('saved');state.lastSaved=Date.now();emit();return;}
+  if(navigator.onLine===false){setState('offline',"You're offline. Changes are kept on this device and will be saved when you reconnect.");return;}
+  flushing=true;setState('saving','Saving…');
+  const now=localRows(),ups={},dels=[];
+  keys.forEach(k=>{const e=d[k];if(e.op==='up'){const l=now.get(k);if(l){(ups[l.t]=ups[l.t]||[]).push({k,row:Object.assign({user_id:user.id},l.row,{updated_at:iso(e.ts)})});}}else dels.push({k,t:e.t,row:e.row});});
+  try{
+    for(const t of Object.keys(ups)){
+      const rows=ups[t].map(x=>{const r=x.row;if(t==='quiz_attempts'||t==='paper_records'||t==='bookmarks'){/* keep created/taken stamps */}return r;});
+      for(let i=0;i<rows.length;i+=200){const {error}=await sb.from(t).upsert(rows.slice(i,i+200),{onConflict:['user_id'].concat(PK[t]).join(',')});if(error)throw error;}
+    }
+    for(const x of dels){let q=sb.from(x.t).delete().eq('user_id',user.id);PK[x.t].forEach(c=>{q=q.eq(c,x.row[c]);});const {error}=await q;if(error)throw error;}
+    const cur=getDirty();keys.forEach(k=>{if(cur[k]&&cur[k].ts===d[k].ts)delete cur[k];});setDirty(cur);
+    retryN=0;state.lastSaved=Date.now();setState(Object.keys(cur).length?'pending':'saved');
+    if(Object.keys(cur).length){clearTimeout(flushTimer);flushTimer=setTimeout(flush,1500);}
+  }catch(e){
+    setState('error',"Couldn't save to the cloud: "+friendly(e)+' Your changes are safe on this device and will be retried.');
+    clearTimeout(retryTimer);retryTimer=setTimeout(flush,Math.min(120000,5000*Math.pow(2,retryN++)));
+  }finally{flushing=false;}
+}
+
+/* ---------- session handling ---------- */
+function clearLocal(){suppress=true;try{SYNC_KEYS.concat(['asp-dirty','pp-units','pp-kinematics','pp-dynamics','pp-statics','wep-pp']).forEach(k=>ls.del(k));}finally{suppress=false;}snap=new Map();}
+function hasGuestData(){return localRows().size>0;}
+async function onSession(session){
+  const u=session&&session.user;
+  if(!u){user=null;snap=localRows();setState('guest');return;}
+  if(user&&user.id===u.id){user=u;return;}
+  user=u;state.email=u.email;state.name=(u.user_metadata&&u.user_metadata.display_name)||'';
+  ensureIds();
+  const owner=ls.get('asp-owner');
+  if(owner&&owner!==u.id){clearLocal();}   // a different student used this browser before: never mix accounts
+  if(!owner&&hasGuestData()){state.needsImport=true;snap=localRows();setState('guest-data','Choose whether to import the progress saved on this device.');const ask=ASP.onImportPrompt||window.ASP_onImport;if(!ask)return;
+    const yes=await ask(localRows().size);state.needsImport=false;
+    if(yes)return syncNow(true,u.id);clearLocal();}
+  return syncNow(false,u.id);
+}
+async function syncNow(importMode,uid){
+  setState('syncing','Loading your saved progress…');
+  try{
+    const changed=await pull(!!importMode);ls.set('asp-owner',uid||user.id);
+    snap=localRows();state.lastSaved=Date.now();
+    window.dispatchEvent(new CustomEvent('asp-synced',{detail:{changed}}));
+    if(changed&&!window.ASP_HUB)ASP.refreshHint=true;
+    await flush();if(state.mode==='syncing')setState('saved');
+  }catch(e){setState('error',"Couldn't load your cloud progress: "+friendly(e)+' You are seeing what is saved on this device.');}
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&user&&Date.now()-lastPull>120000&&!flushing&&!Object.keys(getDirty()).length)syncNow(false);});
+window.addEventListener('online',()=>{if(user)flush();});
+window.addEventListener('offline',()=>{if(user)setState('offline',"You're offline. Changes stay on this device until you reconnect.");});
+window.addEventListener('beforeunload',()=>{if(user&&Object.keys(getDirty()).length&&!flushing)flush();});
+
+/* ---------- public API ---------- */
+const SITE=()=>location.origin+location.pathname.replace(/[^/]*$/,'')+'index.html';
+const ASP=window.ASPSync={
+  configured,onImportPrompt:null,refreshHint:false,
+  state:()=>state,user:()=>user,
+  subscribe(f){listeners.add(f);f(state);return()=>listeners.delete(f);},
+  async signUp(email,password,name){const {data,error}=await sb.auth.signUp({email,password,options:{data:{display_name:name||''},emailRedirectTo:SITE()}});if(error)throw new Error(friendly(error));return {needsConfirm:!data.session};},
+  async signIn(email,password){const {error}=await sb.auth.signInWithPassword({email,password});if(error)throw new Error(friendly(error));},
+  async resetPassword(email){const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:SITE()});if(error)throw new Error(friendly(error));},
+  async setPassword(pw){const {error}=await sb.auth.updateUser({password:pw});if(error)throw new Error(friendly(error));},
+  async setEmail(email){const {error}=await sb.auth.updateUser({email},{emailRedirectTo:SITE()});if(error)throw new Error(friendly(error));},
+  async setName(name){const {error}=await sb.from('profiles').update({display_name:name||null,updated_at:iso(Date.now())}).eq('id',user.id);if(error)throw new Error(friendly(error));await sb.auth.updateUser({data:{display_name:name||''}});state.name=name;emit();},
+  async getName(){if(!user)return'';const {data}=await sb.from('profiles').select('display_name').eq('id',user.id).maybeSingle();return data&&data.display_name||'';},
+  async signOut(force){clearTimeout(flushTimer);try{await flush();}catch(e){}if(!force&&Object.keys(getDirty()).length)throw new Error('unsynced');await sb.auth.signOut();user=null;clearLocal();ls.del('asp-owner');setState('guest');window.dispatchEvent(new CustomEvent('asp-synced',{detail:{changed:true}}));},
+  syncNow:()=>user?syncNow(false):Promise.resolve(),
+  async deleteMyData(){ // removes every saved row from the cloud and clears this device
+    if(!user)return;for(const t of TABLES){const {error}=await sb.from(t).delete().eq('user_id',user.id);if(error)throw new Error(friendly(error));}
+    suppress=true;clearLocal();suppress=false;ls.set('asp-owner',user.id);snap=new Map();state.lastSaved=Date.now();setState('saved');window.dispatchEvent(new CustomEvent('asp-synced',{detail:{changed:true}}));},
+  id:newId,ensureIds,
+  _test:{localRows,getDirty}
+};
+
+/* ---------- status pill ---------- */
+let pill=null;
+function paintPill(){
+  if(!document.body)return;
+  if(!pill){pill=document.createElement('a');pill.className='aspill';pill.setAttribute('role','status');pill.setAttribute('aria-live','polite');pill.href=(window.ASP_HUB?'':'index.html')+'#account';
+    const st=document.createElement('style');st.textContent='.aspill{position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:49;max-width:calc(100vw - 130px);background:#141f3a;color:#e8ecf8;border:1px solid #334;padding:.45rem .8rem;border-radius:999px;font:600 12px Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 16px #0008;line-height:1.3}.aspill b{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:.45rem;background:#8a94b0}.aspill.ok b{background:#4ade80}.aspill.wa b{background:#fbbf24}.aspill.er b{background:#f87171}.aspill:focus-visible{outline:2px solid #38bdf8;outline-offset:2px}';
+    document.head.appendChild(st);document.body.appendChild(pill);}
+  const m=state.mode;let t,c='';
+  if(!configured)t='Saved on this device only';
+  else if(m==='guest')t='Guest · saved on this device only';
+  else if(m==='guest-data')t='Signed in · import needed';
+  else if(m==='syncing'||m==='saving'){t=m==='saving'?'Saving to cloud…':'Syncing…';c='wa';}
+  else if(m==='pending'){t='Changes waiting to save…';c='wa';}
+  else if(m==='saved'){t='Saved to your account';c='ok';}
+  else if(m==='offline'){t='Offline · will save later';c='wa';}
+  else if(m==='error'){t="Can't sync · tap for details";c='er';}
+  else if(m==='off')t='Saved on this device only';
+  if(ASP.refreshHint&&!window.ASP_HUB&&m==='saved'){t='Newer progress loaded · refresh page';c='ok';}
+  pill.className='aspill '+c;pill.innerHTML='<b aria-hidden="true"></b>'+t;pill.title=state.msg||t;
+}
+
+/* ---------- start-up ---------- */
+function boot(){
+  if(booted)return;booted=true;ensureIds();snap=localRows();
+  if(!configured){setState('off','Cloud saving is not set up on this copy of the site.');return;}
+  if(!window.supabase||!window.supabase.createClient){setState('off','The cloud library could not load, so progress is saved on this device only.');return;}
+  try{sb=window.supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANON_KEY,{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});}
+  catch(e){setState('off','Cloud sign-in could not start.');return;}
+  sb.auth.onAuthStateChange((ev,session)=>{
+    if(ev==='PASSWORD_RECOVERY'){state.recovery=true;emit();window.dispatchEvent(new CustomEvent('asp-recovery'));}
+    if(ev==='INITIAL_SESSION'||ev==='SIGNED_IN'||ev==='TOKEN_REFRESHED'||ev==='USER_UPDATED'||ev==='SIGNED_OUT'){
+      if(ev==='SIGNED_OUT'){user=null;setState('guest');return;}
+      setTimeout(()=>onSession(session),0);   // never await supabase calls inside this callback
+    }});
+  setState('guest');
+}
+function start(){boot();paintPill();}
+window.ASP_BOOT=boot;
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
