@@ -1,0 +1,63 @@
+[
+{
+"ch": "q",
+"title": "Completing the square and a range of values",
+"q": "The function \\(f\\) is given by \\(f(x)=2x^2-12x+7\\) for all real \\(x\\).",
+"parts": [
+[
+"Write \\(f(x)\\) in the form \\(a(x+b)^2+c\\).",
+3,
+"\\(2x^2-12x+7=2(x^2-6x)+7\\) <b>(M1)</b>. \\(=2[(x-3)^2-9]+7\\) <b>(M1)</b> \\(=2(x-3)^2-11\\) <b>(A1)</b>, so \\(a=2,\\ b=-3,\\ c=-11\\)."
+],
+[
+"State the least value of \\(f(x)\\) and the value of \\(x\\) at which it occurs.",
+2,
+"Least value \\(-11\\) <b>(B1)</b> at \\(x=3\\) <b>(B1)</b>."
+],
+[
+"Find the set of values of \\(k\\) for which \\(f(x)=k\\) has no real roots.",
+3,
+"\\(2x^2-12x+(7-k)=0\\). Discriminant \\(144-8(7-k)=88+8k\\) <b>(M1)</b>. No real roots needs \\(88+8k<0\\) <b>(M1)</b>, so \\(k<-11\\) <b>(A1)</b>. This agrees with part (b): the graph never goes below \\(-11\\)."
+]
+]
+},
+{
+"ch": "q",
+"title": "A tangent to a curve",
+"q": "The line \\(y=x+k\\) and the curve \\(y=x^2-5x+10\\) meet, where \\(k\\) is a constant.",
+"parts": [
+[
+"Show that the \\(x\\)-coordinates of the points of intersection satisfy \\(x^2-6x+10-k=0\\).",
+1,
+"\\(x+k=x^2-5x+10\\) so \\(x^2-6x+10-k=0\\) <b>(B1)</b>."
+],
+[
+"Given that the line is a tangent to the curve, find \\(k\\).",
+3,
+"A tangent meets the curve once, so the discriminant is zero <b>(M1)</b>: \\((-6)^2-4(10-k)=0\\) <b>(M1)</b>, \\(4k-4=0\\), \\(k=1\\) <b>(A1)</b>."
+],
+[
+"Find the coordinates of the point of contact.",
+2,
+"\\(x^2-6x+9=0\\), so \\((x-3)^2=0\\) and \\(x=3\\) <b>(M1)</b>. \\(y=3+1=4\\). The point is \\((3,4)\\) <b>(A1)</b>. Check on the curve: \\(9-15+10=4\\)."
+]
+]
+},
+{
+"ch": "q",
+"title": "Simultaneous equations and a hidden quadratic",
+"q": "Answer both parts.",
+"parts": [
+[
+"Solve the simultaneous equations \\(x+y=7\\) and \\(x^2+y^2=25\\).",
+5,
+"\\(y=7-x\\) <b>(B1)</b>. \\(x^2+(7-x)^2=25\\) <b>(M1)</b> gives \\(2x^2-14x+24=0\\), so \\(x^2-7x+12=0\\) <b>(A1)</b>. \\((x-3)(x-4)=0\\) <b>(M1)</b>, \\(x=3\\) or \\(4\\). Solutions: \\((3,4)\\) and \\((4,3)\\) <b>(A1)</b>."
+],
+[
+"Solve \\(x^4-10x^2+9=0\\).",
+3,
+"Let \\(u=x^2\\): \\(u^2-10u+9=0\\) <b>(M1)</b> so \\(u=1\\) or \\(9\\) <b>(A1)</b>. Then \\(x=\\pm1\\) or \\(\\pm3\\) <b>(A1)</b>. Do not stop at \\(u\\): each value gives two values of \\(x\\)."
+]
+]
+}
+]

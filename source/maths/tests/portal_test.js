@@ -1,0 +1,32 @@
+// Shared-login test: sign in on the portal, see the same account in Maths and Physics, sign out everywhere.
+const {chromium}=require('playwright');const {createBackend,BROWSER_STUB}=require('./mock_supabase.js');
+const BASE='http://localhost:8765/';let pass=0,fail=0;const ok=(c,m)=>{if(c)pass++;else{fail++;console.log('FAIL',m)}};
+(async()=>{const B=createBackend();const br=await chromium.launch();const c=await br.newContext({viewport:{width:1100,height:900}});
+await c.exposeFunction('__sb',B.handle);
+await c.route('**/supabase-js@*/**',r=>r.fulfill({contentType:'application/javascript',body:BROWSER_STUB}));
+await c.route('**/config.js',r=>r.fulfill({contentType:'application/javascript',body:'window.ASP_CONFIG={SUPABASE_URL:"https://mock.supabase.co",SUPABASE_ANON_KEY:"anon"};'}));
+await c.route(/fonts\.(googleapis|gstatic)/,r=>r.abort());
+const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.goto(BASE+'index.html');await p.waitForTimeout(500);
+ok(await p.locator('#login').isVisible()&&await p.locator('#signup').isVisible(),'Log in and Sign up buttons visible');
+await p.click('#signup');ok(await p.locator('dialog[open]').count()===1,'sign-up dialog opens');
+await p.fill('#n0','Sam');await p.fill('#e2','sam@example.com');await p.fill('#p2','longenough1');await p.click('dialog form button[type=submit]');await p.waitForTimeout(600);
+ok((await p.textContent('#dbody')).includes('logged in'),'account created and logged in: '+(await p.textContent('#dbody')).slice(0,80));
+await p.click('#dclose');ok((await p.textContent('#who')).includes('sam@example.com'),'portal shows signed-in state');
+// maths: guest-> signed in
+await p.goto(BASE+'maths/index.html');await p.waitForTimeout(700);
+ok((await p.textContent('#acctlink')).toLowerCase().includes('sam'),'maths hub knows the same account: '+await p.textContent('#acctlink'));
+await p.goto(BASE+'maths/index.html#syllabus');await p.waitForTimeout(300);await p.evaluate(()=>document.querySelectorAll('#sylbox details').forEach(d=>d.open=true));
+await p.selectOption('select[data-c="q"][data-i="0"]','done');await p.waitForTimeout(2800);
+ok(B.rowsOf('sam@example.com','maths_objective_progress').length===1,'maths progress saved to maths_ table');
+ok(B.rows.maths_objective_progress.every(r=>r.chapter==='q')&&Object.keys(B.rows).filter(k=>!k.startsWith('maths_')&&k!=='profiles').length===0,'no physics tables touched by maths');
+await p.goto(BASE+'physics/index.html');await p.waitForTimeout(800);
+ok((await p.textContent('#acctlink')).toLowerCase().includes('sam'),'physics hub knows the same account');
+await p.goto(BASE+'index.html');await p.waitForTimeout(500);
+await p.click('#acct');await p.click('[data-a=out]');await p.waitForTimeout(600);
+const left=await p.evaluate(()=>Object.keys(localStorage).filter(k=>/^(asp-|maths-)/.test(k)));
+ok(left.length===0,'sign out on portal clears subject data from this device: '+left);
+await p.goto(BASE+'maths/index.html');await p.waitForTimeout(600);
+ok((await p.textContent('#acctlink')).includes('Sign in'),'maths shows signed out after portal sign out');
+ok(errs.length===0,'js errors '+errs);
+console.log('passed',pass,'failed',fail);await br.close();process.exit(fail?1:0)})();

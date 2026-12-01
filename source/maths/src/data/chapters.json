@@ -1,0 +1,167 @@
+[
+ {
+  "code": "q",
+  "n": 1,
+  "slug": "quadratics",
+  "title": "Quadratics",
+  "blurb": "Completing the square, the discriminant, quadratic equations and inequalities, simultaneous equations.",
+  "built": true,
+  "los": [
+   "1.1.1 Complete the square and use the completed form",
+   "1.1.2 Find and use the discriminant",
+   "1.1.3 Solve quadratic equations and inequalities",
+   "1.1.4 Solve a linear and a quadratic equation simultaneously",
+   "1.1.5 Solve equations that are quadratic in a function of x"
+  ],
+  "page": "quadratics.html",
+  "secs": [
+   [
+    "sq",
+    "Completing the square (1.1.1)"
+   ],
+   [
+    "disc",
+    "The discriminant (1.1.2)"
+   ],
+   [
+    "solve",
+    "Quadratic equations and inequalities (1.1.3)"
+   ],
+   [
+    "simult",
+    "Simultaneous equations (1.1.4)"
+   ],
+   [
+    "disguise",
+    "Quadratics in disguise (1.1.5)"
+   ],
+   [
+    "worked",
+    "Worked examples"
+   ],
+   [
+    "traps",
+    "Exam traps"
+   ],
+   [
+    "practice",
+    "Practice"
+   ],
+   [
+    "cheat",
+    "Cheat sheet"
+   ]
+  ],
+  "labs": [
+   "explorer",
+   "ineq",
+   "line"
+  ],
+  "lomap": [
+   "sq",
+   "disc",
+   "solve",
+   "simult",
+   "disguise"
+  ]
+ },
+ {
+  "code": "fn",
+  "n": 2,
+  "slug": "functions",
+  "title": "Functions",
+  "blurb": "Domain, range, composite and inverse functions, and graph transformations.",
+  "built": false,
+  "los": [
+   "1.2.1 Understand function, domain, range, one-one, inverse and composition",
+   "1.2.2 Find ranges of simple and composite functions",
+   "1.2.3 Test for one-one and find an inverse function",
+   "1.2.4 Relate the graph of a function to the graph of its inverse",
+   "1.2.5 Use transformations of y = f(x)"
+  ]
+ },
+ {
+  "code": "cg",
+  "n": 3,
+  "slug": "coordinate_geometry",
+  "title": "Coordinate geometry",
+  "blurb": "Straight lines and circles, and where graphs meet.",
+  "built": false,
+  "los": [
+   "1.3.1 Find the equation of a line from given information",
+   "1.3.2 Use distance, midpoint, parallel and perpendicular conditions",
+   "1.3.3 Recognise and use the equation of a circle",
+   "1.3.4 Solve line and circle problems algebraically",
+   "1.3.5 Link graph intersections to the solutions of equations"
+  ]
+ },
+ {
+  "code": "cm",
+  "n": 4,
+  "slug": "circular_measure",
+  "title": "Circular measure",
+  "blurb": "Radians, arc length and sector area.",
+  "built": false,
+  "los": [
+   "1.4.1 Define a radian and convert between radians and degrees",
+   "1.4.2 Use arc length and sector area"
+  ]
+ },
+ {
+  "code": "tr",
+  "n": 5,
+  "slug": "trigonometry",
+  "title": "Trigonometry",
+  "blurb": "Graphs, exact values, inverse functions, identities and equations.",
+  "built": false,
+  "los": [
+   "1.5.1 Sketch and use the graphs of sin, cos and tan",
+   "1.5.2 Use exact values at 30, 45 and 60 degrees and related angles",
+   "1.5.3 Use arcsin, arccos and arctan as principal values",
+   "1.5.4 Use tan = sin/cos and sin squared plus cos squared = 1",
+   "1.5.5 Find all solutions of simple trigonometric equations in an interval"
+  ]
+ },
+ {
+  "code": "se",
+  "n": 6,
+  "slug": "series",
+  "title": "Series",
+  "blurb": "Binomial expansions, arithmetic and geometric progressions.",
+  "built": false,
+  "los": [
+   "1.6.1 Expand (a + b) to the power n for positive integer n",
+   "1.6.2 Recognise arithmetic and geometric progressions",
+   "1.6.3 Use the nth-term and sum formulae",
+   "1.6.4 Use the convergence condition and the sum to infinity of a GP"
+  ]
+ },
+ {
+  "code": "di",
+  "n": 7,
+  "slug": "differentiation",
+  "title": "Differentiation",
+  "blurb": "Gradients, tangents, rates of change and stationary points.",
+  "built": false,
+  "los": [
+   "1.7.1 Understand the gradient as a limit and use dy/dx and f'(x)",
+   "1.7.2 Differentiate powers of x, sums and multiples, and use the chain rule",
+   "1.7.3 Apply differentiation to tangents, normals, increasing and decreasing functions and rates of change",
+   "1.7.4 Locate and classify stationary points"
+  ]
+ },
+ {
+  "code": "in",
+  "n": 8,
+  "slug": "integration",
+  "title": "Integration",
+  "blurb": "Integration as reverse differentiation, definite integrals, areas and volumes.",
+  "built": false,
+  "los": [
+   "1.8.1 Integrate as reverse differentiation, including (ax + b) to a power",
+   "1.8.2 Find a constant of integration from a given point",
+   "1.8.3 Evaluate definite integrals",
+   "1.8.4 Find areas and volumes of revolution"
+  ]
+ }
+]

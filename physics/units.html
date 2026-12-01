@@ -1,0 +1,443 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>html{color-scheme:dark}body{margin:0}[hidden]{display:none!important}img{max-width:100%}.skip{position:absolute;left:-999px;top:0;background:#38bdf8;color:#06101f;padding:.6rem 1rem;z-index:100;border-radius:0 0 10px 0;font:700 14px Inter,system-ui,sans-serif}.skip:focus{left:0}:focus-visible{outline:2px solid #38bdf8;outline-offset:2px}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}.hublink{position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:50;background:var(--card,#16203a);color:var(--fg,#e8ecf8);border:1px solid var(--line,#334);padding:.55rem .9rem;border-radius:999px;font:600 13px Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 16px #0008}.wx{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:.6rem 0}.wx>summary{cursor:pointer;padding:.75rem .9rem;display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}.wxb{padding:0 .9rem .9rem;line-height:1.55}.wxb p{margin:.5rem 0}.wxb ol{margin:.4rem 0;padding-left:1.3rem}.wxb ol li{margin:.2rem 0}.wans{border-left:3px solid var(--v,#34d399);padding-left:.7rem}
+.intro{display:grid;gap:.4rem;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem;margin:1rem 0}.intro p{margin:0}.secdone{margin-top:1rem;padding-top:.7rem;border-top:1px dashed var(--line)}.secdone button{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:.5rem 1rem;font:600 13px Inter,system-ui,sans-serif;cursor:pointer;min-height:44px}.secdone button[aria-pressed=true]{border-color:var(--v,#34d399);color:var(--v,#34d399)}.secdone span{font-size:12px;opacity:.75;margin-left:.6rem}
+.btn-reset{background:var(--surface,var(--card));color:inherit;border:1px solid var(--line);border-radius:999px;padding:.6rem 1.1rem;font:inherit;cursor:pointer;min-height:44px}.btn-reset:hover{border-color:var(--a,#38bdf8)}
+</style>
+<title>Units and Uncertainty Lab</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: sticky chapter nav, then one wide column of colour-coded sections, each with a live diagram or simulator. */
+:root{
+  --bg:#f3f5fb; --surface:#ffffff; --fg:#131a2c; --muted:#56627f; --line:#dbe1ef; --soft:#eaeef8;
+  --s:#2257de; --v:#0a8667; --a:#d4500a; --t:#7536dc; --g:#c4235b;
+  --f-head:'Space Grotesk',system-ui,sans-serif; --f-body:'Inter',system-ui,sans-serif; --f-mono:'JetBrains Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0c111f; --surface:#151c31; --fg:#e8ecf8; --muted:#9ba6c6; --line:#263050; --soft:#1c2540;
+  --s:#78a2ff; --v:#3ed6ab; --a:#ff9650; --t:#bb93ff; --g:#ff78a5; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c111f; --surface:#151c31; --fg:#e8ecf8; --muted:#9ba6c6; --line:#263050; --soft:#1c2540;
+  --s:#78a2ff; --v:#3ed6ab; --a:#ff9650; --t:#bb93ff; --g:#ff78a5; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--f-body);padding-block:0 4rem;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.wrap{max-width:980px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-head);line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,6vw,3.4rem);letter-spacing:-.02em}
+h2{font-size:clamp(1.5rem,4vw,2.1rem);letter-spacing:-.01em}
+h3{font-size:1.1rem}
+p{margin:.6rem 0;max-width:68ch}
+.k{color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent);padding:.02em .35em;border-radius:5px;font-weight:600;white-space:nowrap}
+.k.s{--c:var(--s)}.k.v{--c:var(--v)}.k.a{--c:var(--a)}.k.t{--c:var(--t)}.k.g{--c:var(--g)}
+.mono,.eq{font-family:var(--f-mono)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line);margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:.5rem max(16px,env(safe-area-inset-left,0px));}
+nav .row{max-width:980px;margin:0 auto;display:flex;gap:.4rem;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;color:var(--fg);text-decoration:none;font-size:.85rem;font-weight:500;padding:.35rem .8rem;border-radius:99px;background:var(--soft)}
+nav a:hover,nav a:focus-visible{outline:2px solid var(--s);outline-offset:1px}
+header.hero{padding-block:2.2rem 1rem}
+.eyebrow{font:500 .75rem var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.1rem}
+.legend span{font-size:.9rem}
+section{padding-block:2.6rem 0;scroll-margin-top:3.6rem}
+.sub{color:var(--muted)}
+.grid{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:1rem}
+.grid>*{min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem}
+.card.def{border-top:4px solid var(--c)}
+.card.def.s{--c:var(--s)}.card.def.v{--c:var(--v)}.card.def.a{--c:var(--a)}
+.card h3{color:var(--c)}
+.eq{display:block;background:var(--soft);border-radius:10px;padding:.6rem .8rem;margin:.5rem 0;font-size:.95rem;overflow-x:auto;white-space:nowrap}
+.tag{display:inline-block;font:500 .7rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;padding:.1rem .5rem;border-radius:99px;background:var(--soft);color:var(--muted)}
+figure{margin:1rem 0;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:.8rem}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:.85rem;color:var(--muted);margin-top:.4rem}
+svg text{fill:currentColor;font:11.5px var(--f-body)}
+.ctrl{display:grid;gap:.6rem 1.2rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin:.8rem 0}
+.ctrl label{display:flex;flex-direction:column;font-size:.85rem;font-weight:500;gap:.15rem}
+.ctrl output{font-family:var(--f-mono);color:var(--muted)}
+input[type=range]{width:100%;accent-color:var(--s)}
+.read{display:flex;flex-wrap:wrap;gap:.5rem}
+.read .k{font-family:var(--f-mono);font-size:.9rem}
+.btns{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}
+button{font:500 .9rem var(--f-body);color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.45rem .9rem;cursor:pointer}
+button:hover{border-color:var(--s)}button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--s);outline-offset:2px}
+button.on{background:var(--s);border-color:var(--s);color:var(--bg)}
+.pick{margin-top:.8rem;padding:.8rem 1rem;border-radius:12px;background:var(--soft);min-height:4.5rem}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 .75rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.scroll{overflow-x:auto}
+.flip{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--g);border-radius:12px;padding:.8rem 1rem;text-align:left;width:100%;font:inherit;cursor:pointer;display:block}
+.flip b{display:block;font-family:var(--f-head);color:var(--g)}
+.flip .fix{display:none;margin-top:.4rem;color:var(--fg)}
+.flip[aria-expanded=true] .fix{display:block}
+.flip[aria-expanded=true]{border-left-color:var(--v)}
+.flip[aria-expanded=true] b{color:var(--v)}
+.hint{font-size:.8rem;color:var(--muted)}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.7rem 1rem;margin-top:.7rem}
+summary{cursor:pointer;font-weight:600}
+details .ans{margin-top:.5rem;padding:.6rem .8rem;background:var(--soft);border-radius:10px}
+.check{display:flex;gap:.6rem;align-items:flex-start;padding:.45rem 0;border-bottom:1px solid var(--line)}
+.check input{margin-top:.3rem;width:1.1rem;height:1.1rem;accent-color:var(--v)}
+.bar{height:10px;background:var(--soft);border-radius:99px;overflow:hidden;margin:.5rem 0}
+.bar i{display:block;height:100%;width:0;background:var(--v);transition:width .3s}
+.cheat{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.cheat ul{margin:.3rem 0 0;padding-left:1.1rem}
+footer{margin-top:3rem;color:var(--muted);font-size:.85rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.mcq{border:1px solid color-mix(in srgb,currentColor 20%,transparent);border-radius:14px;padding:1rem;margin:.8rem 0;background:var(--soft)}
+.mcq .tag{font-size:.78rem;opacity:.85;display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.mcq .b{font-weight:700;padding:.05rem .5rem;border-radius:999px;border:1px solid currentColor}
+.mcq .b.o{color:var(--v)}.mcq .b.m{color:var(--a)}
+.mcq .opts{display:grid;gap:.45rem;margin-top:.7rem}
+.mcq button.o{text-align:left;font:inherit;color:inherit;background:transparent;border:1.5px solid color-mix(in srgb,currentColor 25%,transparent);border-radius:10px;padding:.55rem .7rem;cursor:pointer;min-width:0;overflow-wrap:anywhere}
+.mcq button.o.right{border-color:var(--v);background:color-mix(in srgb,var(--v) 18%,transparent)}
+.mcq button.o.wrong{border-color:var(--a);background:color-mix(in srgb,var(--a) 18%,transparent)}
+.mcq .why{margin-top:.7rem;display:none}.mcq.done .why{display:block}
+</style>
+<style>
+.k.kg{--c:var(--g)}.k.m{--c:var(--s)}.k.sec{--c:var(--t)}.k.amp{--c:var(--a)}.k.kel{--c:var(--v)}
+.k sup{font-size:.7em}
+.bad{color:var(--g)}.good{color:var(--v)}
+.verdict{font-weight:600;padding:.5rem .8rem;border-radius:10px;margin-top:.6rem}
+.verdict.ok{background:color-mix(in srgb,var(--v) 16%,transparent);color:var(--v)}
+.verdict.no{background:color-mix(in srgb,var(--g) 16%,transparent);color:var(--g)}
+.terms{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.6rem 0}
+.term{background:var(--soft);border-radius:10px;padding:.4rem .7rem}
+.term small{display:block;color:var(--muted);font:500 .75rem var(--f-mono)}
+select,input[type=number]{font:inherit;background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:.35rem .5rem;max-width:100%}
+.reveal{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.7rem 1rem;text-align:left;font:inherit;cursor:pointer;width:100%}
+.reveal .a{display:none;font-weight:600;color:var(--v);margin-top:.2rem}
+.reveal[aria-expanded=true] .a{display:block}
+.targets{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))}
+.targets figure{margin:0;text-align:center}
+</style>
+<div class="wrap">
+<a class="skip" href="#intro">Skip to the notes</a><header class="hero">
+  <div class="eyebrow">Cambridge AS Level Physics 9702 · Topic 1</div>
+  <h1>Units and Uncertainty Lab</h1>
+  <p class="sub">Physical quantities, SI units, errors and uncertainties, scalars and vectors. Each base unit keeps its own colour, so you can see what a derived unit is made of. Everything below responds when you touch it.</p>
+  <div class="legend">
+    <span class="k kg">kg mass</span><span class="k m">m length</span><span class="k sec">s time</span><span class="k amp">A current</span><span class="k kel">K temperature</span>
+  </div>
+</header>
+<nav aria-label="Chapter sections"><div class="row">
+  <a href="#map">Syllabus</a><a href="#si">SI units</a><a href="#homog">Homogeneity</a><a href="#prefix">Prefixes</a><a href="#est">Estimates</a><a href="#err">Errors</a><a href="#unc">Uncertainty lab</a><a href="#vec">Vectors</a><a href="#worked">Worked</a><a href="#cover">Coverage</a><a href="#pastq">Past papers</a><a href="#sq">Paper 2</a><a href="#traps">Traps</a><a href="#practice">Practice</a><a href="#cheat">Cheat sheet</a>
+</div></nav>
+
+<section id="intro"><h2>Before you start</h2><div class="intro"><p><b>Why it matters.</b> Everything in physics is measured, so this chapter comes first. Units and uncertainty decide whether an answer earns the mark.</p><p><b>You should already know.</b> Basic algebra, powers of ten and Pythagoras. Nothing from the other chapters.</p><p><b>How to use this page.</b> Read the section, try its lab, then mark it as read. Your marks are saved in this browser and counted on the hub.</p></div></section>
+
+<section id="map">
+  <h2>Syllabus checklist</h2>
+  <p class="sub">Eleven skills across four sub-topics. Tick each when you can do it from memory. Saved in this browser.</p>
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div><div class="hint" id="barText"></div>
+  <div class="card" id="los"></div>
+  <div class="scroll card" style="margin-top:.9rem"><table>
+    <tr><th>Paper</th><th>Where Topic 1 appears</th></tr>
+    <tr><td>Paper 1 (MCQ)</td><td>Base units of a derived quantity, homogeneity, scalar or vector, uncertainty of a calculated value.</td></tr>
+    <tr><td>Paper 2 (structured)</td><td>Estimates, conversions, uncertainty calculations, vector addition.</td></tr>
+    <tr><td>Paper 3 (practical)</td><td>Uncertainties, error bars, best and worst fit lines, significant figures.</td></tr>
+  </table></div>
+  <p class="hint">Check the exact wording and paper details in your own copy of the syllabus.</p>
+</section>
+
+<section id="si">
+  <h2>SI units</h2>
+  <p>A physical quantity is a <b>number × unit</b>. Five base units cover AS Level (mole joins at A Level). The kilogram, not the gram, is the base unit of mass.</p>
+  <div class="grid">
+    <div class="card"><h3>Mass</h3><p><span class="k kg">kilogram, kg</span></p></div>
+    <div class="card"><h3>Length</h3><p><span class="k m">metre, m</span></p></div>
+    <div class="card"><h3>Time</h3><p><span class="k sec">second, s</span></p></div>
+    <div class="card"><h3>Current</h3><p><span class="k amp">ampere, A</span></p></div>
+    <div class="card"><h3>Temperature</h3><p><span class="k kel">kelvin, K</span></p></div>
+  </div>
+  <h3 style="margin-top:1.6rem">Derived-unit builder</h3>
+  <p class="sub">Pick a quantity. The defining equation turns into base units, colour by colour.</p>
+  <div class="btns" id="dbtn"></div>
+  <div class="pick" id="dout" aria-live="polite"></div>
+</section>
+
+<section id="homog">
+  <h2>Homogeneity checker</h2>
+  <p>An equation is homogeneous when every term has the same base units. Pick an equation and see each term broken into colours.</p>
+  <div class="btns" id="hbtn"></div>
+  <div class="terms" id="hout" aria-live="polite"></div>
+  <div class="card"><b>Limits:</b> numbers like ½, 2 and π have no unit, so homogeneity cannot check them. A homogeneous equation can still be wrong. A non-homogeneous one is always wrong.</div>
+</section>
+
+<section id="prefix">
+  <h2>Prefix converter</h2>
+  <div class="scroll card"><table>
+    <tr><th>p</th><th>n</th><th>μ</th><th>m</th><th>c</th><th>d</th><th>k</th><th>M</th><th>G</th><th>T</th></tr>
+    <tr class="mono"><td>10⁻¹²</td><td>10⁻⁹</td><td>10⁻⁶</td><td>10⁻³</td><td>10⁻²</td><td>10⁻¹</td><td>10³</td><td>10⁶</td><td>10⁹</td><td>10¹²</td></tr>
+  </table></div>
+  <div class="ctrl" style="margin-top:1rem">
+    <label>Value<input type="number" id="pv" value="2.7" step="any"></label>
+    <label>From prefix<select id="pf"></select></label>
+    <label>To prefix<select id="pt"></select></label>
+    <label>Unit is raised to the power<select id="pp"><option value="1">1 (m, g)</option><option value="2">2 (m², cm²)</option><option value="3" selected>3 (m³, cm³)</option></select></label>
+  </div>
+  <div class="pick" id="pout" aria-live="polite"></div>
+  <p class="hint">Try 1 cm² to m², then 2.7 g cm⁻³ to kg m⁻³ (convert g to kg and cm³ to m³ separately).</p>
+</section>
+
+<section id="est">
+  <h2>Estimate it</h2>
+  <p class="sub">Tap a card to check yourself. Values are typical and approximate. Aim for the right power of ten.</p>
+  <div class="grid" id="estg"></div>
+</section>
+
+<section id="err">
+  <h2>Errors: random and systematic</h2>
+  <figure>
+    <div class="targets" id="targets"></div>
+    <figcaption>Precision is the spread of the dots. Accuracy is how close their average is to the centre.</figcaption>
+  </figure>
+  <div class="grid">
+    <div class="card"><h3 style="color:var(--t)">Random error</h3><p>Scatter either side of the true value. Affects <b>precision</b>.</p><p class="hint">Reaction time, noisy meters. Fix by repeating and averaging.</p></div>
+    <div class="card"><h3 style="color:var(--a)">Systematic error</h3><p>Every reading shifted the same way. Affects <b>accuracy</b>.</p><p class="hint">Zero error, parallax, bad calibration. Fix by correcting the zero or calibrating.</p></div>
+    <div class="card"><h3>Zero error</h3><p>Closed micrometer reads +0.02 mm? Subtract 0.02 mm from every reading, keeping the sign.</p></div>
+  </div>
+</section>
+
+<section id="unc">
+  <h2>Uncertainty lab</h2>
+  <div class="grid">
+    <div class="card"><span class="eq">add / subtract → add <b>absolute</b></span></div>
+    <div class="card"><span class="eq">× or ÷ → add <b>percentage</b></span></div>
+    <div class="card"><span class="eq">power n → n × <b>percentage</b></span></div>
+  </div>
+  <div class="ctrl">
+    <label><span class="k s">x</span> <output id="ox"></output><input type="range" id="x" min="5" max="100" step="0.5" value="30"></label>
+    <label>± Δx <output id="odx"></output><input type="range" id="dx" min="0.1" max="5" step="0.1" value="0.5"></label>
+    <label><span class="k t">y</span> <output id="oy"></output><input type="range" id="y" min="2" max="60" step="0.5" value="12"></label>
+    <label>± Δy <output id="ody"></output><input type="range" id="dy" min="0.1" max="3" step="0.1" value="0.4"></label>
+  </div>
+  <div class="btns" id="obtn"></div>
+  <div class="pick" id="uout" aria-live="polite"></div>
+  <figure><svg id="usvg" viewBox="0 0 520 110" role="img" aria-label="Stacked bar showing how the two uncertainties add"></svg><figcaption id="ucap"></figcaption></figure>
+  <div class="grid">
+    <div class="card"><h3>Repeat readings</h3><p>20.1 s, 20.4 s, 20.2 s. Mean 20.2 s. Uncertainty = half the range = 0.15 s. Write <b>20.2 ± 0.2 s</b>.</p></div>
+    <div class="card"><h3>Time many swings</h3><p>20 oscillations take 32.4 ± 0.2 s, so T = 1.62 ± 0.01 s. Dividing by 20 cuts the absolute uncertainty, and the percentage stays about 0.6%.</p></div>
+    <div class="card"><h3>Write it properly</h3><p>Uncertainty to 1 s.f. (2 if it starts with 1). Value to the same decimal places: <b>9.7 ± 0.2</b>, not 9.748 ± 0.2.</p></div>
+  </div>
+  <div class="card" style="margin-top:.9rem"><h3>Pendulum example</h3><p>g = 4π²l / T² with l = 0.800 ± 0.002 m (0.25%) and T = 1.80 ± 0.02 s (1.1%). % in g = 0.25 + 2 × 1.1 = 2.5%. g = 9.75 m s⁻², so <b>g = 9.7 ± 0.2 m s⁻²</b>.</p></div>
+  <div class="card" style="margin-top:.9rem"><h3>Graphs</h3><p>Draw error bars, then a best-fit line and a worst-fit line (steepest or shallowest through all the bars). Uncertainty in gradient = |best − worst|. Use a large gradient triangle.</p></div>
+</section>
+
+<section id="vec">
+  <h2>Scalars and vectors</h2>
+  <div class="grid">
+    <div class="card"><h3>Scalar: size only</h3><p>distance, speed, mass, time, energy, power, temperature, density, charge</p></div>
+    <div class="card"><h3 style="color:var(--s)">Vector: size and direction</h3><p>displacement, velocity, acceleration, force, weight, momentum, field strength</p></div>
+  </div>
+  <h3 style="margin-top:1.4rem">Add two vectors</h3>
+  <p class="sub">Tail to head. The resultant (green) runs from the start of the first to the end of the second.</p>
+  <div class="ctrl">
+    <label><span class="k s">A</span> size <output id="oA"></output><input type="range" id="A" min="1" max="20" step="0.5" value="8"></label>
+    <label>A angle <output id="oAa"></output><input type="range" id="Aa" min="0" max="360" step="1" value="0"></label>
+    <label><span class="k a">B</span> size <output id="oB"></output><input type="range" id="B" min="1" max="20" step="0.5" value="6"></label>
+    <label>B angle <output id="oBa"></output><input type="range" id="Ba" min="0" max="360" step="1" value="90"></label>
+  </div>
+  <div class="read" id="vread"></div>
+  <figure><svg id="vsvg" viewBox="0 0 520 300" role="img" aria-label="Vector addition triangle for the chosen vectors"></svg>
+  <figcaption>Angles are measured anticlockwise from the +x direction. With A = 8 at 0° and B = 6 at 90°, R = 10 at 37° (the 6-8-10 triangle).</figcaption></figure>
+
+  <h3 style="margin-top:1.4rem">Resolve a vector</h3>
+  <div class="ctrl">
+    <label>V <output id="oV"></output><input type="range" id="V" min="1" max="20" step="0.5" value="10"></label>
+    <label>θ to horizontal <output id="oT"></output><input type="range" id="T" min="0" max="90" step="1" value="30"></label>
+  </div>
+  <div class="read" id="rread"></div>
+  <figure><svg id="rsvg" viewBox="0 0 520 240" role="img" aria-label="A vector resolved into horizontal and vertical components"></svg>
+  <figcaption>The component next to the angle uses cos. The component opposite it uses sin.</figcaption></figure>
+  <div class="card"><b>Worked:</b> a 50 N weight on a 25° slope has 50 sin25° = 21 N down the slope and 50 cos25° = 45 N into it. A ball hitting a wall at 8 m s⁻¹ and returning at 8 m s⁻¹ has Δv = 16 m s⁻¹, because velocity is a vector.</div>
+</section>
+
+<section id="worked"><h2>Worked examples</h2><p class="sub">Five examples from basic to exam style. Each one gives the approach, the working, why the method works and the mistake to avoid. Try it first, then open it.</p><details class="wx"><summary><b>Example 1</b> <span class="tag">Conceptual</span> Show that ρgh has the units of pressure</summary><div class="wxb"><p><b>Question.</b> Show that the quantity ρgh has the same base units as pressure.</p><p><b>Given.</b> ρ in kg m⁻³, g in m s⁻², h in m.</p><p><b>Approach.</b> Write each quantity in base units, multiply, then compare with pressure = force ÷ area.</p><ol><li>ρgh = (kg m⁻³)(m s⁻²)(m) = kg m⁻³⁺¹⁺¹ s⁻² = kg m⁻¹ s⁻².</li><li>Pressure = F/A = (kg m s⁻²)/m² = kg m⁻¹ s⁻².</li><li>The two base units are identical.</li></ol><p><b>Why it works.</b> An equation is homogeneous only if every term has the same base units. This is a check, not a proof of the equation.</p><p class="wans"><b>Answer.</b> Both are <b>kg m⁻¹ s⁻²</b>, so ρgh is a pressure.</p><p><b>Common mistake.</b> Forgetting that N is itself kg m s⁻² and stopping at N m⁻².</p></div></details><details class="wx"><summary><b>Example 2</b> <span class="tag">Basic</span> Convert a density from g cm⁻³</summary><div class="wxb"><p><b>Question.</b> A metal has density 2.5 g cm⁻³. Give it in kg m⁻³.</p><p><b>Given.</b> 1 g = 10⁻³ kg and 1 cm³ = (10⁻²)³ m³ = 10⁻⁶ m³.</p><p><b>Approach.</b> Convert the numerator and the denominator separately.</p><ol><li>Mass: 2.5 g = 2.5 × 10⁻³ kg.</li><li>Volume: 1 cm³ = 1 × 10⁻⁶ m³.</li><li>Density = 2.5 × 10⁻³ / 10⁻⁶ = 2.5 × 10³ kg m⁻³.</li></ol><p><b>Why it works.</b> A cubed unit needs the prefix factor cubed.</p><p class="wans"><b>Answer.</b> <b>2.5 × 10³ kg m⁻³</b> (2500 kg m⁻³).</p><p><b>Common mistake.</b> Using 10⁻² for the volume, which gives 0.25 kg m⁻³.</p></div></details><details class="wx"><summary><b>Example 3</b> <span class="tag">Intermediate</span> Vector sum across a river</summary><div class="wxb"><p><b>Question.</b> A boat heads east at 4.0 m s⁻¹ relative to the water. The river flows north at 3.0 m s⁻¹. Find the velocity of the boat relative to the ground.</p><p><b>Given.</b> Two perpendicular velocities, 4.0 and 3.0 m s⁻¹.</p><p><b>Approach.</b> Add the vectors head to tail and use Pythagoras for the size and tan for the angle.</p><ol><li>Magnitude: v = √(4.0² + 3.0²) = 5.0 m s⁻¹.</li><li>Angle: tan θ = 3.0/4.0, so θ = 37° north of east.</li></ol><p><b>Why it works.</b> Perpendicular vectors do not affect each other, so the resultant is the hypotenuse.</p><p class="wans"><b>Answer.</b> <b>5.0 m s⁻¹ at 37° north of east</b>.</p><p><b>Common mistake.</b> Adding the speeds to get 7.0 m s⁻¹.</p></div></details><details class="wx"><summary><b>Example 4</b> <span class="tag">Challenging</span> Uncertainty in a density</summary><div class="wxb"><p><b>Question.</b> A cube has side 2.00 ± 0.02 cm and mass 21.6 ± 0.1 g. Find its density with its uncertainty.</p><p><b>Given.</b> Side 1.0% uncertain; mass 0.46% uncertain.</p><p><b>Approach.</b> Find the percentage uncertainties. Volume ∝ side³, so multiply the side percentage by 3. Add percentages for a quotient.</p><ol><li>ρ = 21.6 / 2.00³ = 21.6 / 8.00 = 2.70 g cm⁻³.</li><li>% side = 0.02/2.00 × 100 = 1.0%, so volume = 3.0%.</li><li>% mass = 0.1/21.6 × 100 = 0.46%.</li><li>Total = 3.0 + 0.46 = 3.5%.</li><li>Δρ = 3.5% × 2.70 = 0.09 g cm⁻³.</li></ol><p><b>Why it works.</b> Worst-case uncertainties for products and quotients add as percentages, and powers multiply the percentage.</p><p class="wans"><b>Answer.</b> <b>ρ = 2.70 ± 0.09 g cm⁻³</b> (3.5%).</p><p><b>Common mistake.</b> Cubing the absolute uncertainty instead of the percentage, or leaving it as 0.0934.</p></div></details><details class="wx"><summary><b>Example 5</b> <span class="tag">Exam style</span> Finding g with a pendulum</summary><div class="wxb"><p><b>Question.</b> Twenty oscillations of a pendulum take 36.4 ± 0.2 s. The length is 0.800 ± 0.002 m. Use g = 4π²L/T² to find g and its uncertainty.</p><p><b>Given.</b> Time for 20 swings 36.4 ± 0.2 s; L = 0.800 ± 0.002 m.</p><p><b>Approach.</b> Find T first. Then add the percentage uncertainty of L to twice that of T.</p><ol><li>T = 36.4 / 20 = 1.82 s, ΔT = 0.2 / 20 = 0.01 s, so % T = 0.55%.</li><li>g = 4π² × 0.800 / 1.82² = 9.53 m s⁻².</li><li>% L = 0.002 / 0.800 = 0.25%.</li><li>% g = 0.25 + 2 × 0.55 = 1.35%, so Δg = 0.13 m s⁻².</li></ol><p><b>Why it works.</b> Timing many swings divides the uncertainty by 20. T is squared, so its percentage doubles.</p><p class="wans"><b>Answer.</b> <b>g = 9.5 ± 0.1 m s⁻²</b>. The accepted value 9.81 lies outside this range, which points to a systematic error such as timing from the wrong point in the swing.</p><p><b>Common mistake.</b> Using the uncertainty in 20 swings as the uncertainty in one period.</p></div></details></section>
+
+<section id="cover">
+  <h2>Syllabus coverage and must-know statements</h2>
+  <p class="sub">Topic 1 has four parts. Each row says where this page covers the skill. The cards below fill wording the exam likes to ask for.</p>
+  <div class="scroll card"><table><tr><th>Syllabus part</th><th>Skill</th><th>Covered in</th></tr><tr><td>1.1 Physical quantities</td><td>Magnitude and unit, estimates</td><td><a href="#si">SI units</a></td></tr><tr><td>1.2 SI units</td><td>Base units, derived units, homogeneity, prefixes</td><td><a href="#homog">Homogeneity</a></td></tr><tr><td>1.3 Errors and uncertainties</td><td>Random, systematic, precision, accuracy, uncertainty rules</td><td><a href="#unc">Uncertainty lab</a></td></tr><tr><td>1.4 Scalars and vectors</td><td>Add, subtract, resolve coplanar vectors</td><td><a href="#vec">Vectors</a></td></tr></table></div>
+  <div class="cheat" style="margin-top:.9rem"><div class="card"><span class="tag">SI base quantities</span><p style="margin:.4rem 0 0">Five base quantities at AS: mass kg, length m, time s, current A, temperature K. Amount of substance (mol) and luminous intensity (cd) are other SI base units but are not needed at AS.</p></div><div class="card"><span class="tag">Physical quantity</span><p style="margin:.4rem 0 0">A physical quantity has a numerical magnitude and a unit. Quote both: 12 alone is not an answer.</p></div><div class="card"><span class="tag">Adding vectors</span><p style="margin:.4rem 0 0">Use the triangle method (head to tail) or the parallelogram method (tails together). The resultant runs from the first tail to the last head.</p></div><div class="card"><span class="tag">Uncertainty</span><p style="margin:.4rem 0 0">Fractional uncertainty = absolute ÷ value. Percentage = fractional × 100. Add percentage uncertainties when multiplying or dividing; a power n multiplies it by n.</p></div></div>
+  <p class="hint">Mapping checked against the official Cambridge 9702 (2025 to 2027) learning outcomes, paraphrased. Always confirm the exact wording in your own copy.</p>
+</section>
+
+<section id="pastq">
+  <h2>Past-paper multiple choice</h2>
+  <p class="sub">12 Paper 1 style questions on this chapter, adapted from topical sets of real Cambridge 9702 questions. Tap an answer to see why. Every answer here is <span class="k a">my working</span>: I calculated it and could not open an official key, so check it against your own mark scheme. Questions that needed a diagram are left out.</p>
+  <div class="ctrl"><label>Show <select id="ppf"><option value="all">All 12</option><option value="Errors">Errors</option><option value="Estimates">Estimates</option><option value="Uncertainty">Uncertainty</option><option value="Units">Units</option><option value="Vectors">Vectors</option></select></label></div>
+  <div class="read" id="ppscore"></div>
+  <div id="ppq"></div>
+  <button class="btn-reset" id="ppreset" type="button">Reset answers</button>
+</section>
+
+<section id="sq"><h2>Structured questions (Paper 2)</h2><p class="sub">Real 9702/22 questions with the official mark scheme. Wording is paraphrased and a few diagram-based parts are left out or described in words. Try each part on paper first, then open the answer. Marks are shown on each part.</p><h3 style="margin-top:1.4rem">Q1. Drag in a liquid: units (4 marks)</h3><p class="sub"><span class="k v">official mark scheme</span> Oct/Nov 2024, 9702/22 (variant 2), Q1. A sphere of radius r falls at constant speed v through a liquid. The drag force is D = 6πrηv, where η is a property of the liquid.</p><details><summary>(a) Define a vector quantity. <span class="k s">1 mark</span></summary><div class="ans">A quantity with <b>magnitude and direction</b>.</div></details><details><summary>(b)(i) Find the SI base units of η. <span class="k s">3 marks</span></summary><div class="ans">Rearrange: η = D / (6πrv). Ignore the 6π (no units). D = N = kg m s⁻². Then r v = m × m s⁻¹ = m² s⁻¹. So η = kg m s⁻² / m² s⁻¹ = <b>kg m⁻¹ s⁻¹</b>. The marks are for D in base units, for r and v, and for the final result.</div></details><h3 style="margin-top:1.4rem">Q2. Scalar or vector? (2 marks)</h3><p class="sub"><span class="k v">official mark scheme</span> May/June 2025, 9702/22 (variant 2), Q1(a). Five quantities are listed: acceleration, displacement, gravitational potential energy, speed, temperature. Decide which are vectors.</p><details><summary>Tick scalar or vector for each. <span class="k s">2 marks</span></summary><div class="ans"><b>Vectors:</b> acceleration, displacement. <b>Scalars:</b> speed, temperature, gravitational potential energy. Energy has no direction, even though it depends on height.</div></details></section>
+
+<section id="traps">
+  <h2>Examiner traps</h2>
+  <p class="sub">Tap a card to flip it from the mistake to the fix.</p>
+  <div class="grid" id="traps_g"></div>
+</section>
+
+<section id="practice">
+  <h2>Practice questions</h2>
+  <p class="sub">Original questions. Write your answer first, then open it.</p>
+  <div id="qs"></div>
+</section>
+
+<section id="cheat">
+  <h2>One-page cheat sheet</h2>
+  <div class="cheat">
+    <div class="card"><h3>Base units</h3><p><span class="k kg">kg</span> <span class="k m">m</span> <span class="k sec">s</span> <span class="k amp">A</span> <span class="k kel">K</span></p></div>
+    <div class="card"><h3>Derived</h3><ul class="mono" style="font-size:.85rem;list-style:none;padding:0"><li>N = kg m s⁻²</li><li>Pa = kg m⁻¹ s⁻²</li><li>J = kg m² s⁻²</li><li>W = kg m² s⁻³</li><li>C = A s</li><li>V = kg m² s⁻³ A⁻¹</li><li>Ω = kg m² s⁻³ A⁻²</li></ul></div>
+    <div class="card"><h3>Prefixes</h3><p class="mono" style="font-size:.85rem">p −12, n −9, μ −6, m −3, c −2, d −1, k 3, M 6, G 9, T 12</p></div>
+    <div class="card"><h3>Uncertainty</h3><ul><li>± → add absolute</li><li>× ÷ → add %</li><li>power n → n × %</li><li>repeats → half range</li></ul></div>
+    <div class="card"><h3>Errors</h3><ul><li>random → precision</li><li>systematic → accuracy</li><li>zero error → subtract it</li></ul></div>
+    <div class="card"><h3>Vectors</h3><ul><li>V cosθ, V sinθ</li><li>R = √(A²+B²)</li><li>tanφ = B/A</li><li>Δv = final − initial</li></ul></div>
+  </div>
+</section>
+<footer>Built from the Cambridge 9702 AS Level syllabus (Topic 1), Physics &amp; Maths Tutor notes and examiner-report summaries. All worked numbers were checked by calculation. The full written notes are in your Docs copy.</footer>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const SUP=n=>String(n).replace('-','−');
+/* units: vectors over [kg,m,s,A] */
+const UN=[['kg','kg'],['m','m'],['sec','s'],['amp','A']];
+function units(v){const out=UN.map(([c,l],i)=>v[i]?`<span class="k ${c}">${l}${v[i]!==1?`<sup>${SUP(v[i])}</sup>`:''}</span>`:'').filter(Boolean);return out.length?out.join(' '):'<span class="k">no unit</span>';}
+const Q={v:[0,1,-1,0],u:[0,1,-1,0],a:[0,1,-2,0],g:[0,1,-2,0],s:[0,1,0,0],h:[0,1,0,0],l:[0,1,0,0],r:[0,1,0,0],t:[0,0,1,0],m:[1,0,0,0],'ρ':[1,-3,0,0],p:[1,-1,-2,0],F:[1,1,-2,0],E:[1,2,-2,0]};
+const termV=t=>t.reduce((acc,[s,p])=>acc.map((x,i)=>x+Q[s][i]*p),[0,0,0,0]);
+/* derived builder */
+const DER=[['Force','F = ma',[1,1,-2,0],'newton, N'],['Pressure','p = F / A',[1,-1,-2,0],'pascal, Pa'],['Energy','E = F s',[1,2,-2,0],'joule, J'],['Power','P = E / t',[1,2,-3,0],'watt, W'],['Charge','Q = I t',[0,0,1,1],'coulomb, C'],['p.d.','V = P / I',[1,2,-3,-1],'volt, V'],['Resistance','R = V / I',[1,2,-3,-2],'ohm, Ω'],['Density','ρ = m / V',[1,-3,0,0],''],['Momentum','p = m v',[1,1,-1,0],'']];
+$('dbtn').innerHTML=DER.map((d,i)=>`<button data-i="${i}">${d[0]}</button>`).join('');
+function showDer(i){const d=DER[i];[...$('dbtn').children].forEach((b,j)=>b.classList.toggle('on',i===j));
+  $('dout').innerHTML=`<div class="eq" style="display:inline-block">${d[1]}</div><p style="margin:.4rem 0 0">${d[0]} = ${units(d[2])} ${d[3]?`<span class="hint">&nbsp;(${d[3]})</span>`:''}</p>`;}
+$('dbtn').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showDer(+b.dataset.i)});showDer(0);
+/* homogeneity */
+const HQ=[
+ {n:'v² = u² + 2as',ok:true,terms:[[['v',2]],[['u',2]],[['a',1],['s',1]]],lab:['v²','u²','2as']},
+ {n:'s = ut + ½at²',ok:true,terms:[[['s',1]],[['u',1],['t',1]],[['a',1],['t',2]]],lab:['s','ut','½at²']},
+ {n:'v = u + at²',ok:false,terms:[[['v',1]],[['u',1]],[['a',1],['t',2]]],lab:['v','u','at²']},
+ {n:'p = ρgh',ok:true,terms:[[['p',1]],[['ρ',1],['g',1],['h',1]]],lab:['p','ρgh']},
+ {n:'E = mv',ok:false,terms:[[['E',1]],[['m',1],['v',1]]],lab:['E','mv']},
+ {n:'F = mv² / r',ok:true,terms:[[['F',1]],[['m',1],['v',2],['r',-1]]],lab:['F','mv²/r']},
+ {n:'E = ½mv² + mgh',ok:true,terms:[[['E',1]],[['m',1],['v',2]],[['m',1],['g',1],['h',1]]],lab:['E','½mv²','mgh']}];
+$('hbtn').innerHTML=HQ.map((q,i)=>`<button data-i="${i}">${q.n}</button>`).join('');
+function showH(i){const q=HQ[i];[...$('hbtn').children].forEach((b,j)=>b.classList.toggle('on',i===j));
+  const vs=q.terms.map(termV);const same=vs.every(v=>v.join()===vs[0].join());
+  $('hout').innerHTML=q.terms.map((t,j)=>`<div class="term"><small>${q.lab[j]}</small>${units(vs[j])}</div>`).join('<span class="mono">↔</span>')+
+   `<div class="verdict ${same?'ok':'no'}" style="flex-basis:100%">${same?'Every term has the same base units: homogeneous.':'The terms have different base units: not homogeneous, so the equation is wrong.'}</div>`;}
+$('hbtn').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showH(+b.dataset.i)});showH(0);
+/* prefixes */
+const PF=[['pico (p)',-12],['nano (n)',-9],['micro (μ)',-6],['milli (m)',-3],['centi (c)',-2],['deci (d)',-1],['none',0],['kilo (k)',3],['mega (M)',6],['giga (G)',9],['tera (T)',12]];
+const opt=sel=>PF.map(([n,e])=>`<option value="${e}"${e===sel?' selected':''}>${n}</option>`).join('');
+$('pf').innerHTML=opt(-2);$('pt').innerHTML=opt(0);
+function conv(){const v=+$('pv').value,f=+$('pf').value,t=+$('pt').value,p=+$('pp').value;
+  const r=v*Math.pow(10,(f-t)*p);const clean=x=>Number(x.toPrecision(8)).toString();
+  const sym=e=>({'-12':'p','-9':'n','-6':'μ','-3':'m','-2':'c','-1':'d','0':'','3':'k','6':'M','9':'G','12':'T'})[e];
+  $('pout').innerHTML=`<div class="eq" style="display:inline-block">${clean(v)} ${sym(f)}unit${p>1?SUP2(p):''} = ${clean(r)} ${sym(t)}unit${p>1?SUP2(p):''}</div><p class="hint" style="margin:.4rem 0 0">Factor: 10<sup>${SUP((f-t)*p)}</sup>. Prefix power × unit power = ${f-t} × ${p}.</p>`;}
+const SUP2=p=>p===2?'²':'³';
+['pv','pf','pt','pp'].forEach(i=>$(i).addEventListener('input',conv));conv();
+/* estimates */
+const EST=[['Mass of an adult','70 kg'],['Mass of an apple','0.1 kg (weight about 1 N)'],['Height of a door','2 m'],['Walking speed','1.5 m s⁻¹'],['Car on a motorway','30 m s⁻¹'],['Speed of sound in air','340 m s⁻¹'],['Human reaction time','0.2 s'],['Density of water','1000 kg m⁻³'],['Density of air','1.2 kg m⁻³'],['Atmospheric pressure','1 × 10⁵ Pa'],['AA cell e.m.f.','1.5 V'],['Kettle power','2 kW'],['Wavelength of visible light','400–700 nm'],['Diameter of an atom','10⁻¹⁰ m'],['Diameter of a nucleus','10⁻¹⁵ m']];
+$('estg').innerHTML=EST.map(e=>`<button class="reveal" aria-expanded="false">${e[0]}<span class="a">${e[1]}</span><span class="hint">tap to reveal</span></button>`).join('');
+$('estg').addEventListener('click',e=>{const b=e.target.closest('.reveal');if(b)b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true');});
+/* targets */
+const TG=[['Precise and accurate',[[2,-3],[-3,2],[3,3],[-2,-2],[0,4],[4,-1]]],['Precise, not accurate',[[30,-22],[34,-26],[28,-27],[33,-20],[36,-24],[31,-29]]],['Accurate, not precise',[[28,10],[-26,-14],[10,-30],[-12,28],[30,-8],[-28,12]]],['Neither',[[38,-12],[10,-34],[40,24],[22,-2],[-4,-30],[44,-30]]]];
+$('targets').innerHTML=TG.map(([n,d])=>`<figure><svg viewBox="0 0 120 120" role="img" aria-label="${n}"><circle cx="60" cy="60" r="54" fill="none" stroke="currentColor" stroke-opacity=".3"/><circle cx="60" cy="60" r="36" fill="none" stroke="currentColor" stroke-opacity=".3"/><circle cx="60" cy="60" r="18" fill="none" stroke="currentColor" stroke-opacity=".3"/><circle cx="60" cy="60" r="3" fill="var(--v)"/>${d.map(p=>`<circle cx="${60+p[0]}" cy="${60+p[1]}" r="4.5" fill="var(--a)"/>`).join('')}</svg><figcaption>${n}</figcaption></figure>`).join('');
+/* uncertainty lab */
+let op='add';
+const OPS=[['add','x + y'],['sub','x − y'],['mul','x × y'],['div','x ÷ y'],['pow','x²']];
+$('obtn').innerHTML=OPS.map(([k,l])=>`<button data-k="${k}"${k===op?' class="on"':''}>${l}</button>`).join('');
+$('obtn').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;op=b.dataset.k;[...$('obtn').children].forEach(x=>x.classList.toggle('on',x===b));unc();});
+function fmtRes(r,dr){if(!(dr>0))return[r.toFixed(2),'0'];const e=Math.floor(Math.log10(dr)),f=Math.floor(dr/Math.pow(10,e)),dig=f===1?e-1:e;
+  const q=Math.pow(10,dig),dr2=Math.round(dr/q)*q,r2=Math.round(r/q)*q,dec=Math.max(0,-dig);return[r2.toFixed(dec),dr2.toFixed(dec)];}
+function unc(){const x=+$('x').value,dx=+$('dx').value,y=+$('y').value,dy=+$('dy').value;
+  $('ox').textContent=x;$('odx').textContent='± '+dx;$('oy').textContent=y;$('ody').textContent='± '+dy;
+  const px=dx/x*100,py=dy/y*100;let r,dr,steps,A,B,la,lb,unit;
+  if(op==='add'||op==='sub'){r=op==='add'?x+y:x-y;dr=dx+dy;steps=`Add the <b>absolute</b> uncertainties: ${dx} + ${dy} = ${(dx+dy).toFixed(1)}`;A=dx;B=dy;la='Δx';lb='Δy';}
+  else if(op==='mul'||op==='div'){r=op==='mul'?x*y:x/y;const pr=px+py;dr=r*pr/100;steps=`Add the <b>percentages</b>: ${px.toFixed(1)}% + ${py.toFixed(1)}% = ${pr.toFixed(1)}%, and ${pr.toFixed(1)}% of ${r.toPrecision(4)} = ${dr.toPrecision(2)}`;A=px;B=py;la='%x';lb='%y';}
+  else{r=x*x;const pr=2*px;dr=r*pr/100;steps=`Multiply the <b>percentage</b> by the power: 2 × ${px.toFixed(1)}% = ${pr.toFixed(1)}%, and ${pr.toFixed(1)}% of ${r.toPrecision(4)} = ${dr.toPrecision(2)}`;A=px;B=px;la='%x';lb='%x again';}
+  const [rv,dv]=fmtRes(r,dr);
+  $('uout').innerHTML=`<div class="read"><span class="k s">x = ${x} ± ${dx} (${px.toFixed(1)}%)</span><span class="k t">y = ${y} ± ${dy} (${py.toFixed(1)}%)</span></div><p style="margin:.5rem 0 0">${steps}</p><p style="margin:.3rem 0 0;font-size:1.1rem"><b>Result: ${rv} ± ${dv}</b></p>`;
+  const tot=A+B,sc=460/tot;
+  $('usvg').innerHTML=`<rect x="30" y="30" width="${A*sc}" height="30" fill="var(--s)" fill-opacity=".75"/><rect x="${30+A*sc}" y="30" width="${B*sc}" height="30" fill="var(--t)" fill-opacity=".75"/>
+   <text x="${30+A*sc/2}" y="50" text-anchor="middle" style="fill:#fff;font-weight:600">${la} ${A.toFixed(1)}</text><text x="${30+A*sc+B*sc/2}" y="50" text-anchor="middle" style="fill:#fff;font-weight:600">${lb} ${B.toFixed(1)}</text>
+   <line x1="30" y1="76" x2="${30+tot*sc}" y2="76" stroke="var(--v)" stroke-width="3"/><text x="${30+tot*sc/2}" y="98" text-anchor="middle" style="fill:var(--v);font-weight:600">total ${tot.toFixed(1)}${op==='add'||op==='sub'?'':' %'}</text>`;
+  $('ucap').textContent='The two bars simply stack. The total is the uncertainty you report.';}
+['x','dx','y','dy'].forEach(i=>$(i).addEventListener('input',unc));unc();
+/* vectors */
+function arrow(x1,y1,x2,y2,c,w=3.5,dash=''){const a=Math.atan2(y2-y1,x2-x1),h=9;
+  return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${dash?`stroke-dasharray="${dash}"`:''}/><polygon points="${x2},${y2} ${x2-h*Math.cos(a-.4)},${y2-h*Math.sin(a-.4)} ${x2-h*Math.cos(a+.4)},${y2-h*Math.sin(a+.4)}" fill="${c}"/>`;}
+function vec(){const A=+$('A').value,Aa=+$('Aa').value,B=+$('B').value,Ba=+$('Ba').value,rad=d=>d*Math.PI/180;
+  $('oA').textContent=A;$('oAa').textContent=Aa+'°';$('oB').textContent=B;$('oBa').textContent=Ba+'°';
+  const ax=A*Math.cos(rad(Aa)),ay=A*Math.sin(rad(Aa)),bx=B*Math.cos(rad(Ba)),by=B*Math.sin(rad(Ba)),rx=ax+bx,ry=ay+by;
+  const xs=[0,ax,rx],ys=[0,ay,ry],minx=Math.min(...xs),maxx=Math.max(...xs),miny=Math.min(...ys),maxy=Math.max(...ys);
+  const W=520,H=300,m=40,sc=Math.min((W-2*m)/Math.max(maxx-minx,1),(H-2*m)/Math.max(maxy-miny,1));
+  const X=x=>m+(x-minx)*sc+((W-2*m)-(maxx-minx)*sc)/2,Y=y=>H-m-(y-miny)*sc-((H-2*m)-(maxy-miny)*sc)/2;
+  const R=Math.hypot(rx,ry),phi=(Math.atan2(ry,rx)*180/Math.PI+360)%360;
+  $('vsvg').innerHTML=arrow(X(0),Y(0),X(ax),Y(ay),'var(--s)')+arrow(X(ax),Y(ay),X(rx),Y(ry),'var(--a)')+arrow(X(0),Y(0),X(rx),Y(ry),'var(--v)',4.5)+
+   `<text x="${(X(0)+X(ax))/2+6}" y="${(Y(0)+Y(ay))/2-8}" style="fill:var(--s);font-weight:700">A</text><text x="${(X(ax)+X(rx))/2+6}" y="${(Y(ay)+Y(ry))/2-8}" style="fill:var(--a);font-weight:700">B</text><text x="${(X(0)+X(rx))/2-14}" y="${(Y(0)+Y(ry))/2+16}" style="fill:var(--v);font-weight:700">R</text>`;
+  $('vread').innerHTML=`<span class="k v">R = ${R.toFixed(1)}</span><span class="k v">angle = ${phi.toFixed(0)}°</span><span class="k s">Rx = ${rx.toFixed(1)}</span><span class="k a">Ry = ${ry.toFixed(1)}</span>`;}
+['A','Aa','B','Ba'].forEach(i=>$(i).addEventListener('input',vec));vec();
+function res(){const V=+$('V').value,T=+$('T').value,th=T*Math.PI/180;$('oV').textContent=V;$('oT').textContent=T+'°';
+  const W=520,H=240,m=50,sc=Math.min((W-2*m)/Math.max(V*Math.cos(th),1),(H-2*m)/Math.max(V*Math.sin(th),1),(W-2*m)/V*1.0,(H-2*m)/V*1.0);
+  const x0=m,y0=H-m,x1=x0+V*Math.cos(th)*sc,y1=y0-V*Math.sin(th)*sc;
+  $('rsvg').innerHTML=arrow(x0,y0,x1,y0,'var(--s)',3,'6 4')+arrow(x1,y0,x1,y1,'var(--a)',3,'6 4')+arrow(x0,y0,x1,y1,'var(--v)',4.5)+
+   `<path d="M${x0+36},${y0} A36,36 0 0 0 ${x0+36*Math.cos(th)},${y0-36*Math.sin(th)}" fill="none" stroke="var(--g)" stroke-width="2"/><text x="${x0+44}" y="${y0-8}" style="fill:var(--g);font-weight:700">θ</text>
+   <text x="${(x0+x1)/2}" y="${y0+20}" text-anchor="middle" style="fill:var(--s);font-weight:600">V cosθ</text><text x="${x1+8}" y="${(y0+y1)/2}" style="fill:var(--a);font-weight:600">V sinθ</text><text x="${(x0+x1)/2-30}" y="${(y0+y1)/2-10}" style="fill:var(--v);font-weight:700">V</text>`;
+  $('rread').innerHTML=`<span class="k s">horizontal = ${(V*Math.cos(th)).toFixed(1)}</span><span class="k a">vertical = ${(V*Math.sin(th)).toFixed(1)}</span>`;}
+['V','T'].forEach(i=>$(i).addEventListener('input',res));res();
+/* checklist */
+const CH='u';function loAll(){try{return JSON.parse(store.get('asp-lo')||'{}')}catch(e){return {}}}
+function loSave(arr){const a=loAll(),old=a[CH]||[];a[CH]=arr.map((c,i)=>c?'done':(old[i]==='done'?'none':(old[i]||'none')));store.set('asp-lo',JSON.stringify(a));}
+const LOs=["1.1.1 State that every physical quantity has a numerical magnitude and a unit", "1.1.2 Make reasonable estimates of physical quantities", "1.2.1 Recall the SI base quantities and units: mass, length, time, current, temperature", "1.2.2 Express derived units as products or quotients of base units", "1.2.3 Use base units to check the homogeneity of equations", "1.2.4 Recall and use the prefixes p, n, µ, m, c, d, k, M, G, T", "1.3.1 Explain systematic errors (including zero errors) and random errors", "1.3.2 Distinguish between precision and accuracy", "1.3.3 Find the uncertainty in a derived quantity by adding absolute or percentage uncertainties", "1.4.1 Distinguish scalar and vector quantities and give examples", "1.4.2 Add and subtract coplanar vectors", "1.4.3 Represent a vector as two perpendicular components"];
+const lo=$('los');LOs.forEach((t,i)=>{const l=document.createElement('label');l.className='check';l.innerHTML=`<input type="checkbox"><span>${t}</span>`;lo.appendChild(l);});
+function prog(){const all=[...lo.querySelectorAll('input')],n=all.filter(c=>c.checked).length;$('bar').style.width=(n/all.length*100)+'%';$('barText').textContent=n+' of '+all.length+' skills ticked';loSave(all.map(c=>c.checked));}
+try{const sv=loAll()[CH]||[];lo.querySelectorAll('input').forEach((c,i)=>c.checked=sv[i]==='done');}catch(e){}
+lo.addEventListener('change',prog);prog();
+/* traps */
+const TR=[['Answer with no unit, or the wrong one','Write the unit on every line of working that has a number.'],['Prefix power on squared units','1 cm² is 10⁻⁴ m², not 10⁻² m².'],['Gram as the base unit of mass','The base unit is the kilogram.'],['Adding percentages for a sum or difference','Sum or difference: add absolute. Product or quotient: add percentage.'],['Forgetting the power','Area ∝ r², so double the percentage uncertainty in r.'],['Doubling the % when going from diameter to radius','Halving a value halves its absolute uncertainty. The percentage is unchanged.'],['Calling precise readings accurate','Precise = readings agree. Accurate = close to the true value.'],['Adding the zero error','Subtract it from each reading, keeping its sign.'],['sin where cos is needed','Sketch the right-angled triangle and mark the angle first.'],['Treating force or velocity as scalars','Add them by components or a triangle, never by adding sizes.'],['Silly-sized answers','Do a one-line estimate to check the power of ten.'],['"Homogeneous, so correct"','Homogeneity cannot catch missing factors like ½ or 2π.']];
+$('traps_g').innerHTML=TR.map(t=>`<button class="flip" aria-expanded="false"><b>${t[0]}</b><span class="fix">${t[1]}</span><span class="hint">Tap to flip</span></button>`).join('');
+$('traps_g').addEventListener('click',e=>{const b=e.target.closest('.flip');if(b)b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true');});
+/* practice */
+const PQ=[['Show that the base units of pressure are kg m⁻¹ s⁻².','Pressure = F/A = kg m s⁻² ÷ m² = <b>kg m⁻¹ s⁻²</b>.'],['Convert 72 km h⁻¹ to m s⁻¹ and 2.7 g cm⁻³ to kg m⁻³.','72 × 1000 / 3600 = <b>20 m s⁻¹</b>. 2.7 × 10⁻³ kg ÷ 10⁻⁶ m³ = <b>2700 kg m⁻³</b>.'],['Show that p = ρgh is homogeneous.','kg m⁻³ × m s⁻² × m = kg m⁻¹ s⁻², the unit of pressure. Both sides match.'],['A rectangle is 12.0 ± 0.1 cm by 5.0 ± 0.1 cm. Find its area with uncertainty.','60.0 cm². 0.83% + 2.0% = 2.8%, and 2.8% of 60 = 1.7. Area = <b>60 ± 2 cm²</b>.'],['A cube has side 2.50 ± 0.02 cm and mass 125 ± 1 g. Find its density with uncertainty.','ρ = 125 / 15.625 = 8.0 g cm⁻³. % = 0.8 + 3 × 0.8 = 3.2%, so ± 0.26. <b>ρ = 8.0 ± 0.3 g cm⁻³</b>.'],['A diameter is 4.0 ± 0.2 mm. Give the radius and the circle’s area with uncertainties.','r = 2.0 ± 0.1 mm (5% in both). Area = πr² = 12.6 mm² with 10%, so <b>13 ± 1 mm²</b>.'],['A micrometer reads +0.02 mm when closed. A wire reads 3.47 mm. True diameter?','3.47 − 0.02 = <b>3.45 mm</b>.'],['Forces 6.0 N and 8.0 N act at right angles. Find the resultant and its angle to the 8.0 N force.','R = √(36 + 64) = <b>10 N</b> at tan⁻¹(6/8) = <b>37°</b>.'],['A 200 N force acts at 35° above the horizontal. Find its components.','Horizontal 200 cos35° = <b>164 N</b>. Vertical 200 sin35° = <b>115 N</b>.'],['Estimate the power of a 70 kg person running up 3.0 m of stairs in 5.0 s.','P = mgh/t = 70 × 9.81 × 3.0 / 5.0 = 412 W, so about <b>4 × 10² W</b>.']];
+$('qs').innerHTML=PQ.map((q,i)=>`<details><summary>Q${i+1}. ${q[0]}</summary><div class="ans">${q[1]}</div></details>`).join('');
+
+/* past-paper quiz */
+const PP=[{"s": "Topical set (adapted)", "q": "", "t": "Units", "stem": "What is the volt expressed in SI base units?", "o": ["kg m² s⁻² A⁻¹", "kg m² s⁻³ A⁻¹", "kg m s⁻³ A⁻¹", "kg m² s⁻³ A"], "a": 1, "w": "V = W/I. Watt = kg m² s⁻³, so V = kg m² s⁻³ A⁻¹.", "k": "M"}, {"s": "Topical set (adapted)", "q": "", "t": "Units", "stem": "What is the watt in SI base units?", "o": ["kg m s⁻²", "kg m² s⁻²", "kg m² s⁻³", "kg m s⁻³"], "a": 2, "w": "W = J s⁻¹ and J = N m = kg m² s⁻², so W = kg m² s⁻³.", "k": "M"}, {"s": "Topical set (adapted)", "q": "", "t": "Units", "stem": "Which gives the SI base units of pressure × volume?", "o": ["kg m⁻¹ s⁻²", "kg m s⁻²", "kg m² s⁻²", "kg m² s⁻³"], "a": 2, "w": "pV = (N m⁻²)(m³) = N m = J = kg m² s⁻². It is an energy.", "k": "M"}, {"s": "Topical set (adapted)", "q": "", "t": "Units", "stem": "A drag force obeys F = kv². What are the SI base units of k?", "o": ["kg m⁻¹", "kg m s⁻¹", "kg m⁻² s", "kg s⁻¹"], "a": 0, "w": "k = F / v² = kg m s⁻² / m² s⁻² = kg m⁻¹.", "k": "M"}, {"s": "Topical set (adapted)", "q": "", "t": "Units", "stem": "Which equation is homogeneous (the units balance)?", "o": ["v = u + at²", "s = ut + ½at²", "v² = u + 2as", "s = ½(u + v)t²"], "a": 1, "w": "Every term in s = ut + ½at² has units of metres. Option A has m s⁻¹ = m s⁻¹ + m s⁰, D has m s⁻¹ · s² ≠ m, and C mixes m² s⁻² with m s⁻¹.", "k": "M"}, {"s": "Topical set (adapted)", "q": "", "t": "Units", "stem": "Which list shows these energies in increasing order? kJ, mJ, MJ, nJ", "o": ["nJ, mJ, kJ, MJ", "mJ, nJ, kJ, MJ", "nJ, kJ, mJ, MJ", "MJ, kJ, mJ, nJ"], "a": 0, "w": "nJ = 10⁻⁹ J, mJ = 10⁻³ J, kJ = 10³ J, MJ = 10⁶ J. Watch m (milli) against M (mega).", "k": "M"}, {"s": "Topical set (adapted)", "q": "", "t": "Estimates", "stem": "What is a reasonable estimate of the gravitational force on an adult woman?", "o": ["6 N", "60 N", "600 N", "6000 N"], "a": 2, "w": "A typical mass of 60 kg gives W = 60 × 9.81 = 590 N, about 600 N. Mass in kg and weight in N differ by a factor of ten.", "k": "M"}, {"s": "Topical set (adapted)", "q": "", "t": "Uncertainty", "stem": "A kinetic energy is found from ½mv². The mass has a 2% uncertainty and the speed 3%. What is the percentage uncertainty in the energy?", "o": ["5%", "6%", "8%", "11%"], "a": 2, "w": "v is squared, so its percentage doubles: 2 × 3% = 6%. Add 2%: total 8%.", "k": "M"}, {"s": "Topical set (adapted)", "q": "", "t": "Uncertainty", "stem": "An energy of 12.0 ± 0.3 J is transferred in a time of 4.0 ± 0.2 s. What is the percentage uncertainty in the power?", "o": ["2.5%", "5.0%", "7.5%", "12%"], "a": 2, "w": "0.3/12.0 = 2.5% and 0.2/4.0 = 5.0%. For a quotient, add percentages: 7.5%.", "k": "M"}, {"s": "Topical set (adapted)", "q": "", "t": "Errors", "stem": "A voltmeter reads 0.20 V when nothing is connected. Every reading it gives is 0.20 V too high. What type of error is this?", "o": ["random error", "systematic error that affects accuracy", "random error that affects precision", "a mistake that averaging will remove"], "a": 1, "w": "A constant offset is a systematic (zero) error. Repeating and averaging does not remove it; recalibrating or subtracting the zero reading does.", "k": "M"}, {"s": "Topical set (adapted)", "q": "", "t": "Vectors", "stem": "Which pair contains only vector quantities?", "o": ["distance and speed", "momentum and acceleration", "energy and force", "work and velocity"], "a": 1, "w": "Momentum and acceleration both have direction. Distance, speed, energy and work are scalars.", "k": "M"}, {"s": "Topical set (adapted)", "q": "", "t": "Vectors", "stem": "Two perpendicular forces of 6.0 N and 8.0 N act on a body. What is the magnitude of the resultant?", "o": ["2.0 N", "7.0 N", "10 N", "14 N"], "a": 2, "w": "√(6.0² + 8.0²) = 10 N by Pythagoras. 14 N would be the sum for forces in the same direction.", "k": "M"}];
+const ppKey='pp-units';const ppState={};try{Object.assign(ppState,JSON.parse(store.get(ppKey)||'{}'));}catch(e){}
+function ppRender(){const f=$('ppf').value,box=$('ppq');box.innerHTML='';let n=0,ok=0;
+  PP.forEach((q,i)=>{if(f!=='all'&&q.t!==f)return;const done=ppState[i]!==undefined;
+    const d=document.createElement('div');d.className='mcq'+(done?' done':'');
+    d.innerHTML=`<div class="tag"><b>Q${i+1}</b><span class="b m">my working</span><span>${q.t}</span></div><p style="margin:.5rem 0 0">${q.stem}</p><div class="opts">${q.o.map((o,j)=>`<button class="o ${done?(j===q.a?'right':(j===ppState[i]?'wrong':'')):''}" data-i="${i}" data-j="${j}"><b>${'ABCD'[j]}</b> ${o}</button>`).join('')}</div><div class="why"><b>${done?(ppState[i]===q.a?'Correct.':'Not quite. The answer is '+'ABCD'[q.a]+'.'):''}</b> ${q.w}</div>`;
+    box.appendChild(d);});
+  Object.keys(ppState).forEach(k=>{if(PP[k]&&(f==='all'||PP[k].t===f)){n++;if(ppState[k]===PP[k].a)ok++;}});
+  try{const _a=JSON.parse(store.get('asp-quiz')||'{}');let _c=0,_n=0;Object.keys(ppState).forEach(k=>{if(PP[k]){_n++;if(ppState[k]===PP[k].a)_c++;}});_a[CH]={answered:_n,correct:_c,total:PP.length};store.set('asp-quiz',JSON.stringify(_a));}catch(e){}
+const tot=PP.filter(q=>f==='all'||q.t===f).length;$('ppscore').innerHTML='<span class="k v">score: '+ok+' / '+n+' answered</span> <span class="k s">'+tot+' questions in this set</span>';}
+$('ppq').addEventListener('click',e=>{const b=e.target.closest('button.o');if(!b)return;const i=+b.dataset.i;if(ppState[i]!==undefined)return;ppState[i]=+b.dataset.j;store.set(ppKey,JSON.stringify(ppState));ppRender();});
+$('ppf').addEventListener('input',ppRender);
+$('ppreset').addEventListener('click',()=>{Object.keys(ppState).forEach(k=>delete ppState[k]);store.set(ppKey,'{}');ppRender();});
+ppRender();
+</script>
+</div>
+<script>
+(function(){var CH="u";
+function g(k){try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return {}}}
+function s(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function has(k,id){var a=g(k)[CH]||[];return a.indexOf(id)>-1}
+function add(k,id,on){var o=g(k),a=o[CH]||[],i=a.indexOf(id);if(on&&i<0)a.push(id);if(!on&&i>-1)a.splice(i,1);o[CH]=a;s(k,o)}
+document.querySelectorAll('section[id]').forEach(function(sec){
+ if(!sec.querySelector('h2'))return;var id=sec.id;
+ var d=document.createElement('div');d.className='secdone';var b=document.createElement('button');b.type='button';
+ function paint(){var on=has('asp-sec',id);b.setAttribute('aria-pressed',on);b.textContent=on?'✓ Section marked as read':'Mark this section as read'}
+ b.addEventListener('click',function(){add('asp-sec',id,!has('asp-sec',id));paint()});paint();d.appendChild(b);sec.appendChild(d);
+ if(sec.querySelector('input[type=range]'))sec.addEventListener('input',function(e){if(e.isTrusted&&e.target.type==='range')add('asp-sim',id,true)});
+});})();
+</script>
+<a class="hublink" href="index.html" aria-label="Back to the study hub">← Hub</a><script defer src="../config.js"></script><script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script defer src="sync.js"></script><script defer src="../platform/switcher.js"></script></body></html>

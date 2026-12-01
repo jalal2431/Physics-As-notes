@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Quadratics | AS Maths P1</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css"><link rel="stylesheet" href="maths.css">
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><div class="bar"><a class="brand" href="index.html"><i></i>AS Maths P1</a><a class="btn g" href="index.html#syllabus" style="flex:none;white-space:nowrap">Back to hub</a></div>
+<nav class="tabs" id="secnav" aria-label="Sections in this chapter"></nav></div></header>
+<main class="wrap chapter" id="main" tabindex="-1">
+<h1>Chapter 1: Quadratics</h1><p class="sub">Completing the square, the discriminant, quadratic equations and inequalities, simultaneous equations.</p>
+<section class="csec" id="intro">
+<h2>Before you start</h2>
+<p>A quadratic is an expression of the form \(ax^2+bx+c\) with \(a\ne0\). Its graph is a parabola. Almost every Paper 1 topic uses quadratics somewhere, so this chapter is worth getting solid. Nothing from other chapters is needed.</p>
+<div class="note"><b>What the syllabus asks for.</b> Five skills, which this site numbers 1.1.1 to 1.1.5: complete the square and use it, use the discriminant, solve quadratic equations and inequalities, solve a linear and a quadratic equation together, and solve equations that are quadratic in some function of \(x\). The numbering is this site's, not Cambridge's. Use a scientific calculator only, and give answers to 3 significant figures unless exact values are asked for.</div>
+</section>
+
+<section class="csec" id="sq">
+<h2>1.1.1 Completing the square</h2>
+<p>Completing the square rewrites \(ax^2+bx+c\) as \(a(x+p)^2+q\). Once it is in this form the graph is easy to read: the <b>vertex</b> is \((-p,\,q)\), the line of symmetry is \(x=-p\), and \(q\) is the least value (if \(a>0\)) or the greatest value (if \(a&lt;0\)).</p>
+<h3>Method</h3>
+<ol>
+<li>Take out the factor \(a\) from the \(x^2\) and \(x\) terms only.</li>
+<li>Half the coefficient of \(x\) inside the bracket, and square it. Write \((x+\tfrac{b}{2a})^2\) and subtract the extra square that you introduced.</li>
+<li>Tidy up the constants. Expand your answer to check it.</li>
+</ol>
+<div class="ex"><div class="exh">Example 1: \(a=1\)</div>
+<p>Write \(x^2+6x+11\) in the form \((x+p)^2+q\).</p>
+<p>Half of 6 is 3, so \((x+3)^2=x^2+6x+9\). We need 11, which is 2 more:</p>
+\[x^2+6x+11=(x+3)^2+2.\]
+<p>The vertex is \((-3,\,2)\) and the least value is 2.</p></div>
+<div class="ex"><div class="exh">Example 2: \(a\ne1\)</div>
+<p>Write \(2x^2-12x+7\) in the form \(a(x+p)^2+q\).</p>
+\[2x^2-12x+7=2(x^2-6x)+7=2\big[(x-3)^2-9\big]+7=2(x-3)^2-11.\]
+<p>The vertex is \((3,\,-11)\). Check by expanding: \(2(x^2-6x+9)-11=2x^2-12x+7\). &#10003;</p>
+<p class="trap">Watch the 9: it is inside the bracket, so it is multiplied by 2 as well. Many students write \(2(x-3)^2-9+7\).</p></div>
+<div class="ex"><div class="exh">Example 3: negative \(a\)</div>
+<p>Write \(-x^2+4x+1\) in the form \(a(x+p)^2+q\), and state its greatest value.</p>
+\[-x^2+4x+1=-(x^2-4x)+1=-\big[(x-2)^2-4\big]+1=-(x-2)^2+5.\]
+<p>Because of the minus sign the parabola opens downwards, so 5 is the <b>greatest</b> value, at \(x=2\).</p></div>
+<div class="lab" data-tool="explorer"><h3>Quadratic explorer</h3>
+<p class="sub">Move the sliders to change \(y=ax^2+bx+c\). Watch the vertex, the completed square form, the discriminant and the roots update together.</p>
+<svg id="ex-svg" viewBox="0 0 360 240" role="img" aria-label="Graph of the chosen quadratic"></svg>
+<div class="ctl"><label for="ex-a">a</label><input id="ex-a" type="range" min="-4" max="4" step="0.5" value="1"><output id="ex-ao"></output></div>
+<div class="ctl"><label for="ex-b">b</label><input id="ex-b" type="range" min="-10" max="10" step="1" value="-4"><output id="ex-bo"></output></div>
+<div class="ctl"><label for="ex-c">c</label><input id="ex-c" type="range" min="-10" max="10" step="1" value="3"><output id="ex-co"></output></div>
+<div id="ex-out" class="outs" aria-live="polite"></div></div>
+</section>
+
+<section class="csec" id="disc">
+<h2>1.1.2 The discriminant</h2>
+<p>In the quadratic formula \(x=\dfrac{-b\pm\sqrt{b^2-4ac}}{2a}\) the part under the root, \(\Delta=b^2-4ac\), is the <b>discriminant</b>. It tells you how many real roots there are without solving anything.</p>
+<div class="tablewrap"><table><tr><th>Discriminant</th><th>Real roots</th><th>The graph</th></tr>
+<tr><td>\(b^2-4ac>0\)</td><td>Two distinct</td><td>Crosses the \(x\)-axis twice</td></tr>
+<tr><td>\(b^2-4ac=0\)</td><td>One repeated</td><td>Touches the \(x\)-axis at the vertex</td></tr>
+<tr><td>\(b^2-4ac&lt;0\)</td><td>None</td><td>Does not reach the \(x\)-axis</td></tr></table></div>
+<figure class="fig"><svg viewBox="0 0 420 120" role="img" aria-label="Three parabolas opening upwards: one crossing the x-axis twice, one touching it once and one above it">
+<g fill="none" stroke="currentColor" stroke-width="1.2" opacity=".55"><line x1="10" y1="85" x2="130" y2="85"/><line x1="150" y1="85" x2="270" y2="85"/><line x1="290" y1="85" x2="410" y2="85"/></g>
+<g fill="none" stroke="var(--ac)" stroke-width="2.5"><path d="M30 20 Q70 160 110 20"/><path d="M170 20 Q210 150 250 20" transform="translate(0,0)"/><path d="M310 10 Q350 110 390 10" transform="translate(0,0)"/></g>
+<g fill="var(--ac2)"><circle cx="45" cy="85" r="4"/><circle cx="95" cy="85" r="4"/><circle cx="210" cy="85" r="4" /></g>
+<g font-size="12" fill="currentColor" text-anchor="middle"><text x="70" y="112">two roots</text><text x="210" y="112">one repeated root</text><text x="350" y="112">no real roots</text></g></svg>
+<figcaption>With \(a>0\), the discriminant decides whether the parabola crosses, touches or misses the \(x\)-axis. (Schematic, not to scale.)</figcaption></figure>
+<h3>Using the discriminant with an unknown constant</h3>
+<p>Write the condition as an equation or inequality in \(k\), then solve it. Take care with the wording of the question:</p>
+<ul><li>"equal roots" or "repeated root": \(b^2-4ac=0\)</li><li>"two distinct real roots": \(b^2-4ac>0\)</li><li>"real roots" (no word "distinct"): \(b^2-4ac\ge0\)</li><li>"no real roots": \(b^2-4ac&lt;0\)</li></ul>
+<div class="ex"><div class="exh">Example 4: equal roots</div>
+<p>Find the values of \(k\) for which \(2x^2+kx+8=0\) has equal roots.</p>
+<p>\(b^2-4ac=k^2-4(2)(8)=k^2-64=0\), so \(k=\pm8\).</p></div>
+<div class="ex"><div class="exh">Example 5: no real roots</div>
+<p>Find the values of \(k\) for which \(x^2+kx+9=0\) has no real roots.</p>
+<p>\(k^2-36&lt;0\), so \((k-6)(k+6)&lt;0\) and therefore \(-6&lt;k&lt;6\).</p></div>
+<div class="ex"><div class="exh">Example 6: a line and a curve</div>
+<p>The line \(y=x+k\) is a tangent to the curve \(y=x^2-3x+5\). Find \(k\).</p>
+<p>Equate: \(x^2-3x+5=x+k\), so \(x^2-4x+(5-k)=0\). A tangent meets the curve once, so \(\Delta=0\):</p>
+\[(-4)^2-4(5-k)=0\ \Rightarrow\ 4k-4=0\ \Rightarrow\ k=1.\]
+<p>The point of contact: \(x^2-4x+4=0\) gives \(x=2\), and \(y=2+1=3\). Check on the curve: \(4-6+5=3\). &#10003;</p></div>
+<div class="note"><b>Same idea, three outcomes.</b> For a line and a curve, \(\Delta>0\) means two intersection points, \(\Delta=0\) means a tangent, and \(\Delta&lt;0\) means no intersection. The line-and-curve tool further down lets you see this.</div>
+</section>
+
+<section class="csec" id="solve">
+<h2>1.1.3 Solving quadratic equations and inequalities</h2>
+<h3>Equations: three methods</h3>
+<ul><li><b>Factorising</b> is fastest when it works. Make one side zero first.</li><li><b>The formula</b> works every time. Use it for surds or decimals.</li><li><b>Completing the square</b> is useful when the question asks for that form, and for exact answers.</li></ul>
+<div class="ex"><div class="exh">Example 7: the formula</div>
+<p>Solve \(x^2-4x-3=0\), giving answers in exact form and to 3 significant figures.</p>
+\[x=\frac{4\pm\sqrt{16+12}}{2}=\frac{4\pm\sqrt{28}}{2}=2\pm\sqrt7.\]
+<p>So \(x=4.65\) or \(x=-0.646\) to 3 s.f.</p></div>
+<h3>Inequalities: sketch first</h3>
+<p>Solve the equation to find the roots, then sketch the graph. Read off where the curve is below the axis (\(f(x)&lt;0\)) or above it (\(f(x)>0\)). A sketch is quicker and safer than any rule you try to memorise.</p>
+<ul><li>For \(a>0\) (a "U" shape): below the axis <b>between</b> the roots, above it <b>outside</b>.</li><li>For \(a&lt;0\) (an "n" shape): the other way round.</li><li>Include the roots only if the inequality has an "or equal to" sign.</li><li>An "outside" answer is two separate pieces: \(x&lt;\alpha\) <b>or</b> \(x>\beta\).</li></ul>
+<div class="ex"><div class="exh">Example 8: between the roots</div>
+<p>Solve \(x^2-x-12\le0\).</p>
+<p>\((x-4)(x+3)\le0\). The roots are \(-3\) and \(4\). The U-shaped graph is on or below the axis between them: \(-3\le x\le4\).</p></div>
+<div class="ex"><div class="exh">Example 9: outside the roots</div>
+<p>Solve \(2x^2+3x-2>0\).</p>
+<p>\(2x^2+3x-2=(2x-1)(x+2)\), so the roots are \(-2\) and \(\tfrac12\). Above the axis outside the roots: \(x&lt;-2\) or \(x>\tfrac12\).</p></div>
+<div class="lab" data-tool="ineq"><h3>Inequality sign-line</h3>
+<p class="sub">Choose the roots, the sign of \(a\) and the inequality. The shaded part of the \(x\)-axis is the solution.</p>
+<svg id="in-svg" viewBox="0 0 360 200" role="img" aria-label="Graph of the chosen quadratic with the solution shaded on the x-axis"></svg>
+<div class="ctl"><label for="in-r1">Root 1</label><input id="in-r1" type="range" min="-6" max="6" step="1" value="-3"><output id="in-r1o"></output></div>
+<div class="ctl"><label for="in-r2">Root 2</label><input id="in-r2" type="range" min="-6" max="6" step="1" value="4"><output id="in-r2o"></output></div>
+<div class="row"><label>Sign of \(a\) <select id="in-a"><option value="1">positive (U shape)</option><option value="-1">negative (n shape)</option></select></label><label>Inequality <select id="in-op"><option value="lt">f(x) &lt; 0</option><option value="le">f(x) &le; 0</option><option value="gt">f(x) &gt; 0</option><option value="ge">f(x) &ge; 0</option></select></label></div>
+<div id="in-out" class="outs" aria-live="polite"></div></div>
+</section>
+
+<section class="csec" id="simult">
+<h2>1.1.4 Simultaneous equations: one linear, one quadratic</h2>
+<p>Use <b>substitution</b>: rearrange the linear equation to get \(y\) (or \(x\)) alone, substitute into the other equation, solve the resulting quadratic, then find the matching value of the other letter for each solution.</p>
+<p class="trap">Pair each \(x\) with its own \(y\) using the <b>linear</b> equation. Substituting into the quadratic could produce false pairs.</p>
+<div class="ex"><div class="exh">Example 10</div>
+<p>Solve \(x+y=5\) and \(x^2+y^2=17\).</p>
+<p>\(y=5-x\). Then \(x^2+(5-x)^2=17\), so \(2x^2-10x+8=0\), that is \(x^2-5x+4=0\). So \((x-1)(x-4)=0\) and \(x=1\) or \(4\).</p>
+<p>The solutions are \((1,4)\) and \((4,1)\). Check: \(1+16=17\) and \(16+1=17\). &#10003;</p></div>
+<div class="ex"><div class="exh">Example 11: a line meeting a curve</div>
+<p>Find where the line \(y=3x-1\) meets the curve \(y=x^2-2x+5\).</p>
+<p>\(x^2-2x+5=3x-1\), so \(x^2-5x+6=0\) and \(x=2\) or \(3\). From the line, \(y=5\) or \(8\). The points are \((2,5)\) and \((3,8)\).</p></div>
+<div class="lab" data-tool="line"><h3>Line meets curve</h3>
+<p class="sub">The curve is \(y=x^2-4x+5\). Change the line \(y=mx+k\) and watch the number of intersection points follow the discriminant.</p>
+<svg id="ln-svg" viewBox="0 0 360 240" role="img" aria-label="Graph of a parabola and a straight line"></svg>
+<div class="ctl"><label for="ln-m">m</label><input id="ln-m" type="range" min="-6" max="6" step="0.5" value="1"><output id="ln-mo"></output></div>
+<div class="ctl"><label for="ln-k">k</label><input id="ln-k" type="range" min="-6" max="10" step="0.5" value="1"><output id="ln-ko"></output></div>
+<div id="ln-out" class="outs" aria-live="polite"></div></div>
+</section>
+
+<section class="csec" id="disguise">
+<h2>1.1.5 Equations that are quadratic in a function of \(x\)</h2>
+<p>Sometimes an equation is a quadratic once you replace a repeated piece with a new letter. Spot the pattern, substitute, solve for the new letter, then convert back to \(x\).</p>
+<div class="ex"><div class="exh">Example 12: powers of \(x\)</div>
+<p>Solve \(x^4-5x^2+4=0\).</p>
+<p>Let \(u=x^2\): \(u^2-5u+4=0\), so \(u=1\) or \(4\). Then \(x^2=1\) gives \(x=\pm1\) and \(x^2=4\) gives \(x=\pm2\). Four solutions: \(x=-2,-1,1,2\).</p></div>
+<div class="ex"><div class="exh">Example 13: a square root</div>
+<p>Solve \(x-5\sqrt{x}+6=0\).</p>
+<p>Let \(u=\sqrt x\), so \(x=u^2\): \(u^2-5u+6=0\), so \(u=2\) or \(3\). Then \(x=4\) or \(9\). Check \(x=4\): \(4-10+6=0\). &#10003;</p>
+<p class="trap">\(u=\sqrt x\) cannot be negative. If a value of \(u\) turned out negative, you would reject it.</p></div>
+<p>The same idea appears later in trigonometry, for example with \(\sin\theta\) as the repeated piece. That is covered in the Trigonometry chapter when it is written.</p>
+</section>
+
+<section class="csec" id="worked">
+<h2>Worked example: two methods</h2>
+<div class="ex"><div class="exh">Show that \(x^2-6x+10>0\) for all real \(x\)</div>
+<p><b>Method 1: complete the square.</b> \(x^2-6x+10=(x-3)^2+1\). A square is never negative, so the expression is at least 1, which is greater than 0.</p>
+<p><b>Method 2: discriminant.</b> \(b^2-4ac=36-40=-4&lt;0\), so there are no real roots, and since \(a=1>0\) the graph is entirely above the \(x\)-axis.</p>
+<p>Either is acceptable. Method 1 also gives the least value (1), so choose it when you can.</p></div>
+<p>For longer exam-style questions with marks, open the <a href="#practice">structured questions</a> below. Each has a marked solution that you can compare with your own working.</p>
+</section>
+
+<section class="csec" id="traps">
+<h2>Exam traps</h2>
+<ul class="traps">
+<li><b>Sign of \(p\).</b> \((x-3)^2\) has its vertex at \(x=+3\), not \(-3\).</li>
+<li><b>Forgetting the factor \(a\).</b> In \(2(x-3)^2-11\) the 9 you added is multiplied by 2.</li>
+<li><b>Two answers, one inequality.</b> "Outside the roots" gives \(x&lt;\alpha\) or \(x>\beta\). It is never written \(\beta&lt;x&lt;\alpha\).</li>
+<li><b>Dividing by \(x\).</b> Never cancel an \(x\) from \(x^2=3x\). Move everything to one side and factorise: \(x(x-3)=0\).</li>
+<li><b>Distinct or not.</b> "Two distinct roots" is \(\Delta>0\). "Real roots" is \(\Delta\ge0\).</li>
+<li><b>Stopping at \(u\).</b> In a disguised quadratic, convert back to \(x\) and count all the solutions.</li>
+<li><b>Unpaired answers.</b> For simultaneous equations, give coordinate pairs, using the linear equation to find the second value.</li>
+<li><b>Accuracy.</b> Give 3 s.f. unless exact values are requested. A surd answer is often expected when the working gives one.</li>
+</ul>
+</section>
+
+<section class="csec" id="practice">
+<h2>Practice</h2>
+<h3>Quick checks (multiple choice)</h3>
+<p class="sub">Choose an answer to see whether it is right. Your answers are counted for this chapter on the hub.</p>
+<div id="mcq"></div>
+<div id="mcq-score" class="note" role="status"></div>
+<h3>Structured questions</h3>
+<p class="sub">Original questions in the style of Paper 1. Write your own working first, then open each part. The M, A and B labels are this site's own convention, not an official mark scheme.</p>
+<div id="sqs"></div>
+</section>
+
+<section class="csec" id="cheat">
+<h2>Cheat sheet</h2>
+<div class="cheat">
+<ul>
+<li>Completed square: \(ax^2+bx+c=a\left(x+\dfrac{b}{2a}\right)^2+c-\dfrac{b^2}{4a}\). Vertex \(\left(-\dfrac b{2a},\ c-\dfrac{b^2}{4a}\right)\).</li>
+<li>Formula: \(x=\dfrac{-b\pm\sqrt{b^2-4ac}}{2a}\). Discriminant \(\Delta=b^2-4ac\).</li>
+<li>\(\Delta>0\): two roots. \(\Delta=0\): one repeated root (tangent). \(\Delta&lt;0\): no real roots.</li>
+<li>Inequality: find roots, sketch, read off the region. "Or equal to" includes the roots.</li>
+<li>Simultaneous: substitute the linear into the quadratic, solve, then pair the values using the linear equation.</li>
+<li>Disguised quadratic: substitute \(u\), solve, convert back, count all solutions.</li>
+</ul></div>
+<div class="row"><span id="bmslot"></span></div>
+</section>
+
+<section class="csec" id="map"><h2>Objective checklist</h2><p class="sub">Set a status for each objective. This is the same checklist as in the hub's Syllabus tracker.</p><div id="maplist"></div></section>
+</main>
+<script>window.CHAPTER={"code": "q", "n": 1, "slug": "quadratics", "title": "Quadratics", "blurb": "Completing the square, the discriminant, quadratic equations and inequalities, simultaneous equations.", "built": true, "los": ["1.1.1 Complete the square and use the completed form", "1.1.2 Find and use the discriminant", "1.1.3 Solve quadratic equations and inequalities", "1.1.4 Solve a linear and a quadratic equation simultaneously", "1.1.5 Solve equations that are quadratic in a function of x"], "page": "quadratics.html", "secs": [["sq", "Completing the square (1.1.1)"], ["disc", "The discriminant (1.1.2)"], ["solve", "Quadratic equations and inequalities (1.1.3)"], ["simult", "Simultaneous equations (1.1.4)"], ["disguise", "Quadratics in disguise (1.1.5)"], ["worked", "Worked examples"], ["traps", "Exam traps"], ["practice", "Practice"], ["cheat", "Cheat sheet"]], "labs": ["explorer", "ineq", "line"], "lomap": ["sq", "disc", "solve", "simult", "disguise"]};window.QBANK={"q": [{"stem": "Which is the completed-square form of \\(x^2-8x+3\\)?", "o": ["\\((x-4)^2-13\\)", "\\((x-4)^2+3\\)", "\\((x+4)^2-13\\)", "\\((x-8)^2-61\\)"], "a": 0, "w": "Half of \\(-8\\) is \\(-4\\), so \\((x-4)^2=x^2-8x+16\\). To get back to \\(+3\\) subtract 13: \\((x-4)^2-13\\).", "t": "1.1"}, {"stem": "What is the minimum value of \\(2x^2+8x+5\\)?", "o": ["\\(-2\\)", "\\(5\\)", "\\(-11\\)", "\\(-3\\)"], "a": 3, "w": "\\(2x^2+8x+5=2(x+2)^2-3\\). The bracket is never negative, so the least value is \\(-3\\), reached when \\(x=-2\\).", "t": "1.1"}, {"stem": "How many real roots does \\(3x^2-2x+5=0\\) have?", "o": ["One (repeated)", "Two", "None", "Cannot tell without the formula"], "a": 2, "w": "\\(b^2-4ac=4-60=-56<0\\), so there are no real roots.", "t": "1.1"}, {"stem": "\\(x^2+kx+16=0\\) has equal roots and \\(k>0\\). Find \\(k\\).", "o": ["\\(4\\)", "\\(8\\)", "\\(16\\)", "\\(\\pm 8\\)"], "a": 1, "w": "Equal roots need \\(k^2-64=0\\), so \\(k=\\pm8\\). The condition \\(k>0\\) leaves \\(k=8\\).", "t": "1.1"}, {"stem": "Solve \\(x^2-2x-15<0\\).", "o": ["\\(-3<x<5\\)", "\\(x<-3\\) or \\(x>5\\)", "\\(-5<x<3\\)", "\\(x<-5\\) or \\(x>3\\)"], "a": 0, "w": "\\((x+3)(x-5)<0\\). A positive quadratic is negative between its roots, so \\(-3<x<5\\).", "t": "1.1"}, {"stem": "Solve \\(2x^2-5x-3\\ge 0\\).", "o": ["\\(-\\tfrac12\\le x\\le 3\\)", "\\(x\\le -3\\) or \\(x\\ge \\tfrac12\\)", "\\(x\\ge 3\\)", "\\(x\\le -\\tfrac12\\) or \\(x\\ge 3\\)"], "a": 3, "w": "\\((2x+1)(x-3)\\ge0\\). A positive quadratic is non-negative outside its roots, and the roots are included because of \\(\\ge\\).", "t": "1.1"}, {"stem": "The line \\(y=x+2\\) meets the curve \\(y=x^2\\). Which are the points of intersection?", "o": ["\\((1,3)\\) and \\((-2,0)\\)", "\\((-1,1)\\) only", "\\((-1,1)\\) and \\((2,4)\\)", "\\((2,4)\\) and \\((-2,4)\\)"], "a": 2, "w": "\\(x^2=x+2\\) gives \\(x^2-x-2=0\\), so \\(x=-1\\) or \\(2\\). Then \\(y=x+2\\) gives \\(1\\) and \\(4\\).", "t": "1.1"}, {"stem": "How many real solutions does \\(x^4-13x^2+36=0\\) have?", "o": ["2", "4", "1", "0"], "a": 1, "w": "Let \\(u=x^2\\): \\(u^2-13u+36=0\\) gives \\(u=4\\) or \\(9\\). Each gives two values of \\(x\\): \\(\\pm2,\\pm3\\).", "t": "1.1"}, {"stem": "\\(x^2-4x+k=0\\) has two distinct real roots. What is the set of values of \\(k\\)?", "o": ["\\(k<4\\)", "\\(k>4\\)", "\\(k\\le4\\)", "\\(k=4\\)"], "a": 0, "w": "\\(b^2-4ac=16-4k>0\\), so \\(k<4\\). \\(k=4\\) would give a repeated root, not two distinct ones.", "t": "1.1"}, {"stem": "The line \\(y=2x+k\\) is a tangent to the curve \\(y=x^2+1\\). Find \\(k\\).", "o": ["\\(1\\)", "\\(2\\)", "\\(-1\\)", "\\(0\\)"], "a": 3, "w": "\\(x^2+1=2x+k\\) gives \\(x^2-2x+(1-k)=0\\). Tangent means \\(b^2-4ac=4-4(1-k)=0\\), so \\(k=0\\).", "t": "1.1"}, {"stem": "What is the greatest value of \\(-x^2+6x-4\\)?", "o": ["\\(3\\)", "\\(-4\\)", "\\(5\\)", "\\(9\\)"], "a": 2, "w": "\\(-x^2+6x-4=-(x-3)^2+5\\). The bracket term is never positive after the minus sign, so the greatest value is \\(5\\), at \\(x=3\\).", "t": "1.1"}, {"stem": "How many real roots does \\(2x^2-3x+2=0\\) have?", "o": ["One (repeated)", "None", "Two", "Three"], "a": 1, "w": "\\(b^2-4ac=9-16=-7<0\\), so there are no real roots.", "t": "1.1"}]};window.SQ=[{"ch": "q", "title": "Completing the square and a range of values", "q": "The function \\(f\\) is given by \\(f(x)=2x^2-12x+7\\) for all real \\(x\\).", "parts": [["Write \\(f(x)\\) in the form \\(a(x+b)^2+c\\).", 3, "\\(2x^2-12x+7=2(x^2-6x)+7\\) <b>(M1)</b>. \\(=2[(x-3)^2-9]+7\\) <b>(M1)</b> \\(=2(x-3)^2-11\\) <b>(A1)</b>, so \\(a=2,\\ b=-3,\\ c=-11\\)."], ["State the least value of \\(f(x)\\) and the value of \\(x\\) at which it occurs.", 2, "Least value \\(-11\\) <b>(B1)</b> at \\(x=3\\) <b>(B1)</b>."], ["Find the set of values of \\(k\\) for which \\(f(x)=k\\) has no real roots.", 3, "\\(2x^2-12x+(7-k)=0\\). Discriminant \\(144-8(7-k)=88+8k\\) <b>(M1)</b>. No real roots needs \\(88+8k<0\\) <b>(M1)</b>, so \\(k<-11\\) <b>(A1)</b>. This agrees with part (b): the graph never goes below \\(-11\\)."]]}, {"ch": "q", "title": "A tangent to a curve", "q": "The line \\(y=x+k\\) and the curve \\(y=x^2-5x+10\\) meet, where \\(k\\) is a constant.", "parts": [["Show that the \\(x\\)-coordinates of the points of intersection satisfy \\(x^2-6x+10-k=0\\).", 1, "\\(x+k=x^2-5x+10\\) so \\(x^2-6x+10-k=0\\) <b>(B1)</b>."], ["Given that the line is a tangent to the curve, find \\(k\\).", 3, "A tangent meets the curve once, so the discriminant is zero <b>(M1)</b>: \\((-6)^2-4(10-k)=0\\) <b>(M1)</b>, \\(4k-4=0\\), \\(k=1\\) <b>(A1)</b>."], ["Find the coordinates of the point of contact.", 2, "\\(x^2-6x+9=0\\), so \\((x-3)^2=0\\) and \\(x=3\\) <b>(M1)</b>. \\(y=3+1=4\\). The point is \\((3,4)\\) <b>(A1)</b>. Check on the curve: \\(9-15+10=4\\)."]]}, {"ch": "q", "title": "Simultaneous equations and a hidden quadratic", "q": "Answer both parts.", "parts": [["Solve the simultaneous equations \\(x+y=7\\) and \\(x^2+y^2=25\\).", 5, "\\(y=7-x\\) <b>(B1)</b>. \\(x^2+(7-x)^2=25\\) <b>(M1)</b> gives \\(2x^2-14x+24=0\\), so \\(x^2-7x+12=0\\) <b>(A1)</b>. \\((x-3)(x-4)=0\\) <b>(M1)</b>, \\(x=3\\) or \\(4\\). Solutions: \\((3,4)\\) and \\((4,3)\\) <b>(A1)</b>."], ["Solve \\(x^4-10x^2+9=0\\).", 3, "Let \\(u=x^2\\): \\(u^2-10u+9=0\\) <b>(M1)</b> so \\(u=1\\) or \\(9\\) <b>(A1)</b>. Then \\(x=\\pm1\\) or \\(\\pm3\\) <b>(A1)</b>. Do not stop at \\(u\\): each value gives two values of \\(x\\)."]]}];</script>
+<script defer src="../config.js"></script><script defer src="katex/katex.min.js"></script><script defer src="katex/auto-render.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script defer src="sync.js"></script>
+<script defer src="chapter.js"></script><script defer src="../platform/switcher.js"></script>
+</body></html>
