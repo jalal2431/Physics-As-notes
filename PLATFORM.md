@@ -11,4 +11,4 @@
 All pages use the same Supabase project and session. Progress goes to separate tables (`maths_*`; Physics tables unchanged), each protected by row level security so a user sees only their own rows.
 
 ## Deploying
-GitHub Pages serves the repo root from `main`. Add `https://jalal2431.github.io/Physics-As-notes/**` to Supabase Auth, Redirect URLs (dashboard step, owner only) so confirmation and reset links work from the new paths.
+GitHub Pages serves the repo root from `main`. Add `https://jalal2431.github.io/StudyHub/**` to Supabase Auth, Redirect URLs (dashboard step, owner only) so confirmation and reset links work from the new paths.
