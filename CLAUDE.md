@@ -1,6 +1,6 @@
 # Project instructions (read first)
 
-One static platform on GitHub Pages: `index.html` (subject portal), `physics/`, `maths/`, `cs/` (placeholder), shared `platform/` and `config.js`. One Supabase project, one login. Physics tables are `*` (no prefix, existing), Maths tables are `maths_*`, future Computer Science tables will be `cs_*`. Local storage prefixes: `asp-` (Physics), `maths-`, `cs-`.
+One static platform hosted on Vercel (https://studyhub001.vercel.app, repo `jalal2431/StudyHub`, deploys from `main`): `index.html` (subject portal), `physics/`, `maths/`, `cs/` (placeholder), shared `platform/` and `config.js`. One Supabase project, one login. Physics tables are `*` (no prefix, existing), Maths tables are `maths_*`, future Computer Science tables will be `cs_*`. Local storage prefixes: `asp-` (Physics), `maths-`, `cs-`.
 
 ## Rules for every change
 1. Never rename, delete, reorganize or duplicate files without need. No `*_new` copies.
