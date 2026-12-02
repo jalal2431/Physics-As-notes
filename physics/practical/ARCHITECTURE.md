@@ -252,3 +252,8 @@ The third Open Laboratory experiment is registered in the same experiment catalo
 ## Build 03 — filament-lamp non-ohmic model
 
 `filamentLamp` solves the source/load operating point by bounded bisection for a series circuit containing cell internal resistance, a variable rheostat and an empirical filament-lamp characteristic. The characteristic is V_lamp = I(8.0 + 30.0I²), so static resistance increases with current. The meter outputs are quantised to 0.1 mA and 1 mV. `validateLamp` checks the complete supported series path and the voltmeter's parallel measurement branch. This is a constrained single-lamp model; it does not model filament temperature or arbitrary circuits.
+
+
+## Build 03 — constrained parallel network
+
+`parallelCircuit` calculates the equivalent resistance of two fixed parallel branches, includes cell internal resistance and a series rheostat, and derives the network voltage, total current and each branch current. The ammeter measurement is the total current before the split. `validateParallel` checks both branch paths independently, the source path and the voltmeter connection across the network. Junction nodes are represented as shared virtual terminals in the topology graph. The solver supports this fixed two-branch arrangement only; it is not a general network solver.
