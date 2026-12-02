@@ -25,7 +25,7 @@
     { id:"rheostat", name:"Rheostat", icon:"↗", group:"Electricity", detail:"Adjustable series resistance from 0 Ω to 40 Ω.", tags:["electricity"] },
     { id:"ammeter", name:"Digital ammeter", icon:"A", group:"Measurement", detail:"0–200 mA range; 0.1 mA display resolution.", tags:["electricity"] },
     { id:"voltmeter", name:"Digital voltmeter", icon:"V", group:"Measurement", detail:"0–2 V range; 0.001 V display resolution.", tags:["electricity"] },
-    { id:"lamp", name:"Filament lamp", icon:"◉", group:"Electricity", detail:"Reserved for a later non-ohmic component model.", tags:["electricity"] },
+    { id:"lamp", name:"Filament lamp", icon:"◉", group:"Electricity", detail:"Non-ohmic virtual component with a documented steady-state model.", tags:["electricity"] },
     { id:"balance", name:"Digital balance", icon:"⚖", group:"Measurement", detail:"0.1 g display resolution; available for later investigations.", tags:["mechanics","thermal"] },
     { id:"thermometer", name:"Thermometer", icon:"🌡", group:"Measurement", detail:"1 °C display resolution; thermal apparatus family is planned later.", tags:["thermal"] }
   ];
@@ -62,6 +62,17 @@
       variables:["left support angle","support tensions"],
       modelNotes:"A 1.20 N downward load is balanced by two ideal support tensions. The right support angle is fixed at 55° above the horizontal; the left angle varies from 25° to 55°. The force sensors resolve 0.01 N. The model assumes static equilibrium, massless connectors and ideal force sensors; bounded deterministic offsets represent display scatter.",
       output:"Left and right support tension against left support angle; compare horizontal and vertical force components with equilibrium."
+    },
+    lamp: {
+      id:"lamp", title:"Filament lamp I–V", family:"Electricity",
+      description:"Investigate how the current through a filament lamp changes with its potential difference.",
+      question:"How does the current through a filament lamp depend on the potential difference across it?",
+      relationship:"V = I(R₀ + aI²)  (empirical teaching model)",
+      required:["cell","leads","switch","lamp","rheostat","ammeter","voltmeter"],
+      requiredConnections:[{from:"cell",fromPort:"positive",to:"switch",toPort:"input",label:"Cell positive to switch input"},{from:"switch",fromPort:"output",to:"rheostat",toPort:"input",label:"Switch output to rheostat input"},{from:"rheostat",fromPort:"output",to:"ammeter",toPort:"input",label:"Rheostat output to ammeter input"},{from:"ammeter",fromPort:"output",to:"lamp",toPort:"input",label:"Ammeter output to lamp input"},{from:"lamp",fromPort:"output",to:"cell",toPort:"negative",label:"Lamp output to cell negative"},{from:"lamp",fromPort:"input",to:"voltmeter",toPort:"positive",label:"Voltmeter positive probe across lamp input"},{from:"lamp",fromPort:"output",to:"voltmeter",toPort:"negative",label:"Voltmeter negative probe across lamp output"}],
+      variables:["series rheostat resistance","lamp current","lamp potential difference"],
+      modelNotes:"A 1.50 V cell with 0.35 Ω internal resistance drives a filament lamp through a 0–20 Ω series rheostat. The lamp uses the empirical steady-state relationship V_lamp = I(8.0 + 30.0I²), with resistance in ohms and current in amperes. The ammeter resolves 0.1 mA and the voltmeter 0.001 V. The empirical curve represents increasing filament resistance; it is not a thermal simulation.",
+      output:"Current against lamp potential difference; calculate static resistance V/I and observe its increase."
     },
     circuit: {
       id:"circuit", title:"Current and potential difference", family:"Electricity",
