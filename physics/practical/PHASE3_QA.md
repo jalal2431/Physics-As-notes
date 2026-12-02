@@ -29,7 +29,11 @@
 
 ## Lab 012 validation status
 
-- Model/test source added. Automated execution, syntax and static selector audits are pending; no passing result is claimed yet.
+- `node --check` passed for the model and test files; `node model.test.js` passed all assertions against a local copy of the committed sources.
+- The deterministic regression returned gradient 0.0498689 m and intercept 0.0015623, recovering the configured 0.0500 m base half-width within 0.3%.
+- Sliding threshold is 38.6598°; the highest ideal toppling threshold is approximately 32.0°, so toppling precedes sliding for all configured heights.
+- Static HTML/JavaScript selector audit checked 31 HTML IDs and 29 selector references: no duplicate IDs and no missing selectors.
+- The lab page JavaScript syntax and browser runtime have not yet been verified.
 - Browser interaction, responsive layout, localStorage refresh, CSV/JSON download and accessibility checks remain outstanding.
 
 ## Lab 011 model specification
