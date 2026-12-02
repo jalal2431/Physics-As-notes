@@ -1,5 +1,5 @@
 (function(root){"use strict";
-const HEADS_CM=Object.freeze([10,20,30,40,50]),VOLUME_ML=20,FLOW_COEFFICIENT=.42,MEAN_HEAD_FACTOR=.92;
+const HEADS_CM=Object.freeze([10,20,30,40,50]),VOLUME_ML=50,FLOW_COEFFICIENT=.42,MEAN_HEAD_FACTOR=.92;
 const OFFSETS_S=Object.freeze([[-.1,0,.1],[0,.1,-.1],[.1,-.1,0],[-.1,.1,0],[0,-.1,.1]]);
 function idealTime(head){const h=Number(head);if(!HEADS_CM.includes(h))throw new RangeError("Unsupported starting head.");return VOLUME_ML/(FLOW_COEFFICIENT*h*MEAN_HEAD_FACTOR)}
 function readingFor(head,repeat){const i=HEADS_CM.indexOf(Number(head));if(i<0||!Number.isInteger(repeat)||repeat<0||repeat>2)throw new RangeError("Unknown head or repeat.");return Math.round((idealTime(head)+OFFSETS_S[i][repeat])*10)/10}
