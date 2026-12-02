@@ -80,3 +80,14 @@ Before release:
 - Test missing equipment, open switch, invalid stored state and unavailable localStorage.
 - Verify no changes outside `physics/practical/`.
 - Do not claim visual QA until a real browser test is performed.
+
+
+## Build 02 progress — typed apparatus ports
+
+The first Build 02 increment replaces generic apparatus-to-apparatus links with typed virtual connection endpoints. Each endpoint has an apparatus identity, port identity and compatibility family. The current families are support mounts, mechanical hooks, electrical terminals and electrical meter probes. Meter probes may connect to electrical terminals; incompatible families are rejected before a connection is saved.
+
+The Hooke's-law investigation now requires five explicit port-to-port relationships. The series-circuit investigation requires seven: five series-path connections plus separate positive and negative voltmeter probe connections across the fixed resistor. A valid setup must match the required endpoint pairs; merely linking the correct two apparatus items through the wrong ports does not unlock measurements.
+
+Legacy saved links without port identities are discarded when the session loads. This is intentional: the new engine does not silently treat old generic links as correctly wired. Students can reconnect the setup using the typed-port selectors.
+
+This is still a constrained connection engine, not freeform wire drawing or a general circuit solver. Visual placement, snapping, orientation, electrical node topology and arbitrary circuit solving remain future Build 02 work.
