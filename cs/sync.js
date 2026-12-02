@@ -197,7 +197,7 @@ let pill=null;
 function paintPill(){
   if(!document.body)return;
   if(!pill){pill=document.createElement('a');pill.className='mpill';pill.setAttribute('role','status');pill.setAttribute('aria-live','polite');pill.href=(window.ASP_HUB?'':'index.html')+'#account';
-    const st=document.createElement('style');st.textContent='.mpill{position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:49;max-width:calc(100vw - 130px);background:#181c30;color:#e9ebf5;border:1px solid #3a3f5c;padding:.45rem .8rem;border-radius:999px;font:600 12px Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 16px #0008;line-height:1.3}.mpill b{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:.45rem;background:#8a94b0}.mpill.ok b{background:#4ade80}.mpill.wa b{background:#fbbf24}.mpill.er b{background:#f87171}.mpill:focus-visible{outline:2px solid #f5b942;outline-offset:2px}';
+    const st=document.createElement('style');st.textContent='.cspill{position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:49;max-width:calc(100vw - 130px);background:#10251a;color:#e9f5ed;border:1px solid #315c41;padding:.45rem .8rem;border-radius:999px;font:600 12px Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 16px #0008;line-height:1.3}.cspill b{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:.45rem;background:#8a94b0}.cspill.ok b{background:#4ade80}.cspill.wa b{background:#fbbf24}.cspill.er b{background:#f87171}.cspill:focus-visible{outline:2px solid #f5b942;outline-offset:2px}';
     document.head.appendChild(st);document.body.appendChild(pill);}
   const m=state.mode;let t,c='';
   if(!configured)t='Saved on this device only';
@@ -210,7 +210,7 @@ function paintPill(){
   else if(m==='error'){t="Can't sync · tap for details";c='er';}
   else if(m==='off')t='Saved on this device only';
   if(ASP.refreshHint&&!window.ASP_HUB&&m==='saved'){t='Newer progress loaded · refresh page';c='ok';}
-  pill.className='mpill '+c;pill.innerHTML='<b aria-hidden="true"></b>'+t;pill.title=state.msg||t;
+  pill.className='cspill '+c;pill.innerHTML='<b aria-hidden="true"></b>'+t;pill.title=state.msg||t;
 }
 
 /* ---------- start-up ---------- */
