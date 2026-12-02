@@ -183,7 +183,7 @@ const ASP=window.ASPSync={
   async setEmail(email){const {error}=await sb.auth.updateUser({email},{emailRedirectTo:SITE()});if(error)throw new Error(friendly(error));},
   async setName(name){const {error}=await sb.from('profiles').update({display_name:name||null,updated_at:iso(Date.now())}).eq('id',user.id);if(error)throw new Error(friendly(error));await sb.auth.updateUser({data:{display_name:name||''}});state.name=name;emit();},
   async getName(){if(!user)return'';const {data}=await sb.from('profiles').select('display_name').eq('id',user.id).maybeSingle();return data&&data.display_name||'';},
-  async signOut(force){clearTimeout(flushTimer);try{await flush();}catch(e){}if(!force&&Object.keys(getDirty()).length)throw new Error('unsynced');await sb.auth.signOut();user=null;clearLocal();ls.del('cs-owner');setState('guest');window.dispatchEvent(new CustomEvent('cs-synced',{detail:{changed:true}}));},
+  async signOut(force){clearTimeout(flushTimer);try{await flush();}catch(e){}if(!force&&state.mode==='error'&&localRows().size)throw new Error('Cloud sync has not completed. Your CS progress is still on this device. Apply the CS database migration, sync successfully, and export a backup before signing out.');if(!force&&Object.keys(getDirty()).length)throw new Error('unsynced');await sb.auth.signOut();user=null;clearLocal();ls.del('cs-owner');setState('guest');window.dispatchEvent(new CustomEvent('cs-synced',{detail:{changed:true}}));},
   syncNow:()=>user?syncNow(false):Promise.resolve(),
   async deleteMyData(){ // removes every saved row from the cloud and clears this device
     if(!user)return;for(const t of TABLES){const {error}=await sb.from(TN(t)).delete().eq('user_id',user.id);if(error)throw new Error(friendly(error));}
