@@ -48,13 +48,20 @@
 
   function runChecks() {
     const h = hookeLaw({ massKg: 0.1, springConstant: 25, repeat: 0 });
+    const same = hookeLaw({ massKg: 0.1, springConstant: 25, repeat: 0 });
+    const next = hookeLaw({ massKg: 0.1, springConstant: 25, repeat: 1 });
     const c = seriesCircuit({ emfV: 1.5, internalResistanceOhm: 0.35, fixedResistanceOhm: 10, rheostatOhm: 0 });
+    const highR = seriesCircuit({ rheostatOhm: 40 });
     const open = seriesCircuit({ closed: false });
     return {
       hookeForce: Math.abs(h.forceN - 0.981) < 1e-10,
       hookeResolution: Math.abs(h.measuredExtensionM / 0.001 - Math.round(h.measuredExtensionM / 0.001)) < 1e-10,
+      repeatDeterminism: h.measuredExtensionMm === same.measuredExtensionMm,
+      repeatVariation: h.measuredExtensionMm !== next.measuredExtensionMm,
       circuitOhmLaw: Math.abs(c.currentA - 1.5 / 10.35) < 1e-12,
-      circuitMeterResolution: Math.abs(c.measuredVoltageV / 0.001 - Math.round(c.measuredVoltageV / 0.001)) < 1e-10,
+      ammeterResolution: Math.abs(c.measuredCurrentA / 0.0001 - Math.round(c.measuredCurrentA / 0.0001)) < 1e-8,
+      voltmeterResolution: Math.abs(c.measuredVoltageV / 0.001 - Math.round(c.measuredVoltageV / 0.001)) < 1e-8,
+      circuitMonotonic: c.measuredCurrentA > highR.measuredCurrentA,
       openSwitch: open.currentA === 0 && open.loadVoltageV === 0
     };
   }
