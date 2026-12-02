@@ -41,6 +41,7 @@ function supportGraph(bench,connections){
  const internal=[["stand","boss","rule"],["boss","stand","spring"],["spring","boss","hanger"],["hanger","spring","masses"]];
  internal.forEach(([id,a,b])=>{if(bench.includes(id))link(node(id,a),node(id,b));});
  if(bench.includes("pivot")){[["boss","stand","pivot"],["pivot","support","rule"],["rule","pivot","hanger"],["hanger","rule","masses"]].forEach(([id,a,b])=>{if(bench.includes(id))link(node(id,a),node(id,b));});}
+ if(bench.includes("force-board")){[["force-sensor-left","mount","ring"],["force-sensor-right","mount","ring"],["force-ring","sensorLeft","sensorRight"],["force-ring","sensorLeft","hanger"]].forEach(([id,a,b])=>{if(bench.includes(id))link(node(id,a),node(id,b));});}
  return adj;
 }
 function connected(adj,start,finish){
@@ -81,6 +82,15 @@ function validateMoments({bench=[],connections=[]}={}){
  if(unexpected.length)reasons.push("Remove unsupported connections from this investigation.");
  return {validated:true,setupReady:!!setupReady,pathValid,missingApparatus,missing,reasons};
 }
+function validateForceBalance({bench=[],connections=[]}={}){
+ const required=A.experiments.forceBalance.required,missingApparatus=required.filter(x=>!bench.includes(x)),validRows=connections.filter(c=>C.validConnection(c,bench)),expected=A.experiments.forceBalance.requiredConnections;
+ const key=c=>[node(c.from,c.fromPort),node(c.to,c.toPort)].sort().join("::"),actual=new Set(validRows.map(key)),missing=expected.filter(c=>!actual.has(key(c))),unexpected=validRows.filter(c=>!expected.some(x=>key(x)===key(c)));
+ const path=pathBetween(supportGraph(bench,validRows),node("force-board","sensorLeft"),node("masses","hanger")),sequence=componentSequence(path),want=["force-board","force-sensor-left","force-ring","hanger","masses"];
+ const pathValid=sequence.length===want.length&&sequence.every((x,i)=>x===want[i]);
+ const setupReady=!missingApparatus.length&&!missing.length&&!unexpected.length&&pathValid;
+ const reasons=[];if(missingApparatus.length)reasons.push("Missing apparatus: "+missingApparatus.join(", "));if(missing.length)reasons.push("Complete both force-sensor connections and the hanging-load connections.");if(!pathValid)reasons.push("The force-board-to-ring-to-load path is incomplete.");if(unexpected.length)reasons.push("Remove unsupported connections from this investigation.");
+ return {validated:true,setupReady:!!setupReady,pathValid,missingApparatus,missing,reasons};
+}
 function validate({bench=[],connections=[],switchClosed=true}={}){
  const required=["cell","leads","switch","rheostat","ammeter","resistor","voltmeter"];
  const missingApparatus=required.filter(x=>!bench.includes(x));
@@ -107,7 +117,8 @@ function runChecks(){
  const wrong=validate({bench,connections:wrongMeter,switchClosed:true});
  const support=validateHooke({bench:hbench,connections:hrows}),brokenSupport=validateHooke({bench:hbench,connections:hrows.filter((x,i)=>i!==3)}),detachedRule=validateHooke({bench:hbench,connections:hrows.filter((x,i)=>i!==4)});
  const m=A.experiments.moments,mb=m.required.slice(),mr=m.requiredConnections.map(x=>Object.assign({},x)),moments=validateMoments({bench:mb,connections:mr}),brokenMoments=validateMoments({bench:mb,connections:mr.filter((x,i)=>i!==2)});
- return {validSeriesLoop:good.setupReady&&good.closedLoop,openSwitchKeepsSetupButOpensLoop:open.setupReady&&!open.closedLoop,brokenLoopRejected:!broken.setupReady,wrongVoltmeterPolarityRejected:!wrong.setupReady,validMechanicalSupport:support.setupReady,brokenLoadSupportRejected:!brokenSupport.setupReady,detachedRuleRejected:!detachedRule.setupReady,validMomentsSupport:moments.setupReady,brokenPivotRulePathRejected:!brokenMoments.setupReady};
+ const f=A.experiments.forceBalance,fb=f.required.slice(),fr=f.requiredConnections.map(x=>Object.assign({},x)),force=validateForceBalance({bench:fb,connections:fr}),brokenForce=validateForceBalance({bench:fb,connections:fr.filter((x,i)=>i!==3)});
+ return {validSeriesLoop:good.setupReady&&good.closedLoop,openSwitchKeepsSetupButOpensLoop:open.setupReady&&!open.closedLoop,brokenLoopRejected:!broken.setupReady,wrongVoltmeterPolarityRejected:!wrong.setupReady,validMechanicalSupport:support.setupReady,brokenLoadSupportRejected:!brokenSupport.setupReady,detachedRuleRejected:!detachedRule.setupReady,validMomentsSupport:moments.setupReady,brokenPivotRulePathRejected:!brokenMoments.setupReady,validForceBalanceSupport:force.setupReady,brokenSecondSensorRejected:!brokenForce.setupReady};
 }
-window.StudyHubOpenLabTopology=Object.freeze({validate,validateHooke,validateMoments,runChecks});
+window.StudyHubOpenLabTopology=Object.freeze({validate,validateHooke,validateMoments,validateForceBalance,runChecks});
 })();
