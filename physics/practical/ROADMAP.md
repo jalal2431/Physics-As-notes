@@ -187,14 +187,14 @@ Add a student lab notebook and consider separate Supabase tables only after sche
 **Build 03 validation record — parallel circuit and graphs:** the model verifies equivalent resistance, current conservation and open-switch behaviour. Topology tests accept the complete network and independently reject either missing resistor branch. Fake-DOM integration records a valid network reading, renders the branch-current table and exports the correct CSV schema. Two-reading graph integration passed for all six investigations; single- and multi-series SVG plots render with axes and measured points. The plotted connecting lines are not best-fit lines. Browser/mobile QA remains outstanding.
 
 
-**Build 03 — consolidated implementation status:** six investigations are now implemented: Hooke's law, series-circuit resistance, metre-rule balance, two-support force equilibrium, filament-lamp I–V, and a fixed two-branch parallel network. Each has a dedicated model, apparatus requirements, typed connections, a constrained topology validator, controls, results table, CSV/JSON session export and a live SVG graph. Model regression checks and fake-DOM integration checks pass. The graph joins measured/calculated points to show trends; it does not calculate best-fit lines or gradients.
+**Build 03 — consolidated implementation status:** seven investigations are now implemented: Hooke's law, series-circuit resistance, metre-rule balance, two-support force equilibrium, simple pendulum, filament-lamp I–V, and a fixed two-branch parallel network. Each has a dedicated model, apparatus requirements, typed connections, a constrained topology validator, controls, results table, CSV/JSON session export and a live SVG graph. Model regression checks and fake-DOM integration checks pass. The graph joins measured/calculated points to show trends; it does not calculate best-fit lines or gradients.
 
 **Build 04 — release hardening and browser QA (not complete):**
 - [ ] Inspect the current branch tip in a fresh Vercel preview; the currently discoverable preview is stale and points to commit `f886ced`, not the latest branch tip.
-- [ ] Real-browser desktop smoke tests for all six investigations.
+- [ ] Real-browser desktop smoke tests for all seven investigations.
 - [ ] Real mobile touch, drag, viewport, graph scrolling and apparatus layout tests.
 - [ ] Keyboard-only and screen-reader review, including focus order and status announcements.
-- [ ] Refresh/persistence tests with all six experiment records and backward compatibility with old version-1 sessions.
+- [ ] Refresh/persistence tests with all seven experiment records and backward compatibility with old version-1 sessions.
 - [ ] Actual CSV and JSON downloads opened and checked for every experiment.
 - [ ] Verify open-switch behaviour, invalid connection lockouts, range boundaries and repeat-reading behaviour in browser.
 - [ ] Run existing Physics P1/P2, Maths, CS, auth and root-homepage regression checks.
@@ -202,3 +202,6 @@ Add a student lab notebook and consider separate Supabase tables only after sche
 - [ ] Update the release checklist and obtain explicit user approval before any merge or production deployment.
 
 **Scope boundaries:** detailed cable physics, arbitrary circuit solving, general mechanical constraint solving and thermal investigations are not silently claimed as complete. Thermal apparatus is considered only after the current mechanics and electricity families pass manual scientific and interaction QA. Phase 4 is not release-complete until Build 04 gates are passed.
+
+
+**Build 03 — simple pendulum implementation (automated checks passed; browser/export E2E pending):** added a dedicated string/bob apparatus pair, stopwatch and metre-rule support, typed support graph, bounded simple-pendulum model, length control, ten-oscillation timing, period/T² result columns, CSV export and T²-versus-length live graph. The model is limited to small angular displacement, a point bob and negligible damping. The topology validator rejects a missing string-to-bob connection. Fake-DOM integration confirms the apparatus setup, timing record, slider persistence and graph update.
