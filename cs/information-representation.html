@@ -120,7 +120,7 @@
 <p>A <b>bitmap</b> (or raster image) stores an image as a rectangular grid of <b>pixels</b>. Each pixel has a binary value representing its colour. The image file includes a <b>file header</b> containing information needed to interpret the image data, such as dimensions and colour information.</p>
 <div class="two">
 <div class="card"><h3>Image resolution</h3><p>The image dimensions in pixels, usually written width × height. A 1920 × 1080 image contains 2,073,600 pixels.</p></div>
-<div class="card"><h3>Colour depth / bit depth</h3><p>The number of bits used to encode each pixel's colour. With n bits, up to 2ⁿ different values can be represented.</p></div>
+<div class="card"><h3>Colour depth / bit depth</h3><p>The number of bits used to encode each pixel's colour. With n bits, up to 2ⁿ different values can be represented. For example, 4-bit colour depth allows 16 possible values; 8-bit colour depth allows 256.</p></div>
 </div>
 <p><b>Screen resolution</b> describes the number of pixels the display can show. <b>Image resolution</b> describes the pixel dimensions of the image itself. They are related when an image is displayed, but they are not interchangeable terms.</p>
 <h3>Estimating uncompressed bitmap file size</h3>
@@ -136,7 +136,7 @@
 
 <section class="section" id="vector">
 <h2>1.2.4–1.2.5 Vector graphics</h2>
-<p>A <b>vector graphic</b> stores an image as a collection of drawing instructions rather than a grid of individual pixels. The file describes objects and their properties so the computer can redraw the image at the required size.</p>
+<p>A <b>vector graphic</b> stores an image as a collection of drawing instructions rather than a grid of individual pixels. The file contains a drawing command for each object and its properties (for example, coordinates, dimensions, fill colour, line colour and line thickness), organised into a drawing list. The computer uses this list to redraw the image at the required size.</p>
 <div class="three">
 <div class="card"><h3>Drawing object</h3><p>An individual item, such as a line, circle, rectangle or curve.</p></div>
 <div class="card"><h3>Property</h3><p>Information describing an object, such as its position, dimensions, fill colour, line colour or thickness.</p></div>
@@ -155,12 +155,12 @@
 <p>Sound in the physical world is an <b>analogue</b> signal: its amplitude varies continuously over time. A computer stores a digital approximation by taking measurements called <b>samples</b> at regular time intervals and representing each sample as a binary number.</p>
 <div class="two">
 <div class="card"><h3>Sampling rate</h3><p>The number of samples taken per second, measured in hertz (Hz). A higher rate captures more points each second and can represent faster changes in the waveform.</p></div>
-<div class="card"><h3>Sampling resolution</h3><p>The number of bits used to represent each sample's amplitude. A higher resolution provides more possible amplitude levels and a closer approximation of the original amplitude.</p></div>
+<div class="card"><h3>Sampling resolution</h3><p>The number of bits used to represent each sample's amplitude. A higher sampling resolution provides more possible amplitude levels (2ⁿ for n bits per sample) and a closer approximation of the original amplitude.</p></div>
 </div>
 <figure class="lab"><h3>What sampling does</h3><svg viewBox="0 0 600 190" role="img" aria-label="Analogue waveform and sampled points"><path d="M18 94 C50 12 82 12 114 94 S178 176 210 94 S274 12 306 94 S370 176 402 94 S466 12 498 94 S562 176 582 94" fill="none" stroke="#4ade80" stroke-width="3"/><g stroke="#a3e635" stroke-width="1.5" stroke-dasharray="4 4"><path d="M34 94V150 M88 36V150 M142 125V150 M196 120V150 M250 24V150 M304 94V150 M358 164V150 M412 68V150 M466 24V150 M520 124V150 M574 118V150"/></g><g fill="#a3e635"><circle cx="34" cy="94" r="5"/><circle cx="88" cy="36" r="5"/><circle cx="142" cy="125" r="5"/><circle cx="196" cy="120" r="5"/><circle cx="250" cy="24" r="5"/><circle cx="304" cy="94" r="5"/><circle cx="358" cy="164" r="5"/><circle cx="412" cy="68" r="5"/><circle cx="466" cy="24" r="5"/><circle cx="520" cy="124" r="5"/><circle cx="574" cy="118" r="5"/></g><text x="20" y="180" fill="#a4bcae" font-size="12">Green curve: continuous analogue signal · dots: sample measurements</text></svg><figcaption>A digital recording stores discrete sample values, not the complete continuous waveform.</figcaption></figure>
 <h3>Effects on accuracy and file size</h3>
 <ul><li>Higher sampling rate: more measurements per second, better representation of rapid changes, and a larger file.</li><li>Higher sampling resolution: more possible amplitude values, more precise amplitude measurements, and a larger file.</li><li>Longer duration: more samples, so a larger file.</li><li>More channels (for example stereo instead of mono): more sample data per time interval.</li></ul>
-<div class="eq">Uncompressed sound size (bits) = sample rate × sampling resolution × duration × channels</div>
+<div class="eq">Uncompressed sound size (bits) = sample rate × sampling resolution × duration × channels</div><p class="small">Syllabus boundary: Cambridge explicitly requires you to explain how sampling rate and resolution affect file size and accuracy; it does not separately list sound file-size calculations as a required calculation skill. This calculator is included as an extension to make the relationship concrete.</p>
 <p>Use seconds for duration. For mono, channels = 1; for stereo, channels = 2. This estimates the raw sample data and excludes headers and compression unless the question says otherwise.</p>
 <div class="ex"><b>Worked example — 10 seconds, 22,050 Hz, 16-bit, stereo</b><div class="eq">22,050 × 16 × 10 × 2 = 7,056,000 bits<br>7,056,000 ÷ 8 = 882,000 bytes</div></div>
 <div class="row"><button class="btn g bm" data-bm="ir:sound" data-label="Digital sound and sampling">☆ Bookmark this section</button></div>
@@ -168,7 +168,7 @@
 
 <section class="section" id="compression">
 <h2>1.3 Compression</h2>
-<p><b>Compression</b> reduces the number of bits needed to store or transmit data. Smaller files use less storage, take less time to transfer at the same data rate, and can reduce bandwidth requirements.</p>
+<p><b>Compression</b> reduces the number of bits needed to store or transmit data. Smaller files use less storage, take less time to transfer at the same data rate, and can reduce bandwidth requirements. Examples include sending email attachments, loading web images, storing backups and streaming audio or video.</p>
 <div class="two">
 <div class="card"><h3>Lossless compression</h3><p>The original data can be reconstructed exactly after decompression. Use it when every bit matters, such as text, program files, data tables and images that must remain exact.</p><span class="tag">Reversible</span></div>
 <div class="card"><h3>Lossy compression</h3><p>Some information is permanently discarded to achieve a smaller file. It can be suitable for photographs, music or video when a small loss in quality is acceptable.</p><span class="tag">Not exactly reversible</span></div>
@@ -218,7 +218,7 @@
 <li><a href="https://pml.nist.gov/cuu/Units/binary.html" target="_blank" rel="noopener">NIST: binary prefixes</a> — IEC binary prefix values and symbols.</li>
 <li><a href="https://www.unicode.org/faq/utf_bom.html" target="_blank" rel="noopener">Unicode Consortium: UTF FAQ</a> — Unicode code space and UTF-8/16/32 distinctions.</li>
 <li><a href="https://www.unicode.org/standard/principles.html" target="_blank" rel="noopener">Unicode Standard: principles</a> — character code points and encoding forms.</li>
-<li><a href="https://media.aqa.org.uk/resources/computing/AQA-8525-TG-RLE.PDF" target="_blank" rel="noopener">AQA: Run-length encoding teaching guide</a> — lossless RLE principles and examples (supporting reference, not Cambridge-specific).</li>
+<li><a href="https://media.aqa.org.uk/resources/computing/AQA-8525-TG-RLE.PDF" target="_blank" rel="noopener">AQA: Run-length encoding teaching guide</a> — lossless RLE principles and examples (supporting reference, not Cambridge-specific).</li><li><a href="https://beckassets.blob.core.windows.net/product/readingsample/15979592/9781107546738_excerpt_001.pdf" target="_blank" rel="noopener">Cambridge University Press textbook sample</a> — supporting explanation of vector drawing lists and object properties.</li><li><a href="https://revision.examplicity.org/computer-science/9618/information-representation" target="_blank" rel="noopener">Examplicity: Cambridge 9618 Information Representation</a> — supplementary topic explanations and exam-style reasoning.</li>
 </ul>
 <div class="note"><b>Practice integrity:</b> questions on this page are original. Use official Cambridge past papers and mark schemes separately for authentic exam practice; this site does not reproduce copyrighted examination material.</div>
 </section>
