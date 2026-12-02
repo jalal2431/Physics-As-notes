@@ -30,8 +30,8 @@
 ## Lab 010 validation status
 
 - The model equations were independently checked against the configured ideal cell values.
-- The rounded deterministic dataset gives a least-squares gradient of approximately −2.0021 V A⁻¹ and intercept 1.5008 V, recovering r ≈ 2.0021 Ω and E ≈ 1.5008 V.
-- Source-level test assertions have been added for paired readings, processing, regression, parameter recovery and invalid inputs. The test file has not yet been executed in a Node runtime.
+- The Node-executed deterministic dataset gives a least-squares gradient of approximately −2.0095 V A⁻¹ and intercept 1.5036 V, recovering r ≈ 2.0095 Ω and E ≈ 1.5036 V.
+- `node --check` passed for `model.js` and `model.test.js`; `node model.test.js` passed all assertions for paired readings, processing, regression, parameter recovery, point tolerances and invalid inputs.
 - Static syntax, HTML-selector, browser interaction, localStorage refresh and CSV/JSON end-to-end checks remain outstanding.
 
 ## Lab 006 model specification
@@ -117,7 +117,7 @@
 - Static selector audit found no referenced IDs missing from the HTML and no duplicate HTML IDs (36 JavaScript ID references checked).
 - Local progress restoration now validates saved distance arrays, reading ranges and plotted-point IDs before accepting stored data; malformed storage falls back to a clean state.
 - Responsive visual QA, keyboard/accessibility review, localStorage refresh test and CSV/JSON download E2E test remain outstanding.
-- Git comparison against `main` reports 62 commits ahead, zero behind; all 32 files returned in the comparison are under `physics/practical/`. No files outside the practical workspace are changed. The current branch comparison is 81 commits ahead, zero behind, with 38 changed files before Lab 008 was added; refresh comparison after the latest commits; all are under `physics/practical/`.
+- The latest Git comparison against `main` reports 118 commits ahead, zero behind, with 56 changed files. Every changed path is under `physics/practical/`; no files outside the practical workspace are changed.
 
 ## Release gates still outstanding
 
