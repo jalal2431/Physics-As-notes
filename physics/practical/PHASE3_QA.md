@@ -38,6 +38,12 @@
 - Practical Lab navigation now lists six guided lab entries and the context catalogue; Lab 006 is linked directly from its May/June 2025 variant 32 context card.
 - Git comparison confirmed the prior Phase 3 changes were under `physics/practical/`.
 
+## Current Phase 3 regression run
+
+- Re-executed all four Phase 3 model test suites on the current branch: force equilibrium, moments, tube flow and LDR distance; all passed.
+- Recompiled all four lab workflows and model scripts for JavaScript syntax; all passed.
+- Lab 006 static HTML/JavaScript ID audit passed with no missing IDs or duplicate IDs.
+
 ## Lab 006 validation status
 
 - `model.test.js` was executed in an isolated JavaScript runtime; all assertions passed.
