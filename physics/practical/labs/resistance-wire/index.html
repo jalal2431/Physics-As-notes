@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071321">
+<title>Resistance of a Wire | StudyHub Practical Lab</title>
+<meta name="description" content="An original guided virtual investigation of how the resistance of a uniform wire depends on its length for Cambridge AS Physics 9702 Paper 3 skills.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css"><link rel="stylesheet" href="../spring-oscillation/lab.css"><link rel="stylesheet" href="lab.css">
+<script defer src="model.js"></script><script defer src="lab.js"></script>
+</head>
+<body class="spring-lab resistance-lab">
+<header class="topbar">
+<a class="brand" href="../../index.html"><span class="brand-mark">P3</span><span>PHYSICS <b>LAB</b></span></a>
+<div class="top-meta"><span class="live-dot"></span> GUIDED INVESTIGATION · 02</div>
+<a class="back-link" href="../../index.html">← Practical Lab</a>
+</header>
+<main class="lab-main">
+<div class="crumb"><a href="../../index.html">Practical Lab</a><span>/</span><a href="../../index.html">Guided labs</a><span>/</span><b>Resistance of a wire</b></div>
+<section class="lab-hero">
+<div><div class="lab-kicker">VIRTUAL EXPERIMENT 002 · ELECTRICITY</div><h1>Resistance <span>of a wire</span></h1><p>Investigate how the resistance of a uniform wire depends on its length. Collect paired voltmeter and ammeter readings, calculate resistance, plot a graph and interpret its gradient.</p>
+<div class="hero-tags"><span>METERS</span><span>CIRCUITS</span><span>TABLES</span><span>GRAPH</span><span>EVALUATION</span></div></div>
+<div class="hero-formula"><span>MODEL RELATIONSHIP</span><strong>R ∝ L</strong><small>For a uniform wire of constant material, cross-sectional area and temperature.</small></div>
+</section>
+<div class="lab-notice"><b>Simulation notice</b><span>This is an original virtual investigation. All readings are simulated; no physical circuit or apparatus is required.</span></div>
+<nav class="step-nav" aria-label="Investigation stages">
+<button class="step active" data-step="method"><i>01</i><span>Method &amp; model</span></button>
+<button class="step" data-step="collect"><i>02</i><span>Collect readings</span><em id="collect-status">0/15</em></button>
+<button class="step" data-step="process"><i>03</i><span>Process data</span></button>
+<button class="step" data-step="analyse"><i>04</i><span>Graph &amp; conclusion</span></button>
+</nav>
+<section class="lab-stage active" id="stage-method">
+<div class="stage-heading"><div><div class="lab-kicker">STAGE 01 / UNDERSTAND THE EXPERIMENT</div><h2>Method &amp; model</h2><p>Identify the variables, apparatus and electrical measurements before collecting data.</p></div><span class="stage-time">~ 3 MIN</span></div>
+<div class="two-col">
+<article class="lab-card"><div class="card-kicker">EXPERIMENTAL QUESTION</div><h3>How does wire length affect resistance?</h3><p>Change the length of the same uniform resistance wire between the contacts. Measure the potential difference across the selected length and the current through it.</p><div class="variables"><div><small>INDEPENDENT VARIABLE</small><b>Length of wire, L / m</b></div><div><small>DEPENDENT VARIABLE</small><b>Resistance, R / Ω</b></div><div><small>CONTROL VARIABLES</small><b>Wire material, diameter, supply setting and temperature</b></div></div></article>
+<article class="lab-card apparatus-card"><div class="card-kicker">VIRTUAL CIRCUIT &amp; APPARATUS</div>
+<svg viewBox="0 0 360 225" role="img" aria-label="Schematic circuit with an ammeter in series and a voltmeter connected in parallel across the test wire">
+<rect x="8" y="8" width="344" height="209" rx="9" fill="#091a2b" stroke="#2b4662"/>
+<path d="M55 70 H105 M145 70 H200 M285 70 H315 V170 H55 V145 M55 112 V70" fill="none" stroke="#8da5c1" stroke-width="3"/>
+<circle cx="125" cy="70" r="20" fill="#183c5c" stroke="#43c9f5" stroke-width="2"/><text x="125" y="75" fill="#e7effa" font-size="14" text-anchor="middle" font-family="DM Mono">A</text>
+<path d="M200 70 l10 -9 12 18 12 -18 12 18 12 -18 12 18 15 -9" fill="none" stroke="#43c9f5" stroke-width="3" stroke-linejoin="round"/>
+<path d="M200 70 V128 H226 M264 128 H285 V70" fill="none" stroke="#a18cff" stroke-width="2.5"/>
+<circle cx="245" cy="128" r="19" fill="#183c5c" stroke="#a18cff" stroke-width="2"/><text x="245" y="133" fill="#e7effa" font-size="14" text-anchor="middle" font-family="DM Mono">V</text>
+<path d="M55 112 V145" stroke="#8da5c1" stroke-width="3"/><path d="M42 112 H68 M46 145 H64" stroke="#43c9f5" stroke-width="3"/>
+<text x="82" y="43" fill="#a9bed7" font-size="10" font-family="DM Mono">LOW-VOLTAGE SUPPLY</text><text x="125" y="108" fill="#43c9f5" font-size="10" text-anchor="middle" font-family="DM Mono">AMMETER</text><text x="245" y="164" fill="#b9aaff" font-size="10" text-anchor="middle" font-family="DM Mono">VOLTMETER</text><text x="244" y="47" fill="#43c9f5" font-size="10" text-anchor="middle" font-family="DM Mono">TEST WIRE</text>
+</svg><div class="apparatus-caption">Schematic only · readings are simulated</div></article>
+</div>
+<article class="lab-card model-card"><div class="card-kicker">PHYSICAL MODEL &amp; ASSUMPTIONS</div><div class="model-grid"><div><h3>Relationship</h3><p>For a uniform wire, <b>R = ρL/A</b>. If the material and cross-sectional area remain constant, resistance is proportional to length. A graph of R against L should be approximately linear.</p></div><div><h3>Simulation parameters</h3><ul><li>Resistance per unit length: <b>4.00 Ω m⁻¹</b></li><li>Wire lengths: <b>0.20 m to 1.00 m</b></li><li>Three paired voltage/current readings per length</li><li>Voltmeter resolution: <b>0.01 V</b>; ammeter: <b>0.001 A</b></li></ul></div></div>
+<details class="assumption-details"><summary>How are the simulated readings produced?</summary><p>The ideal resistance is 4.00 Ω per metre. A low fixed supply setting is used in the model. Voltage and current readings have small fixed offsets and are rounded to the simulated meter resolutions. The offsets are bounded and deterministic, so the same run always reproduces the same data. They are a teaching model, not a statistical model of a particular real meter.</p><p>The model assumes a uniform wire, constant cross-sectional area and material, negligible contact resistance, and constant temperature. Heating and contact resistance are discussed as limitations to evaluate.</p></details></article>
+<div class="stage-actions"><span class="helper">Read the method and circuit roles before collecting data.</span><button class="primary-btn" data-next="collect">Start collecting data →</button></div>
+</section>
+<section class="lab-stage" id="stage-collect">
+<div class="stage-heading"><div><div class="lab-kicker">STAGE 02 / MEASUREMENT</div><h2>Collect your readings</h2><p>For each wire length, record three paired voltmeter and ammeter readings.</p></div><span class="stage-time">~ 8 MIN</span></div>
+<div class="collection-layout">
+<article class="lab-card control-card"><div class="card-kicker">VIRTUAL APPARATUS CONTROL</div><label for="length-select">Length of test wire, L</label><select id="length-select"><option value="0.2">0.20 m</option><option value="0.4">0.40 m</option><option value="0.6">0.60 m</option><option value="0.8">0.80 m</option><option value="1">1.00 m</option></select>
+<div class="wire-visual"><div class="wire-terminal"></div><div class="wire-core"></div><div class="wire-terminal"></div><div class="wire-scale"></div><b id="length-visual-label">0.20 m</b></div>
+<div class="timing-display"><small>VIRTUAL METERS · VOLTAGE / CURRENT</small><strong id="meter-display">—.—— <em>V</em></strong><span id="current-display">Current: —.—— A</span><span id="repeat-label">Repeat 1 of 3</span></div>
+<button class="primary-btn full" id="take-reading">Take meter readings <span>↗</span></button>
+<p class="helper" id="reading-feedback" role="status">Select a wire length and take your first paired reading.</p>
+<div class="repeat-track" id="repeat-track"><i></i><i></i><i></i></div>
+</article>
+<article class="lab-card readings-card"><div class="card-kicker">YOUR RAW DATA</div><div class="readings-head"><h3>Meter record</h3><span id="reading-count">0 / 15 pairs</span></div>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Length / m</th><th>V₁ / V</th><th>I₁ / A</th><th>V₂ / V</th><th>I₂ / A</th><th>V₃ / V</th><th>I₃ / A</th><th>Status</th></tr></thead><tbody id="raw-table"></tbody></table></div>
+<div class="table-foot"><span>Keep each voltage and current pair together.</span><button class="small-btn" id="reset-run">Reset this experiment</button></div></article>
+</div>
+<div class="stage-actions"><span class="helper" id="collect-hint">Complete all 15 paired readings to unlock data processing.</span><button class="primary-btn" id="to-process" disabled>Process results →</button></div>
+</section>
+<section class="lab-stage" id="stage-process">
+<div class="stage-heading"><div><div class="lab-kicker">STAGE 03 / PRESENTATION</div><h2>Calculate resistance</h2><p>Use each paired voltmeter and ammeter reading to calculate resistance, then find the mean for each length.</p></div><span class="stage-time">~ 5 MIN</span></div>
+<article class="lab-card"><div class="card-kicker">CALCULATION GUIDE</div><div class="equation-row"><div><small>OHM'S LAW</small><b>R = V / I</b></div><div><small>REPEAT VALUES</small><b>R₁, R₂, R₃</b></div><div><small>MEAN RESISTANCE</small><b>mean R = (R₁ + R₂ + R₃) / 3</b></div></div><p class="helper">Calculate resistance from each paired set of readings. Half-range and percentage spread are shown as an estimate of repeat variation.</p></article>
+<article class="lab-card"><div class="card-kicker">PROCESSED RESULTS TABLE</div><div class="table-wrap"><table class="data-table processed"><thead><tr><th>Length, L / m</th><th>Mean V / V</th><th>Mean I / A</th><th>Mean R / Ω</th><th>Half-range R / Ω</th><th>Repeat uncertainty / %</th></tr></thead><tbody id="processed-table"></tbody></table></div><div class="table-foot"><span>Resistance is calculated for each repeat before averaging.</span><button class="small-btn" id="download-csv">Export CSV ↓</button></div></article>
+<div class="stage-actions"><button class="secondary-btn" data-prev="collect">← Back to readings</button><button class="primary-btn" data-next="analyse">Plot graph →</button></div>
+</section>
+<section class="lab-stage" id="stage-analyse">
+<div class="stage-heading"><div><div class="lab-kicker">STAGE 04 / GRAPH &amp; EVALUATION</div><h2>Interpret the relationship</h2><p>Plot mean resistance against wire length and use the gradient to estimate resistance per metre.</p></div><span class="stage-time">~ 7 MIN</span></div>
+<article class="lab-card graph-card"><div class="graph-top"><div><div class="card-kicker">EXPERIMENTAL GRAPH</div><h3>Mean resistance against wire length</h3></div><span class="graph-key"><i></i> Measured data <b></b> Best-fit line</span></div>
+<div class="plot-task"><div><b>Plot the five measured points</b><p>Choose a length, read its mean resistance from your table, then click the corresponding position on the graph.</p></div><div class="plot-controls"><label for="plot-length-select">Point to plot</label><select id="plot-length-select"><option value="0.2">0.20 m</option><option value="0.4">0.40 m</option><option value="0.6">0.60 m</option><option value="0.8">0.80 m</option><option value="1">1.00 m</option></select><span id="plot-progress">0 / 5 points plotted</span></div></div>
+<div class="graph-holder" id="graph-holder"><p class="helper">Collect all readings to generate your graph.</p></div><div id="plot-feedback" class="feedback" role="status"></div>
+<div class="graph-stats"><div><small>BEST-FIT GRADIENT</small><b id="fit-gradient">—</b><span>Ω m⁻¹</span></div><div><small>Y-INTERCEPT</small><b id="fit-intercept">—</b><span>Ω</span></div><div><small>MODEL R / L</small><b>4.00</b><span>Ω m⁻¹</span></div></div></article>
+<article class="lab-card question-card"><div class="card-kicker">YOUR GRAPH ANALYSIS</div><h3>1. Estimate the gradient of your best-fit line.</h3><p>Use two well-separated points on the line. Include the unit.</p><div class="answer-row"><label for="gradient-answer">Gradient / Ω m⁻¹</label><input id="gradient-answer" type="number" step="any" placeholder="e.g. 4.00"><button class="small-btn" id="check-gradient">Check answer</button></div><div id="gradient-feedback" class="feedback" role="status"></div>
+<h3>2. What does the gradient represent?</h3><p>Calculate the resistance per metre of this uniform wire using your gradient.</p><div class="answer-row"><label for="resistance-answer">Resistance per metre / Ω m⁻¹</label><input id="resistance-answer" type="number" step="any" placeholder="Your calculated value"><button class="small-btn" id="check-resistance">Check answer</button></div><div id="resistance-feedback" class="feedback" role="status"></div>
+<h3>3. Estimate the percentage uncertainty from repeat readings at 0.60 m.</h3><p>Use half the range of the three resistance values, divide by their mean resistance and multiply by 100.</p><div class="answer-row"><label for="uncertainty-answer">Repeat uncertainty / %</label><input id="uncertainty-answer" type="number" min="0" step="any" placeholder="Enter a percentage"><button class="small-btn" id="check-uncertainty">Check answer</button></div><div id="uncertainty-feedback" class="feedback" role="status"></div>
+<h3>4. Which uncertainty estimate is larger at 0.60 m?</h3><p>Compare the repeat half-range estimate with the approximate percentage uncertainty from the digital meter resolutions (±0.005 V and ±0.0005 A).</p><div class="answer-row"><label for="dominant-answer">Larger estimate</label><select id="dominant-answer"><option value="">Choose…</option><option value="repeat">Repeat half-range</option><option value="meter">Meter resolution</option></select><button class="small-btn" id="check-dominant">Check answer</button></div><div id="dominant-feedback" class="feedback" role="status"></div></article>
+<article class="lab-card question-card"><div class="card-kicker">CONCLUSION</div><h3>Describe the relationship supported by your graph.</h3><p>Refer to both variables, the graph shape and the range investigated. Do not claim that a finite set of readings proves a universal relationship.</p><textarea id="conclusion-answer" rows="3" placeholder="As the length of the wire ..."></textarea><button class="small-btn" id="review-conclusion">Review conclusion</button><div id="conclusion-feedback" class="feedback" role="status"></div></article>
+<article class="lab-card question-card"><div class="card-kicker">EVALUATION · EXPLAIN YOUR REASONING</div><h3>Evaluate the electrical measurement method.</h3><p>Write a short evaluation that identifies a realistic limitation, explains how it affects the resistance measurement, and proposes a specific improvement. Explain why your improvement helps.</p><label for="evaluation-answer">Your evaluation</label><textarea id="evaluation-answer" rows="4" placeholder="A limitation is ... This affects resistance because ... I would improve the method by ..."></textarea><div class="rubric-hint"><b>Your response should include:</b><span>1. A realistic thermal limitation (heating or temperature change)</span><span>2. Its effect on the resistance of the wire</span><span>3. A relevant improvement (for example, low current and cooling between readings)</span></div><button class="small-btn" id="check-evaluation">Review evaluation</button><div id="evaluation-feedback" class="feedback" role="status"></div></article>
+<article class="lab-card completion-card"><div class="card-kicker">INVESTIGATION CHECKLIST</div><div id="completion-list" class="completion-list"></div><div class="completion-bottom"><div><b id="completion-title">Investigation in progress</b><p id="completion-copy">Complete the readings and analysis tasks to finish this investigation.</p></div><button class="secondary-btn" id="export-lab">Export lab record ↓</button></div></article>
+<div class="stage-actions"><button class="secondary-btn" data-prev="process">← Back to table</button><a class="quiet-link" href="../../index.html">Return to Practical Lab →</a></div>
+</section>
+<footer class="lab-footer"><span>STUDYHUB · ORIGINAL VIRTUAL PRACTICAL</span><span>Indicative feedback is not Cambridge examiner marking.</span></footer>
+</main>
+</body></html>
