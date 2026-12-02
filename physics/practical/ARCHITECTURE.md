@@ -222,3 +222,8 @@ The UI passes the validation result into `seriesCircuit`, so the live readings a
 ## Phase 4 Build 02 — visual port geometry and collision handling
 
 `open-lab/geometry.js` maps each supported apparatus port to a visual anchor on its workbench card. The SVG relationship layer uses those anchors to draw curved connections between the selected ports. `placement.js` now provides a dimension-aware nearest-free-grid placement helper used by pointer and keyboard repositioning. It approximates each card as a rectangle with a small clearance gap. This prevents ordinary card overlap but does not simulate physical apparatus geometry or cable routing.
+
+
+## Phase 4 Build 02 — mechanical support graph
+
+The topology module now has a second graph validator for the spring-extension investigation. It checks the connected support path from the stand through the boss, spring and hanger to the load, plus the separate metre-rule support. The Hooke's-law UI passes this validation into the model before recording a measurement. Mechanical connectivity is represented as a constrained support graph; no force equilibrium or general rigid-body constraint solver is implied.
