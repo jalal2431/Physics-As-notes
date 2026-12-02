@@ -164,7 +164,42 @@ Keep it a virtual model. Do not require the student to construct or load physica
 - Confirm existing P1/P2 chapter links and progress behaviours remain unchanged.
 - Do not claim visual/browser testing unless actually performed in a browser.
 
-## 10. Explicit non-goals for Phase 1
+## 10. Phase 4 — Open Laboratory architecture
+
+Phase 4 is an additive application area under `physics/practical/open-lab/`. It must not rewrite the Skills Academy or guided-lab implementations.
+
+Build 01 files:
+- `apparatus.js`: syllabus-mapped apparatus metadata and experiment requirements.
+- `models.js`: pure, deterministic physics functions with explicit parameters and self-checks.
+- `open-lab.js`: apparatus selection, workbench state, variable controls, readings, local save and export.
+- `open-lab.css`: scoped responsive presentation.
+- `README.md`: model assumptions, current capabilities, limitations and next build targets.
+
+### Simulation boundaries
+- Model values are authoritative; the UI must not fabricate readings.
+- Instrument resolution is applied before values are shown or recorded.
+- Repeated-reading variation must be bounded, documented and reproducible.
+- Keep raw instrument readings separate from any future derived calculations.
+- The first spring model uses F = mg and x = F/k in its stated linear range.
+- The first electrical model uses a low-voltage DC series circuit, internal resistance and explicit meter resolutions.
+- The workbench unlocks readings only when the selected experiment's required virtual apparatus is present.
+- All manipulation is virtual. Do not present the schematic as a guide for physical assembly.
+
+### Future reusable interaction engine
+Build 02 will introduce typed apparatus ports, compatibility validation, touch-friendly placement/snapping and a circuit topology graph. Do not represent arbitrary wire routing or freeform circuit solving as complete until those systems exist and are tested.
+
+### Persistence
+Build 01 uses only `studyhub.physics.openlab.v1` in browser localStorage. It does not access or alter Phase 1 progress, existing subject progress, authentication or Supabase. Cloud notebook work remains Phase 5 and requires a separate schema/RLS design and explicit approval.
+
+### Phase 4 acceptance gates
+- Deterministic model checks cover known physical cases and meter quantisation.
+- Changing a control updates live outputs before a reading is stored.
+- Invalid/incomplete apparatus does not permit measurements.
+- CSV and JSON exports match the visible recorded readings.
+- Local session survives refresh and reset is isolated to Open Laboratory.
+- Desktop, mobile, keyboard and accessibility checks are performed in a real browser before release.
+
+## 11. Explicit non-goals for Phase 1
 
 - No homepage redesign or homepage code changes.
 - No rewrite of existing P1/P2 content.
