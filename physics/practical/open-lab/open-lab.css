@@ -19,3 +19,7 @@
 
 .ol-bench-wires{position:absolute;inset:0;width:100%;height:100%;z-index:0;overflow:visible;pointer-events:none}
 .ol-bench-wires path{fill:none;stroke:#57c9ee;stroke-width:.65;stroke-dasharray:1.6 1.1;vector-effect:non-scaling-stroke;opacity:.82}.ol-bench-wires circle{fill:#a5eaff;stroke:#0b2639;stroke-width:.35;vector-effect:non-scaling-stroke}
+
+
+/* Build 03: live relationship graph */
+.ol-graph-panel{margin-top:14px}.ol-graph-scroll{width:100%;overflow-x:auto;border:1px solid #263f58;border-radius:8px;background:#091725}.ol-graph-svg{display:block;width:100%;min-width:520px;height:auto}.ol-graph-gridline{stroke:#243c53;stroke-width:1;stroke-dasharray:3 5}.ol-graph-axis{fill:none;stroke:#829bb6;stroke-width:1.5}.ol-graph-tick{fill:#91a8c1;font:11px 'DM Mono',monospace}.ol-graph-axis-label{fill:#c4d7e9;font:12px 'DM Sans',sans-serif}.ol-graph-legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px}.ol-graph-legend-item{display:inline-flex;align-items:center;gap:6px;color:#b9cde0;font-size:11px}.ol-graph-legend-item i{display:inline-block;width:9px;height:9px;border-radius:50%}.ol-graph-note{margin:9px 0 0;color:#8097b1;font-size:10px;line-height:1.55}.ol-graph-empty{padding:26px 14px;text-align:center;color:#8ba2ba;background:#0b1b2b;border:1px dashed #2c4863;border-radius:8px;font-size:12px}
