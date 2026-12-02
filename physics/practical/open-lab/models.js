@@ -25,12 +25,14 @@
     };
   }
 
-  function seriesCircuit({ emfV = 1.5, internalResistanceOhm = 0.35, fixedResistanceOhm = 10, rheostatOhm = 0, closed = true }) {
+  function seriesCircuit({ emfV = 1.5, internalResistanceOhm = 0.35, fixedResistanceOhm = 10, rheostatOhm = 0, closed = true, topology = null }) {
     if (emfV < 0 || internalResistanceOhm < 0 || fixedResistanceOhm <= 0 || rheostatOhm < 0) {
       throw new RangeError("Circuit values are outside the supported model.");
     }
-    if (!closed) return {
-      closed: false, currentA: 0, measuredCurrentA: 0, loadVoltageV: 0,
+    if (topology && !topology.setupReady) throw new RangeError("The circuit topology has not passed validation.");
+    const circuitClosed = topology ? !!topology.closedLoop : !!closed;
+    if (!circuitClosed) return {
+      closed: false, topologyValidated: !!topology, currentA: 0, measuredCurrentA: 0, loadVoltageV: 0,
       measuredVoltageV: 0, totalResistanceOhm: Infinity
     };
     const totalResistanceOhm = internalResistanceOhm + fixedResistanceOhm + rheostatOhm;
@@ -38,6 +40,7 @@
     const loadVoltageV = currentA * fixedResistanceOhm;
     return {
       closed: true,
+      topologyValidated: !!topology,
       currentA,
       measuredCurrentA: roundTo(currentA, 0.0001),
       loadVoltageV,
