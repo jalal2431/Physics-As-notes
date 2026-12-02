@@ -30,7 +30,7 @@ function controls(){
 }
 function table(){
  if(!rows().length)return "<div class='ol-empty'>No readings yet. Complete the setup and take your first measurement.</div>";
- let head=s.experiment==="hooke"?"<th>Reading</th><th>Mass / g</th><th>Force / N</th><th>Extension / mm</th>":"<th>Reading</th><th>Rheostat / Ω</th><th>Total R / Ω</th><th>Current / mA</th><th>Voltage / V</th>";
+ let head=s.experiment==="moments"?"<th>Reading</th><th>Added mass / g</th><th>Rule mass / g</th><th>Balance point / mm</th>":s.experiment==="hooke"?"<th>Reading</th><th>Mass / g</th><th>Force / N</th><th>Extension / mm</th>":"<th>Reading</th><th>Rheostat / Ω</th><th>Total R / Ω</th><th>Current / mA</th><th>Voltage / V</th>";
  let body=rows().map((r,i)=>s.experiment==="moments"?"<tr><td>"+(i+1)+"</td><td>"+r.massG.toFixed(0)+"</td><td>"+r.ruleMassG.toFixed(0)+"</td><td>"+r.balancePositionMm.toFixed(0)+"</td></tr>":s.experiment==="hooke"?"<tr><td>"+(i+1)+"</td><td>"+r.massG.toFixed(0)+"</td><td>"+r.forceN.toFixed(3)+"</td><td>"+r.extensionMm.toFixed(0)+"</td></tr>":"<tr><td>"+(i+1)+"</td><td>"+r.rheostatOhm.toFixed(0)+"</td><td>"+r.totalResistanceOhm.toFixed(2)+"</td><td>"+(r.currentA*1000).toFixed(1)+"</td><td>"+r.voltageV.toFixed(3)+"</td></tr>").join("");
  return "<div class='ol-table-scroll'><table class='ol-table'><thead><tr>"+head+"</tr></thead><tbody>"+body+"</tbody></table></div>";
 }
