@@ -171,7 +171,8 @@ Phase 4 is an additive application area under `physics/practical/open-lab/`. It 
 Build 01 files:
 - `apparatus.js`: syllabus-mapped apparatus metadata and experiment requirements.
 - `models.js`: pure, deterministic physics functions with explicit parameters and self-checks.
-- `connections.js`: reusable validation for required apparatus relationships.
+- `connections.js`: typed virtual port definitions, compatibility checks and required relationship validation.
+- `placement.js`: normalized workbench coordinates, bounds, grid snapping, rotation and placement state helpers.
 - `open-lab.js`: apparatus selection, workbench state, connection checks, variable controls, readings, local save and export.
 - `open-lab.css`: scoped responsive presentation.
 - `README.md`: model assumptions, current capabilities, limitations and next build targets.
@@ -187,7 +188,7 @@ Build 01 files:
 - All manipulation is virtual. Do not present the schematic as a guide for physical assembly.
 
 ### Future reusable interaction engine
-Build 01 validates a fixed set of required apparatus-to-apparatus relationships. Build 02 will introduce typed apparatus ports, compatibility validation, touch-friendly placement/snapping and a circuit topology graph. Do not represent arbitrary wire routing or freeform circuit solving as complete until those systems exist and are tested.
+Build 02 now includes typed apparatus ports, compatibility validation, a spatial workbench with pointer/touch and keyboard repositioning, 5% grid snapping, quarter-turn icon rotation and relationship lines. These lines visualise required saved relationships only. The system does not yet provide collision avoidance, port-anchored visual wiring, freeform wire routing, a circuit topology graph or a topology-derived circuit solver. Do not represent those capabilities as complete until implemented and tested.
 
 ### Persistence
 Build 01 uses only `studyhub.physics.openlab.v1` in browser localStorage. It does not access or alter Phase 1 progress, existing subject progress, authentication or Supabase. Cloud notebook work remains Phase 5 and requires a separate schema/RLS design and explicit approval.
