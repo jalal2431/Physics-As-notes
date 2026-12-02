@@ -1,13 +1,13 @@
 (() => {
 "use strict";
-const A=window.StudyHubOpenLabApparatus, M=window.StudyHubOpenLabModels, root=document.getElementById("openlab-root");
-if(!A||!M||!root)return;
+const A=window.StudyHubOpenLabApparatus, M=window.StudyHubOpenLabModels, C=window.StudyHubOpenLabConnections, root=document.getElementById("openlab-root");
+if(!A||!M||!C||!root)return;
 const STORE="studyhub.physics.openlab.v1", $=s=>root.querySelector(s);
-const fresh=()=>({experiment:"hooke",bench:[],readings:{hooke:[],circuit:[]},massKg:.1,rheostatOhm:5,switchClosed:true,repeat:0});
-const load=()=>{try{const x=JSON.parse(localStorage.getItem(STORE));if(!x||!A.experiments[x.experiment]||!Array.isArray(x.bench)||!x.readings)return fresh();return Object.assign(fresh(),x,{bench:x.bench.filter(id=>A.apparatus.some(a=>a.id===id))});}catch(e){return fresh();}};
+const fresh=()=>({experiment:"hooke",bench:[],connections:{hooke:[],circuit:[]},readings:{hooke:[],circuit:[]},massKg:.1,rheostatOhm:5,switchClosed:true,repeat:0});
+const load=()=>{try{const x=JSON.parse(localStorage.getItem(STORE));if(!x||!A.experiments[x.experiment]||!Array.isArray(x.bench)||!x.readings)return fresh();const base=fresh();if(!x.connections)x.connections=base.connections;if(!Array.isArray(x.connections.hooke)||!Array.isArray(x.connections.circuit))x.connections=base.connections;if(!Array.isArray(x.readings.hooke)||!Array.isArray(x.readings.circuit))x.readings=base.readings;const s0=Object.assign(base,x,{bench:x.bench.filter(id=>A.apparatus.some(a=>a.id===id))});s0.massKg=Math.min(.25,Math.max(.05,Number(s0.massKg)||.1));s0.rheostatOhm=Math.min(40,Math.max(0,Number(s0.rheostatOhm)||0));s0.switchClosed=!!s0.switchClosed;s0.repeat=Math.max(0,Number(s0.repeat)||0);return s0;}catch(e){return fresh();}};
 let s=load();
 const save=()=>{try{localStorage.setItem(STORE,JSON.stringify(s));}catch(e){}};
-const exp=()=>A.experiments[s.experiment], rows=()=>s.readings[s.experiment], has=id=>s.bench.indexOf(id)>=0, ready=()=>exp().required.every(has), missing=()=>exp().required.filter(id=>!has(id)), item=id=>A.apparatus.find(a=>a.id===id);
+const exp=()=>A.experiments[s.experiment], rows=()=>s.readings[s.experiment], connectionRows=()=>s.connections[s.experiment], has=id=>s.bench.indexOf(id)>=0, setup=()=>C.inspect(exp(),s.bench,connectionRows()), ready=()=>setup().ready, missing=()=>exp().required.filter(id=>!has(id)), item=id=>A.apparatus.find(a=>a.id===id);
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function diagram(){
  if(s.experiment==="hooke"){
@@ -29,13 +29,18 @@ function table(){
  let body=rows().map((r,i)=>s.experiment==="hooke"?"<tr><td>"+(i+1)+"</td><td>"+r.massG.toFixed(0)+"</td><td>"+r.forceN.toFixed(3)+"</td><td>"+r.extensionMm.toFixed(0)+"</td></tr>":"<tr><td>"+(i+1)+"</td><td>"+r.rheostatOhm.toFixed(0)+"</td><td>"+r.totalResistanceOhm.toFixed(2)+"</td><td>"+(r.currentA*1000).toFixed(1)+"</td><td>"+r.voltageV.toFixed(3)+"</td></tr>").join("");
  return "<div class='ol-table-scroll'><table class='ol-table'><thead><tr>"+head+"</tr></thead><tbody>"+body+"</tbody></table></div>";
 }
+function connectionPanel(){
+ const options=s.bench.map(id=>"<option value='"+id+"'>"+esc(item(id).name)+"</option>").join("");
+ const links=connectionRows().map((x,i)=>"<div class='ol-connection-row'><span>"+esc(item(x.from).name)+"</span><b>↔</b><span>"+esc(item(x.to).name)+"</span><button data-remove-connection='"+i+"' aria-label='Remove connection'>×</button></div>").join("");
+ return "<div class='ol-connection-builder'><b>Connect the apparatus</b><p>Choose two items and create the relationship shown in the setup requirements.</p>"+(s.bench.length<2?"<div class='ol-empty'>Add at least two apparatus items before connecting them.</div>":"<div class='ol-connect-controls'><select id='ol-from' aria-label='First apparatus'>"+options+"</select><span>to</span><select id='ol-to' aria-label='Second apparatus'>"+options+"</select><button data-connect>Add connection</button></div>")+(links?"<div class='ol-connections'>"+links+"</div>":"<div class='ol-muted'>No connections made yet.</div>")+"</div>";
+}
 function render(){
- const e=exp(),family=e.family.toLowerCase(),items=A.apparatus.filter(a=>a.tags.includes(family)),miss=missing();
+ const e=exp(),family=e.family.toLowerCase(),items=A.apparatus.filter(a=>a.tags.includes(family)),miss=missing(),st=setup();
  root.innerHTML="<div class='ol-intro'><div><div class='ol-kicker'>PHASE 4 · EXPERIMENTAL SANDBOX</div><h2>Build. Measure. Discover.</h2><p>Choose an investigation, assemble virtual apparatus, change a variable and collect your own measurements.</p></div><div class='ol-session'>LOCAL SESSION<br><b>Autosaved in this browser</b></div></div>"+
  "<div class='ol-experiment-switch'>"+Object.values(A.experiments).map(x=>"<button class='ol-experiment "+(x.id===s.experiment?"active":"")+"' data-experiment='"+x.id+"'><b>"+x.title+"</b><small>"+x.family+" investigation</small></button>").join("")+"</div>"+
  "<div class='ol-question'><span>INVESTIGATION QUESTION</span><b>"+esc(e.question)+"</b><small>"+esc(e.relationship)+"</small></div>"+
  "<div class='ol-workspace'><section class='ol-panel'><div class='ol-panel-head'><h3>01 / Apparatus library</h3><span>"+items.length+" ITEMS</span></div><div class='ol-equipment-list'>"+items.map(a=>"<article class='ol-equipment'><span class='ol-equipment-icon'>"+a.icon+"</span><div><b>"+esc(a.name)+"</b><small>"+esc(a.detail)+"</small></div><button data-add='"+a.id+"' "+(has(a.id)?"disabled":"")+">"+(has(a.id)?"Added":"Add +")+"</button></article>").join("")+"</div></section>"+
- "<section class='ol-panel'><div class='ol-panel-head'><h3>02 / Virtual workbench</h3><button class='ol-quiet-btn' data-clear-bench>Clear bench</button></div><div class='ol-bench-status "+(ready()?"ready":"waiting")+"'><b>"+(ready()?"✓ Apparatus assembled":"○ Assembly incomplete")+"</b><small>"+(ready()?"Ready to take measurements.":"Still needed: "+miss.map(id=>item(id).name).join(", "))+"</small></div><div class='ol-diagram-wrap'>"+diagram()+"</div><div class='ol-bench-items'>"+(s.bench.length?s.bench.map(id=>"<span class='ol-bench-item'>"+item(id).icon+" "+esc(item(id).name)+" <button data-remove='"+id+"' aria-label='Remove "+esc(item(id).name)+"'>×</button></span>").join(""):"<div class='ol-empty'>Add apparatus from the library to begin.</div>")+"</div></section>"+
+ "<section class='ol-panel'><div class='ol-panel-head'><h3>02 / Virtual workbench</h3><button class='ol-quiet-btn' data-clear-bench>Clear bench</button></div><div class='ol-bench-status "+(ready()?"ready":"waiting")+""><b>"+(ready()?"✓ Setup complete":(!st.apparatusReady?"○ Apparatus incomplete":"○ Connections incomplete"))+"</b><small>"+(ready()?"All required apparatus relationships are valid.":(!st.apparatusReady?"Add: "+miss.map(id=>item(id).name).join(", "):"Connect: "+st.missing.map(x=>x.label).join("; ")+(st.unexpected.length?". Remove invalid connections.":"")))+"</small></div><div class='ol-diagram-wrap'>"+diagram()+"</div><div class='ol-bench-items'>"+(s.bench.length?s.bench.map(id=>"<span class='ol-bench-item'>"+item(id).icon+" "+esc(item(id).name)+" <button data-remove='"+id+"' aria-label='Remove "+esc(item(id).name)+"'>×</button></span>").join(""):"<div class='ol-empty'>Add apparatus from the library to begin.</div>")+"</div>"+connectionPanel()+"</section>"+
  "<section class='ol-panel'><div class='ol-panel-head'><h3>03 / Experiment controls</h3><span>LIVE MODEL</span></div>"+controls()+"<div class='ol-model-note'><b>Model and assumptions</b><p>"+esc(e.modelNotes)+"</p></div></section></div>"+
  "<section class='ol-panel ol-results'><div class='ol-panel-head'><h3>04 / Results notebook</h3><div><button class='ol-quiet-btn' data-csv "+(rows().length?"":"disabled")+">Export CSV</button> <button class='ol-quiet-btn' data-json>Export JSON</button> <button class='ol-quiet-btn' data-clear-readings "+(rows().length?"":"disabled")+">Clear</button></div></div>"+table()+"</section>"+
  "<div class='ol-footnote'><b>Virtual learning environment</b><span>Simulations support practical-skills practice but do not replace supervised laboratory work. Diagrams are not instructions for assembling physical equipment.</span></div><p id='ol-feedback' class='ol-feedback' role='status' aria-live='polite'></p>";
@@ -50,10 +55,12 @@ function measure(){
 }
 root.addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b)return;
- if(b.dataset.experiment){s.experiment=b.dataset.experiment;s.bench=[];save();render();}
+ if(b.dataset.experiment){s.experiment=b.dataset.experiment;s.bench=[];s.connections[s.experiment]=[];save();render();}
  else if(b.dataset.add){if(!has(b.dataset.add))s.bench.push(b.dataset.add);save();render();}
- else if(b.dataset.remove){s.bench=s.bench.filter(x=>x!==b.dataset.remove);save();render();}
- else if(b.hasAttribute("data-clear-bench")){s.bench=[];save();render();}
+ else if(b.dataset.remove){s.bench=s.bench.filter(x=>x!==b.dataset.remove);s.connections[s.experiment]=connectionRows().filter(x=>x.from!==b.dataset.remove&&x.to!==b.dataset.remove);save();render();}
+ else if(b.dataset.removeConnection!==undefined){s.connections[s.experiment]=C.remove(connectionRows(),Number(b.dataset.removeConnection));save();render();}
+ else if(b.hasAttribute("data-clear-bench")){s.bench=[];s.connections[s.experiment]=[];save();render();}
+ else if(b.hasAttribute("data-connect")){try{const from=$("#ol-from").value,to=$("#ol-to").value;s.connections[s.experiment]=C.add(connectionRows(),from,to);save();render();note("Connection added. Complete the required relationships to unlock measurements.");}catch(err){note(err.message);}}
  else if(b.hasAttribute("data-measure"))measure();
  else if(b.hasAttribute("data-toggle-switch")){s.switchClosed=!s.switchClosed;save();render();}
  else if(b.hasAttribute("data-clear-readings")){s.readings[s.experiment]=[];save();render();}
