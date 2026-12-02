@@ -221,3 +221,12 @@ A seventh investigation, **Simple pendulum**, adds a light string, bob and stopw
 ## Build 03 — model repeatability and graph semantics
 
 All enabled investigations now document their supported model ranges, instrument resolutions and repeat-reading behaviour. Electrical series, filament-lamp and parallel-network meter readings include bounded deterministic offsets before display quantisation. The parallel network's branch currents are calculated from the model; only the total current and network potential difference are meter readings. The live graph labels these branch series as calculated, and the results notebook keeps measured and derived quantities distinguishable.
+
+
+## Build 04 — source-level hardening follow-up
+
+The parallel-network readings now preserve current conservation in the recorded dataset. The ammeter is the only current meter in the setup; calculated branch currents are split from its displayed total using the two branch conductances. Ideal branch-current values remain available separately in the model result. This avoids presenting independently rounded or model-only branch values as though they were separate meter readings.
+
+Saved-session recovery now filters reading rows against the numeric fields required by each investigation, drops malformed rows, caps retained rows at 5,000 per investigation, removes duplicate apparatus IDs and rejects null/invalid saved connections. This is defensive recovery logic; refresh and corrupted-storage behaviour still require real-browser verification.
+
+The duplicate moments CSV-export condition has been removed. All seven JavaScript modules pass a fresh V8 syntax-parse check after these changes. This is a source-level check, not a substitute for executing the models in a browser or verifying downloaded files.
