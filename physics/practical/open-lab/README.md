@@ -28,6 +28,31 @@ This is a virtual learning environment. It is not a substitute for supervised ha
    - Voltmeter reports the potential difference across the fixed resistor.
    - Results record rheostat resistance, total resistance, current and voltage.
 
+3. **Balancing a metre rule (mechanics)**
+   - Variable added mass from 50 g to 250 g; fixed load position at 0.850 m.
+   - Uniform 1.00 m rule model mass = 0.120 kg; balance point is the combined centre of mass.
+   - Metre-rule resolution is 1 mm.
+
+4. **Equilibrium of forces (mechanics)**
+   - Two virtual 0–5 N force sensors support a 1.20 N load through a central ring.
+   - Left angle varies from 25° to 55°; right angle remains at 55°.
+   - Sensor resolution is 0.01 N; model reports force components and equilibrium residuals.
+
+5. **Simple pendulum (mechanics)**
+   - Length varies from 0.30 m to 0.70 m; ten oscillations are timed per reading.
+   - Model: T = 2π√(L/g), with g = 9.81 m s⁻² and small-angle assumptions.
+   - Stopwatch resolves total time to 0.01 s; graph plots T² against length.
+
+6. **Filament lamp I–V (electricity)**
+   - A 1.50 V source, 0.35 Ω internal resistance, 0–20 Ω rheostat and non-ohmic lamp model.
+   - Empirical lamp characteristic: V_lamp = I(8.0 + 30.0I²).
+   - Ammeter resolution is 0.1 mA; voltmeter resolution is 1 mV.
+
+7. **Parallel resistor network (electricity)**
+   - 15.0 Ω and 30.0 Ω fixed branches, split/return junctions and a 0–20 Ω series rheostat.
+   - Ammeter measures total current before the split; branch currents are calculated model values.
+   - Topology validation requires both branches independently and the voltmeter across the network.
+
 ### Apparatus library
 
 The catalogue currently contains 29 virtual apparatus items. It includes the apparatus required by the seven implemented investigations, plus selected measurement equipment reserved for later models. This virtual catalogue is designed around Cambridge 9702 practical skills; it is not a claim that every investigation is an official prescribed practical.
