@@ -35,7 +35,7 @@
   - Q2 filter hides Q1 descriptions.
   - Search and session filtering operate.
   - Related links resolve to the three relevant StudyHub labs.
-- Navigation checked for the five guided lab entries and the catalogue page.
+- Practical Lab navigation now lists six guided lab entries and the context catalogue; Lab 006 is linked directly from its May/June 2025 variant 32 context card.
 - Git comparison confirmed the prior Phase 3 changes were under `physics/practical/`.
 
 ## Lab 006 validation status
