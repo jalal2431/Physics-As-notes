@@ -87,4 +87,4 @@ All virtual experiments are simulated. Physical apparatus guidance is educationa
 | 4 | Open Laboratory and apparatus interactions | Planned |
 | 5 | Lab Notebook, progress and optional cloud persistence | Planned |
 
-See [CONTENT_MAP.md](CONTENT_MAP.md), [ARCHITECTURE.md](ARCHITECTURE.md), and [ROADMAP.md](ROADMAP.md).
+See [CONTENT_MAP.md](CONTENT_MAP.md), [ARCHITECTURE.md](ARCHITECTURE.md), [ROADMAP.md](ROADMAP.md), and [PHASE3_QA.md](PHASE3_QA.md) for the latest validation record and outstanding release gates.
