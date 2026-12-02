@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <title>Paper 3 Practical Lab | StudyHub Physics</title>
+  <meta name="description" content="Learn and practise Cambridge AS Physics 9702 Paper 3 practical skills with interactive trainers and virtual lab tools.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Practical Lab overview"><span class="brand-mark">P3</span><span>PHYSICS <b>LAB</b></span></a>
+    <div class="top-meta"><span class="live-dot"></span> CAMBRIDGE 9702 · AS PRACTICAL</div>
+    <a class="back-link" href="../index.html">← Physics routes</a>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" aria-label="Practical Lab navigation">
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav-item active" data-view="overview"><span>⌂</span> Overview</button>
+      <button class="nav-item" data-view="academy"><span>▤</span> Skills Academy <i id="side-progress">0/8</i></button>
+      <div class="side-label spaced">PRACTICAL WORK</div>
+      <button class="nav-item" data-view="papers"><span>▣</span> Past Paper Labs <em>Planned</em></button>
+      <button class="nav-item" data-view="openlab"><span>⌁</span> Open Laboratory <em>Planned</em></button>
+      <button class="nav-item" data-view="apparatus"><span>⚗</span> Apparatus Library <em>Preview</em></button>
+      <div class="side-label spaced">YOUR WORK</div>
+      <button class="nav-item" data-view="notebook"><span>▧</span> Lab Notebook <em>Planned</em></button>
+      <button class="nav-item" data-view="progress"><span>◷</span> My Progress</button>
+      <div class="sidebar-foot"><span class="shield">◈</span><span>Progress saves in this browser.<br><b>No account or database changes.</b></span></div>
+    </aside>
+    <main id="main" class="main" tabindex="-1">
+      <section class="view active" id="view-overview">
+        <div class="eyebrow"><span>STUDYHUB / PHYSICS</span><span class="slash">/</span><b>PAPER 3 PRACTICAL LAB</b></div>
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="pill"><span class="live-dot"></span> PRACTICAL SKILLS ENVIRONMENT</div>
+            <h1>Think like a physicist.<br><span>Work like an examiner.</span></h1>
+            <p>Build the skills behind Cambridge AS Physics practical papers: measure carefully, handle data, plot graphs, analyse results and evaluate methods.</p>
+            <div class="hero-actions"><button class="primary-btn" data-go="academy">Enter Skills Academy <span>↗</span></button><a class="quiet-link" href="../p1-p2.html">Go to P1 &amp; P2 syllabus →</a></div>
+          </div>
+          <div class="hero-art" aria-label="Illustration of a laboratory measurement setup">
+            <div class="art-grid"></div><div class="art-label">EXPERIMENT 001 <span>SIMULATED</span></div>
+            <svg viewBox="0 0 440 270" role="img" aria-label="A spring hanging from a clamp with a ruler and mass">
+              <defs><linearGradient id="springGlow" x1="0" x2="1"><stop stop-color="#38bdf8"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs>
+              <path d="M72 38 H346 M108 38 V64" stroke="#8294b8" stroke-width="8" stroke-linecap="round"/>
+              <path d="M93 64 H123" stroke="#c1cde4" stroke-width="5" stroke-linecap="round"/>
+              <path d="M108 67 L95 80 L121 93 L95 106 L121 119 L95 132 L121 145 L95 158 L121 171 L108 184" fill="none" stroke="url(#springGlow)" stroke-width="5" stroke-linejoin="round"/>
+              <rect x="83" y="184" width="50" height="48" rx="7" fill="#203b61" stroke="#38bdf8" stroke-width="2"/>
+              <path d="M108 232 V246" stroke="#8294b8" stroke-width="3"/>
+              <rect x="257" y="56" width="14" height="174" rx="4" fill="#263d60" stroke="#8294b8"/>
+              <path d="M257 72 H271 M257 90 H266 M257 108 H271 M257 126 H266 M257 144 H271 M257 162 H266 M257 180 H271 M257 198 H266 M257 216 H271" stroke="#a9bad7" stroke-width="2"/>
+              <path d="M108 245 H258" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4 5" opacity=".8"/>
+              <circle cx="108" cy="245" r="4" fill="#38bdf8"/>
+              <text x="292" y="92" fill="#9fb2d3" font-size="11" font-family="DM Mono">RULER</text>
+              <text x="292" y="112" fill="#38bdf8" font-size="17" font-family="DM Mono">mm</text>
+              <text x="151" y="204" fill="#9fb2d3" font-size="11" font-family="DM Mono">MASS</text>
+              <text x="151" y="221" fill="#e4edff" font-size="13" font-family="DM Mono">m = 100 g</text>
+              <path d="M64 252 H348" stroke="#314665" stroke-width="2"/>
+            </svg>
+            <div class="art-foot"><span>MODEL: SPRING SYSTEM</span><span>01 / 08 SKILLS</span></div>
+          </div>
+        </div>
+        <div class="stat-grid">
+          <article class="stat-card"><span class="stat-icon">◉</span><div><strong>8</strong><small>Core skill modules</small></div></article>
+          <article class="stat-card"><span class="stat-icon">⌁</span><div><strong>01</strong><small>Interactive academy</small></div></article>
+          <article class="stat-card"><span class="stat-icon">40</span><div><strong>40</strong><small>Paper 3 marks</small></div></article>
+          <article class="stat-card"><span class="stat-icon">◷</span><div><strong>2 h</strong><small>Paper duration</small></div></article>
+        </div>
+        <div class="section-head"><div><div class="eyebrow">YOUR TRAINING PATH</div><h2>Build the practical skillset</h2><p>Follow the sequence or jump to a skill you want to strengthen.</p></div><button class="text-btn" data-go="academy">View all modules →</button></div>
+        <div id="overview-modules" class="module-grid"></div>
+        <div class="boundary-note"><span>ⓘ</span><div><b>Know the paper.</b> Paper 3 assesses practical work, data handling, analysis and evaluation. It is not Paper 5 Planning, Analysis and Evaluation. This workspace keeps those assessment boundaries separate.</div></div>
+      </section>
+      <section class="view" id="view-academy">
+        <div class="eyebrow">PRACTICAL LAB <span class="slash">/</span> SKILLS ACADEMY</div>
+        <div class="page-heading"><div><h1>Skills Academy</h1><p>Learn the method, practise the technique, then test your understanding.</p></div><div class="completion-chip"><b id="academy-count">0/8</b><span>MODULES COMPLETE</span></div></div>
+        <div class="academy-layout"><div id="module-list" class="module-list" aria-label="Skill modules"></div><article id="module-content" class="lesson-panel"><div class="empty-state">Choose a module to begin.</div></article></div>
+      </section>
+      <section class="view" id="view-papers"><div class="eyebrow">PRACTICAL WORK <span class="slash">/</span> PAST PAPER LABS</div><div class="page-heading"><div><h1>Past Paper Labs</h1><p>Guided practical investigations inspired by the kinds of contexts used in 9702 Paper 3.</p></div><span class="status-chip">PHASE 2</span></div><div class="coming-card"><div class="coming-symbol">▣</div><h2>Guided experiments are next</h2><p>The first complete virtual investigation is planned around spring oscillations. It will combine measurement, repeated timing, tables, graphs, analysis and evaluation.</p><div class="roadmap-list"><span><b>01</b> Spring oscillations</span><span><b>02</b> Pendulum investigations</span><span><b>03</b> Electrical measurements</span><span><b>04</b> Equilibrium and moments</span></div></div></section>
+      <section class="view" id="view-openlab"><div class="eyebrow">PRACTICAL WORK <span class="slash">/</span> OPEN LABORATORY</div><div class="page-heading"><div><h1>Open Laboratory</h1><p>A sandbox for building experiments from virtual apparatus.</p></div><span class="status-chip">PHASE 4</span></div><div class="coming-card"><div class="coming-symbol">⌁</div><h2>Experiment builder is planned</h2><p>The open lab will grow from tested apparatus models. Each simulation will use a documented physical relationship, sensible instrument resolution and reproducible readings—not arbitrary random values.</p></div></section>
+      <section class="view" id="view-apparatus"><div class="eyebrow">REFERENCE <span class="slash">/</span> APPARATUS LIBRARY</div><div class="page-heading"><div><h1>Apparatus Library</h1><p>A quick reference to common instruments and what they are used to measure.</p></div><span class="status-chip preview">REFERENCE PREVIEW</span></div><div id="apparatus-grid" class="apparatus-grid"></div></section>
+      <section class="view" id="view-notebook"><div class="eyebrow">YOUR WORK <span class="slash">/</span> LAB NOTEBOOK</div><div class="page-heading"><div><h1>Lab Notebook</h1><p>Your experiment records will live here in a later phase.</p></div><span class="status-chip">PHASE 5</span></div><div class="coming-card"><div class="coming-symbol">▧</div><h2>Notebook and cloud sync are not enabled</h2><p>Phase 1 does not connect to Supabase or change existing account data. Later notebook storage will be designed as a separate, additive feature with its own access policies.</p></div></section>
+      <section class="view" id="view-progress"><div class="eyebrow">YOUR WORK <span class="slash">/</span> MY PROGRESS</div><div class="page-heading"><div><h1>My Progress</h1><p>Your Skills Academy completion, saved locally in this browser.</p></div></div><div id="progress-summary" class="progress-summary"></div><div class="progress-actions"><button class="secondary-btn" id="export-progress">Export progress</button><label class="secondary-btn file-btn">Import progress<input id="import-progress" type="file" accept="application/json"></label><button class="danger-btn" id="reset-progress">Reset practical progress</button></div><p id="progress-message" class="helper-text" role="status"></p></section>
+      <footer class="footer"><span>STUDYHUB PHYSICS · PAPER 3 PRACTICAL LAB</span><span>Independent learning environment · Cambridge 9702</span></footer>
+    </main>
+  </div>
+</body>
+</html>
