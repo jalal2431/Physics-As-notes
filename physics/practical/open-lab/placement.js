@@ -4,8 +4,9 @@
 const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
 const snap=n=>Math.round(n/5)*5;
 function defaultPosition(index){
- const slots=[[20,18],[50,18],[80,18],[20,50],[50,50],[80,50],[50,82]];
- return {x:slots[index%slots.length][0],y:slots[index%slots.length][1],rotation:0};
+ const slots=[[20,15],[50,15],[80,15],[20,38],[50,38],[80,38],[20,62],[50,62],[80,62],[20,85],[50,85],[80,85]];
+ const slot=slots[((Math.max(0,Math.floor(index))%slots.length)+slots.length)%slots.length];
+ return {x:slot[0],y:slot[1],rotation:0};
 }
 function sanitize(value,bench){
  const out={};
