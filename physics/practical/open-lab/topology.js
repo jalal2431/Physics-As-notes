@@ -41,6 +41,7 @@ function supportGraph(bench,connections){
  connections.filter(c=>C.validConnection(c,bench)).forEach(c=>link(node(c.from,c.fromPort),node(c.to,c.toPort)));
  const internal=[["stand","boss","rule"],["boss","stand","spring"],["spring","boss","hanger"],["hanger","spring","masses"]];
  internal.forEach(([id,a,b])=>{if(bench.includes(id))link(node(id,a),node(id,b));});
+ if(bench.includes("pendulum-string")){[["boss","stand","pendulum"],["pendulum-string","top","bottom"]].forEach(([id,a,b])=>{if(bench.includes(id))link(node(id,a),node(id,b));});}
  if(bench.includes("pivot")){[["boss","stand","pivot"],["pivot","support","rule"],["rule","pivot","hanger"],["hanger","rule","masses"]].forEach(([id,a,b])=>{if(bench.includes(id))link(node(id,a),node(id,b));});}
  if(bench.includes("force-board")){[["force-sensor-left","mount","ring"],["force-sensor-right","mount","ring"],["force-ring","sensorLeft","sensorRight"],["force-ring","sensorLeft","hanger"]].forEach(([id,a,b])=>{if(bench.includes(id))link(node(id,a),node(id,b));});}
  return adj;
@@ -82,6 +83,15 @@ function validateMoments({bench=[],connections=[]}={}){
  if(!pathValid)reasons.push("The stand-to-pivot-to-rule-to-load support path is incomplete.");
  if(unexpected.length)reasons.push("Remove unsupported connections from this investigation.");
  return {validated:true,setupReady:!!setupReady,pathValid,missingApparatus,missing,reasons};
+}
+function validatePendulum({bench=[],connections=[]}={}){
+ const required=A.experiments.pendulum.required,missingApparatus=required.filter(x=>!bench.includes(x)),validRows=connections.filter(c=>C.validConnection(c,bench)),expected=A.experiments.pendulum.requiredConnections;
+ const key=c=>[node(c.from,c.fromPort),node(c.to,c.toPort)].sort().join("::"),actual=new Set(validRows.map(key)),missing=expected.filter(c=>!actual.has(key(c))),unexpected=validRows.filter(c=>!expected.some(x=>key(x)===key(c)));
+ const adj=supportGraph(bench,validRows),path=pathBetween(adj,node("stand","boss"),node("pendulum-bob","string")),sequence=componentSequence(path),want=["stand","boss","pendulum-string","pendulum-bob"],pathValid=sequence.length===want.length&&sequence.every((x,i)=>x===want[i]);
+ const ruleSupported=validRows.some(c=>(c.from==="stand"&&c.fromPort==="rule"&&c.to==="rule"&&c.toPort==="stand")||(c.to==="stand"&&c.toPort==="rule"&&c.from==="rule"&&c.fromPort==="stand"));
+ const setupReady=!missingApparatus.length&&!missing.length&&!unexpected.length&&pathValid&&ruleSupported;
+ const reasons=[];if(missingApparatus.length)reasons.push("Missing apparatus: "+missingApparatus.join(", "));if(!pathValid||missing.length)reasons.push("Complete the stand-to-string-to-bob support path.");if(!ruleSupported)reasons.push("Connect the metre rule to the stand to measure pendulum length.");if(unexpected.length)reasons.push("Remove unsupported connections from this investigation.");
+ return {validated:true,setupReady:!!setupReady,pathValid,ruleSupported,missingApparatus,missing,reasons};
 }
 function validateForceBalance({bench=[],connections=[]}={}){
  const required=A.experiments.forceBalance.required,missingApparatus=required.filter(x=>!bench.includes(x)),validRows=connections.filter(c=>C.validConnection(c,bench)),expected=A.experiments.forceBalance.requiredConnections;
@@ -141,7 +151,8 @@ function runChecks(){
  const support=validateHooke({bench:hbench,connections:hrows}),brokenSupport=validateHooke({bench:hbench,connections:hrows.filter((x,i)=>i!==3)}),detachedRule=validateHooke({bench:hbench,connections:hrows.filter((x,i)=>i!==4)});
  const m=A.experiments.moments,mb=m.required.slice(),mr=m.requiredConnections.map(x=>Object.assign({},x)),moments=validateMoments({bench:mb,connections:mr}),brokenMoments=validateMoments({bench:mb,connections:mr.filter((x,i)=>i!==2)});
  const f=A.experiments.forceBalance,fb=f.required.slice(),fr=f.requiredConnections.map(x=>Object.assign({},x)),force=validateForceBalance({bench:fb,connections:fr}),brokenForce=validateForceBalance({bench:fb,connections:fr.filter((x,i)=>i!==3)});
- return {validParallelBranches:parallel.setupReady&&parallel.branchA&&parallel.branchB,openParallelKeepsSetup:parallelOpen.setupReady&&!parallelOpen.closedLoop,brokenParallelBranchRejected:!parallelBroken.setupReady,validLampLoop:lamp.setupReady&&lamp.closedLoop,openLampKeepsSetup:lampOpen.setupReady&&!lampOpen.closedLoop,brokenLampLoopRejected:!lampBroken.setupReady,validSeriesLoop:good.setupReady&&good.closedLoop,openSwitchKeepsSetupButOpensLoop:open.setupReady&&!open.closedLoop,brokenLoopRejected:!broken.setupReady,wrongVoltmeterPolarityRejected:!wrong.setupReady,validMechanicalSupport:support.setupReady,brokenLoadSupportRejected:!brokenSupport.setupReady,detachedRuleRejected:!detachedRule.setupReady,validMomentsSupport:moments.setupReady,brokenPivotRulePathRejected:!brokenMoments.setupReady,validForceBalanceSupport:force.setupReady,brokenSecondSensorRejected:!brokenForce.setupReady};
+ const pend=A.experiments.pendulum,pb=pend.required.slice(),pr=pend.requiredConnections.map(x=>Object.assign({},x)),pendulum=validatePendulum({bench:pb,connections:pr}),brokenPendulum=validatePendulum({bench:pb,connections:pr.filter((x,i)=>i!==1)});
+ return {validParallelBranches:parallel.setupReady&&parallel.branchA&&parallel.branchB,openParallelKeepsSetup:parallelOpen.setupReady&&!parallelOpen.closedLoop,brokenParallelBranchRejected:!parallelBroken.setupReady,validLampLoop:lamp.setupReady&&lamp.closedLoop,openLampKeepsSetup:lampOpen.setupReady&&!lampOpen.closedLoop,brokenLampLoopRejected:!lampBroken.setupReady,validSeriesLoop:good.setupReady&&good.closedLoop,openSwitchKeepsSetupButOpensLoop:open.setupReady&&!open.closedLoop,brokenLoopRejected:!broken.setupReady,wrongVoltmeterPolarityRejected:!wrong.setupReady,validMechanicalSupport:support.setupReady,brokenLoadSupportRejected:!brokenSupport.setupReady,detachedRuleRejected:!detachedRule.setupReady,validMomentsSupport:moments.setupReady,brokenPivotRulePathRejected:!brokenMoments.setupReady,validPendulumSupport:pendulum.setupReady,brokenPendulumStringRejected:!brokenPendulum.setupReady,validForceBalanceSupport:force.setupReady,brokenSecondSensorRejected:!brokenForce.setupReady};
 }
-window.StudyHubOpenLabTopology=Object.freeze({validate,validateParallel,validateLamp,validateHooke,validateMoments,validateForceBalance,runChecks});
+window.StudyHubOpenLabTopology=Object.freeze({validate,validatePendulum,validateParallel,validateLamp,validateHooke,validateMoments,validateForceBalance,runChecks});
 })();
