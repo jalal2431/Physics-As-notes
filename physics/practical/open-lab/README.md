@@ -2,7 +2,7 @@
 
 ## Purpose
 
-The Open Laboratory is a student-directed virtual experiment sandbox inside the Cambridge 9702 Paper 3 Practical Lab. Students select an investigation, add the required virtual apparatus to a workbench, vary experimental controls, take measurements, build a results table and export their session.
+The Open Laboratory is a student-directed virtual experiment sandbox inside the Cambridge 9702 Paper 3 Practical Lab. Students select an investigation, add the required virtual apparatus to a workbench, create the required apparatus relationships, vary experimental controls, take measurements, build a results table and export their session.
 
 This is a virtual learning environment. It is not a substitute for supervised hands-on laboratory work, and the diagrams are not instructions for assembling physical equipment.
 
@@ -52,7 +52,7 @@ Model code is separate from presentation. The UI does not invent readings indepe
 
 ## Known limitations / next build targets
 
-Build 01 is deliberately a controlled apparatus workbench, not yet a universal freeform CAD-like lab. It does not yet support arbitrary wire routing, connector snapping, user-defined apparatus geometry, a general-purpose circuit topology solver, thermal experiments or cloud notebooks.
+Build 01 is deliberately a controlled apparatus workbench, not yet a universal freeform CAD-like lab. It currently validates required apparatus-to-apparatus relationships, not individual electrical terminals. It does not yet support arbitrary wire routing, connector snapping, user-defined apparatus geometry, a general-purpose circuit topology solver, thermal experiments or cloud notebooks.
 
 ### Build 02 — apparatus interaction engine
 
