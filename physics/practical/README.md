@@ -83,7 +83,7 @@ All virtual experiments are simulated. Physical apparatus guidance is educationa
 | 0 | Research consolidation, architecture, repository/data boundaries, acceptance criteria | Complete |
 | 1 | Standalone Practical Lab shell, Physics choice flow, complete Skills Academy | Merged into main; deployment QA pending |
 | 2 | Guided Paper 3 virtual labs and assessment workflow | Two original guided labs implemented with structured written evaluation, local persistence and CSV/JSON exports; automated checks pass; live preview/browser QA pending |
-| 3 | Past Paper Labs catalogue and additional experiment models | In progress — Labs 003–006 and searchable context catalogue |
+| 3 | Past Paper Labs catalogue and additional experiment models | In progress — Labs 003–007 and searchable context catalogue |
 | 4 | Open Laboratory and apparatus interactions | Planned |
 | 5 | Lab Notebook, progress and optional cloud persistence | Planned |
 
