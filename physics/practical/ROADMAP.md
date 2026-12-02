@@ -122,7 +122,8 @@ Phase 4 turns the guided-lab foundation into a student-directed virtual apparatu
 - [x] First additional mechanics investigation: balancing a metre rule with a variable added mass and a validated pivot/support graph.
 - [x] Second additional mechanics investigation: two-support force equilibrium with two virtual force sensors and a validated force-ring graph.
 - [x] Electricity: non-ohmic filament-lamp I–V investigation with graph-validated lamp circuit and instrument models.
-- [ ] Electricity: two-branch parallel resistor network with independent branch-path validation and current-conservation model.
+- [x] Electricity: two-branch parallel resistor network with independent branch-path validation and current-conservation model.
+- [x] Add live experiment-specific SVG graphs for all six investigations, with labelled axes, series legends and measured points.
 - [x] Results notebook columns, live mass control and CSV schema for the balance-point investigation.
 - [x] Additive local-session migration that preserves older Hooke and circuit records.
 - Mechanics: force balance, moments, spring systems and oscillations.
@@ -180,4 +181,7 @@ Add a student lab notebook and consider separate Supabase tables only after sche
 **Build 03 — filament-lamp investigation implementation (automated QA pending):** added a dedicated non-ohmic lamp model, circuit topology validator, lamp terminals, rheostat control, meter displays, static-resistance calculation and result export. This is a constrained empirical single-lamp model. Complete automated regressions and fake-DOM integration before marking the increment complete.
 
 
-**Build 03 — parallel network implementation (automated QA pending):** added a two-branch network, split/return junction apparatus, two resistor branches, a parallel-specific graph validator, branch-current model, rheostat control and export schema. The topology validator must prove both branches independently; a single valid path through only one branch is insufficient. Complete model, topology, UI integration, export and regression checks before marking this increment complete.
+**Build 03 — parallel network implementation (automated checks passed; browser/export E2E pending):** added a two-branch network, split/return junction apparatus, two resistor branches, a parallel-specific graph validator, branch-current model, rheostat control and export schema. The topology validator proves both branches independently; a single valid path through only one branch is insufficient. Automated model, topology, syntax and fake-DOM integration checks pass. Real-browser and actual download E2E remain release gates.
+
+
+**Build 03 validation record — parallel circuit and graphs:** the model verifies equivalent resistance, current conservation and open-switch behaviour. Topology tests accept the complete network and independently reject either missing resistor branch. Fake-DOM integration records a valid network reading, renders the branch-current table and exports the correct CSV schema. Two-reading graph integration passed for all six investigations; single- and multi-series SVG plots render with axes and measured points. The plotted connecting lines are not best-fit lines. Browser/mobile QA remains outstanding.
