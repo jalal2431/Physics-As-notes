@@ -40,6 +40,13 @@
     return { massKg, ruleMassKg, totalMassKg, idealBalancePositionM, measuredBalancePositionM, measuredBalancePositionMm: measuredBalancePositionM * 1000, loadPositionM, ruleCentreM, resolutionM, topologyValidated: !!topology, repeat: repeat + 1 };
   }
 
+  function simplePendulum({lengthM,g=9.81,timingCount=10,resolutionS=.01,repeat=0,topology=null}={}){
+    if(topology&&!topology.setupReady)throw new RangeError("The pendulum support and measurement setup has not passed validation.");
+    if(lengthM<.30||lengthM>.70||!(g>0)||timingCount!==10||!(resolutionS>0))throw new RangeError("Pendulum values are outside the supported investigation range.");
+    const idealPeriodS=2*Math.PI*Math.sqrt(lengthM/g),idealTotalTimeS=idealPeriodS*timingCount,offsets=[-.004,.004,.001,-.002,.003],offsetS=offsets[((repeat%5)+5)%5],measuredTotalTimeS=roundTo(idealTotalTimeS+offsetS,resolutionS),measuredPeriodS=measuredTotalTimeS/timingCount;
+    return {lengthM,g,timingCount,idealPeriodS,idealTotalTimeS,measuredTotalTimeS,measuredPeriodS,measuredPeriodSquaredS2:measuredPeriodS*measuredPeriodS,resolutionS,topologyValidated:!!topology,repeat:repeat+1};
+  }
+
   function forceBalance({ weightN = 1.20, leftAngleDeg = 35, rightAngleDeg = 55, resolutionN = 0.01, repeat = 0, topology = null }) {
     if (topology && !topology.setupReady) throw new RangeError("The force-balance apparatus topology has not passed validation.");
     if (!(weightN > 0) || weightN > 5 || !(resolutionN > 0) || leftAngleDeg < 25 || leftAngleDeg > 55 || rightAngleDeg !== 55) {
@@ -109,6 +116,7 @@
     const same = hookeLaw({ massKg: 0.1, springConstant: 25, repeat: 0 });
     const next = hookeLaw({ massKg: 0.1, springConstant: 25, repeat: 1 });
     const moments = momentsBalance({massKg:0.1}), heavierMoments = momentsBalance({massKg:0.2});
+    const pendulum=simplePendulum({lengthM:.5}),longPendulum=simplePendulum({lengthM:.7}),pendulumRepeat=simplePendulum({lengthM:.5,repeat:1});
     const balanced = forceBalance({}), steeper = forceBalance({leftAngleDeg:50});
     const lampLow=filamentLamp({rheostatOhm:0}),lampHigh=filamentLamp({rheostatOhm:15});
     const parallel=parallelCircuit({}),parallelOpen=parallelCircuit({closed:false}),parallelRepeat=parallelCircuit({repeat:1}),lampOpen=filamentLamp({closed:false}),lampRepeat=filamentLamp({repeat:1}),seriesRepeat=seriesCircuit({repeat:1});
@@ -136,6 +144,10 @@
       forceBalanceAngleSensitivity: steeper.idealLeftTensionN !== balanced.idealLeftTensionN,
       forceBalanceResolution: Math.abs(balanced.measuredLeftTensionN/.01-Math.round(balanced.measuredLeftTensionN/.01)) < 1e-10,
       forceBalanceRangeEnforced: forceRangeRejected,
+      pendulumEquation: Math.abs(pendulum.idealPeriodS-2*Math.PI*Math.sqrt(.5/9.81))<1e-12,
+      pendulumLengthTrend: longPendulum.idealPeriodS>pendulum.idealPeriodS,
+      pendulumTimingResolution: Math.abs(pendulum.measuredTotalTimeS/.01-Math.round(pendulum.measuredTotalTimeS/.01))<1e-10,
+      pendulumRepeatVariation: pendulum.measuredTotalTimeS!==pendulumRepeat.measuredTotalTimeS,
       momentsCentreOfMass: Math.abs(moments.idealBalancePositionM - ((0.12*0.5+0.1*0.85)/0.22)) < 1e-12,
       momentsMassTrend: heavierMoments.idealBalancePositionM > moments.idealBalancePositionM,
       momentsResolution: Math.abs(moments.measuredBalancePositionM / 0.001 - Math.round(moments.measuredBalancePositionM / 0.001)) < 1e-10,
@@ -150,5 +162,5 @@
     };
   }
 
-  window.StudyHubOpenLabModels = Object.freeze({ roundTo, clamp, hookeLaw, momentsBalance, forceBalance, filamentLamp, parallelCircuit, seriesCircuit, runChecks, G });
+  window.StudyHubOpenLabModels = Object.freeze({ roundTo, clamp, hookeLaw, momentsBalance, simplePendulum, forceBalance, filamentLamp, parallelCircuit, seriesCircuit, runChecks, G });
 })();
