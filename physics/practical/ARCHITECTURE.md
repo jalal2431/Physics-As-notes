@@ -242,3 +242,8 @@ The third Open Laboratory experiment is registered in the same experiment catalo
 ## Build 03 — two-support force equilibrium
 
 `forceBalance` is a constrained two-dimensional static equilibrium model. It solves the two support tensions for a fixed downward load and user-adjustable left angle, with a fixed right angle. Both force sensors are quantised to 0.01 N and deterministic bounded offsets are applied to repeat readings. A topology validator requires both sensor mounts, both sensor-to-ring connections and the ring-to-hanger-to-load path. It is not a general force-network solver.
+
+
+## Build 03 — force-equilibrium investigation
+
+`forceBalance` solves a two-dimensional static equilibrium case with a 1.20 N downward load, a fixed 55° right support and a student-adjustable 25°–55° left support. The two sensor outputs are quantised to 0.01 N after deterministic bounded offsets. The model reports horizontal residual and vertical resultant so students can compare measured values with equilibrium. `validateForceBalance` checks the six required apparatus items, all six exact typed connections and a connected board/sensor/ring/load graph. Model bounds reflect the 0–5 N sensors and supported angle interval. Arbitrary force networks and general vector-equilibrium solving are not supported.
