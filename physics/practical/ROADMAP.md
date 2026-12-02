@@ -1,0 +1,102 @@
+# Phase 0 Closeout and Phase 1 Delivery Plan
+
+## Phase 0 — complete
+
+- [x] Consolidate official 9702 2025–2027 Paper 3 scope.
+- [x] Separate Paper 3 practical skills from Paper 5 planning requirements.
+- [x] Define the Skills Academy learning map.
+- [x] Build a preliminary, explicitly non-exhaustive past-paper experiment catalogue.
+- [x] Review reference platforms and interaction patterns.
+- [x] Inspect the current StudyHub Physics hub and repository layout.
+- [x] Inspect the existing Supabase table/migration boundary.
+- [x] Define additive implementation boundaries and future persistence direction.
+- [x] Record the user's requirement that the root homepage remain unchanged.
+- [x] Define the Physics-only two-route entry flow.
+- [x] Establish a dedicated implementation branch and documentation package.
+
+No application code, database schema or production deployment is changed in Phase 0.
+
+## Phase 1 — standalone application and Skills Academy
+
+### Deliverable A: Physics route choice
+
+Within the Physics area only, present two distinct options:
+1. **P1 & P2 Syllabus** — opens the existing Physics hub exactly as it works today.
+2. **Paper 3 Practical Lab** — opens the new standalone Practical Lab.
+
+Acceptance:
+- Root `index.html` is unchanged.
+- Existing chapter pages and their relative links still work.
+- Existing P1/P2 progress remains available and is not reset or remapped.
+- The new Practical Lab route works on direct navigation and refresh.
+- No accidental changes to Maths, CS, About, Resources or Creator Image.
+
+### Deliverable B: Practical Lab shell
+
+- Distinct visual identity consistent with StudyHub and Physics blue.
+- Responsive sidebar/top navigation with Overview and Skills Academy active.
+- Future sections are labelled as planned, not falsely presented as complete.
+- Clear route back to P1/P2 and to the StudyHub Physics choice.
+
+### Deliverable C: complete Skills Academy
+
+Implement all modules:
+1. Measurement and instruments
+2. Experimental technique
+3. Tables and precision
+4. Graph plotting
+5. Gradient, intercept and tangent
+6. Uncertainty
+7. Analysis and conclusions
+8. Limitations and improvements
+
+Each module must include explanations, worked examples, interactive practice, exam-style tasks and useful feedback. A module is not complete merely because its title appears in navigation.
+
+### Deliverable D: local progress
+
+- Record module completion and practice attempts locally.
+- Do not write to existing P1/P2 progress keys.
+- Provide a safe export/import backup if practical progress is persisted locally.
+- Defer Supabase integration until a separate design and RLS verification milestone.
+
+## Phase 1 validation checklist
+
+- [ ] Root homepage diff is empty.
+- [ ] Physics selector displays exactly the two intended routes.
+- [ ] P1/P2 route reaches the existing hub and existing chapters.
+- [ ] Practical Lab route loads directly and on refresh.
+- [ ] All eight Skills Academy modules have substantive content and functioning interactions.
+- [ ] Numeric checks handle units, tolerances and rounding sensibly.
+- [ ] Graph tasks validate axes, scales, points and line/gradient work.
+- [ ] Feedback explains mistakes rather than only marking answers wrong.
+- [ ] Local progress survives refresh and can be backed up.
+- [ ] No practical progress is written into existing chapter IDs or tables.
+- [ ] JavaScript syntax, HTML IDs, links and model checks pass.
+- [ ] Manual browser checks performed and accurately reported.
+
+## Later phases
+
+### Phase 2 — first complete guided lab
+Build the spring-oscillation practical from setup through measurements, table, graph, analysis, conclusion and evaluation.
+
+### Phase 3 — Past Paper Labs
+Expand original paper-style practical tasks using a verified catalogue of paper contexts. Do not copy Cambridge paper text or diagrams.
+
+### Phase 4 — Open Laboratory
+Introduce apparatus families and safe virtual models, beginning with mechanics and electricity. Each apparatus interaction must be backed by a consistent model.
+
+### Phase 5 — Notebook and cloud progress
+Add a student lab notebook and consider separate Supabase tables only after schema review, RLS design, documentation check and user approval.
+
+## Risks and mitigations
+
+| Risk | Mitigation |
+|---|---|
+| P1/P2 regression | Keep existing hub and chapter content intact; test both routes and old deep links |
+| Progress collision | Separate practical namespace and no reuse of existing chapter keys |
+| Paper 3 / Paper 5 confusion | Keep separate curriculum map and labels |
+| Superficial simulations | Use documented physical models and consistent raw/derived data |
+| Overclaiming marking | Use exact checks where possible and transparent rubric feedback for open responses |
+| Copyright | Create original tasks and explanations; cite official paper metadata |
+| Scope creep | Complete Academy and one strong lab before expanding apparatus catalogue |
+| Unsafe practical imitation | Virtual-first design and safe educational framing |
