@@ -227,3 +227,8 @@ The UI passes the validation result into `seriesCircuit`, so the live readings a
 ## Phase 4 Build 02 — mechanical support graph
 
 The topology module now has a second graph validator for the spring-extension investigation. It checks the connected support path from the stand through the boss, spring and hanger to the load, plus the separate metre-rule support. The Hooke's-law UI passes this validation into the model before recording a measurement. Mechanical connectivity is represented as a constrained support graph; no force equilibrium or general rigid-body constraint solver is implied.
+
+
+## Build 03 — moments investigation
+
+The Open Laboratory now includes a second mechanics model: a uniform metre rule supported by a virtual knife-edge pivot with an added load at a fixed position. A typed-port support graph validates the stand/boss/pivot/rule/load path. The model calculates the combined centre-of-mass position and quantises the measured balance point to the metre-rule resolution. Repeated readings include a bounded deterministic reading offset. The model does not claim to solve arbitrary static-equilibrium systems.
