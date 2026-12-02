@@ -19,8 +19,53 @@ function renderRaw(){const body=$("#raw-table");body.innerHTML=rows().map(r=>{co
 function renderRepeatTrack(){const m=$("#mass-select").value,arr=state.readings[m]||[];$("#repeat-track").innerHTML=[0,1,2].map(i=>`<i class="${i<arr.length?"filled":""}"></i>`).join("");$("#repeat-label").textContent=arr.length>=3?"All repeats recorded":`Repeat ${arr.length+1} of 3`;$("#take-reading").disabled=arr.length>=3}
 function collect(){const m=Number($("#mass-select").value),arr=state.readings[m]||[];if(arr.length>=3)return;const reading=MODEL.readingFor(m,arr.length);arr.push(reading);state.readings[m]=arr;lastReading=reading;save();$("#time-display").innerHTML=fmt(reading,2)+' <em>s</em>';$("#reading-feedback").textContent=`Reading ${arr.length} recorded for ${Math.round(m*1000)} g: ${fmt(reading,2)} s for 10 oscillations.`;renderRaw();if(allCollected())$("#reading-feedback").textContent+=" All 15 readings are complete."}
 function renderProcessed(){const d=processed();$("#processed-table").innerHTML=d.map(p=>`<tr><td>${fmt(p.m,3)}</td><td>${fmt(p.mean,2)}</td><td>${fmt(p.T,3)}</td><td>${fmt(p.T2,4)}</td></tr>`).join("")}
-function graphSvg(){const d=processed(),fit=regression();if(d.length<2)return'<p class="helper">Collect all readings to generate your graph.</p>';const W=760,H=410,L=83,R=28,T=24,B=67,gw=W-L-R,gh=H-T-B,xmax=.275,ymax=Math.max(...d.map(p=>p.T2))*1.15,px=x=>L+x/xmax*gw,py=y=>T+gh-y/ymax*gh;let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Graph of squared period against suspended mass with measured points and a best fit line"><rect x="0" y="0" width="${W}" height="${H}" rx="9" fill="#081727"/>`;for(let i=0;i<=5;i++){const x=i*xmax/5,y=i*ymax/5,X=px(x),Y=py(y);s+=`<path d="M${X} ${T} V${T+gh} M${L} ${Y} H${L+gw}" stroke="#203750" stroke-width="1"/><text x="${X}" y="${T+gh+22}" fill="#93a9c2" font-size="11" text-anchor="middle" font-family="DM Mono">${x.toFixed(2)}</text><text x="${L-12}" y="${Y+4}" fill="#93a9c2" font-size="11" text-anchor="end" font-family="DM Mono">${y.toFixed(2)}</text>`}s+=`<path d="M${L} ${T} V${T+gh} H${L+gw}" fill="none" stroke="#b8c9dd" stroke-width="2"/><path d="M${px(0)} ${py(fit.intercept)} L${px(xmax)} ${py(fit.slope*xmax+fit.intercept)}" stroke="#a18cff" stroke-width="2.5" fill="none"/>`;for(const p of d)s+=`<circle cx="${px(p.m)}" cy="${py(p.T2)}" r="6" fill="#43c9f5" stroke="#e4f8ff" stroke-width="1.5"><title>m=${p.m.toFixed(3)} kg, T²=${p.T2.toFixed(4)} s²</title></circle>`;s+=`<text x="${L+gw/2}" y="${H-12}" fill="#c1d2e6" font-size="13" text-anchor="middle" font-family="DM Sans">Suspended mass, m / kg</text><text x="20" y="${T+gh/2}" fill="#c1d2e6" font-size="13" text-anchor="middle" transform="rotate(-90 20 ${T+gh/2})" font-family="DM Sans">Squared period, T² / s²</text></svg>`;return s}
-function renderGraph(){const f=regression();$("#graph-holder").innerHTML=graphSvg();if(f){$("#fit-gradient").textContent=fmt(f.slope,3);$("#fit-intercept").textContent=fmt(f.intercept,4)}}
+function graphSvg(){
+ const d=processed(),fit=regression(),plotted=state.plottedMasses||[],complete=plotted.length===masses.length;
+ if(d.length<2)return '<p class="helper">Collect all readings to generate your graph.</p>';
+ const W=760,H=410,L=83,R=28,T=24,B=67,gw=W-L-R,gh=H-T-B,xmax=.275,ymax=Math.max(...d.map(p=>p.T2))*1.15;
+ const px=x=>L+x/xmax*gw,py=y=>T+gh-y/ymax*gh;
+ let s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Interactive graph plotting area for squared period against suspended mass"><rect x="0" y="0" width="'+W+'" height="'+H+'" rx="9" fill="#081727"/>';
+ for(let i=0;i<=5;i++){
+  const x=i*xmax/5,y=i*ymax/5,X=px(x),Y=py(y);
+  s+='<path d="M'+X+' '+T+' V'+(T+gh)+' M'+L+' '+Y+' H'+(L+gw)+'" stroke="#203750" stroke-width="1"/><text x="'+X+'" y="'+(T+gh+22)+'" fill="#93a9c2" font-size="11" text-anchor="middle" font-family="DM Mono">'+x.toFixed(2)+'</text><text x="'+(L-12)+'" y="'+(Y+4)+'" fill="#93a9c2" font-size="11" text-anchor="end" font-family="DM Mono">'+y.toFixed(2)+'</text>';
+ }
+ s+='<path d="M'+L+' '+T+' V'+(T+gh)+' H'+(L+gw)+'" fill="none" stroke="#b8c9dd" stroke-width="2"/><rect id="plot-hit" x="'+L+'" y="'+T+'" width="'+gw+'" height="'+gh+'" fill="transparent" style="cursor:crosshair" pointer-events="all"/>';
+ if(complete)s+='<path d="M'+px(0)+' '+py(fit.intercept)+' L'+px(xmax)+' '+py(fit.gradient*xmax+fit.intercept)+'" stroke="#a18cff" stroke-width="2.5" fill="none" pointer-events="none"/>';
+ for(const p of d.filter(p=>plotted.includes(p.m)))s+='<circle cx="'+px(p.m)+'" cy="'+py(p.T2)+'" r="6" fill="#43c9f5" stroke="#e4f8ff" stroke-width="1.5" pointer-events="none"><title>m='+p.m.toFixed(3)+' kg, T²='+p.T2.toFixed(4)+' s²</title></circle>';
+ s+='<text x="'+(L+gw/2)+'" y="'+(H-12)+'" fill="#c1d2e6" font-size="13" text-anchor="middle" font-family="DM Sans">Suspended mass, m / kg</text><text x="20" y="'+(T+gh/2)+'" fill="#c1d2e6" font-size="13" text-anchor="middle" transform="rotate(-90 20 '+(T+gh/2)+')" font-family="DM Sans">Squared period, T² / s²</text></svg>';
+ return s;
+}
+function renderGraph(){
+ const f=regression(),complete=(state.plottedMasses||[]).length===masses.length;
+ $("#graph-holder").innerHTML=graphSvg();
+ $("#plot-progress").textContent=(state.plottedMasses||[]).length+" / 5 points plotted";
+ const select=$("#plot-mass-select"),available=masses.filter(m=>!state.plottedMasses.includes(m));
+ select.innerHTML=masses.map(m=>'<option value="'+m+'" '+(state.plottedMasses.includes(m)?"disabled":"")+'>'+m.toFixed(3)+' kg '+(state.plottedMasses.includes(m)?"· plotted":"")+'</option>').join("");
+ if(available.length)select.value=String(available[0]);
+ select.disabled=complete;
+ $("#fit-gradient").textContent=complete?fmt(f.gradient,3):"—";
+ $("#fit-intercept").textContent=complete?fmt(f.intercept,4):"—";
+ $("#check-gradient").disabled=!complete;
+ $("#check-k").disabled=!state.gradientChecked;
+ const hit=$("#plot-hit");if(hit)hit.addEventListener("click",plotPoint);
+}
+function plotPoint(event){
+ const mass=Number($("#plot-mass-select").value);
+ if(state.plottedMasses.includes(mass))return;
+ const row=processed().find(p=>p.m===mass),hit=event.currentTarget,box=hit.getBoundingClientRect();
+ const d=processed(),xmax=.275,ymax=Math.max(...d.map(p=>p.T2))*1.15;
+ const x=(event.clientX-box.left)/box.width*xmax,y=(1-(event.clientY-box.top)/box.height)*ymax;
+ const xTolerance=.008,yTolerance=ymax*.015;
+ const xOk=Math.abs(x-mass)<=xTolerance,yOk=Math.abs(y-row.T2)<=yTolerance;
+ if(xOk&&yOk){
+  state.plottedMasses.push(mass);state.gradientChecked=false;state.kChecked=false;save();
+  feedback("#plot-feedback","Correct point for "+mass.toFixed(3)+" kg. "+state.plottedMasses.length+" of 5 points plotted.",true);
+  renderGraph();renderCompletion();
+ }else{
+  const reasons=[];if(!xOk)reasons.push("Check the horizontal position for the selected mass.");if(!yOk)reasons.push("Check the vertical position using the T² value in your processed table.");
+  feedback("#plot-feedback",reasons.join(" "),false);
+ }
+}
 function feedback(id,msg,good){const el=$(id);el.textContent=msg;el.className="feedback show "+(good?"good":"try")}
 function checkGradient(){const f=regression(),v=Number($("#gradient-answer").value);if(!f||!Number.isFinite(v)){feedback("#gradient-feedback","Enter a numerical gradient after collecting all five mass values.",false);return}const err=Math.abs(v-f.slope)/Math.abs(f.slope);const ok=err<=.06;state.gradientChecked=ok;save();feedback("#gradient-feedback",ok?`Correct. Your value is within 6% of the best-fit gradient (${fmt(f.slope,3)} s² kg⁻¹). Use well-separated points on the line and show your subtraction.`:`Not quite. The best-fit gradient is approximately ${fmt(f.slope,3)} s² kg⁻¹. Use ΔT² / Δm with two well-separated points on the line.`,ok);renderCompletion()}
 function checkK(){const f=regression(),v=Number($("#spring-constant-answer").value);if(!f||!Number.isFinite(v)||v<=0){feedback("#k-feedback","Enter a positive calculated spring constant.",false);return}const expected=4*Math.PI*Math.PI/f.slope,err=Math.abs(v-expected)/expected,ok=err<=.07;state.kChecked=ok;save();feedback("#k-feedback",ok?`Correct. k = 4π² / gradient ≈ ${fmt(expected,2)} N m⁻¹. Your answer is within 7%.`:`Check the rearrangement: k = 4π² / gradient. Using the fitted gradient gives approximately ${fmt(expected,2)} N m⁻¹.`,ok);renderCompletion()}
