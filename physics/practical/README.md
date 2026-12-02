@@ -1,6 +1,6 @@
 # Cambridge AS Physics 9702 Paper 3 Practical Lab
 
-**Status:** Phase 0 complete — architecture and delivery plan approved.  
+**Status:** Phase 0 complete; Phase 1 and the first guided-lab implementation are in review on stacked pull requests.  
 **Target syllabus:** Cambridge International AS & A Level Physics 9702, 2025–2027.  
 **Target exam window:** May/June 2027.
 
@@ -81,8 +81,8 @@ All virtual experiments are simulated. Physical apparatus guidance is educationa
 | Phase | Scope | Status |
 |---|---|---|
 | 0 | Research consolidation, architecture, repository/data boundaries, acceptance criteria | Complete |
-| 1 | Standalone Practical Lab shell, Physics choice flow, complete Skills Academy | Ready to start |
-| 2 | First complete guided Paper 3 virtual lab and assessment workflow | Planned |
+| 1 | Standalone Practical Lab shell, Physics choice flow, complete Skills Academy | Implementation PR open |
+| 2 | First complete guided Paper 3 virtual lab and assessment workflow | Spring oscillations implemented; review in progress |
 | 3 | Past Paper Labs catalogue and additional experiment models | Planned |
 | 4 | Open Laboratory and apparatus interactions | Planned |
 | 5 | Lab Notebook, progress and optional cloud persistence | Planned |
