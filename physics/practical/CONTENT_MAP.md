@@ -113,7 +113,7 @@ The research sample identified these practical contexts. These are metadata summ
 | February/March 2026 | 33 | Equilibrium of forces | Hacksaw-blade vibrations |
 | May/June 2026 | 31 | Resistor circuit | Spring-system oscillations |
 | May/June 2026 | 32 | Equilibrium of forces | Force applied by water on copper-wire loop |
-| May/June 2026 | 33 | Pendulum with different string lengths | Wooden-block stability |
+| May/June 2026 | 33 | Pendulum with different string lengths | Wooden-block stability |\n| May/June 2026 | 35 | Balanced metre rule and moments | Resistance of two wires in parallel |
 
 **Research gaps:** October/November 2025 variant 32 and broader variants/sessions still require checking before describing the catalogue as complete. The first build should not depend on exhaustive catalogue coverage.
 
