@@ -34,6 +34,32 @@ function sameSequence(path){
 function hasWire(rows,a,ap,b,bp){
  return rows.some(c=>(c.from===a&&c.fromPort===ap&&c.to===b&&c.toPort===bp)||(c.from===b&&c.fromPort===bp&&c.to===a&&c.toPort===ap));
 }
+function supportGraph(bench,connections){
+ const adj=new Map();
+ const link=(a,b)=>{if(!adj.has(a))adj.set(a,[]);if(!adj.has(b))adj.set(b,[]);adj.get(a).push(b);adj.get(b).push(a);};
+ connections.filter(c=>C.validConnection(c,bench)).forEach(c=>link(node(c.from,c.fromPort),node(c.to,c.toPort)));
+ const internal=[["stand","boss","rule"],["boss","stand","spring"],["spring","boss","hanger"],["hanger","spring","masses"]];
+ internal.forEach(([id,a,b])=>{if(bench.includes(id))link(node(id,a),node(id,b));});
+ return adj;
+}
+function connected(adj,start,finish){
+ const queue=[start],seen=new Set([start]);
+ while(queue.length){const here=queue.shift();if(here===finish)return true;for(const next of adj.get(here)||[]){if(!seen.has(next)){seen.add(next);queue.push(next);}}}
+ return false;
+}
+function validateHooke({bench=[],connections=[]}={}){
+ const required=["stand","boss","spring","hanger","masses","rule"];
+ const missingApparatus=required.filter(x=>!bench.includes(x));
+ const adj=supportGraph(bench,connections);
+ const springLoadPath=connected(adj,node("stand","boss"),node("masses","hanger"));
+ const ruleSupportPath=connected(adj,node("stand","rule"),node("rule","stand"));
+ const setupReady=!missingApparatus.length&&springLoadPath&&ruleSupportPath;
+ const reasons=[];
+ if(missingApparatus.length)reasons.push("Missing apparatus: "+missingApparatus.join(", "));
+ if(!springLoadPath)reasons.push("The stand-to-spring-to-hanger-to-load support path is incomplete.");
+ if(!ruleSupportPath)reasons.push("The metre rule is not connected to the stand's rule support.");
+ return {validated:true,setupReady:!!setupReady,springLoadPath,ruleSupportPath,missingApparatus,reasons};
+}
 function validate({bench=[],connections=[],switchClosed=true}={}){
  const required=["cell","leads","switch","rheostat","ammeter","resistor","voltmeter"];
  const missingApparatus=required.filter(x=>!bench.includes(x));
@@ -52,12 +78,14 @@ function validate({bench=[],connections=[],switchClosed=true}={}){
 }
 function runChecks(){
  const e=A.experiments.circuit,bench=e.required.slice(),rows=e.requiredConnections.map(x=>Object.assign({},x));
+ const h=A.experiments.hooke,hbench=h.required.slice(),hrows=h.requiredConnections.map(x=>Object.assign({},x));
  const good=validate({bench,connections:rows,switchClosed:true});
  const open=validate({bench,connections:rows,switchClosed:false});
  const broken=validate({bench,connections:rows.filter((x,i)=>i!==4),switchClosed:true});
  const wrongMeter=rows.map((x,i)=>i===5?Object.assign({},x,{toPort:"negative"}):x);
  const wrong=validate({bench,connections:wrongMeter,switchClosed:true});
- return {validSeriesLoop:good.setupReady&&good.closedLoop,openSwitchKeepsSetupButOpensLoop:open.setupReady&&!open.closedLoop,brokenLoopRejected:!broken.setupReady,wrongVoltmeterPolarityRejected:!wrong.setupReady};
+ const support=validateHooke({bench:hbench,connections:hrows}),brokenSupport=validateHooke({bench:hbench,connections:hrows.filter((x,i)=>i!==3)}),detachedRule=validateHooke({bench:hbench,connections:hrows.filter((x,i)=>i!==4)});
+ return {validSeriesLoop:good.setupReady&&good.closedLoop,openSwitchKeepsSetupButOpensLoop:open.setupReady&&!open.closedLoop,brokenLoopRejected:!broken.setupReady,wrongVoltmeterPolarityRejected:!wrong.setupReady,validMechanicalSupport:support.setupReady,brokenLoadSupportRejected:!brokenSupport.setupReady,detachedRuleRejected:!detachedRule.setupReady};
 }
-window.StudyHubOpenLabTopology=Object.freeze({validate,runChecks});
+window.StudyHubOpenLabTopology=Object.freeze({validate,validateHooke,runChecks});
 })();
