@@ -30,8 +30,8 @@ function table(){
  return "<div class='ol-table-scroll'><table class='ol-table'><thead><tr>"+head+"</tr></thead><tbody>"+body+"</tbody></table></div>";
 }
 function connectionPanel(){
- const options=C.endpointOptions(s.bench).map(x=>"<option value='"+esc(x.value)+"'>"+esc(x.label)+"</option>").join("");
- const links=connectionRows().map((x,i)=>"<div class='ol-connection-row'><span>"+esc(C.endpointLabel(x.from,x.fromPort))+"</span><b>↔</b><span>"+esc(C.endpointLabel(x.to,x.toPort))+"</span><button data-remove-connection='"+i+"' aria-label='Remove connection'>×</button></div>").join("");
+ const options=C.endpointOptions(s.bench).map(x=>"<option value='"+esc(x.value)+"'>"+esc(item(x.value.split(".")[0]).name+" — "+x.label.split(" — ")[1])+"</option>").join("");
+ const links=connectionRows().map((x,i)=>"<div class='ol-connection-row'><span>"+esc(item(x.from).name+" · "+C.endpointLabel(x.from,x.fromPort).split(" · ")[1])+"</span><b>↔</b><span>"+esc(item(x.to).name+" · "+C.endpointLabel(x.to,x.toPort).split(" · ")[1])+"</span><button data-remove-connection='"+i+"' aria-label='Remove connection'>×</button></div>").join("");
  return "<div class='ol-connection-builder'><b>Connect the apparatus</b><p>Choose compatible typed ports. Labels identify each connection point.</p>"+(s.bench.length<2?"<div class='ol-empty'>Add at least two apparatus items before connecting them.</div>":"<div class='ol-connect-controls'><select id='ol-from' aria-label='First apparatus'>"+options+"</select><span>to</span><select id='ol-to' aria-label='Second apparatus'>"+options+"</select><button data-connect>Add connection</button></div>")+(links?"<div class='ol-connections'>"+links+"</div>":"<div class='ol-muted'>No connections made yet.</div>")+"</div>";
 }
 function render(){
