@@ -19,9 +19,9 @@ function diagram(){
 }
 function controls(){
  if(!ready())return "<div class='ol-locked'><b>Complete the apparatus setup</b><p>Measurement controls unlock when every required item is on the bench.</p></div>";
- if(s.experiment==="hooke")return "<label for='ol-mass'>Suspended mass <b id='ol-mass-value'>"+(s.massKg*1000).toFixed(0)+" g</b></label><input id='ol-mass' type='range' min='50' max='250' step='50' value='"+(s.massKg*1000)+"'><div class='ol-range-labels'><span>50 g</span><span>250 g</span></div><div class='ol-live-reading'><span>Applied force</span><b>"+(s.massKg*M.G).toFixed(3)+" N</b><small>F = mg</small></div><button class='ol-primary' data-measure>Take extension reading →</button><p class='ol-muted'>Metre rule resolution: 1 mm. Repeat readings to observe reproducible reading scatter.</p>";
+ if(s.experiment==="hooke")return "<label for='ol-mass'>Suspended mass <b id='ol-mass-value'>"+(s.massKg*1000).toFixed(0)+" g</b></label><input id='ol-mass' type='range' min='50' max='250' step='50' value='"+(s.massKg*1000)+"'><div class='ol-range-labels'><span>50 g</span><span>250 g</span></div><div class='ol-live-reading'><span>Applied force</span><b id='ol-force-live'>"+(s.massKg*M.G).toFixed(3)+" N</b><small>F = mg</small></div><button class='ol-primary' data-measure>Take extension reading →</button><p class='ol-muted'>Metre rule resolution: 1 mm. Repeat readings to observe reproducible reading scatter.</p>";
  const r=M.seriesCircuit({rheostatOhm:s.rheostatOhm,closed:s.switchClosed});
- return "<label for='ol-rheostat'>Rheostat resistance <b id='ol-rheostat-value'>"+s.rheostatOhm.toFixed(0)+" Ω</b></label><input id='ol-rheostat' type='range' min='0' max='40' step='1' value='"+s.rheostatOhm+"'><div class='ol-range-labels'><span>0 Ω</span><span>40 Ω</span></div><button class='ol-switch' data-toggle-switch>"+(s.switchClosed?"Switch closed":"Switch open")+"</button><div class='ol-meter-grid'><div class='ol-meter'><small>AMMETER</small><b>"+(r.measuredCurrentA*1000).toFixed(1)+" mA</b></div><div class='ol-meter'><small>VOLTMETER</small><b>"+r.measuredVoltageV.toFixed(3)+" V</b></div></div><button class='ol-primary' data-measure "+(s.switchClosed?"":"disabled")+">Record meter readings →</button><p class='ol-muted'>Voltmeter is across the fixed 10.0 Ω resistor. Displays use stated resolution.</p>";
+ return "<label for='ol-rheostat'>Rheostat resistance <b id='ol-rheostat-value'>"+s.rheostatOhm.toFixed(0)+" Ω</b></label><input id='ol-rheostat' type='range' min='0' max='40' step='1' value='"+s.rheostatOhm+"'><div class='ol-range-labels'><span>0 Ω</span><span>40 Ω</span></div><button class='ol-switch' data-toggle-switch>"+(s.switchClosed?"Switch closed":"Switch open")+"</button><div class='ol-meter-grid'><div class='ol-meter'><small>AMMETER</small><b id='ol-current-live'>"+(r.measuredCurrentA*1000).toFixed(1)+" mA</b></div><div class='ol-meter'><small>VOLTMETER</small><b id='ol-voltage-live'>"+r.measuredVoltageV.toFixed(3)+" V</b></div></div><button class='ol-primary' data-measure "+(s.switchClosed?"":"disabled")+">Record meter readings →</button><p class='ol-muted'>Voltmeter is across the fixed 10.0 Ω resistor. Displays use stated resolution.</p>";
 }
 function table(){
  if(!rows().length)return "<div class='ol-empty'>No readings yet. Complete the setup and take your first measurement.</div>";
@@ -44,8 +44,8 @@ function note(t){const x=$("#ol-feedback");if(x)x.textContent=t;}
 function download(name,type,text){const u=URL.createObjectURL(new Blob([text],{type:type})),a=document.createElement("a");a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
 function measure(){
  if(!ready())return;
- if(s.experiment==="hooke"){const r=M.hookeLaw({massKg:s.massKg,springConstant:25,repeat:s.repeat++});rows().push({massG:s.massKg*1000,forceN:r.forceN,extensionMm:r.measuredExtensionMm,repeat:r.repeat});note("Reading recorded. Change the mass and repeat.");}
- else{const r=M.seriesCircuit({rheostatOhm:s.rheostatOhm,closed:s.switchClosed});if(!r.closed)return;rows().push({rheostatOhm:s.rheostatOhm,totalResistanceOhm:r.totalResistanceOhm,currentA:r.measuredCurrentA,voltageV:r.measuredVoltageV});note("Meter readings recorded. Change resistance and repeat.");}
+ if(s.experiment==="hooke"){const r=M.hookeLaw({massKg:s.massKg,springConstant:25,repeat:s.repeat++});rows().push({massG:s.massKg*1000,forceN:r.forceN,extensionMm:r.measuredExtensionMm,repeat:r.repeat});}
+ else{const r=M.seriesCircuit({rheostatOhm:s.rheostatOhm,closed:s.switchClosed});if(!r.closed)return;rows().push({rheostatOhm:s.rheostatOhm,totalResistanceOhm:r.totalResistanceOhm,currentA:r.measuredCurrentA,voltageV:r.measuredVoltageV});}
  save();render();
 }
 root.addEventListener("click",e=>{
@@ -61,8 +61,8 @@ root.addEventListener("click",e=>{
  else if(b.hasAttribute("data-json"))download("studyhub-open-lab-session.json","application/json",JSON.stringify({product:"StudyHub Open Laboratory",version:1,session:s},null,2));
 });
 root.addEventListener("input",e=>{
- if(e.target.id==="ol-mass"){s.massKg=Number(e.target.value)/1000;const v=$("#ol-mass-value");if(v)v.textContent=e.target.value+" g";save();}
- if(e.target.id==="ol-rheostat"){s.rheostatOhm=Number(e.target.value);const v=$("#ol-rheostat-value");if(v)v.textContent=e.target.value+" Ω";save();}
+ if(e.target.id==="ol-mass"){s.massKg=Number(e.target.value)/1000;const v=$("#ol-mass-value"),f=$("#ol-force-live");if(v)v.textContent=e.target.value+" g";if(f)f.textContent=(s.massKg*M.G).toFixed(3)+" N";save();}
+ if(e.target.id==="ol-rheostat"){s.rheostatOhm=Number(e.target.value);const v=$("#ol-rheostat-value"),m=M.seriesCircuit({rheostatOhm:s.rheostatOhm,closed:s.switchClosed}),a=$("#ol-current-live"),z=$("#ol-voltage-live");if(v)v.textContent=e.target.value+" Ω";if(a)a.textContent=(m.measuredCurrentA*1000).toFixed(1)+" mA";if(z)z.textContent=m.measuredVoltageV.toFixed(3)+" V";save();}
 });
 render();
 window.StudyHubOpenLab=Object.freeze({getState:()=>JSON.parse(JSON.stringify(s)),reset:()=>{s=fresh();save();render();}});
