@@ -76,8 +76,8 @@ Each module must include explanations, worked examples, interactive practice, ex
 
 ## Later phases
 
-### Phase 2 — first complete guided lab
-Build the spring-oscillation practical from setup through measurements, table, graph, analysis, conclusion and evaluation.
+### Phase 2 — first complete guided lab (implementation in progress)
+The spring-oscillation practical is implemented on a branch stacked on Phase 1. It includes a documented deterministic physics model, repeated virtual timings, raw and processed tables, student point-plotting, best-fit gradient analysis, spring-constant calculation, conclusion/evaluation prompts, local saving and export. Review and browser QA remain before this phase is considered complete.
 
 ### Phase 3 — Past Paper Labs
 Expand original paper-style practical tasks using a verified catalogue of paper contexts. Do not copy Cambridge paper text or diagrams.
