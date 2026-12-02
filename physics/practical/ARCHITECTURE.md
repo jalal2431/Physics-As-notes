@@ -237,3 +237,8 @@ The Open Laboratory now includes a second mechanics model: a uniform metre rule 
 ## Build 03 — balancing a metre rule
 
 The third Open Laboratory experiment is registered in the same experiment catalogue and reuses the typed apparatus, port, placement and results infrastructure. `momentsBalance` computes the combined centre-of-mass position for a uniform metre rule and a point load at a fixed position. The UI records the 1 mm-quantised balance point separately from the ideal model value. `validateMoments` requires the six apparatus items and the five exact typed relationships, then confirms the support path in the graph. Existing local sessions are migrated additively so adding the new experiment does not erase previous Hooke/circuit records.
+
+
+## Build 03 — two-support force equilibrium
+
+`forceBalance` is a constrained two-dimensional static equilibrium model. It solves the two support tensions for a fixed downward load and user-adjustable left angle, with a fixed right angle. Both force sensors are quantised to 0.01 N and deterministic bounded offsets are applied to repeat readings. A topology validator requires both sensor mounts, both sensor-to-ring connections and the ring-to-hanger-to-load path. It is not a general force-network solver.
