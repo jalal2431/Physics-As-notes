@@ -6,7 +6,7 @@ The Open Laboratory is a student-directed virtual experiment sandbox inside the 
 
 This is a virtual learning environment. It is not a substitute for supervised hands-on laboratory work, and the diagrams are not instructions for assembling physical equipment.
 
-## Build 01 — functional workbench
+## Current implementation — seven guided Open Laboratory investigations
 
 **Status:** Implemented on `physics/p4-open-laboratory`; automated syntax and deterministic model checks pass; real-browser/mobile QA remains outstanding.
 
@@ -30,7 +30,7 @@ This is a virtual learning environment. It is not a substitute for supervised ha
 
 ### Apparatus library
 
-The catalogue currently contains 18 items, mapped to equipment in the Cambridge 9702 2025–2027 syllabus. The current mechanics and electricity investigations use only their required subset. Additional catalogue items are reserved for later models.
+The catalogue currently contains 29 virtual apparatus items. It includes the apparatus required by the seven implemented investigations, plus selected measurement equipment reserved for later models. This virtual catalogue is designed around Cambridge 9702 practical skills; it is not a claim that every investigation is an official prescribed practical.
 
 ### Session behaviour
 
@@ -188,6 +188,10 @@ The topology validator explicitly checks that both branches connect the split an
 
 Every Open Laboratory investigation now displays a live SVG plot derived from its recorded readings. The graph configuration is experiment-specific: force against extension for Hooke's law; current against total resistance for the series circuit; balance point against added mass for the metre rule; both support tensions against angle for force equilibrium; current against lamp potential difference for the filament lamp; and total/branch currents against rheostat resistance for the parallel network. Axes, tick labels, legends and measured points update after each reading. The plotted points are joined to show the trend; this is not a best-fit regression line and does not claim to perform examiner-style graph analysis. The notebook remains the raw/processed numerical record, and CSV/JSON export remains available.
 
+
+## Build 03 — simple pendulum investigation
+
+A seventh investigation, **Simple pendulum**, adds a light string, bob and stopwatch. Students vary length from 0.30 m to 0.70 m, time ten oscillations and record total time, period and period squared. The model uses T = 2π√(L/g), g = 9.81 m s⁻², 0.01 s total-time resolution and bounded deterministic timing scatter. It assumes a point bob, light inextensible string, small angular displacement and negligible damping. The live graph plots T² against length; students can estimate g from a manually determined gradient. The graph does not fit a best-fit line.
 
 ## Build 03 — model repeatability and graph semantics
 
