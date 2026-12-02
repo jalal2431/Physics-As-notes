@@ -1,0 +1,9 @@
+(function(root){"use strict";
+const FOCAL_LENGTH_M=0.150,OBJECT_DISTANCES_M=Object.freeze([0.200,0.220,0.250,0.300,0.400]),OFFSETS=Object.freeze([[-.001,0,.001],[0,.001,-.001],[.001,-.001,0],[-.001,.001,0],[0,-.001,.001]]);
+function idealImageDistance(u){const x=Number(u);if(!OBJECT_DISTANCES_M.includes(x))throw new RangeError("Unsupported object distance.");return x*FOCAL_LENGTH_M/(x-FOCAL_LENGTH_M)}
+function readingFor(u,i){const n=OBJECT_DISTANCES_M.indexOf(Number(u));if(n<0||!Number.isInteger(i)||i<0||i>2)throw new RangeError("Unknown object distance or repeat.");return idealImageDistance(u)+OFFSETS[n][i]}
+function process(data){return OBJECT_DISTANCES_M.map(u=>{const a=data[u];if(!Array.isArray(a)||a.length!==3||a.some(v=>!Number.isFinite(Number(v))||Number(v)<=0))throw new TypeError("Three positive image-distance readings are required.");const mean=a.reduce((s,v)=>s+Number(v),0)/3;return{objectDistanceM:u,imageDistancesM:a.map(Number),meanImageDistanceM:mean,halfRangeM:(Math.max(...a)-Math.min(...a))/2,inverseObjectM:1/u,inverseImageM:1/mean}})}
+function fit(points){const x=points.map(p=>Number(p.x)),y=points.map(p=>Number(p.y)),xm=x.reduce((s,v)=>s+v,0)/x.length,ym=y.reduce((s,v)=>s+v,0)/y.length,d=x.reduce((s,v)=>s+(v-xm)**2,0);if(x.length<2||d===0||[...x,...y].some(v=>!Number.isFinite(v)))throw new TypeError("At least two finite points with distinct x-values are required.");const gradient=x.reduce((s,v,i)=>s+(v-xm)*(y[i]-ym),0)/d;return{gradient,intercept:ym-gradient*xm}}
+function estimateFocalLength(intercept){const b=Number(intercept);if(!Number.isFinite(b)||b<=0)throw new RangeError("A positive vertical intercept is required.");return 1/b}
+const api={FOCAL_LENGTH_M,OBJECT_DISTANCES_M,idealImageDistance,readingFor,process,fit,estimateFocalLength};root.LensFocalLengthModel=api;if(typeof module!=="undefined")module.exports=api;
+})(typeof globalThis!=="undefined"?globalThis:this);

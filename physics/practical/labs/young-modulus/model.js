@@ -1,0 +1,10 @@
+(function(root){"use strict";
+const LENGTH_M=1.50,DIAMETER_M=0.000200,AREA_M2=Math.PI*DIAMETER_M**2/4,YOUNG_MODULUS_PA=2.00e11,RESOLUTION_M=1e-5;
+const FORCES_N=Object.freeze([0.5,1.0,1.5,2.0,2.5]),OFFSETS=Object.freeze([[-1,0,1],[0,1,-1],[1,-1,0],[-1,1,0],[0,-1,1]]);
+function idealExtension(force){const f=Number(force);if(!FORCES_N.includes(f))throw new RangeError("Unsupported force.");return f*LENGTH_M/(AREA_M2*YOUNG_MODULUS_PA)}
+function readingFor(force,repeat){const i=FORCES_N.indexOf(Number(force));if(i<0||!Number.isInteger(repeat)||repeat<0||repeat>2)throw new RangeError("Unknown force or repeat.");return Math.round((idealExtension(force)+OFFSETS[i][repeat]*RESOLUTION_M)/RESOLUTION_M)*RESOLUTION_M}
+function process(readings){return FORCES_N.map(f=>{const a=readings[f];if(!Array.isArray(a)||a.length!==3||a.some(x=>!Number.isFinite(Number(x))||Number(x)<=0||Number(x)>0.1))throw new TypeError("Each force needs three valid positive extensions.");const mean=a.reduce((s,x)=>s+Number(x),0)/3;return{forceN:f,extensionsM:a.map(Number),meanExtensionM:mean,halfRangeM:(Math.max(...a)-Math.min(...a))/2}})}
+function fit(points){const x=points.map(p=>Number(p.x)),y=points.map(p=>Number(p.y)),xm=x.reduce((s,v)=>s+v,0)/x.length,ym=y.reduce((s,v)=>s+v,0)/y.length,d=x.reduce((s,v)=>s+(v-xm)**2,0);if(x.length<2||d===0||[...x,...y].some(v=>!Number.isFinite(v)))throw new TypeError("At least two finite points with distinct x-values are required.");const gradient=x.reduce((s,v,i)=>s+(v-xm)*(y[i]-ym),0)/d;return{gradient,intercept:ym-gradient*xm}}
+function estimateYoungModulus(gradient){const g=Number(gradient);if(!Number.isFinite(g)||g<=0)throw new RangeError("Gradient must be positive.");return LENGTH_M/(AREA_M2*g)}
+const api={LENGTH_M,DIAMETER_M,AREA_M2,YOUNG_MODULUS_PA,RESOLUTION_M,FORCES_N,idealExtension,readingFor,process,fit,estimateYoungModulus};root.YoungModulusModel=api;if(typeof module!=="undefined")module.exports=api;
+})(typeof globalThis!=="undefined"?globalThis:this);

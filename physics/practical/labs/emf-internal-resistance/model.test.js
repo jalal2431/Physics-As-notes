@@ -1,0 +1,14 @@
+"use strict";
+const assert=require("node:assert/strict"),m=require("./model.js");
+assert.deepEqual(m.LOADS_OHM,[2,3,4,6,10]);
+assert.deepEqual(m.idealValues(2),{current:.375,terminalVoltage:.75});
+const readings=Object.fromEntries(m.LOADS_OHM.map(R=>[R,[0,1,2].map(i=>m.readingFor(R,i))]));
+const rows=m.processReadings(readings);assert.equal(rows.length,5);assert(rows.every(r=>r.readings.length===3&&r.meanVoltage>0&&r.meanCurrent>0));
+const fit=m.linearFit(rows.map(r=>({x:r.meanCurrent,y:r.meanVoltage}))),p=m.recoverParameters(fit);
+assert(Math.abs(p.emf-m.EMF_V)<.025,"intercept should recover the configured emf");
+assert(Math.abs(p.internalResistance-m.INTERNAL_RESISTANCE_OHM)<.12,"negative gradient magnitude should recover internal resistance");
+assert(fit.gradient<0&&fit.intercept>0);
+assert(m.pointMatches(.2,.9,.2,.9,.01,.01));assert(!m.pointMatches(.2,.9,.3,.9,.01,.01));
+assert.throws(()=>m.idealValues(5),RangeError);assert.throws(()=>m.readingFor(2,3),RangeError);assert.throws(()=>m.processReadings({2:[{voltage:1,current:1}]}),TypeError);assert.throws(()=>m.recoverParameters({gradient:1,intercept:1}),RangeError);
+assert.deepEqual(m.readingFor(4,1),m.readingFor(4,1));
+console.log("EMF/internal-resistance model tests passed.",p);

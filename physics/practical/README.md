@@ -1,6 +1,6 @@
 # Cambridge AS Physics 9702 Paper 3 Practical Lab
 
-**Status:** Phase 0 complete; Phase 1 and Phase 2 implementations are in review on stacked pull requests. Phase 2 automated validation is complete; live preview/browser QA remains blocked by Vercel's deployment rate limit.  
+**Status:** Phases 0–2 are merged into main. Phase 3 is in development; Labs 003–015, including force equilibrium, moments, tube flow, LDR response, torsional oscillations, spring combinations, a simple pendulum, EMF/internal resistance, the filament-lamp I–V characteristic, stability/toppling, specific heat capacity, Young modulus and converging-lens focal length are original virtual investigations. A searchable, selected 2024–2026 Paper 3 context catalogue is also in development. Live preview/browser QA and release verification remain pending.  
 **Target syllabus:** Cambridge International AS & A Level Physics 9702, 2025–2027.  
 **Target exam window:** May/June 2027.
 
@@ -81,10 +81,10 @@ All virtual experiments are simulated. Physical apparatus guidance is educationa
 | Phase | Scope | Status |
 |---|---|---|
 | 0 | Research consolidation, architecture, repository/data boundaries, acceptance criteria | Complete |
-| 1 | Standalone Practical Lab shell, Physics choice flow, complete Skills Academy | Implementation PR open |
-| 2 | Guided Paper 3 virtual labs and assessment workflow | Two original labs implemented with structured written evaluation, local persistence and CSV/JSON exports; automated checks pass; live preview/browser QA pending |
-| 3 | Past Paper Labs catalogue and additional experiment models | Planned |
+| 1 | Standalone Practical Lab shell, Physics choice flow, complete Skills Academy | Merged into main; deployment QA pending |
+| 2 | Guided Paper 3 virtual labs and assessment workflow | Two original guided labs implemented with structured written evaluation, local persistence and CSV/JSON exports; automated checks pass; live preview/browser QA pending |
+| 3 | Past Paper Labs catalogue and additional experiment models | In progress — Labs 003–009 and searchable context catalogue |
 | 4 | Open Laboratory and apparatus interactions | Planned |
 | 5 | Lab Notebook, progress and optional cloud persistence | Planned |
 
-See [CONTENT_MAP.md](CONTENT_MAP.md), [ARCHITECTURE.md](ARCHITECTURE.md), and [ROADMAP.md](ROADMAP.md).
+See [CONTENT_MAP.md](CONTENT_MAP.md), [ARCHITECTURE.md](ARCHITECTURE.md), [ROADMAP.md](ROADMAP.md), and [PHASE3_QA.md](PHASE3_QA.md) for the latest validation record and outstanding release gates.

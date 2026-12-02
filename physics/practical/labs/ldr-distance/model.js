@@ -1,0 +1,14 @@
+(function(root){"use strict";
+const DISTANCES_CM=Object.freeze([10,15,20,25,30,35]);
+const SUPPLY_V=5.00, SERIES_RESISTOR_OHM=1000, DARK_OFFSET_OHM=700, OHM_PER_CM2=2.4;
+const VOLTAGE_OFFSETS=Object.freeze([[-.01,0,.01],[0,.01,-.01],[.01,-.01,0],[-.01,.01,0],[0,-.01,.01],[.01,0,-.01]]);
+function resistanceAt(distance){const d=Number(distance);if(!DISTANCES_CM.includes(d))throw new RangeError("Unsupported source distance.");return DARK_OFFSET_OHM+OHM_PER_CM2*d*d}
+function idealVoltage(distance){const r=resistanceAt(distance);return SUPPLY_V*r/(SERIES_RESISTOR_OHM+r)}
+function readingFor(distance,repeat){const i=DISTANCES_CM.indexOf(Number(distance));if(i<0||!Number.isInteger(repeat)||repeat<0||repeat>2)throw new RangeError("Unknown distance or repeat.");const v=idealVoltage(distance)+VOLTAGE_OFFSETS[i][repeat];return Math.round(v*100)/100}
+function resistanceFromVoltage(voltage){const v=Number(voltage);if(!Number.isFinite(v)||v<=0||v>=SUPPLY_V)throw new RangeError("Voltage must be between zero and the supply voltage.");return SERIES_RESISTOR_OHM*v/(SUPPLY_V-v)}
+function processReadings(readings){return DISTANCES_CM.map(d=>{const a=readings[d];if(!Array.isArray(a)||a.length!==3||a.some(v=>!Number.isFinite(Number(v))||Number(v)<=0||Number(v)>=SUPPLY_V))throw new TypeError("Each distance needs three valid voltage readings.");const rs=a.map(resistanceFromVoltage),meanVoltage=a.reduce((s,v)=>s+Number(v),0)/3,meanResistance=rs.reduce((s,v)=>s+v,0)/3,halfRange=(Math.max(...rs)-Math.min(...rs))/2;return {distanceCm:d,distanceSquaredCm2:d*d,voltages:a.map(Number),resistances:rs,meanVoltage,meanResistance,halfRange}})}
+function linearFit(points){if(!Array.isArray(points)||points.length<2)return null;const xs=points.map(p=>Number(p.x)),ys=points.map(p=>Number(p.y));if([...xs,...ys].some(v=>!Number.isFinite(v)))throw new TypeError("Graph coordinates must be finite.");const xm=xs.reduce((s,x)=>s+x,0)/xs.length,ym=ys.reduce((s,y)=>s+y,0)/ys.length,den=xs.reduce((s,x)=>s+(x-xm)**2,0);if(den===0)throw new RangeError("At least two different x values are required.");const gradient=xs.reduce((s,x,i)=>s+(x-xm)*(ys[i]-ym),0)/den;return {gradient,intercept:ym-gradient*xm}}
+function pointMatches(expectedX,expectedY,x,y,xTolerance,yTolerance){return [expectedX,expectedY,x,y,xTolerance,yTolerance].every(Number.isFinite)&&Math.abs(expectedX-x)<=xTolerance&&Math.abs(expectedY-y)<=yTolerance}
+const api=Object.freeze({DISTANCES_CM,SUPPLY_V,SERIES_RESISTOR_OHM,DARK_OFFSET_OHM,OHM_PER_CM2,VOLTAGE_OFFSETS,resistanceAt,idealVoltage,readingFor,resistanceFromVoltage,processReadings,linearFit,pointMatches});
+root.LdrDistanceModel=api;if(typeof module!=="undefined"&&module.exports)module.exports=api;
+})(typeof globalThis!=="undefined"?globalThis:this);

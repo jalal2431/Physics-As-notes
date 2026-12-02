@@ -1,0 +1,14 @@
+(function(root){"use strict";
+const MASS_EACH_KG=0.050,TORSION_CONSTANT_NM_PER_RAD=0.0040,CENTRAL_INERTIA_KGM2=0.00010;
+const RADII_M=Object.freeze([0.030,0.040,0.050,0.060,0.070]);
+const OFFSETS_S=Object.freeze([[-.03,.01,.02],[.02,-.02,0],[-.01,.03,-.02],[.01,-.03,.02],[0,.02,-.01]]);
+function inertiaAt(radius){const r=Number(radius);if(!RADII_M.includes(r))throw new RangeError("Unsupported mass radius.");return CENTRAL_INERTIA_KGM2+2*MASS_EACH_KG*r*r}
+function periodAt(radius){return 2*Math.PI*Math.sqrt(inertiaAt(radius)/TORSION_CONSTANT_NM_PER_RAD)}
+function readingFor(radius,repeat){const i=RADII_M.indexOf(Number(radius));if(i<0||!Number.isInteger(repeat)||repeat<0||repeat>2)throw new RangeError("Unknown radius or repeat index.");return Math.round((10*periodAt(radius)+OFFSETS_S[i][repeat])*100)/100}
+function processReadings(readings){return RADII_M.map(r=>{const a=readings[r];if(!Array.isArray(a)||a.length!==3||a.some(v=>!Number.isFinite(Number(v))||Number(v)<=0))throw new TypeError("Each radius needs three positive finite timings.");const values=a.map(Number),mean=values.reduce((s,v)=>s+v,0)/3,period=mean/10,halfRange=(Math.max(...values)-Math.min(...values))/2,periodUncertainty=halfRange/10,periodSquared=period*period,percentageT2=periodSquared===0?0:200*periodUncertainty/period;return {radiusM:r,radiusSquaredM2:r*r,readings:values,meanTime:mean,period,halfRangeTime:halfRange,periodUncertainty,periodSquared,percentagePeriodSquaredUncertainty:percentageT2}})}
+function linearFit(points){if(!Array.isArray(points)||points.length<2)return null;const xs=points.map(p=>Number(p.x)),ys=points.map(p=>Number(p.y));if([...xs,...ys].some(v=>!Number.isFinite(v)))throw new TypeError("Graph coordinates must be finite.");const xm=xs.reduce((s,x)=>s+x,0)/xs.length,ym=ys.reduce((s,y)=>s+y,0)/ys.length,den=xs.reduce((s,x)=>s+(x-xm)**2,0);if(den===0)throw new RangeError("At least two different x-values are required.");const gradient=xs.reduce((s,x,i)=>s+(x-xm)*(ys[i]-ym),0)/den;return {gradient,intercept:ym-gradient*xm}}
+function recoverParameters(fit){if(!fit||!Number.isFinite(fit.gradient)||fit.gradient<=0||!Number.isFinite(fit.intercept))throw new RangeError("A positive-gradient best-fit line is required.");return {torsionConstant:8*Math.PI*Math.PI*MASS_EACH_KG/fit.gradient,centralInertia:fit.intercept*TORSION_CONSTANT_NM_PER_RAD/(4*Math.PI*Math.PI)}}
+function pointMatches(ex,ey,x,y,xt,yt){return [ex,ey,x,y,xt,yt].every(Number.isFinite)&&Math.abs(ex-x)<=xt&&Math.abs(ey-y)<=yt}
+const api=Object.freeze({MASS_EACH_KG,TORSION_CONSTANT_NM_PER_RAD,CENTRAL_INERTIA_KGM2,RADII_M,OFFSETS_S,inertiaAt,periodAt,readingFor,processReadings,linearFit,recoverParameters,pointMatches});
+root.TorsionalOscillationModel=api;if(typeof module!=="undefined"&&module.exports)module.exports=api;
+})(typeof globalThis!=="undefined"?globalThis:this);

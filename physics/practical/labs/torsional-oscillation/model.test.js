@@ -1,0 +1,13 @@
+"use strict";
+const assert=require("node:assert/strict"),m=require("./model.js");
+assert.deepEqual(m.RADII_M,[.03,.04,.05,.06,.07]);
+assert(Math.abs(m.periodAt(.03)-1.369)<.003);
+assert(Math.abs(m.inertiaAt(.07)-.00059)<1e-10);
+const readings=Object.fromEntries(m.RADII_M.map(r=>[r,[0,1,2].map(i=>m.readingFor(r,i))]));
+const rows=m.processReadings(readings);assert.equal(rows.length,5);assert(rows.every(r=>r.readings.length===3&&r.period>0&&r.periodSquared>0));
+const fit=m.linearFit(rows.map(r=>({x:r.radiusSquaredM2,y:r.periodSquared}))),recovered=m.recoverParameters(fit);
+assert(Math.abs(recovered.torsionConstant-m.TORSION_CONSTANT_NM_PER_RAD)/m.TORSION_CONSTANT_NM_PER_RAD<.015);
+assert(Math.abs(recovered.centralInertia-m.CENTRAL_INERTIA_KGM2)/m.CENTRAL_INERTIA_KGM2<.04);
+assert(m.pointMatches(.0025,1.2,.0025,1.2,.0001,.01));assert(!m.pointMatches(.0025,1.2,.003,1.2,.0001,.01));
+assert.throws(()=>m.readingFor(.05,3),RangeError);assert.throws(()=>m.readingFor(.02,0),RangeError);assert.throws(()=>m.processReadings({.03:[1,2]}),TypeError);assert.throws(()=>m.recoverParameters({gradient:0,intercept:1}),RangeError);
+console.log("Torsional oscillator model tests passed.");

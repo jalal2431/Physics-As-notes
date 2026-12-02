@@ -1,0 +1,18 @@
+"use strict";
+const assert=require("node:assert/strict"),m=require("./model.js");
+assert(Math.abs(m.idealCriticalAngle(.12)-Math.atan(.05/.12)*180/Math.PI)<1e-12);
+assert(m.slidingAngle()>m.idealCriticalAngle(.08),"toppling must precede sliding throughout the chosen range");
+assert(m.HEIGHTS_M.every(h=>m.idealCriticalAngle(h)>0));
+assert(m.idealCriticalAngle(.08)>m.idealCriticalAngle(.16),"raising the centre of mass should reduce the toppling angle");
+const readings=Object.fromEntries(m.HEIGHTS_M.map(h=>[h,[0,1,2].map(i=>m.readingFor(h,i))]));
+assert.deepEqual(m.readingFor(.12,1),m.readingFor(.12,1));
+const rows=m.processReadings(readings);assert.equal(rows.length,5);
+assert(rows.every(r=>r.readings.length===3&&r.halfRangeDeg>=0&&r.tanMeanAngle>0));
+const fit=m.linearFit(rows.map(r=>({x:r.inverseHeightPerM,y:r.tanMeanAngle})));
+assert(Math.abs(fit.gradient-m.HALF_WIDTH_M)<.0005,"gradient should recover the block half-width");
+assert(Math.abs(fit.intercept)<.01,"intercept should be close to zero");
+assert.throws(()=>m.idealCriticalAngle(.2),RangeError);
+assert.throws(()=>m.readingFor(.12,3),RangeError);
+assert.throws(()=>m.processReadings({...readings,"0.12":[1,2,90]}),TypeError);
+assert.throws(()=>m.linearFit([{x:1,y:2},{x:1,y:3}]),RangeError);
+console.log("Stability/toppling model tests passed.",{slidingThresholdDeg:m.slidingAngle(),fit,estimatedHalfWidthM:m.estimateHalfWidth(fit)});
