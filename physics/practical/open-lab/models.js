@@ -107,7 +107,7 @@
     const moments = momentsBalance({massKg:0.1}), heavierMoments = momentsBalance({massKg:0.2});
     const balanced = forceBalance({}), steeper = forceBalance({leftAngleDeg:50});
     const lampLow=filamentLamp({rheostatOhm:0}),lampHigh=filamentLamp({rheostatOhm:15});
-    const parallel=parallelCircuit({}),parallelOpen=parallelCircuit({closed:false});
+    const parallel=parallelCircuit({}),parallelOpen=parallelCircuit({closed:false}),lampOpen=filamentLamp({closed:false});
     let forceRangeRejected=false;try{forceBalance({leftAngleDeg:70});}catch(e){forceRangeRejected=true;}
     const c = seriesCircuit({ emfV: 1.5, internalResistanceOhm: 0.35, fixedResistanceOhm: 10, rheostatOhm: 0 });
     const highR = seriesCircuit({ rheostatOhm: 40 });
@@ -120,6 +120,7 @@
       lampOhmLawCurve: lampLow.currentA>0&&Math.abs(1.5-(lampLow.currentA*(.35+8+30*lampLow.currentA*lampLow.currentA)))<1e-9,
       lampResistanceRises: lampLow.lampResistanceOhm>8&&lampLow.lampResistanceOhm>filamentLamp({rheostatOhm:15}).lampResistanceOhm,
       lampMeterResolution: Math.abs(lampLow.measuredCurrentA/.0001-Math.round(lampLow.measuredCurrentA/.0001))<1e-10&&Math.abs(lampLow.measuredVoltageV/.001-Math.round(lampLow.measuredVoltageV/.001))<1e-10,
+      lampOpenSwitch: lampOpen.currentA===0&&lampOpen.lampVoltageV===0,
       forceBalanceHorizontal: Math.abs(balanced.idealLeftTensionN*Math.cos(35*Math.PI/180)-balanced.idealRightTensionN*Math.cos(55*Math.PI/180)) < 1e-10,
       forceBalanceVertical: Math.abs(balanced.idealLeftTensionN*Math.sin(35*Math.PI/180)+balanced.idealRightTensionN*Math.sin(55*Math.PI/180)-1.2) < 1e-10,
       forceBalanceAngleSensitivity: steeper.idealLeftTensionN !== balanced.idealLeftTensionN,
