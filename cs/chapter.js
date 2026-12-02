@@ -102,7 +102,7 @@ function buildMCQ(){
   card.querySelectorAll('[data-opt]').forEach((x,j)=>{x.disabled=true;if(j===q.a)x.classList.add('right');else if(j===pick)x.classList.add('wrong');});
   card.querySelector('[data-result]').textContent=ok?'Correct':'Not quite';card.classList.add('done');
   const quiz=get('cs-quiz',{});quiz[CH]={answered:(quiz[CH]?.answered||0)+1,correct:(quiz[CH]?.correct||0)+(ok?1:0),total:MCQ.length};set('cs-quiz',quiz);
-  const hq=get('cs-hq',{});hq[CH]=hq[CH]||{attempts:0,best:0,last:'',wrong:[]};if(!ok&&!hq[CH].wrong.includes('ir-q'+String(i+1).padStart(2,'0')))hq[CH].wrong.push('ir-q'+String(i+1).padStart(2,'0'));set('cs-hq',hq);
+  const hq=get('cs-hq',{});hq[CH]=hq[CH]||{attempts:0,best:0,last:'',wrong:[]};const qid='ir-q'+String(i+1).padStart(2,'0');hq[CH].wrong=ok?hq[CH].wrong.filter(id=>id!==qid):Array.from(new Set(hq[CH].wrong.concat(qid)));set('cs-hq',hq);
   if(answered===MCQ.length){finishQuiz(correct,MCQ.length,wrong);}
  });
  box.addEventListener('click',e=>{const b=e.target.closest('[data-reveal]');if(b)b.closest('.mcq').classList.add('done');});
