@@ -52,20 +52,20 @@ All seven JavaScript modules passed fresh syntax parsing:
 - `placement.js`
 - `open-lab.js`
 
-All **87** deterministic module self-checks passed:
+All **88** deterministic module self-checks passed:
 
 | Module | Checks passed |
 |---|---:|
-| Physics models | 45 / 45 |
+| Physics models | 46 / 46 |
 | Typed connections | 10 / 10 |
 | Topology validators | 19 / 19 |
 | Port geometry | 7 / 7 |
 | Workbench placement | 6 / 6 |
-| **Total** | **87 / 87** |
+| **Total** | **88 / 88** |
 
 Coverage includes model equations, repeat determinism/variation, instrument resolution, current conservation, force equilibrium, moments balance, pendulum relationship, invalid topology, missing branches/supports, open switches, invalid ports, placement bounds, quarter-turn rotation and overlap avoidance.
 
-Additional numerical edge checks reject NaN, infinity and invalid repeat indices. Documented lower/upper control boundaries are accepted. Circuit models obey the topology's open/closed-loop state, and modelled current/voltage values stay within the stated meter ranges for the supported setups.
+Additional numerical edge checks reject NaN, infinity and invalid repeat indices; zero-emf electrical cases also cannot produce negative quantised meter readings. Documented lower/upper control boundaries are accepted. Circuit models obey the topology's open/closed-loop state, and modelled current/voltage values stay within the stated meter ranges for the supported setups.
 
 ## 4. Fake-DOM integration tests
 
