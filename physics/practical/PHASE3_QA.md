@@ -11,7 +11,8 @@
 - Lab 005 — Flow Through a Tube.
 - Lab 006 — LDR Response to Distance.
 - Lab 007 — Torsional Oscillations.
-- Lab 008 — Mass–Spring Systems in Series and Parallel.\n- Lab 009 — Simple Pendulum.
+- Lab 008 — Mass–Spring Systems in Series and Parallel.
+- Lab 009 — Simple Pendulum.
 - Searchable selected Paper 3 context catalogue covering 29 Q1/Q2 context pairs from 2024–2026.
 - Updated Practical Lab navigation and phase documentation.
 
@@ -40,7 +41,23 @@
 - Practical Lab navigation now lists nine guided lab entries and the context catalogue; Lab 006 is linked directly from its May/June 2025 variant 32 context card.
 - Git comparison confirmed the prior Phase 3 changes were under `physics/practical/`.
 
-## Lab 009 model specification\n\n- Ideal simple pendulum with configured g = 9.81 m s⁻².\n- Five lengths: 0.30, 0.40, 0.50, 0.60 and 0.70 m.\n- Three deterministic timings of ten oscillations per length (15 readings).\n- Students calculate mean time, period and T²; plot T² against L; estimate g = 4π²/gradient.\n- Small-angle approximation, point-like bob, light inextensible string, fixed pivot and negligible damping are documented assumptions.\n- Original StudyHub investigation; not claimed to reproduce a specific Cambridge question.\n\n## Lab 009 validation status\n\n- Deterministic model checks passed across all five lengths.\n- Regression recovered g = 9.816 m s⁻² against configured 9.81 m s⁻² (relative difference about 0.07%).\n- Lab JavaScript syntax and static selector audit passed; no missing selectors or duplicate IDs.\n- Browser interaction, persistence refresh and export E2E remain unverified.\n\n## Lab 008 model specification
+## Lab 009 model specification
+
+- Ideal simple pendulum with configured g = 9.81 m s⁻².
+- Five lengths: 0.30, 0.40, 0.50, 0.60 and 0.70 m.
+- Three deterministic timings of ten oscillations per length (15 readings).
+- Students calculate mean time, period and T²; plot T² against L; estimate g = 4π²/gradient.
+- Small-angle approximation, point-like bob, light inextensible string, fixed pivot and negligible damping are documented assumptions.
+- Original StudyHub investigation; not claimed to reproduce a specific Cambridge question.
+
+## Lab 009 validation status
+
+- Deterministic model checks passed across all five lengths.
+- Regression recovered g = 9.816 m s⁻² against configured 9.81 m s⁻² (relative difference about 0.07%).
+- Lab JavaScript syntax and static selector audit passed; no missing selectors or duplicate IDs.
+- Browser interaction, persistence refresh and export E2E remain unverified.
+
+## Lab 008 model specification
 
 - Two identical ideal springs, each configured at 18.0 N m⁻¹.
 - Three arrangements: single (18.0 N m⁻¹), series (9.0 N m⁻¹) and parallel (36.0 N m⁻¹).
@@ -53,7 +70,10 @@
 ## Lab 008 validation status
 
 - Physical model and 45-reading design documented.
-- Deterministic model checks passed for all three arrangements; regression recovered each effective spring constant within 0.2% of its configured value.\n- Lab JavaScript and catalogue JavaScript syntax checks passed.\n- Static audit checked 32 HTML IDs and 29 JavaScript ID selectors: no duplicate IDs and no missing selectors.\n- Real-browser interaction, localStorage refresh persistence and CSV/JSON download E2E remain unverified.
+- Deterministic model checks passed for all three arrangements; regression recovered each effective spring constant within 0.2% of its configured value.
+- Lab JavaScript and catalogue JavaScript syntax checks passed.
+- Static audit checked 32 HTML IDs and 29 JavaScript ID selectors: no duplicate IDs and no missing selectors.
+- Real-browser interaction, localStorage refresh persistence and CSV/JSON download E2E remain unverified.
 - Browser/mobile, persistence and export end-to-end checks remain release gates.
 
 ## Lab 007 validation status
