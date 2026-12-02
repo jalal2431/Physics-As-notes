@@ -75,7 +75,7 @@ With the fixed data model, expected ten-oscillation readings are:
 The least-squares fit to the processed values is approximately:
 - Gradient: `1.97369 s² kg⁻¹`.
 - Intercept: `-0.0000283 s²`.
-- Spring constant inferred from the fitted gradient: approximately `20.01 N m⁻¹`.
+- Spring constant inferred from the fitted gradient: approximately `20.00 N m⁻¹`.
 
 Small differences may occur if displayed values are rounded before being transcribed manually. The model itself uses full-precision values for calculations.
 
@@ -99,3 +99,12 @@ Small differences may occur if displayed values are rounded before being transcr
 ## Safety
 
 The apparatus is virtual. Students do not need to construct, load, suspend or operate any physical equipment to complete this activity.
+
+
+## Model checks
+
+Run the deterministic model checks with Node.js from this directory:
+
+`node model.test.js`
+
+The test checks fixed reference readings, repeatability, positive derived periods, the fitted gradient and recovery of the configured spring constant. The browser interface also keeps graph-point interaction and written-response feedback separate from the pure model functions.
