@@ -16,8 +16,24 @@
 - Lab 010 — EMF and Internal Resistance.
 - Lab 011 — Filament Lamp I–V Characteristic.
 - Lab 012 — Stability and Toppling.
+- Lab 013 — Specific Heat Capacity.
 - Searchable selected Paper 3 context catalogue covering 29 Q1/Q2 context pairs from 2024–2026.
 - Updated Practical Lab navigation and phase documentation.
+
+## Lab 013 model specification
+
+- Original electrical-heating investigation with a 0.200 kg block, 10.0 Ω constant-resistance heater, 60 s heating interval and five voltage settings from 4 V to 8 V.
+- Three final-temperature readings per setting (15 readings total), with 0.1 °C display resolution.
+- Electrical energy E = V²t/R; temperature rise ΔT = mean final temperature − initial temperature.
+- Students plot E against ΔT. Gradient = mc, so c = gradient/m. Reference c = 900 J kg⁻¹ K⁻¹.
+- Ideal model neglects heat losses, internal temperature gradients and uncertainty in voltage, resistance and time; these are explicit evaluation points.
+
+## Lab 013 validation status
+
+- Model, test and workflow JavaScript source passed syntax parsing.
+- Deterministic model calculation gives a regression gradient of 180.0 J K⁻¹ and intercept approximately zero; dividing by 0.200 kg recovers 900 J kg⁻¹ K⁻¹.
+- Static HTML/JavaScript selector audit checked 30 HTML IDs and 28 selector references: no duplicate IDs and no missing selectors.
+- Browser runtime, persistence after refresh, download end-to-end, responsive layout and accessibility remain unverified.
 
 ## Lab 012 model specification
 
@@ -92,7 +108,7 @@
   - Q2 filter hides Q1 descriptions.
   - Search and session filtering operate.
   - Related links resolve to the relevant StudyHub labs; the series/parallel context now links to Lab 008.
-- Practical Lab navigation now lists twelve guided lab entries and the context catalogue; Lab 006 is linked directly from its May/June 2025 variant 32 context card.
+- Practical Lab navigation now lists thirteen guided lab entries and the context catalogue; Lab 006 is linked directly from its May/June 2025 variant 32 context card.
 - Git comparison confirmed the prior Phase 3 changes were under `physics/practical/`.
 
 ## Lab 009 model specification
