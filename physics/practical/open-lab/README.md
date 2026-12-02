@@ -175,3 +175,10 @@ Automated checks verify horizontal and vertical equilibrium, angle sensitivity, 
 A fifth Open Laboratory investigation, **Filament lamp I–V**, uses the low-voltage cell, switch, rheostat, ammeter, voltmeter and filament lamp. The student changes the series rheostat from 0 Ω to 20 Ω and records lamp voltage, current and static resistance. The lamp's non-ohmic behaviour is represented by the empirical steady-state relationship V = I(8.0 + 30.0I²). The model solves the source/load equation including 0.35 Ω cell internal resistance. Instrument resolutions remain 0.1 mA and 1 mV.
 
 The circuit graph validates the cell–switch–rheostat–ammeter–lamp loop and the voltmeter branch across the lamp. The model is an empirical teaching curve, not a filament-temperature simulation or a universal lamp law.
+
+
+## Build 03 — two-branch parallel resistor network
+
+A sixth investigation, **Parallel resistor network**, introduces two resistor branches connected through virtual split and return junctions. Students assemble a low-voltage cell, switch, rheostat, ammeter, voltmeter, two junctions and 15.0 Ω / 30.0 Ω branch resistors. The ammeter is placed before the split and the voltmeter spans the network. The model uses a 1.50 V source with 0.35 Ω internal resistance and a 0–20 Ω series rheostat. It calculates equivalent resistance, network voltage, total current and each branch current. The network obeys current conservation, I_total = I_A + I_B.
+
+The topology validator explicitly checks that both branches connect the split and return junctions and that the voltmeter spans the complete network. This is a fixed two-branch arrangement, not an arbitrary circuit solver.
