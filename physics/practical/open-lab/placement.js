@@ -16,13 +16,29 @@ function sanitize(value,bench){
  return out;
 }
 function move(placements,id,x,y){if(!placements[id])return placements;return Object.assign({},placements,{[id]:{...placements[id],x:snap(clamp(x,20,80)),y:snap(clamp(y,15,85))}});}
+function moveSafe(placements,id,x,y,bench=[],stageWidth=400,stageHeight=330){
+ if(!placements[id])return placements;
+ const cardWidth=stageWidth<520?78:92,cardHeight=stageHeight<400?84:90,gap=8;
+ const minX=(cardWidth+gap)/Math.max(1,stageWidth)*100,minY=(cardHeight+gap)/Math.max(1,stageHeight)*100;
+ const others=bench.filter(other=>other!==id&&placements[other]).map(other=>placements[other]);
+ const free=(cx,cy)=>others.every(p=>Math.abs(cx-p.x)>=minX||Math.abs(cy-p.y)>=minY);
+ const tx=snap(clamp(x,20,80)),ty=snap(clamp(y,15,85));
+ if(free(tx,ty))return move(placements,id,tx,ty);
+ let best=null,bestDistance=Infinity;
+ for(let cy=15;cy<=85;cy+=5)for(let cx=20;cx<=80;cx+=5){
+  if(!free(cx,cy))continue;
+  const distance=Math.pow((cx-tx)*stageWidth/100,2)+Math.pow((cy-ty)*stageHeight/100,2);
+  if(distance<bestDistance){best={x:cx,y:cy};bestDistance=distance;}
+ }
+ return best?move(placements,id,best.x,best.y):placements;
+}
 function rotate(placements,id){if(!placements[id])return placements;return Object.assign({},placements,{[id]:{...placements[id],rotation:(placements[id].rotation+90)%360}});}
 function add(placements,id,index){return Object.assign({},placements,{[id]:defaultPosition(index)});}
 function remove(placements,id){const out=Object.assign({},placements);delete out[id];return out;}
 function runChecks(){
  const p=sanitize({x:{x:200,y:-20,rotation:450},bad:{x:"oops"}},["x","bad"]);
- const m=move(p,"x",43,57),r=rotate(m,"x");
- return {bounds:p.x.x<=90&&p.x.y>=8,normalizesRotation:p.x.rotation===90,snapsMove:m.x.x%5===0&&m.x.y%5===0,rotatesByQuarterTurn:r.x.rotation===180,defaultsMissing:!!p.bad};
+ const m=move(p,"x",43,57),r=rotate(m,"x"),safe=moveSafe({a:{x:20,y:18,rotation:0},b:{x:50,y:18,rotation:0}},"a",50,18,["a","b"],400,330);
+ return {bounds:p.x.x<=90&&p.x.y>=8,normalizesRotation:p.x.rotation===90,snapsMove:m.x.x%5===0&&m.x.y%5===0,rotatesByQuarterTurn:r.x.rotation===180,defaultsMissing:!!p.bad,avoidsCardOverlap:Math.abs(safe.a.x-safe.b.x)>=25.5||Math.abs(safe.a.y-safe.b.y)>=29.7};
 }
 window.StudyHubOpenLabPlacement=Object.freeze({defaultPosition,sanitize,move,rotate,add,remove,runChecks});
 })();
