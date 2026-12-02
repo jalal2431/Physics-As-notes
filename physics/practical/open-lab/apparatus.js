@@ -11,6 +11,7 @@
     { id:"hanger", name:"Mass hanger", icon:"⚖", group:"Mechanics", detail:"Carries the selected virtual load.", tags:["mechanics"] },
     { id:"masses", name:"Slotted masses", icon:"▤", group:"Mechanics", detail:"Selectable calibrated masses for the Hooke's law investigation.", tags:["mechanics"] },
     { id:"rule", name:"Metre rule", icon:"📏", group:"Measurement", detail:"Millimetre scale; displayed readings are quantised to 1 mm.", tags:["mechanics"] },
+    { id:"pivot", name:"Knife-edge pivot", icon:"⌃", group:"Mechanics", detail:"Virtual low-friction support for balancing the metre rule.", tags:["mechanics"] },
     { id:"newton-meter", name:"Newton meter", icon:"↕", group:"Measurement", detail:"Force measurement instrument; available for later mechanics models.", tags:["mechanics"] },
     { id:"stopwatch", name:"Stopwatch", icon:"◷", group:"Measurement", detail:"Digital timing instrument for future motion investigations.", tags:["mechanics"] },
     { id:"cell", name:"1.5 V cell", icon:"▣", group:"Electricity", detail:"Low-voltage virtual DC source with modelled internal resistance.", tags:["electricity"] },
@@ -35,6 +36,17 @@
       variables:["mass","spring constant"],
       modelNotes:"Ideal Hooke's-law model with k = 25.0 N m⁻¹ and g = 9.81 m s⁻². The metre rule displays to 1 mm. Small bounded repeat offsets represent reading scatter; they are deterministic so results can be reproduced.",
       output:"Force against extension; estimate the spring constant from the gradient."
+    },
+    moments: {
+      id:"moments", title:"Balancing a metre rule", family:"Mechanics",
+      description:"Investigate how an added load changes the balance point of a uniform metre rule.",
+      question:"How does the added mass affect the position of the balance point?",
+      relationship:"x = (M_rule × x_rule + m × x_load) / (M_rule + m)",
+      required:["stand","boss","pivot","rule","hanger","masses"],
+      requiredConnections:[{from:"stand",fromPort:"boss",to:"boss",toPort:"stand",label:"Mount boss on stand"},{from:"boss",fromPort:"spring",to:"pivot",toPort:"support",label:"Attach pivot support to boss"},{from:"pivot",fromPort:"rule",to:"rule",toPort:"stand",label:"Support metre rule on pivot"},{from:"rule",fromPort:"hanger",to:"hanger",toPort:"spring",label:"Suspend hanger from rule"},{from:"hanger",fromPort:"masses",to:"masses",toPort:"hanger",label:"Load the hanger"}],
+      variables:["added mass","balance-point position"],
+      modelNotes:"Uniform 1.00 m rule mass = 0.120 kg, rule centre of mass at 0.500 m, and added load position = 0.850 m. The balance point is the centre of mass of the combined rule-and-load system. The metre rule display resolves 1 mm. Small bounded repeat offsets represent reading scatter and are deterministic.",
+      output:"Balance-point position against added mass; use the model relationship to interpret the trend."
     },
     circuit: {
       id:"circuit", title:"Current and potential difference", family:"Electricity",
