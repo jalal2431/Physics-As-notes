@@ -257,3 +257,8 @@ The third Open Laboratory experiment is registered in the same experiment catalo
 ## Build 03 — constrained parallel network
 
 `parallelCircuit` calculates the equivalent resistance of two fixed parallel branches, includes cell internal resistance and a series rheostat, and derives the network voltage, total current and each branch current. The ammeter measurement is the total current before the split. `validateParallel` checks both branch paths independently, the source path and the voltmeter connection across the network. Junction nodes are represented as shared virtual terminals in the topology graph. The solver supports this fixed two-branch arrangement only; it is not a general network solver.
+
+
+## Build 03 — live plotting layer
+
+`graphPanel()` maps each experiment's stored reading schema into one x variable and one or more y series. It derives padded axis ranges and four grid intervals, renders a responsive SVG plot, labels axes and series, and joins points in sorted x order. It deliberately does not calculate a best-fit line, gradient, intercept or uncertainty. Those are separate student analysis tasks and should not be inferred from the connecting polyline. All plotted values originate from the recorded session data.
