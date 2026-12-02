@@ -53,8 +53,10 @@ These offsets are a transparent teaching device, not a statistically validated m
 For each mass:
 1. Calculate the mean of the three recorded times for ten oscillations.
 2. Divide by 10 to obtain the period.
-3. Square the period.
-4. Plot the five `T²` values against the corresponding masses.
+3. Estimate the absolute uncertainty in the mean ten-oscillation time from the half-range of the repeats: `Δt₁₀ = (maximum − minimum)/2`.
+4. Divide by 10 to obtain the period uncertainty: `ΔT = Δt₁₀/10`.
+5. Square the period and estimate its absolute uncertainty using first-order propagation: `Δ(T²) ≈ 2TΔT`. The percentage uncertainty is therefore approximately `2(ΔT/T) × 100%`.
+6. Plot the five `T²` values against the corresponding masses.
 5. Plot each measured point manually on the interactive graph. The app checks the selected mass and plotted vertical coordinate against the processed result, using a small screen-scaled tolerance.
 6. After all five points are plotted, inspect the least-squares best-fit line and estimate its gradient and intercept.
 7. Estimate the gradient independently from the graph and calculate `k = 4π²/gradient`.
@@ -73,6 +75,8 @@ With the fixed data model, expected ten-oscillation readings are:
 | 0.200 | 6.30 | 6.27 | 6.28 |
 | 0.250 | 7.00 | 7.03 | 7.04 |
 
+For the 0.150 kg row, the repeated ten-oscillation times are 5.43 s, 5.47 s and 5.42 s. The half-range is 0.025 s, so `ΔT = 0.0025 s`. The percentage uncertainty in `T²` is approximately 0.92% using `2(ΔT/T) × 100%`. This is a repeat-spread estimate for the simulated readings, not a full uncertainty budget.
+
 The least-squares fit to the processed values is approximately:
 - Gradient: `1.97369 s² kg⁻¹`.
 - Intercept: `-0.0000283 s²`.
@@ -88,6 +92,8 @@ Small differences may occur if displayed values are rounded before being transcr
 - Damping is neglected.
 - The same spring and timing method are used for all mass values.
 - The deterministic offsets are bounded and reproducible but do not model all real sources of uncertainty.
+- The half-range of three repeats estimates spread in the simulated timing readings. It does not include every instrument, calibration, alignment or systematic uncertainty that could affect a real experiment.
+- The propagated uncertainty in `T²` uses the first-order approximation `Δ(T²) ≈ 2TΔT`; it is an estimate suitable for this introductory activity.
 - The displayed graph uses a least-squares straight-line fit; in an examination, students should draw and use an appropriate best-fit line and select well-separated points on that line.
 
 ## Feedback boundaries
@@ -108,4 +114,4 @@ Run the deterministic model checks with Node.js from this directory:
 
 `node model.test.js`
 
-The test checks fixed reference readings, repeatability, positive derived periods, the fitted gradient and recovery of the configured spring constant. The browser interface also keeps graph-point interaction and written-response feedback separate from the pure model functions.
+The test checks fixed reference readings, repeatability, positive derived periods, uncertainty propagation, the fitted gradient and recovery of the configured spring constant. The browser interface also keeps graph-point interaction and written-response feedback separate from the pure model functions.

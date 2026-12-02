@@ -22,7 +22,12 @@ function processReadings(readings){
   if(values.some(v=>!Number.isFinite(v)))throw new TypeError("Readings must be finite numbers.");
   const mean=values.reduce((a,b)=>a+b,0)/3;
   const period=mean/10;
-  return {mass:m,readings:values,meanTime:mean,period,periodSquared:period*period};
+  const halfRangeTime=(Math.max(...values)-Math.min(...values))/2;
+  const periodUncertainty=halfRangeTime/10;
+  const periodSquared=period*period;
+  const periodSquaredUncertainty=2*period*periodUncertainty;
+  const percentagePeriodSquaredUncertainty=periodSquared===0?0:100*periodSquaredUncertainty/periodSquared;
+  return {mass:m,readings:values,meanTime:mean,period,periodSquared,halfRangeTime,periodUncertainty,periodSquaredUncertainty,percentagePeriodSquaredUncertainty};
  });
 }
 function linearFit(points){
