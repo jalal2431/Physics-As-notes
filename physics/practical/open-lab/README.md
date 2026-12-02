@@ -113,3 +113,14 @@ The virtual workbench now places selected apparatus as individual items on a gri
 Placement state is stored in the existing isolated Open Laboratory local session. Older sessions are upgraded with default positions, and invalid coordinates/rotation values are normalized. Removing apparatus also removes its position and any relationships involving it. This is a visual placement layer; it does not yet implement collision avoidance, physical support constraints, port-anchored wires, or a topology-derived circuit solver.
 
 Automated fake-DOM integration validation covers placement bounds, default positions, grid snapping, rotation normalization, pointer-drag state updates, keyboard arrow-key movement, local persistence across app reinitialization, and successful setup/measurement in both experiments. Existing physics and typed-connection regression checks also pass. Browser-based touch/keyboard accessibility testing remains outstanding.
+
+
+## Build 02 progress — graph-validated circuit topology
+
+The circuit setup now has a dedicated graph-validation module. Each user-created typed-port connection becomes an undirected wire edge between terminal nodes. The switch, rheostat, ammeter and fixed resistor contribute internal component edges. The validator searches the resulting graph from the cell's positive terminal to its negative terminal and checks that the supported path passes through the switch, rheostat, ammeter and resistor in series.
+
+The validator separately checks voltmeter polarity and placement: the positive probe must be connected to the fixed-resistor input and the negative probe to its output. The switch's open/closed state changes whether the actual graph has a conducting loop. Opening the switch therefore preserves a valid apparatus setup but produces no closed-loop current; it does not falsely invalidate the rest of the setup.
+
+The circuit UI now passes the graph-validation result into the series-circuit model. The model refuses a supplied invalid topology and derives whether current flows from the validated loop state. The solver remains deliberately constrained to this one supported series arrangement; it is not a general-purpose circuit solver, does not model arbitrary parallel branches, and does not calculate unknown networks. The connecting-leads item represents the virtual lead kit; each selected port-to-port connection is represented as a graph wire edge rather than a separately draggable lead object.
+
+Automated topology checks cover a valid closed loop, a valid but open switch, a broken series path and incorrect voltmeter probe polarity. Real-browser and mobile QA remain outstanding.
