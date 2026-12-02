@@ -205,3 +205,13 @@ Add a student lab notebook and consider separate Supabase tables only after sche
 
 
 **Build 03 — simple pendulum implementation (automated checks passed; browser/export E2E pending):** added a dedicated string/bob apparatus pair, stopwatch and metre-rule support, typed support graph, bounded simple-pendulum model, length control, ten-oscillation timing, period/T² result columns, CSV export and T²-versus-length live graph. The model is limited to small angular displacement, a point bob and negligible damping. The topology validator rejects a missing string-to-bob connection. Fake-DOM integration confirms the apparatus setup, timing record, slider persistence and graph update.
+
+
+**Build 04 source-level hardening update (2026-12-03; browser QA still pending):**
+- Parallel network: branch currents in the recorded dataset are now derived from the displayed total current using the conductance ratio, preserving I_total = I_A + I_B. The model retains ideal branch currents separately.
+- Session recovery: validate each stored reading against the experiment's required numeric fields, discard malformed rows, cap history at 5,000 readings per investigation, deduplicate apparatus IDs and filter null/invalid connections.
+- CSV export: remove a duplicate unreachable moments-export condition.
+- Syntax validation: all seven Open Laboratory JavaScript modules parse successfully in a fresh V8 check.
+- Not yet verified: real browser execution, actual downloads, mobile interaction, screen-reader behaviour, browser persistence and full subject regression tests.
+
+**Repository synchronization note (2026-12-03):** main has two commits after the Phase 4 branch's merge base. The parallel-current clarification was applied to this feature branch. The other commit deliberately removes physics/practical/open-lab/apparatus.js from main to undo an unintended file on the production branch; that deletion must not be merged into this feature branch because the file is a required Phase 4 module. The branch therefore remains intentionally divergent pending a reviewed release integration. Do not force-push, merge into main, or deploy as part of this work.
