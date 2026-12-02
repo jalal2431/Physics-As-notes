@@ -56,8 +56,8 @@ function plotPoint(event){
  const d=processed(),xmax=.275,ymax=Math.max(...d.map(p=>p.T2))*1.15;
  const x=(event.clientX-box.left)/box.width*xmax,y=(1-(event.clientY-box.top)/box.height)*ymax;
  const xTolerance=xmax*12/box.width,yTolerance=ymax*12/box.height;
- const xOk=Math.abs(x-mass)<=xTolerance,yOk=Math.abs(y-row.T2)<=yTolerance;
- if(xOk&&yOk){
+ const xOk=Math.abs(x-mass)<=xTolerance,yOk=Math.abs(y-row.T2)<=yTolerance,accepted=MODEL.plotPointMatches(mass,row.T2,x,y,xTolerance,yTolerance);
+ if(accepted){
   state.plottedMasses.push(mass);state.gradientChecked=false;state.kChecked=false;save();
   feedback("#plot-feedback","Correct point for "+mass.toFixed(3)+" kg. "+state.plottedMasses.length+" of 5 points plotted.",true);
   renderGraph();renderCompletion();
