@@ -46,7 +46,7 @@ function measure(){
  if(!ready())return;
  if(s.experiment==="hooke"){const r=M.hookeLaw({massKg:s.massKg,springConstant:25,repeat:s.repeat++});rows().push({massG:s.massKg*1000,forceN:r.forceN,extensionMm:r.measuredExtensionMm,repeat:r.repeat});}
  else{const r=M.seriesCircuit({rheostatOhm:s.rheostatOhm,closed:s.switchClosed});if(!r.closed)return;rows().push({rheostatOhm:s.rheostatOhm,totalResistanceOhm:r.totalResistanceOhm,currentA:r.measuredCurrentA,voltageV:r.measuredVoltageV});}
- save();render();
+ save();render();note(s.experiment==="hooke"?"Reading recorded. Change the mass and repeat.":"Meter readings recorded. Change resistance and repeat.");
 }
 root.addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b)return;
