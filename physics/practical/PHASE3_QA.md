@@ -10,6 +10,8 @@
 - Lab 004 — Principle of Moments.
 - Lab 005 — Flow Through a Tube.
 - Lab 006 — LDR Response to Distance.
+- Lab 007 — Torsional Oscillations.
+- Lab 008 — Mass–Spring Systems in Series and Parallel.
 - Searchable selected Paper 3 context catalogue covering 29 Q1/Q2 context pairs from 2024–2026.
 - Updated Practical Lab navigation and phase documentation.
 
@@ -35,19 +37,35 @@
   - Q2 filter hides Q1 descriptions.
   - Search and session filtering operate.
   - Related links resolve to the three relevant StudyHub labs.
-- Practical Lab navigation now lists seven guided lab entries and the context catalogue; Lab 006 is linked directly from its May/June 2025 variant 32 context card.
+- Practical Lab navigation now lists eight guided lab entries and the context catalogue; Lab 006 is linked directly from its May/June 2025 variant 32 context card.
 - Git comparison confirmed the prior Phase 3 changes were under `physics/practical/`.
+
+## Lab 008 model specification
+
+- Two identical ideal springs, each configured at 18.0 N m⁻¹.
+- Three arrangements: single (18.0 N m⁻¹), series (9.0 N m⁻¹) and parallel (36.0 N m⁻¹).
+- Five suspended masses: 0.100–0.300 kg.
+- Three deterministic timings of ten oscillations per mass and arrangement (45 readings).
+- Students calculate mean time, period and T²; plot T² against mass for each arrangement; recover effective spring constants from gradients.
+- Assumptions include identical massless springs, Hooke’s law, small oscillations and negligible damping.
+- Inspired by broad 9702/31 October/November 2025 Q1 context metadata; no Cambridge question content is reproduced.
+
+## Lab 008 validation status
+
+- Physical model and 45-reading design documented.
+- Automated model tests and static interface audits are pending execution.
+- Browser/mobile, persistence and export end-to-end checks remain release gates.
 
 ## Lab 007 validation status
 
 - Model and lab JavaScript passed syntax compilation.
 - `model.test.js` executed successfully, covering deterministic timings, repeated-data processing, graph regression, torsion-constant/intercept recovery and invalid inputs.
 - Static selector audit found no missing HTML IDs and no duplicate IDs (40 JavaScript selector references).
-- Responsive visual QA, localStorage refresh test, graph interaction, CSV/JSON download E2E and keyboard/accessibility review remain outstanding.
+- Responsive visual QA, localStorage refresh test, graph interaction, CSV/JSON download E2E and keyboard/accessibility review remain outstanding for Lab 007.
 
 ## Current Phase 3 regression run
 
-- Re-executed all five Phase 3 model test suites on the current branch: force equilibrium, moments, tube flow, LDR distance and torsional oscillations; all passed.
+- Re-executed the five existing Phase 3 model test suites (Labs 003–007) on the current branch: force equilibrium, moments, tube flow, LDR distance and torsional oscillations; all passed.
 - Recompiled all four lab workflows and model scripts for JavaScript syntax; all passed.
 - Lab 006 static HTML/JavaScript ID audit passed with no missing IDs or duplicate IDs.
 - Lab 007 static HTML/JavaScript ID audit passed: 40 selector references, no missing IDs and no duplicate IDs.
@@ -61,7 +79,7 @@
 - Static selector audit found no referenced IDs missing from the HTML and no duplicate HTML IDs (36 JavaScript ID references checked).
 - Local progress restoration now validates saved distance arrays, reading ranges and plotted-point IDs before accepting stored data; malformed storage falls back to a clean state.
 - Responsive visual QA, keyboard/accessibility review, localStorage refresh test and CSV/JSON download E2E test remain outstanding.
-- Git comparison against `main` reports 62 commits ahead, zero behind; all 32 files returned in the comparison are under `physics/practical/`. No files outside the practical workspace are changed. The current branch comparison is 80 commits ahead, zero behind, with 38 changed files; all are under `physics/practical/`.
+- Git comparison against `main` reports 62 commits ahead, zero behind; all 32 files returned in the comparison are under `physics/practical/`. No files outside the practical workspace are changed. The current branch comparison is 81 commits ahead, zero behind, with 38 changed files before Lab 008 was added; refresh comparison after the latest commits; all are under `physics/practical/`.
 
 ## Release gates still outstanding
 
