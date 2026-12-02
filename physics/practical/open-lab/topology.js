@@ -60,6 +60,26 @@ function validateHooke({bench=[],connections=[]}={}){
  if(!ruleSupportPath)reasons.push("The metre rule is not connected to the stand's rule support.");
  return {validated:true,setupReady:!!setupReady,springLoadPath,ruleSupportPath,missingApparatus,reasons};
 }
+function validateMoments({bench=[],connections=[]}={}){
+ const required=["stand","boss","pivot","rule","hanger","masses"];
+ const missingApparatus=required.filter(x=>!bench.includes(x));
+ const validRows=connections.filter(c=>C.validConnection(c,bench));
+ const expected=A.experiments.moments.requiredConnections;
+ const actual=new Set(validRows.map(c=>[node(c.from,c.fromPort),node(c.to,c.toPort)].sort().join("::")));
+ const missing=expected.filter(c=>!actual.has([node(c.from,c.fromPort),node(c.to,c.toPort)].sort().join("::")));
+ const unexpected=validRows.filter(c=>!expected.some(x=>[node(x.from,x.fromPort),node(x.to,x.toPort)].sort().join("::")===[node(c.from,c.fromPort),node(c.to,c.toPort)].sort().join("::")));
+ const supportPath=pathBetween(supportGraph(bench,validRows),node("stand","boss"),node("masses","hanger"));
+ const sequence=componentSequence(supportPath);
+ const expectedSequence=["stand","boss","pivot","rule","hanger","masses"];
+ const pathValid=sequence.length===expectedSequence.length&&sequence.every((x,i)=>x===expectedSequence[i]);
+ const setupReady=!missingApparatus.length&&!missing.length&&!unexpected.length&&pathValid;
+ const reasons=[];
+ if(missingApparatus.length)reasons.push("Missing apparatus: "+missingApparatus.join(", "));
+ if(missing.length)reasons.push("Complete all five required support and load connections.");
+ if(!pathValid)reasons.push("The stand-to-pivot-to-rule-to-load support path is incomplete.");
+ if(unexpected.length)reasons.push("Remove unsupported connections from this investigation.");
+ return {validated:true,setupReady:!!setupReady,pathValid,missingApparatus,missing,reasons};
+}
 function validate({bench=[],connections=[],switchClosed=true}={}){
  const required=["cell","leads","switch","rheostat","ammeter","resistor","voltmeter"];
  const missingApparatus=required.filter(x=>!bench.includes(x));
@@ -85,7 +105,8 @@ function runChecks(){
  const wrongMeter=rows.map((x,i)=>i===5?Object.assign({},x,{toPort:"negative"}):x);
  const wrong=validate({bench,connections:wrongMeter,switchClosed:true});
  const support=validateHooke({bench:hbench,connections:hrows}),brokenSupport=validateHooke({bench:hbench,connections:hrows.filter((x,i)=>i!==3)}),detachedRule=validateHooke({bench:hbench,connections:hrows.filter((x,i)=>i!==4)});
- return {validSeriesLoop:good.setupReady&&good.closedLoop,openSwitchKeepsSetupButOpensLoop:open.setupReady&&!open.closedLoop,brokenLoopRejected:!broken.setupReady,wrongVoltmeterPolarityRejected:!wrong.setupReady,validMechanicalSupport:support.setupReady,brokenLoadSupportRejected:!brokenSupport.setupReady,detachedRuleRejected:!detachedRule.setupReady};
+ const m=A.experiments.moments,mb=m.required.slice(),mr=m.requiredConnections.map(x=>Object.assign({},x)),moments=validateMoments({bench:mb,connections:mr}),brokenMoments=validateMoments({bench:mb,connections:mr.filter((x,i)=>i!==2)});
+ return {validSeriesLoop:good.setupReady&&good.closedLoop,openSwitchKeepsSetupButOpensLoop:open.setupReady&&!open.closedLoop,brokenLoopRejected:!broken.setupReady,wrongVoltmeterPolarityRejected:!wrong.setupReady,validMechanicalSupport:support.setupReady,brokenLoadSupportRejected:!brokenSupport.setupReady,detachedRuleRejected:!detachedRule.setupReady,validMomentsSupport:moments.setupReady,brokenPivotRulePathRejected:!brokenMoments.setupReady};
 }
-window.StudyHubOpenLabTopology=Object.freeze({validate,validateHooke,runChecks});
+window.StudyHubOpenLabTopology=Object.freeze({validate,validateHooke,validateMoments,runChecks});
 })();
