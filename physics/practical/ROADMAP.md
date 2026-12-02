@@ -109,7 +109,9 @@ Phase 4 turns the guided-lab foundation into a student-directed virtual apparatu
 - [x] First increment: separate positive and negative voltmeter probe connections across the fixed resistor.
 - [x] First spatial workbench increment: pointer/touch dragging, keyboard arrow-key repositioning, 5% grid snapping and quarter-turn icon rotation.
 - [x] Draw saved apparatus relationships on the workbench stage.
-- [ ] Collision avoidance, richer apparatus-specific geometry and port-anchored visual connectors.
+- [x] Apparatus-specific virtual port anchors and port-anchored SVG relationship connectors.
+- [x] Dimension-aware nearest-free-grid placement to prevent workbench card overlap.
+- [ ] Richer apparatus-specific visual geometry, cable routing and physical support constraints.
 - [ ] Mechanical constraints and support relationships.
 - [x] A constrained terminal graph built from user-created typed-port connections; validate the cell-to-cell series path and voltmeter branch, and pass the result into the circuit model.
 - [ ] General circuit topology, arbitrary series/parallel networks, port-anchored wire rendering and a solver for user-defined network arrangements.
@@ -148,3 +150,6 @@ Add a student lab notebook and consider separate Supabase tables only after sche
 
 
 **Build 02 — circuit topology increment complete (automated validation only):** a terminal graph now represents the student's wire connections and internal conductive component paths. The supported series-loop path and voltmeter polarity are checked before readings are enabled. The switch's open state breaks the conducting loop while leaving the configured setup valid. This is a constrained series-circuit graph, not a general network solver. Real-browser/mobile QA remains a release gate.
+
+
+**Build 02 — workbench geometry increment complete (automated validation only):** connection lines now terminate at the selected apparatus ports, and drag/keyboard placement resolves overlapping card positions to the nearest available grid cell. Collision checks use approximate rectangular UI-card bounds, not physical apparatus geometry. Browser/mobile visual QA remains outstanding.
