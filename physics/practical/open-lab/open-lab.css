@@ -26,3 +26,5 @@
 
 .ol-fit-summary{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:10px;padding:10px 12px;border:1px solid #4d4a38;border-radius:8px;background:#211f18;color:#d7cba8;font:10px "DM Mono",monospace}.ol-fit-summary b{width:100%;color:#f2d68a;font:600 11px "DM Sans",sans-serif}.ol-fit-summary strong{color:#9ee2c2;font:600 11px "DM Sans",sans-serif}
 .ol-fit-legend{display:inline-flex;align-items:center;gap:6px}.ol-fit-legend i{display:inline-block;width:22px;border-top:2px dashed #f4c76b}
+
+.ol-experiment:focus-visible,.ol-equipment button:focus-visible,.ol-quiet-btn:focus-visible,.ol-primary:focus-visible,.ol-switch:focus-visible,.ol-connect-controls select:focus-visible,.ol-connect-controls button:focus-visible,.ol-connection-row button:focus-visible{outline:2px solid #7bdcf8;outline-offset:2px}
