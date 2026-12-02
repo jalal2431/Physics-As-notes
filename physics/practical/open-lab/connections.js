@@ -1,30 +1,16 @@
-/* Generic, deterministic apparatus connection validation for Open Laboratory. */
+/* Typed virtual apparatus ports and experiment-specific connection validation. */
 (() => {
 "use strict";
-const key=(a,b)=>[a,b].sort().join("::");
-function inspect(experiment,bench,connections){
- const required=experiment.requiredConnections||[];
- const present=new Set(bench);
- const apparatusReady=experiment.required.every(id=>present.has(id));
- const usable=connections.filter(c=>present.has(c.from)&&present.has(c.to)&&c.from!==c.to);
- const actual=new Set(usable.map(c=>key(c.from,c.to)));
- const missing=required.filter(c=>!actual.has(key(c.from,c.to)));
- const expected=new Set(required.map(c=>key(c.from,c.to)));
- const unexpected=usable.filter(c=>!expected.has(key(c.from,c.to)));
- return {apparatusReady,missing,unexpected,ready:apparatusReady&&missing.length===0&&unexpected.length===0};
-}
-function add(connections,from,to){
- if(!from||!to||from===to)throw new Error("Choose two different apparatus items.");
- if(connections.some(c=>key(c.from,c.to)===key(from,to)))return connections.slice();
- return connections.concat([{from,to}]);
-}
-function remove(connections,index){return connections.filter((_,i)=>i!==index);}
-function runChecks(){
- const e={required:["a","b","c"],requiredConnections:[{from:"a",to:"b"},{from:"b",to:"c"}]};
- const partial=inspect(e,["a","b","c"],[{from:"a",to:"b"}]);
- const complete=inspect(e,["a","b","c"],[{from:"a",to:"b"},{from:"b",to:"c"}]);
- const extra=inspect(e,["a","b","c"],[{from:"a",to:"b"},{from:"b",to:"c"},{from:"a",to:"c"}]);
- return {missingConnectionBlocks:!partial.ready&&partial.missing.length===1,validGraphUnlocks:complete.ready,unexpectedConnectionBlocks:!extra.ready&&extra.unexpected.length===1,apparatusMissingBlocks:!inspect(e,["a","b"],[{from:"a",to:"b"}]).ready};
-}
-window.StudyHubOpenLabConnections=Object.freeze({key,inspect,add,remove,runChecks});
+const P={stand:[['boss','Clamp socket','support'],['rule','Rule rail','support']],boss:[['stand','Stand clamp','support'],['spring','Spring hook','hook']],spring:[['boss','Upper hook','hook'],['hanger','Lower hook','hook']],hanger:[['spring','Spring hook','hook'],['masses','Load hook','hook']],masses:[['hanger','Hanger seat','hook']],rule:[['stand','Stand slot','support']],cell:[['positive','Positive terminal','terminal'],['negative','Negative terminal','terminal']],switch:[['input','Input terminal','terminal'],['output','Output terminal','terminal']],rheostat:[['input','Input terminal','terminal'],['output','Output terminal','terminal']],ammeter:[['input','Current input','terminal'],['output','Current output','terminal']],resistor:[['input','Resistor input','terminal'],['output','Resistor output','terminal']],voltmeter:[['positive','Positive probe','probe'],['negative','Negative probe','probe']],leads:[['a','Lead A','terminal'],['b','Lead B','terminal']]};
+const ep=(a,p)=>a+'.'+p, parse=v=>{const i=String(v||'').indexOf('.');return i<1?null:{apparatus:v.slice(0,i),port:v.slice(i+1)};};
+const port=(a,p)=>(P[a]||[]).find(x=>x[0]===p);
+const compatible=(a,b)=>{const x=port(a.apparatus,a.port),y=port(b.apparatus,b.port);return !!x&&!!y&&(x[2]===y[2]||[x[2],y[2]].sort().join('|')==='probe|terminal');};
+const validConnection=(c,bench)=>!!c&&bench.includes(c.from)&&bench.includes(c.to)&&c.from!==c.to&&compatible({apparatus:c.from,port:c.fromPort},{apparatus:c.to,port:c.toPort});
+const key=c=>[ep(c.from,c.fromPort),ep(c.to,c.toPort)].sort().join('::');
+function inspect(e,bench,connections){const readyItems=e.required.every(x=>bench.includes(x)),valid=connections.filter(c=>validConnection(c,bench)),actual=new Set(valid.map(key)),missing=(e.requiredConnections||[]).filter(c=>!actual.has(key(c))),expected=new Set((e.requiredConnections||[]).map(key)),unexpected=valid.filter(c=>!expected.has(key(c)));return {apparatusReady:readyItems,missing,unexpected,ready:readyItems&&!missing.length&&!unexpected.length};}
+function add(rows,aValue,bValue){const a=parse(aValue),b=parse(bValue);if(!a||!b||a.apparatus===b.apparatus||!compatible(a,b))throw Error('Choose compatible ports on two different apparatus items.');const c={from:a.apparatus,fromPort:a.port,to:b.apparatus,toPort:b.port};return rows.some(x=>key(x)===key(c))?rows.slice():rows.concat([c]);}
+const endpointOptions=bench=>bench.flatMap(a=>(P[a]||[]).map(p=>({value:ep(a,p[0]),label:a+' — '+p[1]})));
+const endpointLabel=(a,p)=>{const x=port(a,p);return x?a+' · '+x[1]:a+' · unknown port';};
+const runChecks=()=>({typedPorts:compatible({apparatus:'stand',port:'boss'},{apparatus:'boss',port:'stand'}),incompatiblePortsRejected:!compatible({apparatus:'stand',port:'boss'},{apparatus:'spring',port:'boss'}),legacyConnectionsRejected:!validConnection({from:'stand',to:'boss'},['stand','boss'])});
+window.StudyHubOpenLabConnections=Object.freeze({inspect,add,remove:(rows,i)=>rows.filter((x,n)=>n!==i),runChecks,validConnection,endpointOptions,endpointLabel});
 })();
