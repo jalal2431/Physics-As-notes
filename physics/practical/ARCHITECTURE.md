@@ -217,3 +217,8 @@ Build 01 uses only `studyhub.physics.openlab.v1` in browser localStorage. It doe
 `open-lab/topology.js` converts saved typed-port connections into a terminal graph. Wire edges come from the student's connection records; internal conductive edges represent the switch, rheostat, ammeter and fixed resistor. Breadth-first path validation checks the supported series path between the cell terminals. A separate probe check verifies that the voltmeter spans the fixed resistor with the expected polarity.
 
 The UI passes the validation result into `seriesCircuit`, so the live readings and recorded data are gated by the graph rather than by the switch toggle alone. An open switch is a valid configured experiment with no conducting loop and therefore zero current. The supported graph is intentionally limited to one series path and one voltmeter across the fixed resistor; it is not a general circuit solver. Individual connecting leads are represented by graph edges, while the apparatus-library leads item is a virtual kit item.
+
+
+## Phase 4 Build 02 — visual port geometry and collision handling
+
+`open-lab/geometry.js` maps each supported apparatus port to a visual anchor on its workbench card. The SVG relationship layer uses those anchors to draw curved connections between the selected ports. `placement.js` now provides a dimension-aware nearest-free-grid placement helper used by pointer and keyboard repositioning. It approximates each card as a rectangle with a small clearance gap. This prevents ordinary card overlap but does not simulate physical apparatus geometry or cable routing.
