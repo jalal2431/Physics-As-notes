@@ -132,6 +132,12 @@
     let hookeRangeRejected=false;try{hookeLaw({massKg:.30});}catch(e){hookeRangeRejected=true;}
     let momentsRangeRejected=false;try{momentsBalance({massKg:.30});}catch(e){momentsRangeRejected=true;}
     let seriesRangeRejected=false;try{seriesCircuit({rheostatOhm:41});}catch(e){seriesRangeRejected=true;}
+    const rejectsAll=cases=>cases.every(fn=>{try{fn();return false;}catch(e){return true;}});
+    const nanRejected=rejectsAll([()=>hookeLaw({massKg:NaN}),()=>momentsBalance({massKg:NaN}),()=>simplePendulum({lengthM:NaN}),()=>forceBalance({leftAngleDeg:NaN}),()=>filamentLamp({rheostatOhm:NaN}),()=>parallelCircuit({rheostatOhm:NaN}),()=>seriesCircuit({rheostatOhm:NaN})]);
+    const infinityRejected=rejectsAll([()=>hookeLaw({massKg:Infinity}),()=>momentsBalance({ruleMassKg:Infinity}),()=>simplePendulum({g:Infinity}),()=>forceBalance({weightN:Infinity}),()=>filamentLamp({emfV:Infinity}),()=>parallelCircuit({resistanceAOhm:Infinity}),()=>seriesCircuit({fixedResistanceOhm:Infinity})]);
+    const repeatRejected=rejectsAll([()=>hookeLaw({massKg:.1,repeat:NaN}),()=>momentsBalance({massKg:.1,repeat:-1}),()=>simplePendulum({lengthM:.5,repeat:1.5}),()=>forceBalance({repeat:Infinity}),()=>filamentLamp({repeat:NaN}),()=>parallelCircuit({repeat:-1}),()=>seriesCircuit({repeat:1.2})]);
+    const openTopology={setupReady:true,closedLoop:false};
+    const topologyOpenGates= !filamentLamp({topology:openTopology}).closed && !parallelCircuit({topology:openTopology}).closed && !seriesCircuit({topology:openTopology}).closed;
     const c = seriesCircuit({ emfV: 1.5, internalResistanceOhm: 0.35, fixedResistanceOhm: 10, rheostatOhm: 0 });
     const highR = seriesCircuit({ rheostatOhm: 40 });
     const open = seriesCircuit({ closed: false });
@@ -140,6 +146,10 @@
       hookeRangeEnforced: hookeRangeRejected,
       momentsRangeEnforced: momentsRangeRejected,
       seriesRheostatRangeEnforced: seriesRangeRejected,
+      nonFiniteInputsRejected: nanRejected,
+      infiniteInputsRejected: infinityRejected,
+      invalidRepeatIndicesRejected: repeatRejected,
+      openTopologyGatesAllCircuitModels: topologyOpenGates,
       parallelEquivalentResistance: Math.abs(parallel.equivalentResistanceOhm-10)<1e-12,
       parallelCurrentConservation: Math.abs(parallel.currentA-parallel.idealBranchCurrentAA-parallel.idealBranchCurrentBA)<1e-12,
       parallelMeasuredCurrentConservation: Math.abs(parallel.measuredCurrentA-parallel.branchCurrentAA-parallel.branchCurrentBA)<1e-12,
