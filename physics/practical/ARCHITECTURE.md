@@ -210,3 +210,10 @@ Build 01 uses only `studyhub.physics.openlab.v1` in browser localStorage. It doe
 - No exhaustive past-paper catalogue.
 - No claim that Paper 5 planning is part of Paper 3.
 - No full Open Laboratory before the Skills Academy and first guided lab foundations are sound.
+
+
+## Phase 4 Build 02 — circuit topology graph
+
+`open-lab/topology.js` converts saved typed-port connections into a terminal graph. Wire edges come from the student's connection records; internal conductive edges represent the switch, rheostat, ammeter and fixed resistor. Breadth-first path validation checks the supported series path between the cell terminals. A separate probe check verifies that the voltmeter spans the fixed resistor with the expected polarity.
+
+The UI passes the validation result into `seriesCircuit`, so the live readings and recorded data are gated by the graph rather than by the switch toggle alone. An open switch is a valid configured experiment with no conducting loop and therefore zero current. The supported graph is intentionally limited to one series path and one voltmeter across the fixed resistor; it is not a general circuit solver. Individual connecting leads are represented by graph edges, while the apparatus-library leads item is a virtual kit item.
