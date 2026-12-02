@@ -1,6 +1,6 @@
 # Cambridge AS Physics 9702 Paper 3 Practical Lab
 
-**Status:** Phases 0–2 are merged into main. Phase 3 is in development; Labs 003–010, including force equilibrium, moments, tube flow, LDR response, torsional oscillations, spring combinations, a simple pendulum and EMF/internal resistance are original virtual investigations. A searchable, selected 2024–2026 Paper 3 context catalogue is also in development. Live preview/browser QA and release verification remain pending.  
+**Status:** Phases 0–2 are merged into main. Phase 3 is in development; Labs 003–011, including force equilibrium, moments, tube flow, LDR response, torsional oscillations, spring combinations, a simple pendulum, EMF/internal resistance and the filament-lamp I–V characteristic are original virtual investigations. A searchable, selected 2024–2026 Paper 3 context catalogue is also in development. Live preview/browser QA and release verification remain pending.  
 **Target syllabus:** Cambridge International AS & A Level Physics 9702, 2025–2027.  
 **Target exam window:** May/June 2027.
 
