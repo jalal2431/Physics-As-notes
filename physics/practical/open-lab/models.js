@@ -12,7 +12,7 @@
     const forceN = massKg * G;
     const idealExtensionM = forceN / springConstant;
     // Small, bounded, deterministic variation models reading scatter without random drift.
-    const repeatOffsetsMm = [-0.35, 0.20, 0.05, -0.15, 0.25];
+    const repeatOffsetsMm = [-0.60, 0.60, 0.10, -0.30, 0.40];
     const offsetM = repeatOffsetsMm[((repeat % repeatOffsetsMm.length) + repeatOffsetsMm.length) % repeatOffsetsMm.length] / 1000;
     const measuredExtensionM = roundTo(Math.max(0, idealExtensionM + offsetM), resolutionM);
     return {
