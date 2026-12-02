@@ -171,7 +171,8 @@ Phase 4 is an additive application area under `physics/practical/open-lab/`. It 
 Build 01 files:
 - `apparatus.js`: syllabus-mapped apparatus metadata and experiment requirements.
 - `models.js`: pure, deterministic physics functions with explicit parameters and self-checks.
-- `open-lab.js`: apparatus selection, workbench state, variable controls, readings, local save and export.
+- `connections.js`: reusable validation for required apparatus relationships.
+- `open-lab.js`: apparatus selection, workbench state, connection checks, variable controls, readings, local save and export.
 - `open-lab.css`: scoped responsive presentation.
 - `README.md`: model assumptions, current capabilities, limitations and next build targets.
 
@@ -182,11 +183,11 @@ Build 01 files:
 - Keep raw instrument readings separate from any future derived calculations.
 - The first spring model uses F = mg and x = F/k in its stated linear range.
 - The first electrical model uses a low-voltage DC series circuit, internal resistance and explicit meter resolutions.
-- The workbench unlocks readings only when the selected experiment's required virtual apparatus is present.
+- The workbench unlocks readings only when the selected experiment's required virtual apparatus is present and the required apparatus relationships have been created.
 - All manipulation is virtual. Do not present the schematic as a guide for physical assembly.
 
 ### Future reusable interaction engine
-Build 02 will introduce typed apparatus ports, compatibility validation, touch-friendly placement/snapping and a circuit topology graph. Do not represent arbitrary wire routing or freeform circuit solving as complete until those systems exist and are tested.
+Build 01 validates a fixed set of required apparatus-to-apparatus relationships. Build 02 will introduce typed apparatus ports, compatibility validation, touch-friendly placement/snapping and a circuit topology graph. Do not represent arbitrary wire routing or freeform circuit solving as complete until those systems exist and are tested.
 
 ### Persistence
 Build 01 uses only `studyhub.physics.openlab.v1` in browser localStorage. It does not access or alter Phase 1 progress, existing subject progress, authentication or Supabase. Cloud notebook work remains Phase 5 and requires a separate schema/RLS design and explicit approval.
