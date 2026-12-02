@@ -230,3 +230,12 @@ The parallel-network readings now preserve current conservation in the recorded 
 Saved-session recovery now filters reading rows against the numeric fields required by each investigation, drops malformed rows, caps retained rows at 5,000 per investigation, removes duplicate apparatus IDs and rejects null/invalid saved connections. This is defensive recovery logic; refresh and corrupted-storage behaviour still require real-browser verification.
 
 The duplicate moments CSV-export condition has been removed. All seven JavaScript modules pass a fresh V8 syntax-parse check after these changes. This is a source-level check, not a substitute for executing the models in a browser or verifying downloaded files.
+
+
+## Build 04 — seven-investigation integration verification (fake DOM)
+
+A fresh isolated JavaScript harness loaded all seven modules and executed the model, typed-connection, topology, geometry and placement self-checks; every returned check was true. Each of the seven investigations was then assembled with its full required apparatus and typed relationships, unlocked, and used to record a reading. The harness confirmed that the results table and live graph rendered for each investigation, CSV output contained a header and data row, and JSON output parsed with the session payload.
+
+The same harness reinitialised the application from local session storage and confirmed that readings for all seven investigations survived. A deliberately corrupted session was then loaded: duplicate apparatus IDs, a null connection and a malformed reading were removed while the valid reading was retained. A separate interaction pass verified that all seven experiment sliders update their state and that the series, lamp and parallel switches toggle correctly.
+
+This is automated fake-DOM integration, not real-browser acceptance. It does not verify native download dialogs/files, actual mobile touch behaviour, visual layout, screen-reader output or browser console/network behaviour.
