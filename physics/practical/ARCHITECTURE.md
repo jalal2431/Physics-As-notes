@@ -188,7 +188,7 @@ Build 01 files:
 - All manipulation is virtual. Do not present the schematic as a guide for physical assembly.
 
 ### Future reusable interaction engine
-Build 02 now includes typed apparatus ports, compatibility validation, a spatial workbench with pointer/touch and keyboard repositioning, 5% grid snapping, quarter-turn icon rotation and relationship lines. These lines visualise required saved relationships only. The system does not yet provide collision avoidance, port-anchored visual wiring, freeform wire routing, a circuit topology graph or a topology-derived circuit solver. Do not represent those capabilities as complete until implemented and tested.
+The current workbench includes typed apparatus ports, compatibility validation, pointer/touch and keyboard repositioning, 5% grid snapping, quarter-turn icon rotation, collision-aware placement and port-anchored SVG relationship lines. These lines visualise saved relationships only; they are not freeform wire routing or a physical cable simulation. Constrained topology validators cover the supported series, lamp and fixed parallel electrical models plus the supported mechanical support graphs. The system is not a general circuit solver or general mechanical constraint solver.
 
 ### Persistence
 Build 01 uses only `studyhub.physics.openlab.v1` in browser localStorage. It does not access or alter Phase 1 progress, existing subject progress, authentication or Supabase. Cloud notebook work remains Phase 5 and requires a separate schema/RLS design and explicit approval.
@@ -216,7 +216,7 @@ Build 01 uses only `studyhub.physics.openlab.v1` in browser localStorage. It doe
 
 `open-lab/topology.js` converts saved typed-port connections into a terminal graph. Wire edges come from the student's connection records; internal conductive edges represent the switch, rheostat, ammeter and fixed resistor. Breadth-first path validation checks the supported series path between the cell terminals. A separate probe check verifies that the voltmeter spans the fixed resistor with the expected polarity.
 
-The UI passes the validation result into `seriesCircuit`, so the live readings and recorded data are gated by the graph rather than by the switch toggle alone. An open switch is a valid configured experiment with no conducting loop and therefore zero current. The supported graph is intentionally limited to one series path and one voltmeter across the fixed resistor; it is not a general circuit solver. Individual connecting leads are represented by graph edges, while the apparatus-library leads item is a virtual kit item.
+The UI passes the validation result into the electrical models, so live readings and recorded data are gated by the graph rather than by the switch toggle alone. An open switch is a valid configured experiment with no conducting loop and therefore zero current. The series graph is limited to one series path and one voltmeter across the fixed resistor; lamp and parallel validators each enforce their own supported topology. Individual connecting leads are represented by typed graph edges and are not a separate required bench item.
 
 
 ## Phase 4 Build 02 — visual port geometry and collision handling
@@ -261,12 +261,12 @@ The third Open Laboratory experiment is registered in the same experiment catalo
 
 ## Build 03 — live plotting layer
 
-`graphPanel()` maps each experiment's stored reading schema into one x variable and one or more y series. It derives padded axis ranges and four grid intervals, renders a responsive SVG plot, labels axes and series, and joins points in sorted x order. It deliberately does not calculate a best-fit line, gradient, intercept or uncertainty. Those are separate student analysis tasks and should not be inferred from the connecting polyline. All plotted values originate from the recorded session data.
+`graphPanel()` maps each experiment's stored reading schema into one x variable and one or more y series. It derives padded axis ranges and four grid intervals and renders a responsive SVG scatter plot. Hooke's law and the simple pendulum display a least-squares straight-line fit when at least two distinct x-values are available, with gradient, intercept and the derived spring constant or gravitational field strength. The other experiments retain scatter points without a straight-line fit because their displayed relationships are not treated as linear. No uncertainty analysis is claimed. All plotted values originate from the recorded session data.
 
 
 ## Build 03 — repeatability and measured/derived separation
 
-Electrical meter models now apply bounded deterministic offsets before quantisation to their stated resolutions. The parallel model reports total current and network voltage as simulated meter readings, while branch currents remain calculated values derived from the branch resistances and network voltage. UI labels, graph legends and CSV field names explicitly distinguish calculated branch currents from measured total current. Each model's regression suite covers its supported range and core physical relationship.
+Electrical meter models apply bounded deterministic offsets before quantisation to their stated resolutions. In the parallel model, total current and network voltage are simulated meter readings. The two branch currents are calculated from the displayed total current using the branch conductance ratio, preserving current conservation in the recorded dataset; they are not represented as separate meter readings. Ideal branch currents remain available separately in the model result. UI labels, graph legends, tables and CSV fields distinguish calculated branch currents from measured total current.
 
 
 ## Build 03 — simple pendulum
