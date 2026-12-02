@@ -247,3 +247,8 @@ The third Open Laboratory experiment is registered in the same experiment catalo
 ## Build 03 — force-equilibrium investigation
 
 `forceBalance` solves a two-dimensional static equilibrium case with a 1.20 N downward load, a fixed 55° right support and a student-adjustable 25°–55° left support. The two sensor outputs are quantised to 0.01 N after deterministic bounded offsets. The model reports horizontal residual and vertical resultant so students can compare measured values with equilibrium. `validateForceBalance` checks the six required apparatus items, all six exact typed connections and a connected board/sensor/ring/load graph. Model bounds reflect the 0–5 N sensors and supported angle interval. Arbitrary force networks and general vector-equilibrium solving are not supported.
+
+
+## Build 03 — filament-lamp non-ohmic model
+
+`filamentLamp` solves the source/load operating point by bounded bisection for a series circuit containing cell internal resistance, a variable rheostat and an empirical filament-lamp characteristic. The characteristic is V_lamp = I(8.0 + 30.0I²), so static resistance increases with current. The meter outputs are quantised to 0.1 mA and 1 mV. `validateLamp` checks the complete supported series path and the voltmeter's parallel measurement branch. This is a constrained single-lamp model; it does not model filament temperature or arbitrary circuits.
