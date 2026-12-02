@@ -12,7 +12,7 @@ The teaching model uses a linear relationship between volume flow rate Q and sta
 
 Q = C h
 
-The nominal coefficient is C = 0.42 ml s^-1 cm^-1. The collection volume is 20 ml. The method records the initial head only; the head falls during collection, so the model uses a documented mean-head factor of 0.92 to represent the lower average driving head during each run:
+The nominal coefficient is C = 0.42 ml s^-1 cm^-1. The collection volume is 50 ml. The method records the initial head only; the head falls during collection, so the model uses a documented mean-head factor of 0.92 to represent the lower average driving head during each run:
 
 t = V / (C × 0.92h)
 
