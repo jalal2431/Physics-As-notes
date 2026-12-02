@@ -26,6 +26,10 @@
     { id:"ammeter", name:"Digital ammeter", icon:"A", group:"Measurement", detail:"0–200 mA range; 0.1 mA display resolution.", tags:["electricity"] },
     { id:"voltmeter", name:"Digital voltmeter", icon:"V", group:"Measurement", detail:"0–2 V range; 0.001 V display resolution.", tags:["electricity"] },
     { id:"lamp", name:"Filament lamp", icon:"◉", group:"Electricity", detail:"Non-ohmic virtual component with a documented steady-state model.", tags:["electricity"] },
+    { id:"resistor-a", name:"Branch resistor A", icon:"Ω", group:"Electricity", detail:"15.0 Ω fixed resistor in the first parallel branch.", tags:["electricity"] },
+    { id:"resistor-b", name:"Branch resistor B", icon:"Ω", group:"Electricity", detail:"30.0 Ω fixed resistor in the second parallel branch.", tags:["electricity"] },
+    { id:"junction-in", name:"Split junction", icon:"⑂", group:"Electricity", detail:"Virtual node that divides current between two parallel branches.", tags:["electricity"] },
+    { id:"junction-out", name:"Return junction", icon:"⑁", group:"Electricity", detail:"Virtual node that recombines current from both branches.", tags:["electricity"] },
     { id:"balance", name:"Digital balance", icon:"⚖", group:"Measurement", detail:"0.1 g display resolution; available for later investigations.", tags:["mechanics","thermal"] },
     { id:"thermometer", name:"Thermometer", icon:"🌡", group:"Measurement", detail:"1 °C display resolution; thermal apparatus family is planned later.", tags:["thermal"] }
   ];
@@ -73,6 +77,17 @@
       variables:["series rheostat resistance","lamp current","lamp potential difference"],
       modelNotes:"A 1.50 V cell with 0.35 Ω internal resistance drives a filament lamp through a 0–20 Ω series rheostat. The lamp uses the empirical steady-state relationship V_lamp = I(8.0 + 30.0I²), with resistance in ohms and current in amperes. The ammeter resolves 0.1 mA and the voltmeter 0.001 V. The empirical curve represents increasing filament resistance; it is not a thermal simulation.",
       output:"Current against lamp potential difference; calculate static resistance V/I and observe its increase."
+    },
+    parallel: {
+      id:"parallel", title:"Parallel resistor network", family:"Electricity",
+      description:"Investigate how current divides between two resistors connected in parallel.",
+      question:"How does the total current relate to the currents in two parallel branches?",
+      relationship:"I_total = I₁ + I₂; 1/R_p = 1/R₁ + 1/R₂",
+      required:["cell","leads","switch","rheostat","ammeter","voltmeter","junction-in","junction-out","resistor-a","resistor-b"],
+      requiredConnections:[{from:"cell",fromPort:"positive",to:"switch",toPort:"input",label:"Cell positive to switch input"},{from:"switch",fromPort:"output",to:"rheostat",toPort:"input",label:"Switch output to rheostat input"},{from:"rheostat",fromPort:"output",to:"ammeter",toPort:"input",label:"Rheostat output to ammeter input"},{from:"ammeter",fromPort:"output",to:"junction-in",toPort:"input",label:"Ammeter output to split junction"},{from:"junction-in",fromPort:"branchA",to:"resistor-a",toPort:"input",label:"Split junction to branch A resistor"},{from:"junction-in",fromPort:"branchB",to:"resistor-b",toPort:"input",label:"Split junction to branch B resistor"},{from:"resistor-a",fromPort:"output",to:"junction-out",toPort:"branchA",label:"Branch A resistor to return junction"},{from:"resistor-b",fromPort:"output",to:"junction-out",toPort:"branchB",label:"Branch B resistor to return junction"},{from:"junction-out",fromPort:"output",to:"cell",toPort:"negative",label:"Return junction to cell negative"},{from:"junction-in",fromPort:"input",to:"voltmeter",toPort:"positive",label:"Voltmeter positive probe across network input"},{from:"junction-out",fromPort:"output",to:"voltmeter",toPort:"negative",label:"Voltmeter negative probe across network output"}],
+      variables:["rheostat resistance","total current","branch currents"],
+      modelNotes:"A 1.50 V cell with 0.35 Ω internal resistance supplies 15.0 Ω and 30.0 Ω resistors in parallel. The equivalent parallel resistance is 10.0 Ω. The rheostat adds 0–20 Ω in series. The ammeter measures total current before the split; the voltmeter measures the potential difference across the parallel network. Displays resolve 0.1 mA and 1 mV.",
+      output:"Compare total current with the sum of the two branch currents; investigate how the branch resistances affect current division."
     },
     circuit: {
       id:"circuit", title:"Current and potential difference", family:"Electricity",
