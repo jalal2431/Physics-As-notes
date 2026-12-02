@@ -135,7 +135,7 @@
 - Static selector audit found no referenced IDs missing from the HTML and no duplicate HTML IDs (36 JavaScript ID references checked).
 - Local progress restoration now validates saved distance arrays, reading ranges and plotted-point IDs before accepting stored data; malformed storage falls back to a clean state.
 - Responsive visual QA, keyboard/accessibility review, localStorage refresh test and CSV/JSON download E2E test remain outstanding.
-- The latest Git comparison against `main` reports 56 changed files, all under `physics/practical/`; no files outside the practical workspace are changed. The ahead/behind count is intentionally omitted because each documentation update adds another commit to this branch.
+- The latest Git comparison against `main` reports 62 changed files, all under `physics/practical/`; no files outside the practical workspace are changed. The ahead/behind count is intentionally omitted because each documentation update adds another commit to this branch.
 
 ## Release gates still outstanding
 
