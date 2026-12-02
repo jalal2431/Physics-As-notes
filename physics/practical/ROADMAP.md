@@ -81,8 +81,10 @@ Two original guided practicals are implemented on stacked branches: spring oscil
 
 Automated model, syntax, HTML-ID, selector, persistence and export checks are required before review. Live browser/mobile QA is still a release gate: the current Vercel deployment is rate-limited, so Phase 2 must not be described as fully release-verified until a preview can be opened and tested.
 
-### Phase 3 — Past Paper Labs
+### Phase 3 — Past Paper Labs (in progress)
 Expand original paper-style practical tasks using a verified catalogue of paper contexts. Do not copy Cambridge paper text or diagrams.
+
+Lab 003 — Equilibrium of Forces is being added as an original virtual investigation, selected from the May/June 2026 9702/32 equilibrium-of-forces context. It uses a distinct force-component model, paired repeated sensor readings, processed vertical/horizontal components, a student-plotted graph, gradient analysis, a written conclusion and a limitation/effect/improvement evaluation. It is not a reproduction of the Cambridge task. Automated and browser QA remain required before release.
 
 ### Phase 4 — Open Laboratory
 Introduce apparatus families and safe virtual models, beginning with mechanics and electricity. Each apparatus interaction must be backed by a consistent model.
