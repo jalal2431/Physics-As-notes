@@ -12,7 +12,7 @@ const c=m.estimateSpecificHeat(fit);
 assert(Math.abs(c-900)<35,"gradient divided by mass should recover configured specific heat");
 assert(Math.abs(fit.gradient-180)<7,"gradient should recover mass times specific heat");
 assert.throws(()=>m.energy(9),RangeError);assert.throws(()=>m.readingFor(6,3),RangeError);
-assert.throws(()=>m.processReadings({...data,"6":[20,20,20]}),TypeError);
+assert.throws(()=>m.processReadings({...data,"6":[18,20,20]}),TypeError);
 assert.throws(()=>m.linearFit([{x:1,y:2},{x:1,y:3}]),RangeError);
 assert.throws(()=>m.estimateSpecificHeat(fit,0),TypeError);
 console.log("Specific-heat model tests passed.",{fit,estimatedSpecificHeatJkgK:c,referenceSpecificHeatJkgK:m.SPECIFIC_HEAT_J_KG_K});
