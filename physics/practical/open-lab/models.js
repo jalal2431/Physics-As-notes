@@ -138,6 +138,8 @@
     const repeatRejected=rejectsAll([()=>hookeLaw({massKg:.1,repeat:NaN}),()=>momentsBalance({massKg:.1,repeat:-1}),()=>simplePendulum({lengthM:.5,repeat:1.5}),()=>forceBalance({repeat:Infinity}),()=>filamentLamp({repeat:NaN}),()=>parallelCircuit({repeat:-1}),()=>seriesCircuit({repeat:1.2})]);
     const openTopology={setupReady:true,closedLoop:false};
     const topologyOpenGates= !filamentLamp({topology:openTopology}).closed && !parallelCircuit({topology:openTopology}).closed && !seriesCircuit({topology:openTopology}).closed;
+    const boundariesAccepted=hookeLaw({massKg:.05}).forceN>0&&hookeLaw({massKg:.25}).forceN>0&&momentsBalance({massKg:.05}).measuredBalancePositionM>0&&momentsBalance({massKg:.25}).measuredBalancePositionM<1&&simplePendulum({lengthM:.30}).idealPeriodS>0&&simplePendulum({lengthM:.70}).idealPeriodS>0&&forceBalance({leftAngleDeg:25}).idealLeftTensionN>0&&forceBalance({leftAngleDeg:55}).idealLeftTensionN>0&&filamentLamp({rheostatOhm:0}).measuredCurrentA>0&&filamentLamp({rheostatOhm:20}).measuredCurrentA>0&&parallelCircuit({rheostatOhm:0}).measuredCurrentA>0&&parallelCircuit({rheostatOhm:20}).measuredCurrentA>0&&seriesCircuit({rheostatOhm:0}).measuredCurrentA>0&&seriesCircuit({rheostatOhm:40}).measuredCurrentA>0;
+    const meterRangesRespected=filamentLamp().measuredCurrentA<=.2&&parallelCircuit().measuredCurrentA<=.2&&seriesCircuit().measuredCurrentA<=.2&&filamentLamp().measuredVoltageV<=2&&parallelCircuit().measuredVoltageV<=2&&seriesCircuit().measuredVoltageV<=2&&forceBalance({weightN:5,leftAngleDeg:25}).measuredRightTensionN<=5;
     const c = seriesCircuit({ emfV: 1.5, internalResistanceOhm: 0.35, fixedResistanceOhm: 10, rheostatOhm: 0 });
     const highR = seriesCircuit({ rheostatOhm: 40 });
     const open = seriesCircuit({ closed: false });
@@ -150,6 +152,8 @@
       infiniteInputsRejected: infinityRejected,
       invalidRepeatIndicesRejected: repeatRejected,
       openTopologyGatesAllCircuitModels: topologyOpenGates,
+      allDocumentedBoundariesAccepted: boundariesAccepted,
+      instrumentRangesRespected: meterRangesRespected,
       parallelEquivalentResistance: Math.abs(parallel.equivalentResistanceOhm-10)<1e-12,
       parallelCurrentConservation: Math.abs(parallel.currentA-parallel.idealBranchCurrentAA-parallel.idealBranchCurrentBA)<1e-12,
       parallelMeasuredCurrentConservation: Math.abs(parallel.measuredCurrentA-parallel.branchCurrentAA-parallel.branchCurrentBA)<1e-12,
