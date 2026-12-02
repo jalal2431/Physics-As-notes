@@ -111,7 +111,8 @@ Phase 4 turns the guided-lab foundation into a student-directed virtual apparatu
 - [x] Draw saved apparatus relationships on the workbench stage.
 - [ ] Collision avoidance, richer apparatus-specific geometry and port-anchored visual connectors.
 - [ ] Mechanical constraints and support relationships.
-- [ ] A circuit graph with real user-created connections and a solver driven by topology.
+- [x] A constrained terminal graph built from user-created typed-port connections; validate the cell-to-cell series path and voltmeter branch, and pass the result into the circuit model.
+- [ ] General circuit topology, arbitrary series/parallel networks, port-anchored wire rendering and a solver for user-defined network arrangements.
 - [ ] Keep apparatus visuals, connection state and physics solvers as separate modules.
 
 **Build 03 — expand physical model families**
@@ -144,3 +145,6 @@ Add a student lab notebook and consider separate Supabase tables only after sche
 | Copyright | Create original tasks and explanations; cite official paper metadata |
 | Scope creep | Complete Academy and one strong lab before expanding apparatus catalogue |
 | Unsafe practical imitation | Virtual-first design and safe educational framing |
+
+
+**Build 02 — circuit topology increment complete (automated validation only):** a terminal graph now represents the student's wire connections and internal conductive component paths. The supported series-loop path and voltmeter polarity are checked before readings are enabled. The switch's open state breaks the conducting loop while leaving the configured setup valid. This is a constrained series-circuit graph, not a general network solver. Real-browser/mobile QA remains a release gate.
