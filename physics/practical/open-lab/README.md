@@ -182,3 +182,8 @@ The circuit graph validates the cell–switch–rheostat–ammeter–lamp loop a
 A sixth investigation, **Parallel resistor network**, introduces two resistor branches connected through virtual split and return junctions. Students assemble a low-voltage cell, switch, rheostat, ammeter, voltmeter, two junctions and 15.0 Ω / 30.0 Ω branch resistors. The ammeter is placed before the split and the voltmeter spans the network. The model uses a 1.50 V source with 0.35 Ω internal resistance and a 0–20 Ω series rheostat. It calculates equivalent resistance, network voltage, total current and each branch current. The network obeys current conservation, I_total = I_A + I_B.
 
 The topology validator explicitly checks that both branches connect the split and return junctions and that the voltmeter spans the complete network. This is a fixed two-branch arrangement, not an arbitrary circuit solver.
+
+
+## Build 03 — live relationship graphs
+
+Every Open Laboratory investigation now displays a live SVG plot derived from its recorded readings. The graph configuration is experiment-specific: force against extension for Hooke's law; current against total resistance for the series circuit; balance point against added mass for the metre rule; both support tensions against angle for force equilibrium; current against lamp potential difference for the filament lamp; and total/branch currents against rheostat resistance for the parallel network. Axes, tick labels, legends and measured points update after each reading. The plotted points are joined to show the trend; this is not a best-fit regression line and does not claim to perform examiner-style graph analysis. The notebook remains the raw/processed numerical record, and CSV/JSON export remains available.
