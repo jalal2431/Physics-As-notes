@@ -43,7 +43,8 @@
 - `model.test.js` was executed in an isolated JavaScript runtime; all assertions passed.
 - `model.js` and `lab.js` passed JavaScript syntax compilation.
 - The six-distance dataset produced 18 valid voltage readings; processed regression returned gradient 2.3885 Ω cm⁻² and intercept 703.5 Ω, close to configured values 2.40 Ω cm⁻² and 700 Ω.
-- Static selector audit found no referenced IDs missing from the HTML and no duplicate HTML IDs.
+- Static selector audit found no referenced IDs missing from the HTML and no duplicate HTML IDs (36 JavaScript ID references checked).
+- Local progress restoration now validates saved distance arrays, reading ranges and plotted-point IDs before accepting stored data; malformed storage falls back to a clean state.
 - Responsive visual QA, keyboard/accessibility review, localStorage refresh test and CSV/JSON download E2E test remain outstanding.
 - Git comparison against `main` reports 62 commits ahead, zero behind; all 32 files returned in the comparison are under `physics/practical/`. No files outside the practical workspace are changed.
 
