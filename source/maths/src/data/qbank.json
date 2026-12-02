@@ -144,5 +144,199 @@
 "w": "\\(b^2-4ac=9-16=-7<0\\), so there are no real roots.",
 "t": "1.1"
 }
+],
+"fn": [
+{
+"stem": "The function \\(f\\) is \\(f(x)=3x-4\\) for all real \\(x\\). Which expression is \\(f^{-1}(x)\\)?",
+"o": [
+"\\(\\dfrac{x-4}{3}\\)",
+"\\(\\dfrac{x+4}{3}\\)",
+"\\(\\dfrac{3}{x+4}\\)",
+"\\(\\dfrac{1}{3x-4}\\)"
+],
+"a": 1,
+"w": "Write \\(y=3x-4\\), so \\(x=\\dfrac{y+4}{3}\\). Swap the letters: \\(f^{-1}(x)=\\dfrac{x+4}{3}\\). Note that \\(f^{-1}\\) is not \\(\\dfrac1f\\).",
+"t": "1.2"
+},
+{
+"stem": "What is the range of \\(f(x)=x^2-6x+11\\) for all real \\(x\\)?",
+"o": [
+"\\(f(x)\\ge2\\)",
+"\\(f(x)\\ge3\\)",
+"\\(f(x)\\ge11\\)",
+"\\(f(x)\\le2\\)"
+],
+"a": 0,
+"w": "\\(x^2-6x+11=(x-3)^2+2\\). The square is never negative, so \\(f(x)\\ge2\\), and the value 2 is reached at \\(x=3\\).",
+"t": "1.2"
+},
+{
+"stem": "\\(f(x)=2x+1\\) and \\(g(x)=x^2\\). What is \\(fg(2)\\)?",
+"o": [
+"25",
+"20",
+"6",
+"9"
+],
+"a": 3,
+"w": "\\(fg(2)=f(g(2))\\). First \\(g(2)=4\\), then \\(f(4)=9\\). The value 25 is \\(gf(2)\\), which applies \\(f\\) first.",
+"t": "1.2"
+},
+{
+"stem": "Which of these functions, defined for all real \\(x\\), is NOT one-one?",
+"o": [
+"\\(f(x)=2x+3\\)",
+"\\(f(x)=x^3\\)",
+"\\(f(x)=x^2\\)",
+"\\(f(x)=x^3+x\\)"
+],
+"a": 2,
+"w": "\\(f(2)=f(-2)=4\\), so two different inputs give the same output. The other three each give a different output for every input.",
+"t": "1.2"
+},
+{
+"stem": "\\(f(x)=x^2-4x+1\\) is defined for \\(x\\ge k\\). What is the least value of \\(k\\) for which \\(f\\) has an inverse?",
+"o": [
+"1",
+"2",
+"-2",
+"4"
+],
+"a": 1,
+"w": "\\(f(x)=(x-2)^2-3\\) has its vertex at \\(x=2\\). For \\(x\\ge2\\) the graph only rises, so each output comes from one input. Any smaller \\(k\\) includes both sides of the vertex.",
+"t": "1.2"
+},
+{
+"stem": "\\(f(x)=(x-1)^2+3\\) for \\(x\\ge1\\). What is the domain of \\(f^{-1}\\)?",
+"o": [
+"\\(x\\ge3\\)",
+"\\(x\\ge1\\)",
+"\\(x\\ge4\\)",
+"all real \\(x\\)"
+],
+"a": 0,
+"w": "The domain of \\(f^{-1}\\) is the range of \\(f\\). For \\(x\\ge1\\), \\(f(x)\\ge3\\), so \\(f^{-1}\\) has domain \\(x\\ge3\\).",
+"t": "1.2"
+},
+{
+"stem": "The graph of \\(y=f^{-1}(x)\\) is the reflection of the graph of \\(y=f(x)\\) in which line?",
+"o": [
+"the \\(x\\)-axis",
+"the \\(y\\)-axis",
+"\\(y=-x\\)",
+"\\(y=x\\)"
+],
+"a": 3,
+"w": "Swapping the roles of input and output sends \\((a,b)\\) to \\((b,a)\\), which is a reflection in \\(y=x\\).",
+"t": "1.2"
+},
+{
+"stem": "The curve \\(y=f(x+3)\\) is obtained from \\(y=f(x)\\) by a translation of",
+"o": [
+"\\(\\dbinom{3}{0}\\)",
+"\\(\\dbinom{0}{3}\\)",
+"\\(\\dbinom{-3}{0}\\)",
+"\\(\\dbinom{0}{-3}\\)"
+],
+"a": 2,
+"w": "Replacing \\(x\\) by \\(x+3\\) moves the graph 3 units to the left, so the vector is \\(\\dbinom{-3}{0}\\). A change inside the bracket acts the opposite way to what the sign suggests.",
+"t": "1.2"
+},
+{
+"stem": "Which transformation takes \\(y=f(x)\\) to \\(y=f(2x)\\)?",
+"o": [
+"a stretch parallel to the \\(x\\)-axis with scale factor 2",
+"a stretch parallel to the \\(x\\)-axis with scale factor \\(\\tfrac12\\)",
+"a stretch parallel to the \\(y\\)-axis with scale factor 2",
+"a stretch parallel to the \\(y\\)-axis with scale factor \\(\\tfrac12\\)"
+],
+"a": 1,
+"w": "Every \\(x\\)-value on the new graph is half the old one, so the graph is squashed towards the \\(y\\)-axis: scale factor \\(\\tfrac12\\) parallel to the \\(x\\)-axis.",
+"t": "1.2"
+},
+{
+"stem": "Which transformation takes \\(y=f(x)\\) to \\(y=-f(x)\\)?",
+"o": [
+"a reflection in the \\(x\\)-axis",
+"a reflection in the \\(y\\)-axis",
+"a reflection in \\(y=x\\)",
+"a translation of \\(\\dbinom{0}{-1}\\)"
+],
+"a": 0,
+"w": "Every \\(y\\)-value changes sign, which turns the graph upside down about the \\(x\\)-axis.",
+"t": "1.2"
+},
+{
+"stem": "\\(f(x)=x^2-2\\). What is \\(ff(x)\\)?",
+"o": [
+"\\(x^4-4x^2+4\\)",
+"\\(x^4-2\\)",
+"\\(2x^2-4\\)",
+"\\(x^4-4x^2+2\\)"
+],
+"a": 3,
+"w": "\\(ff(x)=f(x^2-2)=(x^2-2)^2-2=x^4-4x^2+4-2=x^4-4x^2+2\\).",
+"t": "1.2"
+},
+{
+"stem": "\\(f(x)=2x-1\\) and \\(g(x)=x^2+3\\). Solve \\(fg(x)=37\\).",
+"o": [
+"\\(x=4\\) only",
+"\\(x=\\pm2\\sqrt2\\)",
+"\\(x=\\pm4\\)",
+"\\(x=\\pm\\sqrt{15}\\)"
+],
+"a": 2,
+"w": "\\(fg(x)=2(x^2+3)-1=2x^2+5\\). Then \\(2x^2+5=37\\) gives \\(x^2=16\\), so \\(x=\\pm4\\). The domain of \\(g\\) is all real numbers, so both roots are valid.",
+"t": "1.2"
+},
+{
+"stem": "\\(f(x)=\\dfrac1{x-2}+3\\) for \\(x>2\\). What is the range of \\(f\\)?",
+"o": [
+"\\(f(x)\\ge3\\)",
+"\\(f(x)>3\\)",
+"\\(f(x)>2\\)",
+"\\(f(x)<3\\)"
+],
+"a": 1,
+"w": "For \\(x>2\\), \\(\\dfrac1{x-2}\\) is positive and can be as close to 0 as you like but never equals 0. So \\(f(x)\\) is greater than 3 and never equal to it.",
+"t": "1.2"
+},
+{
+"stem": "\\(f(x)=\\dfrac{3x+5}{x+p}\\) is its own inverse, so \\(ff(x)=x\\). What is \\(p\\)?",
+"o": [
+"-3",
+"3",
+"-5",
+"5"
+],
+"a": 0,
+"w": "A function \\(\\dfrac{ax+b}{cx+d}\\) is self-inverse when \\(d=-a\\). Here \\(a=3\\), so \\(p=-3\\). Check: \\(f(x)=\\dfrac{3x+5}{x-3}\\) gives \\(f^{-1}(x)=\\dfrac{3x+5}{x-3}\\).",
+"t": "1.2"
+},
+{
+"stem": "The curve \\(y=x^2\\) is mapped onto \\(y=(x-3)^2+2\\) by a translation of",
+"o": [
+"\\(\\dbinom{-3}{2}\\)",
+"\\(\\dbinom{3}{-2}\\)",
+"\\(\\dbinom{2}{3}\\)",
+"\\(\\dbinom{3}{2}\\)"
+],
+"a": 3,
+"w": "\\((x-3)\\) moves the graph 3 to the right and \\(+2\\) moves it up by 2, so the vector is \\(\\dbinom{3}{2}\\).",
+"t": "1.2"
+},
+{
+"stem": "The minimum point of \\(y=f(x)\\) is \\((1,-4)\\). What is the minimum point of \\(y=2f(x)+3\\)?",
+"o": [
+"\\((1,-2)\\)",
+"\\((1,-1)\\)",
+"\\((1,-5)\\)",
+"\\((3,-5)\\)"
+],
+"a": 2,
+"w": "The \\(x\\)-coordinate does not change. The \\(y\\)-coordinate is doubled to \\(-8\\) and then 3 is added to give \\(-5\\). The point \\((1,-2)\\) belongs to \\(2(f(x)+3)\\), which is a different curve.",
+"t": "1.2"
+}
 ]
 }

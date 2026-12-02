@@ -32,7 +32,7 @@ function bmList(){return J('maths-bm',[]);}
 function paintBm(){const on=bmList().some(b=>b.id==='c:'+CODE);$('bmslot').innerHTML=`<button class="btn g" id="bmbtn" aria-pressed="${on}">${on?'\u2605 Bookmarked':'\u2606 Bookmark this cheat sheet'}</button>`;$('bmbtn').onclick=()=>{let L=bmList();if(L.some(b=>b.id==='c:'+CODE))L=L.filter(b=>b.id!=='c:'+CODE);else L.push({id:'c:'+CODE,label:'Chapter '+C.n+' cheat sheet',at:Date.now()});store.set('maths-bm',JSON.stringify(L));paintBm();};}
 paintBm();
 /* tool usage */
-document.querySelectorAll('[data-tool]').forEach(t=>{t.addEventListener('input',()=>addTo('maths-sim',t.dataset.tool),{once:true});t.addEventListener('change',()=>addTo('maths-sim',t.dataset.tool),{once:true});});
+document.querySelectorAll('[data-tool]').forEach(t=>{t.addEventListener('input',()=>addTo('maths-sim',t.dataset.tool),{once:true});t.addEventListener('change',()=>addTo('maths-sim',t.dataset.tool),{once:true});t.addEventListener('click',e=>{if(e.target.closest('button'))addTo('maths-sim',t.dataset.tool);},{once:true});});
 /* ---- plotting helper ---- */
 const fmt=v=>{if(Math.abs(v)<1e-9)v=0;let s=(Math.round(v*1000)/1000).toString();return s;};
 const sg=(v,first)=>first?fmt(v):(v<0?'\u2212 '+fmt(-v):'+ '+fmt(v));
@@ -74,9 +74,10 @@ function line(){const m=+$('ln-m').value,k=+$('ln-k').value;$('ln-mo').textConte
   plot($('ln-svg'),360,240,-4,10,-4,14,[{fn:x=>x*x-4*x+5,color:'var(--ac)'},{fn:x=>m*x+k,color:'var(--ac2)'}],{after:(X,Y)=>pts.map(p=>`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="5" fill="var(--fg)"/>`).join('')});
   const res=D>0?'two intersection points':D===0?'a tangent: one point of contact':'no intersection';
   $('ln-out').innerHTML=`<p>Setting \\(x^2-4x+5=${m===1?'':m===-1?'-':fmt(m)}x${k<0?'-':'+'}${fmt(Math.abs(k))}\\) and collecting terms gives \\(x^2${B<0?'-':'+'}${fmt(Math.abs(B))}x${Cc<0?'-':'+'}${fmt(Math.abs(Cc))}=0\\).</p><p>Discriminant \\(=${fmt(D)}\\): ${res}${pts.length?': '+pts.map(p=>'\\(('+fmt(p[0])+',\\ '+fmt(p[1])+')\\)').join(' and '):''}.</p>`;tex($('ln-out'));}
-['ex-a','ex-b','ex-c'].forEach(i=>$(i).addEventListener('input',explorer));
+if($('ex-a')){['ex-a','ex-b','ex-c'].forEach(i=>$(i).addEventListener('input',explorer));
 ['in-r1','in-r2'].forEach(i=>$(i).addEventListener('input',ineq));['in-a','in-op'].forEach(i=>$(i).addEventListener('change',ineq));
-['ln-m','ln-k'].forEach(i=>$(i).addEventListener('input',line));
+['ln-m','ln-k'].forEach(i=>$(i).addEventListener('input',line));}
+window.MP={tex,plot,fmt,sg};
 /* ---- practice ---- */
 const Q=window.QBANK[CODE]||[];let qs=J('maths-quiz',{})[CODE]||{answered:0,correct:0,total:Q.length};const done={};
 function paintScore(){$('mcq-score').textContent=qs.answered?`Chapter quiz so far: ${qs.correct} correct out of ${qs.answered} answered (${Q.length} questions in this chapter).`:`${Q.length} questions. Answer any of them to start your chapter quiz record.`;}
@@ -88,7 +89,7 @@ $('mcq').addEventListener('click',e=>{const b=e.target.closest('.qo');if(!b)retu
   const all=J('maths-quiz',{});const cur=all[CODE]||{answered:0,correct:0,total:Q.length};cur.total=Q.length;cur.answered=Math.min(Q.length,cur.answered+1);if(j===q.a)cur.correct=Math.min(cur.answered,cur.correct+1);all[CODE]=cur;store.set('maths-quiz',JSON.stringify(all));qs=cur;paintScore();});
 const SQ=(window.SQ||[]).filter(x=>x.ch===CODE);
 $('sqs').innerHTML=SQ.map(x=>`<article class="rw"><div class="row" style="margin:0"><span class="tag">${x.parts.reduce((s,p)=>s+p[1],0)} marks</span><span class="badge-orig">original</span><b>${esc(x.title)}</b></div><p>${esc(x.q)}</p>${x.parts.map((p,i)=>`<details><summary>(${'abcd'[i]}) ${esc(p[0])} <span class="tag">${p[1]} mark${p[1]===1?'':'s'}</span></summary><p style="margin:.5rem 0 0">${p[2]}</p></details>`).join('')}</article>`).join('');
-window.addEventListener('DOMContentLoaded',()=>{explorer();ineq();line();tex();});
+window.addEventListener('DOMContentLoaded',()=>{if($('ex-a')){explorer();ineq();line();}tex();});
 window.addEventListener('maths-synced',()=>{paintMap();paintNav();document.querySelectorAll('.readbtn').forEach(b=>{});});
 window.ASP_CHAPTER=true;
 })();

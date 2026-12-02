@@ -71,13 +71,77 @@
   "slug": "functions",
   "title": "Functions",
   "blurb": "Domain, range, composite and inverse functions, and graph transformations.",
-  "built": false,
+  "built": true,
   "los": [
    "1.2.1 Understand function, domain, range, one-one, inverse and composition",
    "1.2.2 Find ranges of simple and composite functions",
    "1.2.3 Test for one-one and find an inverse function",
    "1.2.4 Relate the graph of a function to the graph of its inverse",
    "1.2.5 Use transformations of y = f(x)"
+  ],
+  "page": "functions.html",
+  "secs": [
+   [
+    "terms",
+    "The language of functions (1.2.1)"
+   ],
+   [
+    "range",
+    "Finding the range (1.2.2)"
+   ],
+   [
+    "onetoone",
+    "One-one functions (1.2.3)"
+   ],
+   [
+    "inverse",
+    "Inverse functions (1.2.3)"
+   ],
+   [
+    "composite",
+    "Composite functions (1.2.1)"
+   ],
+   [
+    "graphs",
+    "Graph of an inverse (1.2.4)"
+   ],
+   [
+    "transform",
+    "Transformations (1.2.5)"
+   ],
+   [
+    "worked",
+    "Worked chain"
+   ],
+   [
+    "traps",
+    "Exam traps"
+   ],
+   [
+    "practice",
+    "Practice"
+   ],
+   [
+    "cheat",
+    "Cheat sheet"
+   ]
+  ],
+  "labs": [
+   "mystery",
+   "range",
+   "undo",
+   "compose",
+   "inverse",
+   "transform",
+   "match",
+   "name"
+  ],
+  "lomap": [
+   "terms",
+   "range",
+   "inverse",
+   "graphs",
+   "transform"
   ]
  },
  {

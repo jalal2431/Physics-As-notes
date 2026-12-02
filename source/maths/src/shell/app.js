@@ -87,8 +87,8 @@ function renderSyl(){
 
 
 
-const FSEC=[['q',/completed square|vertex/i,'sq'],['q',/discriminant|tangent|meets/i,'disc'],['q',/formula/i,'solve']];
-const DSEC=[['q',/completing|vertex|turning/i,'sq'],['q',/discriminant|repeated|tangent|root/i,'disc'],['q',/disguise|substitution|quadratic in/i,'disguise']];
+const FSEC=[['q',/completed square|vertex/i,'sq'],['q',/discriminant|tangent|meets/i,'disc'],['q',/formula/i,'solve'],['fn',/composite/i,'composite'],['fn',/inverse function|undoes/i,'inverse'],['fn',/graph of the inverse|self-inverse/i,'graphs'],['fn',/translation|stretch|point map/i,'transform']];
+const DSEC=[['q',/completing|vertex|turning/i,'sq'],['q',/discriminant|repeated|tangent|root/i,'disc'],['q',/disguise|substitution|quadratic in/i,'disguise'],['fn',/^(function|domain|range|one-one|many-one)/i,'terms'],['fn',/inverse/i,'inverse'],['fn',/composite/i,'composite'],['fn',/translation|reflection|stretch/i,'transform']];
 
 
 

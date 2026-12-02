@@ -1,0 +1,304 @@
+<section class="csec" id="intro">
+<h2>Before you start</h2>
+<p>This chapter is about <b>functions</b>: rules that turn an input into an output. You will describe them precisely (domain and range), combine them (composite functions), reverse them (inverse functions), and change their graphs (transformations). In Paper 1 these ideas usually arrive as one long question, often worth 8 to 11 marks, so it pays to learn them as a chain.</p>
+<div class="note"><b>What the syllabus asks for.</b> Five skills, which this site numbers 1.2.1 to 1.2.5: understand the terms function, domain, range, one-one function, inverse function and composition; find the range of a function in simple cases; test whether a function is one-one and find its inverse; know that the graph of an inverse is the reflection of the function's graph in \(y=x\); and use the transformations \(y=f(x)+a\), \(y=f(x+a)\), \(y=af(x)\) and \(y=f(ax)\), described in words as translations, reflections and stretches. The numbering is this site's own, and the wording is my paraphrase of the official syllabus. Scientific calculator only. Give answers to 3 significant figures unless exact values are asked for.</div>
+<p><b>You will need</b> completing the square from Chapter 1. Almost every range question starts there.</p>
+</section>
+
+<section class="csec" id="terms">
+<h2>1.2.1 The language of functions</h2>
+<p>A <b>function</b> is a rule that gives each allowed input exactly one output. The set of allowed inputs is the <b>domain</b>. The set of outputs that actually occur is the <b>range</b>.</p>
+<div class="tablewrap"><table><tr><th>Word or symbol</th><th>Meaning</th><th>Example</th></tr>
+<tr><td>\(f(x)=2x+3\)</td><td>The output for input \(x\)</td><td>\(f(4)=11\)</td></tr>
+<tr><td>\(f:x\mapsto2x+3\)</td><td>The same function, written as a mapping</td><td>"\(f\) maps \(x\) to \(2x+3\)"</td></tr>
+<tr><td>Domain</td><td>Allowed values of \(x\)</td><td>\(x\ge0\), or "all real \(x\)"</td></tr>
+<tr><td>Range</td><td>Values that \(f(x)\) takes. Write it using \(f(x)\) or \(y\), never \(x\).</td><td>\(f(x)\ge3\)</td></tr>
+<tr><td>One-one</td><td>Each output comes from exactly one input</td><td>\(f(x)=2x+3\)</td></tr>
+<tr><td>Many-one</td><td>Some output comes from two or more inputs</td><td>\(f(x)=x^2\) on all real \(x\)</td></tr></table></div>
+<p class="trap">The domain is part of the function. \(x^2\) on all real numbers and \(x^2\) for \(x\ge0\) are different functions, and only the second has an inverse.</p>
+<h3>Reading function notation</h3>
+<ul><li>\(f(3)\) means "put 3 into \(f\)".</li><li>\(ff(x)\) means \(f(f(x))\): apply \(f\) twice. Some books write it \(f^2(x)\). It does <b>not</b> mean \([f(x)]^2\).</li><li>\(f^{-1}\) means the inverse function. It does <b>not</b> mean \(\dfrac{1}{f}\).</li></ul>
+<div class="ex"><div class="exh">Example 1: evaluating</div>
+<p>\(f(x)=3x-4\). Find \(f(2)\), the value of \(x\) with \(f(x)=20\), and \(ff(x)\).</p>
+<p>\(f(2)=6-4=2\). Solve \(3x-4=20\): \(x=8\). And \(ff(x)=3(3x-4)-4=9x-16\).</p></div>
+<div class="ex"><div class="exh">Example 2: the notation traps</div>
+<p>\(f(x)=x^2+2\). Then \(f(1)=3\). Compare: \([f(1)]^2=9\), \(f(f(1))=f(3)=11\), and \(\dfrac{1}{f(1)}=\dfrac13\). Four different things.</p>
+<p>In general, \(f(x)=x^2-2\) gives \(ff(x)=(x^2-2)^2-2=x^4-4x^2+2\). The final \(-2\) is the one that students forget.</p></div>
+<div class="lab" data-tool="mystery"><h3>Game: the mystery machine</h3>
+<p class="sub">A hidden function is inside the machine. Type a number, press <b>Feed it</b>, and see what comes out. When you think you know the rule, pick it. Wrong guesses reset your streak, and fewer test numbers is a better score. A good detective tries 0, 1 and \(-1\) first.</p>
+<div class="row"><label>Input x <input id="mm-x" type="number" step="1" value="1" style="width:6rem"></label><button type="button" class="btn" id="mm-go">Feed it</button><button type="button" class="btn g" id="mm-new">New machine</button><span id="mm-streak" class="tag" role="status"></span></div>
+<div id="mm-hist"></div>
+<p class="sub" style="margin-bottom:.2rem">Which rule is it?</p><div id="mm-opts" class="row"></div>
+<div id="mm-out" class="outs" aria-live="polite"></div></div>
+</section>
+
+<section class="csec" id="range">
+<h2>1.2.2 Finding the range</h2>
+<p>To find a range, picture the graph and read off the \(y\)-values that occur <b>for the allowed \(x\)</b>. For a quadratic, complete the square first (Chapter 1): the vertex gives the least or greatest value.</p>
+<div class="ex"><div class="exh">Example 3: a quadratic on all real numbers</div>
+<p>\(f(x)=2x^2-12x+7\) for all real \(x\).</p>
+<p>\(f(x)=2(x-3)^2-11\). The bracket is at least 0, so \(f(x)\ge-11\), and \(-11\) is reached at \(x=3\).</p></div>
+<div class="ex"><div class="exh">Example 4: the end-point trap</div>
+<p>The same \(f\), but now only for \(0\le x\le5\).</p>
+<p>The vertex at \(x=3\) is inside the domain, so the least value is \(-11\). The greatest value is at one of the ends: \(f(0)=7\) and \(f(5)=-3\), so the greatest is 7. The range is \(-11\le f(x)\le7\).</p>
+<p class="trap">Do not just put the end values in. Substituting \(0\) and \(5\) would give \(-3\le f(x)\le7\), which misses the vertex.</p></div>
+<div class="ex"><div class="exh">Example 5: a negative \(x^2\) term</div>
+<p>\(g(x)=7-2(x-1)^2\) for \(x\ge1\). The bracket is at least 0, so \(g(x)\le7\). The value 7 occurs at \(x=1\), which is in the domain, so the range is \(g(x)\le7\).</p></div>
+<div class="ex"><div class="exh">Example 6: a reciprocal</div>
+<p>\(h(x)=\dfrac{1}{x-2}+3\).</p>
+<p>For \(x>2\), \(\dfrac{1}{x-2}\) is positive and never equal to 0, so \(h(x)>3\). If the domain is all \(x\ne2\) the fraction can be any non-zero number, so the range is all real \(h(x)\) except 3. The graph never reaches the line \(y=3\).</p></div>
+<div class="ex"><div class="exh">Example 7: a square root</div>
+<p>\(k(x)=\sqrt{2x-6}+1\) for \(x\ge3\). A square root is at least 0, so \(k(x)\ge1\), with 1 reached at \(x=3\).</p></div>
+<h3>Strict or not strict?</h3>
+<p>Use \(\le\) or \(\ge\) when the end value is actually reached (Examples 3 to 5, 7). Use \(&lt;\) or \(&gt;\) when it is approached but never reached (Example 6). The mark scheme usually checks which one you chose.</p>
+<h3>Range of a composite of two functions</h3>
+<div class="ex"><div class="exh">Example 8</div>
+<p>\(g(x)=3-x\) for \(0\le x\le5\), and \(f(x)=x^2\) for all real \(x\). Find the range of \(g\), and the range of \(fg\).</p>
+<p>\(g\) gives outputs from \(3-5=-2\) to \(3-0=3\), so the range of \(g\) is \(-2\le g(x)\le3\). For \(fg\) these values are squared. Squaring numbers from \(-2\) to 3 gives values from 0 (when the input is 0) to 9, so the range of \(fg\) is \(0\le fg(x)\le9\).</p>
+<p class="trap">The answer is not 4 to 9. The value 0 occurs because 0 lies between \(-2\) and 3.</p></div>
+<div class="lab" data-tool="range"><h3>Range finder: drag the ends of the domain</h3>
+<p class="sub">Pick a function and move the two ends of its domain. The bar on the right edge of the graph is the range. Watch what happens when the turning point is inside the domain, and when it is not.</p>
+<svg id="rf-svg" viewBox="0 0 360 300" role="img" aria-label="Graph of the chosen function over the chosen domain, with its range shown as a bar on the right"></svg>
+<div class="row"><label>Function <select id="rf-fn"></select></label></div>
+<div class="ctl"><label for="rf-l">Left end</label><input id="rf-l" type="range" min="-4" max="8" step="0.5" value="0"><output id="rf-lo"></output></div>
+<div class="ctl"><label for="rf-r">Right end</label><input id="rf-r" type="range" min="-4" max="8" step="0.5" value="5"><output id="rf-ro"></output></div>
+<div id="rf-out" class="outs" aria-live="polite"></div></div>
+<p>With trigonometric functions (covered in the Trigonometry chapter) the same method applies: sketch the standard graph over the given domain. For example \(3\cos2x-1\) on \(0\le x\le\tfrac\pi2\) has range \(-4\le f(x)\le2\), but on \(0\le x\le\tfrac\pi3\) the range is \(-\tfrac52\le f(x)\le2\), because \(2x\) only reaches \(\tfrac{2\pi}{3}\).</p>
+</section>
+
+<section class="csec" id="onetoone">
+<h2>1.2.3 One-one functions and inverses: the test</h2>
+<p>A function has an inverse only if it is <b>one-one</b>. To test, use the <b>horizontal line test</b>: if some horizontal line crosses the graph (within the domain) more than once, the function is many-one and has no inverse.</p>
+<div class="ex"><div class="exh">Example 9: many-one, then fixing it</div>
+<p>\(f(x)=x^2-4x+1\) for all real \(x\). Show that \(f\) has no inverse, and find the least \(k\) so that \(f\) is one-one for \(x\ge k\).</p>
+<p>\(f(1)=-2\) and \(f(3)=-2\). Two different inputs give the same output, so \(f\) is not one-one and has no inverse.</p>
+<p>\(f(x)=(x-2)^2-3\) is symmetrical about \(x=2\). If the domain includes numbers on both sides of 2, pairs like 1 and 3 collide. For \(x\ge2\) the graph only rises, so \(f\) is one-one. The least value is \(k=2\).</p></div>
+<p class="trap">To explain why there is no inverse, give a pair of inputs with the same output. Saying only "the graph is a parabola" does not answer the question.</p>
+<h3>Proving one-one by algebra</h3>
+<p>A function is one-one if \(f(a)=f(b)\) forces \(a=b\).</p>
+<div class="ex"><div class="exh">Example 10</div>
+<p>Show that \(f(x)=\dfrac{2x+1}{x-3}\) is one-one.</p>
+<p>Suppose \(\dfrac{2a+1}{a-3}=\dfrac{2b+1}{b-3}\). Cross-multiply: \((2a+1)(b-3)=(2b+1)(a-3)\). Expanding gives \(2ab-6a+b-3=2ab-6b+a-3\), so \(7b=7a\) and \(a=b\). Different inputs always give different outputs.</p></div>
+</section>
+
+<section class="csec" id="inverse">
+<h2>1.2.3 Finding an inverse function</h2>
+<p>The inverse \(f^{-1}\) undoes \(f\): \(f^{-1}(f(x))=x\) and \(f(f^{-1}(x))=x\). Two facts about it are tested very often:</p>
+<div class="note"><b>The swap.</b> The domain of \(f^{-1}\) is the <b>range</b> of \(f\). The range of \(f^{-1}\) is the <b>domain</b> of \(f\).</div>
+<h3>Four steps</h3>
+<ol><li>Write \(y=f(x)\).</li><li>Rearrange to make \(x\) the subject. If a square root appears, use the domain of \(f\) to choose \(+\) or \(-\).</li><li>Replace \(y\) by \(x\) and write the answer as \(f^{-1}(x)=\dots\)</li><li>State the domain of \(f^{-1}\), which is the range of \(f\).</li></ol>
+<div class="ex"><div class="exh">Example 11: linear</div>
+<p>\(f(x)=3x-4\). From \(y=3x-4\), \(x=\dfrac{y+4}{3}\). So \(f^{-1}(x)=\dfrac{x+4}{3}\).</p></div>
+<div class="ex"><div class="exh">Example 12: quadratic, positive root</div>
+<p>\(f(x)=3(x-2)^2+5\) for \(x\ge2\).</p>
+<p>\(y-5=3(x-2)^2\), so \((x-2)^2=\dfrac{y-5}{3}\). Since \(x\ge2\), \(x-2\) is positive, so \(x-2=+\sqrt{\dfrac{y-5}{3}}\). Hence \(f^{-1}(x)=2+\sqrt{\dfrac{x-5}{3}}\).</p>
+<p>The range of \(f\) is \(f(x)\ge5\), so the domain of \(f^{-1}\) is \(x\ge5\).</p></div>
+<div class="ex"><div class="exh">Example 13: quadratic, negative root</div>
+<p>\(f(x)=(x+1)^2-7\) for \(x\le-1\).</p>
+<p>\((x+1)^2=y+7\). Now \(x\le-1\), so \(x+1\) is negative: \(x+1=-\sqrt{y+7}\). Hence \(f^{-1}(x)=-1-\sqrt{x+7}\), with domain \(x\ge-7\) and range \(f^{-1}(x)\le-1\).</p>
+<p class="trap">The domain of \(f\) decides the sign of the root. Writing \(\pm\) in the final answer, or choosing the wrong sign, loses the marks.</p></div>
+<div class="ex"><div class="exh">Example 14: reciprocal</div>
+<p>\(f(x)=\dfrac{1}{x-2}+3\) for \(x>2\).</p>
+<p>\(y-3=\dfrac{1}{x-2}\), so \(x-2=\dfrac{1}{y-3}\). Hence \(f^{-1}(x)=2+\dfrac{1}{x-3}\). The range of \(f\) is \(f(x)>3\), so the domain of \(f^{-1}\) is \(x>3\).</p></div>
+<div class="ex"><div class="exh">Example 15: \(x\) on both sides</div>
+<p>\(f(x)=\dfrac{2x+1}{x-3}\) for \(x\ne3\).</p>
+<p>\(y(x-3)=2x+1\), so \(xy-3y=2x+1\). Collect the \(x\) terms: \(xy-2x=3y+1\), so \(x(y-2)=3y+1\) and \(x=\dfrac{3y+1}{y-2}\). Hence \(f^{-1}(x)=\dfrac{3x+1}{x-2}\) for \(x\ne2\). The range of \(f\) is every real number except 2.</p></div>
+<div class="ex"><div class="exh">Example 16: square root</div>
+<p>\(f(x)=\sqrt{2x-6}+1\) for \(x\ge3\).</p>
+<p>\(y-1=\sqrt{2x-6}\), so \((y-1)^2=2x-6\) and \(x=\tfrac12(y-1)^2+3\). Hence \(f^{-1}(x)=\tfrac12(x-1)^2+3\), with domain \(x\ge1\) (the range of \(f\)).</p></div>
+<div class="lab" data-tool="undo"><h3>Undo the steps</h3>
+<p class="sub">A function is a chain of steps. The inverse undoes the steps in the <b>opposite order</b>. Choose an input and watch the number go forward, then come back. Try the "square" and "reciprocal" chains to see where the domain matters.</p>
+<div class="row"><label>Chain <select id="us-mode"><option value="lin">Random linear chain</option><option value="sq">With a square (x ≥ 2)</option><option value="rec">With a reciprocal (x ≠ 2)</option></select></label><button type="button" class="btn g" id="us-new">New chain</button></div>
+<div class="ctl"><label for="us-v">Input x</label><input id="us-v" type="range" min="-6" max="8" step="1" value="3"><output id="us-vo"></output></div>
+<div id="us-flow"></div><div id="us-out" class="outs" aria-live="polite"></div></div>
+<h3>Finding unknown constants</h3>
+<div class="ex"><div class="exh">Example 17</div>
+<p>\(f(x)=ax+b\), with \(f(1)=5\) and \(f^{-1}(11)=3\). Find \(a\) and \(b\).</p>
+<p>\(f^{-1}(11)=3\) means \(f(3)=11\). So \(a+b=5\) and \(3a+b=11\). Subtracting, \(2a=6\), \(a=3\), and \(b=2\).</p></div>
+<div class="ex"><div class="exh">Example 18: a function that is its own inverse</div>
+<p>\(f(x)=\dfrac{3x+5}{x+p}\) satisfies \(f^{-1}=f\). Find \(p\).</p>
+<p>Find the inverse in terms of \(p\): \(y(x+p)=3x+5\), so \(x(y-3)=5-py\) and \(f^{-1}(x)=\dfrac{5-px}{x-3}\). For this to equal \(\dfrac{3x+5}{x+p}\) we need the denominators and numerators to match: \(x+p\) matches \(x-3\) when \(p=-3\), and then \(\dfrac{5+3x}{x-3}\) matches the numerator \(3x+5\). So \(p=-3\).</p></div>
+<h3>Extension: an inverse of a trig function (restricted domain)</h3>
+<p>Section 1.5 of the syllabus treats \(\sin^{-1}\) as the inverse of \(\sin\) on a restricted domain. The same four steps work.</p>
+<div class="ex"><div class="exh">Example 19</div>
+<p>\(f(x)=4\sin x+1\) for \(-\tfrac\pi2\le x\le\tfrac\pi2\). On this domain \(\sin x\) takes every value from \(-1\) to 1, so the range is \(-3\le f(x)\le5\). Then \(\sin x=\dfrac{y-1}{4}\), so \(f^{-1}(x)=\sin^{-1}\!\left(\dfrac{x-1}{4}\right)\) with domain \(-3\le x\le5\).</p></div>
+</section>
+
+<section class="csec" id="composite">
+<h2>1.2.1 Composite functions</h2>
+<p>\(gf(x)\) means \(g(f(x))\): apply \(f\) <b>first</b>, then \(g\). Read it from the right. The order matters: \(fg\) and \(gf\) are usually different.</p>
+<p>For \(gf\) to exist, every output of \(f\) must be an allowed input of \(g\). In other words, <b>the range of \(f\) must lie inside the domain of \(g\)</b>.</p>
+<div class="ex"><div class="exh">Example 20: both orders</div>
+<p>\(f(x)=2x+3\) and \(g(x)=x^2-1\), both for all real \(x\).</p>
+<p>\(fg(x)=2(x^2-1)+3=2x^2+1\). \(gf(x)=(2x+3)^2-1=4x^2+12x+8\).</p>
+<p>Solve \(fg(x)=19\): \(2x^2=18\), so \(x=\pm3\). Solve \(gf(x)=15\): \(4x^2+12x-7=0\), so \((2x-1)(2x+7)=0\) and \(x=\tfrac12\) or \(-\tfrac72\).</p></div>
+<div class="ex"><div class="exh">Example 21: the domain matters</div>
+<p>\(f(x)=\sqrt{x-1}\) for \(x\ge1\), and \(g(x)=x^2+2\) for all real \(x\).</p>
+<p>\(g\) first, then \(f\): \(fg(x)=\sqrt{x^2+2-1}=\sqrt{x^2+1}\). It exists for every real \(x\), because \(g(x)\ge2\) is inside \(x\ge1\).</p>
+<p>\(f\) first, then \(g\): \(gf(x)=(\sqrt{x-1})^2+2=x+1\), but only for \(x\ge1\) (the domain of \(f\)). The range of \(gf\) is \(\ge2\), not all real numbers, even though the expression \(x+1\) looks unrestricted.</p></div>
+<div class="ex"><div class="exh">Example 22: choosing a domain so that \(fg\) exists</div>
+<p>\(f(x)=\sqrt{x-4}\) for \(x\ge4\), and \(g(x)=(x-1)^2+1\) for \(x\ge a\). Find the least \(a\) for which \(fg\) exists.</p>
+<p>We need \(g(x)\ge4\) for every \(x\ge a\). \((x-1)^2+1\ge4\) gives \((x-1)^2\ge3\), so \(x\ge1+\sqrt3\) (for the right-hand branch). The least value is \(a=1+\sqrt3\approx2.73\). Then \(fg(x)=\sqrt{(x-1)^2-3}\) and its range is \(\ge0\).</p></div>
+<div class="ex"><div class="exh">Example 23: the range of a composite</div>
+<p>\(f(x)=x^2-4x+5\) for all real \(x\), and \(g(x)=\dfrac1x\) for \(x>0\). \(f(x)=(x-2)^2+1\ge1\), so the range of \(f\) is inside the domain of \(g\) and \(gf\) exists: \(gf(x)=\dfrac{1}{x^2-4x+5}\). Since \(f(x)\) takes every value from 1 upwards, \(gf(x)\) takes values greater than 0 up to 1. The range is \(0&lt;gf(x)\le1\).</p></div>
+<div class="ex"><div class="exh">Example 24: a restriction that appears in the answer</div>
+<p>\(f(x)=\dfrac{1}{x-2}\) for \(x\ne2\), and \(g(x)=3x+1\) for all real \(x\).</p>
+<p>\(fg(x)=\dfrac{1}{(3x+1)-2}=\dfrac{1}{3x-1}\), for \(x\ne\tfrac13\). \(gf(x)=\dfrac{3}{x-2}+1=\dfrac{x+1}{x-2}\), for \(x\ne2\). The range of \(gf\) is every real number except 1, because \(\dfrac{3}{x-2}\) is never 0.</p></div>
+<div class="ex"><div class="exh">Example 25: finding an unknown constant, then solving</div>
+<p>\(f(x)=3x+a\) and \(g(x)=x^2+2\). Given \(fg(x)=3x^2+11\), find \(a\).</p>
+<p>\(fg(x)=3(x^2+2)+a=3x^2+6+a\). So \(6+a=11\) and \(a=5\). Then \(gf(x)=(3x+5)^2+2=9x^2+30x+27\). Solving \(gf(x)=27\) gives \(9x^2+30x=0\), \(3x(3x+10)=0\), so \(x=0\) or \(-\tfrac{10}3\).</p></div>
+<div class="ex"><div class="exh">Example 26: a quartic that is really a quadratic</div>
+<p>\(f(x)=x^2-3\) and \(g(x)=x^2+1\). Then \(fg(x)=(x^2+1)^2-3=x^4+2x^2-2\). Solve \(fg(x)=6\): \(x^4+2x^2-8=0\), so \((x^2-2)(x^2+4)=0\). \(x^2=-4\) has no real solution, so \(x=\pm\sqrt2\).</p></div>
+<div class="lab" data-tool="compose"><h3>Composite function machine</h3>
+<p class="sub">Choose \(f\), \(g\) and an input \(x\). The tool follows the number through both orders and tells you when a step is undefined.</p>
+<div class="row"><label>f <select id="cp-f"></select></label><label>g <select id="cp-g"></select></label></div>
+<div class="ctl"><label for="cp-x">x</label><input id="cp-x" type="range" min="-6" max="6" step="0.5" value="2"><output id="cp-xo"></output></div>
+<div id="cp-out" class="outs" aria-live="polite"></div></div>
+</section>
+
+<section class="csec" id="graphs">
+<h2>1.2.4 Graphs of a function and its inverse</h2>
+<p>If \((a,b)\) is on the graph of \(y=f(x)\), then \((b,a)\) is on the graph of \(y=f^{-1}(x)\), because the inverse swaps input and output. So the two graphs are mirror images in the line \(y=x\). This also explains the swap in domain and range.</p>
+<h3>To sketch \(y=f^{-1}(x)\)</h3>
+<ol><li>Draw the line \(y=x\) (dashed) with equal scales on both axes.</li><li>Mark key points of \(f\): end points, intercepts, the vertex.</li><li>Swap each pair of coordinates, \((a,b)\to(b,a)\).</li><li>Swap any asymptotes: \(y=c\) becomes \(x=c\).</li><li>Join the points with a smooth curve and mark the end points.</li></ol>
+<p class="trap">Always draw \(y=x\). Many sketches lose a mark because the line is missing or the curves are not true mirror images.</p>
+<h3>Where \(f\) and \(f^{-1}\) meet</h3>
+<p>If \(f\) is <b>increasing</b>, the graphs of \(f\) and \(f^{-1}\) can only cross on the line \(y=x\). So to solve \(f(x)=f^{-1}(x)\) you can solve the simpler equation \(f(x)=x\). Always check the answers against the domain.</p>
+<div class="ex"><div class="exh">Example 27</div>
+<p>\(f(x)=(x-2)^2+2\) for \(x\ge2\). Solve \(f(x)=x\): \(x^2-4x+4+2=x\), so \(x^2-5x+6=0\) and \(x=2\) or 3. Both are in the domain, so the graphs of \(f\) and \(f^{-1}\) meet at \((2,2)\) and \((3,3)\).</p></div>
+<div class="ex"><div class="exh">Example 28: rejecting a root</div>
+<p>\(f(x)=x^2-4x+1\) for \(x\ge2\). Its inverse is \(f^{-1}(x)=2+\sqrt{x+3}\), with domain \(x\ge-3\). To solve \(f(x)=f^{-1}(x)\) solve \(f(x)=x\): \(x^2-5x+1=0\), so \(x=\dfrac{5\pm\sqrt{21}}{2}\). The smaller root is about 0.21, which is below 2, so it is not in the domain. The answer is \(x=\dfrac{5+\sqrt{21}}{2}\approx4.79\).</p></div>
+<div class="note"><b>Beyond Paper 1.</b> If \(f\) is decreasing, \(f\) and \(f^{-1}\) can also meet away from \(y=x\), so \(f(x)=x\) does not give all the intersections. Paper 1 questions normally use increasing functions.</div>
+<div class="lab" data-tool="inverse"><h3>Inverse grapher</h3>
+<p class="sub">Choose a function and a domain. The tool tests whether the function is one-one on that domain. If it is, it draws the inverse as the reflection in \(y=x\). If it is not, it shows you a horizontal line that crosses twice.</p>
+<svg id="iv-svg" viewBox="0 0 300 300" role="img" aria-label="Graph of the chosen function, its inverse if it exists, and the line y equals x"></svg>
+<div class="row"><label>Function <select id="iv-fn"></select></label></div>
+<div class="ctl"><label id="iv-kl" for="iv-k">Domain starts at</label><input id="iv-k" type="range" min="-3" max="5" step="0.5" value="2"><output id="iv-ko"></output></div>
+<div class="ctl"><label for="iv-t">Test point</label><input id="iv-t" type="range" min="0" max="10" step="0.25" value="3"><output id="iv-to"></output></div>
+<div id="iv-out" class="outs" aria-live="polite"></div></div>
+</section>
+
+<section class="csec" id="transform">
+<h2>1.2.5 Transformations of graphs</h2>
+<p>Start with the graph of \(y=f(x)\). Changing the equation moves or stretches every point of the graph in a predictable way.</p>
+<div class="tablewrap"><table><tr><th>New equation</th><th>Transformation of \(y=f(x)\)</th><th>Point \((p,q)\) goes to</th></tr>
+<tr><td>\(y=f(x)+a\)</td><td>translation \(\dbinom{0}{a}\)</td><td>\((p,\ q+a)\)</td></tr>
+<tr><td>\(y=f(x+a)\)</td><td>translation \(\dbinom{-a}{0}\)</td><td>\((p-a,\ q)\)</td></tr>
+<tr><td>\(y=af(x)\)</td><td>stretch parallel to the \(y\)-axis, scale factor \(a\)</td><td>\((p,\ aq)\)</td></tr>
+<tr><td>\(y=f(ax)\)</td><td>stretch parallel to the \(x\)-axis, scale factor \(\tfrac1a\)</td><td>\((\tfrac pa,\ q)\)</td></tr>
+<tr><td>\(y=-f(x)\)</td><td>reflection in the \(x\)-axis</td><td>\((p,\ -q)\)</td></tr>
+<tr><td>\(y=f(-x)\)</td><td>reflection in the \(y\)-axis</td><td>\((-p,\ q)\)</td></tr></table></div>
+<div class="note"><b>Inside or outside?</b> A change <b>outside</b> the bracket acts on \(y\) as you would expect. A change <b>inside</b> the bracket acts on \(x\) in the opposite way: \(f(x+3)\) moves the graph left, and \(f(2x)\) squashes it. The reflections \(-f(x)\) and \(f(-x)\) are the cases \(a=-1\) of the stretches.</div>
+<h3>Worked examples with one curve</h3>
+<p>Let \(f(x)=x^2-4x+1=(x-2)^2-3\). Its vertex is \((2,-3)\).</p>
+<div class="tablewrap"><table><tr><th>Curve</th><th>Equation, expanded</th><th>Vertex</th><th>Description</th></tr>
+<tr><td>\(y=f(x)+3\)</td><td>\(x^2-4x+4\)</td><td>\((2,0)\)</td><td>translation \(\dbinom03\)</td></tr>
+<tr><td>\(y=f(x+3)\)</td><td>\(x^2+2x-2\)</td><td>\((-1,-3)\)</td><td>translation \(\dbinom{-3}0\)</td></tr>
+<tr><td>\(y=-f(x)\)</td><td>\(-x^2+4x-1\)</td><td>\((2,3)\)</td><td>reflection in the \(x\)-axis</td></tr>
+<tr><td>\(y=f(-x)\)</td><td>\(x^2+4x+1\)</td><td>\((-2,-3)\)</td><td>reflection in the \(y\)-axis</td></tr>
+<tr><td>\(y=3f(x)\)</td><td>\(3x^2-12x+3\)</td><td>\((2,-9)\)</td><td>stretch parallel to \(y\), scale factor 3</td></tr>
+<tr><td>\(y=f(2x)\)</td><td>\(4x^2-8x+1\)</td><td>\((1,-3)\)</td><td>stretch parallel to \(x\), scale factor \(\tfrac12\)</td></tr></table></div>
+<h3>Two transformations together: order matters</h3>
+<div class="ex"><div class="exh">Example 29: outside the bracket</div>
+<p>\(y=2f(x)+3\) stretches first (scale factor 2 parallel to the \(y\)-axis), then translates up 3. The vertex goes \((2,-3)\to(2,-6)\to(2,-3)\). But \(y=2(f(x)+3)\) translates first, then stretches: \((2,-3)\to(2,0)\to(2,0)\). Different curves.</p>
+<p>Expanding confirms it: \(2f(x)+3=2x^2-8x+5\) has vertex \((2,-3)\), while \(2(f(x)+3)=2x^2-8x+8\) has vertex \((2,0)\).</p></div>
+<div class="ex"><div class="exh">Example 30: inside the bracket</div>
+<p>\(y=f(2x+1)=4x^2-4x-2\) has its vertex at \((\tfrac12,-3)\). Since \(2x+1=2(x+\tfrac12)\), the transformations are a stretch parallel to the \(x\)-axis with scale factor \(\tfrac12\), then a translation of \(\dbinom{-1/2}{0}\).</p>
+<p class="trap">Translating by \(-1\) after the stretch would give \(f(2(x+1))=f(2x+2)\), which is a different curve. Factorise the inside of the bracket as \(2(x+\tfrac12)\) before reading off the translation.</p></div>
+<div class="note"><b>General rule.</b> For \(y=a\,f(bx+c)+d\), the point \((p,q)\) on \(y=f(x)\) goes to \(\left(\dfrac{p-c}{b},\ aq+d\right)\). In words: stretch (and reflect, if \(a\) or \(b\) is negative) first, then translate by \(\dbinom{-c/b}{d}\). The tool below checks this on every curve you build.</div>
+<h3>Describing a transformation in words</h3>
+<p>Name the type, then give the details every time: a <b>translation</b> needs a vector, a <b>reflection</b> needs a line, a <b>stretch</b> needs a direction (parallel to which axis) and a scale factor. Always describe how \(f\) becomes \(g\), not the other way round. If asked for an equation, write "\(y=\)".</p>
+<div class="ex"><div class="exh">Example 31: translation</div>
+<p>Describe the transformation that maps \(y=x^2+2x\) onto \(y=x^2-6x+5\).</p>
+<p>\(x^2+2x=(x+1)^2-1\), vertex \((-1,-1)\). \(x^2-6x+5=(x-3)^2-4\), vertex \((3,-4)\). The translation is \(\dbinom{4}{-3}\).</p></div>
+<div class="ex"><div class="exh">Example 32: stretch and reflection</div>
+<p>\(h(x)=x^3-3x\). The curve \(y=-2h(x)\) is a stretch parallel to the \(y\)-axis with scale factor 2 and a reflection in the \(x\)-axis. The curve \(y=h(\tfrac x3)\) is a stretch parallel to the \(x\)-axis with scale factor 3.</p>
+<p>\(y=3f(-x)\) in the table above, for the curve \(f(x)=x^2-4x+1\), is the reflection in the \(y\)-axis combined with a stretch parallel to the \(y\)-axis with scale factor 3. Its equation is \(y=3x^2+12x+3\). Two transformations need two descriptions.</p></div>
+<div class="ex"><div class="exh">Example 33: from a reciprocal graph</div>
+<p>The curve \(y=\dfrac1x\) is transformed onto \(y=\dfrac{2}{x-1}+3\). The stretch is parallel to the \(y\)-axis with scale factor 2. The translation is \(\dbinom13\). The curve crosses the \(y\)-axis at \((0,1)\), because \(\dfrac{2}{-1}+3=1\), and the \(x\)-axis at \((\tfrac13,0)\). The asymptotes are \(x=1\) and \(y=3\).</p></div>
+<div class="lab" data-tool="transform"><h3>Transformation explorer</h3>
+<p class="sub">Choose a base curve (the faint dashed one) and set the numbers in \(y=a\,f(bx+c)+d\). The tool draws the new curve, follows a key point of the original, and describes the transformation in the words an exam expects.</p>
+<svg id="tf-svg" viewBox="0 0 360 300" role="img" aria-label="The original curve and the transformed curve"></svg>
+<div class="row"><label>Base curve \(f\) <select id="tf-fn"></select></label></div>
+<div class="ctl"><label for="tf-a">a</label><input id="tf-a" type="range" min="-3" max="3" step="0.5" value="1"><output id="tf-ao"></output></div>
+<div class="ctl"><label for="tf-b">b</label><input id="tf-b" type="range" min="-3" max="3" step="0.5" value="1"><output id="tf-bo"></output></div>
+<div class="ctl"><label for="tf-c">c</label><input id="tf-c" type="range" min="-4" max="4" step="1" value="0"><output id="tf-co"></output></div>
+<div class="ctl"><label for="tf-d">d</label><input id="tf-d" type="range" min="-4" max="4" step="1" value="0"><output id="tf-do"></output></div>
+<div id="tf-out" class="outs" aria-live="polite"></div></div>
+<div class="lab" data-tool="match"><h3>Challenge: match the curve</h3>
+<p class="sub">The thick target curve is a transformation of the grey dashed one. Move the sliders for \(y=a\,f(bx+c)+d\) until your curve lies on top of it, then press <b>Check</b>. Pick a level, and try for a streak.</p>
+<div class="row"><label>Level <select id="mt-lvl"><option value="1">1: move up or down</option><option value="2">2: move left or right</option><option value="3">3: stretch or reflect</option><option value="4">4: a mix of everything</option></select></label><button type="button" class="btn g" id="mt-new">New target</button><span id="mt-streak" class="tag" role="status"></span></div>
+<p class="sub" id="mt-base"></p>
+<svg id="mt-svg" viewBox="0 0 360 300" role="img" aria-label="The grey base curve, the target curve and your curve"></svg>
+<div class="ctl"><label for="mt-a">a</label><input id="mt-a" type="range" min="-3" max="3" step="0.5" value="1"><output id="mt-ao"></output></div>
+<div class="ctl"><label for="mt-b">b</label><input id="mt-b" type="range" min="-3" max="3" step="0.5" value="1"><output id="mt-bo"></output></div>
+<div class="ctl"><label for="mt-c">c</label><input id="mt-c" type="range" min="-4" max="4" step="1" value="0"><output id="mt-co"></output></div>
+<div class="ctl"><label for="mt-d">d</label><input id="mt-d" type="range" min="-4" max="4" step="1" value="0"><output id="mt-do"></output></div>
+<div class="row"><button type="button" class="btn" id="mt-check">Check</button><button type="button" class="btn g" id="mt-hint">Hint</button></div>
+<div id="mt-out" class="outs" aria-live="polite"></div></div>
+<div class="lab" data-tool="name"><h3>Quiz: name that transformation</h3>
+<p class="sub">Look at the two curves and choose the correct description. These are the exact wording and detail that earn marks in an exam: a type, plus a vector, a line, or a direction and a scale factor.</p>
+<label style="font-size:.9rem"><input type="checkbox" id="nm-eq" checked> Show the equation of the bold curve</label>
+<svg id="nm-svg" viewBox="0 0 360 300" role="img" aria-label="A grey dashed curve and a bold transformed curve"></svg>
+<div id="nm-q"></div><div id="nm-opts" class="optlist"></div><div id="nm-fb" class="outs" aria-live="polite"></div><p id="nm-score" class="tag" role="status"></p></div>
+</section>
+
+<section class="csec" id="worked">
+<h2>Worked example: a full exam-style chain</h2>
+<p>Exam questions often run through several of these ideas on one function. This one follows \(f(x)=x^2-6x+11\) all the way, with \(g(x)=x+3\) for \(x\ge0\).</p>
+<div class="ex"><div class="exh">Step by step</div>
+<p><b>(a) Completed square.</b> \(f(x)=(x-3)^2+2\). For all real \(x\) the range is \(f(x)\ge2\).</p>
+<p><b>(b) One-one.</b> The vertex is at \(x=3\). With domain \(x\ge3\) the function is one-one, so the least value of \(k\) is 3.</p>
+<p><b>(c) Inverse.</b> \(y=(x-3)^2+2\), so \(x-3=+\sqrt{y-2}\) (positive because \(x\ge3\)). \(f^{-1}(x)=3+\sqrt{x-2}\), with domain \(x\ge2\).</p>
+<p><b>(d) Composite.</b> The range of \(g\) is \(g(x)\ge3\), which is inside the domain of \(f\) (\(x\ge3\)), so \(fg\) exists. \(fg(x)=f(x+3)=x^2+2\). Solve \(fg(x)=27\): \(x^2=25\), so \(x=\pm5\). The domain of \(g\) is \(x\ge0\), so \(x=5\) and \(x=-5\) is rejected.</p>
+<p><b>(e) Where \(f\) meets \(f^{-1}\).</b> \(f\) is increasing, so solve \(f(x)=x\): \(x^2-7x+11=0\), so \(x=\dfrac{7\pm\sqrt5}{2}\). The smaller root, about 2.38, is below 3 and is rejected. The graphs meet at \(x=\dfrac{7+\sqrt5}{2}\approx4.62\).</p></div>
+<p>For longer exam-style questions with marks, open the <a href="#practice">structured questions</a> below. Each has a marked solution that you can compare with your own working.</p>
+</section>
+
+<section class="csec" id="traps">
+<h2>Exam traps</h2>
+<ul class="traps">
+<li><b>Range written in \(x\).</b> A range is a set of \(y\)-values. Write \(f(x)\ge2\) or \(y\ge2\), never \(x\ge2\).</li>
+<li><b>Domain and range mixed up.</b> The domain of \(f^{-1}\) is the <b>range</b> of \(f\). It is not the domain of \(f\).</li>
+<li><b>The wrong root.</b> When you invert a restricted quadratic, use the domain to choose \(+\) or \(-\). Do not leave a \(\pm\).</li>
+<li><b>End-point errors.</b> Check the vertex before using the end points of the domain. Use \(\le\) only when the value is actually reached.</li>
+<li><b>\(f^{-1}\) is not \(\frac1f\).</b> And \(f^2\) means \(ff\), not \([f(x)]^2\).</li>
+<li><b>Order of composites.</b> \(gf\) means \(f\) first. In \(fg(x)\) you substitute \(g(x)\) into \(f\).</li>
+<li><b>Forgetting to reject.</b> After solving a composite equation, check each answer against the domain.</li>
+<li><b>Half a transformation.</b> A translation needs a vector, a reflection needs a line, and a stretch needs a direction and a scale factor. Do not write "shift".</li>
+<li><b>Inside the bracket.</b> \(f(x+3)\) moves left, and \(f(2x)\) has scale factor \(\tfrac12\).</li>
+<li><b>Sketching an inverse.</b> Draw \(y=x\), equal scales, and mark the end points. Do not just flip the picture by eye.</li>
+<li><b>Describing the wrong way round.</b> Say how \(f\) becomes \(g\), and give one clear answer.</li>
+</ul>
+</section>
+
+<section class="csec" id="practice">
+<h2>Practice</h2>
+<h3>Quick checks (multiple choice)</h3>
+<p class="sub">Choose an answer to see whether it is right. Your answers are counted for this chapter on the hub.</p>
+<div id="mcq"></div>
+<div id="mcq-score" class="note" role="status"></div>
+<h3>Structured questions</h3>
+<p class="sub">Original questions in the style of Paper 1. Write your own working first, then open each part. The M, A and B labels are this site's own convention, not an official mark scheme.</p>
+<div id="sqs"></div>
+</section>
+
+<section class="csec" id="cheat">
+<h2>Cheat sheet</h2>
+<div class="cheat">
+<ul>
+<li>Function: one output for each input. Domain = allowed inputs. Range = outputs, written with \(f(x)\) or \(y\).</li>
+<li>One-one: each output has one input. Horizontal line test. Many-one functions have no inverse.</li>
+<li>Range of a quadratic: complete the square, then check whether the vertex is inside the domain.</li>
+<li>Inverse: \(y=f(x)\), make \(x\) the subject (the domain picks \(\pm\)), swap, write \(f^{-1}(x)\). Domain of \(f^{-1}\) = range of \(f\). Range of \(f^{-1}\) = domain of \(f\).</li>
+<li>Graph of \(f^{-1}\): reflection of \(f\) in \(y=x\). \((a,b)\to(b,a)\).</li>
+<li>\(f(x)=f^{-1}(x)\) for increasing \(f\): solve \(f(x)=x\) and check the domain.</li>
+<li>\(gf(x)=g(f(x))\): \(f\) first. Needs range of \(f\) inside domain of \(g\). \(ff\) is not \([f(x)]^2\).</li>
+<li>Translations: \(f(x)+a\to\dbinom0a\); \(f(x+a)\to\dbinom{-a}0\).</li>
+<li>Stretches: \(af(x)\) is parallel to \(y\), sf \(a\); \(f(ax)\) is parallel to \(x\), sf \(\tfrac1a\).</li>
+<li>Reflections: \(-f(x)\) in the \(x\)-axis; \(f(-x)\) in the \(y\)-axis.</li>
+<li>\(y=a\,f(bx+c)+d\): \((p,q)\to\left(\dfrac{p-c}b,\ aq+d\right)\).</li>
+<li>Presentation: ranges in \(f(x)\), \(\ge\) only if reached, one clear answer, "\(y=\)" for equations.</li>
+</ul></div>
+<div class="row"><span id="bmslot"></span></div>
+</section>

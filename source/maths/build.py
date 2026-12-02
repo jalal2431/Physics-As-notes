@@ -22,12 +22,14 @@ full+=head[:k]+'</head><body>'+head[k:]+body.replace('/*DATA*/',data).replace('/
 open(out+'/index.html','w',encoding='utf-8').write(full)
 # chapter pages
 chdata='window.CHAPTER=%s;window.QBANK=%s;window.SQ=%s;'
-slugs={'q':'quadratics'}
 for c in ch:
     if not c['built']:continue
     tpl=rd('src/shell/chapter.tpl.html')
-    body=rd('src/chapters/%s.body.html'%slugs[c['code']])
+    body=rd('src/chapters/%s.body.html'%c['slug'])
     page=tpl.replace('/*TITLE*/',c['title']).replace('/*N*/',str(c['n'])).replace('/*BLURB*/',c['blurb']).replace('/*BODY*/',body)
+    tl=sorted(glob.glob(b+'src/shell/tools_%s*.js'%c['code']))
+    for f in tl:shutil.copy(f,out+'/'+os.path.basename(f))
+    page=page.replace('/*TOOLS*/',''.join('<script defer src="%s"></script>'%os.path.basename(f) for f in tl))
     page=page.replace('/*DATA*/',chdata%(json.dumps(c,ensure_ascii=False),json.dumps(qb,ensure_ascii=False),json.dumps(sq,ensure_ascii=False)))
     open(out+'/'+c['page'],'w',encoding='utf-8').write(page)
 shutil.copy(b+'src/shell/chapter.js',out+'/chapter.js')

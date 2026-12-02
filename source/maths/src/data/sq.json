@@ -59,5 +59,130 @@
 "Let \\(u=x^2\\): \\(u^2-10u+9=0\\) <b>(M1)</b> so \\(u=1\\) or \\(9\\) <b>(A1)</b>. Then \\(x=\\pm1\\) or \\(\\pm3\\) <b>(A1)</b>. Do not stop at \\(u\\): each value gives two values of \\(x\\)."
 ]
 ]
+},
+{
+"ch": "fn",
+"title": "Range, inverse and composite in one chain",
+"q": "The function \\(f\\) is given by \\(f(x)=x^2-6x+11\\) for \\(x\\ge k\\), where \\(k\\) is a constant. The function \\(g\\) is given by \\(g(x)=x+3\\) for \\(x\\ge0\\).",
+"parts": [
+[
+"Express \\(x^2-6x+11\\) in the form \\((x-a)^2+b\\), and state the range of \\(f\\) when its domain is all real numbers.",
+3,
+"\\(x^2-6x+11=(x-3)^2+2\\) <b>(M1 A1)</b>. The range is \\(f(x)\\ge2\\) <b>(B1)</b>."
+],
+[
+"State the least value of \\(k\\) for which \\(f\\) has an inverse.",
+1,
+"\\(k=3\\) <b>(B1)</b>. The vertex is at \\(x=3\\), and the graph is increasing from there."
+],
+[
+"For this value of \\(k\\), find \\(f^{-1}(x)\\) and state its domain.",
+4,
+"\\(y=(x-3)^2+2\\), so \\((x-3)^2=y-2\\) <b>(M1)</b>. Since \\(x\\ge3\\), \\(x-3=+\\sqrt{y-2}\\) <b>(A1)</b>. So \\(f^{-1}(x)=3+\\sqrt{x-2}\\) <b>(A1)</b>. The domain is \\(x\\ge2\\) <b>(B1)</b>, the range of \\(f\\)."
+],
+[
+"Show that \\(fg(x)=x^2+2\\), and solve \\(fg(x)=27\\).",
+4,
+"\\(fg(x)=f(x+3)=(x+3-3)^2+2=x^2+2\\) <b>(M1 A1)</b>. Then \\(x^2=25\\) gives \\(x=\\pm5\\) <b>(M1)</b>. The domain of \\(g\\) is \\(x\\ge0\\), so \\(x=5\\) only <b>(A1)</b>. The root \\(-5\\) must be rejected. (The range of \\(g\\) is \\(\\ge3\\), inside the domain of \\(f\\), so \\(fg\\) exists.)"
+]
+]
+},
+{
+"ch": "fn",
+"title": "Describing transformations",
+"q": "The curve \\(C\\) has equation \\(y=f(x)\\), where \\(f(x)=x^2-4x+1\\). The vertex of \\(C\\) is \\((2,-3)\\).",
+"parts": [
+[
+"Write down the coordinates of the vertex of the curve \\(y=2f(x)+3\\).",
+2,
+"The \\(x\\)-coordinate stays 2 <b>(B1)</b>. The \\(y\\)-coordinate is \\(2(-3)+3=-3\\) <b>(B1)</b>. The vertex is \\((2,-3)\\). Check by expanding: \\(2f(x)+3=2x^2-8x+5\\), which is \\(2(x-2)^2-3\\)."
+],
+[
+"Describe fully the transformation that maps \\(C\\) onto the curve \\(y=f(2x)\\), and state the vertex of the image.",
+3,
+"A stretch <b>(B1)</b> parallel to the \\(x\\)-axis <b>(B1)</b> with scale factor \\(\\tfrac12\\) <b>(B1 for all three together with the vertex)</b>. The vertex becomes \\((1,-3)\\). Check: \\(f(2x)=4x^2-8x+1=4(x-1)^2-3\\)."
+],
+[
+"The curve \\(y=x^2+2x\\) is mapped onto \\(y=x^2-6x+5\\) by a single translation. Find the translation vector.",
+3,
+"\\(x^2+2x=(x+1)^2-1\\) with vertex \\((-1,-1)\\) <b>(M1)</b>. \\(x^2-6x+5=(x-3)^2-4\\) with vertex \\((3,-4)\\) <b>(M1)</b>. The translation is \\(\\dbinom{4}{-3}\\) <b>(A1)</b>."
+]
+]
+},
+{
+"ch": "fn",
+"title": "Composite functions with a constant",
+"q": "The functions \\(f\\) and \\(g\\) are defined for all real \\(x\\) by \\(f(x)=3x+a\\) and \\(g(x)=x^2+2\\), where \\(a\\) is a constant.",
+"parts": [
+[
+"Given that \\(fg(x)=3x^2+11\\), find the value of \\(a\\).",
+2,
+"\\(fg(x)=3(x^2+2)+a=3x^2+6+a\\) <b>(M1)</b>. Comparing with \\(3x^2+11\\): \\(6+a=11\\), so \\(a=5\\) <b>(A1)</b>."
+],
+[
+"Using this value of \\(a\\), show that \\(gf(x)=9x^2+30x+27\\).",
+2,
+"\\(gf(x)=(3x+5)^2+2\\) <b>(M1)</b> \\(=9x^2+30x+25+2=9x^2+30x+27\\) <b>(A1)</b>."
+],
+[
+"Solve \\(gf(x)=27\\).",
+3,
+"\\(9x^2+30x=0\\) <b>(M1)</b>. \\(3x(3x+10)=0\\) <b>(M1)</b>. So \\(x=0\\) or \\(x=-\\tfrac{10}{3}\\) <b>(A1)</b>."
+],
+[
+"State the range of \\(gf\\).",
+1,
+"\\(gf(x)=(3x+5)^2+2\\ge2\\) <b>(B1)</b>."
+]
+]
+},
+{
+"ch": "fn",
+"title": "A composite that gives a quartic",
+"q": "The functions \\(f\\) and \\(g\\) are defined for all real \\(x\\) by \\(f(x)=x^2-3\\) and \\(g(x)=x^2+1\\).",
+"parts": [
+[
+"Show that \\(fg(x)=x^4+2x^2-2\\).",
+2,
+"\\(fg(x)=(x^2+1)^2-3\\) <b>(M1)</b> \\(=x^4+2x^2+1-3=x^4+2x^2-2\\) <b>(A1)</b>."
+],
+[
+"Solve \\(fg(x)=6\\).",
+3,
+"\\(x^4+2x^2-8=0\\), so \\((x^2-2)(x^2+4)=0\\) <b>(M1)</b>. \\(x^2=2\\) or \\(x^2=-4\\). The second has no real solution <b>(A1)</b>, so \\(x=\\pm\\sqrt2\\) <b>(A1)</b>."
+],
+[
+"Find the range of \\(fg\\).",
+2,
+"\\(x^2+1\\ge1\\), so \\((x^2+1)^2\\ge1\\) <b>(M1)</b>. Therefore \\(fg(x)\\ge-2\\) <b>(A1)</b>, and the value \\(-2\\) is reached at \\(x=0\\)."
+]
+]
+},
+{
+"ch": "fn",
+"title": "Inverse of an increasing function",
+"q": "The function \\(f\\) is defined by \\(f(x)=2(x-1)^2+1\\) for \\(x\\ge1\\).",
+"parts": [
+[
+"State the range of \\(f\\).",
+1,
+"\\(f(x)\\ge1\\) <b>(B1)</b>."
+],
+[
+"Find \\(f^{-1}(x)\\) and state its domain.",
+4,
+"\\(y-1=2(x-1)^2\\) so \\((x-1)^2=\\dfrac{y-1}{2}\\) <b>(M1)</b>. With \\(x\\ge1\\), \\(x-1=+\\sqrt{\\dfrac{y-1}{2}}\\) <b>(A1)</b>, so \\(f^{-1}(x)=1+\\sqrt{\\dfrac{x-1}{2}}\\) <b>(A1)</b>. The domain is \\(x\\ge1\\) <b>(B1)</b>."
+],
+[
+"State the geometrical relationship between the graphs of \\(y=f(x)\\) and \\(y=f^{-1}(x)\\).",
+1,
+"They are reflections of each other in the line \\(y=x\\) <b>(B1)</b>."
+],
+[
+"Solve \\(f(x)=f^{-1}(x)\\).",
+3,
+"Because \\(f\\) is increasing, the graphs meet on \\(y=x\\), so solve \\(f(x)=x\\) <b>(M1)</b>: \\(2x^2-4x+2+1=x\\), so \\(2x^2-5x+3=0\\). \\((2x-3)(x-1)=0\\) <b>(M1)</b>, \\(x=1\\) or \\(x=\\tfrac32\\) <b>(A1)</b>. Both are in the domain."
+]
+]
 }
 ]

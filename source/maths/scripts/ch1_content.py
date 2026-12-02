@@ -104,6 +104,9 @@ dict(ch="q",title="Simultaneous equations and a hidden quadratic",q=r"Answer bot
  [r"Solve the simultaneous equations \(x+y=7\) and \(x^2+y^2=25\).",5,r"\(y=7-x\) <b>(B1)</b>. \(x^2+(7-x)^2=25\) <b>(M1)</b> gives \(2x^2-14x+24=0\), so \(x^2-7x+12=0\) <b>(A1)</b>. \((x-3)(x-4)=0\) <b>(M1)</b>, \(x=3\) or \(4\). Solutions: \((3,4)\) and \((4,3)\) <b>(A1)</b>."],
  [r"Solve \(x^4-10x^2+9=0\).",3,r"Let \(u=x^2\): \(u^2-10u+9=0\) <b>(M1)</b> so \(u=1\) or \(9\) <b>(A1)</b>. Then \(x=\pm1\) or \(\pm3\) <b>(A1)</b>. Do not stop at \(u\): each value gives two values of \(x\)."]]),
 ]
-json.dump({'q':Q},open(b+'src/data/qbank.json','w'),indent=0,ensure_ascii=False)
-json.dump(S,open(b+'src/data/sq.json','w'),indent=0,ensure_ascii=False)
+# merge: only this chapter's entries are replaced, other chapters' content is kept
+_qb=json.load(open(b+'src/data/qbank.json')) if os.path.exists(b+'src/data/qbank.json') else {}
+_qb['q']=Q;json.dump(_qb,open(b+'src/data/qbank.json','w'),indent=0,ensure_ascii=False)
+_sq=[x for x in (json.load(open(b+'src/data/sq.json')) if os.path.exists(b+'src/data/sq.json') else []) if x.get('ch')!='q']
+json.dump(_sq+S,open(b+'src/data/sq.json','w'),indent=0,ensure_ascii=False)
 print('verified',len(Q),'MCQs',len(S),'structured')

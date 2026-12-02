@@ -5,6 +5,15 @@ const FORMULAS=[
 {ch:'q',name:'Discriminant and nature of roots',eq:'\\(\\Delta=b^2-4ac\\)',sym:'Δ > 0: two distinct real roots. Δ = 0: one repeated real root. Δ < 0: no real roots.',units:'None',cond:'Real coefficients.',use:'Conditions on a constant k, tangents, number of intersections, and whether a quadratic is always positive.',mistake:'Using Δ ≥ 0 when the question says two distinct roots (that needs Δ > 0).'},
 {ch:'q',name:'Line meets curve: condition for tangent',eq:'\\(\\text{substitute, rearrange to }ax^2+bx+c=0,\\ \\text{then }b^2-4ac=0\\)',sym:'Tangent: the line touches the curve at one point.',units:'None',cond:'Line and a quadratic curve.',use:'Finding a constant so that a line is a tangent, or how many points a line shares with a curve.',mistake:'Not moving every term to one side before reading off a, b and c.'},
 {ch:'q',name:'Inequality from the graph',eq:'\\(a>0:\\ f(x)<0\\text{ between the roots},\\ f(x)>0\\text{ outside}\\)',sym:'Roots α < β of f(x) = ax² + bx + c.',units:'None',cond:'For a < 0 the pattern reverses.',use:'Solving quadratic inequalities after finding the roots.',mistake:'Writing x < −3 or x > 5 as one combined inequality such as −3 > x > 5.'},
+
+{ch:'fn',name:'Composite function',eq:'\\(gf(x)=g(f(x))\\)',sym:'f is applied first, then g.',units:'None',cond:'The range of f must lie inside the domain of g.',use:'Combining two functions, or solving an equation such as fg(x) = k.',mistake:'Applying g first. Read gf from the right.'},
+{ch:'fn',name:'Inverse function: domain and range swap',eq:'\\(\\text{domain of }f^{-1}=\\text{range of }f,\\quad \\text{range of }f^{-1}=\\text{domain of }f\\)',sym:'f must be one-one for f⁻¹ to exist.',units:'None',cond:'f one-one on its domain.',use:'Stating the domain of an inverse, and choosing the sign of a square root.',mistake:'Giving the domain of f as the domain of f⁻¹.'},
+{ch:'fn',name:'Inverse undoes the function',eq:'\\(f^{-1}(f(x))=x,\\quad f(f^{-1}(x))=x\\)',sym:'f⁻¹ is not 1/f.',units:'None',cond:'x in the domain of f, and x in the domain of f⁻¹.',use:'Checking an inverse, and finding unknown constants.',mistake:'Confusing f⁻¹(x) with 1/f(x).'},
+{ch:'fn',name:'Graph of the inverse',eq:'\\((a,b)\\text{ on }y=f(x)\\ \\Rightarrow\\ (b,a)\\text{ on }y=f^{-1}(x)\\)',sym:'Reflection of the graph of f in the line y = x.',units:'Coordinates',cond:'f one-one.',use:'Sketching f⁻¹, and solving f(x) = f⁻¹(x) for an increasing f by solving f(x) = x.',mistake:'Not drawing y = x, or using unequal scales so the curves are not mirror images.'},
+{ch:'fn',name:'Translations of y = f(x)',eq:'\\(y=f(x)+a:\\ \\dbinom{0}{a}\\qquad y=f(x+a):\\ \\dbinom{-a}{0}\\)',sym:'A translation is described by a vector.',units:'Vector',cond:'Any f.',use:'Describing or applying a shift of a graph.',mistake:'Moving f(x + 3) to the right. It moves 3 to the left.'},
+{ch:'fn',name:'Stretches and reflections of y = f(x)',eq:'\\(y=af(x):\\ \\text{stretch}\\parallel y,\\ \\text{sf }a\\qquad y=f(ax):\\ \\text{stretch}\\parallel x,\\ \\text{sf }\\tfrac1a\\)',sym:'a = −1 gives −f(x): reflection in the x-axis, and f(−x): reflection in the y-axis.',units:'Scale factor',cond:'Any f.',use:'Describing a stretch fully: direction and scale factor.',mistake:'Giving scale factor 2 for f(2x). It is 1/2.'},
+{ch:'fn',name:'General transformation point map',eq:'\\(y=af(bx+c)+d:\\ (p,q)\\to\\left(\\dfrac{p-c}{b},\\ aq+d\\right)\\)',sym:'(p, q) is a point on y = f(x).',units:'Coordinates',cond:'a and b are not 0.',use:'Finding the image of a turning point, intercept or asymptote.',mistake:'Translating by −c after the stretch instead of −c/b.'},
+{ch:'fn',name:'Self-inverse function',eq:'\\(f^{-1}(x)=f(x)\\ \\Longleftrightarrow\\ ff(x)=x\\)',sym:'The graph is symmetrical about y = x.',units:'None',cond:'f one-one.',use:'Finding an unknown constant, for example in (ax + b)/(cx − a).',mistake:'Testing only a single value of x.'},
 ];
 const DEFS=[
 {ch:'q',term:'Completing the square',def:'Rewriting ax² + bx + c in the form a(x + p)² + q, where p and q are constants.',note:'The vertex of the graph is then (−p, q).'},
@@ -14,6 +23,17 @@ const DEFS=[
 {ch:'q',term:'Repeated root',def:'A root that occurs twice, which happens when the discriminant is zero. The graph touches the x-axis at its vertex.',note:'Also called equal roots.'},
 {ch:'q',term:'Tangent to a curve',def:'A straight line that touches a curve at one point without crossing it there. For a line and a quadratic curve, the combined equation has a repeated root.',note:'Δ = 0 after substitution.'},
 {ch:'q',term:'Quadratic in disguise',def:'An equation that becomes an ordinary quadratic when a substitution is made, such as u = x² in x⁴ − 5x² + 4 = 0.',note:'Always convert back to x at the end.'},
+
+{ch:'fn',term:'Function',def:'A rule that gives each input in the domain exactly one output.',note:'The domain is part of the function.'},
+{ch:'fn',term:'Domain',def:'The set of input values (x-values) for which the function is defined.',note:'Written for example as x ≥ 2, or "all real x".'},
+{ch:'fn',term:'Range',def:'The set of output values (f(x) or y values) that the function actually takes for its domain.',note:'Write it in terms of f(x) or y, never x.'},
+{ch:'fn',term:'One-one function',def:'A function in which each output comes from exactly one input.',note:'Test with a horizontal line: it must cross the graph at most once.'},
+{ch:'fn',term:'Many-one function',def:'A function in which at least one output comes from two or more different inputs.',note:'A many-one function has no inverse.'},
+{ch:'fn',term:'Inverse function',def:'The function f⁻¹ that reverses f, so that f⁻¹(f(x)) = x. It exists only if f is one-one.',note:'Its domain is the range of f.'},
+{ch:'fn',term:'Composite function',def:'A function formed by applying one function to the output of another. gf(x) means g(f(x)).',note:'f is applied first.'},
+{ch:'fn',term:'Translation',def:'A transformation that moves every point of a graph the same distance in the same direction, given by a vector.',note:'Always give the vector.'},
+{ch:'fn',term:'Reflection',def:'A transformation that flips a graph over a line, which must be stated, for example the x-axis, the y-axis or y = x.',note:'Name the line.'},
+{ch:'fn',term:'Stretch',def:'A transformation that multiplies distances from an axis by a scale factor, in one direction.',note:'Give the direction (parallel to which axis) and the scale factor.'},
 ];
 const REARR={'Completed square form':'x = −b/2a ± √(…) comes from setting the bracket equal to a square root.','Vertex':'Line of symmetry: x = −b/2a.','Quadratic formula':'Derived by completing the square on ax² + bx + c = 0.','Discriminant':'Condition for equal roots: b² = 4ac.'};
 const SOURCES=[
