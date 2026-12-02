@@ -42,7 +42,7 @@
 
   function forceBalance({ weightN = 1.20, leftAngleDeg = 35, rightAngleDeg = 55, resolutionN = 0.01, repeat = 0, topology = null }) {
     if (topology && !topology.setupReady) throw new RangeError("The force-balance apparatus topology has not passed validation.");
-    if (!(weightN > 0) || !(resolutionN > 0) || leftAngleDeg <= 0 || rightAngleDeg <= 0 || leftAngleDeg + rightAngleDeg >= 180) {
+    if (!(weightN > 0) || weightN > 5 || !(resolutionN > 0) || leftAngleDeg < 25 || leftAngleDeg > 55 || rightAngleDeg !== 55) {
       throw new RangeError("Force-balance values are outside the supported equilibrium model.");
     }
     const left = leftAngleDeg * Math.PI / 180, right = rightAngleDeg * Math.PI / 180, denominator = Math.sin(left + right);
@@ -87,6 +87,7 @@
     const next = hookeLaw({ massKg: 0.1, springConstant: 25, repeat: 1 });
     const moments = momentsBalance({massKg:0.1}), heavierMoments = momentsBalance({massKg:0.2});
     const balanced = forceBalance({}), steeper = forceBalance({leftAngleDeg:50});
+    let forceRangeRejected=false;try{forceBalance({leftAngleDeg:70});}catch(e){forceRangeRejected=true;}
     const c = seriesCircuit({ emfV: 1.5, internalResistanceOhm: 0.35, fixedResistanceOhm: 10, rheostatOhm: 0 });
     const highR = seriesCircuit({ rheostatOhm: 40 });
     const open = seriesCircuit({ closed: false });
@@ -96,6 +97,7 @@
       forceBalanceVertical: Math.abs(balanced.idealLeftTensionN*Math.sin(35*Math.PI/180)+balanced.idealRightTensionN*Math.sin(55*Math.PI/180)-1.2) < 1e-10,
       forceBalanceAngleSensitivity: steeper.idealLeftTensionN !== balanced.idealLeftTensionN,
       forceBalanceResolution: Math.abs(balanced.measuredLeftTensionN/.01-Math.round(balanced.measuredLeftTensionN/.01)) < 1e-10,
+      forceBalanceRangeEnforced: forceRangeRejected,
       momentsCentreOfMass: Math.abs(moments.idealBalancePositionM - ((0.12*0.5+0.1*0.85)/0.22)) < 1e-12,
       momentsMassTrend: heavierMoments.idealBalancePositionM > moments.idealBalancePositionM,
       momentsResolution: Math.abs(moments.measuredBalancePositionM / 0.001 - Math.round(moments.measuredBalancePositionM / 0.001)) < 1e-10,
