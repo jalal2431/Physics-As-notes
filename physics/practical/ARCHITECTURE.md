@@ -262,3 +262,8 @@ The third Open Laboratory experiment is registered in the same experiment catalo
 ## Build 03 — live plotting layer
 
 `graphPanel()` maps each experiment's stored reading schema into one x variable and one or more y series. It derives padded axis ranges and four grid intervals, renders a responsive SVG plot, labels axes and series, and joins points in sorted x order. It deliberately does not calculate a best-fit line, gradient, intercept or uncertainty. Those are separate student analysis tasks and should not be inferred from the connecting polyline. All plotted values originate from the recorded session data.
+
+
+## Build 03 — repeatability and measured/derived separation
+
+Electrical meter models now apply bounded deterministic offsets before quantisation to their stated resolutions. The parallel model reports total current and network voltage as simulated meter readings, while branch currents remain calculated values derived from the branch resistances and network voltage. UI labels, graph legends and CSV field names explicitly distinguish calculated branch currents from measured total current. Each model's regression suite covers its supported range and core physical relationship.
