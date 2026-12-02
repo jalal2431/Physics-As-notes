@@ -16,9 +16,9 @@ function sanitize(value,bench){
  return out;
 }
 function move(placements,id,x,y){if(!placements[id])return placements;return Object.assign({},placements,{[id]:{...placements[id],x:snap(clamp(x,20,80)),y:snap(clamp(y,15,85))}});}
-function moveSafe(placements,id,x,y,bench=[],stageWidth=400,stageHeight=330){
+function moveSafe(placements,id,x,y,bench=[],stageWidth=400,stageHeight=330,cardWidth=92,cardHeight=90){
  if(!placements[id])return placements;
- const cardWidth=stageWidth<520?78:92,cardHeight=stageHeight<400?84:90,gap=8;
+ const gap=8;
  const minX=(cardWidth+gap)/Math.max(1,stageWidth)*100,minY=(cardHeight+gap)/Math.max(1,stageHeight)*100;
  const others=bench.filter(other=>other!==id&&placements[other]).map(other=>placements[other]);
  const free=(cx,cy)=>others.every(p=>Math.abs(cx-p.x)>=minX||Math.abs(cy-p.y)>=minY);
