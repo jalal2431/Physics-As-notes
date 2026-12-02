@@ -55,23 +55,36 @@ function table(){
 }
 function graphPanel(){
  const config={
-  hooke:{x:r=>r.extensionMm,xLabel:"Extension / mm",yLabel:"Force / N",series:[{label:"Applied force",get:r=>r.forceN,color:"#65c9f2"}]},
+  hooke:{fit:"hooke",x:r=>r.extensionMm,xLabel:"Extension / mm",yLabel:"Force / N",series:[{label:"Applied force",get:r=>r.forceN,color:"#65c9f2"}]},
   circuit:{x:r=>r.totalResistanceOhm,xLabel:"Total resistance / Ω",yLabel:"Current / mA",series:[{label:"Circuit current",get:r=>r.currentA*1000,color:"#65c9f2"}]},
   moments:{x:r=>r.massG,xLabel:"Added mass / g",yLabel:"Balance point / mm",series:[{label:"Balance point",get:r=>r.balancePositionMm,color:"#65c9f2"}]},
   forceBalance:{x:r=>r.leftAngleDeg,xLabel:"Left support angle / °",yLabel:"Tension / N",series:[{label:"Sensor A",get:r=>r.leftTensionN,color:"#65c9f2"},{label:"Sensor B",get:r=>r.rightTensionN,color:"#d5a7ff"}]},
   lamp:{x:r=>r.voltageV,xLabel:"Lamp potential difference / V",yLabel:"Current / mA",series:[{label:"Lamp current",get:r=>r.currentA*1000,color:"#65c9f2"}]},
-  pendulum:{x:r=>r.lengthM,xLabel:"Pendulum length / m",yLabel:"Period squared / s²",series:[{label:"T²",get:r=>r.periodSquaredS2,color:"#65c9f2"}]},
+  pendulum:{fit:"pendulum",x:r=>r.lengthM,xLabel:"Pendulum length / m",yLabel:"Period squared / s²",series:[{label:"T²",get:r=>r.periodSquaredS2,color:"#65c9f2"}]},
   parallel:{x:r=>r.rheostatOhm,xLabel:"Series rheostat / Ω",yLabel:"Current / mA",series:[{label:"Total current",get:r=>r.totalCurrentA*1000,color:"#65c9f2"},{label:"Calculated branch A",get:r=>r.branchCurrentAA*1000,color:"#d5a7ff"},{label:"Calculated branch B",get:r=>r.branchCurrentBA*1000,color:"#78d7ad"}]}
  }[s.experiment];
  const data=rows(),W=680,H=330,L=72,R=24,T=24,B=62,pw=W-L-R,ph=H-T-B;
  if(!data.length)return "<section class='ol-panel ol-graph-panel'><div class='ol-panel-head'><h3>05 / Live graph</h3><span>WAITING FOR DATA</span></div><div class='ol-graph-empty'>Record at least one reading to begin plotting your measured relationship.</div></section>";
  const xs=data.map(config.x),ys=config.series.flatMap(q=>data.map(q.get)),xr=Math.max(...xs)-Math.min(...xs),yr=Math.max(...ys)-Math.min(...ys),xp=xr?xr*.08:1,yp=yr?yr*.12:1,xmin=Math.min(...xs)-xp,xmax=Math.max(...xs)+xp,ymin=Math.min(...ys)-yp,ymax=Math.max(...ys)+yp;
  const X=v=>L+(v-xmin)/(xmax-xmin)*pw,Y=v=>T+ph-(v-ymin)/(ymax-ymin)*ph;
+ let fit=null;
+ if(config.fit&&data.length>=2&&xr>0){
+  const pairs=data.map(r=>({x:config.x(r),y:config.series[0].get(r)})),mx=pairs.reduce((n,p)=>n+p.x,0)/pairs.length,my=pairs.reduce((n,p)=>n+p.y,0)/pairs.length;
+  const denominator=pairs.reduce((n,p)=>n+(p.x-mx)*(p.x-mx),0);
+  if(denominator>0){const gradient=pairs.reduce((n,p)=>n+(p.x-mx)*(p.y-my),0)/denominator,intercept=my-gradient*mx;if(Number.isFinite(gradient)&&Number.isFinite(intercept))fit={gradient,intercept};}
+ }
  let grid="";
  for(let i=0;i<=4;i++){const gx=L+pw*i/4,gy=T+ph*i/4,xv=xmin+(xmax-xmin)*i/4,yv=ymax-(ymax-ymin)*i/4;grid+="<line x1='"+gx+"' y1='"+T+"' x2='"+gx+"' y2='"+(T+ph)+"' class='ol-graph-gridline'/><line x1='"+L+"' y1='"+gy+"' x2='"+(L+pw)+"' y2='"+gy+"' class='ol-graph-gridline'/><text x='"+gx+"' y='"+(T+ph+20)+"' class='ol-graph-tick' text-anchor='middle'>"+xv.toFixed(1)+"</text><text x='"+(L-10)+"' y='"+(gy+4)+"' class='ol-graph-tick' text-anchor='end'>"+yv.toFixed(2)+"</text>";}
  let plots="",legend="";
- config.series.forEach((q,index)=>{const ordered=data.slice().sort((a,b)=>config.x(a)-config.x(b)),pts=ordered.map(r=>X(config.x(r)).toFixed(1)+","+Y(q.get(r)).toFixed(1)).join(" ");plots+="<polyline points='"+pts+"' fill='none' stroke='"+q.color+"' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' opacity='.85'/>"+ordered.map(r=>"<circle cx='"+X(config.x(r)).toFixed(1)+"' cy='"+Y(q.get(r)).toFixed(1)+"' r='4' fill='"+q.color+"' stroke='#07111f' stroke-width='1.5'/>").join("");legend+="<span class='ol-graph-legend-item'><i style='background:"+q.color+"'></i>"+esc(q.label)+"</span>";});
- return "<section class='ol-panel ol-graph-panel'><div class='ol-panel-head'><h3>05 / Live graph</h3><span>"+data.length+" READINGS</span></div><div class='ol-graph-scroll'><svg class='ol-graph-svg' viewBox='0 0 "+W+" "+H+"' role='img' aria-label='"+esc(config.yLabel)+" against "+esc(config.xLabel)+"'>"+grid+"<path d='M"+L+" "+T+"V"+(T+ph)+"H"+(L+pw)+"' class='ol-graph-axis'/>"+plots+"<text x='"+(L+pw/2)+"' y='"+(H-12)+"' class='ol-graph-axis-label' text-anchor='middle'>"+esc(config.xLabel)+"</text><text x='18' y='"+(T+ph/2)+"' class='ol-graph-axis-label' text-anchor='middle' transform='rotate(-90 18 "+(T+ph/2)+")'>"+esc(config.yLabel)+"</text></svg></div><div class='ol-graph-legend'>"+legend+"</div><p class='ol-graph-note'>Measured points are joined to show the trend; the connecting line is not a best-fit line. Add readings at different settings to develop the graph.</p></section>";
+ config.series.forEach((q,index)=>{const ordered=data.slice().sort((a,b)=>config.x(a)-config.x(b));plots+=ordered.map(r=>"<circle cx='"+X(config.x(r)).toFixed(1)+"' cy='"+Y(q.get(r)).toFixed(1)+"' r='4' fill='"+q.color+"' stroke='#07111f' stroke-width='1.5'/>").join("");legend+="<span class='ol-graph-legend-item'><i style='background:"+q.color+"'></i>"+esc(q.label)+"</span>";});
+ let fitSummary="";
+ if(fit){
+  const startX=Math.min(...xs),endX=Math.max(...xs),startY=fit.gradient*startX+fit.intercept,endY=fit.gradient*endX+fit.intercept;
+  plots+="<line x1='"+X(startX).toFixed(1)+"' y1='"+Y(startY).toFixed(1)+"' x2='"+X(endX).toFixed(1)+"' y2='"+Y(endY).toFixed(1)+"' stroke='#f4c76b' stroke-width='2.5' stroke-dasharray='7 4'/>";
+  const derived=config.fit==="hooke"?"Spring constant k = "+(fit.gradient*1000).toPrecision(4)+" N m⁻¹":"Gravitational field strength g = "+(4*Math.PI*Math.PI/fit.gradient).toPrecision(4)+" m s⁻²";
+  fitSummary="<div class='ol-fit-summary'><b>Least-squares straight-line fit</b><span>Gradient: "+fit.gradient.toPrecision(4)+"</span><span>Intercept: "+fit.intercept.toPrecision(4)+"</span><strong>"+derived+"</strong></div>";
+ }
+ return "<section class='ol-panel ol-graph-panel'><div class='ol-panel-head'><h3>05 / Live graph</h3><span>"+data.length+" READINGS</span></div><div class='ol-graph-scroll'><svg class='ol-graph-svg' viewBox='0 0 "+W+" "+H+"' role='img' aria-label='"+esc(config.yLabel)+" against "+esc(config.xLabel)+"'>"+grid+"<path d='M"+L+" "+T+"V"+(T+ph)+"H"+(L+pw)+"' class='ol-graph-axis'/>"+plots+"<text x='"+(L+pw/2)+"' y='"+(H-12)+"' class='ol-graph-axis-label' text-anchor='middle'>"+esc(config.xLabel)+"</text><text x='18' y='"+(T+ph/2)+"' class='ol-graph-axis-label' text-anchor='middle' transform='rotate(-90 18 "+(T+ph/2)+")'>"+esc(config.yLabel)+"</text></svg></div><div class='ol-graph-legend'>"+legend+"</div>"+fitSummary+"<p class='ol-graph-note'>Markers show individual readings. A least-squares straight-line fit is shown for Hooke's law and the pendulum only, when at least two distinct settings are available. Other investigations retain scatter points because their displayed relationships are not treated as linear.</p></section>";
 }
 function connectionPanel(){
  const options=C.endpointOptions(s.bench).map(x=>"<option value='"+esc(x.value)+"'>"+esc(item(x.value.split(".")[0]).name+" — "+x.label.split(" — ")[1])+"</option>").join("");
