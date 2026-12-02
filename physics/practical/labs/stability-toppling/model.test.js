@@ -13,6 +13,6 @@ assert(Math.abs(fit.gradient-m.HALF_WIDTH_M)<.0005,"gradient should recover the 
 assert(Math.abs(fit.intercept)<.01,"intercept should be close to zero");
 assert.throws(()=>m.idealCriticalAngle(.2),RangeError);
 assert.throws(()=>m.readingFor(.12,3),RangeError);
-assert.throws(()=>m.processReadings({...readings,.12:[1,2,90]}),TypeError);
+assert.throws(()=>m.processReadings({...readings,"0.12":[1,2,90]}),TypeError);
 assert.throws(()=>m.linearFit([{x:1,y:2},{x:1,y:3}]),RangeError);
 console.log("Stability/toppling model tests passed.",{slidingThresholdDeg:m.slidingAngle(),fit,estimatedHalfWidthM:m.estimateHalfWidth(fit)});
