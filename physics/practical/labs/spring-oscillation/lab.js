@@ -55,7 +55,7 @@ function plotPoint(event){
  const row=processed().find(p=>p.m===mass),hit=event.currentTarget,box=hit.getBoundingClientRect();
  const d=processed(),xmax=.275,ymax=Math.max(...d.map(p=>p.T2))*1.15;
  const x=(event.clientX-box.left)/box.width*xmax,y=(1-(event.clientY-box.top)/box.height)*ymax;
- const xTolerance=.008,yTolerance=ymax*.015;
+ const xTolerance=xmax*12/box.width,yTolerance=ymax*12/box.height;
  const xOk=Math.abs(x-mass)<=xTolerance,yOk=Math.abs(y-row.T2)<=yTolerance;
  if(xOk&&yOk){
   state.plottedMasses.push(mass);state.gradientChecked=false;state.kChecked=false;save();
