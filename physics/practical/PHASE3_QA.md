@@ -24,7 +24,7 @@
 - Ambient illumination, source output/orientation and point-source assumptions are discussed as controls/limitations.
 - Local progress uses a lab-specific key; CSV and JSON exports are included.
 
-## Automated/static checks performed before Lab 006
+## Automated/static checks performed for Labs 003–005 and catalogue
 
 - Force-equilibrium, moments-balance and tube-flow model test suites executed; all passed.
 - JavaScript syntax parsing passed for the three lab workflows, their model files/tests and the catalogue script.
@@ -40,10 +40,12 @@
 
 ## Lab 006 validation status
 
-- Model test file added: `labs/ldr-distance/model.test.js`.
-- Model and browser workflow have not yet been executed in a local browser/runtime after the latest commits.
-- HTML selector/ID audit, responsive visual QA, keyboard/accessibility review, localStorage refresh test and CSV/JSON download E2E test remain outstanding.
-- Full regression comparison against `main` must be rerun after this addition.
+- `model.test.js` was executed in an isolated JavaScript runtime; all assertions passed.
+- `model.js` and `lab.js` passed JavaScript syntax compilation.
+- The six-distance dataset produced 18 valid voltage readings; processed regression returned gradient 2.3885 Ω cm⁻² and intercept 703.5 Ω, close to configured values 2.40 Ω cm⁻² and 700 Ω.
+- Static selector audit found no referenced IDs missing from the HTML and no duplicate HTML IDs.
+- Responsive visual QA, keyboard/accessibility review, localStorage refresh test and CSV/JSON download E2E test remain outstanding.
+- Git comparison against `main` reports 62 commits ahead, zero behind; all 32 files returned in the comparison are under `physics/practical/`. No files outside the practical workspace are changed.
 
 ## Release gates still outstanding
 
