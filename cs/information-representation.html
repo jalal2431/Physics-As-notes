@@ -13,7 +13,7 @@
 <a class="btn g" href="index.html">← CS dashboard</a>
 <span class="tag">9618 · Paper 1 · Chapter 1</span>
 </div><nav class="tabs" aria-label="Chapter sections">
-<a href="#intro">Overview</a><a href="#prefixes">Prefixes</a><a href="#numbers">Number systems</a><a href="#signed">Signed integers</a><a href="#characters">Characters</a><a href="#bitmap">Bitmap graphics</a><a href="#vector">Vector graphics</a><a href="#sound">Sound</a><a href="#compression">Compression</a><a href="#tools">Labs</a><a href="#practice">Practice</a><a href="#map">Checklist</a>
+<a href="#intro">Overview</a><a href="#prefixes">Prefixes</a><a href="#numbers">Number systems</a><a href="#signed">Signed integers</a><a href="#characters">Characters</a><a href="#bitmap">Bitmap graphics</a><a href="#vector">Vector graphics</a><a href="#sound">Sound</a><a href="#compression">Compression</a><a href="#practice">Practice</a><a href="#map">Checklist</a>
 </nav></div></header>
 <main class="wrap" id="main" tabindex="-1">
 <header class="hero" id="intro">
@@ -32,7 +32,7 @@
 <path d="M365 205 H465" stroke="#315c41"/><g fill="#a4bcae" font-family="Inter,sans-serif" font-size="12"><text x="16" y="154">BITS</text><text x="226" y="154">PIXELS</text><text x="380" y="225">SAMPLES</text></g>
 </svg></div>
 </header>
-<section class="section" id="syllabus-map"><h2>What Cambridge expects</h2><p class="sub">This chapter follows the official 2027–2029 syllabus sections 1.1–1.3. The objective numbers below are StudyHub labels to make tracking easier; the syllabus gives the topic headings rather than these sub-objective numbers.</p>
+<section class="section" id="syllabus-map"><h2>What Cambridge expects</h2><p class="sub">This chapter follows the official Cambridge 9618 syllabus sections 1.1–1.3 for 2027–2029. The objective numbers below are StudyHub labels to make tracking easier; the syllabus gives the topic headings rather than these sub-objective numbers.</p>
 <div class="grid">
 <article class="card"><div class="n">1.1</div><h3>Data representation</h3><p>Binary magnitudes and prefixes; binary, denary and hexadecimal; BCD; one's and two's complement; conversions; binary addition and subtraction; overflow; applications of BCD and hexadecimal; ASCII, extended ASCII and Unicode.</p></article>
 <article class="card"><div class="n">1.2</div><h3>Multimedia</h3><p>Bitmap encoding and file-size estimates; pixels, file headers, image and screen resolution, colour depth; vector drawing objects, properties and drawing lists; sound sampling, sampling rate and sampling resolution.</p></article>
@@ -81,6 +81,10 @@
 <div class="ex"><b>Worked example — denary 59 in BCD</b><div class="eq">5 → 0101    9 → 1001    therefore 59 → 0101 1001</div><p>Ordinary binary for 59 is 00111011. These are different encodings of the same denary value.</p></div>
 <p><b>Applications:</b> BCD is useful where decimal digits must be displayed or processed directly, such as digital clocks, calculators and seven-segment displays. Hexadecimal is a compact way to write binary patterns, such as memory addresses, machine code, colour values and debugging data.</p>
 <div class="note"><b>Exam distinction:</b> BCD represents each decimal digit as a separate 4-bit group. Hexadecimal is a base-16 number system that is a compact shorthand for groups of four binary bits.</div>
+<div class="lab" id="base-lab"><h3>1 · Number-base converter</h3><p class="small">Convert non-negative integers between denary, binary and hexadecimal. This tool is for place-value practice, not signed representation.</p>
+<div class="formg"><label>Input value<input id="base-in" value="214" inputmode="numeric" autocomplete="off"></label><label>Input base<select id="base-from"><option value="10">Denary (10)</option><option value="2">Binary (2)</option><option value="16">Hexadecimal (16)</option></select></label></div>
+<div class="readout" id="base-out" aria-live="polite"></div></div>
+<div class="lab" id="bcd-lab"><h3>2 · BCD digit encoder</h3><p class="small">Enter a denary whole number. Each decimal digit is encoded independently as a 4-bit BCD nibble.</p><label>Denary digits<input id="bcd-in" value="5907" inputmode="numeric"></label><div id="bcd-out" class="readout" aria-live="polite"></div></div>
 <div class="row"><button class="btn g bm" data-bm="ir:numbers" data-label="Number systems and conversions">☆ Bookmark this section</button></div>
 </section>
 
@@ -99,6 +103,9 @@
 <p><b>Overflow</b> occurs when the mathematical result is outside the range that can be represented using the fixed number of bits. In two's complement addition, adding two positive values and obtaining a negative result, or two negative values and obtaining a positive result, indicates overflow.</p>
 <div class="ex"><b>Worked example — 4-bit signed two's complement: 7 + 3</b><div class="eq">  0111  (+7)<br>+ 0011  (+3)<br>──────<br>  1010  (stored pattern)</div><p>The true answer is +10, but a 4-bit two's complement value can only represent −8 to +7. The pattern 1010 represents −6, so overflow has occurred. The stored pattern is not the true mathematical result.</p></div>
 <div class="note warn"><b>Common trap:</b> a carry out of the most significant bit is not, by itself, the test for signed two's-complement overflow. Check whether the true result is outside the signed range, or use the sign-change rule for adding operands with the same sign.</div>
+<div class="lab" id="signed-lab"><h3>4 · Two's-complement and overflow explorer</h3><p class="small">Choose a bit width and a signed denary value. The range check prevents values that cannot be represented.</p>
+<div class="formg"><label>Bit width<select id="tw-width"><option value="4">4 bits</option><option value="8" selected>8 bits</option></select></label><label>Signed denary integer<input id="tw-value" type="number" value="-5" step="1"></label></div><div id="tw-out" class="readout" aria-live="polite"></div>
+<div class="divider"></div><h3>Signed addition test</h3><div class="formg"><label>First integer<input id="add-a" type="number" value="7"></label><label>Second integer<input id="add-b" type="number" value="3"></label></div><div id="add-out" class="readout" aria-live="polite"></div></div>
 <div class="row"><button class="btn g bm" data-bm="ir:signed" data-label="Signed binary integers and overflow">☆ Bookmark this section</button></div>
 </section>
 
@@ -112,6 +119,7 @@
 </tbody></table></div>
 <p>Cambridge expects familiarity with ASCII, extended ASCII and Unicode, but does not require memorising particular character codes. If a question gives a character code or a code table, use the information provided and show how the value is represented in binary.</p>
 <div class="note"><b>Useful precision:</b> the code point identifies a character; the encoding form determines the bytes used to store it. In UTF-8, a character uses between one and four bytes. ASCII-range characters keep the same byte values in UTF-8.</div>
+<div class="lab" id="char-lab"><h3>3 · Character encoder explorer</h3><p class="small">Enter one character to inspect its Unicode code point, binary value and UTF-8 bytes. This is an illustration of encoding, not a requirement to memorise character codes.</p><label>Character<input id="char-in" value="A" maxlength="4"></label><div id="char-out" class="readout" aria-live="polite"></div><p class="small">Extended ASCII is code-page dependent; there is no single universal mapping for its upper 128 values.</p></div>
 <div class="row"><button class="btn g bm" data-bm="ir:characters" data-label="Character representation">☆ Bookmark this section</button></div>
 </section>
 
@@ -131,6 +139,7 @@
 <h3>How changing resolution and colour depth affects an image</h3>
 <ul><li>Increasing width or height increases the number of pixels and therefore increases file size. More pixels can preserve finer detail.</li><li>Increasing colour depth allows more possible colours per pixel and can improve colour accuracy or smooth gradients, but increases file size.</li><li>Reducing either can reduce file size, but may cause visible loss of detail or colour variation.</li></ul>
 <div class="note warn"><b>Do not confuse:</b> doubling both width and height makes four times as many pixels, not twice as many. Doubling colour depth doubles the pixel-data size if dimensions stay the same.</div>
+<div class="lab" id="bitmap-lab"><h3>5 · Bitmap file-size calculator</h3><div class="formg"><label>Width (pixels)<input id="bm-w" type="number" min="1" value="800"></label><label>Height (pixels)<input id="bm-h" type="number" min="1" value="600"></label><label>Colour depth (bits/pixel)<select id="bm-d"><option>1</option><option>2</option><option>4</option><option selected>24</option><option>32</option></select></label></div><div id="bm-out" class="readout" aria-live="polite"></div><p class="small">Estimate excludes header, metadata, palette, padding and compression.</p></div>
 <div class="row"><button class="btn g bm" data-bm="ir:bitmap" data-label="Bitmap graphics">☆ Bookmark this section</button></div>
 </section>
 
@@ -147,6 +156,7 @@
 <div class="card"><h3>Vector is suitable for…</h3><p>Logos, diagrams, icons and illustrations made from defined shapes. Objects can be resized while retaining smooth edges.</p><p class="small">Limitation: photographs with complex textures are difficult to represent efficiently as drawing objects.</p></div>
 </div>
 <p>In a justification question, link the choice to the task. Do not simply say “vector is better quality”: explain that it is resolution-independent and can be scaled without pixelation, or that bitmap is better suited to photographs because it represents detailed pixel colour information.</p>
+<div class="lab" id="format-lab"><h3>8 · Bitmap or vector? Choose for the task</h3><label>What are you creating?<select id="format-task"><option value="photo">A detailed photograph</option><option value="logo">A company logo that must scale</option><option value="chart">A diagram with simple shapes and labels</option><option value="texture">A complex painted texture</option></select></label><div id="format-out" class="readout" aria-live="polite"></div></div>
 <div class="row"><button class="btn g bm" data-bm="ir:vector" data-label="Vector graphics">☆ Bookmark this section</button></div>
 </section>
 
@@ -163,6 +173,7 @@
 <div class="eq">Uncompressed sound size (bits) = sample rate × sampling resolution × duration × channels</div><p class="small">Syllabus boundary: Cambridge explicitly requires you to explain how sampling rate and resolution affect file size and accuracy; it does not separately list sound file-size calculations as a required calculation skill. This calculator is included as an extension to make the relationship concrete.</p>
 <p>Use seconds for duration. For mono, channels = 1; for stereo, channels = 2. This estimates the raw sample data and excludes headers and compression unless the question says otherwise.</p>
 <div class="ex"><b>Worked example — 10 seconds, 22,050 Hz, 16-bit, stereo</b><div class="eq">22,050 × 16 × 10 × 2 = 7,056,000 bits<br>7,056,000 ÷ 8 = 882,000 bytes</div></div>
+<div class="lab" id="sound-lab"><h3>6 · Digital sound file-size calculator</h3><div class="formg"><label>Sampling rate (Hz)<input id="snd-rate" type="number" min="1" value="22050"></label><label>Sampling resolution (bits)<select id="snd-depth"><option>8</option><option selected>16</option><option>24</option></select></label><label>Duration (seconds)<input id="snd-duration" type="number" min="0.01" step="0.01" value="10"></label><label>Channels<select id="snd-ch"><option value="1">Mono (1)</option><option value="2" selected>Stereo (2)</option></select></label></div><div id="snd-out" class="readout" aria-live="polite"></div><label>Sample points shown in the visualiser<input id="snd-points" type="range" min="4" max="24" value="10"></label><svg id="snd-plot" viewBox="0 0 560 150" role="img" aria-label="Sampled waveform visualiser"></svg><p class="small">More plotted points represent a higher sampling density. This is a conceptual visualisation; the file-size calculator uses the actual sampling rate entered above. Estimate excludes file headers, metadata and compression.</p></div>
 <div class="row"><button class="btn g bm" data-bm="ir:sound" data-label="Digital sound and sampling">☆ Bookmark this section</button></div>
 </section>
 
@@ -186,24 +197,11 @@
 <p>RLE is a simple <b>lossless</b> method that replaces a run of repeated values with a count and the repeated value. It works well when long runs occur, but can make data larger when values rarely repeat.</p>
 <div class="ex"><b>Worked example — text string</b><div class="eq">AAAAABBBCCDDDD → 5A 3B 2C 4D</div><p>The decompressor expands each pair back into the exact number of repeated characters. A real file format must define how counts and symbols are delimited or encoded; the example is a teaching notation.</p></div>
 <div class="note warn"><b>RLE is not guaranteed to reduce size.</b> A string such as ABCDE has no repeated runs. Storing a count for every character could require more space than the original. Always compare the representation before claiming compression occurred.</div>
+<div class="lab" id="rle-lab"><h3>7 · RLE encoder and decoder</h3><p class="small">Try a string with repeated runs, then try one with no repeated characters. This demonstration uses count-symbol pairs separated by spaces.</p><label>Input text<input id="rle-in" value="AAAAABBBCCDDDD"></label><div id="rle-out" class="readout" aria-live="polite"></div></div>
 <div class="row"><button class="btn g bm" data-bm="ir:compression" data-label="Compression and RLE">☆ Bookmark this section</button></div>
 </section>
 
-<section class="section" id="tools">
-<h2>Interactive labs</h2><p class="sub">Change the inputs and watch the representation or calculation update. Use the tools to check your reasoning, then practise without them.</p>
-<div class="lab" id="base-lab"><h3>1 · Number-base converter</h3><p class="small">Convert non-negative integers between denary, binary and hexadecimal. This tool is for place-value practice, not signed representation.</p>
-<div class="formg"><label>Input value<input id="base-in" value="214" inputmode="numeric" autocomplete="off"></label><label>Input base<select id="base-from"><option value="10">Denary (10)</option><option value="2">Binary (2)</option><option value="16">Hexadecimal (16)</option></select></label></div>
-<div class="readout" id="base-out" aria-live="polite"></div></div>
-<div class="lab" id="bcd-lab"><h3>2 · BCD digit encoder</h3><p class="small">Enter a denary whole number. Each decimal digit is encoded independently as a 4-bit BCD nibble.</p><label>Denary digits<input id="bcd-in" value="5907" inputmode="numeric"></label><div id="bcd-out" class="readout" aria-live="polite"></div></div>
-<div class="lab" id="char-lab"><h3>3 · Character encoder explorer</h3><p class="small">Enter one character to inspect its Unicode code point, binary value and UTF-8 bytes. This is an illustration of encoding, not a requirement to memorise character codes.</p><label>Character<input id="char-in" value="A" maxlength="4"></label><div id="char-out" class="readout" aria-live="polite"></div><p class="small">Extended ASCII is code-page dependent; there is no single universal mapping for its upper 128 values.</p></div>
-<div class="lab" id="signed-lab"><h3>4 · Two's-complement and overflow explorer</h3><p class="small">Choose a bit width and a signed denary value. The range check prevents values that cannot be represented.</p>
-<div class="formg"><label>Bit width<select id="tw-width"><option value="4">4 bits</option><option value="8" selected>8 bits</option></select></label><label>Signed denary integer<input id="tw-value" type="number" value="-5" step="1"></label></div><div id="tw-out" class="readout" aria-live="polite"></div>
-<div class="divider"></div><h3>Signed addition test</h3><div class="formg"><label>First integer<input id="add-a" type="number" value="7"></label><label>Second integer<input id="add-b" type="number" value="3"></label></div><div id="add-out" class="readout" aria-live="polite"></div></div>
-<div class="lab" id="bitmap-lab"><h3>5 · Bitmap file-size calculator</h3><div class="formg"><label>Width (pixels)<input id="bm-w" type="number" min="1" value="800"></label><label>Height (pixels)<input id="bm-h" type="number" min="1" value="600"></label><label>Colour depth (bits/pixel)<select id="bm-d"><option>1</option><option>2</option><option>4</option><option selected>24</option><option>32</option></select></label></div><div id="bm-out" class="readout" aria-live="polite"></div><p class="small">Estimate excludes header, metadata, palette, padding and compression.</p></div>
-<div class="lab" id="sound-lab"><h3>6 · Digital sound file-size calculator</h3><div class="formg"><label>Sampling rate (Hz)<input id="snd-rate" type="number" min="1" value="22050"></label><label>Sampling resolution (bits)<select id="snd-depth"><option>8</option><option selected>16</option><option>24</option></select></label><label>Duration (seconds)<input id="snd-duration" type="number" min="0.01" step="0.01" value="10"></label><label>Channels<select id="snd-ch"><option value="1">Mono (1)</option><option value="2" selected>Stereo (2)</option></select></label></div><div id="snd-out" class="readout" aria-live="polite"></div><label>Sample points shown in the visualiser<input id="snd-points" type="range" min="4" max="24" value="10"></label><svg id="snd-plot" viewBox="0 0 560 150" role="img" aria-label="Sampled waveform visualiser"></svg><p class="small">More plotted points represent a higher sampling density. This is a conceptual visualisation; the file-size calculator uses the actual sampling rate entered above. Estimate excludes file headers, metadata and compression.</p></div>
-<div class="lab" id="rle-lab"><h3>7 · RLE encoder and decoder</h3><p class="small">Try a string with repeated runs, then try one with no repeated characters. This demonstration uses count-symbol pairs separated by spaces.</p><label>Input text<input id="rle-in" value="AAAAABBBCCDDDD"></label><div id="rle-out" class="readout" aria-live="polite"></div></div>
-<div class="lab" id="format-lab"><h3>8 · Bitmap or vector? Choose for the task</h3><label>What are you creating?<select id="format-task"><option value="photo">A detailed photograph</option><option value="logo">A company logo that must scale</option><option value="chart">A diagram with simple shapes and labels</option><option value="texture">A complex painted texture</option></select></label><div id="format-out" class="readout" aria-live="polite"></div></div>
-</section>
+
 
 <section class="section" id="practice">
 <h2>Exam-style practice</h2><p class="sub">These are original StudyHub questions, not copied Cambridge questions. Try them before revealing the explanations. For Paper 1, practise clear explanations as well as calculations.</p>
