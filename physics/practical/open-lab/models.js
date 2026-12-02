@@ -57,6 +57,17 @@
     return {weightN,leftAngleDeg,rightAngleDeg,idealLeftTensionN,idealRightTensionN,measuredLeftTensionN,measuredRightTensionN,horizontalResidualN,verticalResultantN,verticalResidualN:verticalResultantN-weightN,resolutionN,topologyValidated:!!topology,repeat:repeat+1};
   }
 
+  function filamentLamp({ emfV=1.50, internalResistanceOhm=0.35, rheostatOhm=0, baseResistanceOhm=8.0, nonlinearityOhmPerA2=30.0, closed=true, repeat=0, topology=null }) {
+    if(topology&&!topology.setupReady)throw new RangeError("The filament-lamp circuit topology has not passed validation.");
+    if(emfV<0||internalResistanceOhm<0||rheostatOhm<0||rheostatOhm>20||baseResistanceOhm<=0||nonlinearityOhmPerA2<0)throw new RangeError("Filament-lamp values are outside the supported model.");
+    if(!closed)return {closed:false,topologyValidated:!!topology,currentA:0,measuredCurrentA:0,lampVoltageV:0,measuredVoltageV:0,staticResistanceOhm:Infinity};
+    let low=0,high=0.2;
+    for(let i=0;i<64;i++){const mid=(low+high)/2,required=mid*(internalResistanceOhm+rheostatOhm+baseResistanceOhm+nonlinearityOhmPerA2*mid*mid);if(required>emfV)high=mid;else low=mid;}
+    const currentA=(low+high)/2,lampResistanceOhm=baseResistanceOhm+nonlinearityOhmPerA2*currentA*currentA,lampVoltageV=currentA*lampResistanceOhm;
+    const measuredCurrentA=roundTo(currentA,0.0001),measuredVoltageV=roundTo(lampVoltageV,0.001);
+    return {closed:true,topologyValidated:!!topology,currentA,measuredCurrentA,lampVoltageV,measuredVoltageV,staticResistanceOhm:measuredVoltageV>0?measuredVoltageV/measuredCurrentA:Infinity,lampResistanceOhm,rheostatOhm,repeat:repeat+1};
+  }
+
   function seriesCircuit({ emfV = 1.5, internalResistanceOhm = 0.35, fixedResistanceOhm = 10, rheostatOhm = 0, closed = true, topology = null }) {
     if (emfV < 0 || internalResistanceOhm < 0 || fixedResistanceOhm <= 0 || rheostatOhm < 0) {
       throw new RangeError("Circuit values are outside the supported model.");
@@ -87,12 +98,16 @@
     const next = hookeLaw({ massKg: 0.1, springConstant: 25, repeat: 1 });
     const moments = momentsBalance({massKg:0.1}), heavierMoments = momentsBalance({massKg:0.2});
     const balanced = forceBalance({}), steeper = forceBalance({leftAngleDeg:50});
+    const lampLow=filamentLamp({rheostatOhm:0}),lampHigh=filamentLamp({rheostatOhm:15});
     let forceRangeRejected=false;try{forceBalance({leftAngleDeg:70});}catch(e){forceRangeRejected=true;}
     const c = seriesCircuit({ emfV: 1.5, internalResistanceOhm: 0.35, fixedResistanceOhm: 10, rheostatOhm: 0 });
     const highR = seriesCircuit({ rheostatOhm: 40 });
     const open = seriesCircuit({ closed: false });
     return {
       hookeForce: Math.abs(h.forceN - 0.981) < 1e-10,
+      lampOhmLawCurve: lampLow.currentA>0&&Math.abs(1.5-(lampLow.currentA*(.35+8+30*lampLow.currentA*lampLow.currentA)))<1e-9,
+      lampResistanceRises: lampLow.lampResistanceOhm>8&&lampLow.lampResistanceOhm>filamentLamp({rheostatOhm:15}).lampResistanceOhm,
+      lampMeterResolution: Math.abs(lampLow.measuredCurrentA/.0001-Math.round(lampLow.measuredCurrentA/.0001))<1e-10&&Math.abs(lampLow.measuredVoltageV/.001-Math.round(lampLow.measuredVoltageV/.001))<1e-10,
       forceBalanceHorizontal: Math.abs(balanced.idealLeftTensionN*Math.cos(35*Math.PI/180)-balanced.idealRightTensionN*Math.cos(55*Math.PI/180)) < 1e-10,
       forceBalanceVertical: Math.abs(balanced.idealLeftTensionN*Math.sin(35*Math.PI/180)+balanced.idealRightTensionN*Math.sin(55*Math.PI/180)-1.2) < 1e-10,
       forceBalanceAngleSensitivity: steeper.idealLeftTensionN !== balanced.idealLeftTensionN,
@@ -112,5 +127,5 @@
     };
   }
 
-  window.StudyHubOpenLabModels = Object.freeze({ roundTo, clamp, hookeLaw, momentsBalance, forceBalance, seriesCircuit, runChecks, G });
+  window.StudyHubOpenLabModels = Object.freeze({ roundTo, clamp, hookeLaw, momentsBalance, forceBalance, filamentLamp, seriesCircuit, runChecks, G });
 })();
