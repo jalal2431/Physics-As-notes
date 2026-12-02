@@ -1,6 +1,6 @@
 # Cambridge AS Physics 9702 Paper 3 Practical Lab
 
-**Status:** Phases 0–2 are merged into main. Phase 3 is in development; Lab 003 is an original Equilibrium of Forces investigation. Live preview/browser QA and release verification remain pending.  
+**Status:** Phases 0–2 are merged into main. Phase 3 is in development; Labs 003 (Equilibrium of Forces) and 004 (Principle of Moments) are original virtual investigations. Live preview/browser QA and release verification remain pending.  
 **Target syllabus:** Cambridge International AS & A Level Physics 9702, 2025–2027.  
 **Target exam window:** May/June 2027.
 
@@ -83,7 +83,7 @@ All virtual experiments are simulated. Physical apparatus guidance is educationa
 | 0 | Research consolidation, architecture, repository/data boundaries, acceptance criteria | Complete |
 | 1 | Standalone Practical Lab shell, Physics choice flow, complete Skills Academy | Implementation PR open |
 | 2 | Guided Paper 3 virtual labs and assessment workflow | Two original guided labs implemented with structured written evaluation, local persistence and CSV/JSON exports; automated checks pass; live preview/browser QA pending |
-| 3 | Past Paper Labs catalogue and additional experiment models | In progress — Lab 003 Equilibrium of Forces |
+| 3 | Past Paper Labs catalogue and additional experiment models | In progress — Labs 003 and 004 |
 | 4 | Open Laboratory and apparatus interactions | Planned |
 | 5 | Lab Notebook, progress and optional cloud persistence | Planned |
 
