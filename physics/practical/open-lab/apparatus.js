@@ -43,7 +43,7 @@
       question:"How does the added mass affect the position of the balance point?",
       relationship:"x = (M_rule × x_rule + m × x_load) / (M_rule + m)",
       required:["stand","boss","pivot","rule","hanger","masses"],
-      requiredConnections:[{from:"stand",fromPort:"boss",to:"boss",toPort:"stand",label:"Mount boss on stand"},{from:"boss",fromPort:"pivot",to:"pivot",toPort:"support",label:"Attach pivot support to boss"},{from:"pivot",fromPort:"rule",to:"rule",toPort:"stand",label:"Support metre rule on pivot"},{from:"rule",fromPort:"hanger",to:"hanger",toPort:"spring",label:"Suspend hanger from rule"},{from:"hanger",fromPort:"masses",to:"masses",toPort:"hanger",label:"Load the hanger"}],
+      requiredConnections:[{from:"stand",fromPort:"boss",to:"boss",toPort:"stand",label:"Mount boss on stand"},{from:"boss",fromPort:"pivot",to:"pivot",toPort:"support",label:"Attach pivot support to boss"},{from:"pivot",fromPort:"rule",to:"rule",toPort:"stand",label:"Support metre rule on pivot"},{from:"rule",fromPort:"hanger",to:"hanger",toPort:"rule",label:"Suspend hanger from rule"},{from:"hanger",fromPort:"masses",to:"masses",toPort:"hanger",label:"Load the hanger"}],
       variables:["added mass","balance-point position"],
       modelNotes:"Uniform 1.00 m rule mass = 0.120 kg, rule centre of mass at 0.500 m, and added load position = 0.850 m. The balance point is the centre of mass of the combined rule-and-load system. The metre rule display resolves 1 mm. Small bounded repeat offsets represent reading scatter and are deterministic.",
       output:"Balance-point position against added mass; use the model relationship to interpret the trend."
