@@ -2,7 +2,7 @@
 
 **Branch:** `physics/p3-phase-3-force-equilibrium`  
 **Scope:** New Phase 3 practical work under `physics/practical/` only.  
-**Validation date:** 2 December 2026.
+**Validation date:** 3 December 2026.
 
 ## Implemented
 
@@ -13,8 +13,26 @@
 - Lab 007 — Torsional Oscillations.
 - Lab 008 — Mass–Spring Systems in Series and Parallel.
 - Lab 009 — Simple Pendulum.
+- Lab 010 — EMF and Internal Resistance.
 - Searchable selected Paper 3 context catalogue covering 29 Q1/Q2 context pairs from 2024–2026.
 - Updated Practical Lab navigation and phase documentation.
+
+## Lab 010 model specification
+
+- Ideal cell configured with emf E = 1.50 V and internal resistance r = 2.00 Ω.
+- Five external load resistances: 2, 3, 4, 6 and 10 Ω.
+- Three paired terminal-voltage/current readings per load (15 pairs total); display resolutions are 0.01 V and 0.001 A.
+- Students calculate mean V and I, plot terminal voltage V against current I, estimate gradient/intercept, then recover r = −gradient and E = intercept.
+- Deterministic offsets are fixed teaching values, not a statistical model of a real cell. Repeat half-ranges for V and I are shown separately.
+- Model assumptions and limitations include constant emf/internal resistance, ideal resistive load, and neglected polarisation, heating, meter loading and lead/contact resistance.
+- The investigation is original StudyHub content and is not attributed to a particular Cambridge paper.
+
+## Lab 010 validation status
+
+- The model equations were independently checked against the configured ideal cell values.
+- The rounded deterministic dataset gives a least-squares gradient of approximately −2.0021 V A⁻¹ and intercept 1.5008 V, recovering r ≈ 2.0021 Ω and E ≈ 1.5008 V.
+- Source-level test assertions have been added for paired readings, processing, regression, parameter recovery and invalid inputs. The test file has not yet been executed in a Node runtime.
+- Static syntax, HTML-selector, browser interaction, localStorage refresh and CSV/JSON end-to-end checks remain outstanding.
 
 ## Lab 006 model specification
 
