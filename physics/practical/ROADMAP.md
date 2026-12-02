@@ -94,7 +94,7 @@ Phase 4 turns the guided-lab foundation into a student-directed virtual apparatu
 - [x] Add a separate Open Laboratory implementation branch: `physics/p4-open-laboratory`.
 - [x] Create a syllabus-mapped apparatus catalogue.
 - [x] Add a deterministic Hooke's-law model and a low-voltage series-circuit model.
-- [x] Let students add/remove required virtual apparatus before measurements unlock.
+- [x] Let students add/remove required virtual apparatus and create required apparatus relationships before measurements unlock.
 - [x] Let students vary suspended mass and rheostat resistance.
 - [x] Model metre-rule, ammeter and voltmeter resolution.
 - [x] Record readings in a results table; export CSV and JSON.
