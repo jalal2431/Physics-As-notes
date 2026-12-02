@@ -29,7 +29,7 @@
 - Force-equilibrium, moments-balance and tube-flow model test suites executed; all passed.
 - JavaScript syntax parsing passed for the three lab workflows, their model files/tests and the catalogue script.
 - New lab pages checked for duplicate HTML IDs and missing static JavaScript selectors; none found.
-- Catalogue DOM behaviour checked with a lightweight test harness:
+- Catalogue JavaScript syntax checked after adding the 2025/32 Q1 cross-link to Lab 006; the selected context now points directly to the LDR investigation. Earlier catalogue DOM behaviour was checked with a lightweight test harness:
   - 29 context cards render.
   - Q1 filter hides Q2 descriptions.
   - Q2 filter hides Q1 descriptions.
