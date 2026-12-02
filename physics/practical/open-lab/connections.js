@@ -11,6 +11,6 @@ function inspect(e,bench,connections){const readyItems=e.required.every(x=>bench
 function add(rows,aValue,bValue){const a=parse(aValue),b=parse(bValue);if(!a||!b||a.apparatus===b.apparatus||!compatible(a,b))throw Error('Choose compatible ports on two different apparatus items.');const c={from:a.apparatus,fromPort:a.port,to:b.apparatus,toPort:b.port};return rows.some(x=>key(x)===key(c))?rows.slice():rows.concat([c]);}
 const endpointOptions=bench=>bench.flatMap(a=>(P[a]||[]).map(p=>({value:ep(a,p[0]),label:a+' — '+p[1]})));
 const endpointLabel=(a,p)=>{const x=port(a,p);return x?a+' · '+x[1]:a+' · unknown port';};
-const runChecks=()=>({typedPorts:compatible({apparatus:'stand',port:'boss'},{apparatus:'boss',port:'stand'}),incompatiblePortsRejected:!compatible({apparatus:'stand',port:'boss'},{apparatus:'spring',port:'boss'}),legacyConnectionsRejected:!validConnection({from:'stand',to:'boss'},['stand','boss'])});
+const runChecks=()=>({pivotRuleSupportCompatible:compatible({apparatus:"pivot",port:"rule"},{apparatus:"rule",port:"pivot"}),typedPorts:compatible({apparatus:'stand',port:'boss'},{apparatus:'boss',port:'stand'}),incompatiblePortsRejected:!compatible({apparatus:'stand',port:'boss'},{apparatus:'spring',port:'boss'}),legacyConnectionsRejected:!validConnection({from:'stand',to:'boss'},['stand','boss'])});
 window.StudyHubOpenLabConnections=Object.freeze({inspect,add,remove:(rows,i)=>rows.filter((x,n)=>n!==i),runChecks,validConnection,endpointOptions,endpointLabel});
 })();
