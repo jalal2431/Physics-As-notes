@@ -232,3 +232,8 @@ The topology module now has a second graph validator for the spring-extension in
 ## Build 03 — moments investigation
 
 The Open Laboratory now includes a second mechanics model: a uniform metre rule supported by a virtual knife-edge pivot with an added load at a fixed position. A typed-port support graph validates the stand/boss/pivot/rule/load path. The model calculates the combined centre-of-mass position and quantises the measured balance point to the metre-rule resolution. Repeated readings include a bounded deterministic reading offset. The model does not claim to solve arbitrary static-equilibrium systems.
+
+
+## Build 03 — balancing a metre rule
+
+The third Open Laboratory experiment is registered in the same experiment catalogue and reuses the typed apparatus, port, placement and results infrastructure. `momentsBalance` computes the combined centre-of-mass position for a uniform metre rule and a point load at a fixed position. The UI records the 1 mm-quantised balance point separately from the ideal model value. `validateMoments` requires the six apparatus items and the five exact typed relationships, then confirms the support path in the graph. Existing local sessions are migrated additively so adding the new experiment does not erase previous Hooke/circuit records.
