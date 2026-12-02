@@ -17,7 +17,9 @@
     { id:"force-sensor-right", name:"Force sensor B", icon:"↖", group:"Measurement", detail:"0–5 N virtual force sensor; 0.01 N display resolution.", tags:["mechanics"] },
     { id:"force-ring", name:"Force ring", icon:"◉", group:"Mechanics", detail:"Virtual central ring joining two support tensions and a hanging load.", tags:["mechanics"] },
     { id:"newton-meter", name:"Newton meter", icon:"↕", group:"Measurement", detail:"Force measurement instrument; available for later mechanics models.", tags:["mechanics"] },
-    { id:"stopwatch", name:"Stopwatch", icon:"◷", group:"Measurement", detail:"Digital timing instrument for future motion investigations.", tags:["mechanics"] },
+    { id:"stopwatch", name:"Stopwatch", icon:"◷", group:"Measurement", detail:"Digital stopwatch; total-time display resolves 0.01 s.", tags:["mechanics"] },
+    { id:"pendulum-string", name:"Light pendulum string", icon:"╱", group:"Mechanics", detail:"Virtual light, inextensible string for a small-angle pendulum model.", tags:["mechanics"] },
+    { id:"pendulum-bob", name:"Pendulum bob", icon:"●", group:"Mechanics", detail:"Virtual compact bob; model assumes a point mass.", tags:["mechanics"] },
     { id:"cell", name:"1.5 V cell", icon:"▣", group:"Electricity", detail:"Low-voltage virtual DC source with modelled internal resistance.", tags:["electricity"] },
     { id:"leads", name:"Connecting leads", icon:"⌁", group:"Electricity", detail:"Virtual connection set for the circuit investigation.", tags:["electricity"] },
     { id:"switch", name:"Switch", icon:"⏻", group:"Electricity", detail:"Opens or closes the simulated circuit.", tags:["electricity"] },
@@ -88,6 +90,17 @@
       variables:["rheostat resistance","total current","branch currents"],
       modelNotes:"A 1.50 V cell with 0.35 Ω internal resistance supplies 15.0 Ω and 30.0 Ω resistors in parallel. The equivalent parallel resistance is 10.0 Ω. The rheostat adds 0–20 Ω in series. The ammeter measures total current before the split; the voltmeter measures the potential difference across the parallel network. Displays resolve 0.1 mA and 1 mV.",
       output:"Compare total current with the sum of the two branch currents; investigate how the branch resistances affect current division."
+    },
+    pendulum: {
+      id:"pendulum", title:"Simple pendulum", family:"Mechanics",
+      description:"Investigate how the period of a simple pendulum depends on its length.",
+      question:"How does the period of a simple pendulum change when its length is varied?",
+      relationship:"T = 2π√(L/g)",
+      required:["stand","boss","pendulum-string","pendulum-bob","stopwatch","rule"],
+      requiredConnections:[{from:"stand",fromPort:"boss",to:"boss",toPort:"stand",label:"Mount boss on stand"},{from:"boss",fromPort:"pendulum",to:"pendulum-string",toPort:"top",label:"Suspend pendulum string from boss"},{from:"pendulum-string",fromPort:"bottom",to:"pendulum-bob",toPort:"string",label:"Attach bob to string"},{from:"stand",fromPort:"rule",to:"rule",toPort:"stand",label:"Align metre rule for length measurement"}],
+      variables:["pendulum length","period"],
+      modelNotes:"Ideal small-angle pendulum model with g = 9.81 m s⁻². Length varies from 0.30 m to 0.70 m in 0.05 m steps. The stopwatch times ten oscillations and resolves total time to 0.01 s; the period is calculated by dividing by ten. Small bounded deterministic offsets represent timing scatter. Assumptions: point bob, light inextensible string, small angular displacement and negligible damping.",
+      output:"Plot T² against length; use the gradient to estimate g. The live graph displays the measured T² trend but does not fit a best-fit line."
     },
     circuit: {
       id:"circuit", title:"Current and potential difference", family:"Electricity",
