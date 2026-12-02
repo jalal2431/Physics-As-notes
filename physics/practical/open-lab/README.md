@@ -168,3 +168,10 @@ The Open Laboratory now also includes **Equilibrium of forces**. Students assemb
 The model solves the two-dimensional static equilibrium equations, reports both ideal and 0.01 N-quantised support tensions, and calculates horizontal residual and vertical resultant. It assumes massless connectors, ideal sensors and static equilibrium. The operating range is explicitly bounded. This is a constrained two-support model, not a general force-network solver.
 
 Automated checks verify horizontal and vertical equilibrium, angle sensitivity, sensor resolution and operating-range enforcement. The topology graph accepts the complete sensor/ring/load arrangement and rejects a missing sensor branch. Fake-DOM integration confirms apparatus assembly, control unlock, reading capture and results table columns. Real-browser QA and actual download verification remain release gates.
+
+
+## Build 03 — filament-lamp I–V investigation
+
+A fifth Open Laboratory investigation, **Filament lamp I–V**, uses the low-voltage cell, switch, rheostat, ammeter, voltmeter and filament lamp. The student changes the series rheostat from 0 Ω to 20 Ω and records lamp voltage, current and static resistance. The lamp's non-ohmic behaviour is represented by the empirical steady-state relationship V = I(8.0 + 30.0I²). The model solves the source/load equation including 0.35 Ω cell internal resistance. Instrument resolutions remain 0.1 mA and 1 mV.
+
+The circuit graph validates the cell–switch–rheostat–ammeter–lamp loop and the voltmeter branch across the lamp. The model is an empirical teaching curve, not a filament-temperature simulation or a universal lamp law.
