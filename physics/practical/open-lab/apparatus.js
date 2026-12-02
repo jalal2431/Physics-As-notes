@@ -31,7 +31,7 @@
       question:"How does the extension of a spring depend on the applied force?",
       relationship:"F = kx  (within the model's linear-elastic range)",
       required:["stand","boss","spring","hanger","masses","rule"],
-      requiredConnections:[{from:"stand",to:"boss",label:"Mount boss and clamp on stand"},{from:"boss",to:"spring",label:"Suspend spring from clamp"},{from:"spring",to:"hanger",label:"Attach mass hanger to spring"},{from:"hanger",to:"masses",label:"Place load on hanger"},{from:"stand",to:"rule",label:"Align metre rule with spring"}],
+      requiredConnections:[{from:"stand",fromPort:"boss",to:"boss",toPort:"stand",label:"Mount boss and clamp on stand"},{from:"boss",fromPort:"spring",to:"spring",toPort:"boss",label:"Suspend spring from clamp"},{from:"spring",fromPort:"hanger",to:"hanger",toPort:"spring",label:"Attach mass hanger to spring"},{from:"hanger",fromPort:"masses",to:"masses",toPort:"hanger",label:"Place load on hanger"},{from:"stand",fromPort:"rule",to:"rule",toPort:"stand",label:"Align metre rule with spring"}],
       variables:["mass","spring constant"],
       modelNotes:"Ideal Hooke's-law model with k = 25.0 N m⁻¹ and g = 9.81 m s⁻². The metre rule displays to 1 mm. Small bounded repeat offsets represent reading scatter; they are deterministic so results can be reproduced.",
       output:"Force against extension; estimate the spring constant from the gradient."
@@ -42,7 +42,7 @@
       question:"How does the total series resistance affect current in a low-voltage DC circuit?",
       relationship:"I = ε / (R + r)",
       required:["cell","leads","switch","resistor","rheostat","ammeter","voltmeter"],
-      requiredConnections:[{from:"cell",to:"switch",label:"Cell to switch"},{from:"switch",to:"rheostat",label:"Switch to rheostat"},{from:"rheostat",to:"ammeter",label:"Rheostat to ammeter"},{from:"ammeter",to:"resistor",label:"Ammeter to fixed resistor"},{from:"resistor",to:"cell",label:"Complete series return path"},{from:"resistor",to:"voltmeter",label:"Connect voltmeter across fixed resistor"}],
+      requiredConnections:[{from:"cell",fromPort:"positive",to:"switch",toPort:"input",label:"Cell positive to switch input"},{from:"switch",fromPort:"output",to:"rheostat",toPort:"input",label:"Switch output to rheostat input"},{from:"rheostat",fromPort:"output",to:"ammeter",toPort:"input",label:"Rheostat output to ammeter input"},{from:"ammeter",fromPort:"output",to:"resistor",toPort:"input",label:"Ammeter output to resistor input"},{from:"resistor",fromPort:"output",to:"cell",toPort:"negative",label:"Resistor output to cell negative"},{from:"resistor",fromPort:"input",to:"voltmeter",toPort:"positive",label:"Voltmeter positive probe across resistor input"},{from:"resistor",fromPort:"output",to:"voltmeter",toPort:"negative",label:"Voltmeter negative probe across resistor output"}],
       variables:["rheostat resistance","switch state"],
       modelNotes:"Ideal DC series circuit with ε = 1.50 V, cell internal resistance r = 0.35 Ω and fixed load R = 10.0 Ω. The rheostat adds 0–40 Ω in series. The ammeter display resolves 0.1 mA and the voltmeter resolves 0.001 V. The voltmeter reports the potential difference across the fixed resistor.",
       output:"Current against total resistance; compare measured values with the series-circuit model."
