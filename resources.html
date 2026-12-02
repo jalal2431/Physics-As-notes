@@ -10,7 +10,8 @@
 <link rel="stylesheet" href="platform/platform.css">
 <style>
 /* Resource Library — uses the shared Study Hub palette and components. */
-.resource-hero{position:relative;overflow:hidden;text-align:left;padding:2.5rem 1.6rem 1.7rem;margin:1.2rem 0 1.3rem;border:1px solid var(--line);border-radius:26px;background:radial-gradient(ellipse at 92% 8%,#4ade8018,transparent 38%),radial-gradient(ellipse at 8% 100%,#a78bfa22,transparent 42%),linear-gradient(135deg,#171b38,#0e1122 72%)}
+.resource-hero{position:relative;overflow:hidden;text-align:left;padding:2.1rem 2rem;margin:1.2rem 0 1.3rem;border:1px solid var(--line);border-radius:26px;background:radial-gradient(ellipse at 92% 8%,#4ade8018,transparent 38%),radial-gradient(ellipse at 8% 100%,#a78bfa22,transparent 42%),linear-gradient(135deg,#171b38,#0e1122 72%)}
+.hero-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(250px,.8fr);align-items:center;gap:1rem}.hero-copy{min-width:0}.hero-art{width:100%;max-width:390px;justify-self:end;filter:drop-shadow(0 18px 28px #0005)}.hero-art svg{display:block;width:100%;height:auto}.hero-orbit{transform-origin:50% 50%;animation:orbit 24s linear infinite}@keyframes orbit{to{transform:rotate(360deg)}}
 .resource-hero:after{content:"";position:absolute;width:230px;height:230px;border:1px solid #a78bfa2b;border-radius:50%;right:-72px;top:-112px;box-shadow:0 0 0 25px #a78bfa08,0 0 0 52px #38bdf808;pointer-events:none}
 .resource-hero>*{position:relative;z-index:1}
 .resource-hero h1{font-size:clamp(2.1rem,5vw,3.3rem);max-width:17ch}
@@ -23,10 +24,10 @@
 .resource-stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:.8rem 1rem;min-width:0}
 .resource-stat b{display:block;font:700 1.45rem 'Source Serif 4',Georgia,serif}
 .resource-stat span{font-size:.78rem;color:var(--mut)}
-.controls{display:grid;grid-template-columns:minmax(200px,1.6fr) repeat(2,minmax(140px,.7fr)) auto;gap:.65rem;align-items:center;padding:1rem;background:#101429;border:1px solid var(--line);border-radius:18px;margin:1rem 0}
+.controls{display:grid;grid-template-columns:minmax(190px,1.5fr) repeat(3,minmax(125px,.75fr)) auto;gap:.65rem;align-items:center;padding:1rem;background:#101429;border:1px solid var(--line);border-radius:18px;margin:1rem 0}
 .controls input,.controls select{width:100%;min-width:0;background:#090d1b;border:1px solid var(--line);color:var(--fg);border-radius:11px;padding:.68rem .8rem;font:inherit;font-size:.9rem}
 .controls label{display:grid;gap:.25rem;font-size:.72rem;color:var(--mut);font-weight:600}
-.subject-tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin:1.2rem 0 .7rem}
+.subject-tabs{display:none}
 .subject-tab{border:1px solid var(--line);background:var(--card);color:var(--mut);padding:.55rem .9rem;border-radius:12px;font:600 .88rem Inter,system-ui,sans-serif;cursor:pointer}
 .subject-tab[aria-pressed=true]{color:var(--fg);border-color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,var(--card));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 20%,transparent)}
 .subject-tab[data-subject=maths]{--accent:#a78bfa}.subject-tab[data-subject=physics]{--accent:#38bdf8}.subject-tab[data-subject=cs]{--accent:#4ade80}
@@ -61,7 +62,7 @@
 .method{padding:1rem;border:1px solid var(--line);border-radius:15px;background:var(--card)}
 .method b{display:block;margin-bottom:.25rem}.method p{color:var(--mut);font-size:.82rem;margin:0}
 .result-count{color:var(--mut);font-size:.8rem;margin:.65rem 0}
-@media(max-width:760px){.resource-stats{grid-template-columns:repeat(2,1fr)}.controls{grid-template-columns:1fr 1fr}.controls label:first-child{grid-column:1/-1}.resource-grid{grid-template-columns:1fr}.method-grid{grid-template-columns:1fr}.subject-intro{align-items:flex-start;flex-direction:column}}
+@media(max-width:760px){.resource-stats{grid-template-columns:repeat(2,1fr)}.hero-layout{grid-template-columns:1fr}.hero-art{max-width:300px;justify-self:center;margin-top:.5rem}.controls{grid-template-columns:1fr 1fr}.controls label:first-child{grid-column:1/-1}.resource-grid{grid-template-columns:1fr}.method-grid{grid-template-columns:1fr}.subject-intro{align-items:flex-start;flex-direction:column}}
 @media(max-width:430px){.resource-hero{padding:1.7rem 1rem}.controls{grid-template-columns:1fr}.controls label:first-child{grid-column:auto}.resource-stats{gap:.5rem}.resource-stat{padding:.7rem}}
 @media(prefers-reduced-motion:reduce){.resource-card{transition:none}.resource-card:hover{transform:none}}
 </style>
@@ -74,13 +75,13 @@
  <nav class="links" aria-label="Main"><a class="l" href="index.html">Home</a><a class="l" href="about.html">About</a><a class="l" href="resources.html" aria-current="page">Resources</a><span id="authbar"><button class="btn" id="login" type="button" hidden>Log in</button> <button class="btn p" id="signup" type="button" hidden>Sign up</button></span></nav>
 </header>
 <main id="main" tabindex="-1">
-<section class="resource-hero">
+<section class="resource-hero"><div class="hero-layout"><div class="hero-copy">
  <p class="eyebrow">The Study Hub library</p>
  <h1>Good resources.<br>Less searching.</h1>
- <p>A curated collection of notes, teachers, video lessons, formula sheets and practice for Cambridge AS Level. Start with the strongest picks, then compare explanations when a topic needs another approach.</p>
+ <p>A growing collection of notes, teachers, video lessons, formula sheets and practice for Cambridge AS Level. Start with a strong source, then compare explanations when a topic needs another approach.</p>
  <div class="hero-meta"><span class="pill live">● Curated links</span><span class="pill">Cambridge International</span><span class="pill">AS Level · 2027 preparation</span></div>
  <p class="who" id="who" role="status" aria-live="polite"></p>
-</section>
+ </div><div class="hero-art" aria-hidden="true"><svg viewBox="0 0 420 270" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bookGlow" x1="80" y1="60" x2="330" y2="230"><stop stop-color="#A78BFA"/><stop offset="1" stop-color="#38BDF8"/></linearGradient><linearGradient id="pageGlow" x1="110" y1="100" x2="310" y2="210"><stop stop-color="#24294D"/><stop offset="1" stop-color="#11182E"/></linearGradient></defs><circle cx="215" cy="132" r="104" stroke="#A78BFA" stroke-opacity=".2" stroke-width="1.5" stroke-dasharray="5 8"/><circle class="hero-orbit" cx="215" cy="132" r="126" stroke="#38BDF8" stroke-opacity=".22" stroke-width="1.5" stroke-dasharray="3 9"/><circle cx="322" cy="56" r="7" fill="#4ADE80"/><circle cx="88" cy="190" r="5" fill="#38BDF8"/><path d="M104 87L208 111L316 81V197L210 225L104 198V87Z" fill="#0B1022" stroke="#A78BFA" stroke-opacity=".55" stroke-width="2"/><path d="M104 87L210 112V225L104 198V87Z" fill="url(#pageGlow)" stroke="#A78BFA" stroke-opacity=".5"/><path d="M210 112L316 81V197L210 225V112Z" fill="url(#pageGlow)" stroke="#38BDF8" stroke-opacity=".5"/><path d="M210 112V225" stroke="#D8D4FF" stroke-opacity=".5" stroke-width="2"/><path d="M128 118L185 132M128 137L185 151M128 156L178 169M233 133L292 116M233 153L292 136M233 173L279 160" stroke="#A5B4FC" stroke-width="3" stroke-linecap="round" opacity=".72"/><path d="M146 181L163 174L177 184L192 166" stroke="#4ADE80" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M246 191L260 176L273 184L291 163" stroke="#38BDF8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="350" cy="190" r="20" fill="#171D39" stroke="#4ADE80" stroke-opacity=".7"/><path d="M340 190H360M350 180V200" stroke="#4ADE80" stroke-width="2" stroke-linecap="round"/><path d="M67 73L76 55L85 73L103 82L85 91L76 109L67 91L49 82L67 73Z" fill="#A78BFA" fill-opacity=".8"/><text x="193" y="42" fill="#C4B5FD" font-family="monospace" font-size="11" letter-spacing="2">LEARN · EXPLORE</text></svg></div></div></section>
 <section class="resource-stats" aria-label="Library overview">
  <div class="resource-stat"><b id="stat-total">—</b><span>Curated resources</span></div>
  <div class="resource-stat"><b>3</b><span>AS subjects</span></div>
@@ -91,15 +92,10 @@
  <div class="subject-intro"><div><p class="eyebrow">Browse the library</p><h2 id="browse-title">Find your next resource</h2><p>Search by provider, topic or resource type. Filter by subject and access so you can find something useful quickly.</p></div></div>
  <div class="controls">
   <label>Search resources<input id="search" type="search" placeholder="Try “kinematics”, “PapersDock”…" autocomplete="off"></label>
+  <label>Subject<select id="subject-filter"><option value="all">All subjects</option><option value="maths">Mathematics · 9709</option><option value="physics">Physics · 9702</option><option value="cs">Computer Science · 9618</option></select></label>
   <label>Resource type<select id="type"><option value="all">All types</option><option value="notes">Written notes</option><option value="video">Video lessons</option><option value="practice">Practice and questions</option><option value="reference">Official references</option><option value="book">Books and courses</option></select></label>
   <label>Access<select id="access"><option value="all">Any access</option><option value="free">Free</option><option value="mixed">Free + paid</option><option value="paid">Paid</option></select></label>
   <button class="btn" id="reset" type="button">Reset filters</button>
- </div>
- <div class="subject-tabs" role="group" aria-label="Filter by subject">
-  <button class="subject-tab" data-subject="all" aria-pressed="true" type="button">All subjects</button>
-  <button class="subject-tab" data-subject="maths" aria-pressed="false" type="button">∑ Mathematics · 9709</button>
-  <button class="subject-tab" data-subject="physics" aria-pressed="false" type="button">⚛ Physics · 9702</button>
-  <button class="subject-tab" data-subject="cs" aria-pressed="false" type="button">&lt;/&gt; Computer Science · 9618</button>
  </div>
  <p class="result-count" id="result-count" aria-live="polite"></p>
  <div class="resource-grid" id="resource-grid"></div>
@@ -214,7 +210,30 @@ function render(){
   if(subject!=='all'&&r.subject!==subject)return false;
   if(type!=='all'&&r.type.indexOf(type)<0)return false;
   if(access!=='all'&&r.access!==access)return false;
-  var hay=[r.name,r.provider,r.coverage,r.desc,r.fit].concat(r.tags).join(' ').toLowerCase();
+  var topicCoverage={
+   'talha-notes':'physical quantities units measurements kinematics motion displacement velocity acceleration graphs dynamics forces momentum density pressure work energy power waves superposition electricity dc circuits practical paper 3 uncertainties',
+   'talha-youtube':'physical quantities units measurements kinematics motion displacement velocity acceleration graphs dynamics forces momentum density pressure work energy power waves superposition electricity dc circuits practical paper 3 uncertainties',
+   'accelerate-physics':'physical quantities units measurements kinematics motion displacement velocity acceleration graphs dynamics forces momentum density pressure work energy power waves superposition electricity dc circuits',
+   'prosperity':'physical quantities units measurements kinematics motion displacement velocity acceleration graphs dynamics forces momentum density pressure work energy power waves superposition electricity practical',
+   'sir-usama':'physical quantities units measurements kinematics motion displacement velocity acceleration graphs dynamics forces momentum',
+   'lumiexams-physics':'physical quantities units measurements kinematics motion displacement velocity acceleration graphs dynamics forces momentum density pressure work energy power waves superposition electricity',
+   'prepwithtee':'physical quantities units measurements kinematics motion displacement velocity acceleration graphs dynamics forces momentum density pressure work energy power waves superposition electricity',
+   'etphysics':'physical quantities units measurements kinematics motion displacement velocity acceleration graphs dynamics forces momentum density pressure work energy power waves superposition electricity practical paper 3 uncertainties',
+   'erphysics':'kinematics motion displacement velocity acceleration graphs dynamics forces momentum density pressure work energy power waves superposition electricity',
+   'alpha-learning':'a2 paper 5 practical data analysis uncertainties graphs',
+   'math-accelerate':'quadratics functions coordinate geometry circular measure trigonometry series binomial differentiation integration kinematics motion forces equilibrium momentum newton laws work energy power mechanics',
+   'mathlete':'quadratics functions coordinate geometry circular measure trigonometry series binomial differentiation integration kinematics motion forces equilibrium momentum newton laws work energy power mechanics',
+   'mathtank':'quadratics functions coordinate geometry circular measure trigonometry series binomial differentiation integration kinematics motion forces equilibrium momentum newton laws work energy power mechanics',
+   'mathprep':'quadratics functions coordinate geometry circular measure trigonometry series binomial differentiation integration kinematics motion forces equilibrium momentum newton laws work energy power mechanics',
+   'cambridge-maths-resourceplus':'quadratics functions coordinate geometry circular measure trigonometry series binomial differentiation integration mechanics kinematics forces equilibrium momentum newton laws work energy power',
+   'cambridge-cs-guide':'data representation number systems binary hexadecimal text images sound compression communication networks internet hardware logic gates processor cpu assembly system software operating systems security privacy data integrity databases algorithms programming',
+   'papersdock':'data representation number systems binary hexadecimal text images sound compression communication networks internet hardware logic gates processor cpu assembly system software operating systems security privacy data integrity databases algorithms programming',
+   'haguin-cs':'data representation number systems binary hexadecimal text images sound compression communication networks internet hardware logic gates processor cpu assembly system software operating systems security privacy data integrity databases algorithms programming python pseudocode algorithms arrays',
+   'haguin-youtube':'data representation number systems binary hexadecimal text images sound compression communication networks internet hardware logic gates processor cpu assembly system software operating systems security privacy data integrity databases algorithms programming python pseudocode algorithms arrays',
+   'compsci-learn':'data representation number systems binary hexadecimal text images sound compression communication networks internet hardware logic gates processor cpu assembly system software operating systems security privacy data integrity databases algorithms',
+   'cswithzak':'programming python pseudocode algorithms arrays searching sorting linked lists data structures data representation hardware networks processor system software security'
+  };
+  var hay=[r.name,r.provider,r.coverage,r.desc,r.fit].concat(r.tags).concat((topicCoverage[r.id]||'').split(' ')).join(' ').toLowerCase();
   return !query||hay.indexOf(query.toLowerCase())>-1;
  });
  filtered.sort(function(a,b){return (b.featured?1:0)-(a.featured?1:0)||a.name.localeCompare(b.name)});
@@ -231,7 +250,7 @@ document.querySelectorAll('.subject-tab').forEach(function(b){b.addEventListener
 document.getElementById('search').addEventListener('input',function(e){query=e.target.value.trim();render()});
 document.getElementById('type').addEventListener('change',function(e){type=e.target.value;render()});
 document.getElementById('access').addEventListener('change',function(e){access=e.target.value;render()});
-document.getElementById('reset').addEventListener('click',function(){subject='all';query='';type='all';access='all';document.getElementById('search').value='';document.getElementById('type').value='all';document.getElementById('access').value='all';document.querySelectorAll('.subject-tab').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.subject==='all'))});render();document.getElementById('search').focus()});
+document.getElementById('reset').addEventListener('click',function(){subject='all';query='';type='all';access='all';document.getElementById('search').value='';document.getElementById('subject-filter').value='all';document.getElementById('type').value='all';document.getElementById('access').value='all';render();document.getElementById('search').focus()});
 document.getElementById('stat-total').textContent=data.length;
 document.getElementById('stat-free').textContent=data.filter(function(r){return r.access!=='paid'}).length;
 render();
