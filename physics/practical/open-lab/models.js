@@ -73,7 +73,7 @@
     for(let i=0;i<64;i++){const mid=(low+high)/2,required=mid*(internalResistanceOhm+rheostatOhm+baseResistanceOhm+nonlinearityOhmPerA2*mid*mid);if(required>emfV)high=mid;else low=mid;}
     const currentA=(low+high)/2,lampResistanceOhm=baseResistanceOhm+nonlinearityOhmPerA2*currentA*currentA,lampVoltageV=currentA*lampResistanceOhm;
     const currentOffset=[-.00006,.00006,.00001,-.00003,.00004][((repeat%5)+5)%5],voltageOffset=[-.0006,.0006,.0001,-.0003,.0004][((repeat%5)+5)%5];
-    const measuredCurrentA=roundTo(currentA+currentOffset,0.0001),measuredVoltageV=roundTo(lampVoltageV+voltageOffset,0.001);
+    const measuredCurrentA=roundTo(Math.max(0,currentA+currentOffset),0.0001),measuredVoltageV=roundTo(Math.max(0,lampVoltageV+voltageOffset),0.001);
     return {closed:true,topologyValidated:!!topology,currentA,measuredCurrentA,lampVoltageV,measuredVoltageV,staticResistanceOhm:measuredVoltageV>0?measuredVoltageV/measuredCurrentA:Infinity,lampResistanceOhm,rheostatOhm,repeat:repeat+1};
   }
 
@@ -84,7 +84,7 @@
      if(!circuitClosed)return {closed:false,topologyValidated:!!topology,equivalentResistanceOhm:Infinity,totalResistanceOhm:Infinity,currentA:0,measuredCurrentA:0,networkVoltageV:0,measuredVoltageV:0,branchCurrentAA:0,branchCurrentBA:0};
     const equivalentResistanceOhm=1/(1/resistanceAOhm+1/resistanceBOhm),totalResistanceOhm=internalResistanceOhm+rheostatOhm+equivalentResistanceOhm,currentA=emfV/totalResistanceOhm,networkVoltageV=currentA*equivalentResistanceOhm,branchCurrentAA=networkVoltageV/resistanceAOhm,branchCurrentBA=networkVoltageV/resistanceBOhm;
     const currentOffset=[-.00006,.00006,.00001,-.00003,.00004][((repeat%5)+5)%5],voltageOffset=[-.0006,.0006,.0001,-.0003,.0004][((repeat%5)+5)%5];
-    const measuredCurrentA=roundTo(currentA+currentOffset,.0001),measuredVoltageV=roundTo(networkVoltageV+voltageOffset,.001);
+    const measuredCurrentA=roundTo(Math.max(0,currentA+currentOffset),.0001),measuredVoltageV=roundTo(Math.max(0,networkVoltageV+voltageOffset),.001);
     // The ammeter is the only current meter in this setup. Branch currents are
     // calculated from its displayed total using the conductance ratio, so KCL
     // remains true in the recorded dataset without pretending branch meters exist.
@@ -111,9 +111,9 @@
       closed: true,
       topologyValidated: !!topology,
       currentA,
-      measuredCurrentA: roundTo(currentA+currentOffset, 0.0001),
+      measuredCurrentA: roundTo(Math.max(0,currentA+currentOffset), 0.0001),
       loadVoltageV,
-      measuredVoltageV: roundTo(loadVoltageV+voltageOffset, 0.001),
+      measuredVoltageV: roundTo(Math.max(0,loadVoltageV+voltageOffset), 0.001),
       repeat: repeat+1,
       totalResistanceOhm
     };
@@ -140,6 +140,7 @@
     const topologyOpenGates= !filamentLamp({topology:openTopology}).closed && !parallelCircuit({topology:openTopology}).closed && !seriesCircuit({topology:openTopology}).closed;
     const boundariesAccepted=hookeLaw({massKg:.05}).forceN>0&&hookeLaw({massKg:.25}).forceN>0&&momentsBalance({massKg:.05}).measuredBalancePositionM>0&&momentsBalance({massKg:.25}).measuredBalancePositionM<1&&simplePendulum({lengthM:.30}).idealPeriodS>0&&simplePendulum({lengthM:.70}).idealPeriodS>0&&forceBalance({leftAngleDeg:25}).idealLeftTensionN>0&&forceBalance({leftAngleDeg:55}).idealLeftTensionN>0&&filamentLamp({rheostatOhm:0}).measuredCurrentA>0&&filamentLamp({rheostatOhm:20}).measuredCurrentA>0&&parallelCircuit({rheostatOhm:0}).measuredCurrentA>0&&parallelCircuit({rheostatOhm:20}).measuredCurrentA>0&&seriesCircuit({rheostatOhm:0}).measuredCurrentA>0&&seriesCircuit({rheostatOhm:40}).measuredCurrentA>0;
     const meterRangesRespected=filamentLamp({}).measuredCurrentA<=.2&&parallelCircuit().measuredCurrentA<=.2&&seriesCircuit({}).measuredCurrentA<=.2&&filamentLamp({}).measuredVoltageV<=2&&parallelCircuit().measuredVoltageV<=2&&seriesCircuit({}).measuredVoltageV<=2&&forceBalance({weightN:5,leftAngleDeg:25}).measuredRightTensionN<=5;
+    const zeroEmfReadingsNonNegative=[filamentLamp({emfV:0}),parallelCircuit({emfV:0}),seriesCircuit({emfV:0})].every(r=>r.measuredCurrentA>=0&&r.measuredVoltageV>=0);
     const c = seriesCircuit({ emfV: 1.5, internalResistanceOhm: 0.35, fixedResistanceOhm: 10, rheostatOhm: 0 });
     const highR = seriesCircuit({ rheostatOhm: 40 });
     const open = seriesCircuit({ closed: false });
@@ -154,6 +155,7 @@
       openTopologyGatesAllCircuitModels: topologyOpenGates,
       allDocumentedBoundariesAccepted: boundariesAccepted,
       instrumentRangesRespected: meterRangesRespected,
+      zeroEmfReadingsNonNegative,
       parallelEquivalentResistance: Math.abs(parallel.equivalentResistanceOhm-10)<1e-12,
       parallelCurrentConservation: Math.abs(parallel.currentA-parallel.idealBranchCurrentAA-parallel.idealBranchCurrentBA)<1e-12,
       parallelMeasuredCurrentConservation: Math.abs(parallel.measuredCurrentA-parallel.branchCurrentAA-parallel.branchCurrentBA)<1e-12,
