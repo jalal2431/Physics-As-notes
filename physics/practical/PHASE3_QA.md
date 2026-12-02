@@ -14,8 +14,24 @@
 - Lab 008 — Mass–Spring Systems in Series and Parallel.
 - Lab 009 — Simple Pendulum.
 - Lab 010 — EMF and Internal Resistance.
+- Lab 011 — Filament Lamp I–V Characteristic.
 - Searchable selected Paper 3 context catalogue covering 29 Q1/Q2 context pairs from 2024–2026.
 - Updated Practical Lab navigation and phase documentation.
+
+## Lab 011 model specification
+
+- Original non-ohmic filament-lamp investigation; not attributed to a specific Cambridge question.
+- Ten voltage settings from 0.5 V to 5.0 V in 0.5 V increments; three current readings per setting (30 readings).
+- Simplified steady-state model: V = I(R₀ + aI²), with R₀ = 5.0 Ω and a = 30.0 Ω A⁻². Current is solved numerically by bisection.
+- Students calculate mean current, static resistance V/I, plot I against V, estimate a tangent gradient and calculate dynamic resistance as 1/(dI/dV).
+- Model explicitly distinguishes static from dynamic resistance. Thermal transients, explicit filament temperature, supply internal resistance, lead resistance and meter loading are omitted.
+- Current display resolution is 0.001 A; deterministic offsets are fixed teaching values rather than random measurement noise.
+
+## Lab 011 validation status
+
+- Source files and model test assertions added for the implicit V–I relation, monotonicity, increasing static resistance, deterministic readings, processing, tangent gradients and invalid inputs.
+- The model test file has not yet been executed in a Node runtime; syntax and numeric regression checks remain outstanding.
+- Browser interaction, responsive layout, persistence refresh, CSV/JSON download and accessibility checks remain outstanding.
 
 ## Lab 010 model specification
 
@@ -56,7 +72,7 @@
   - Q2 filter hides Q1 descriptions.
   - Search and session filtering operate.
   - Related links resolve to the relevant StudyHub labs; the series/parallel context now links to Lab 008.
-- Practical Lab navigation now lists nine guided lab entries and the context catalogue; Lab 006 is linked directly from its May/June 2025 variant 32 context card.
+- Practical Lab navigation now lists eleven guided lab entries and the context catalogue; Lab 006 is linked directly from its May/June 2025 variant 32 context card.
 - Git comparison confirmed the prior Phase 3 changes were under `physics/practical/`.
 
 ## Lab 009 model specification
