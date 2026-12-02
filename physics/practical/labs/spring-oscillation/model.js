@@ -35,7 +35,8 @@ function linearFit(points){
  const gradient=xs.reduce((a,x,i)=>a+(x-xMean)*(ys[i]-yMean),0)/denominator;
  return {gradient,intercept:yMean-gradient*xMean};
 }
-const api=Object.freeze({SPRING_CONSTANT_N_PER_M,MASSES_KG,OFFSETS_SECONDS,idealPeriod,readingFor,processReadings,linearFit});
+function plotPointMatches(expectedMass,expectedPeriodSquared,plottedMass,plottedPeriodSquared,xTolerance,yTolerance){return [expectedMass,expectedPeriodSquared,plottedMass,plottedPeriodSquared,xTolerance,yTolerance].every(Number.isFinite)&&Math.abs(expectedMass-plottedMass)<=xTolerance&&Math.abs(expectedPeriodSquared-plottedPeriodSquared)<=yTolerance;}
+const api=Object.freeze({SPRING_CONSTANT_N_PER_M,MASSES_KG,OFFSETS_SECONDS,idealPeriod,readingFor,processReadings,linearFit,plotPointMatches});
 root.SpringOscillationModel=api;
 if(typeof module!=="undefined"&&module.exports)module.exports=api;
 })(typeof globalThis!=="undefined"?globalThis:this);
