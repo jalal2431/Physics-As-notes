@@ -124,3 +124,10 @@ The validator separately checks voltmeter polarity and placement: the positive p
 The circuit UI now passes the graph-validation result into the series-circuit model. The model refuses a supplied invalid topology and derives whether current flows from the validated loop state. The solver remains deliberately constrained to this one supported series arrangement; it is not a general-purpose circuit solver, does not model arbitrary parallel branches, and does not calculate unknown networks. The connecting-leads item represents the virtual lead kit; each selected port-to-port connection is represented as a graph wire edge rather than a separately draggable lead object.
 
 Automated topology checks cover a valid closed loop, a valid but open switch, a broken series path and incorrect voltmeter probe polarity. Real-browser and mobile QA remain outstanding.
+
+
+## Build 02 progress — port-anchored connectors and placement collision avoidance
+
+Relationship connectors now start and end at apparatus-specific virtual port anchors instead of apparatus-card centres. The geometry module defines the anchor side for each currently supported mechanical and electrical port. Curved SVG paths and terminal dots make the selected relationship easier to interpret. These are schematic UI connectors, not detailed electrical cable geometry.
+
+Apparatus placement now checks the available stage dimensions and card footprints when an item is dropped or repositioned with the keyboard. If the requested grid cell overlaps another item, the placement helper selects the nearest available 5% grid position. The mobile apparatus cards are narrower so the default three-column arrangement remains usable on typical phone widths. The collision model uses conservative rectangular card bounds; it is not a physical collision engine.
