@@ -218,3 +218,15 @@ Add a student lab notebook and consider separate Supabase tables only after sche
 
 
 **Build 04 — seven-investigation fake-DOM integration pass (2026-12-03):** all seven module syntax checks passed; all model, connection, topology, geometry and placement self-checks returned true. Each experiment was assembled with its full required apparatus and typed connections, unlocked, measured, and checked for results-table and graph rendering. CSV header/data and parseable JSON session payloads were generated for all seven. Reinitialization retained one reading per experiment. Corrupted-session recovery removed duplicate apparatus IDs, null connections and malformed rows while retaining valid data. All seven slider controls and all three electrical switches passed interaction checks. These are fake-DOM and isolated V8 tests only; real-browser, native file-download, mobile, accessibility, console/network and full subject regression gates remain open.
+
+
+**Build 04 — full apparatus and feature audit (2026-12-03):**
+- Apparatus audit: 29 catalogue entries; 25 unique active required IDs; 3 planned items; connecting leads integrated into typed links; no missing or duplicate IDs; all 45 required typed connection definitions valid.
+- Experiment libraries now show relevant apparatus only; planned/integrated items are disabled and labelled; unrelated apparatus blocks setup. Legacy version-1 sessions migrate obsolete/extra bench items while preserving valid connections and reading history.
+- Model validation rejects NaN, infinity and invalid repeat indices; documented boundaries and meter ranges pass; electrical models honour topology open/closed state; repeat variation is independent per experiment.
+- Workbench now has 12 unique default positions; fake-DOM tests cover pointer dragging, keyboard movement, rotation, apparatus removal and associated-connection cleanup.
+- Graphs now use measured scatter points; least-squares line, gradient/intercept with units and derived k/g are shown only for Hooke's law and the pendulum. Five-setting test estimates: k = 24.76 N m⁻¹ (model 25.0), g = 9.793 m s⁻² (model 9.81).
+- Results tables and CSV include branch-current sum, horizontal force residual and ideal balance position where relevant. Local-save failure is visible and JSON export remains available.
+- Latest automated result: 7/7 module syntax checks and 87/87 module self-checks pass. Fake-DOM integration passes for all seven investigations, including tables, graphs, CSV/JSON payload shape, persistence, corrupted-session recovery, legacy migration, all sliders and all electrical switches. Additional interaction tests cover drag, keyboard, rotation, invalid ports, extra apparatus and clearing.
+- Full details and limitations: `physics/practical/open-lab/QA_REPORT.md`.
+- Still not passed: real desktop/mobile browser QA, native downloaded-file verification, screen-reader/keyboard review, browser console/network/performance checks, full subject regression and a fresh Vercel preview. No merge, PR or deployment.
