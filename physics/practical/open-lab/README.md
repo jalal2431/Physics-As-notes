@@ -152,3 +152,10 @@ The Open Laboratory now offers a third investigation: balancing a uniform metre 
 The topology validator checks the exact supported stand → boss → pivot → rule → hanger → masses path. Missing support edges prevent measurement, and the model rejects a supplied invalid topology. Automated fake-DOM integration confirmed the complete setup, measurement, local save, slider update and results rendering. The existing Hooke and series-circuit integrations were also rerun. This is a constrained balance-point model, not a general static-equilibrium solver. Real-browser QA and export-download E2E remain release gates.
 
 **Backward compatibility:** local-session migration now adds the new `moments` arrays without discarding pre-existing Hooke or circuit readings and connections from older version-1 local sessions.
+
+
+## Build 03 — force equilibrium investigation
+
+A fourth Open Laboratory investigation, **Equilibrium of forces**, uses a virtual force board, two 0–5 N force sensors, a central force ring, hanger and slotted masses. Students complete six typed connections, vary the left support angle from 25° to 55° while the right angle remains at 55°, and record both sensor tensions and the vertical resultant. Sensor display resolution is 0.01 N.
+
+The model solves the two-dimensional static equilibrium equations for a 1.20 N downward load. It reports ideal and quantised sensor tensions plus horizontal and vertical residuals. Assumptions include massless connectors, ideal sensors and static equilibrium. The model is a two-support equilibrium case, not a general force-network solver.
