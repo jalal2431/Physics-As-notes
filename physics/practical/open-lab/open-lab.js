@@ -68,7 +68,7 @@ root.addEventListener("pointerdown",e=>{
  const handle=e.target.closest("[data-drag-handle]");if(!handle)return;
  const stage=handle.closest(".ol-bench-stage"),card=handle.closest("[data-place]");if(!stage||!card)return;
  const rect=stage.getBoundingClientRect(),id=handle.dataset.dragHandle;
- activeDrag={id,pointerId:e.pointerId,rect,card,stage};
+ activeDrag={id,pointerId:e.pointerId,rect,card,cardRect:card.getBoundingClientRect(),stage};
  try{handle.setPointerCapture(e.pointerId);}catch(err){}
  e.preventDefault();
 });
@@ -81,14 +81,14 @@ root.addEventListener("pointermove",e=>{
 root.addEventListener("pointerup",e=>{
  if(!activeDrag||e.pointerId!==activeDrag.pointerId)return;
  const x=(parseFloat(activeDrag.card.style.left)||P.defaultPosition(0).x),y=(parseFloat(activeDrag.card.style.top)||P.defaultPosition(0).y);
- s.placements=P.moveSafe(s.placements,activeDrag.id,x,y,s.bench,activeDrag.rect.width,activeDrag.rect.height);activeDrag=null;save();render();
+ s.placements=P.moveSafe(s.placements,activeDrag.id,x,y,s.bench,activeDrag.rect.width,activeDrag.rect.height,activeDrag.cardRect.width,activeDrag.cardRect.height);activeDrag=null;save();render();
 });
 root.addEventListener("pointercancel",()=>{if(activeDrag){activeDrag=null;render();}});
 root.addEventListener("keydown",e=>{
  const handle=e.target.closest("[data-drag-handle]");if(!handle)return;
- const id=handle.dataset.dragHandle,p=s.placements[id]||P.defaultPosition(0),stage=handle.closest(".ol-bench-stage"),rect=stage?stage.getBoundingClientRect():{width:400,height:330};let x=p.x,y=p.y;
+ const id=handle.dataset.dragHandle,p=s.placements[id]||P.defaultPosition(0),stage=handle.closest(".ol-bench-stage"),card=handle.closest("[data-place]"),rect=stage?stage.getBoundingClientRect():{width:400,height:330},cardRect=card?card.getBoundingClientRect():{width:92,height:90};let x=p.x,y=p.y;
  if(e.key==="ArrowLeft")x-=5;else if(e.key==="ArrowRight")x+=5;else if(e.key==="ArrowUp")y-=5;else if(e.key==="ArrowDown")y+=5;else return;
- e.preventDefault();s.placements=P.moveSafe(s.placements,id,x,y,s.bench,rect.width,rect.height);save();render();
+ e.preventDefault();s.placements=P.moveSafe(s.placements,id,x,y,s.bench,rect.width,rect.height,cardRect.width,cardRect.height);save();render();
  const next=root.querySelector("[data-drag-handle='"+id+"']");if(next)next.focus();
 });
 root.addEventListener("click",e=>{
