@@ -267,3 +267,8 @@ The third Open Laboratory experiment is registered in the same experiment catalo
 ## Build 03 — repeatability and measured/derived separation
 
 Electrical meter models now apply bounded deterministic offsets before quantisation to their stated resolutions. The parallel model reports total current and network voltage as simulated meter readings, while branch currents remain calculated values derived from the branch resistances and network voltage. UI labels, graph legends and CSV field names explicitly distinguish calculated branch currents from measured total current. Each model's regression suite covers its supported range and core physical relationship.
+
+
+## Build 03 — simple pendulum
+
+`simplePendulum` models the small-angle period T = 2π√(L/g) for lengths from 0.30 m to 0.70 m. It simulates timing ten oscillations, quantises total time to 0.01 s and applies bounded deterministic repeat scatter. The UI derives period and T² from the recorded total time. The support validator requires the stand/boss/string/bob path and a separately supported metre rule. The model assumes a point bob, light inextensible string, small angular displacement and negligible damping; it is not a nonlinear pendulum or damping simulation.
