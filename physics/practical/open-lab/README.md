@@ -91,3 +91,16 @@ The Hooke's-law investigation now requires five explicit port-to-port relationsh
 Legacy saved links without port identities are discarded when the session loads. This is intentional: the new engine does not silently treat old generic links as correctly wired. Students can reconnect the setup using the typed-port selectors.
 
 This is still a constrained connection engine, not freeform wire drawing or a general circuit solver. Visual placement, snapping, orientation, electrical node topology and arbitrary circuit solving remain future Build 02 work.
+
+
+## Build 02 typed-port validation record
+
+Automated checks run against the current branch implementation:
+- JavaScript syntax compilation passed for apparatus, model, connection and UI modules.
+- Connection-engine checks passed for compatible ports, incompatible-port rejection and rejection of legacy untyped connections.
+- Hooke's-law integration harness assembled all six required apparatus items, created all five typed relationships, unlocked the experiment and recorded a reading.
+- Series-circuit integration harness assembled all seven required apparatus items, created all seven typed relationships (including both voltmeter probes), unlocked the experiment and recorded a reading.
+- Existing physics model regression checks all passed.
+- The local session storage key remains isolated as `studyhub.physics.openlab.v1`.
+
+These are automated/fake-DOM integration checks, not real-browser acceptance. Real desktop/mobile browser testing, keyboard and screen-reader checks, visual inspection, refresh persistence in a browser, and actual CSV/JSON download testing remain outstanding.
