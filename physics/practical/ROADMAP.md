@@ -107,7 +107,9 @@ Phase 4 turns the guided-lab foundation into a student-directed virtual apparatu
 - [x] First increment: typed virtual ports, compatibility rules and invalid-port rejection.
 - [x] First increment: experiment-specific endpoint validation for the Hooke's-law and series-circuit setups.
 - [x] First increment: separate positive and negative voltmeter probe connections across the fixed resistor.
-- [ ] Touch-friendly placement, snapping, orientation and adjustment.
+- [x] First spatial workbench increment: pointer/touch dragging, keyboard arrow-key repositioning, 5% grid snapping and quarter-turn icon rotation.
+- [x] Draw saved apparatus relationships on the workbench stage.
+- [ ] Collision avoidance, richer apparatus-specific geometry and port-anchored visual connectors.
 - [ ] Mechanical constraints and support relationships.
 - [ ] A circuit graph with real user-created connections and a solver driven by topology.
 - [ ] Keep apparatus visuals, connection state and physics solvers as separate modules.
