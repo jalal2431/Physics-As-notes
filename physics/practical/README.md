@@ -1,6 +1,6 @@
 # Cambridge AS Physics 9702 Paper 3 Practical Lab
 
-**Status:** Phases 0–2 are merged into main. Phase 3 is in development; Labs 003 (Equilibrium of Forces), 004 (Principle of Moments) and 005 (Flow Through a Tube) are original virtual investigations. A searchable, selected 2024–2026 Paper 3 context catalogue is also in development. Live preview/browser QA and release verification remain pending.  
+**Status:** Phases 0–2 are merged into main. Phase 3 is in development; Labs 003 (Equilibrium of Forces), 004 (Principle of Moments), 005 (Flow Through a Tube) and 006 (LDR Response to Distance) are original virtual investigations. A searchable, selected 2024–2026 Paper 3 context catalogue is also in development. Live preview/browser QA and release verification remain pending.  
 **Target syllabus:** Cambridge International AS & A Level Physics 9702, 2025–2027.  
 **Target exam window:** May/June 2027.
 
@@ -83,7 +83,7 @@ All virtual experiments are simulated. Physical apparatus guidance is educationa
 | 0 | Research consolidation, architecture, repository/data boundaries, acceptance criteria | Complete |
 | 1 | Standalone Practical Lab shell, Physics choice flow, complete Skills Academy | Merged into main; deployment QA pending |
 | 2 | Guided Paper 3 virtual labs and assessment workflow | Two original guided labs implemented with structured written evaluation, local persistence and CSV/JSON exports; automated checks pass; live preview/browser QA pending |
-| 3 | Past Paper Labs catalogue and additional experiment models | In progress — Labs 003, 004, 005 and searchable context catalogue |
+| 3 | Past Paper Labs catalogue and additional experiment models | In progress — Labs 003–006 and searchable context catalogue |
 | 4 | Open Laboratory and apparatus interactions | Planned |
 | 5 | Lab Notebook, progress and optional cloud persistence | Planned |
 
