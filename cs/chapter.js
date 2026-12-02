@@ -122,10 +122,11 @@ const STRUCT=[
 {q:'Explain the difference between lossy and lossless compression. Recommend a suitable type for a program source-code file and justify your choice. Explain when RLE is likely to be effective.',m:5,a:'Lossless compression allows the exact original data to be reconstructed; lossy compression permanently discards some information. A program source-code file needs lossless compression because even a small change to a character or instruction can alter the program. RLE is effective when the data contain long runs of repeated consecutive values, because the run can be stored as a count and one value.'}
 ];
 function buildStructured(){
- $('structured-list').innerHTML=STRUCT.map((x,i)=>'<details class="fc"><summary>Question '+(i+1)+' · '+x.m+' marks</summary><p>'+esc(x.q)+'</p><div class="row"><span class="tag">'+x.m+' marks</span><button type="button" class="btn g bm" data-bm="ir:sq'+i+'" data-label="Structured question '+(i+1)+'">☆ Bookmark</button></div><div class="answer" style="display:block"><b>Suggested marking points</b><p>'+esc(x.a)+'</p></div></details>').join('');
+ $('structured-list').innerHTML=STRUCT.map((x,i)=>'<details class="fc"><summary>Question '+(i+1)+' · '+x.m+' marks</summary><p>'+esc(x.q)+'</p><div class="row"><span class="tag">'+x.m+' marks</span><button type="button" class="btn g bm" data-bm="ir:sq'+i+'" data-label="Structured question '+(i+1)+'">☆ Bookmark</button><button type="button" class="btn g" data-sq-reveal="'+i+'">Reveal suggested answer</button></div><div class="answer"><b>Suggested marking points</b><p>'+esc(x.a)+'</p></div></details>').join('');
+ $('structured-list').addEventListener('click',e=>{const b=e.target.closest('[data-sq-reveal]');if(!b)return;const card=b.closest('.fc');card.querySelector('.answer').style.display='block';b.disabled=true;b.textContent='Answer revealed';});
 }
 function boot(){
- setupSections();setupBookmarks();buildMap();setupTools();buildMCQ();buildStructured();paintProgress();
+ setupSections();buildMap();setupTools();buildMCQ();buildStructured();setupBookmarks();paintProgress();
  $('maplist').addEventListener('change',e=>{const s=e.target.closest('[data-lo]');if(s)writeLo(+s.dataset.lo,s.value);});
  document.querySelectorAll('[data-bm]').forEach(b=>{const id=b.dataset.bm,yes=bookmarks().some(x=>x.id===id);b.setAttribute('aria-pressed',String(yes));b.textContent=yes?'★ Bookmarked':'☆ Bookmark';});
 }
