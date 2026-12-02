@@ -143,3 +143,12 @@ The topology module now also validates the Hooke's-law apparatus as a support gr
 A third Open Laboratory investigation, **Balancing a metre rule**, extends the mechanics family. Students assemble a virtual stand, boss, knife-edge pivot, metre rule, mass hanger and slotted masses. The typed support graph must validate before measurements unlock. Students vary the added mass at a fixed 0.850 m position and record the balance point of a uniform 1.00 m rule. The model uses a 0.120 kg rule with its centre of mass at 0.500 m, a 1 mm rule resolution and deterministic bounded repeat scatter.
 
 The model applies the centre-of-mass relationship for the combined rule-and-load system. It is a constrained static balance model, not a general multi-force or multi-pivot solver. This investigation is independent of the guided Principle of Moments lab and does not reproduce a Cambridge paper question.
+
+
+## Build 03 — balancing a metre rule (automated checks passed)
+
+The Open Laboratory now offers a third investigation: balancing a uniform metre rule on a virtual knife-edge pivot. Students add the stand, boss, pivot, rule, hanger and masses; create five typed support/load connections; vary the added mass from 50 g to 250 g; and record the balance-point position. The model uses a 0.120 kg uniform 1.00 m rule (centre at 0.500 m), a load at 0.850 m and a 1 mm rule resolution. It calculates the combined centre of mass and applies bounded deterministic repeat offsets. The results notebook includes added mass, rule mass and balance point, with CSV export fields for the same quantities.
+
+The topology validator checks the exact supported stand → boss → pivot → rule → hanger → masses path. Missing support edges prevent measurement, and the model rejects a supplied invalid topology. Automated fake-DOM integration confirmed the complete setup, measurement, local save, slider update and results rendering. The existing Hooke and series-circuit integrations were also rerun. This is a constrained balance-point model, not a general static-equilibrium solver. Real-browser QA and export-download E2E remain release gates.
+
+**Backward compatibility:** local-session migration now adds the new `moments` arrays without discarding pre-existing Hooke or circuit readings and connections from older version-1 local sessions.
