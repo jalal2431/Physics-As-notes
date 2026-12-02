@@ -1,0 +1,13 @@
+(function(root){"use strict";
+const MASS_KG=0.200,HEATER_RESISTANCE_OHM=10.0,HEATING_TIME_S=60,SPECIFIC_HEAT_J_KG_K=900.0,INITIAL_TEMP_C=20.0,TEMPERATURE_RESOLUTION_C=0.1;
+const VOLTAGES_V=Object.freeze([4,5,6,7,8]);
+const OFFSETS_C=Object.freeze([[-.03,.02,0],[.02,-.02,.01],[-.02,.03,0],[.01,-.03,.02],[.03,-.02,0]]);
+const energy=v=>{const n=Number(v);if(!VOLTAGES_V.includes(n))throw new RangeError("Unsupported heater voltage.");return n*n*HEATING_TIME_S/HEATER_RESISTANCE_OHM};
+const idealRise=v=>energy(v)/(MASS_KG*SPECIFIC_HEAT_J_KG_K);
+function readingFor(voltage,repeatIndex){const i=VOLTAGES_V.indexOf(Number(voltage));if(i<0||!Number.isInteger(repeatIndex)||repeatIndex<0||repeatIndex>2)throw new RangeError("Unknown voltage or repeat index.");return Math.round((INITIAL_TEMP_C+idealRise(voltage)+OFFSETS_C[i][repeatIndex])/TEMPERATURE_RESOLUTION_C)*TEMPERATURE_RESOLUTION_C}
+function processReadings(readings){return VOLTAGES_V.filter(v=>Array.isArray(readings[v])&&readings[v].length===3).map(v=>{const a=readings[v].map(Number);if(a.some(t=>!Number.isFinite(t)||t<=INITIAL_TEMP_C-1||t>INITIAL_TEMP_C+10))throw new TypeError("Final temperatures are outside the valid model range.");const mean=a.reduce((s,t)=>s+t,0)/3,halfRange=(Math.max(...a)-Math.min(...a))/2,deltaT=mean-INITIAL_TEMP_C;return{voltageV:v,finalTemperaturesC:a,meanFinalTemperatureC:mean,temperatureRiseC:deltaT,halfRangeC:halfRange,electricalEnergyJ:energy(v),energyUncertaintyJ:0}})}
+function linearFit(points){if(!Array.isArray(points)||points.length<2)return null;const xs=points.map(p=>Number(p.x)),ys=points.map(p=>Number(p.y));if([...xs,...ys].some(v=>!Number.isFinite(v)))throw new TypeError("Graph coordinates must be finite.");const xm=xs.reduce((s,v)=>s+v,0)/xs.length,ym=ys.reduce((s,v)=>s+v,0)/ys.length,d=xs.reduce((s,x)=>s+(x-xm)**2,0);if(d===0)throw new RangeError("Graph x-values must not all be equal.");const gradient=xs.reduce((s,x,i)=>s+(x-xm)*(ys[i]-ym),0)/d;return{gradient,intercept:ym-gradient*xm}}
+function estimateSpecificHeat(fit,mass=MASS_KG){const m=Number(mass);if(!fit||!Number.isFinite(fit.gradient)||!Number.isFinite(m)||m<=0)throw new TypeError("A valid gradient and positive mass are required.");return fit.gradient/m}
+const api=Object.freeze({MASS_KG,HEATER_RESISTANCE_OHM,HEATING_TIME_S,SPECIFIC_HEAT_J_KG_K,INITIAL_TEMP_C,TEMPERATURE_RESOLUTION_C,VOLTAGES_V,OFFSETS_C,energy,idealRise,readingFor,processReadings,linearFit,estimateSpecificHeat});
+root.SpecificHeatModel=api;if(typeof module!=="undefined"&&module.exports)module.exports=api;
+})(typeof globalThis!=="undefined"?globalThis:this);
