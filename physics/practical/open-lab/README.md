@@ -131,3 +131,8 @@ Automated topology checks cover a valid closed loop, a valid but open switch, a 
 Relationship connectors now start and end at apparatus-specific virtual port anchors instead of apparatus-card centres. The geometry module defines the anchor side for each currently supported mechanical and electrical port. Curved SVG paths and terminal dots make the selected relationship easier to interpret. These are schematic UI connectors, not detailed electrical cable geometry.
 
 Apparatus placement now checks the available stage dimensions and card footprints when an item is dropped or repositioned with the keyboard. If the requested grid cell overlaps another item, the placement helper selects the nearest available 5% grid position. The mobile apparatus cards are narrower so the default three-column arrangement remains usable on typical phone widths. The collision model uses conservative rectangular card bounds; it is not a physical collision engine.
+
+
+## Build 02 progress — mechanical support graph
+
+The topology module now also validates the Hooke's-law apparatus as a support graph. Student-created typed-port connections form graph edges; the stand, boss, spring and hanger contribute their internal support paths. The validator checks that the load path reaches the slotted masses and that the metre rule is separately supported by the stand. The Hooke's-law model receives this validation result and rejects a supplied invalid support topology. This is a constrained support graph for the current investigation, not a general mechanical constraint solver.
