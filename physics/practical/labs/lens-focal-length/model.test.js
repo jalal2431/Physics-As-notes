@@ -1,0 +1,10 @@
+"use strict";
+const assert=require("node:assert/strict"),m=require("./model.js");
+assert(Math.abs(m.idealImageDistance(.3)-.3)<1e-12);
+const data=Object.fromEntries(m.OBJECT_DISTANCES_M.map(u=>[u,[0,1,2].map(i=>m.readingFor(u,i))]));
+const rows=m.process(data);assert.equal(rows.length,5);
+const fit=m.fit(rows.map(r=>({x:r.inverseObjectM,y:r.inverseImageM}))),f=m.estimateFocalLength(fit.intercept);
+assert(Math.abs(f-m.FOCAL_LENGTH_M)<.002);assert(Math.abs(fit.gradient+1)<.03);
+assert.throws(()=>m.idealImageDistance(.1),RangeError);assert.throws(()=>m.readingFor(.2,3),RangeError);
+assert.throws(()=>m.process({...data,"0.2":[0,0,0]}),TypeError);assert.throws(()=>m.estimateFocalLength(0),RangeError);
+console.log("Lens focal-length model tests passed",{fit,estimatedFocalLengthM:f,referenceM:m.FOCAL_LENGTH_M});
