@@ -104,11 +104,13 @@ Phase 4 turns the guided-lab foundation into a student-directed virtual apparatu
 - [ ] Open and test a current Vercel preview for the exact branch tip.
 
 **Build 02 — reusable apparatus interaction engine**
-- Typed connection ports, compatibility rules and valid/invalid setup feedback.
-- Touch-friendly placement, snapping, orientation and adjustment.
-- Mechanical constraints and support relationships.
-- A circuit graph with real user-created connections and a solver driven by topology.
-- Keep apparatus visuals, connection state and physics solvers as separate modules.
+- [x] First increment: typed virtual ports, compatibility rules and invalid-port rejection.
+- [x] First increment: experiment-specific endpoint validation for the Hooke's-law and series-circuit setups.
+- [x] First increment: separate positive and negative voltmeter probe connections across the fixed resistor.
+- [ ] Touch-friendly placement, snapping, orientation and adjustment.
+- [ ] Mechanical constraints and support relationships.
+- [ ] A circuit graph with real user-created connections and a solver driven by topology.
+- [ ] Keep apparatus visuals, connection state and physics solvers as separate modules.
 
 **Build 03 — expand physical model families**
 - Mechanics: force balance, moments, spring systems and oscillations.
