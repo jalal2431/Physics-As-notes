@@ -613,3 +613,11 @@ flex-direction:column}
 transition:none!important;
 scroll-behavior:auto!important}
 }
+
+.featured-lab{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-top:17px;padding:20px;border:1px solid #315878;border-radius:12px;background:linear-gradient(110deg,#102b42,#101d32)}
+.featured-lab .eyebrow{margin:0;color:#55c9ee}.featured-lab h3{font:600 17px "Space Grotesk";margin:5px 0}.featured-lab p{font-size:11px;color:#9aacc4;margin:0;max-width:650px}
+.lab-list-card{display:flex;align-items:center;gap:17px;padding:20px;border:1px solid #315878;border-radius:13px;background:linear-gradient(110deg,#102b42,#0e1c30);text-decoration:none;color:var(--text);transition:border-color .15s,transform .15s}
+.lab-list-card:hover{border-color:#50a1c3;transform:translateY(-2px)}
+.lab-list-icon{width:52px;height:52px;flex:none;display:grid;place-items:center;border-radius:12px;background:#153550;border:1px solid #376c8c;color:#56d3f6;font-size:26px}
+.lab-list-copy{min-width:0;flex:1}.lab-list-copy .eyebrow{margin:0;color:#55c9ee}.lab-list-copy h2{font:600 19px "Space Grotesk";margin:5px 0}.lab-list-copy p{font-size:11px;color:#9aacc4;margin:0}.lab-list-tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.lab-list-tags span{font:8px "DM Mono";color:#a8c4de;border:1px solid #2b4d69;border-radius:20px;padding:4px 7px}.lab-list-arrow{font-size:22px;color:#55c9ee}.next-labs{margin-top:15px}
+@media(max-width:600px){.featured-lab{align-items:flex-start;flex-direction:column}.lab-list-card{align-items:flex-start;gap:11px;padding:14px}.lab-list-icon{width:40px;height:40px}.lab-list-arrow{display:none}}
