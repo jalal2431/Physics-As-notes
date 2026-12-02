@@ -113,9 +113,9 @@ The research sample identified these practical contexts. These are metadata summ
 | February/March 2026 | 33 | Equilibrium of forces | Hacksaw-blade vibrations |
 | May/June 2026 | 31 | Resistor circuit | Spring-system oscillations |
 | May/June 2026 | 32 | Equilibrium of forces | Force applied by water on copper-wire loop |
-| May/June 2026 | 33 | Pendulum with different string lengths | Wooden-block stability |\n| May/June 2026 | 35 | Balanced metre rule and moments | Resistance of two wires in parallel |
+| May/June 2026 | 33 | Pendulum supported by two strings | Wooden-block stability |\n| May/June 2026 | 34 | Board with off-centre mass in equilibrium | Water flow through a tube |\n| May/June 2026 | 35 | Balanced metre rule and moments | Resistance of two wires in parallel |\n| May/June 2026 | 37 | Pendulum supported by two strings | Wooden-block stability |\n| May/June 2026 | 38 | Board with off-centre mass in equilibrium | Water flow through a tube |
 
-**Research gaps:** October/November 2025 variant 32 and broader variants/sessions still require checking before describing the catalogue as complete. The first build should not depend on exhaustive catalogue coverage.
+**Research note:** This is a selected metadata sample, not an exhaustive or official Cambridge catalogue. The 2025–2026 context summaries were cross-checked against the third-party Exam Ready Physics Paper 3 index on 2 December 2026; use Cambridge's own past-paper page for official paper files and availability. October/November 2025 variant 32 and additional sessions still require checking. The 2026 variant 34 flow-through-a-tube context inspired the original StudyHub Lab 005; the activity does not reproduce the paper.
 
 ## Reference starting points
 
@@ -124,6 +124,6 @@ The research sample identified these practical contexts. These are metadata summ
 - Physics with Husnain: https://www.physicswithhusnain.com/skills and https://www.physicswithhusnain.com/experiments
 - The Lucid STEM: https://thelucidstem.com/
 - Labverse: https://labversescience.com/
-- Exam Ready Physics: https://examreadyphysics.com/9702-paper-3/skills-notes/
+- Exam Ready Physics context index: https://examreadyphysics.com/9702-paper-3/
 
 Third-party resources are references for interaction patterns and topic coverage, not authorities over the official syllabus.
