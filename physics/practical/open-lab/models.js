@@ -9,7 +9,7 @@
 
   function hookeLaw({ massKg, springConstant = 25, resolutionM = 0.001, repeat = 0, topology = null }) {
     if (topology && !topology.setupReady) throw new RangeError("The mechanical support topology has not passed validation.");
-    if (!(massKg >= 0.05 && massKg <= 0.25) || !(springConstant > 0) || !(resolutionM > 0)) throw new RangeError("Suspended mass must be 0.05–0.25 kg and model constants/resolution must be positive.");
+    if (![massKg,springConstant,resolutionM,repeat].every(Number.isFinite) || !Number.isInteger(repeat) || repeat<0 || !(massKg >= 0.05 && massKg <= 0.25) || !(springConstant > 0) || !(resolutionM > 0)) throw new RangeError("Suspended mass must be 0.05–0.25 kg and model constants/resolution must be positive.");
     const forceN = massKg * G;
     const idealExtensionM = forceN / springConstant;
     // Small, bounded, deterministic variation models reading scatter without random drift.
@@ -29,7 +29,7 @@
 
   function momentsBalance({ massKg, ruleMassKg = 0.120, ruleLengthM = 1.000, ruleCentreM = 0.500, loadPositionM = 0.850, resolutionM = 0.001, repeat = 0, topology = null }) {
     if (topology && !topology.setupReady) throw new RangeError("The moments apparatus support topology has not passed validation.");
-    if (massKg < 0.05 || massKg > 0.25 || !(ruleMassKg > 0) || !(ruleLengthM > 0) || !(resolutionM > 0) || loadPositionM < 0 || loadPositionM > ruleLengthM || ruleCentreM < 0 || ruleCentreM > ruleLengthM) {
+    if (![massKg,ruleMassKg,ruleLengthM,ruleCentreM,loadPositionM,resolutionM,repeat].every(Number.isFinite) || !Number.isInteger(repeat) || repeat<0 || massKg < 0.05 || massKg > 0.25 || !(ruleMassKg > 0) || !(ruleLengthM > 0) || !(resolutionM > 0) || loadPositionM < 0 || loadPositionM > ruleLengthM || ruleCentreM < 0 || ruleCentreM > ruleLengthM) {
       throw new RangeError("Masses and apparatus dimensions are outside the supported model.");
     }
     const totalMassKg = ruleMassKg + massKg;
@@ -42,14 +42,14 @@
 
   function simplePendulum({lengthM,g=9.81,timingCount=10,resolutionS=.01,repeat=0,topology=null}={}){
     if(topology&&!topology.setupReady)throw new RangeError("The pendulum support and measurement setup has not passed validation.");
-    if(lengthM<.30||lengthM>.70||!(g>0)||timingCount!==10||!(resolutionS>0))throw new RangeError("Pendulum values are outside the supported investigation range.");
+    if(![lengthM,g,timingCount,resolutionS,repeat].every(Number.isFinite)||!Number.isInteger(repeat)||repeat<0||lengthM<.30||lengthM>.70||!(g>0)||timingCount!==10||!(resolutionS>0))throw new RangeError("Pendulum values are outside the supported investigation range.");
     const idealPeriodS=2*Math.PI*Math.sqrt(lengthM/g),idealTotalTimeS=idealPeriodS*timingCount,offsets=[-.004,.004,.001,-.002,.003],offsetS=offsets[((repeat%5)+5)%5],measuredTotalTimeS=roundTo(idealTotalTimeS+offsetS,resolutionS),measuredPeriodS=measuredTotalTimeS/timingCount;
     return {lengthM,g,timingCount,idealPeriodS,idealTotalTimeS,measuredTotalTimeS,measuredPeriodS,measuredPeriodSquaredS2:measuredPeriodS*measuredPeriodS,resolutionS,topologyValidated:!!topology,repeat:repeat+1};
   }
 
   function forceBalance({ weightN = 1.20, leftAngleDeg = 35, rightAngleDeg = 55, resolutionN = 0.01, repeat = 0, topology = null }) {
     if (topology && !topology.setupReady) throw new RangeError("The force-balance apparatus topology has not passed validation.");
-    if (!(weightN > 0) || weightN > 5 || !(resolutionN > 0) || leftAngleDeg < 25 || leftAngleDeg > 55 || rightAngleDeg !== 55) {
+    if (![weightN,leftAngleDeg,rightAngleDeg,resolutionN,repeat].every(Number.isFinite) || !Number.isInteger(repeat) || repeat<0 || !(weightN > 0) || weightN > 5 || !(resolutionN > 0) || leftAngleDeg < 25 || leftAngleDeg > 55 || rightAngleDeg !== 55) {
       throw new RangeError("Force-balance values are outside the supported equilibrium model.");
     }
     const left = leftAngleDeg * Math.PI / 180, right = rightAngleDeg * Math.PI / 180, denominator = Math.sin(left + right);
@@ -66,8 +66,9 @@
 
   function filamentLamp({ emfV=1.50, internalResistanceOhm=0.35, rheostatOhm=0, baseResistanceOhm=8.0, nonlinearityOhmPerA2=30.0, closed=true, repeat=0, topology=null }) {
     if(topology&&!topology.setupReady)throw new RangeError("The filament-lamp circuit topology has not passed validation.");
-    if(emfV<0||internalResistanceOhm<0||rheostatOhm<0||rheostatOhm>20||baseResistanceOhm<=0||nonlinearityOhmPerA2<0)throw new RangeError("Filament-lamp values are outside the supported model.");
-    if(!closed)return {closed:false,topologyValidated:!!topology,currentA:0,measuredCurrentA:0,lampVoltageV:0,measuredVoltageV:0,staticResistanceOhm:Infinity};
+    if(![emfV,internalResistanceOhm,rheostatOhm,baseResistanceOhm,nonlinearityOhmPerA2,repeat].every(Number.isFinite)||!Number.isInteger(repeat)||repeat<0||emfV<0||internalResistanceOhm<0||rheostatOhm<0||rheostatOhm>20||baseResistanceOhm<=0||nonlinearityOhmPerA2<0)throw new RangeError("Filament-lamp values are outside the supported model.");
+    const circuitClosed=topology?!!topology.closedLoop:!!closed;
+    if(!circuitClosed)return {closed:false,topologyValidated:!!topology,currentA:0,measuredCurrentA:0,lampVoltageV:0,measuredVoltageV:0,staticResistanceOhm:Infinity};
     let low=0,high=0.2;
     for(let i=0;i<64;i++){const mid=(low+high)/2,required=mid*(internalResistanceOhm+rheostatOhm+baseResistanceOhm+nonlinearityOhmPerA2*mid*mid);if(required>emfV)high=mid;else low=mid;}
     const currentA=(low+high)/2,lampResistanceOhm=baseResistanceOhm+nonlinearityOhmPerA2*currentA*currentA,lampVoltageV=currentA*lampResistanceOhm;
@@ -78,8 +79,9 @@
 
   function parallelCircuit({emfV=1.50,internalResistanceOhm=.35,resistanceAOhm=15,resistanceBOhm=30,rheostatOhm=0,closed=true,repeat=0,topology=null}={}){
     if(topology&&!topology.setupReady)throw new RangeError("The parallel-circuit topology has not passed validation.");
-    if(emfV<0||internalResistanceOhm<0||resistanceAOhm<=0||resistanceBOhm<=0||rheostatOhm<0||rheostatOhm>20)throw new RangeError("Parallel-circuit values are outside the supported model.");
-    if(!closed)return {closed:false,topologyValidated:!!topology,equivalentResistanceOhm:Infinity,totalResistanceOhm:Infinity,currentA:0,measuredCurrentA:0,networkVoltageV:0,measuredVoltageV:0,branchCurrentAA:0,branchCurrentBA:0};
+    if(![emfV,internalResistanceOhm,resistanceAOhm,resistanceBOhm,rheostatOhm,repeat].every(Number.isFinite)||!Number.isInteger(repeat)||repeat<0||emfV<0||internalResistanceOhm<0||resistanceAOhm<=0||resistanceBOhm<=0||rheostatOhm<0||rheostatOhm>20)throw new RangeError("Parallel-circuit values are outside the supported model.");
+    const circuitClosed=topology?!!topology.closedLoop:!!closed;
+     if(!circuitClosed)return {closed:false,topologyValidated:!!topology,equivalentResistanceOhm:Infinity,totalResistanceOhm:Infinity,currentA:0,measuredCurrentA:0,networkVoltageV:0,measuredVoltageV:0,branchCurrentAA:0,branchCurrentBA:0};
     const equivalentResistanceOhm=1/(1/resistanceAOhm+1/resistanceBOhm),totalResistanceOhm=internalResistanceOhm+rheostatOhm+equivalentResistanceOhm,currentA=emfV/totalResistanceOhm,networkVoltageV=currentA*equivalentResistanceOhm,branchCurrentAA=networkVoltageV/resistanceAOhm,branchCurrentBA=networkVoltageV/resistanceBOhm;
     const currentOffset=[-.00006,.00006,.00001,-.00003,.00004][((repeat%5)+5)%5],voltageOffset=[-.0006,.0006,.0001,-.0003,.0004][((repeat%5)+5)%5];
     const measuredCurrentA=roundTo(currentA+currentOffset,.0001),measuredVoltageV=roundTo(networkVoltageV+voltageOffset,.001);
@@ -92,7 +94,7 @@
   }
 
   function seriesCircuit({ emfV = 1.5, internalResistanceOhm = 0.35, fixedResistanceOhm = 10, rheostatOhm = 0, closed = true, repeat = 0, topology = null }) {
-    if (emfV < 0 || internalResistanceOhm < 0 || fixedResistanceOhm <= 0 || rheostatOhm < 0 || rheostatOhm > 40) {
+    if (![emfV,internalResistanceOhm,fixedResistanceOhm,rheostatOhm,repeat].every(Number.isFinite) || !Number.isInteger(repeat) || repeat<0 || emfV < 0 || internalResistanceOhm < 0 || fixedResistanceOhm <= 0 || rheostatOhm < 0 || rheostatOhm > 40) {
       throw new RangeError("Circuit values are outside the supported model.");
     }
     if (topology && !topology.setupReady) throw new RangeError("The circuit topology has not passed validation.");
