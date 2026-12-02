@@ -7,7 +7,8 @@
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
   const G = 9.81;
 
-  function hookeLaw({ massKg, springConstant = 25, resolutionM = 0.001, repeat = 0 }) {
+  function hookeLaw({ massKg, springConstant = 25, resolutionM = 0.001, repeat = 0, topology = null }) {
+    if (topology && !topology.setupReady) throw new RangeError("The mechanical support topology has not passed validation.");
     if (!(massKg > 0) || !(springConstant > 0)) throw new RangeError("Mass and spring constant must be positive.");
     const forceN = massKg * G;
     const idealExtensionM = forceN / springConstant;
@@ -21,6 +22,7 @@
       measuredExtensionM,
       measuredExtensionMm: measuredExtensionM * 1000,
       resolutionM,
+      topologyValidated: !!topology,
       repeat: repeat + 1
     };
   }
