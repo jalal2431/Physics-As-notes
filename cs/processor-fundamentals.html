@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Processor Fundamentals | Cambridge AS Computer Science 9618</title><meta name="description" content="Cambridge AS Computer Science 9618 Processor Fundamentals: CPU architecture, assembly language, fetch-execute, interrupts and bit manipulation.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="cs.css"></head><body>
+<a class="skip" href="#main">Skip to notes</a><header class="top"><div class="wrap"><div class="bar"><a class="brand" href="index.html"><i></i>AS Computer Science</a><a class="btn g" href="index.html">← CS dashboard</a><span class="tag">9618 · Paper 1 · Chapter 4</span></div>
+<nav class="tabs"><a href="#intro">Overview</a><a href="#architecture">Architecture</a><a href="#registers">Registers</a><a href="#buses">Buses</a><a href="#performance">Performance</a><a href="#fetch">F–E cycle</a><a href="#interrupts">Interrupts</a><a href="#assembly">Assembly</a><a href="#assembler">Two-pass</a><a href="#addressing">Addressing</a><a href="#tracing">Tracing</a><a href="#shifts">Shifts</a><a href="#bitwise">Bit masks</a><a href="#practice">Practice</a><a href="#map">Checklist</a></nav></div></header>
+<main class="wrap" id="main" tabindex="-1">
+<header class="hero" id="intro"><div><div class="eyebrow">Section 4 · Processor Fundamentals</div><h1>Inside the processor</h1><p>Follow an instruction from memory into the CPU, see how the processor coordinates its components, then learn to read and trace the low-level instructions that control it.</p><p class="sub">Cambridge International AS & A Level Computer Science 9618 · syllabus 2027–2029 · Paper 1</p><div class="row"><span class="tag">4.1 CPU Architecture</span><span class="tag">4.2 Assembly Language</span><span class="tag">4.3 Bit manipulation</span><span class="tag">17 StudyHub objectives</span></div><div id="chapter-progress" class="status" role="status">Loading your chapter progress…</div></div>
+<div class="hero-art"><svg viewBox="0 0 480 220" role="img" aria-label="Processor with control unit, ALU, registers and memory"><g fill="none" stroke="#4ade80" stroke-width="3"><path d="M240 40V20M240 180V200M105 110H140M340 110H375M185 78H295M185 142H295"/></g><g fill="#10251a" stroke="#a3e635" stroke-width="2"><rect x="140" y="40" width="200" height="140" rx="12"/><rect x="20" y="75" width="85" height="70" rx="9"/><rect x="375" y="75" width="85" height="70" rx="9"/><rect x="175" y="60" width="130" height="42" rx="7"/><rect x="175" y="118" width="58" height="42" rx="7"/><rect x="247" y="118" width="58" height="42" rx="7"/></g><g fill="#e9f5ed" font-family="Inter" font-size="11" text-anchor="middle"><text x="62" y="105">MAIN</text><text x="62" y="122">MEMORY</text><text x="417" y="105">INPUT /</text><text x="417" y="122">OUTPUT</text><text x="240" y="85">CONTROL UNIT</text><text x="204" y="143">ALU</text><text x="276" y="143">REGISTERS</text><text x="240" y="32">ADDRESS · DATA · CONTROL</text></g></svg></div></header>
+<section class="section" id="syllabus"><h2>What Cambridge expects</h2><p class="sub">This chapter follows the official 2027–2029 syllabus, Section 4, including every listed learning outcome in 4.1–4.3. StudyHub objective labels are navigation aids, not Cambridge-issued numbering.</p><div class="grid">
+<article class="card"><div class="n">4.1 · CPU ARCHITECTURE</div><h3>How the CPU works</h3><p>Von Neumann model, stored program, registers, ALU, CU, clock, IAS, buses, performance factors, ports, fetch-execute and interrupts.</p></article>
+<article class="card"><div class="n">4.2 · ASSEMBLY LANGUAGE</div><h3>How instructions are represented</h3><p>Assembly and machine code, two-pass assembler, instruction groups, tracing and five addressing modes.</p></article>
+<article class="card"><div class="n">4.3 · BIT MANIPULATION</div><h3>How individual bits are changed</h3><p>Logical, arithmetic and cyclic shifts; AND, OR and XOR; bit masks; monitoring and controlling devices.</p></article></div>
+<div class="note warn"><b>AS boundary:</b> RISC/CISC processor architectures, pipelining, parallel architectures, Boolean algebra, flip-flops and Karnaugh maps are A-Level topics elsewhere in the syllabus. They are not required to complete this AS chapter.</div></section>
+
+<section class="section" id="architecture"><h2>4.1 · The Von Neumann model</h2>
+<p>The <b>Von Neumann model</b> describes a computer in which program instructions and data are stored in the same main memory. The processor fetches instructions from memory, decodes them and executes them.</p>
+<div class="grid">
+<article class="card"><h3>Central Processing Unit (CPU)</h3><p>Processes instructions and data. Its main parts are the Control Unit (CU), Arithmetic and Logic Unit (ALU) and registers.</p></article>
+<article class="card"><h3>Main memory / IAS</h3><p>The Immediate Access Store (IAS) holds the program instructions and data currently needed by the processor. It is directly accessible by the CPU.</p></article>
+<article class="card"><h3>Input and output</h3><p>Input devices and interfaces supply data; output devices and interfaces present results or send control signals to external equipment.</p></article></div>
+<h3>Stored-program concept</h3><p>Instructions are stored in memory in the same way as data. The CPU can fetch and execute a different program by loading different instructions into memory; the hardware does not need to be physically rewired for each new task.</p>
+<div class="note"><b>Remember:</b> stored-program does not mean instructions and data are the same thing. They are different kinds of information held in the same main memory.</div>
+<div class="panel"><h3>Quick check · Match the component to its role</h3><div class="formg"><label>Which component decodes instructions and coordinates operations?<select id="arch-role"><option value="">Choose…</option><option value="ALU">ALU</option><option value="CU">Control Unit</option><option value="IAS">Immediate Access Store</option></select></label><label>Which component performs arithmetic and logical operations?<select id="arch-work"><option value="">Choose…</option><option value="ALU">ALU</option><option value="CU">Control Unit</option><option value="IAS">Immediate Access Store</option></select></label></div><button class="btn" id="arch-check">Check</button><p class="readout" id="arch-result" aria-live="polite"></p></div></section>
+
+<section class="section" id="registers"><h2>Registers and the CPU components</h2>
+<p>A <b>register</b> is a small, very fast storage location inside the processor. Registers temporarily hold addresses, instructions, data or results while the CPU works.</p>
+<div class="tablewrap"><table><thead><tr><th>Register</th><th>Purpose</th><th>Useful way to remember it</th></tr></thead><tbody>
+<tr><td><b>Program Counter (PC)</b></td><td>Holds the address of the next instruction to be fetched.</td><td>Where the next instruction is.</td></tr>
+<tr><td><b>Memory Address Register (MAR)</b></td><td>Holds the address of the memory location currently being accessed.</td><td>Which memory location.</td></tr>
+<tr><td><b>Memory Data Register (MDR)</b></td><td>Holds data being transferred to or from memory, including an instruction fetched from memory.</td><td>What is being transferred.</td></tr>
+<tr><td><b>Current Instruction Register (CIR)</b></td><td>Holds the instruction currently being decoded and/or executed.</td><td>The current instruction.</td></tr>
+<tr><td><b>Accumulator (ACC)</b></td><td>Stores intermediate data and results of arithmetic or logical operations.</td><td>Working value / result.</td></tr>
+<tr><td><b>Index Register (IX)</b></td><td>Holds an index value added to an address when indexed addressing is used.</td><td>Offset for indexed access.</td></tr>
+<tr><td><b>Status Register</b></td><td>Contains individual status bits/flags that indicate conditions or events, which can be checked by the processor.</td><td>Current condition flags.</td></tr>
+</tbody></table></div>
+<p><b>General-purpose registers</b> can hold different kinds of temporary data as required by instructions. <b>Special-purpose registers</b> have a specific role in processor operation. The Cambridge example instruction set assumes the ACC is the only general-purpose register and identifies IX separately for indexed addressing.</p>
+<div class="note warn"><b>Exam precision:</b> PC holds the <i>address</i> of the next instruction, not the instruction itself. MAR holds an address; MDR holds the data/instruction transferred. These distinctions are frequent sources of lost marks.</div>
+<h3>Other CPU components</h3>
+<div class="grid"><article class="card"><h3>Arithmetic and Logic Unit (ALU)</h3><p>Performs arithmetic operations, such as addition and subtraction, and logical operations, such as AND, OR and comparisons.</p></article><article class="card"><h3>Control Unit (CU)</h3><p>Coordinates CPU activity. It decodes instructions and sends control signals to synchronise transfers and operations.</p></article><article class="card"><h3>System clock</h3><p>Produces regular timing pulses so processor operations happen in a coordinated sequence. Clock frequency is measured in hertz (Hz).</p></article><article class="card"><h3>Immediate Access Store (IAS)</h3><p>Main memory holding the programs and data currently required for immediate access by the CPU.</p></article></div>
+<div class="panel"><h3>Register role explorer</h3><label>Choose a register<select id="reg-choice"><option value="PC">Program Counter (PC)</option><option value="MAR">Memory Address Register (MAR)</option><option value="MDR">Memory Data Register (MDR)</option><option value="CIR">Current Instruction Register (CIR)</option><option value="ACC">Accumulator (ACC)</option><option value="IX">Index Register (IX)</option><option value="SR">Status Register</option></select></label><p class="readout" id="reg-description" aria-live="polite"></p></div></section>
+
+<section class="section" id="buses"><h2>System buses</h2><p>A <b>bus</b> is a set of parallel communication lines used to transfer information between components. The system bus is described using three types of bus.</p>
+<div class="tablewrap"><table><thead><tr><th>Bus</th><th>What it carries</th><th>Direction (typical CPU–memory transfer)</th></tr></thead><tbody>
+<tr><td><b>Address bus</b></td><td>The address of the memory location or I/O location being accessed.</td><td>CPU → memory / device. It is unidirectional in the basic model.</td></tr>
+<tr><td><b>Data bus</b></td><td>The actual data or instruction being transferred.</td><td>Bidirectional: data can be read into the CPU or written out from it.</td></tr>
+<tr><td><b>Control bus</b></td><td>Control and timing signals, such as memory read, memory write and interrupt signals.</td><td>Signals can travel in either direction, depending on the signal.</td></tr>
+</tbody></table></div>
+<div class="note"><b>Do not mix them up:</b> address = where; data = what; control = what action / when.</div>
+<h3>Example: reading from memory</h3><ol><li>The CPU places the required memory address on the address bus.</li><li>The CU sends a memory-read signal on the control bus.</li><li>The memory location places its contents on the data bus.</li><li>The CPU receives the contents in the MDR.</li></ol>
+<h3>Example: writing to memory</h3><ol><li>The CPU places the destination address on the address bus.</li><li>The CPU places the data to be written on the data bus.</li><li>The CU sends a memory-write signal on the control bus.</li><li>Memory stores the data at the specified address.</li></ol>
+<div class="panel"><h3>Bus identification</h3><label>“Read from memory” is sent to memory. Which bus carries this signal?<select id="bus-choice"><option value="">Choose…</option><option>Address bus</option><option>Data bus</option><option>Control bus</option></select></label><button class="btn" id="bus-check">Check</button><p class="readout" id="bus-result"></p></div></section>
+
+<section class="section" id="performance"><h2>Factors affecting processor performance</h2>
+<div class="tablewrap"><table><thead><tr><th>Factor</th><th>How it can improve performance</th><th>Important qualification</th></tr></thead><tbody>
+<tr><td><b>Processor type / design</b></td><td>A more capable or efficient processor can complete instructions more effectively.</td><td>Clock speed alone does not describe the whole processor; architecture and workload matter.</td></tr>
+<tr><td><b>Number of cores</b></td><td>Multiple cores can execute separate instruction streams at the same time, allowing suitable tasks to run in parallel.</td><td>Not every program can be split between cores; more cores do not automatically make every task faster.</td></tr>
+<tr><td><b>Bus width</b></td><td>A wider data bus can transfer more bits in one transfer. A wider address bus can identify a larger address range.</td><td>State which bus width is being discussed; wider transfers may improve throughput.</td></tr>
+<tr><td><b>Clock speed</b></td><td>A higher clock frequency means more clock cycles per second, so more processing steps may be completed per second.</td><td>It does not mean every instruction takes one cycle or that performance scales perfectly with frequency.</td></tr>
+<tr><td><b>Cache memory</b></td><td>Small, fast memory close to the CPU stores frequently/recently used instructions and data, reducing slower main-memory accesses when there is a cache hit.</td><td>Cache is limited in size; a cache miss still requires access to another level of memory.</td></tr>
+</tbody></table></div>
+<div class="note warn"><b>Answering “explain” questions:</b> name the factor, describe what it changes, then link that change to faster or more efficient processing. Avoid unsupported claims such as “more cores always doubles speed”.</div>
+</section>
+
+<section class="section" id="ports"><h2>Ports for peripheral devices</h2><div class="grid">
+<article class="card"><h3>USB · Universal Serial Bus</h3><p>A common interface for connecting peripherals such as keyboards, mice, storage devices and cameras. It carries data and can also supply power. Different USB versions and connectors have different capabilities.</p></article>
+<article class="card"><h3>HDMI · High-Definition Multimedia Interface</h3><p>Digital interface commonly used to carry video and audio from a computer to a monitor, television or projector.</p></article>
+<article class="card"><h3>VGA · Video Graphics Array</h3><p>An older analogue video interface used to connect a computer to a display. It carries video, not digital audio.</p></article></div>
+<p>When choosing a port, consider the type of signal required, the peripheral's connector, compatibility and the capabilities supported by both devices.</p></section>
+
+<section class="section" id="fetch"><h2>The Fetch–Execute (F–E) cycle</h2><p>The CPU repeatedly fetches an instruction from memory, decodes it and executes it. The cycle continues while the computer is running.</p>
+<div class="grid"><article class="card"><div class="n">1 · FETCH</div><h3>Fetch the instruction</h3><p>PC identifies the next instruction. Its address is copied to MAR; memory supplies the instruction through MDR; the instruction is copied to CIR. PC is advanced to the next instruction address.</p></article><article class="card"><div class="n">2 · DECODE</div><h3>Decode the instruction</h3><p>The CU examines the instruction in CIR, identifies the operation and determines what data or components are required.</p></article><article class="card"><div class="n">3 · EXECUTE</div><h3>Execute the instruction</h3><p>The required operation is carried out. This may involve the ALU, registers, memory, input/output or changing the PC for a jump.</p></article></div>
+<h3>Register-transfer notation (RTN)</h3><p>RTN describes transfers between registers. The arrow means “is copied into”. Square brackets around a register mean its contents. Double brackets around MAR mean the contents of the memory location whose address is held in MAR.</p>
+<div class="panel"><div class="tablewrap"><table><thead><tr><th>Transfer</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>MAR ← [PC]</code></td><td>Copy the address in PC into MAR.</td></tr>
+<tr><td><code>MDR ← [[MAR]]</code></td><td>Read the contents of the memory location addressed by MAR into MDR.</td></tr>
+<tr><td><code>PC ← [PC] + 1</code></td><td>Advance PC to the next instruction address.</td></tr>
+<tr><td><code>CIR ← [MDR]</code></td><td>Copy the fetched instruction from MDR into CIR.</td></tr>
+</tbody></table></div><p class="small">A commonly accepted simplified sequence is shown. Some questions may give a different notation convention or combine simultaneous transfers; follow the convention stated in the question.</p></div>
+<div class="panel"><h3>Fetch-cycle step-through</h3><p>Assume PC = 120 and memory location 120 contains the instruction <code>LDM #25</code>.</p><div class="row"><span class="tag">PC = <b id="fe-pc">120</b></span><span class="tag">MAR = <b id="fe-mar">—</b></span><span class="tag">MDR = <b id="fe-mdr">—</b></span><span class="tag">CIR = <b id="fe-cir">—</b></span></div><p id="fe-explain" class="readout">Press Next to perform the first transfer.</p><div class="row"><button class="btn" id="fe-next">Next step</button><button class="btn g" id="fe-reset">Reset</button></div></div>
+</section>
+
+<section class="section" id="interrupts"><h2>Interrupts</h2><p>An <b>interrupt</b> is a signal or event that causes the CPU to temporarily pause its current program so that an event can be dealt with. Interrupts allow the processor to respond to events without continuously checking every device.</p>
+<div class="grid"><article class="card"><h3>Hardware interrupt</h3><p>Generated by hardware, for example a key press, a timer signal, or an input/output device that needs attention.</p></article><article class="card"><h3>Software interrupt</h3><p>Generated by software, for example when a program causes an error or requests an operating-system service through an interrupt mechanism.</p></article></div>
+<h3>Interrupt Service Routine (ISR)</h3><p>An <b>ISR</b>, also called an interrupt handler, is a routine that deals with a particular interrupt. The operating system or relevant system software selects the appropriate routine.</p>
+<h3>How an interrupt is handled</h3><ol><li>Interrupts are checked at the start or end of a fetch-execute cycle.</li><li>The CPU checks whether an interrupt is pending and examines its priority.</li><li>If the interrupt is not allowed to interrupt the current process (for example, its priority is too low), normal execution continues.</li><li>If it is accepted, the current processor state, including register contents, is saved (commonly on the stack).</li><li>The relevant ISR is called and runs to deal with the event.</li><li>After the ISR finishes, the CPU checks for any further higher-priority interrupts.</li><li>If none need servicing, the saved register contents are restored and the interrupted program continues.</li></ol>
+<div class="note warn"><b>Exam technique:</b> “the CPU stops and runs the ISR” is usually too vague for a multi-mark explanation. Include when interrupts are checked, priority, saving the current state, calling the correct ISR and restoring the state.</div>
+<div class="panel"><h3>Put interrupt handling in order</h3><p>Choose the next stage in the correct sequence.</p><label>Stage<select id="int-step"><option value="">Choose…</option><option value="check">Check for a pending interrupt and its priority</option><option value="save">Save the current register state</option><option value="isr">Call and execute the relevant ISR</option><option value="restore">Restore the saved state and resume the program</option></select></label><button class="btn" id="int-check">Check stage</button><p class="readout" id="int-result"></p></div>
+</section>
+
+<section class="section" id="assembly"><h2>4.2 · Assembly language and machine code</h2><p><b>Machine code</b> is the binary instruction code understood directly by a processor. <b>Assembly language</b> is a low-level language that represents machine instructions using mnemonic codes and operands that are easier for humans to read.</p>
+<div class="tablewrap"><table><thead><tr><th>Term</th><th>Meaning</th><th>Example</th></tr></thead><tbody>
+<tr><td><b>Mnemonic / opcode</b></td><td>A short symbolic name for the operation.</td><td><code>ADD</code>, <code>LDM</code>, <code>JMP</code></td></tr>
+<tr><td><b>Operand</b></td><td>The value, register or address on which the operation acts.</td><td><code>#12</code>, <code>200</code>, <code>IX</code></td></tr>
+<tr><td><b>Label</b></td><td>A symbolic name assigned to an instruction address or data location.</td><td><code>LOOP:</code></td></tr>
+<tr><td><b>Assembler</b></td><td>System software that translates an assembly-language program into machine code.</td><td>Converts mnemonics and symbolic addresses into instruction codes and addresses.</td></tr>
+<tr><td><b>Object code</b></td><td>The translated machine-code output produced by an assembler.</td><td>Binary instruction representation.</td></tr>
+</tbody></table></div>
+<p>Assembly language is processor-specific and uses mnemonics instead of binary patterns. An assembler translates the symbolic program into machine code that the processor can execute.</p>
+<div class="note">The instruction set table in an exam question is authoritative for that question. Do not assume that every processor uses exactly the same mnemonics or operands.</div></section>
+
+<section class="section" id="assembler"><h2>The two-pass assembler</h2><p>A <b>two-pass assembler</b> reads the source program twice. This allows it to resolve labels that refer to addresses defined later in the program (forward references).</p>
+<div class="grid"><article class="card"><div class="n">PASS 1</div><h3>Build the symbol table</h3><ul><li>Read the source program line by line.</li><li>Identify instruction and data locations and assign addresses.</li><li>Record each label and its address in a symbol table.</li><li>Handle labels that are defined before or after their use.</li></ul></article><article class="card"><div class="n">PASS 2</div><h3>Generate object code</h3><ul><li>Read the source program again.</li><li>Translate each mnemonic using the opcode information.</li><li>Replace symbolic labels with their addresses from the symbol table.</li><li>Generate the object / machine code.</li></ul></article></div>
+<div class="note warn"><b>Common exam trap:</b> pass 1 builds the symbol table; pass 2 resolves references and generates object code. A forward reference is a label used before the line where that label is defined.</div>
+<div class="panel"><h3>Two-pass assembler simulator</h3><p>This small source program starts at address 200. Run pass 1 to build the symbol table, then pass 2 to resolve labels.</p><pre><code>200  LDM #5
+201  STO TOTAL
+202  JMP FINISH
+203  TOTAL: 0
+204  FINISH: END</code></pre><div class="row"><button class="btn" id="pass1">Run pass 1</button><button class="btn g" id="pass2" disabled>Run pass 2</button><button class="btn g" id="pass-reset">Reset</button></div><div class="tablewrap"><table><thead><tr><th>Label</th><th>Address</th></tr></thead><tbody id="symbol-table"><tr><td colspan="2">Run pass 1 to build the symbol table.</td></tr></tbody></table></div><p class="readout" id="pass-result" aria-live="polite"></p></div>
+</section>
+
+<section class="section" id="instructions"><h2>Instruction groups and the Cambridge example instruction set</h2><p>Instructions can be grouped by the task they perform. Cambridge provides an example instruction set; a question may provide its own table, so always use the supplied definitions.</p>
+<div class="tablewrap"><table><thead><tr><th>Group</th><th>Examples</th><th>Purpose</th></tr></thead><tbody>
+<tr><td><b>Data movement</b></td><td><code>LDM, LDD, LDI, LDX, LDR, MOV, STO</code></td><td>Load values into registers, move values between registers or store values in memory.</td></tr>
+<tr><td><b>Input / output</b></td><td><code>IN, OUT</code></td><td>Read a character into ACC or output the character represented by ACC.</td></tr>
+<tr><td><b>Arithmetic</b></td><td><code>ADD, SUB, INC, DEC</code></td><td>Perform addition, subtraction or increase/decrease a register.</td></tr>
+<tr><td><b>Unconditional / conditional</b></td><td><code>JMP, JPE, JPN</code></td><td>Change the next instruction address unconditionally or depending on a comparison.</td></tr>
+<tr><td><b>Compare</b></td><td><code>CMP, CMI</code></td><td>Compare ACC with a value or memory value; a following conditional jump uses the comparison result.</td></tr>
+<tr><td><b>Program end</b></td><td><code>END</code></td><td>Return control to the operating system.</td></tr>
+</tbody></table></div>
+<h3>Key instructions from the syllabus example</h3>
+<div class="tablewrap"><table><thead><tr><th>Instruction</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>LDM #n</code></td><td>Load the immediate denary/binary/hexadecimal value n into ACC.</td></tr>
+<tr><td><code>LDD address</code></td><td>Load the contents of the given memory address into ACC.</td></tr>
+<tr><td><code>LDI address</code></td><td>Use the contents at the given address as a second address; load the contents of that second address into ACC.</td></tr>
+<tr><td><code>LDX address</code></td><td>Add the contents of IX to the given address; load the contents of the calculated address into ACC.</td></tr>
+<tr><td><code>LDR #n</code></td><td>Load immediate value n into IX.</td></tr>
+<tr><td><code>MOV IX</code></td><td>Copy the contents of ACC into IX.</td></tr>
+<tr><td><code>STO address</code></td><td>Store the contents of ACC at the given memory address.</td></tr>
+<tr><td><code>ADD / SUB</code></td><td>Add to / subtract from the contents of ACC.</td></tr>
+<tr><td><code>INC / DEC register</code></td><td>Add 1 to / subtract 1 from ACC or IX.</td></tr>
+<tr><td><code>JMP address</code></td><td>Jump to the given address.</td></tr>
+<tr><td><code>CMP address / #n</code></td><td>Compare ACC with the contents of a memory address or with immediate value n.</td></tr>
+<tr><td><code>CMI address</code></td><td>Indirect comparison: use the address stored at the given address.</td></tr>
+<tr><td><code>JPE / JPN address</code></td><td>Jump if the previous comparison was true / not true.</td></tr>
+<tr><td><code>IN / OUT</code></td><td>Read a character's ASCII value into ACC / output the character whose ASCII value is in ACC.</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="section" id="addressing"><h2>Five addressing modes</h2><p>An <b>addressing mode</b> defines how an instruction obtains the value it needs from its operand. The same-looking number can mean a value or an address depending on the mode.</p>
+<div class="tablewrap"><table><thead><tr><th>Mode</th><th>What the operand represents</th><th>Example</th><th>How to interpret it</th></tr></thead><tbody>
+<tr><td><b>Immediate</b></td><td>The actual value.</td><td><code>LDM #120</code></td><td>Load the number 120 itself into ACC.</td></tr>
+<tr><td><b>Direct</b></td><td>The memory address where the value is stored.</td><td><code>LDD 120</code></td><td>Load the contents of memory location 120.</td></tr>
+<tr><td><b>Indirect</b></td><td>An address of a memory location that contains the address of the value.</td><td><code>LDI 120</code></td><td>Read the pointer stored at 120, then read the value at that second address.</td></tr>
+<tr><td><b>Indexed</b></td><td>A base address; add the contents of IX to it.</td><td><code>LDX 120</code></td><td>Load from address 120 + IX.</td></tr>
+<tr><td><b>Relative</b></td><td>An offset from the current instruction address / program counter, as defined by the instruction set.</td><td><code>JMP +6</code> (illustrative)</td><td>Calculate the target by adding the offset to the relevant instruction address. Useful for relocatable code.</td></tr>
+</tbody></table></div>
+<div class="note warn"><b>Fast distinction:</b> immediate = value; direct = address of value; indirect = address containing another address; indexed = base + IX; relative = current instruction address + offset.</div>
+<div class="panel"><h3>Addressing mode explorer</h3><label>Choose a mode<select id="mode-choice"><option value="immediate">Immediate</option><option value="direct">Direct</option><option value="indirect">Indirect</option><option value="indexed">Indexed</option><option value="relative">Relative</option></select></label><p id="mode-explain" class="readout"></p></div>
+</section>
+
+<section class="section" id="tracing"><h2>Tracing an assembly program</h2><p>Tracing means following each instruction in order and recording how it changes the registers, memory and program flow. Work line by line; do not skip a comparison or jump.</p>
+<h3>A reliable tracing method</h3><ol><li>Read the instruction set and memory table carefully. Note the starting values of ACC, IX and the program counter if supplied.</li><li>Execute one instruction at a time, updating only the values that instruction changes.</li><li>For a load or store, distinguish the address from the contents stored at that address.</li><li>For <code>CMP</code>, compare the values and record whether the comparison is true; do not assume ACC is overwritten.</li><li>For <code>JPE</code> or <code>JPN</code>, follow the branch only when its condition is satisfied.</li><li>For <code>IN</code> and <code>OUT</code>, use the character/ASCII information supplied in the question.</li></ol>
+<div class="panel"><h3>Trace-table practice</h3><p>Memory: address 300 contains 7; address 301 contains 5. The program is:</p><pre><code>1  LDD 300
+2  ADD 301
+3  CMP #12
+4  JPE 6
+5  LDM #0
+6  OUT
+7  END</code></pre><p>Assume ASCII 12 is a control character; this example tests the trace, not printable output. What value is in ACC after instruction 3?</p><label>ACC after CMP #12<select id="trace-answer"><option value="">Choose…</option><option value="0">0</option><option value="7">7</option><option value="12">12</option><option value="true">It is unchanged from the previous instruction</option></select></label><button class="btn" id="trace-check">Check</button><p class="readout" id="trace-result"></p></div>
+<div class="note">The exact effect of each opcode is defined by the instruction set in the question. If an exam question supplies a special instruction or a different processor model, follow that specification.</div>
+</section>
+
+<section class="section" id="shifts"><h2>4.3 · Binary shifts</h2><p>A shift moves bits left or right within a fixed-width binary value. Bits that move beyond an end may be discarded or wrapped around, depending on the type of shift.</p>
+<div class="tablewrap"><table><thead><tr><th>Shift</th><th>What happens</th><th>Typical use / effect</th></tr></thead><tbody>
+<tr><td><b>Logical left</b></td><td>Every bit moves left; 0 is inserted at the right. A bit leaving the left end is lost.</td><td>For unsigned values, a one-place left shift is equivalent to multiplying by 2 if no significant bit is lost.</td></tr>
+<tr><td><b>Logical right</b></td><td>Every bit moves right; 0 is inserted at the left. A bit leaving the right end is lost.</td><td>For unsigned values, a one-place right shift is equivalent to integer division by 2.</td></tr>
+<tr><td><b>Arithmetic right</b></td><td>Bits move right; the sign bit (leftmost bit) is copied into the new leftmost positions.</td><td>Preserves the sign of a signed two's-complement value; commonly used to divide signed values by powers of 2, with rounding details depending on representation.</td></tr>
+<tr><td><b>Arithmetic left</b></td><td>Bits move left and 0 is inserted at the right, as with logical left; the sign/overflow must be considered.</td><td>Can multiply a signed value by 2 if the result remains in range; overflow may occur.</td></tr>
+<tr><td><b>Cyclic / rotate</b></td><td>The bit leaving one end re-enters at the opposite end.</td><td>No bit is discarded; useful for rotating bit patterns.</td></tr>
+</tbody></table></div>
+<div class="note warn"><b>Opcode note:</b> the 2027–2029 Cambridge example instruction table explicitly defines <code>LSL</code> and <code>LSR</code> as logical shifts. The syllabus also requires understanding logical, arithmetic and cyclic shifts. If a question provides names or rules for additional shift instructions, use those supplied definitions.</div>
+<div class="panel"><h3>8-bit shift visualiser</h3><div class="formg"><label>Starting binary value (8 bits)<input id="shift-bits" value="10110010" maxlength="8" inputmode="numeric"></label><label>Shift type<select id="shift-type"><option value="logical-left">Logical left</option><option value="logical-right">Logical right</option><option value="arithmetic-right">Arithmetic right</option><option value="cyclic-left">Cyclic left</option><option value="cyclic-right">Cyclic right</option></select></label><label>Number of places<select id="shift-count"><option>1</option><option>2</option><option>3</option></select></label></div><button class="btn" id="shift-run">Apply shift</button><p class="readout" id="shift-result" aria-live="polite">Enter an 8-bit binary value and apply a shift.</p></div>
+</section>
+
+<section class="section" id="bitwise"><h2>Bitwise operations and bit masks</h2><p>Bitwise operations compare corresponding bits in two binary values. The result is calculated one column at a time.</p>
+<div class="tablewrap"><table><thead><tr><th>Operation</th><th>Rule for each bit</th><th>Typical use</th></tr></thead><tbody>
+<tr><td><b>AND</b></td><td>1 only when both bits are 1.</td><td>Test whether a selected bit is set; clear selected bits using a mask.</td></tr>
+<tr><td><b>OR</b></td><td>1 when at least one bit is 1.</td><td>Set selected bits while preserving other 1 bits.</td></tr>
+<tr><td><b>XOR</b></td><td>1 when the two bits are different.</td><td>Toggle selected bits; compare bit patterns.</td></tr>
+</tbody></table></div>
+<h3>Example</h3><pre><code>  10110100
+AND 00000100
+  --------
+  00000100</code></pre><p>The result is non-zero, so the bit selected by the mask is set.</p>
+<h3>Common mask patterns</h3><div class="tablewrap"><table><thead><tr><th>Goal</th><th>Operation</th><th>Example mask</th><th>Effect</th></tr></thead><tbody>
+<tr><td><b>Test</b> a bit</td><td>AND with a mask containing 1 only at the target position.</td><td><code>AND B00000100</code></td><td>Non-zero result means the selected bit was 1.</td></tr>
+<tr><td><b>Set</b> a bit</td><td>OR with a mask containing 1 at the target position.</td><td><code>OR B00000100</code></td><td>Selected bit becomes 1; other bits are unchanged.</td></tr>
+<tr><td><b>Clear</b> a bit</td><td>AND with a mask containing 0 at the target position and 1 elsewhere.</td><td><code>AND B11111011</code></td><td>Selected bit becomes 0; other bits are unchanged.</td></tr>
+<tr><td><b>Toggle</b> a bit</td><td>XOR with a mask containing 1 at the target position.</td><td><code>XOR B00000100</code></td><td>Selected bit changes 0↔1; other bits are unchanged.</td></tr>
+</tbody></table></div>
+<p>Testing and setting a bit are explicit syllabus outcomes. Clearing and toggling are useful related techniques that follow from the same operations.</p>
+<div class="panel"><h3>Bit-mask workbench</h3><div class="formg"><label>Current 8-bit value<input id="mask-value" value="10110100" maxlength="8" inputmode="numeric"></label><label>Bit position (0 = rightmost)<select id="mask-bit"><option value="0">0</option><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></label><label>Operation<select id="mask-op"><option value="test">Test bit</option><option value="set">Set bit</option><option value="clear">Clear bit (extension)</option><option value="toggle">Toggle bit (extension)</option></select></label></div><button class="btn" id="mask-run">Apply mask</button><p class="readout" id="mask-result" aria-live="polite"></p></div>
+</section>
+
+<section class="section" id="device-control"><h2>Using bit manipulation to monitor and control a device</h2><p>Devices may provide a status byte in which each bit represents a sensor or condition. A processor can use a mask to inspect one bit without being distracted by the others. It can also set a particular output bit to activate an actuator.</p>
+<div class="grid"><article class="card"><h3>Monitoring · test a sensor bit</h3><p>Read a status value, AND it with a mask for the sensor bit, then check whether the result is zero or non-zero. A non-zero result means that bit is set.</p></article><article class="card"><h3>Control · set an output bit</h3><p>Read the current control value, OR it with a mask for the required output bit, then store the result. Other bits remain unchanged.</p></article></div>
+<h3>Worked example</h3><p>A status register contains <code>10100100</code>. Bit 2 represents a door sensor (bit 0 is the rightmost bit).</p><pre><code>LDM B10100100
+AND B00000100</code></pre><p>The result is <code>00000100</code>, which is non-zero. Therefore bit 2 is set and the sensor condition is active.</p>
+<p>To switch on output bit 1 in a control register while preserving all other outputs, use OR with <code>B00000010</code> and store the result back in the control register.</p>
+<div class="note warn"><b>Important:</b> do not replace a whole control byte with a value containing only the one output you want. That could unintentionally switch off other outputs. Read, modify and write back the original value.</div>
+<div class="panel"><h3>Monitoring / control scenario</h3><label>Choose the task<select id="device-task"><option value="test">Check whether sensor bit 2 is set in 10100100</option><option value="set">Set output bit 1 in 10100000</option><option value="clear">Clear output bit 2 in 10100100</option></select></label><button class="btn" id="device-run">Run operation</button><p class="readout" id="device-result"></p></div>
+</section>
+
+<section class="section" id="practice"><h2>Exam practice</h2><p class="sub">Original StudyHub questions written to practise the syllabus objectives and skills seen in Cambridge papers. They are not copied from Cambridge examination papers.</p><h3>Multiple-choice questions</h3><div class="panel"><p id="mcq-progress">Question 1 of 15</p><h4 id="mcq-question"></h4><div id="mcq-options" class="grid"></div><div class="row"><button class="btn" id="mcq-submit" disabled>Check answer</button><button class="btn g" id="mcq-next" disabled>Next</button><button class="btn g" id="mcq-restart">Restart</button></div><div class="readout" id="mcq-feedback" aria-live="polite"></div></div><h3>Structured questions</h3><div id="structured-list"></div></section>
+
+<section class="section" id="map"><h2>Chapter 4 checklist</h2><p class="sub">Mark each objective honestly. “Completed” means you can explain or apply it without relying on the notes.</p><div id="maplist"></div></section>
+<section class="section"><h2>Research and further study</h2><p>The official syllabus determines examinable scope. The links below were used as cross-checks for explanations, teaching approaches and question practice. External notes are supplementary and may include material outside the current syllabus.</p><ul>
+<li><a href="https://www.cambridgeinternational.org/Images/721397-2027-2029-syllabus.pdf" target="_blank" rel="noopener">Cambridge International 9618 syllabus (2027–2029), Section 4</a> — authoritative learning outcomes and example instruction set.</li>
+<li><a href="https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-computer-science-9618/past-papers/" target="_blank" rel="noopener">Cambridge official past papers, examiner reports and specimen exams</a> — authentic assessment material; use the question paper and mark scheme together.</li>
+<li><a href="https://cswithzain.com/paper1/4-1/" target="_blank" rel="noopener">CS with Zain · 4.1 CPU Architecture</a> — topic explanations and topical questions.</li>
+<li><a href="https://cswithzain.com/paper1/4-2/" target="_blank" rel="noopener">CS with Zain · 4.2 Assembly Language</a> — instruction set, addressing modes, tracing and topical questions.</li>
+<li><a href="https://noteacademy.org/subjects/computer-science-9618/notes/processor-fundamentals" target="_blank" rel="noopener">Note Academy · Processor Fundamentals</a> — supplementary notes aligned to the 2027–2029 syllabus.</li>
+<li><a href="https://revision.examplicity.org/computer-science/9618/processor-fundamentals" target="_blank" rel="noopener">Examplicity · Processor Fundamentals</a> — addressing-mode explanations and worked examples.</li>
+<li><a href="https://thelucidstem.com/teach/a-level-computer-science/processor-fundamentals/assembly-language/" target="_blank" rel="noopener">The Lucid Stem · Assembly language and the two-pass assembler</a> — teaching sequence, symbol-table example and tracing practice.</li>
+<li><a href="https://marlbridge.com/resources/cambridge-a-level-computer-science-9618-bit-manipulation-revision-notes/" target="_blank" rel="noopener">Marlbridge · Bit manipulation revision notes</a> — supplementary mask examples and common errors.</li>
+<li><a href="https://www.tes.com/teaching-resource/cambridge-a-level-computer-science-9618-section-4-processor-fundamentals-bundle-8-lessons-13633579" target="_blank" rel="noopener">TES · Processor Fundamentals teacher lesson bundle</a> — lesson sequence covering CPU, fetch-execute, interrupts, assembly and bit masks.</li>
+<li><a href="https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-computer-science-9618/endorsed-resources/" target="_blank" rel="noopener">Cambridge endorsed resources</a> — coursebooks and teacher-resource information.</li>
+</ul>
+<div class="note"><b>Past-paper research note:</b> recurring question styles include correcting register/bus statements, describing the interrupt sequence, using register-transfer notation, identifying addressing modes, completing symbol tables, tracing instruction sequences and applying masks/shifts. For example, see 9618/12 May/June 2025 Q1, 9618/12 October/November 2025 Q3 and 9618/13 May/June 2026 Q7. These are references to the original papers, not reproduced questions.</div>
+<div class="note warn"><b>Practice integrity:</b> all questions on this page are original StudyHub questions. Study the official Cambridge papers and mark schemes separately; this site does not reproduce their copyrighted wording or diagrams.</div></section>
+</main><a class="btn g" style="position:fixed;right:14px;bottom:14px;z-index:40;box-shadow:0 5px 20px #0009" href="index.html">← CS hub</a>
+<script defer src="../config.js"></script><script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script defer src="sync.js"></script><script defer src="processor-fundamentals.js"></script><script defer src="../platform/switcher.js"></script></body></html>
