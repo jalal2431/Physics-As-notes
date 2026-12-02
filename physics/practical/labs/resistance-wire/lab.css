@@ -1,0 +1,5 @@
+.resistance-lab .wire-visual{height:130px;position:relative;margin:15px 0;background:repeating-linear-gradient(0deg,transparent 0 24px,#233a54 25px),linear-gradient(90deg,#0a1929,#0c2135);border:1px solid #233e59;border-radius:9px;display:flex;align-items:center;justify-content:center;padding:0 22px}
+.resistance-lab .wire-terminal{width:13px;height:25px;border:1px solid #8da5c1;border-radius:3px;background:#294765;z-index:1}
+.resistance-lab .wire-core{height:5px;flex:1;background:linear-gradient(90deg,#43c9f5,#a18cff);box-shadow:0 0 12px #43c9f577}
+.resistance-lab .wire-visual>b{position:absolute;top:17px;left:50%;transform:translateX(-50%);font:10px "DM Mono";color:#d8e9fb;background:#173652;border:1px solid #3e789a;border-radius:5px;padding:5px 10px}
+.resistance-lab .wire-scale{position:absolute;left:22px;right:22px;bottom:18px;height:10px;border-top:1px solid #8199b5;background:repeating-linear-gradient(90deg,#8199b5 0 1px,transparent 1px 10%);opacity:.8}

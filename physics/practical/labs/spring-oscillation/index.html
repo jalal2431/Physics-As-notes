@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071321">
+<title>Spring Oscillations | StudyHub Practical Lab</title>
+<meta name="description" content="An original guided virtual investigation for Cambridge AS Physics 9702 Paper 3 practical skills.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css"><link rel="stylesheet" href="lab.css">
+<script defer src="model.js"></script><script defer src="lab.js"></script>
+</head>
+<body class="spring-lab">
+<header class="topbar">
+<a class="brand" href="../../index.html"><span class="brand-mark">P3</span><span>PHYSICS <b>LAB</b></span></a>
+<div class="top-meta"><span class="live-dot"></span> GUIDED INVESTIGATION · 01</div>
+<a class="back-link" href="../../index.html">← Practical Lab</a>
+</header>
+<main class="lab-main">
+<div class="crumb"><a href="../../index.html">Practical Lab</a><span>/</span><a href="../../index.html">Guided labs</a><span>/</span><b>Spring oscillations</b></div>
+<section class="lab-hero">
+<div><div class="lab-kicker">VIRTUAL EXPERIMENT 001 · MECHANICS</div><h1>Spring <span>oscillations</span></h1><p>Investigate how the period of a mass–spring system depends on the suspended mass. Collect repeat readings, process your data, plot a graph and interpret its gradient.</p>
+<div class="hero-tags"><span>DATA COLLECTION</span><span>TABLES</span><span>GRAPH</span><span>ANALYSIS</span><span>EVALUATION</span></div></div>
+<div class="hero-formula"><span>MODEL RELATIONSHIP</span><strong>T = 2π√(m / k)</strong><small>For small oscillations, with spring mass and damping neglected.</small></div>
+</section>
+<div class="lab-notice"><b>Simulation notice</b><span>This is a virtual, original StudyHub investigation. No physical apparatus is required. The model and its measurement assumptions are explained in the Method &amp; Model panel.</span></div>
+<nav class="step-nav" aria-label="Investigation stages">
+<button class="step active" data-step="setup"><i>01</i><span>Method &amp; model</span></button>
+<button class="step" data-step="collect"><i>02</i><span>Collect readings</span><em id="collect-status">0/15</em></button>
+<button class="step" data-step="process"><i>03</i><span>Process data</span></button>
+<button class="step" data-step="graph"><i>04</i><span>Graph &amp; gradient</span></button>
+<button class="step" data-step="conclude"><i>05</i><span>Conclusion</span></button>
+</nav>
+<section class="lab-stage active" id="stage-setup">
+<div class="stage-heading"><div><div class="lab-kicker">STAGE 01 / UNDERSTAND THE EXPERIMENT</div><h2>Method &amp; model</h2><p>Understand what is being changed, what is measured and what the virtual apparatus represents.</p></div><span class="stage-time">~ 3 MIN</span></div>
+<div class="two-col">
+<article class="lab-card"><div class="card-kicker">EXPERIMENTAL QUESTION</div><h3>How does suspended mass affect period?</h3><p>A mass is attached to a vertical spring and displaced slightly from its equilibrium position. The time for a fixed number of complete oscillations is measured.</p>
+<div class="variables"><div><small>INDEPENDENT VARIABLE</small><b>Total suspended mass, m / kg</b></div><div><small>DEPENDENT VARIABLE</small><b>Period, T / s</b></div><div><small>CONTROLLED CONDITIONS</small><b>Same spring, small displacement, same timing method</b></div></div></article>
+<article class="lab-card apparatus-card"><div class="card-kicker">VIRTUAL APPARATUS</div>
+<svg viewBox="0 0 380 250" role="img" aria-label="Spring hanging from a clamp with a mass and ruler">
+<defs><linearGradient id="coil" x1="0" x2="1"><stop stop-color="#43c9f5"/><stop offset="1" stop-color="#a28aff"/></linearGradient></defs>
+<path d="M42 34 H315 M85 34 V57" stroke="#879bb8" stroke-width="9" stroke-linecap="round"/><path d="M69 57 H101" stroke="#d5e3f5" stroke-width="5"/>
+<path d="M85 59 L69 71 L101 83 L69 95 L101 107 L69 119 L101 131 L69 143 L101 155 L85 167" fill="none" stroke="url(#coil)" stroke-width="5" stroke-linejoin="round"/>
+<rect x="61" y="167" width="48" height="43" rx="6" fill="#24446a" stroke="#42c8f5" stroke-width="2"/><path d="M85 210 V224" stroke="#91a7c4" stroke-width="3"/>
+<rect x="242" y="54" width="12" height="160" rx="3" fill="#263e5d" stroke="#91a7c4"/><path d="M242 69 H254 M242 86 H250 M242 103 H254 M242 120 H250 M242 137 H254 M242 154 H250 M242 171 H254 M242 188 H250 M242 205 H254" stroke="#b8c8dd" stroke-width="2"/>
+<text x="270" y="89" fill="#9eb4d0" font-size="11" font-family="DM Mono">RULER</text><text x="270" y="106" fill="#42c8f5" font-size="12" font-family="DM Mono">mm</text>
+<text x="125" y="181" fill="#a8bad2" font-size="10" font-family="DM Mono">SUSPENDED</text><text x="125" y="197" fill="#e6eefb" font-size="12" font-family="DM Mono">MASS</text><path d="M85 226 H245" stroke="#3a5879" stroke-dasharray="4 4"/>
+</svg><div class="apparatus-caption">Schematic illustration · simulated readings</div></article>
+</div>
+<article class="lab-card model-card"><div class="card-kicker">PHYSICAL MODEL &amp; ASSUMPTIONS</div><div class="model-grid"><div><h3>Relationship</h3><p>For an ideal mass–spring oscillator, <b>T = 2π√(m/k)</b>. Squaring gives <b>T² = (4π²/k)m</b>, so a graph of T² against m should be linear.</p></div><div><h3>Simulation parameters</h3><ul><li>Spring constant, k = <b>20.0 N m⁻¹</b></li><li>Five total suspended masses from 0.050 to 0.250 kg</li><li>Three timings of 10 oscillations per mass</li><li>Virtual stopwatch display resolution: 0.01 s</li></ul></div></div>
+<details class="assumption-details"><summary>How are the simulated readings produced?</summary><p>The ideal period is calculated from T = 2π√(m/k). The displayed time for 10 oscillations is 10T plus a small, fixed, documented offset for each repeat and mass, rounded to the virtual stopwatch resolution of 0.01 s. The offsets are bounded within ±0.03 s and deliberately deterministic: repeating the same run reproduces the same readings. They are a teaching model for reading variation, not a claim that every real stopwatch has this exact error pattern.</p><p>The model assumes small oscillations, a linear spring, negligible damping and negligible spring mass. Real experiments may depart from these assumptions.</p></details></article>
+<div class="stage-actions"><span class="helper">Read the method before collecting your data.</span><button class="primary-btn" data-next="collect">Start collecting data →</button></div>
+</section>
+<section class="lab-stage" id="stage-collect">
+<div class="stage-heading"><div><div class="lab-kicker">STAGE 02 / MEASUREMENT</div><h2>Collect your readings</h2><p>For each mass, record three independent timings of ten complete oscillations.</p></div><span class="stage-time">~ 8 MIN</span></div>
+<div class="collection-layout">
+<article class="lab-card control-card"><div class="card-kicker">VIRTUAL APPARATUS CONTROL</div><label for="mass-select">Total suspended mass, m</label><select id="mass-select"><option value="0.05">50 g (0.050 kg)</option><option value="0.10">100 g (0.100 kg)</option><option value="0.15">150 g (0.150 kg)</option><option value="0.20">200 g (0.200 kg)</option><option value="0.25">250 g (0.250 kg)</option></select>
+<div class="mass-visual"><div class="spring-visual"><span></span><b id="mass-visual-label">50 g</b></div><div class="ruler-visual"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<div class="timing-display"><small>VIRTUAL STOPWATCH · 10 OSCILLATIONS</small><strong id="time-display">—.—— <em>s</em></strong><span id="repeat-label">Repeat 1 of 3</span></div>
+<button class="primary-btn full" id="take-reading">Take virtual reading <span>↗</span></button>
+<p class="helper" id="reading-feedback" role="status">Select a mass and take your first reading.</p>
+<div class="repeat-track" id="repeat-track"><i></i><i></i><i></i></div>
+</article>
+<article class="lab-card readings-card"><div class="card-kicker">YOUR RAW DATA</div><div class="readings-head"><h3>Timing record</h3><span id="reading-count">0 / 15 readings</span></div>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Mass / kg</th><th>t₁₀,₁ / s</th><th>t₁₀,₂ / s</th><th>t₁₀,₃ / s</th><th>Status</th></tr></thead><tbody id="raw-table"></tbody></table></div>
+<div class="table-foot"><span>Raw readings are retained at 0.01 s resolution.</span><button class="small-btn" id="reset-run">Reset this experiment</button></div></article>
+</div>
+<div class="stage-actions"><span class="helper" id="collect-hint">Complete all 15 readings to unlock data processing.</span><button class="primary-btn" id="to-process" disabled>Process results →</button></div>
+</section>
+<section class="lab-stage" id="stage-process">
+<div class="stage-heading"><div><div class="lab-kicker">STAGE 03 / PRESENTATION</div><h2>Process your data</h2><p>Calculate the mean time for ten oscillations, the period and the square of the period.</p></div><span class="stage-time">~ 5 MIN</span></div>
+<article class="lab-card"><div class="card-kicker">CALCULATION GUIDE</div><div class="equation-row"><div><small>MEAN TIME</small><b>mean t₁₀ = (t₁ + t₂ + t₃) / 3</b></div><div><small>PERIOD</small><b>T = mean t₁₀ / 10</b></div><div><small>SQUARED PERIOD</small><b>T² = T × T</b></div></div><p class="helper">The application calculates derived columns from your raw readings. Check the values and units rather than copying numbers without understanding them.</p></article>
+<article class="lab-card"><div class="card-kicker">PROCESSED RESULTS TABLE</div><div class="table-wrap"><table class="data-table processed"><thead><tr><th>Mass, m / kg</th><th>Mean t₁₀ / s</th><th>Δt₁₀ / s</th><th>Period, T / s</th><th>ΔT / s</th><th>T² / s²</th></tr></thead><tbody id="processed-table"></tbody></table></div><div class="table-foot"><span>Δt₁₀ is the half-range of the repeated timings; ΔT = Δt₁₀ / 10.</span><button class="small-btn" id="download-csv">Export CSV ↓</button></div></article>
+<article class="lab-card question-card uncertainty-task"><div class="card-kicker">UNCERTAINTY &amp; DATA QUALITY</div><h3>Estimate the percentage uncertainty in T² for the 0.150 kg reading.</h3><p>Use the half-range of the three timings to estimate Δt₁₀. Then calculate ΔT = Δt₁₀ / 10 and use the first-order propagation rule: percentage uncertainty in T² ≈ 2(ΔT / T) × 100%.</p><div class="answer-row"><label for="uncertainty-answer">Percentage uncertainty / %</label><input id="uncertainty-answer" type="number" step="any" placeholder="Enter a percentage"><button class="small-btn" id="check-uncertainty">Check answer</button></div><div id="uncertainty-feedback" class="feedback" role="status"></div><p class="helper">This half-range is an estimate from repeat spread in the simulation. It is not a complete uncertainty budget for a real apparatus.</p></article>
+<div class="stage-actions"><button class="secondary-btn" data-prev="collect">← Back to readings</button><button class="primary-btn" data-next="graph">Plot graph →</button></div>
+</section>
+<section class="lab-stage" id="stage-graph">
+<div class="stage-heading"><div><div class="lab-kicker">STAGE 04 / GRAPH &amp; ANALYSIS</div><h2>Plot T² against mass</h2><p>Inspect the plotted data, best-fit line and gradient. Then use the graph to determine the spring constant.</p></div><span class="stage-time">~ 6 MIN</span></div>
+<article class="lab-card graph-card"><div class="graph-top"><div><div class="card-kicker">EXPERIMENTAL GRAPH</div><h3>Squared period against suspended mass</h3></div><span class="graph-key"><i></i> Measured data <b></b> Best-fit line</span></div>
+<div class="plot-task"><div><b>Plot the five measured points</b><p>Choose a mass, read its T² value from your results table, then click the corresponding position on the graph. Your point is checked against the recorded data.</p></div><div class="plot-controls"><label for="plot-mass-select">Point to plot</label><select id="plot-mass-select"><option value="0.05">0.050 kg</option><option value="0.10">0.100 kg</option><option value="0.15">0.150 kg</option><option value="0.20">0.200 kg</option><option value="0.25">0.250 kg</option></select><span id="plot-progress">0 / 5 points plotted</span></div></div><div class="graph-holder" id="graph-holder"><p class="helper">Collect all readings to generate your graph.</p></div><div id="plot-feedback" class="feedback" role="status"></div>
+<div class="graph-stats"><div><small>BEST-FIT GRADIENT</small><b id="fit-gradient">—</b><span>s² kg⁻¹</span></div><div><small>Y-INTERCEPT</small><b id="fit-intercept">—</b><span>s²</span></div><div><small>MODEL k</small><b>20.0</b><span>N m⁻¹</span></div></div></article>
+<article class="lab-card question-card"><div class="card-kicker">YOUR GRAPH ANALYSIS</div><h3>1. Estimate the gradient of your best-fit line.</h3><p>Use two well-separated points on the line. Show the value to 2 or 3 significant figures.</p><div class="answer-row"><label for="gradient-answer">Gradient / s² kg⁻¹</label><input id="gradient-answer" type="number" step="any" placeholder="e.g. 1.97"><button class="small-btn" id="check-gradient">Check answer</button></div><div id="gradient-feedback" class="feedback" role="status"></div>
+<h3>2. Use the gradient to calculate the spring constant.</h3><p>For this model, gradient = 4π² / k. Rearrange to make k the subject.</p><div class="answer-row"><label for="spring-constant-answer">Spring constant, k / N m⁻¹</label><input id="spring-constant-answer" type="number" step="any" placeholder="Your calculated value"><button class="small-btn" id="check-k">Check answer</button></div><div id="k-feedback" class="feedback" role="status"></div></article>
+<div class="stage-actions"><button class="secondary-btn" data-prev="process">← Back to table</button><button class="primary-btn" data-next="conclude">Conclusion &amp; evaluation →</button></div>
+</section>
+<section class="lab-stage" id="stage-conclude">
+<div class="stage-heading"><div><div class="lab-kicker">STAGE 05 / CONCLUSION &amp; EVALUATION</div><h2>Make sense of the evidence</h2><p>Use your graph and measurements to write a supported conclusion, then evaluate the method.</p></div><span class="stage-time">~ 5 MIN</span></div>
+<article class="lab-card question-card"><div class="card-kicker">CONCLUSION</div><h3>What relationship does your data support?</h3><p>Write a short conclusion using the variables, the graph shape and numerical evidence. Avoid claiming that the relationship is proven outside the measured range.</p><textarea id="conclusion-answer" rows="4" placeholder="The graph of ... against ... is approximately ... This suggests that ..."></textarea><div class="rubric-hint"><b>Check your conclusion includes:</b><span>✓ relationship and variables</span><span>✓ graph evidence</span><span>✓ appropriate limit to the claim</span></div><button class="small-btn" id="review-conclusion">Review my conclusion</button><div id="conclusion-feedback" class="feedback" role="status"></div></article>
+<article class="lab-card question-card"><div class="card-kicker">EVALUATION · EXPLAIN YOUR REASONING</div><h3>Evaluate the timing method.</h3><p>Write a short evaluation that identifies a limitation, explains how it affects the measured time or uncertainty, and proposes a specific improvement. Explain why your improvement helps.</p><label for="evaluation-answer">Your evaluation</label><textarea id="evaluation-answer" rows="4" placeholder="A limitation is ... This affects the result because ... I would improve the method by ..."></textarea><div class="rubric-hint"><b>Your response should include:</b><span>1. A realistic limitation (for example, reaction time)</span><span>2. Its effect on timing or uncertainty</span><span>3. A relevant improvement (for example, time more oscillations or use an electronic timer)</span></div><button class="small-btn" id="check-evaluation">Review evaluation</button><div id="evaluation-feedback" class="feedback" role="status"></div></article>
+<article class="lab-card completion-card"><div class="card-kicker">INVESTIGATION CHECKLIST</div><div id="completion-list" class="completion-list"></div><div class="completion-bottom"><div><b id="completion-title">Investigation in progress</b><p id="completion-copy">Complete the readings and analysis tasks to finish this investigation.</p></div><button class="secondary-btn" id="export-lab">Export lab record ↓</button></div></article>
+<div class="stage-actions"><button class="secondary-btn" data-prev="graph">← Back to graph</button><a class="quiet-link" href="../../index.html">Return to Practical Lab →</a></div>
+</section>
+<footer class="lab-footer"><span>STUDYHUB · ORIGINAL VIRTUAL PRACTICAL</span><span>Indicative feedback is not Cambridge examiner marking.</span></footer>
+</main>
+</body></html>

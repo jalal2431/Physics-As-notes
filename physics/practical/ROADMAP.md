@@ -76,8 +76,10 @@ Each module must include explanations, worked examples, interactive practice, ex
 
 ## Later phases
 
-### Phase 2 — first complete guided lab
-Build the spring-oscillation practical from setup through measurements, table, graph, analysis, conclusion and evaluation.
+### Phase 2 — guided practicals (implementation complete; deployment QA pending)
+Two original guided practicals are implemented on stacked branches: spring oscillations (mechanics) and resistance of a wire (electricity). They include documented deterministic models, repeated virtual readings, raw and processed tables, student point-plotting, best-fit gradient analysis, physical interpretation, uncertainty tasks, written conclusion prompts and structured evaluation responses. Evaluation responses require students to identify a limitation, explain its effect on measurements, and propose a relevant improvement. Each lab saves readings and responses locally and exports a results CSV plus a complete JSON lab record.
+
+Automated model, syntax, HTML-ID, selector, persistence and export checks are required before review. Live browser/mobile QA is still a release gate: the current Vercel deployment is rate-limited, so Phase 2 must not be described as fully release-verified until a preview can be opened and tested.
 
 ### Phase 3 — Past Paper Labs
 Expand original paper-style practical tasks using a verified catalogue of paper contexts. Do not copy Cambridge paper text or diagrams.
