@@ -12,6 +12,10 @@
     { id:"masses", name:"Slotted masses", icon:"▤", group:"Mechanics", detail:"Selectable calibrated masses for the Hooke's law investigation.", tags:["mechanics"] },
     { id:"rule", name:"Metre rule", icon:"📏", group:"Measurement", detail:"Millimetre scale; displayed readings are quantised to 1 mm.", tags:["mechanics"] },
     { id:"pivot", name:"Knife-edge pivot", icon:"⌃", group:"Mechanics", detail:"Virtual low-friction support for balancing the metre rule.", tags:["mechanics"] },
+    { id:"force-board", name:"Force board", icon:"⊞", group:"Mechanics", detail:"Virtual frame that supports two force sensors.", tags:["mechanics"] },
+    { id:"force-sensor-left", name:"Force sensor A", icon:"↗", group:"Measurement", detail:"0–5 N virtual force sensor; 0.01 N display resolution.", tags:["mechanics"] },
+    { id:"force-sensor-right", name:"Force sensor B", icon:"↖", group:"Measurement", detail:"0–5 N virtual force sensor; 0.01 N display resolution.", tags:["mechanics"] },
+    { id:"force-ring", name:"Force ring", icon:"◉", group:"Mechanics", detail:"Virtual central ring joining two support tensions and a hanging load.", tags:["mechanics"] },
     { id:"newton-meter", name:"Newton meter", icon:"↕", group:"Measurement", detail:"Force measurement instrument; available for later mechanics models.", tags:["mechanics"] },
     { id:"stopwatch", name:"Stopwatch", icon:"◷", group:"Measurement", detail:"Digital timing instrument for future motion investigations.", tags:["mechanics"] },
     { id:"cell", name:"1.5 V cell", icon:"▣", group:"Electricity", detail:"Low-voltage virtual DC source with modelled internal resistance.", tags:["electricity"] },
@@ -47,6 +51,17 @@
       variables:["added mass","balance-point position"],
       modelNotes:"Uniform 1.00 m rule mass = 0.120 kg, rule centre of mass at 0.500 m, and added load position = 0.850 m. The balance point is the centre of mass of the combined rule-and-load system. The metre rule display resolves 1 mm. Small bounded repeat offsets represent reading scatter and are deterministic.",
       output:"Balance-point position against added mass; use the model relationship to interpret the trend."
+    },
+    forceBalance: {
+      id:"forceBalance", title:"Equilibrium of forces", family:"Mechanics",
+      description:"Investigate the tensions required to keep a loaded ring in equilibrium between two supports.",
+      question:"How do the support tensions change when the angle of one force is varied?",
+      relationship:"ΣF_x = 0; ΣF_y = 0",
+      required:["force-board","force-sensor-left","force-sensor-right","force-ring","hanger","masses"],
+      requiredConnections:[{from:"force-board",fromPort:"sensorLeft",to:"force-sensor-left",toPort:"mount",label:"Mount sensor A on force board"},{from:"force-sensor-left",fromPort:"ring",to:"force-ring",toPort:"sensorLeft",label:"Connect sensor A to force ring"},{from:"force-board",fromPort:"sensorRight",to:"force-sensor-right",toPort:"mount",label:"Mount sensor B on force board"},{from:"force-sensor-right",fromPort:"ring",to:"force-ring",toPort:"sensorRight",label:"Connect sensor B to force ring"},{from:"force-ring",fromPort:"hanger",to:"hanger",toPort:"spring",label:"Suspend the load from the force ring"},{from:"hanger",fromPort:"masses",to:"masses",toPort:"hanger",label:"Add the calibrated load"}],
+      variables:["left support angle","support tensions"],
+      modelNotes:"A 1.20 N downward load is balanced by two ideal support tensions. The right support angle is fixed at 55° above the horizontal; the left angle varies from 25° to 55°. The force sensors resolve 0.01 N. The model assumes static equilibrium, massless connectors and ideal force sensors; bounded deterministic offsets represent display scatter.",
+      output:"Left and right support tension against left support angle; compare horizontal and vertical force components with equilibrium."
     },
     circuit: {
       id:"circuit", title:"Current and potential difference", family:"Electricity",
