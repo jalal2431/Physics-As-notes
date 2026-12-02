@@ -72,8 +72,8 @@ root.addEventListener("pointerdown",e=>{
 });
 root.addEventListener("pointermove",e=>{
  if(!activeDrag||e.pointerId!==activeDrag.pointerId)return;
- const x=Math.max(5,Math.min(90,(e.clientX-activeDrag.rect.left)/activeDrag.rect.width*100));
- const y=Math.max(8,Math.min(82,(e.clientY-activeDrag.rect.top)/activeDrag.rect.height*100));
+ const x=Math.max(20,Math.min(80,(e.clientX-activeDrag.rect.left)/activeDrag.rect.width*100));
+ const y=Math.max(15,Math.min(85,(e.clientY-activeDrag.rect.top)/activeDrag.rect.height*100));
  activeDrag.card.style.left=x+"%";activeDrag.card.style.top=y+"%";
 });
 root.addEventListener("pointerup",e=>{
