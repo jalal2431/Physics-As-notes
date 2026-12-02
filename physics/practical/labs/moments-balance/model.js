@@ -4,7 +4,7 @@ const RULE_MASS_G=100,FIXED_MASS_G=10;
 const MASSES_G=Object.freeze([60,100,140,180,220,260]);
 const OFFSETS_CM=Object.freeze([[-.1,0,.1],[0,.1,-.1],[.1,-.1,0],[-.1,.1,0],[0,-.1,.1],[.1,0,-.1]]);
 function idealDistance(massG){
- const m=Number(massG);if(!MASSES_G.includes(m))throw new RangeError("Unsupported load mass.");
+ const m=Number(massG);if(!Number.isFinite(m)||m<=0)throw new RangeError("Load mass must be finite and positive.");
  return (900+45*RULE_MASS_G)/(m+FIXED_MASS_G+RULE_MASS_G);
 }
 function readingFor(massG,repeatIndex){
