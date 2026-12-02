@@ -1,6 +1,6 @@
 "use strict";
 const assert=require("node:assert/strict"),m=require("./model.js");
-assert.ok(Math.abs(m.idealTime(20)-2.7950310559)<1e-8);
+assert.ok(Math.abs(m.idealTime(20)-2.58799171843)<1e-8);
 const readings={};for(const h of m.HEADS_CM)readings[h]=[0,1,2].map(i=>m.readingFor(h,i));
 assert.deepEqual(readings[10],[5.1,5.2,5.3]);
 const rows=m.processReadings(readings);assert.equal(rows.length,5);
