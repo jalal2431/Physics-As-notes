@@ -55,8 +55,9 @@ For each mass:
 2. Divide by 10 to obtain the period.
 3. Square the period.
 4. Plot the five `T²` values against the corresponding masses.
-5. Calculate the least-squares best-fit straight-line gradient and intercept for the displayed graph.
-6. Estimate the gradient independently from the graph and calculate `k = 4π²/gradient`.
+5. Plot each measured point manually on the interactive graph. The app checks the selected mass and plotted vertical coordinate against the processed result, using a small screen-scaled tolerance.
+6. After all five points are plotted, inspect the least-squares best-fit line and estimate its gradient and intercept.
+7. Estimate the gradient independently from the graph and calculate `k = 4π²/gradient`.
 
 The app retains raw readings separately from derived values. CSV export includes both raw and processed columns. JSON export includes the model assumptions, raw data, processed results and analysis checkpoints.
 
