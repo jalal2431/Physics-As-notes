@@ -1,5 +1,5 @@
 (function(root){"use strict";
-const LENGTH_M=1.50,DIAMETER_M=0.00100,AREA_M2=Math.PI*DIAMETER_M**2/4,YOUNG_MODULUS_PA=2.00e11,RESOLUTION_M=1e-5;
+const LENGTH_M=1.50,DIAMETER_M=0.000200,AREA_M2=Math.PI*DIAMETER_M**2/4,YOUNG_MODULUS_PA=2.00e11,RESOLUTION_M=1e-5;
 const FORCES_N=Object.freeze([0.5,1.0,1.5,2.0,2.5]),OFFSETS=Object.freeze([[-1,0,1],[0,1,-1],[1,-1,0],[-1,1,0],[0,-1,1]]);
 function idealExtension(force){const f=Number(force);if(!FORCES_N.includes(f))throw new RangeError("Unsupported force.");return f*LENGTH_M/(AREA_M2*YOUNG_MODULUS_PA)}
 function readingFor(force,repeat){const i=FORCES_N.indexOf(Number(force));if(i<0||!Number.isInteger(repeat)||repeat<0||repeat>2)throw new RangeError("Unknown force or repeat.");return Math.round((idealExtension(force)+OFFSETS[i][repeat]*RESOLUTION_M)/RESOLUTION_M)*RESOLUTION_M}
