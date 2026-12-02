@@ -1,0 +1,14 @@
+"use strict";
+const assert=require("node:assert/strict"),m=require("./model.js");
+assert.ok(Math.abs(m.idealDistance(150)-20.7692307692)<1e-8);
+const readings={};for(const mass of m.MASSES_G)readings[mass]=[0,1,2].map(i=>m.readingFor(mass,i));
+const rows=m.processReadings(readings);assert.equal(rows.length,6);assert.deepEqual(readings["60"],[33.7,33.8,33.9]);
+const fit=m.linearFit(rows.map(r=>({x:r.n,y:r.inverseDistance})));
+assert.ok(Math.abs(fit.gradient-10/(45*m.RULE_MASS_G+900))<.0005);
+assert.ok(Math.abs(m.estimateRuleMass(fit)-m.RULE_MASS_G)<2);
+assert.equal(m.plotPointMatches(1,2,1,2,.01,.01),true);
+assert.equal(m.plotPointMatches(1,2,1.2,2,.01,.01),false);
+assert.throws(()=>m.readingFor(75,0),RangeError);
+assert.throws(()=>m.readingFor(60,3),RangeError);
+assert.throws(()=>m.processReadings({60:[1,2,0]}),TypeError);
+console.log("Moments-balance model checks passed.");
