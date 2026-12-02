@@ -50,6 +50,8 @@
 - Re-executed all five Phase 3 model test suites on the current branch: force equilibrium, moments, tube flow, LDR distance and torsional oscillations; all passed.
 - Recompiled all four lab workflows and model scripts for JavaScript syntax; all passed.
 - Lab 006 static HTML/JavaScript ID audit passed with no missing IDs or duplicate IDs.
+- Lab 007 static HTML/JavaScript ID audit passed: 40 selector references, no missing IDs and no duplicate IDs.
+- Lab 007's deterministic data recovered κ = 0.003998 N m rad⁻¹ and I₀ = 9.993 × 10⁻⁵ kg m², close to configured values 0.0040 N m rad⁻¹ and 1.00 × 10⁻⁴ kg m².
 
 ## Lab 006 validation status
 
@@ -59,7 +61,7 @@
 - Static selector audit found no referenced IDs missing from the HTML and no duplicate HTML IDs (36 JavaScript ID references checked).
 - Local progress restoration now validates saved distance arrays, reading ranges and plotted-point IDs before accepting stored data; malformed storage falls back to a clean state.
 - Responsive visual QA, keyboard/accessibility review, localStorage refresh test and CSV/JSON download E2E test remain outstanding.
-- Git comparison against `main` reports 62 commits ahead, zero behind; all 32 files returned in the comparison are under `physics/practical/`. No files outside the practical workspace are changed.
+- Git comparison against `main` reports 62 commits ahead, zero behind; all 32 files returned in the comparison are under `physics/practical/`. No files outside the practical workspace are changed. The current branch comparison is 80 commits ahead, zero behind, with 38 changed files; all are under `physics/practical/`.
 
 ## Release gates still outstanding
 
