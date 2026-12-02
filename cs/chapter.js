@@ -13,16 +13,18 @@ const LOS=[
 'Explain how overflow occurs in fixed-width binary arithmetic',
 'Describe practical applications of BCD and hexadecimal',
 'Represent character data using ASCII, extended ASCII and Unicode concepts',
-'Explain bitmap encoding using pixels, file headers, resolution and colour depth',
+'Explain bitmap encoding using pixels, file headers, image and screen resolution, and colour depth',
 'Calculate estimated uncompressed bitmap file sizes',
-'Explain how resolution and colour depth affect bitmap quality and size',
+'Explain how image resolution and colour depth affect image quality and file size',
 'Explain vector graphics using drawing objects, properties and drawing lists',
 'Justify bitmap or vector representation for a given task',
-'Explain sound sampling, sampling rate and sampling resolution',
-'Explain how sampling rate and resolution affect sound accuracy and file size',
-'Explain compression, lossy and lossless methods, file-type approaches and RLE'
+'Explain sound encoding using sampling, sampling rate, sampling resolution, analogue and digital data',
+'Explain how sampling rate and sampling resolution affect sound accuracy and file size',
+'Explain the need for compression and give examples of its use',
+'Compare lossy and lossless compression and justify a suitable method',
+'Explain how text, bitmap, vector and sound files can be compressed, including RLE'
 ];
-const CODES=['1.1.1','1.1.2','1.1.2','1.1.3','1.1.3','1.1.4','1.1.5','1.2.1','1.2.2','1.2.3','1.2.4','1.2.5','1.2.6','1.2.7','1.3.1'];
+const CODES=['1.1.1','1.1.2','1.1.3','1.1.4','1.1.5','1.1.6','1.1.7','1.2.1','1.2.2','1.2.3','1.2.4','1.2.5','1.2.6','1.2.7','1.3.1','1.3.2','1.3.3'];
 const STATUS=[['none','Not started'],['learning','In progress'],['practised','Practised'],['done','Completed'],['revise','Needs revision']];
 function lo(){return get('cs-lo',{})}
 function writeLo(i,v){const o=lo();o[CH]=o[CH]||[];o[CH][i]=v;set('cs-lo',o);paintProgress();}
