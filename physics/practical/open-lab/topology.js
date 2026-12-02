@@ -40,6 +40,7 @@ function supportGraph(bench,connections){
  connections.filter(c=>C.validConnection(c,bench)).forEach(c=>link(node(c.from,c.fromPort),node(c.to,c.toPort)));
  const internal=[["stand","boss","rule"],["boss","stand","spring"],["spring","boss","hanger"],["hanger","spring","masses"]];
  internal.forEach(([id,a,b])=>{if(bench.includes(id))link(node(id,a),node(id,b));});
+ if(bench.includes("pivot")){[["boss","stand","pivot"],["pivot","support","rule"],["rule","pivot","hanger"],["hanger","rule","masses"]].forEach(([id,a,b])=>{if(bench.includes(id))link(node(id,a),node(id,b));});}
  return adj;
 }
 function connected(adj,start,finish){
