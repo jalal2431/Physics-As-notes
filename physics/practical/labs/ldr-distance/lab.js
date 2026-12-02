@@ -4,7 +4,7 @@ const M=window.LdrDistanceModel, KEY="studyhub_p3_ldr_distance_v1";
 const $=id=>document.getElementById(id), distances=M.DISTANCES_CM;
 const blank=()=>({readings:Object.fromEntries(distances.map(d=>[d,[]])),plotted:[],answers:{conclusion:"",evaluation:""},checks:{}});
 let state=blank(), activeDistance=10;
-try{const saved=JSON.parse(localStorage.getItem(KEY)||"null");if(saved&&saved.readings&&saved.plotted)state={...blank(),...saved}}catch(_){}
+try{const saved=JSON.parse(localStorage.getItem(KEY)||"null");if(saved&&saved.readings&&typeof saved.readings==="object"){const clean=blank();clean.readings=Object.fromEntries(distances.map(d=>{const values=saved.readings[d];return [d,Array.isArray(values)?values.slice(0,3).map(Number).filter(v=>Number.isFinite(v)&&v>0&&v<M.SUPPLY_V):[]]}));clean.plotted=Array.isArray(saved.plotted)?[...new Set(saved.plotted.map(Number).filter(d=>distances.includes(d)))]:[];clean.answers={...clean.answers,...(saved.answers&&typeof saved.answers==="object"?saved.answers:{})};clean.checks={...clean.checks,...(saved.checks&&typeof saved.checks==="object"?saved.checks:{})};state=clean}}catch(_){state=blank()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(_){}}
 function count(){return distances.reduce((n,d)=>n+state.readings[d].length,0)}
 function setFeedback(id,msg,kind=""){const el=$(id);el.textContent=msg;el.className="feedback "+kind}
