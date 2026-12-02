@@ -1,0 +1,50 @@
+/* Apparatus catalogue for the StudyHub virtual laboratory.
+ * The catalogue is mapped to the Cambridge 9702 2025–2027 practical equipment list.
+ * All equipment here exists only inside the simulation.
+ */
+(() => {
+  "use strict";
+  const apparatus = [
+    { id:"stand", name:"Retort stand", icon:"▥", group:"Support", detail:"Stable virtual support for suspended equipment.", tags:["mechanics"] },
+    { id:"boss", name:"Boss and clamp", icon:"⊣", group:"Support", detail:"Adjustable virtual clamp that holds the spring assembly.", tags:["mechanics"] },
+    { id:"spring", name:"Steel spring", icon:"↝", group:"Mechanics", detail:"Elastic element with a documented model spring constant.", tags:["mechanics"] },
+    { id:"hanger", name:"Mass hanger", icon:"⚖", group:"Mechanics", detail:"Carries the selected virtual load.", tags:["mechanics"] },
+    { id:"masses", name:"Slotted masses", icon:"▤", group:"Mechanics", detail:"Selectable calibrated masses for the Hooke's law investigation.", tags:["mechanics"] },
+    { id:"rule", name:"Metre rule", icon:"📏", group:"Measurement", detail:"Millimetre scale; displayed readings are quantised to 1 mm.", tags:["mechanics"] },
+    { id:"newton-meter", name:"Newton meter", icon:"↕", group:"Measurement", detail:"Force measurement instrument; available for later mechanics models.", tags:["mechanics"] },
+    { id:"stopwatch", name:"Stopwatch", icon:"◷", group:"Measurement", detail:"Digital timing instrument for future motion investigations.", tags:["mechanics"] },
+    { id:"cell", name:"1.5 V cell", icon:"▣", group:"Electricity", detail:"Low-voltage virtual DC source with modelled internal resistance.", tags:["electricity"] },
+    { id:"leads", name:"Connecting leads", icon:"⌁", group:"Electricity", detail:"Virtual connection set for the circuit investigation.", tags:["electricity"] },
+    { id:"switch", name:"Switch", icon:"⏻", group:"Electricity", detail:"Opens or closes the simulated circuit.", tags:["electricity"] },
+    { id:"resistor", name:"Fixed resistor", icon:"Ω", group:"Electricity", detail:"10.0 Ω nominal load in the first circuit model.", tags:["electricity"] },
+    { id:"rheostat", name:"Rheostat", icon:"↗", group:"Electricity", detail:"Adjustable series resistance from 0 Ω to 40 Ω.", tags:["electricity"] },
+    { id:"ammeter", name:"Digital ammeter", icon:"A", group:"Measurement", detail:"0–200 mA range; 0.1 mA display resolution.", tags:["electricity"] },
+    { id:"voltmeter", name:"Digital voltmeter", icon:"V", group:"Measurement", detail:"0–2 V range; 0.001 V display resolution.", tags:["electricity"] },
+    { id:"lamp", name:"Filament lamp", icon:"◉", group:"Electricity", detail:"Reserved for a later non-ohmic component model.", tags:["electricity"] },
+    { id:"balance", name:"Digital balance", icon:"⚖", group:"Measurement", detail:"0.1 g display resolution; available for later investigations.", tags:["mechanics","thermal"] },
+    { id:"thermometer", name:"Thermometer", icon:"🌡", group:"Measurement", detail:"1 °C display resolution; thermal apparatus family is planned later.", tags:["thermal"] }
+  ];
+  const experiments = {
+    hooke: {
+      id:"hooke", title:"Spring extension", family:"Mechanics",
+      description:"Investigate how the extension of a spring changes with applied load.",
+      question:"How does the extension of a spring depend on the applied force?",
+      relationship:"F = kx  (within the model's linear-elastic range)",
+      required:["stand","boss","spring","hanger","masses","rule"],
+      variables:["mass","spring constant"],
+      modelNotes:"Ideal Hooke's-law model with k = 25.0 N m⁻¹ and g = 9.81 m s⁻². The metre rule displays to 1 mm. Small bounded repeat offsets represent reading scatter; they are deterministic so results can be reproduced.",
+      output:"Force against extension; estimate the spring constant from the gradient."
+    },
+    circuit: {
+      id:"circuit", title:"Current and potential difference", family:"Electricity",
+      description:"Explore how changing a series resistance affects current and the potential difference across a fixed resistor.",
+      question:"How does the total series resistance affect current in a low-voltage DC circuit?",
+      relationship:"I = ε / (R + r)",
+      required:["cell","leads","switch","resistor","rheostat","ammeter","voltmeter"],
+      variables:["rheostat resistance","switch state"],
+      modelNotes:"Ideal DC series circuit with ε = 1.50 V, cell internal resistance r = 0.35 Ω and fixed load R = 10.0 Ω. The rheostat adds 0–40 Ω in series. The ammeter display resolves 0.1 mA and the voltmeter resolves 0.001 V. The voltmeter reports the potential difference across the fixed resistor.",
+      output:"Current against total resistance; compare measured values with the series-circuit model."
+    }
+  };
+  window.StudyHubOpenLabApparatus = Object.freeze({ apparatus, experiments });
+})();
