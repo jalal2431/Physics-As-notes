@@ -82,7 +82,13 @@
     if(!closed)return {closed:false,topologyValidated:!!topology,equivalentResistanceOhm:Infinity,totalResistanceOhm:Infinity,currentA:0,measuredCurrentA:0,networkVoltageV:0,measuredVoltageV:0,branchCurrentAA:0,branchCurrentBA:0};
     const equivalentResistanceOhm=1/(1/resistanceAOhm+1/resistanceBOhm),totalResistanceOhm=internalResistanceOhm+rheostatOhm+equivalentResistanceOhm,currentA=emfV/totalResistanceOhm,networkVoltageV=currentA*equivalentResistanceOhm,branchCurrentAA=networkVoltageV/resistanceAOhm,branchCurrentBA=networkVoltageV/resistanceBOhm;
     const currentOffset=[-.00006,.00006,.00001,-.00003,.00004][((repeat%5)+5)%5],voltageOffset=[-.0006,.0006,.0001,-.0003,.0004][((repeat%5)+5)%5];
-    return {closed:true,topologyValidated:!!topology,equivalentResistanceOhm,totalResistanceOhm,currentA,measuredCurrentA:roundTo(currentA+currentOffset,.0001),networkVoltageV,measuredVoltageV:roundTo(networkVoltageV+voltageOffset,.001),branchCurrentAA,branchCurrentBA,currentSumA:branchCurrentAA+branchCurrentBA,rheostatOhm,repeat:repeat+1};
+    const measuredCurrentA=roundTo(currentA+currentOffset,.0001),measuredVoltageV=roundTo(networkVoltageV+voltageOffset,.001);
+    // The ammeter is the only current meter in this setup. Branch currents are
+    // calculated from its displayed total using the conductance ratio, so KCL
+    // remains true in the recorded dataset without pretending branch meters exist.
+    const branchFractionA=(1/resistanceAOhm)/(1/resistanceAOhm+1/resistanceBOhm);
+    const measuredBranchCurrentAA=measuredCurrentA*branchFractionA,measuredBranchCurrentBA=measuredCurrentA*(1-branchFractionA);
+    return {closed:true,topologyValidated:!!topology,equivalentResistanceOhm,totalResistanceOhm,currentA,measuredCurrentA,networkVoltageV,measuredVoltageV,branchCurrentAA:measuredBranchCurrentAA,branchCurrentBA:measuredBranchCurrentBA,idealBranchCurrentAA:branchCurrentAA,idealBranchCurrentBA:branchCurrentBA,currentSumA:measuredBranchCurrentAA+measuredBranchCurrentBA,rheostatOhm,repeat:repeat+1};
   }
 
   function seriesCircuit({ emfV = 1.5, internalResistanceOhm = 0.35, fixedResistanceOhm = 10, rheostatOhm = 0, closed = true, repeat = 0, topology = null }) {
@@ -127,7 +133,9 @@
     return {
       hookeForce: Math.abs(h.forceN - 0.981) < 1e-10,
       parallelEquivalentResistance: Math.abs(parallel.equivalentResistanceOhm-10)<1e-12,
-      parallelCurrentConservation: Math.abs(parallel.currentA-parallel.branchCurrentAA-parallel.branchCurrentBA)<1e-12,
+      parallelCurrentConservation: Math.abs(parallel.currentA-parallel.idealBranchCurrentAA-parallel.idealBranchCurrentBA)<1e-12,
+      parallelMeasuredCurrentConservation: Math.abs(parallel.measuredCurrentA-parallel.branchCurrentAA-parallel.branchCurrentBA)<1e-12,
+      parallelBranchRatio: Math.abs(parallel.branchCurrentAA/parallel.branchCurrentBA-2)<1e-12,
       parallelOpenSwitch: parallelOpen.currentA===0&&parallelOpen.networkVoltageV===0,
       parallelRepeatDeterminism: parallelCircuit({repeat:0}).measuredCurrentA===parallelCircuit({repeat:0}).measuredCurrentA,
       parallelRepeatVariation: parallel.measuredCurrentA!==parallelRepeat.measuredCurrentA,
