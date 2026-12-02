@@ -123,7 +123,7 @@ function validateLamp({bench=[],connections=[],switchClosed=true}={}){
  return {validated:true,setupReady:!!setupReady,closedLoop:!!closedLoop&&!!setupReady,pathValid,meterAcrossLamp,missingApparatus,missing,reasons};
 }
 function validate({bench=[],connections=[],switchClosed=true}={}){
- const required=["cell","leads","switch","rheostat","ammeter","resistor","voltmeter"];
+ const required=["cell","switch","rheostat","ammeter","resistor","voltmeter"];
  const missingApparatus=required.filter(x=>!bench.includes(x));
  const validRows=connections.filter(c=>C.validConnection(c,bench));
  const meterAcrossLoad=hasWire(validRows,"resistor","input","voltmeter","positive")&&hasWire(validRows,"resistor","output","voltmeter","negative");
