@@ -40,5 +40,5 @@ function runChecks(){
  const m=move(p,"x",43,57),r=rotate(m,"x"),safe=moveSafe({a:{x:20,y:18,rotation:0},b:{x:50,y:18,rotation:0}},"a",50,18,["a","b"],400,330);
  return {bounds:p.x.x<=90&&p.x.y>=8,normalizesRotation:p.x.rotation===90,snapsMove:m.x.x%5===0&&m.x.y%5===0,rotatesByQuarterTurn:r.x.rotation===180,defaultsMissing:!!p.bad,avoidsCardOverlap:Math.abs(safe.a.x-safe.b.x)>=25.5||Math.abs(safe.a.y-safe.b.y)>=29.7};
 }
-window.StudyHubOpenLabPlacement=Object.freeze({defaultPosition,sanitize,move,rotate,add,remove,runChecks});
+window.StudyHubOpenLabPlacement=Object.freeze({defaultPosition,sanitize,move,moveSafe,rotate,add,remove,runChecks});
 })();
