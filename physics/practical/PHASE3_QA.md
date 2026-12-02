@@ -17,8 +17,38 @@
 - Lab 011 — Filament Lamp I–V Characteristic.
 - Lab 012 — Stability and Toppling.
 - Lab 013 — Specific Heat Capacity.
+- Lab 014 — Young Modulus.
+- Lab 015 — Focal Length of a Converging Lens.
 - Searchable selected Paper 3 context catalogue covering 29 Q1/Q2 context pairs from 2024–2026.
 - Updated Practical Lab navigation and phase documentation.
+
+## Lab 014 model specification
+
+- Original virtual tensile-extension investigation; wire length 1.50 m, diameter 0.200 mm, area πd²/4, reference Young modulus 2.00 × 10¹¹ Pa.
+- Five forces from 0.5 N to 2.5 N, three extension readings per force (15 readings); display resolution 0.01 mm.
+- Students plot mean extension against force. Gradient = L/(AY), hence Y = L/(A × gradient).
+- Linear-elastic, uniform-wire and constant-diameter assumptions are documented. Diameter uncertainty is highlighted because area depends on d².
+
+## Lab 014 validation status
+
+- Model, test and workflow JavaScript syntax passed parsing.
+- Deterministic dataset regression estimates Young modulus to within 0.6% of the configured 2.00 × 10¹¹ Pa.
+- Static HTML/selector audit: 26 IDs, no duplicates and no missing selectors.
+- Browser interaction, mobile layout, localStorage refresh, CSV/JSON end-to-end and accessibility remain unverified.
+
+## Lab 015 model specification
+
+- Original virtual thin-lens investigation with reference focal length 0.150 m and five object distances from 0.200 m to 0.400 m.
+- Three image-distance readings per object distance (15 readings); all object distances exceed focal length and produce real images.
+- Students plot 1/v against 1/u. Ideal gradient = −1 and vertical intercept = 1/f; focal length = reciprocal of intercept.
+- Thin-lens/paraxial assumptions, alignment, image-focus judgement and distance zero/parallax limitations are documented.
+
+## Lab 015 validation status
+
+- Model, test and workflow JavaScript syntax passed parsing.
+- Deterministic regression returns gradient −1.000 and focal length 0.1500 m against configured 0.1500 m.
+- Static HTML/selector audit: 26 IDs, no duplicates and no missing selectors.
+- Browser interaction, mobile layout, localStorage refresh, CSV/JSON end-to-end and accessibility remain unverified.
 
 ## Lab 013 model specification
 
@@ -108,7 +138,7 @@
   - Q2 filter hides Q1 descriptions.
   - Search and session filtering operate.
   - Related links resolve to the relevant StudyHub labs; the series/parallel context now links to Lab 008.
-- Practical Lab navigation now lists thirteen guided lab entries and the context catalogue; Lab 006 is linked directly from its May/June 2025 variant 32 context card.
+- Practical Lab navigation now lists fifteen guided lab entries and the context catalogue; Lab 006 is linked directly from its May/June 2025 variant 32 context card.
 - Git comparison confirmed the prior Phase 3 changes were under `physics/practical/`.
 
 ## Lab 009 model specification
