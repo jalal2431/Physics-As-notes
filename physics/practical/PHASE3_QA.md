@@ -53,7 +53,7 @@
 ## Lab 008 validation status
 
 - Physical model and 45-reading design documented.
-- Automated model tests and static interface audits are pending execution.
+- Deterministic model checks passed for all three arrangements; regression recovered each effective spring constant within 0.2% of its configured value.\n- Lab JavaScript and catalogue JavaScript syntax checks passed.\n- Static audit checked 32 HTML IDs and 29 JavaScript ID selectors: no duplicate IDs and no missing selectors.\n- Real-browser interaction, localStorage refresh persistence and CSV/JSON download E2E remain unverified.
 - Browser/mobile, persistence and export end-to-end checks remain release gates.
 
 ## Lab 007 validation status
