@@ -40,6 +40,23 @@
     return { massKg, ruleMassKg, totalMassKg, idealBalancePositionM, measuredBalancePositionM, measuredBalancePositionMm: measuredBalancePositionM * 1000, loadPositionM, ruleCentreM, resolutionM, topologyValidated: !!topology, repeat: repeat + 1 };
   }
 
+  function forceBalance({ weightN = 1.20, leftAngleDeg = 35, rightAngleDeg = 55, resolutionN = 0.01, repeat = 0, topology = null }) {
+    if (topology && !topology.setupReady) throw new RangeError("The force-balance apparatus topology has not passed validation.");
+    if (!(weightN > 0) || !(resolutionN > 0) || leftAngleDeg <= 0 || rightAngleDeg <= 0 || leftAngleDeg + rightAngleDeg >= 180) {
+      throw new RangeError("Force-balance values are outside the supported equilibrium model.");
+    }
+    const left = leftAngleDeg * Math.PI / 180, right = rightAngleDeg * Math.PI / 180, denominator = Math.sin(left + right);
+    const idealLeftTensionN = weightN * Math.cos(right) / denominator;
+    const idealRightTensionN = weightN * Math.cos(left) / denominator;
+    const leftOffset = [-0.004,0.004,0.001,-0.002,0.003][((repeat%5)+5)%5];
+    const rightOffset = [0.003,-0.003,0.001,0.004,-0.002][((repeat%5)+5)%5];
+    const measuredLeftTensionN = roundTo(idealLeftTensionN + leftOffset, resolutionN);
+    const measuredRightTensionN = roundTo(idealRightTensionN + rightOffset, resolutionN);
+    const horizontalResidualN = measuredLeftTensionN*Math.cos(left) - measuredRightTensionN*Math.cos(right);
+    const verticalResultantN = measuredLeftTensionN*Math.sin(left) + measuredRightTensionN*Math.sin(right);
+    return {weightN,leftAngleDeg,rightAngleDeg,idealLeftTensionN,idealRightTensionN,measuredLeftTensionN,measuredRightTensionN,horizontalResidualN,verticalResultantN,verticalResidualN:verticalResultantN-weightN,resolutionN,topologyValidated:!!topology,repeat:repeat+1};
+  }
+
   function seriesCircuit({ emfV = 1.5, internalResistanceOhm = 0.35, fixedResistanceOhm = 10, rheostatOhm = 0, closed = true, topology = null }) {
     if (emfV < 0 || internalResistanceOhm < 0 || fixedResistanceOhm <= 0 || rheostatOhm < 0) {
       throw new RangeError("Circuit values are outside the supported model.");
@@ -69,11 +86,16 @@
     const same = hookeLaw({ massKg: 0.1, springConstant: 25, repeat: 0 });
     const next = hookeLaw({ massKg: 0.1, springConstant: 25, repeat: 1 });
     const moments = momentsBalance({massKg:0.1}), heavierMoments = momentsBalance({massKg:0.2});
+    const balanced = forceBalance({}), steeper = forceBalance({leftAngleDeg:50});
     const c = seriesCircuit({ emfV: 1.5, internalResistanceOhm: 0.35, fixedResistanceOhm: 10, rheostatOhm: 0 });
     const highR = seriesCircuit({ rheostatOhm: 40 });
     const open = seriesCircuit({ closed: false });
     return {
       hookeForce: Math.abs(h.forceN - 0.981) < 1e-10,
+      forceBalanceHorizontal: Math.abs(balanced.idealLeftTensionN*Math.cos(35*Math.PI/180)-balanced.idealRightTensionN*Math.cos(55*Math.PI/180)) < 1e-10,
+      forceBalanceVertical: Math.abs(balanced.idealLeftTensionN*Math.sin(35*Math.PI/180)+balanced.idealRightTensionN*Math.sin(55*Math.PI/180)-1.2) < 1e-10,
+      forceBalanceAngleSensitivity: steeper.idealLeftTensionN !== balanced.idealLeftTensionN,
+      forceBalanceResolution: Math.abs(balanced.measuredLeftTensionN/.01-Math.round(balanced.measuredLeftTensionN/.01)) < 1e-10,
       momentsCentreOfMass: Math.abs(moments.idealBalancePositionM - ((0.12*0.5+0.1*0.85)/0.22)) < 1e-12,
       momentsMassTrend: heavierMoments.idealBalancePositionM > moments.idealBalancePositionM,
       momentsResolution: Math.abs(moments.measuredBalancePositionM / 0.001 - Math.round(moments.measuredBalancePositionM / 0.001)) < 1e-10,
@@ -88,5 +110,5 @@
     };
   }
 
-  window.StudyHubOpenLabModels = Object.freeze({ roundTo, clamp, hookeLaw, momentsBalance, seriesCircuit, runChecks, G });
+  window.StudyHubOpenLabModels = Object.freeze({ roundTo, clamp, hookeLaw, momentsBalance, forceBalance, seriesCircuit, runChecks, G });
 })();
