@@ -90,7 +90,7 @@ The Hooke's-law investigation now requires five explicit port-to-port relationsh
 
 Legacy saved links without port identities are discarded when the session loads. This is intentional: the new engine does not silently treat old generic links as correctly wired. Students can reconnect the setup using the typed-port selectors.
 
-This is still a constrained connection engine, not freeform wire drawing or a general circuit solver. Visual placement, snapping, orientation, electrical node topology and arbitrary circuit solving remain future Build 02 work.
+This remains a constrained connection engine, not freeform wire drawing or a general circuit solver. The next Build 02 increment adds a spatial workbench: apparatus can be repositioned with pointer/touch dragging or keyboard arrow keys, positions snap to a 5% grid, and the apparatus icon can be rotated in quarter turns. Relationship lines are drawn between placed items. These lines visualise the saved required relationships; they are not electrical wires or a solved circuit diagram. Collision avoidance, port-level visual anchors, freeform wire routing and general circuit topology remain future work.
 
 
 ## Build 02 typed-port validation record
@@ -104,3 +104,12 @@ Automated checks run against the current branch implementation:
 - The local session storage key remains isolated as `studyhub.physics.openlab.v1`.
 
 These are automated/fake-DOM integration checks, not real-browser acceptance. Real desktop/mobile browser testing, keyboard and screen-reader checks, visual inspection, refresh persistence in a browser, and actual CSV/JSON download testing remain outstanding.
+
+
+## Build 02 progress — spatial workbench
+
+The virtual workbench now places selected apparatus as individual items on a gridded stage. Items can be moved with pointer/touch dragging or with the arrow keys while the move handle is focused. Positions are normalized to the stage, bounded within the usable area and snapped to a 5% grid. A rotate control turns the apparatus icon in 90° increments while keeping its text controls upright. Relationship lines are rendered beneath the items from the saved connection records.
+
+Placement state is stored in the existing isolated Open Laboratory local session. Older sessions are upgraded with default positions, and invalid coordinates/rotation values are normalized. Removing apparatus also removes its position and any relationships involving it. This is a visual placement layer; it does not yet implement collision avoidance, physical support constraints, port-anchored wires, or a topology-derived circuit solver.
+
+Automated validation currently covers placement bounds, default positions, grid snapping, rotation normalization, pointer-drag state updates, keyboard movement code path review, local persistence and existing physics/connection regressions. Browser-based touch/keyboard accessibility testing remains outstanding.
