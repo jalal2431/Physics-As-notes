@@ -15,8 +15,22 @@
 - Lab 009 — Simple Pendulum.
 - Lab 010 — EMF and Internal Resistance.
 - Lab 011 — Filament Lamp I–V Characteristic.
+- Lab 012 — Stability and Toppling.
 - Searchable selected Paper 3 context catalogue covering 29 Q1/Q2 context pairs from 2024–2026.
 - Updated Practical Lab navigation and phase documentation.
+
+## Lab 012 model specification
+
+- Original stability investigation with fixed base width 0.100 m and five centre-of-mass heights from 0.080 m to 0.160 m.
+- Three deterministic critical-angle readings per height (15 readings total), displayed to 0.1°.
+- Toppling model: tan(θc) = b/h. Students plot tan(θc) against 1/h; the gradient estimates the base half-width b = 0.0500 m.
+- Static-friction coefficient is configured as 0.80. The sliding threshold is approximately 38.7°, above the largest toppling threshold in the selected range, so toppling occurs first in this model.
+- Assumptions, repeat half-range, deterministic offsets and real-world limitations are documented in MODEL.md.
+
+## Lab 012 validation status
+
+- Model/test source added. Automated execution, syntax and static selector audits are pending; no passing result is claimed yet.
+- Browser interaction, responsive layout, localStorage refresh, CSV/JSON download and accessibility checks remain outstanding.
 
 ## Lab 011 model specification
 
@@ -74,7 +88,7 @@
   - Q2 filter hides Q1 descriptions.
   - Search and session filtering operate.
   - Related links resolve to the relevant StudyHub labs; the series/parallel context now links to Lab 008.
-- Practical Lab navigation now lists eleven guided lab entries and the context catalogue; Lab 006 is linked directly from its May/June 2025 variant 32 context card.
+- Practical Lab navigation now lists twelve guided lab entries and the context catalogue; Lab 006 is linked directly from its May/June 2025 variant 32 context card.
 - Git comparison confirmed the prior Phase 3 changes were under `physics/practical/`.
 
 ## Lab 009 model specification
