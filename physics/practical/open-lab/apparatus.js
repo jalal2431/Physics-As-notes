@@ -44,7 +44,7 @@
       required:["stand","boss","spring","hanger","masses","rule"],
       requiredConnections:[{from:"stand",fromPort:"boss",to:"boss",toPort:"stand",label:"Mount boss and clamp on stand"},{from:"boss",fromPort:"spring",to:"spring",toPort:"boss",label:"Suspend spring from clamp"},{from:"spring",fromPort:"hanger",to:"hanger",toPort:"spring",label:"Attach mass hanger to spring"},{from:"hanger",fromPort:"masses",to:"masses",toPort:"hanger",label:"Place load on hanger"},{from:"stand",fromPort:"rule",to:"rule",toPort:"stand",label:"Align metre rule with spring"}],
       variables:["mass","spring constant"],
-      modelNotes:"Ideal Hooke's-law model with k = 25.0 N m⁻¹ and g = 9.81 m s⁻². The metre rule displays to 1 mm. Small bounded repeat offsets represent reading scatter; they are deterministic so results can be reproduced.",
+      modelNotes:"Ideal Hooke's-law model with k = 25.0 N m⁻¹ and g = 9.81 m s⁻². The mass control represents the total suspended load, including the hanger. The metre rule displays to 1 mm. Small bounded repeat offsets represent reading scatter; they are deterministic so results can be reproduced.",
       output:"Force against extension; estimate the spring constant from the gradient."
     },
     moments: {
@@ -55,7 +55,7 @@
       required:["stand","boss","pivot","rule","hanger","masses"],
       requiredConnections:[{from:"stand",fromPort:"boss",to:"boss",toPort:"stand",label:"Mount boss on stand"},{from:"boss",fromPort:"pivot",to:"pivot",toPort:"support",label:"Attach pivot support to boss"},{from:"pivot",fromPort:"rule",to:"rule",toPort:"pivot",label:"Support metre rule on pivot"},{from:"rule",fromPort:"hanger",to:"hanger",toPort:"rule",label:"Suspend hanger from rule"},{from:"hanger",fromPort:"masses",to:"masses",toPort:"hanger",label:"Load the hanger"}],
       variables:["added mass","balance-point position"],
-      modelNotes:"Uniform 1.00 m rule mass = 0.120 kg, rule centre of mass at 0.500 m, and added load position = 0.850 m. The balance point is the centre of mass of the combined rule-and-load system. The metre rule display resolves 1 mm. Small bounded repeat offsets represent reading scatter and are deterministic.",
+      modelNotes:"Uniform 1.00 m rule mass = 0.120 kg, rule centre of mass at 0.500 m, and added load position = 0.850 m. The mass control represents the total suspended load, including the hanger. The balance point is the centre of mass of the combined rule-and-load system. The metre rule display resolves 1 mm. Small bounded repeat offsets represent reading scatter and are deterministic.",
       output:"Balance-point position against added mass; use the model relationship to interpret the trend."
     },
     forceBalance: {
@@ -66,7 +66,7 @@
       required:["force-board","force-sensor-left","force-sensor-right","force-ring","hanger","masses"],
       requiredConnections:[{from:"force-board",fromPort:"sensorLeft",to:"force-sensor-left",toPort:"mount",label:"Mount sensor A on force board"},{from:"force-sensor-left",fromPort:"ring",to:"force-ring",toPort:"sensorLeft",label:"Connect sensor A to force ring"},{from:"force-board",fromPort:"sensorRight",to:"force-sensor-right",toPort:"mount",label:"Mount sensor B on force board"},{from:"force-sensor-right",fromPort:"ring",to:"force-ring",toPort:"sensorRight",label:"Connect sensor B to force ring"},{from:"force-ring",fromPort:"hanger",to:"hanger",toPort:"spring",label:"Suspend the load from the force ring"},{from:"hanger",fromPort:"masses",to:"masses",toPort:"hanger",label:"Add the calibrated load"}],
       variables:["left support angle","support tensions"],
-      modelNotes:"A 1.20 N downward load is balanced by two ideal support tensions. The right support angle is fixed at 55° above the horizontal; the left angle varies from 25° to 55°. The force sensors resolve 0.01 N. The model assumes static equilibrium, massless connectors and ideal force sensors; bounded deterministic offsets represent display scatter.",
+      modelNotes:"A 1.20 N downward load (representing the complete hanging load) is balanced by two ideal support tensions. The right support angle is fixed at 55° above the horizontal; the left angle varies from 25° to 55°. The force sensors resolve 0.01 N. The model assumes static equilibrium, massless connectors and ideal force sensors; bounded deterministic offsets represent display scatter.",
       output:"Left and right support tension against left support angle; compare horizontal and vertical force components with equilibrium."
     },
     lamp: {
