@@ -136,3 +136,10 @@ Apparatus placement now checks the available stage dimensions and card footprint
 ## Build 02 progress — mechanical support graph
 
 The topology module now also validates the Hooke's-law apparatus as a support graph. Student-created typed-port connections form graph edges; the stand, boss, spring and hanger contribute their internal support paths. The validator checks that the load path reaches the slotted masses and that the metre rule is separately supported by the stand. The Hooke's-law model receives this validation result and rejects a supplied invalid support topology. This is a constrained support graph for the current investigation, not a general mechanical constraint solver.
+
+
+## Build 03 — moments investigation
+
+A third Open Laboratory investigation, **Balancing a metre rule**, extends the mechanics family. Students assemble a virtual stand, boss, knife-edge pivot, metre rule, mass hanger and slotted masses. The typed support graph must validate before measurements unlock. Students vary the added mass at a fixed 0.850 m position and record the balance point of a uniform 1.00 m rule. The model uses a 0.120 kg rule with its centre of mass at 0.500 m, a 1 mm rule resolution and deterministic bounded repeat scatter.
+
+The model applies the centre-of-mass relationship for the combined rule-and-load system. It is a constrained static balance model, not a general multi-force or multi-pivot solver. This investigation is independent of the guided Principle of Moments lab and does not reproduce a Cambridge paper question.
