@@ -64,19 +64,21 @@
     let low=0,high=0.2;
     for(let i=0;i<64;i++){const mid=(low+high)/2,required=mid*(internalResistanceOhm+rheostatOhm+baseResistanceOhm+nonlinearityOhmPerA2*mid*mid);if(required>emfV)high=mid;else low=mid;}
     const currentA=(low+high)/2,lampResistanceOhm=baseResistanceOhm+nonlinearityOhmPerA2*currentA*currentA,lampVoltageV=currentA*lampResistanceOhm;
-    const measuredCurrentA=roundTo(currentA,0.0001),measuredVoltageV=roundTo(lampVoltageV,0.001);
+    const currentOffset=[-.00006,.00006,.00001,-.00003,.00004][((repeat%5)+5)%5],voltageOffset=[-.0006,.0006,.0001,-.0003,.0004][((repeat%5)+5)%5];
+    const measuredCurrentA=roundTo(currentA+currentOffset,0.0001),measuredVoltageV=roundTo(lampVoltageV+voltageOffset,0.001);
     return {closed:true,topologyValidated:!!topology,currentA,measuredCurrentA,lampVoltageV,measuredVoltageV,staticResistanceOhm:measuredVoltageV>0?measuredVoltageV/measuredCurrentA:Infinity,lampResistanceOhm,rheostatOhm,repeat:repeat+1};
   }
 
-  function parallelCircuit({emfV=1.50,internalResistanceOhm=.35,resistanceAOhm=15,resistanceBOhm=30,rheostatOhm=0,closed=true,topology=null}={}){
+  function parallelCircuit({emfV=1.50,internalResistanceOhm=.35,resistanceAOhm=15,resistanceBOhm=30,rheostatOhm=0,closed=true,repeat=0,topology=null}={}){
     if(topology&&!topology.setupReady)throw new RangeError("The parallel-circuit topology has not passed validation.");
     if(emfV<0||internalResistanceOhm<0||resistanceAOhm<=0||resistanceBOhm<=0||rheostatOhm<0||rheostatOhm>20)throw new RangeError("Parallel-circuit values are outside the supported model.");
     if(!closed)return {closed:false,topologyValidated:!!topology,equivalentResistanceOhm:Infinity,totalResistanceOhm:Infinity,currentA:0,measuredCurrentA:0,networkVoltageV:0,measuredVoltageV:0,branchCurrentAA:0,branchCurrentBA:0};
     const equivalentResistanceOhm=1/(1/resistanceAOhm+1/resistanceBOhm),totalResistanceOhm=internalResistanceOhm+rheostatOhm+equivalentResistanceOhm,currentA=emfV/totalResistanceOhm,networkVoltageV=currentA*equivalentResistanceOhm,branchCurrentAA=networkVoltageV/resistanceAOhm,branchCurrentBA=networkVoltageV/resistanceBOhm;
-    return {closed:true,topologyValidated:!!topology,equivalentResistanceOhm,totalResistanceOhm,currentA,measuredCurrentA:roundTo(currentA,.0001),networkVoltageV,measuredVoltageV:roundTo(networkVoltageV,.001),branchCurrentAA,branchCurrentBA,currentSumA:branchCurrentAA+branchCurrentBA,rheostatOhm};
+    const currentOffset=[-.00006,.00006,.00001,-.00003,.00004][((repeat%5)+5)%5],voltageOffset=[-.0006,.0006,.0001,-.0003,.0004][((repeat%5)+5)%5];
+    return {closed:true,topologyValidated:!!topology,equivalentResistanceOhm,totalResistanceOhm,currentA,measuredCurrentA:roundTo(currentA+currentOffset,.0001),networkVoltageV,measuredVoltageV:roundTo(networkVoltageV+voltageOffset,.001),branchCurrentAA,branchCurrentBA,currentSumA:branchCurrentAA+branchCurrentBA,rheostatOhm,repeat:repeat+1};
   }
 
-  function seriesCircuit({ emfV = 1.5, internalResistanceOhm = 0.35, fixedResistanceOhm = 10, rheostatOhm = 0, closed = true, topology = null }) {
+  function seriesCircuit({ emfV = 1.5, internalResistanceOhm = 0.35, fixedResistanceOhm = 10, rheostatOhm = 0, closed = true, repeat = 0, topology = null }) {
     if (emfV < 0 || internalResistanceOhm < 0 || fixedResistanceOhm <= 0 || rheostatOhm < 0) {
       throw new RangeError("Circuit values are outside the supported model.");
     }
@@ -89,13 +91,15 @@
     const totalResistanceOhm = internalResistanceOhm + fixedResistanceOhm + rheostatOhm;
     const currentA = emfV / totalResistanceOhm;
     const loadVoltageV = currentA * fixedResistanceOhm;
+    const currentOffset=[-.00006,.00006,.00001,-.00003,.00004][((repeat%5)+5)%5],voltageOffset=[-.0006,.0006,.0001,-.0003,.0004][((repeat%5)+5)%5];
     return {
       closed: true,
       topologyValidated: !!topology,
       currentA,
-      measuredCurrentA: roundTo(currentA, 0.0001),
+      measuredCurrentA: roundTo(currentA+currentOffset, 0.0001),
       loadVoltageV,
-      measuredVoltageV: roundTo(loadVoltageV, 0.001),
+      measuredVoltageV: roundTo(loadVoltageV+voltageOffset, 0.001),
+      repeat: repeat+1,
       totalResistanceOhm
     };
   }
@@ -107,7 +111,7 @@
     const moments = momentsBalance({massKg:0.1}), heavierMoments = momentsBalance({massKg:0.2});
     const balanced = forceBalance({}), steeper = forceBalance({leftAngleDeg:50});
     const lampLow=filamentLamp({rheostatOhm:0}),lampHigh=filamentLamp({rheostatOhm:15});
-    const parallel=parallelCircuit({}),parallelOpen=parallelCircuit({closed:false}),lampOpen=filamentLamp({closed:false});
+    const parallel=parallelCircuit({}),parallelOpen=parallelCircuit({closed:false}),parallelRepeat=parallelCircuit({repeat:1}),lampOpen=filamentLamp({closed:false}),lampRepeat=filamentLamp({repeat:1}),seriesRepeat=seriesCircuit({repeat:1});
     let forceRangeRejected=false;try{forceBalance({leftAngleDeg:70});}catch(e){forceRangeRejected=true;}
     const c = seriesCircuit({ emfV: 1.5, internalResistanceOhm: 0.35, fixedResistanceOhm: 10, rheostatOhm: 0 });
     const highR = seriesCircuit({ rheostatOhm: 40 });
@@ -117,6 +121,10 @@
       parallelEquivalentResistance: Math.abs(parallel.equivalentResistanceOhm-10)<1e-12,
       parallelCurrentConservation: Math.abs(parallel.currentA-parallel.branchCurrentAA-parallel.branchCurrentBA)<1e-12,
       parallelOpenSwitch: parallelOpen.currentA===0&&parallelOpen.networkVoltageV===0,
+      parallelRepeatDeterminism: parallelCircuit({repeat:0}).measuredCurrentA===parallelCircuit({repeat:0}).measuredCurrentA,
+      parallelRepeatVariation: parallel.measuredCurrentA!==parallelRepeat.measuredCurrentA,
+      lampRepeatVariation: lampLow.measuredCurrentA!==lampRepeat.measuredCurrentA,
+      seriesRepeatVariation: c.measuredCurrentA!==seriesRepeat.measuredCurrentA,
       lampOhmLawCurve: lampLow.currentA>0&&Math.abs(1.5-(lampLow.currentA*(.35+8+30*lampLow.currentA*lampLow.currentA)))<1e-9,
       lampResistanceRises: lampLow.lampResistanceOhm>8&&lampLow.lampResistanceOhm>filamentLamp({rheostatOhm:15}).lampResistanceOhm,
       lampMeterResolution: Math.abs(lampLow.measuredCurrentA/.0001-Math.round(lampLow.measuredCurrentA/.0001))<1e-10&&Math.abs(lampLow.measuredVoltageV/.001-Math.round(lampLow.measuredVoltageV/.001))<1e-10,
