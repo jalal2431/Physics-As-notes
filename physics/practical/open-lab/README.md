@@ -187,3 +187,8 @@ The topology validator explicitly checks that both branches connect the split an
 ## Build 03 — live relationship graphs
 
 Every Open Laboratory investigation now displays a live SVG plot derived from its recorded readings. The graph configuration is experiment-specific: force against extension for Hooke's law; current against total resistance for the series circuit; balance point against added mass for the metre rule; both support tensions against angle for force equilibrium; current against lamp potential difference for the filament lamp; and total/branch currents against rheostat resistance for the parallel network. Axes, tick labels, legends and measured points update after each reading. The plotted points are joined to show the trend; this is not a best-fit regression line and does not claim to perform examiner-style graph analysis. The notebook remains the raw/processed numerical record, and CSV/JSON export remains available.
+
+
+## Build 03 — model repeatability and graph semantics
+
+All enabled investigations now document their supported model ranges, instrument resolutions and repeat-reading behaviour. Electrical series, filament-lamp and parallel-network meter readings include bounded deterministic offsets before display quantisation. The parallel network's branch currents are calculated from the model; only the total current and network potential difference are meter readings. The live graph labels these branch series as calculated, and the results notebook keeps measured and derived quantities distinguishable.
