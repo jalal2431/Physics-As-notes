@@ -86,7 +86,8 @@ root.addEventListener("click",e=>{
  if(b.dataset.experiment){s.experiment=b.dataset.experiment;s.bench=[];s.placements={};s.connections[s.experiment]=[];save();render();}
  else if(b.dataset.add){if(!has(b.dataset.add)){s.bench.push(b.dataset.add);s.placements=P.add(s.placements,b.dataset.add,s.bench.length-1);}save();render();}
  else if(b.dataset.remove){s.bench=s.bench.filter(x=>x!==b.dataset.remove);s.placements=P.remove(s.placements,b.dataset.remove);s.connections[s.experiment]=connectionRows().filter(x=>x.from!==b.dataset.remove&&x.to!==b.dataset.remove);save();render();}
- else if(b.dataset.rotate){s.placements=P.rotate(s.placements,b.dataset.rotate);save();render();}\n else if(b.dataset.removeConnection!==undefined){s.connections[s.experiment]=C.remove(connectionRows(),Number(b.dataset.removeConnection));save();render();}
+ else if(b.dataset.rotate){s.placements=P.rotate(s.placements,b.dataset.rotate);save();render();}
+ else if(b.dataset.removeConnection!==undefined){s.connections[s.experiment]=C.remove(connectionRows(),Number(b.dataset.removeConnection));save();render();}
  else if(b.hasAttribute("data-clear-bench")){s.bench=[];s.placements={};s.connections[s.experiment]=[];save();render();}
  else if(b.hasAttribute("data-connect")){try{const from=$("#ol-from").value,to=$("#ol-to").value;s.connections[s.experiment]=C.add(connectionRows(),from,to);save();render();note("Connection added. Complete the required relationships to unlock measurements.");}catch(err){note(err.message);}}
  else if(b.hasAttribute("data-measure"))measure();
