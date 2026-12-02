@@ -27,6 +27,19 @@
     };
   }
 
+  function momentsBalance({ massKg, ruleMassKg = 0.120, ruleLengthM = 1.000, ruleCentreM = 0.500, loadPositionM = 0.850, resolutionM = 0.001, repeat = 0, topology = null }) {
+    if (topology && !topology.setupReady) throw new RangeError("The moments apparatus support topology has not passed validation.");
+    if (!(massKg > 0) || !(ruleMassKg > 0) || !(ruleLengthM > 0) || !(resolutionM > 0) || loadPositionM < 0 || loadPositionM > ruleLengthM || ruleCentreM < 0 || ruleCentreM > ruleLengthM) {
+      throw new RangeError("Masses and apparatus dimensions are outside the supported model.");
+    }
+    const totalMassKg = ruleMassKg + massKg;
+    const idealBalancePositionM = (ruleMassKg * ruleCentreM + massKg * loadPositionM) / totalMassKg;
+    const repeatOffsetsMm = [-0.45, 0.45, 0.10, -0.25, 0.30];
+    const offsetM = repeatOffsetsMm[((repeat % repeatOffsetsMm.length) + repeatOffsetsMm.length) % repeatOffsetsMm.length] / 1000;
+    const measuredBalancePositionM = roundTo(clamp(idealBalancePositionM + offsetM, 0, ruleLengthM), resolutionM);
+    return { massKg, ruleMassKg, totalMassKg, idealBalancePositionM, measuredBalancePositionM, measuredBalancePositionMm: measuredBalancePositionM * 1000, loadPositionM, ruleCentreM, resolutionM, topologyValidated: !!topology, repeat: repeat + 1 };
+  }
+
   function seriesCircuit({ emfV = 1.5, internalResistanceOhm = 0.35, fixedResistanceOhm = 10, rheostatOhm = 0, closed = true, topology = null }) {
     if (emfV < 0 || internalResistanceOhm < 0 || fixedResistanceOhm <= 0 || rheostatOhm < 0) {
       throw new RangeError("Circuit values are outside the supported model.");
@@ -55,11 +68,15 @@
     const h = hookeLaw({ massKg: 0.1, springConstant: 25, repeat: 0 });
     const same = hookeLaw({ massKg: 0.1, springConstant: 25, repeat: 0 });
     const next = hookeLaw({ massKg: 0.1, springConstant: 25, repeat: 1 });
+    const moments = momentsBalance({massKg:0.1}), heavierMoments = momentsBalance({massKg:0.2});
     const c = seriesCircuit({ emfV: 1.5, internalResistanceOhm: 0.35, fixedResistanceOhm: 10, rheostatOhm: 0 });
     const highR = seriesCircuit({ rheostatOhm: 40 });
     const open = seriesCircuit({ closed: false });
     return {
       hookeForce: Math.abs(h.forceN - 0.981) < 1e-10,
+      momentsCentreOfMass: Math.abs(moments.idealBalancePositionM - ((0.12*0.5+0.1*0.85)/0.22)) < 1e-12,
+      momentsMassTrend: heavierMoments.idealBalancePositionM > moments.idealBalancePositionM,
+      momentsResolution: Math.abs(moments.measuredBalancePositionM / 0.001 - Math.round(moments.measuredBalancePositionM / 0.001)) < 1e-10,
       hookeResolution: Math.abs(h.measuredExtensionM / 0.001 - Math.round(h.measuredExtensionM / 0.001)) < 1e-10,
       repeatDeterminism: h.measuredExtensionMm === same.measuredExtensionMm,
       repeatVariation: h.measuredExtensionMm !== next.measuredExtensionMm,
@@ -71,5 +88,5 @@
     };
   }
 
-  window.StudyHubOpenLabModels = Object.freeze({ roundTo, clamp, hookeLaw, seriesCircuit, runChecks, G });
+  window.StudyHubOpenLabModels = Object.freeze({ roundTo, clamp, hookeLaw, momentsBalance, seriesCircuit, runChecks, G });
 })();
