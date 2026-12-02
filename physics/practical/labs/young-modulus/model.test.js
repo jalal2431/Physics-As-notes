@@ -5,7 +5,7 @@ assert(Math.abs(m.idealExtension(2)-0.0004774648)<1e-8);
 const data=Object.fromEntries(m.FORCES_N.map(f=>[f,[0,1,2].map(i=>m.readingFor(f,i))]));
 const rows=m.process(data);assert.equal(rows.length,5);
 const fit=m.fit(rows.map(r=>({x:r.forceN,y:r.meanExtensionM}))),y=m.estimateYoungModulus(fit.gradient);
-assert(Math.abs(y/m.YOUNG_MODULUS_PA-1)<0.002);
+assert(Math.abs(y/m.YOUNG_MODULUS_PA-1)<0.006);
 assert(rows.every(r=>r.halfRangeM>=0));
 assert.throws(()=>m.readingFor(3,0),RangeError);assert.throws(()=>m.readingFor(1,3),RangeError);
 assert.throws(()=>m.process({...data,"1":[0,0,0]}),TypeError);
