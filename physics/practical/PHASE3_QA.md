@@ -36,7 +36,7 @@
   - Q1 filter hides Q2 descriptions.
   - Q2 filter hides Q1 descriptions.
   - Search and session filtering operate.
-  - Related links resolve to the three relevant StudyHub labs.
+  - Related links resolve to the relevant StudyHub labs; the series/parallel context now links to Lab 008.
 - Practical Lab navigation now lists eight guided lab entries and the context catalogue; Lab 006 is linked directly from its May/June 2025 variant 32 context card.
 - Git comparison confirmed the prior Phase 3 changes were under `physics/practical/`.
 
@@ -65,7 +65,7 @@
 
 ## Current Phase 3 regression run
 
-- Re-executed the five existing Phase 3 model test suites (Labs 003–007) on the current branch: force equilibrium, moments, tube flow, LDR distance and torsional oscillations; all passed.
+- Re-executed the five earlier Phase 3 model test suites (Labs 003–007) on the current branch: force equilibrium, moments, tube flow, LDR distance and torsional oscillations; all passed.
 - Recompiled all four lab workflows and model scripts for JavaScript syntax; all passed.
 - Lab 006 static HTML/JavaScript ID audit passed with no missing IDs or duplicate IDs.
 - Lab 007 static HTML/JavaScript ID audit passed: 40 selector references, no missing IDs and no duplicate IDs.
