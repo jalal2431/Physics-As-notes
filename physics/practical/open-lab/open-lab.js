@@ -1,7 +1,7 @@
 (() => {
 "use strict";
-const A=window.StudyHubOpenLabApparatus, M=window.StudyHubOpenLabModels, C=window.StudyHubOpenLabConnections, T=window.StudyHubOpenLabTopology, P=window.StudyHubOpenLabPlacement, root=document.getElementById("openlab-root");
-if(!A||!M||!C||!T||!P||!root)return;
+const A=window.StudyHubOpenLabApparatus, M=window.StudyHubOpenLabModels, C=window.StudyHubOpenLabConnections, T=window.StudyHubOpenLabTopology, G=window.StudyHubOpenLabGeometry, P=window.StudyHubOpenLabPlacement, root=document.getElementById("openlab-root");
+if(!A||!M||!C||!T||!G||!P||!root)return;
 const STORE="studyhub.physics.openlab.v1", $=s=>root.querySelector(s);
 const fresh=()=>({experiment:"hooke",bench:[],placements:{},connections:{hooke:[],circuit:[]},readings:{hooke:[],circuit:[]},massKg:.1,rheostatOhm:5,switchClosed:true,repeat:0});
 const load=()=>{try{const x=JSON.parse(localStorage.getItem(STORE));if(!x||!A.experiments[x.experiment]||!Array.isArray(x.bench)||!x.readings)return fresh();const base=fresh();if(!x.connections)x.connections=base.connections;if(!Array.isArray(x.connections.hooke)||!Array.isArray(x.connections.circuit))x.connections=base.connections;if(!Array.isArray(x.readings.hooke)||!Array.isArray(x.readings.circuit))x.readings=base.readings;const s0=Object.assign(base,x,{bench:x.bench.filter(id=>A.apparatus.some(a=>a.id===id))});s0.placements=P.sanitize(s0.placements,s0.bench);["hooke","circuit"].forEach(k=>{s0.connections[k]=s0.connections[k].filter(c=>C.validConnection(c,s0.bench));});s0.massKg=Math.min(.25,Math.max(.05,Number(s0.massKg)||.1));s0.rheostatOhm=Math.min(40,Math.max(0,Number(s0.rheostatOhm)||0));s0.switchClosed=!!s0.switchClosed;s0.repeat=Math.max(0,Number(s0.repeat)||0);return s0;}catch(e){return fresh();}};
@@ -38,7 +38,9 @@ function benchConnections(){
  const lines=connectionRows().map(x=>{
   const a=s.placements[x.from]||P.defaultPosition(Math.max(0,s.bench.indexOf(x.from)));
   const b=s.placements[x.to]||P.defaultPosition(Math.max(0,s.bench.indexOf(x.to)));
-  return "<line x1='"+a.x+"' y1='"+a.y+"' x2='"+b.x+"' y2='"+b.y+"' />";
+  const ap=G.portAnchor(x.from,x.fromPort),bp=G.portAnchor(x.to,x.toPort);
+  const x1=a.x+ap.x*13,y1=a.y+ap.y*12,x2=b.x+bp.x*13,y2=b.y+bp.y*12,mx=(x1+x2)/2;
+  return "<path d='M "+x1.toFixed(2)+" "+y1.toFixed(2)+" C "+mx.toFixed(2)+" "+y1.toFixed(2)+", "+mx.toFixed(2)+" "+y2.toFixed(2)+", "+x2.toFixed(2)+" "+y2.toFixed(2)+"' /><circle cx='"+x1.toFixed(2)+"' cy='"+y1.toFixed(2)+"' r='1.05'/><circle cx='"+x2.toFixed(2)+"' cy='"+y2.toFixed(2)+"' r='1.05'/>";
  }).join("");
  return "<svg class='ol-bench-wires' viewBox='0 0 100 100' preserveAspectRatio='none' aria-hidden='true'>"+lines+"</svg>";
 }
@@ -79,14 +81,14 @@ root.addEventListener("pointermove",e=>{
 root.addEventListener("pointerup",e=>{
  if(!activeDrag||e.pointerId!==activeDrag.pointerId)return;
  const x=(parseFloat(activeDrag.card.style.left)||P.defaultPosition(0).x),y=(parseFloat(activeDrag.card.style.top)||P.defaultPosition(0).y);
- s.placements=P.move(s.placements,activeDrag.id,x,y);activeDrag=null;save();render();
+ s.placements=P.moveSafe(s.placements,activeDrag.id,x,y,s.bench,activeDrag.rect.width,activeDrag.rect.height);activeDrag=null;save();render();
 });
 root.addEventListener("pointercancel",()=>{if(activeDrag){activeDrag=null;render();}});
 root.addEventListener("keydown",e=>{
  const handle=e.target.closest("[data-drag-handle]");if(!handle)return;
- const id=handle.dataset.dragHandle,p=s.placements[id]||P.defaultPosition(0);let x=p.x,y=p.y;
+ const id=handle.dataset.dragHandle,p=s.placements[id]||P.defaultPosition(0),stage=handle.closest(".ol-bench-stage"),rect=stage?stage.getBoundingClientRect():{width:400,height:330};let x=p.x,y=p.y;
  if(e.key==="ArrowLeft")x-=5;else if(e.key==="ArrowRight")x+=5;else if(e.key==="ArrowUp")y-=5;else if(e.key==="ArrowDown")y+=5;else return;
- e.preventDefault();s.placements=P.move(s.placements,id,x,y);save();render();
+ e.preventDefault();s.placements=P.moveSafe(s.placements,id,x,y,s.bench,rect.width,rect.height);save();render();
  const next=root.querySelector("[data-drag-handle='"+id+"']");if(next)next.focus();
 });
 root.addEventListener("click",e=>{
