@@ -1,0 +1,18 @@
+"use strict";
+const assert=require("node:assert/strict"),m=require("./model.js");
+assert.equal(m.energy(4),96);assert.equal(m.energy(8),384);
+assert(Math.abs(m.idealRise(8)-2.1333333333333333)<1e-12);
+assert(m.VOLTAGES_V.every(v=>m.idealRise(v)>0));
+const data=Object.fromEntries(m.VOLTAGES_V.map(v=>[v,[0,1,2].map(i=>m.readingFor(v,i))]));
+assert.equal(m.readingFor(6,1),m.readingFor(6,1));
+const rows=m.processReadings(data);assert.equal(rows.length,5);
+assert(rows.every(r=>r.temperatureRiseC>0&&r.halfRangeC>=0&&r.electricalEnergyJ===m.energy(r.voltageV)));
+const fit=m.linearFit(rows.map(r=>({x:r.temperatureRiseC,y:r.electricalEnergyJ})));
+const c=m.estimateSpecificHeat(fit);
+assert(Math.abs(c-900)<35,"gradient divided by mass should recover configured specific heat");
+assert(Math.abs(fit.gradient-180)<7,"gradient should recover mass times specific heat");
+assert.throws(()=>m.energy(9),RangeError);assert.throws(()=>m.readingFor(6,3),RangeError);
+assert.throws(()=>m.processReadings({...data,"6":[20,20,20]}),TypeError);
+assert.throws(()=>m.linearFit([{x:1,y:2},{x:1,y:3}]),RangeError);
+assert.throws(()=>m.estimateSpecificHeat(fit,0),TypeError);
+console.log("Specific-heat model tests passed.",{fit,estimatedSpecificHeatJkgK:c,referenceSpecificHeatJkgK:m.SPECIFIC_HEAT_J_KG_K});
