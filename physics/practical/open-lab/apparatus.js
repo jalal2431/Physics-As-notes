@@ -16,12 +16,12 @@
     { id:"force-sensor-left", name:"Force sensor A", icon:"↗", group:"Measurement", detail:"0–5 N virtual force sensor; 0.01 N display resolution.", tags:["mechanics"] },
     { id:"force-sensor-right", name:"Force sensor B", icon:"↖", group:"Measurement", detail:"0–5 N virtual force sensor; 0.01 N display resolution.", tags:["mechanics"] },
     { id:"force-ring", name:"Force ring", icon:"◉", group:"Mechanics", detail:"Virtual central ring joining two support tensions and a hanging load.", tags:["mechanics"] },
-    { id:"newton-meter", name:"Newton meter", icon:"↕", group:"Measurement", detail:"Force measurement instrument; available for later mechanics models.", tags:["mechanics"] },
+    { id:"newton-meter", name:"Newton meter", icon:"↕", group:"Measurement", detail:"Force measurement instrument; reserved for a future investigation.", tags:["mechanics"], status:"planned" },
     { id:"stopwatch", name:"Stopwatch", icon:"◷", group:"Measurement", detail:"Digital stopwatch; total-time display resolves 0.01 s.", tags:["mechanics"] },
     { id:"pendulum-string", name:"Light pendulum string", icon:"╱", group:"Mechanics", detail:"Virtual light, inextensible string for a small-angle pendulum model.", tags:["mechanics"] },
     { id:"pendulum-bob", name:"Pendulum bob", icon:"●", group:"Mechanics", detail:"Virtual compact bob; model assumes a point mass.", tags:["mechanics"] },
     { id:"cell", name:"1.5 V cell", icon:"▣", group:"Electricity", detail:"Low-voltage virtual DC source with modelled internal resistance.", tags:["electricity"] },
-    { id:"leads", name:"Connecting leads", icon:"⌁", group:"Electricity", detail:"Virtual connection set for the circuit investigation.", tags:["electricity"] },
+    { id:"leads", name:"Connecting leads", icon:"⌁", group:"Electricity", detail:"Represented by the typed connection links on the workbench; no separate item is needed.", tags:["electricity"], status:"integrated" },
     { id:"switch", name:"Switch", icon:"⏻", group:"Electricity", detail:"Opens or closes the simulated circuit.", tags:["electricity"] },
     { id:"resistor", name:"Fixed resistor", icon:"Ω", group:"Electricity", detail:"10.0 Ω nominal load in the first circuit model.", tags:["electricity"] },
     { id:"rheostat", name:"Rheostat", icon:"↗", group:"Electricity", detail:"Adjustable series resistance from 0 Ω to 40 Ω.", tags:["electricity"] },
@@ -32,8 +32,8 @@
     { id:"resistor-b", name:"Branch resistor B", icon:"Ω", group:"Electricity", detail:"30.0 Ω fixed resistor in the second parallel branch.", tags:["electricity"] },
     { id:"junction-in", name:"Split junction", icon:"⑂", group:"Electricity", detail:"Virtual node that divides current between two parallel branches.", tags:["electricity"] },
     { id:"junction-out", name:"Return junction", icon:"⑁", group:"Electricity", detail:"Virtual node that recombines current from both branches.", tags:["electricity"] },
-    { id:"balance", name:"Digital balance", icon:"⚖", group:"Measurement", detail:"0.1 g display resolution; available for later investigations.", tags:["mechanics","thermal"] },
-    { id:"thermometer", name:"Thermometer", icon:"🌡", group:"Measurement", detail:"1 °C display resolution; thermal apparatus family is planned later.", tags:["thermal"] }
+    { id:"balance", name:"Digital balance", icon:"⚖", group:"Measurement", detail:"0.1 g display resolution; reserved for a future investigation.", tags:["mechanics","thermal"], status:"planned" },
+    { id:"thermometer", name:"Thermometer", icon:"🌡", group:"Measurement", detail:"1 °C display resolution; reserved for a future thermal investigation.", tags:["thermal"], status:"planned" }
   ];
   const experiments = {
     hooke: {
@@ -74,7 +74,7 @@
       description:"Investigate how the current through a filament lamp changes with its potential difference.",
       question:"How does the current through a filament lamp depend on the potential difference across it?",
       relationship:"V = I(R₀ + aI²)  (empirical teaching model)",
-      required:["cell","leads","switch","lamp","rheostat","ammeter","voltmeter"],
+      required:["cell","switch","lamp","rheostat","ammeter","voltmeter"],
       requiredConnections:[{from:"cell",fromPort:"positive",to:"switch",toPort:"input",label:"Cell positive to switch input"},{from:"switch",fromPort:"output",to:"rheostat",toPort:"input",label:"Switch output to rheostat input"},{from:"rheostat",fromPort:"output",to:"ammeter",toPort:"input",label:"Rheostat output to ammeter input"},{from:"ammeter",fromPort:"output",to:"lamp",toPort:"input",label:"Ammeter output to lamp input"},{from:"lamp",fromPort:"output",to:"cell",toPort:"negative",label:"Lamp output to cell negative"},{from:"lamp",fromPort:"input",to:"voltmeter",toPort:"positive",label:"Voltmeter positive probe across lamp input"},{from:"lamp",fromPort:"output",to:"voltmeter",toPort:"negative",label:"Voltmeter negative probe across lamp output"}],
       variables:["series rheostat resistance","lamp current","lamp potential difference"],
       modelNotes:"A 1.50 V cell with 0.35 Ω internal resistance drives a filament lamp through a 0–20 Ω series rheostat. The lamp uses the empirical steady-state relationship V_lamp = I(8.0 + 30.0I²), with resistance in ohms and current in amperes. The ammeter resolves 0.1 mA and the voltmeter 0.001 V. The empirical curve represents increasing filament resistance; it is not a thermal simulation.",
@@ -85,7 +85,7 @@
       description:"Investigate how current divides between two resistors connected in parallel.",
       question:"How does the total current relate to the currents in two parallel branches?",
       relationship:"I_total = I₁ + I₂; 1/R_p = 1/R₁ + 1/R₂",
-      required:["cell","leads","switch","rheostat","ammeter","voltmeter","junction-in","junction-out","resistor-a","resistor-b"],
+      required:["cell","switch","rheostat","ammeter","voltmeter","junction-in","junction-out","resistor-a","resistor-b"],
       requiredConnections:[{from:"cell",fromPort:"positive",to:"switch",toPort:"input",label:"Cell positive to switch input"},{from:"switch",fromPort:"output",to:"rheostat",toPort:"input",label:"Switch output to rheostat input"},{from:"rheostat",fromPort:"output",to:"ammeter",toPort:"input",label:"Rheostat output to ammeter input"},{from:"ammeter",fromPort:"output",to:"junction-in",toPort:"input",label:"Ammeter output to split junction"},{from:"junction-in",fromPort:"branchA",to:"resistor-a",toPort:"input",label:"Split junction to branch A resistor"},{from:"junction-in",fromPort:"branchB",to:"resistor-b",toPort:"input",label:"Split junction to branch B resistor"},{from:"resistor-a",fromPort:"output",to:"junction-out",toPort:"branchA",label:"Branch A resistor to return junction"},{from:"resistor-b",fromPort:"output",to:"junction-out",toPort:"branchB",label:"Branch B resistor to return junction"},{from:"junction-out",fromPort:"output",to:"cell",toPort:"negative",label:"Return junction to cell negative"},{from:"junction-in",fromPort:"input",to:"voltmeter",toPort:"positive",label:"Voltmeter positive probe across network input"},{from:"junction-out",fromPort:"output",to:"voltmeter",toPort:"negative",label:"Voltmeter negative probe across network output"}],
       variables:["rheostat resistance","total current","branch currents"],
       modelNotes:"A 1.50 V cell with 0.35 Ω internal resistance supplies 15.0 Ω and 30.0 Ω resistors in parallel. The equivalent parallel resistance is 10.0 Ω. The rheostat adds 0–20 Ω in series. The ammeter measures total current before the split; the voltmeter measures the potential difference across the parallel network. Branch currents are model-derived values, not separate meter readings. Displays resolve 0.1 mA and 1 mV.",
@@ -107,7 +107,7 @@
       description:"Explore how changing a series resistance affects current and the potential difference across a fixed resistor.",
       question:"How does the total series resistance affect current in a low-voltage DC circuit?",
       relationship:"I = ε / (R + r)",
-      required:["cell","leads","switch","resistor","rheostat","ammeter","voltmeter"],
+      required:["cell","switch","resistor","rheostat","ammeter","voltmeter"],
       requiredConnections:[{from:"cell",fromPort:"positive",to:"switch",toPort:"input",label:"Cell positive to switch input"},{from:"switch",fromPort:"output",to:"rheostat",toPort:"input",label:"Switch output to rheostat input"},{from:"rheostat",fromPort:"output",to:"ammeter",toPort:"input",label:"Rheostat output to ammeter input"},{from:"ammeter",fromPort:"output",to:"resistor",toPort:"input",label:"Ammeter output to resistor input"},{from:"resistor",fromPort:"output",to:"cell",toPort:"negative",label:"Resistor output to cell negative"},{from:"resistor",fromPort:"input",to:"voltmeter",toPort:"positive",label:"Voltmeter positive probe across resistor input"},{from:"resistor",fromPort:"output",to:"voltmeter",toPort:"negative",label:"Voltmeter negative probe across resistor output"}],
       variables:["rheostat resistance","switch state"],
       modelNotes:"Ideal DC series circuit with ε = 1.50 V, cell internal resistance r = 0.35 Ω and fixed load R = 10.0 Ω. The rheostat adds 0–40 Ω in series. The ammeter display resolves 0.1 mA and the voltmeter resolves 0.001 V. The voltmeter reports the potential difference across the fixed resistor.",
