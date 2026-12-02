@@ -9,7 +9,7 @@
 
   function hookeLaw({ massKg, springConstant = 25, resolutionM = 0.001, repeat = 0, topology = null }) {
     if (topology && !topology.setupReady) throw new RangeError("The mechanical support topology has not passed validation.");
-    if (!(massKg > 0) || !(springConstant > 0)) throw new RangeError("Mass and spring constant must be positive.");
+    if (!(massKg >= 0.05 && massKg <= 0.25) || !(springConstant > 0) || !(resolutionM > 0)) throw new RangeError("Suspended mass must be 0.05–0.25 kg and model constants/resolution must be positive.");
     const forceN = massKg * G;
     const idealExtensionM = forceN / springConstant;
     // Small, bounded, deterministic variation models reading scatter without random drift.
@@ -29,7 +29,7 @@
 
   function momentsBalance({ massKg, ruleMassKg = 0.120, ruleLengthM = 1.000, ruleCentreM = 0.500, loadPositionM = 0.850, resolutionM = 0.001, repeat = 0, topology = null }) {
     if (topology && !topology.setupReady) throw new RangeError("The moments apparatus support topology has not passed validation.");
-    if (!(massKg > 0) || !(ruleMassKg > 0) || !(ruleLengthM > 0) || !(resolutionM > 0) || loadPositionM < 0 || loadPositionM > ruleLengthM || ruleCentreM < 0 || ruleCentreM > ruleLengthM) {
+    if (massKg < 0.05 || massKg > 0.25 || !(ruleMassKg > 0) || !(ruleLengthM > 0) || !(resolutionM > 0) || loadPositionM < 0 || loadPositionM > ruleLengthM || ruleCentreM < 0 || ruleCentreM > ruleLengthM) {
       throw new RangeError("Masses and apparatus dimensions are outside the supported model.");
     }
     const totalMassKg = ruleMassKg + massKg;
@@ -92,7 +92,7 @@
   }
 
   function seriesCircuit({ emfV = 1.5, internalResistanceOhm = 0.35, fixedResistanceOhm = 10, rheostatOhm = 0, closed = true, repeat = 0, topology = null }) {
-    if (emfV < 0 || internalResistanceOhm < 0 || fixedResistanceOhm <= 0 || rheostatOhm < 0) {
+    if (emfV < 0 || internalResistanceOhm < 0 || fixedResistanceOhm <= 0 || rheostatOhm < 0 || rheostatOhm > 40) {
       throw new RangeError("Circuit values are outside the supported model.");
     }
     if (topology && !topology.setupReady) throw new RangeError("The circuit topology has not passed validation.");
@@ -127,11 +127,17 @@
     const lampLow=filamentLamp({rheostatOhm:0}),lampHigh=filamentLamp({rheostatOhm:15});
     const parallel=parallelCircuit({}),parallelOpen=parallelCircuit({closed:false}),parallelRepeat=parallelCircuit({repeat:1}),lampOpen=filamentLamp({closed:false}),lampRepeat=filamentLamp({repeat:1}),seriesRepeat=seriesCircuit({repeat:1});
     let forceRangeRejected=false;try{forceBalance({leftAngleDeg:70});}catch(e){forceRangeRejected=true;}
+    let hookeRangeRejected=false;try{hookeLaw({massKg:.30});}catch(e){hookeRangeRejected=true;}
+    let momentsRangeRejected=false;try{momentsBalance({massKg:.30});}catch(e){momentsRangeRejected=true;}
+    let seriesRangeRejected=false;try{seriesCircuit({rheostatOhm:41});}catch(e){seriesRangeRejected=true;}
     const c = seriesCircuit({ emfV: 1.5, internalResistanceOhm: 0.35, fixedResistanceOhm: 10, rheostatOhm: 0 });
     const highR = seriesCircuit({ rheostatOhm: 40 });
     const open = seriesCircuit({ closed: false });
     return {
       hookeForce: Math.abs(h.forceN - 0.981) < 1e-10,
+      hookeRangeEnforced: hookeRangeRejected,
+      momentsRangeEnforced: momentsRangeRejected,
+      seriesRheostatRangeEnforced: seriesRangeRejected,
       parallelEquivalentResistance: Math.abs(parallel.equivalentResistanceOhm-10)<1e-12,
       parallelCurrentConservation: Math.abs(parallel.currentA-parallel.idealBranchCurrentAA-parallel.idealBranchCurrentBA)<1e-12,
       parallelMeasuredCurrentConservation: Math.abs(parallel.measuredCurrentA-parallel.branchCurrentAA-parallel.branchCurrentBA)<1e-12,
