@@ -1,0 +1,15 @@
+"use strict";
+const assert=require("node:assert/strict"),m=require("./model.js");
+assert.ok(Math.abs(m.idealTime(20)-2.7950310559)<1e-8);
+const readings={};for(const h of m.HEADS_CM)readings[h]=[0,1,2].map(i=>m.readingFor(h,i));
+assert.deepEqual(readings[10],[5.1,5.2,5.3]);
+const rows=m.processReadings(readings);assert.equal(rows.length,5);
+const fit=m.linearFit(rows.map(r=>({x:r.headCm,y:r.flowRate})));
+assert.ok(fit.gradient>.35&&fit.gradient<.42);
+assert.ok(Math.abs(fit.intercept)<.2);
+assert.equal(m.plotPointMatches(10,2,10,2,.1,.1),true);
+assert.equal(m.plotPointMatches(10,2,11,2,.1,.1),false);
+assert.throws(()=>m.readingFor(15,0),RangeError);
+assert.throws(()=>m.readingFor(10,3),RangeError);
+assert.throws(()=>m.processReadings({10:[1,2,0]}),TypeError);
+console.log("Tube-flow model checks passed.");
