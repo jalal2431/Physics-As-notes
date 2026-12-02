@@ -112,7 +112,8 @@ Phase 4 turns the guided-lab foundation into a student-directed virtual apparatu
 - [x] Apparatus-specific virtual port anchors and port-anchored SVG relationship connectors.
 - [x] Dimension-aware nearest-free-grid placement to prevent workbench card overlap.
 - [ ] Richer apparatus-specific visual geometry, cable routing and physical support constraints.
-- [ ] Mechanical constraints and support relationships.
+- [x] Constrained support graph for the Hooke apparatus, including load path and metre-rule support validation.
+- [ ] General mechanical constraints, force equilibrium and apparatus-specific physical geometry.
 - [x] A constrained terminal graph built from user-created typed-port connections; validate the cell-to-cell series path and voltmeter branch, and pass the result into the circuit model.
 - [ ] General circuit topology, arbitrary series/parallel networks, port-anchored wire rendering and a solver for user-defined network arrangements.
 - [ ] Keep apparatus visuals, connection state and physics solvers as separate modules.
@@ -153,3 +154,6 @@ Add a student lab notebook and consider separate Supabase tables only after sche
 
 
 **Build 02 — workbench geometry increment complete (automated validation only):** connection lines now terminate at the selected apparatus ports, and drag/keyboard placement resolves overlapping card positions to the nearest available grid cell. Collision checks use approximate rectangular UI-card bounds, not physical apparatus geometry. Browser/mobile visual QA remains outstanding.
+
+
+**Build 02 — mechanical support graph increment complete (automated validation only):** Hooke's-law measurements now require graph-validated load support and metre-rule support. Broken load paths and a detached rule are rejected. This is not a general mechanical solver. Browser/mobile QA remains outstanding.
