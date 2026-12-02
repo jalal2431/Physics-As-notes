@@ -1,7 +1,7 @@
 "use strict";
 const assert=require("node:assert/strict"),m=require("./model.js");
-assert(Math.abs(m.AREA_M2-Math.PI*2.5e-7)<1e-15);
-assert(Math.abs(m.idealExtension(2)-0.019098593)<1e-8);
+assert(Math.abs(m.AREA_M2-Math.PI*1.0e-8)<1e-15);
+assert(Math.abs(m.idealExtension(2)-0.0004774648)<1e-8);
 const data=Object.fromEntries(m.FORCES_N.map(f=>[f,[0,1,2].map(i=>m.readingFor(f,i))]));
 const rows=m.process(data);assert.equal(rows.length,5);
 const fit=m.fit(rows.map(r=>({x:r.forceN,y:r.meanExtensionM}))),y=m.estimateYoungModulus(fit.gradient);
