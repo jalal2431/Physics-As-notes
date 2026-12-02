@@ -1,0 +1,82 @@
+# StudyHub Open Laboratory — Phase 4
+
+## Purpose
+
+The Open Laboratory is a student-directed virtual experiment sandbox inside the Cambridge 9702 Paper 3 Practical Lab. Students select an investigation, add the required virtual apparatus to a workbench, vary experimental controls, take measurements, build a results table and export their session.
+
+This is a virtual learning environment. It is not a substitute for supervised hands-on laboratory work, and the diagrams are not instructions for assembling physical equipment.
+
+## Build 01 — functional workbench
+
+**Status:** Implemented on `physics/p4-open-laboratory`; automated syntax and deterministic model checks pass; real-browser/mobile QA remains outstanding.
+
+### Current investigations
+
+1. **Spring extension (mechanics)**
+   - Required virtual equipment: retort stand, boss and clamp, steel spring, mass hanger, slotted masses and metre rule.
+   - Student changes suspended mass from 50 g to 250 g in 50 g steps.
+   - Model: F = mg and x = F/k, with k = 25.0 N m⁻¹ and g = 9.81 m s⁻².
+   - Metre-rule reading is quantised to 1 mm.
+   - Small bounded repeat offsets are deterministic, so the same sequence can be reproduced.
+   - Results record mass, force and measured extension.
+
+2. **Current and potential difference (electricity)**
+   - Required virtual equipment: 1.5 V cell, connecting leads, switch, fixed resistor, rheostat, ammeter and voltmeter.
+   - Student varies rheostat resistance from 0 Ω to 40 Ω and opens/closes the virtual switch.
+   - Model: I = ε/(R + r), with ε = 1.50 V, fixed R = 10.0 Ω and internal resistance r = 0.35 Ω.
+   - Ammeter resolution is 0.1 mA; voltmeter resolution is 0.001 V.
+   - Voltmeter reports the potential difference across the fixed resistor.
+   - Results record rheostat resistance, total resistance, current and voltage.
+
+### Apparatus library
+
+The catalogue currently contains 18 items, mapped to equipment in the Cambridge 9702 2025–2027 syllabus. The current mechanics and electricity investigations use only their required subset. Additional catalogue items are reserved for later models.
+
+### Session behaviour
+
+- Session state and readings are saved under the isolated browser key `studyhub.physics.openlab.v1`.
+- No Phase 1 progress key is reused.
+- No Supabase, shared authentication, account data or other subject progress is accessed.
+- CSV export is available for recorded readings; JSON export includes the complete current session.
+- Switching investigations clears the workbench but retains the other investigation's readings.
+- Bench and reading reset controls affect only the Open Laboratory session.
+
+## Architecture
+
+- `apparatus.js`: apparatus catalogue and investigation definitions.
+- `models.js`: pure deterministic physics functions and model self-checks.
+- `open-lab.js`: UI rendering, apparatus selection, state, measurement collection and export.
+- `open-lab.css`: scoped responsive styles.
+
+Model code is separate from presentation. The UI does not invent readings independently: displayed meter values and recorded values are derived from the same model functions.
+
+## Known limitations / next build targets
+
+Build 01 is deliberately a controlled apparatus workbench, not yet a universal freeform CAD-like lab. It does not yet support arbitrary wire routing, connector snapping, user-defined apparatus geometry, a general-purpose circuit topology solver, thermal experiments or cloud notebooks.
+
+### Build 02 — apparatus interaction engine
+
+- Introduce typed connection ports and compatibility rules.
+- Add free placement, snapping, rotate/adjust controls and touch-friendly manipulation.
+- Require valid mechanical support/connection relationships before enabling a model.
+- Build a genuine circuit connection graph rather than treating the circuit as a fixed preset.
+- Keep the physical solver independent of the interaction layer.
+
+### Build 03 — model families
+
+- Extend mechanics with force balance, moments and oscillation components.
+- Extend electricity with variable-resistance investigations and non-ohmic components.
+- Add thermal equipment only after mechanics/electricity models and measurement behaviour are validated.
+- Each model must document equations, assumptions, operating limits, instrument precision and test cases.
+
+### Quality gates
+
+Before release:
+- Browser tests for both investigations and every apparatus requirement.
+- Verify slider changes update live readings before recording.
+- Verify repeated measurements, resolution, CSV and JSON exports.
+- Verify local persistence after refresh and safe reset.
+- Keyboard and screen-reader review; touch/mobile layout.
+- Test missing equipment, open switch, invalid stored state and unavailable localStorage.
+- Verify no changes outside `physics/practical/`.
+- Do not claim visual QA until a real browser test is performed.
