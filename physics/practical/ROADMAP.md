@@ -120,7 +120,7 @@ Phase 4 turns the guided-lab foundation into a student-directed virtual apparatu
 
 **Build 03 — expand physical model families**
 - [x] First additional mechanics investigation: balancing a metre rule with a variable added mass and a validated pivot/support graph.
-- [ ] Second additional mechanics investigation: two-support force equilibrium with two virtual force sensors and a validated force-ring graph.
+- [x] Second additional mechanics investigation: two-support force equilibrium with two virtual force sensors and a validated force-ring graph.
 - [x] Results notebook columns, live mass control and CSV schema for the balance-point investigation.
 - [x] Additive local-session migration that preserves older Hooke and circuit records.
 - Mechanics: force balance, moments, spring systems and oscillations.
@@ -169,4 +169,7 @@ Add a student lab notebook and consider separate Supabase tables only after sche
 **Build 03 validation record:** syntax and all module self-checks pass. The moments graph accepts the complete setup and rejects a broken pivot-to-rule support connection. The model refuses invalid topology, obeys the 1 mm reading resolution, and predicts a balance point that shifts toward the load as added mass increases. Fake-DOM integration passed for all three investigations; old local-session migration was updated to preserve existing Hooke/circuit data. No browser QA, preview deployment or production release has been completed.
 
 
-**Build 03 — force-equilibrium investigation implementation (automated QA pending):** added a two-support force-balance model, dedicated virtual force-board/sensor/ring apparatus, typed connection graph, adjustable support-angle control and paired sensor readings. This is a constrained two-force support model, not a general force-network solver. Complete model, topology, UI integration, export and regression checks before marking this increment complete.
+**Build 03 — force-equilibrium investigation implementation (automated checks passed; browser/export E2E pending):** added a two-support force-balance model, dedicated virtual force-board/sensor/ring apparatus, typed connection graph, adjustable support-angle control and paired sensor readings. The model enforces the 0–5 N sensor range and 25°–55° adjustable-angle range, with the second support fixed at 55°. This is a constrained two-support model, not a general force-network solver. Real-browser testing and actual CSV/JSON file-download E2E remain release gates.
+
+
+**Build 03 validation record — force equilibrium:** all seven JavaScript modules compile. Model checks pass for horizontal/vertical equilibrium, angle sensitivity, 0.01 N resolution and operating-range enforcement. Topology accepts the complete setup and rejects a missing sensor branch. Fake-DOM integration passes for Hooke, circuit, moments and force equilibrium, including an invalid force-balance setup remaining locked. No deployment or browser QA has been performed.
