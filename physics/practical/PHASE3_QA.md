@@ -29,8 +29,10 @@
 
 ## Lab 011 validation status
 
-- Source files and model test assertions added for the implicit V–I relation, monotonicity, increasing static resistance, deterministic readings, processing, tangent gradients and invalid inputs.
-- The model test file has not yet been executed in a Node runtime; syntax and numeric regression checks remain outstanding.
+- `node --check` passed for `model.js` and `model.test.js`; `node model.test.js` passed all assertions for the implicit V–I relation, monotonicity, increasing static resistance, deterministic readings, processing, tangent gradients and invalid inputs.
+- The deterministic readings produce mean static resistance increasing from approximately 5.26 Ω at 0.5 V to 11.09 Ω at 5.0 V.
+- The model tangent gradient decreases from approximately 0.1314 A V⁻¹ at 1.0 V to 0.0430 A V⁻¹ at 5.0 V, consistent with the curve becoming less steep as the filament heats.
+- The test was run against a local copy of the exact committed model and test sources. Lab page JavaScript syntax and browser runtime remain unverified.
 - Browser interaction, responsive layout, persistence refresh, CSV/JSON download and accessibility checks remain outstanding.
 
 ## Lab 010 model specification
