@@ -2340,9 +2340,9 @@ Design the specification before coding: exact Cambridge 2027–2029 syntax subse
 
 **Branch:** `cs/pseudocode-workshop`  
 **Base:** `cs/paper2-notes`  
-**Branch comparison:** 27 commits ahead / 3 behind `cs/paper2-notes`; only three design documents added. All four Section 9–12 Markdown note blobs match exactly across the branches. The one-behind difference is the research document update; no merge/rebase was performed.  
-**Specification:** `cs/paper2/pseudocode-workshop-spec.md` — blob `1bca4f3475eb82e99d2ff699504062e32f7738ba`.  
-**Grammar:** `cs/paper2/pseudocode-workshop-grammar.md` — blob `d40391ea2f52cbbb546177b78cc57aa9d50e3c9c`.  
+**Branch comparison:** 30 commits ahead / 4 behind `cs/paper2-notes`; only three design documents added. All four Section 9–12 Markdown note blobs match exactly across the branches; the four-behind delta is research metadata, not chapter content. No merge/rebase was performed. The one-behind difference is the research document update; no merge/rebase was performed.  
+**Specification:** `cs/paper2/pseudocode-workshop-spec.md` — blob `3f050ef6d9cbbccf27bbea8d441efff0af0d72cb`.  
+**Grammar:** `cs/paper2/pseudocode-workshop-grammar.md` — blob `e6255be1c1b91b8faa79727b941a419b8f329730`.  
 **Test vectors:** `cs/paper2/pseudocode-workshop-test-vectors.md` — blob `33fd1dc47bea3d09e703c90cea5451e790bb44c6` (31 original regression/acceptance vectors).
 
 ### Design captured
@@ -2358,7 +2358,7 @@ Design the specification before coding: exact Cambridge 2027–2029 syntax subse
 ### Current state
 - Product specification, EBNF-style grammar and 31 original test vectors are drafted and linked.
 - All four chapter-note blobs match the latest notes branch; the two-behind delta is research metadata only. No merge/rebase was performed.
-- The grammar now supports chained array-of-record field access such as Form[Index].YearGroup, wrapped declarations, CASE statements on the branch-label line and literal-only constants.
+- The grammar now supports chained array-of-record field access such as Form[Index].YearGroup, wrapped declarations, CASE statements on the branch-label line and literal-only constants. A manual grammar-to-notes audit confirmed the current Section 10–12 pseudocode forms; this is not yet an executed parser test.
 - No interpreter, parser, editor, worker or execution engine has been implemented.
 - No Supabase/schema/auth changes, no production integration, no merge or deployment.
 - The workshop branch remains separate from `cs/paper2-notes` and Paper 1.
