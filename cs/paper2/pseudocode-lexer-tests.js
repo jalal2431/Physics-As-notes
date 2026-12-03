@@ -253,11 +253,7 @@ var PseudocodeLexerTests = (function () {
     });
 
     test("DATE prefix followed by underscore identifier is not accepted as DATE", function () {
-      return tokens("D ← 04/12/2026_name", [
-        "IDENTIFIER:D", "OPERATOR:←", "INTEGER_LITERAL:4", "OPERATOR:/",
-        "INTEGER_LITERAL:12", "OPERATOR:/", "INTEGER_LITERAL:2026",
-        "IDENTIFIER:_name", "EOF:null"
-      ]) === false;
+      return throws("D ← 04/12/2026_name", "Unexpected character", 1, 15);
     });
 
     return {
