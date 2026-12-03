@@ -166,3 +166,7 @@ This refreshed suite is a controlled application-logic integration check. It doe
 ## 11. Saved switch-state type recovery
 
 A further session-recovery edge case was found during source review: malformed stored strings such as `"false"` are truthy in JavaScript and could previously be interpreted as a closed electrical switch. Session normalization now accepts only the boolean value `true` as closed for the series, lamp and parallel switches. Explicitly stored false values remain open, malformed values fail closed, and older sessions with the switch fields absent retain the fresh-session default. An isolated V8/fake-DOM regression check confirmed all three behaviours. Real-browser storage testing remains outstanding.
+
+## 12. Non-finite saved workbench rotation recovery
+
+The placement sanitizer previously normalized ordinary invalid strings but could allow positive or negative infinity through the modulo calculation, producing a `NaN` rotation. It now checks rotation finiteness before rounding and normalizes non-finite values to zero degrees. The placement module self-check now covers an infinite rotation, and a direct regression check confirmed both positive and negative infinity recover to zero. The module suite now totals **92/92** checks, including **7/7** placement checks. This remains source-level/session-harness coverage; browser rendering and real storage QA remain outstanding.
