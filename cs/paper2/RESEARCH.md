@@ -1536,9 +1536,9 @@ Section 11 research is preserved in RESEARCH.md Section 25 and global audit Sect
 ## 32. Section 11 first complete teaching draft and internal coverage audit — 4 December 2026
 
 **Markdown source:** `cs/paper2/section-11-notes.md`  
-**Markdown blob:** `5fc3911bf031a2459f256f7bd8dbb9d9e9a300d5`  
+**Markdown blob:** `ebd90fc07948dfb48c8b856936afd0f1a0f01d52`  
 **Rendered page:** `cs/paper2/section-11.html`  
-**HTML blob:** `8e21dfac41ddcc03e85770f5ec74a762592ade5d`
+**HTML blob:** `eecdfc2ecb4c41feac1c52a39286a1668860ec08`
 
 ### 32.1 Syllabus-to-notes coverage matrix
 
@@ -1612,3 +1612,79 @@ The notes use original examples rather than reproducing the guide's example pass
 ### 32.5 Next step
 
 Perform the final editorial pass on Section 11, then begin Section 12 notes using the preserved research in RESEARCH.md Section 25 and the global audit in Section 26. Repeat the same syllabus coverage and notes-only answerability audits before considering the four chapters complete.
+
+
+## 33. Section 12 first complete teaching draft and internal coverage audit — 4 December 2026
+
+**Markdown source:** `cs/paper2/section-12-notes.md`  
+**Markdown blob:** `0a5c0b3423b4b99a9fc50521a7f93ca3a99349b4`  
+**Rendered page:** `cs/paper2/section-12.html`  
+**HTML blob:** `9274432fec06ec65e86658fa452bdfefd2018626`
+
+### 33.1 Syllabus-to-notes coverage matrix
+
+| Current syllabus requirement | Notes location | Original practice | Internal verdict |
+|---|---|---|---|
+| Purpose of the program development life cycle | Section 1 | Q1 | Covered |
+| Waterfall model, principles, benefits and drawbacks | Section 2.1 | Q4–5 | Covered |
+| Iterative model, principles, benefits and drawbacks | Section 2.2 | Q5–6 | Covered |
+| RAD, principles, benefits and drawbacks | Section 2.3 | Q5–6 | Covered |
+| Compare and select a suitable life cycle model | Sections 2.4–2.5 | Q5–6 | Covered |
+| Analysis, Design, Coding, Testing and Maintenance stages | Section 1 | Q2–3 | Covered |
+| Structure chart purpose and module decomposition | Section 3 | Q7, Q27 | Covered |
+| Structure-chart parameters and module relationships | Sections 3.5–3.8 | Q9, Q24, Q30 | Covered |
+| Curved-arrow repetition notation | Section 3.6 | Q8 | Covered |
+| Derive procedure/function headers and pseudocode from a chart | Sections 3.7–3.8 | Q9, Q24, Q30 | Covered |
+| State-transition diagrams, states, events and transitions | Section 4 | Q10–11, Q28 | Covered |
+| Syntax, logic and run-time errors | Section 5 | Q12 | Covered |
+| Debugging and error correction | Section 5.6 | Q12–13 | Covered |
+| Dry run and walkthrough | Section 5.7 | Q13, Q26 | Covered |
+| White-box and black-box testing | Section 6.2–6.4 | Q14, Q22 | Covered |
+| Integration testing and stubs | Sections 6.5–6.6 | Q15, Q22 | Covered |
+| Alpha, beta and acceptance testing | Sections 6.7–6.9 | Q16 | Covered |
+| Test strategy and test plan | Section 7 | Q17, Q29 | Covered |
+| Normal, abnormal and extreme/boundary test data | Section 8 | Q18–19 | Covered |
+| Corrective, adaptive and perfective maintenance | Section 9 | Q20, Q23 | Covered |
+| Analyse and amend a program to enhance functionality | Section 10 | Q21, Q25, Q31 | Covered |
+
+### 33.2 Notes-only answerability audit
+
+The draft was checked against the saved Section 12 assessment map and mark-scheme observations in RESEARCH.md Sections 25–26:
+
+- Lifecycle model comparisons are tied to requirement stability, change, user involvement, speed, documentation and project constraints rather than generic claims.
+- Lifecycle stage classification covers feasibility, structure charts, IDE/coding activities, testing and post-release adaptation.
+- Structure-chart explanations cover module hierarchy, parameter flow, curved-arrow repetition, headers and deriving pseudocode. Original practice includes a complete modular pseudocode solution with BYREF input parameters, a returning function and a display procedure.
+- State-transition diagrams distinguish states from events, label transitions and include construction practice.
+- Syntax, logic and run-time errors are distinguished with corrections.
+- Dry run, walkthrough, white-box, black-box, integration, alpha, beta, acceptance and stub are explained and practised.
+- Test strategy versus test plan, expected/actual results, pass/fail, normal/abnormal/extreme-boundary data and single-rule isolation are covered.
+- Corrective, adaptive and perfective maintenance are distinguished with scenario-based examples.
+- Program amendment and regression retesting are included.
+
+**Internal result:** every current Section 12 syllabus objective has a teaching location, and each representative question family in the saved research has an explanation or original practice task. The first internal notes-only answerability review passes.
+
+### 33.3 Final mark-scheme detail checks
+
+- 2025 Paper 22 structure-chart curved-arrow notation is explained as repeated module calls in the shown order.
+- Module headers match module names, parameter names/types, passing method where needed and return type.
+- Test-data examples isolate the one validation rule being tested, matching examiner-report advice.
+- Test strategy is distinguished from the specific test cases and results in a test plan.
+- Maintenance categories are classified by the reason for the change: fault correction, environment adaptation or system improvement.
+- The absence of a recent complete direct test-strategy/test-plan question is disclosed in the notes; the content is taught because it is in the syllabus.
+
+### 33.4 Static StudyHub page QA
+
+- Created `cs/paper2/section-12.html` and linked it from `cs/paper2/index.html`.
+- 31 original practice questions and suggested answers.
+- 47 syllabus checklist items.
+- 31 balanced details/summary answer sections.
+- 7 Mermaid diagrams; 50 Markdown code-fence delimiters balanced.
+- Rendered page has one H1, unique heading IDs, no broken in-page navigation, 13 tables and 25 balanced preformatted blocks.
+- Responsive CSS, skip link, semantic table headers, accessible static checklist markers and text-source fallback are present.
+- Paper 2 overview links Sections 9, 10, 11 and 12.
+
+**Not yet verified:** live browser visual/keyboard acceptance and actual deployment rendering. No Vercel preview or production deployment was initiated. Main CS/Paper 1 dashboard remains untouched.
+
+### 33.5 Next step
+
+Perform a final editorial proofread of Section 12 and then a cross-chapter audit of Sections 9–12. Check for scope gaps, contradictions, duplicated explanations, pseudocode syntax consistency and whether the four chapters together prepare students for the complete Paper 2 question mix. Only after that audit should the pseudocode workshop be designed.
