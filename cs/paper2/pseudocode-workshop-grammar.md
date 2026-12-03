@@ -480,3 +480,15 @@ The test suite must include valid and invalid examples for every grammar family.
 
 The syllabus boundary is checked against the 2027–2029 9618 syllabus, not older versions. The current AS notes explicitly state that candidates are not required to write ADT implementation pseudocode.
 
+## 13. Manual validation against the completed chapter notes
+
+The grammar has been manually cross-checked against the current Section 9–12 note examples and the original test vectors.
+
+- Section 10 examples require 1D/2D arrays, arrays of records, chained field access (for example `Students[Index].Score`), record assignment, text-file operations, EOF loops and Insert-provided string functions. These forms are represented in the grammar.
+- Section 11 examples require declarations, literal-only constants, INPUT/OUTPUT, nested IF, CASE branches with a statement on the same line as the label, FOR/STEP/NEXT, REPEAT/UNTIL, WHILE/ENDWHILE, procedures, functions, CALL, RETURN, BYVAL and BYREF. These forms are represented in the grammar.
+- Section 12 modular examples require procedure calls, BYREF parameters and functions returning values. These forms are represented in the grammar.
+- Section 9 flowcharts/structured English are learning representations, not executable pseudocode syntax; they remain outside the interpreter.
+- Section 10's ADT explanations may mention NULL/pointers conceptually. Pointer/NULL syntax and ADT implementation pseudocode are excluded from the AS interpreter because they are not current AS Paper 2 requirements.
+- A scan of the four chapter Markdown files found no remaining grouped variable declarations. The 14 grouped declarations previously found in Section 10 were split into one declaration per identifier.
+- This is a manual grammar-to-source audit, not an executed parser test. The parser implementation must later run the concrete vectors and add regression tests for every syntax form above.
+
