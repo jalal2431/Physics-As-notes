@@ -77,7 +77,7 @@ The following semantic aliases and lexical character classes are used by the gra
 - `fileIdentifier` is a STRING literal or a variable declared as STRING.
 - `literal` is an INTEGER, REAL, CHAR, STRING, BOOLEAN or DATE literal.
 - `anyCharacterExceptSingleQuoteOrNewline`, `anyCharacterExceptDoubleQuoteOrNewline` and `anyCharacterExceptNewline` are lexical character classes; they exclude the delimiters/newline characters named in their identifiers.
-- `lineBreak` is represented by the lexer's `NEWLINE` token, which normalises LF, CRLF and CR physical line endings.
+- The grammar's `newline` production matches the lexer's `NEWLINE` token, which normalises LF, CRLF and CR physical line endings.
 - `functionCall` is an identifier followed by parentheses and zero or more arguments; semantic checking confirms that it names a function, not a procedure.
 
 
