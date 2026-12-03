@@ -151,3 +151,8 @@ These checks have **not** been passed and remain release gates:
 All implementation work remains on `physics/p4-open-laboratory`. No merge to `main`, pull request or production deployment has been performed. The feature branch remains divergent from `main`; the two missing mainline commits require a reviewed integration because one intentionally removes a file that Phase 4 requires.
 
 **Do not treat this QA report as release approval.** Phase 4 remains in development until the real-browser gates are completed and the user explicitly approves integration and publication.
+
+
+## 9. Follow-up patch after this QA pass — regression rerun required
+
+A subsequent source review found that the force-equilibrium model already calculated a vertical residual, but the interface, stored reading and CSV omitted it. The follow-up patch now records and displays both vertical and horizontal residuals, adds the vertical residual to CSV, and derives it for older saved force-balance rows from the existing vertical resultant and the documented 1.20 N load. Static source inspection confirms the new results-table and CSV row fields are aligned. **The fake-DOM integration suite has not yet been rerun after this follow-up patch**, so the earlier 88/88 module checks and integration results must not be interpreted as covering this latest UI/schema change. Re-run the force-balance capture, legacy-session migration, table-column and CSV-column tests before release.
