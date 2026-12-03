@@ -208,15 +208,15 @@ var PseudocodeLexerTests = (function () {
 
 
     test("CR-only newline", function () {
-      return tokens("A ← 1\\rB ← 2", [
-        "IDENTIFIER:A", "OPERATOR:←", "INTEGER_LITERAL:1", "NEWLINE:\\n",
+      return tokens("A ← 1\rB ← 2", [
+        "IDENTIFIER:A", "OPERATOR:←", "INTEGER_LITERAL:1", "NEWLINE:\n",
         "IDENTIFIER:B", "OPERATOR:←", "INTEGER_LITERAL:2", "EOF:null"
       ]);
     });
 
     test("comment ends correctly at CR-only newline", function () {
-      return tokens("A ← 1 // note\\rOUTPUT A", [
-        "IDENTIFIER:A", "OPERATOR:←", "INTEGER_LITERAL:1", "NEWLINE:\\n",
+      return tokens("A ← 1 // note\rOUTPUT A", [
+        "IDENTIFIER:A", "OPERATOR:←", "INTEGER_LITERAL:1", "NEWLINE:\n",
         "KEYWORD:OUTPUT", "IDENTIFIER:A", "EOF:null"
       ]);
     });
