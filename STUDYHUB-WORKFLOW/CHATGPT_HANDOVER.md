@@ -1317,3 +1317,25 @@ Continued the Chapter 1 calculator review and found that the bitmap tool could d
 - No merge, production deployment/promotion, billing change, quota bypass or metered desktop/browser use occurred. Live browser visual/responsive, keyboard-only, screen-reader and cloud-sync acceptance remain outstanding.
 
 **Next:** Continue checking interactive lab explanations against syllabus language and original exam-style tasks. Keep all changes on the CS branch and do not promote to production without explicit approval.
+
+
+## 43. Static keyboard and accessible-name improvements — 4 December 2026
+
+A static accessibility pass across the five CS HTML pages found that some buttons relied on the browser's implicit button type, and the four answer selectors in the Chapter 3 truth-table exercise had no explicit accessible names.
+
+**Corrections**
+- Added explicit `type="button"` to every existing non-submit button in the CS hub and four chapter pages. Existing worksheet and past-paper form submit buttons retain `type="submit"`.
+- Added explicit accessible names to the four Hardware truth-table output selectors: one for each A/B input combination (00, 01, 10 and 11).
+- No question text, calculation logic, progress data, Maths files, Physics files or production files were changed by this accessibility pass.
+
+**Verification**
+- Re-fetched the branch after the five HTML updates and confirmed all five file blobs are present on the same branch head (no parallel-write loss).
+- Static audit: all 50 existing buttons across the five pages now have an explicit type; no chapter buttons remain without a type.
+- All four truth-table selectors have explicit accessible names.
+- HTML ID duplicate checks remain clean on all five pages.
+- Latest source branch head: `d247fa60b642beb0e132f7271f9b4c08cac5c25f`.
+- Branch comparison: 110 commits ahead / 0 behind `main`; changed paths remain confined to `cs/`.
+- This is a static markup review only. Keyboard-only and screen-reader acceptance still require a live browser test; no such acceptance is claimed.
+- No merge, production deployment/promotion, billing change, quota bypass or metered desktop/browser use occurred.
+
+**Next:** Continue the static and functional CS audit. Keep live-browser visual/accessibility and cloud-sync checks explicitly marked pending until an available, permitted preview can be tested.
