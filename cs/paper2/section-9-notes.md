@@ -1687,8 +1687,8 @@ Age >= 14 AND Age <= 17
 
 An algorithm must input exactly four numbers, count how many are negative and output the count.
 
-(a) State the initialisation, repeated input, decision and update needed. [4]  
-(b) Draw a flowchart for the algorithm. [2]
+(a) State the initialisation and the condition used to decide whether to increase the count. [2]  
+(b) Draw a flowchart for the complete algorithm. [4]
 
 <details>
 <summary>Suggested answer and marking guidance</summary>
@@ -1718,7 +1718,7 @@ flowchart TD
     I --> J([End])
 ```
 
-The flowchart must show the counter initialisation, four repetitions, input, negative-number decision, conditional count update, index update and final output. Both decision branches must lead to the loop update.
+The flowchart must show the counter and index initialisation, four repetitions, input, negative-number decision, conditional count update, index update and final output. Both decision branches must lead to the loop update.
 
 </details>
 
