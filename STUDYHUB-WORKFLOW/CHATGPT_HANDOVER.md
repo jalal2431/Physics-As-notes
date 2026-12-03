@@ -26,13 +26,13 @@
 
 ## Pseudocode workshop status
 
-- Work is isolated on `cs/pseudocode-workshop`; latest branch head at this checkpoint: `357606f36ad7ef8a6143521b3d0175b6b800066a`.
+- Work is isolated on `cs/pseudocode-workshop`; latest branch head at this checkpoint: `3e2b4094eca6390fb3f5dc23e6abca50b0da929a`.
 - Product specification, formal grammar and 31 end-to-end acceptance vectors are saved under `cs/paper2/pseudocode-workshop-*.md`.
-- A standalone lexer prototype exists at `cs/paper2/pseudocode-lexer.js`.
-- Its regression suite is `cs/paper2/pseudocode-lexer-tests.js`; the actual saved source was executed in an isolated JavaScript runtime and all **28/28** tests passed.
-- Lexer supports Cambridge-style keywords/operators, identifiers, numeric/CHAR/STRING/DATE literals, comments, source positions, and suppresses statement-separator tokens inside parentheses and square brackets while preserving line/column tracking.
-- The lexer audit added FILE token recognition because FILE is named in the syllabus, and rejects year 0000 as an invalid calendar date.
-- The grammar explicitly avoids inventing a `DECLARE identifier : FILE` form: the official pseudocode guide describes text-file identifiers as a filename string literal or a STRING variable.
+- A standalone lexer prototype exists at `cs/paper2/pseudocode-lexer.js`; regression suite: `cs/paper2/pseudocode-lexer-tests.js`.
+- The saved source and tests were executed together in an isolated JavaScript runtime: **29/29 tests passed**.
+- Lexer supports keywords/operators, identifiers, numeric/CHAR/STRING/DATE literals, comments, source positions, line continuations inside parentheses and square brackets, valid calendar dates, and exactly one Unicode code point in CHAR literals.
+- Important syllabus correction: the official guide lists six basic types (INTEGER, REAL, CHAR, STRING, BOOLEAN, DATE). FILE is not a primitive type keyword. Text-file identifiers are a filename string literal or a STRING variable. The lexer therefore does not reserve FILE; the regression suite checks that FILE can be an ordinary identifier.
+- Grammar/runtime design now records explicit workshop conventions for logical precedence, negative DIV/MOD, typed INPUT, OUTPUT/WRITEFILE formatting and debugger stepping. These are clearly distinguished from Cambridge requirements.
 - **Not implemented:** parser, AST builder, semantic analyser, interpreter, execution worker, editor UI, debugger or deployment. The 31 end-to-end vectors have not yet been executed. No CI run is claimed.
 
 ## Next actions
