@@ -133,7 +133,17 @@ The parser must not use indentation as the sole branch terminator. A CASE branch
 | NB09 | ELSE without unmatched IF | Reject |
 | NB10 | ENDCASE/ENDIF/ENDWHILE at top level | Reject as unexpected closing keyword |
 
-## 7. Source spans, newlines and parser recovery
+## 7. Statement sequences, source spans, newlines and parser recovery
+
+Add these statement-boundary assertions to the source-span suite:
+
+- A top-level source containing three declarations/assignments on separate lines produces exactly three ordered top-level items.
+- An IF body with three statements produces a three-node statement sequence; ELSE begins a separate sequence and is not consumed as a statement.
+- A procedure with multiple statements parses each body statement once and stops before ENDPROCEDURE.
+- FOR, REPEAT and WHILE bodies each support multiple statements and stop only at their matching terminator.
+- A record containing multiple field declarations parses all fields and stops before ENDTYPE.
+- An array declaration with `]` followed by a physical newline and `OF INTEGER` remains one declaration; the newline is consumed by the array-type continuation, not treated as a top-level separator.
+- Blank lines between top-level items are accepted; blank lines inside a statement sequence are either consistently ignored or consistently rejected. Choose and document one policy before parser implementation.
 
 - Verify the AST span for a declaration and expression on a single line.
 - Verify the AST span for an array declaration whose `OF` appears on the next line.
