@@ -12,7 +12,8 @@ function sanitize(value,bench){
  const out={};
  bench.forEach((id,i)=>{
   const p=value&&value[id]||defaultPosition(i);
-  out[id]={x:snap(clamp(Number.isFinite(Number(p.x))?Number(p.x):defaultPosition(i).x,20,80)),y:snap(clamp(Number.isFinite(Number(p.y))?Number(p.y):defaultPosition(i).y,15,85)),rotation:((Math.round(Number(p.rotation)||0)%360)+360)%360};
+  const rotation=Number(p.rotation),safeRotation=Number.isFinite(rotation)?Math.round(rotation):0;
+  out[id]={x:snap(clamp(Number.isFinite(Number(p.x))?Number(p.x):defaultPosition(i).x,20,80)),y:snap(clamp(Number.isFinite(Number(p.y))?Number(p.y):defaultPosition(i).y,15,85)),rotation:((safeRotation%360)+360)%360};
  });
  return out;
 }
@@ -37,9 +38,9 @@ function rotate(placements,id){if(!placements[id])return placements;return Objec
 function add(placements,id,index){return Object.assign({},placements,{[id]:defaultPosition(index)});}
 function remove(placements,id){const out=Object.assign({},placements);delete out[id];return out;}
 function runChecks(){
- const p=sanitize({x:{x:200,y:-20,rotation:450},bad:{x:"oops"}},["x","bad"]);
+ const p=sanitize({x:{x:200,y:-20,rotation:450},bad:{x:"oops"},infinite:{x:50,y:50,rotation:Infinity}},["x","bad","infinite"]);
  const m=move(p,"x",43,57),r=rotate(m,"x"),safe=moveSafe({a:{x:20,y:18,rotation:0},b:{x:50,y:18,rotation:0}},"a",50,18,["a","b"],400,330);
- return {bounds:p.x.x<=90&&p.x.y>=8,normalizesRotation:p.x.rotation===90,snapsMove:m.x.x%5===0&&m.x.y%5===0,rotatesByQuarterTurn:r.x.rotation===180,defaultsMissing:!!p.bad,avoidsCardOverlap:Math.abs(safe.a.x-safe.b.x)>=25.5||Math.abs(safe.a.y-safe.b.y)>=29.7};
+ return {bounds:p.x.x<=90&&p.x.y>=8,normalizesRotation:p.x.rotation===90,snapsMove:m.x.x%5===0&&m.x.y%5===0,rotatesByQuarterTurn:r.x.rotation===180,defaultsMissing:!!p.bad,nonFiniteRotationNormalized:p.infinite.rotation===0,avoidsCardOverlap:Math.abs(safe.a.x-safe.b.x)>=25.5||Math.abs(safe.a.y-safe.b.y)>=29.7};
 }
 window.StudyHubOpenLabPlacement=Object.freeze({defaultPosition,sanitize,move,moveSafe,rotate,add,remove,runChecks});
 })();
