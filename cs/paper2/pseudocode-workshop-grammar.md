@@ -85,6 +85,8 @@ integerLiteral      ::= digit { digit }
 
 realLiteral         ::= digit { digit } "." digit { digit }
 
+signedNumericLiteral ::= [ "-" ] ( integerLiteral | realLiteral )
+
 charLiteral         ::= "'" oneCharacter "'"
 
 stringLiteral       ::= "\"" { stringCharacter } "\""
@@ -93,15 +95,19 @@ booleanLiteral      ::= "TRUE" | "FALSE"
 
 dateLiteral         ::= twoDigits "/" twoDigits "/" fourDigits
 
-literal             ::= integerLiteral | realLiteral | charLiteral
+literal             ::= signedNumericLiteral | charLiteral
                       | stringLiteral | booleanLiteral | dateLiteral
+
+letter              ::= "A" | ... | "Z" | "a" | ... | "z"
+
+digit               ::= "0" | ... | "9"
 
 comment             ::= "//" { anyCharacterExceptNewline }
 
 newline             ::= lineBreak
 ```
 
-A leading minus sign is parsed as a unary operator, not part of the numeric token. The lexer should recognise a strict `dd/mm/yyyy` token as DATE before treating its slashes as division operators; the parser then validates the actual calendar date.
+Numeric tokens are unsigned; the grammar applies an optional leading minus when a signed numeric literal is required. The lexer should recognise a strict `dd/mm/yyyy` token as DATE before treating its slashes as division operators; the parser then validates the actual calendar date. The first release does not need non-Cambridge escape sequences inside CHAR or STRING literals.
 
 ## 3. Program structure and declarations
 
