@@ -9,3 +9,5 @@ Chronological record of substantial coordinator work across StudyHub projects. A
 - Explicitly documented that Cursor desktop dispatch, Claude session launching and automatic context-window detection are not currently verified capabilities.
 - No application code, Supabase, deployment, merge or production settings were changed.
 - Initial TASK-001 record creation is in progress; add the final commit checkpoint after all records are saved and verified.
+
+- Follow-up: refreshed the handbook's Cursor next steps and updated TASK-001 with the GitHub commit trail. All nine expected files were re-fetched successfully. Follow-up handbook commit: `f56e0b0899ebc2786709d777b94d9d5aaad7587d`; task-record update commit: `96e6b536fe9f5b68736265eb4245f9052093e8ed`.
