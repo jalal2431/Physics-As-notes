@@ -144,11 +144,11 @@ These checks have **not** been passed and remain release gates:
 - Browser console and network-error review.
 - Performance and responsive-overflow review.
 - Regression checks for the rest of Physics practical work, P1/P2, Maths, Computer Science, authentication and the main StudyHub homepage.
-- A fresh Vercel preview of the current feature-branch head. The latest branch commit has no preview because Vercel previously reported a build-rate-limit failure.
+- Browser acceptance of the current feature-branch preview. A READY preview now exists for the latest branch head (`f8621c73bd6638d3bc90af94dca122371fa2fe07`): https://studyhub-32tohweor-jalal2431.vercel.app. It was created automatically by the Git-linked Vercel integration after source commits; no manual deployment action or production deployment was performed. The preview has not yet undergone browser acceptance.
 
 ## 8. Repository and release boundaries
 
-All implementation work remains on `physics/p4-open-laboratory`. No merge to `main`, pull request or production deployment has been performed. The feature branch remains divergent from `main`; the two missing mainline commits require a reviewed integration because one intentionally removes a file that Phase 4 requires.
+All implementation work remains on `physics/p4-open-laboratory`. No merge to `main`, pull request or production deployment has been performed. Vercel has automatically generated a READY preview for the latest branch commit; this is not the production site. The feature branch remains divergent from `main`; the two missing mainline commits require a reviewed integration because one intentionally removes a file that Phase 4 requires.
 
 **Do not treat this QA report as release approval.** Phase 4 remains in development until the real-browser gates are completed and the user explicitly approves integration and publication.
 
