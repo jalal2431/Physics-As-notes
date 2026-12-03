@@ -1722,6 +1722,61 @@ The flowchart must show the counter and index initialisation, four repetitions, 
 
 </details>
 
+
+## Question 14 — Translate a flowchart into pseudocode [4]
+
+The following flowchart inputs a mark and displays whether it is a pass. Write equivalent pseudocode.
+
+```mermaid
+flowchart TD
+    A([Start]) --> B[/Input Mark/]
+    B --> C{Mark >= 50?}
+    C -->|Yes| D[/Output "Pass"/]
+    C -->|No| E[/Output "Not yet passed"/]
+    D --> F([End])
+    E --> F
+```
+
+<details>
+<summary>Suggested answer and marking guidance</summary>
+
+```text
+INPUT Mark
+IF Mark >= 50 THEN
+    OUTPUT "Pass"
+ELSE
+    OUTPUT "Not yet passed"
+ENDIF
+```
+
+Check that:
+- the input occurs before the decision;
+- the condition is unchanged;
+- the Yes branch produces "Pass";
+- the No branch produces "Not yet passed";
+- both branches reach the end.
+
+</details>
+
+## Question 15 — Correct a flowchart decision [3]
+
+A flowchart processes five marks and counts how many students achieved a pass mark of 50 or above. The flowchart contains these errors:
+
+- The decision is written as `Mark > 50?`.
+- The counter is increased on the No branch.
+
+Identify the two errors and state the correction for each. [3]
+
+<details>
+<summary>Suggested answer and marking guidance</summary>
+
+1. The condition excludes a mark of exactly 50. Change it to `Mark >= 50?` because 50 is included in “50 or above”.
+2. The counter is increased on the wrong branch. Move the increment to the Yes branch, because the counter should increase only when the pass condition is true.
+
+The remaining mark is for clearly linking the corrected branch to the intended result.
+
+</details>
+
 ---
 
 # 12. Chapter 1 quick revision sheet
