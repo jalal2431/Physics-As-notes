@@ -1,0 +1,182 @@
+var PseudocodeLexerTests = (function () {
+  "use strict";
+
+  function tokenSummary(tokens) {
+    return tokens.map(function (token) {
+      return token.type + ":" + (token.value === null ? "null" : String(token.value));
+    });
+  }
+
+  function equalArrays(actual, expected) {
+    return JSON.stringify(actual) === JSON.stringify(expected);
+  }
+
+  function run() {
+    var results = [];
+    function test(name, fn) {
+      try {
+        var result = fn();
+        results.push({ name: name, pass: result === true, detail: result === true ? "" : String(result) });
+      } catch (error) {
+        results.push({ name: name, pass: false, detail: error.message });
+      }
+    }
+
+    function tokens(source, expected) {
+      return equalArrays(tokenSummary(PseudocodeLexer.lex(source)), expected);
+    }
+
+    function throws(source, messagePart, line, column) {
+      try {
+        PseudocodeLexer.lex(source);
+        return "Expected an error but lexing succeeded";
+      } catch (error) {
+        return error.name === "PseudocodeLexError" &&
+          error.message.indexOf(messagePart) !== -1 &&
+          error.line === line && error.column === column;
+      }
+    }
+
+    test("declaration and type keyword", function () {
+      return tokens("DECLARE Total : INTEGER", [
+        "KEYWORD:DECLARE", "IDENTIFIER:Total", "PUNCTUATION::",
+        "KEYWORD:INTEGER", "EOF:null"
+      ]);
+    });
+
+    test("assignment and REAL", function () {
+      return tokens("A ← 3.5", [
+        "IDENTIFIER:A", "OPERATOR:←", "REAL_LITERAL:3.5", "EOF:null"
+      ]);
+    });
+
+    test("DATE literal", function () {
+      return tokens("BirthDate ← 04/12/2026", [
+        "IDENTIFIER:BirthDate", "OPERATOR:←", "DATE_LITERAL:04/12/2026", "EOF:null"
+      ]);
+    });
+
+    test("case-insensitive keywords", function () {
+      return tokens("declare total : integer", [
+        "KEYWORD:DECLARE", "IDENTIFIER:total", "PUNCTUATION::",
+        "KEYWORD:INTEGER", "EOF:null"
+      ]);
+    });
+
+    test("Boolean and word operators", function () {
+      return tokens("IF A >= 3 AND NOT FALSE THEN", [
+        "KEYWORD:IF", "IDENTIFIER:A", "OPERATOR:>=", "INTEGER_LITERAL:3",
+        "OPERATOR:AND", "OPERATOR:NOT", "BOOLEAN_LITERAL:false",
+        "KEYWORD:THEN", "EOF:null"
+      ]);
+    });
+
+    test("array-of-record chained access tokens", function () {
+      return tokens("Students[Index].Score", [
+        "IDENTIFIER:Students", "PUNCTUATION:[", "IDENTIFIER:Index",
+        "PUNCTUATION:]", "PUNCTUATION:.", "IDENTIFIER:Score", "EOF:null"
+      ]);
+    });
+
+    test("comment is ignored and newline retained", function () {
+      return tokens("A ← 1 // note\nOUTPUT A", [
+        "IDENTIFIER:A", "OPERATOR:←", "INTEGER_LITERAL:1", "NEWLINE:\n",
+        "KEYWORD:OUTPUT", "IDENTIFIER:A", "EOF:null"
+      ]);
+    });
+
+    test("CRLF newline", function () {
+      return tokens("A ← 1\r\nB ← 2", [
+        "IDENTIFIER:A", "OPERATOR:←", "INTEGER_LITERAL:1", "NEWLINE:\n",
+        "IDENTIFIER:B", "OPERATOR:←", "INTEGER_LITERAL:2", "EOF:null"
+      ]);
+    });
+
+    test("empty STRING literal", function () {
+      return tokens('OUTPUT ""', [
+        "KEYWORD:OUTPUT", "STRING_LITERAL:", "EOF:null"
+      ]);
+    });
+
+    test("single-character CHAR literal", function () {
+      return tokens("A ← 'Z'", [
+        "IDENTIFIER:A", "OPERATOR:←", "CHAR_LITERAL:Z", "EOF:null"
+      ]);
+    });
+
+    test("DIV MOD AND OR NOT tokens", function () {
+      return tokens("A DIV B MOD C AND D OR NOT E", [
+        "IDENTIFIER:A", "OPERATOR:DIV", "IDENTIFIER:B", "OPERATOR:MOD",
+        "IDENTIFIER:C", "OPERATOR:AND", "IDENTIFIER:D", "OPERATOR:OR",
+        "OPERATOR:NOT", "IDENTIFIER:E", "EOF:null"
+      ]);
+    });
+
+    test("two-character relational operators", function () {
+      return tokens("A <> B <= C >= D", [
+        "IDENTIFIER:A", "OPERATOR:<>", "IDENTIFIER:B", "OPERATOR:<=",
+        "IDENTIFIER:C", "OPERATOR:>=", "IDENTIFIER:D", "EOF:null"
+      ]);
+    });
+
+    test("identifier with underscore and digits", function () {
+      return tokens("Student_Record2 ← 1", [
+        "IDENTIFIER:Student_Record2", "OPERATOR:←", "INTEGER_LITERAL:1", "EOF:null"
+      ]);
+    });
+
+    test("valid leap DATE", function () {
+      return tokens("D ← 29/02/2024", [
+        "IDENTIFIER:D", "OPERATOR:←", "DATE_LITERAL:29/02/2024", "EOF:null"
+      ]);
+    });
+
+    test("negative REAL is unary minus plus REAL token", function () {
+      return tokens("Rate ← -3.2", [
+        "IDENTIFIER:Rate", "OPERATOR:←", "OPERATOR:-",
+        "REAL_LITERAL:3.2", "EOF:null"
+      ]);
+    });
+
+    test("multi-character CHAR rejected", function () {
+      return throws("'AB'", "exactly one character", 1, 1);
+    });
+
+    test("empty CHAR rejected", function () {
+      return throws("''", "exactly one character", 1, 1);
+    });
+
+    test("unterminated STRING rejected", function () {
+      return throws('"hello', "Unterminated STRING", 1, 1);
+    });
+
+    test("REAL without fractional digit rejected", function () {
+      return throws("3.", "digit after the decimal point", 1, 1);
+    });
+
+    test("invalid calendar DATE rejected", function () {
+      return throws("31/02/2026", "Invalid calendar DATE", 1, 1);
+    });
+
+    test("invalid leap DATE rejected", function () {
+      return throws("29/02/2023", "Invalid calendar DATE", 1, 1);
+    });
+
+    test("unexpected character reports its source position", function () {
+      return throws("A @ B", "Unexpected character", 1, 3);
+    });
+
+    test("second-line source position", function () {
+      return throws("A ← 1\n    @", "Unexpected character", 2, 5);
+    });
+
+    return {
+      total: results.length,
+      passed: results.filter(function (result) { return result.pass; }).length,
+      failed: results.filter(function (result) { return !result.pass; }),
+      results: results
+    };
+  }
+
+  return { run: run };
+}());
