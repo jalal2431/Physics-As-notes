@@ -5,7 +5,7 @@
 **Status:** Test specification only. No parser or AST implementation exists.  
 **Related documents:** `pseudocode-workshop-grammar.md`, `pseudocode-workshop-grammar-coverage.md`, `pseudocode-workshop-test-vectors.md`
 
-This document turns the highest-risk grammar gaps into concrete parser-level tests. These are required tests, not executed results. The existing 29/29 result applies only to the lexer.
+This document turns the highest-risk grammar gaps into concrete parser-level tests. These are required tests, not executed results. The existing 37/37 result applies only to the lexer.
 
 ## 1. Parser test contract
 
