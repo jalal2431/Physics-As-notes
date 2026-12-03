@@ -2259,6 +2259,8 @@ Resume StudyHub Paper 2 at Section 65: the global Sections 9–12 research gate 
 
 ### Work completed
 - Created a comprehensive first teaching draft for Section 12: life cycle purpose and stages, Waterfall/Iterative/RAD, structure charts and parameters, state-transition diagrams, errors/debugging, testing methods, test strategy/plan, test data, maintenance and program amendments.
+- Editorially expanded fault prevention/exposure, error correction, the rationale for test strategy/plans, structure-chart parameter flow and full modular pseudocode practice.
+- Added a RAD feedback-cycle diagram and ensured all 31 practice questions are numbered sequentially.
 - Used the saved mark-scheme and examiner-report research, including the curved-arrow repetition notation and advice to isolate validation rules in test data.
 - Included worked diagrams, tables, 31 original practice questions, expandable suggested answers and a full syllabus checklist.
 - Added practice for constructing a structure chart and state-transition diagram, deriving full modular pseudocode, test-plan contents, and fault prevention/exposure.
@@ -2279,14 +2281,20 @@ Resume StudyHub Paper 2 at Section 65: the global Sections 9–12 research gate 
 - No Vercel preview or production deployment.
 - Main CS/Paper 1 dashboard remains untouched. Paper 2 remains isolated under `cs/paper2/`.
 
-### Next work — global four-chapter audit
-1. Final editorial proofread of Section 12.
-2. Cross-audit Sections 9–12 against the current syllabus and saved paper/mark-scheme evidence.
-3. Check for scope gaps, contradictions, inconsistent pseudocode conventions and duplicated/missing explanations.
-4. Run a notes-only answerability review across representative Paper 2 question families.
-5. Only after the four chapters pass, plan and build the Cambridge AS pseudocode workshop.
+### Section 11 editorial pass
+- Split grouped variable declarations into individual declarations matching the official Cambridge guide's declaration form.
+- Added explicit input initialisation to standalone WHILE and selection examples so students are not shown uninitialised values.
+- Re-synchronised the Section 11 Markdown and HTML.
+- Latest Section 11 Markdown blob: `ebd90fc07948dfb48c8b856936afd0f1a0f01d52`.
+- Latest Section 11 HTML blob: `6f87a35d65effd7645d47a3899a3f6612dd5472c`.
 
-**Resume phrase:** Resume StudyHub Paper 2 from Section 72: final-proofread Section 12, then run the global four-chapter syllabus, syntax and notes-only answerability audit before designing the pseudocode workshop.
+### Next work — global four-chapter audit
+1. Cross-audit Sections 9–12 against the current 2027–2029 syllabus and saved paper/mark-scheme evidence.
+2. Check scope boundaries, contradictions, duplicated/missing explanations and consistent Cambridge pseudocode syntax.
+3. Run a final notes-only answerability review across representative Paper 2 question families.
+4. Only after the four chapters pass, plan the Cambridge AS pseudocode workshop.
+
+**Resume phrase:** Resume StudyHub Paper 2 from Section 72: run the global four-chapter syllabus, syntax and notes-only answerability audit before designing the pseudocode workshop.
 
 
 ## 73. Global four-chapter Paper 2 notes audit — 4 December 2026
