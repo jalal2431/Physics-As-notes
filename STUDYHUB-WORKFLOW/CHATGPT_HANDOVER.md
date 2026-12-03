@@ -745,3 +745,33 @@ Cambridge International 9618, 2027–2029, AS Processor Fundamentals:
 - Real-browser visual, mobile, keyboard and screen-reader acceptance is still pending. A fresh Vercel preview attempt previously returned HTTP 402 because the Free daily deployment/API quota was exhausted. Do not retry or bypass this limit; no billing changes.
 - No merge or deployment occurred. Production `main` remains at `8c084c09bd8a2d575c805c0f8bfde58489512356`.
 - **Phase 2 source work and available regression checks are complete.** Next, wait until a preview can be created within the existing free quota and perform browser QA. Present the branch/checkpoint for user review; do not merge or deploy without explicit approval.
+
+
+## 22. Preview deployment created and build verified
+
+**Status date:** 3 December 2026  
+**Task branch:** `cs/notes-quality-upgrade`  
+**Task commit deployed:** `37001ec3d49aab1dc31394778f22fa19f97215ba` (`Complete chapter cheat-sheet coverage`)  
+**Vercel project:** `studyhub` (`prj_dq7DJErSvHCypTnWid7Rj7Wut98S`)  
+**Preview deployment:** `dpl_AvUsnWsuwxYVXJ1c3b3R6H29tQe2`  
+**Preview URL:** https://studyhub-cwmhire3e-jalal2431.vercel.app  
+**Stable branch alias:** https://studyhub-git-cs-notes-quality-upgrade-jalal2431.vercel.app  
+**Preview status:** READY
+
+### Deployment verification
+
+- Vercel deployment metadata confirms target branch `cs/notes-quality-upgrade`, commit `37001ec`, and preview target.
+- Build events confirm Vercel cloned the expected GitHub branch/commit, ran `vercel build`, reported `Build Completed in /vercel/output`, and ended with `Deployment completed`.
+- Recent preview runtime log query for warnings/errors (30-minute window) returned no matching records.
+- A 1-hour runtime-log query exceeded Hobby's retention window and was rejected; corrected to 30 minutes. Do not interpret the failed query as an absence of logs.
+- Production deployment was separately inspected and remains READY on `main` commit `8c084c09bd8a2d575c805c0f8bfde58489512356`, alias `studyhub001.vercel.app`.
+- No merge, promotion, production deployment, billing change or quota bypass occurred.
+- The task branch remains 49 commits ahead and 0 behind `main`, with the same 11 changed paths, all within `cs/`.
+
+### Browser QA status
+
+- The public web retrieval tool could not access the preview URL, so it did not provide a rendered-page/browser inspection.
+- No browser automation or computer-use tool is available in this workflow without creating a Vercel Sandbox desktop; that would be a metered resource and was not created because the user's standing preference is to avoid metered usage/billing.
+- Therefore real-browser visual QA, mobile layout, keyboard navigation, screen-reader checks and hands-on interactive acceptance remain **pending**. A READY build and empty recent runtime warning/error query do not prove those checks passed.
+- Next action: have the user open the preview URL in their existing browser and report whether it loads. Then guide a short, low-screenshot acceptance pass: navigate to CS; open the four chapter pages; test formula/definition chapter filters and search; open each cheat sheet; test one key interactive tool in each chapter; check the layout at desktop and a narrow/mobile viewport; check tab/keyboard focus. Record actual observations and any defects in this handover before fixing.
+- Do not merge or promote until the user has reviewed the preview and explicitly approves release.
