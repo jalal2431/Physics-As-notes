@@ -1835,12 +1835,12 @@ Workshop specification and grammar drafts are now saved on the separate `cs/pseu
 ## 35. Pseudocode workshop design phase started — 4 December 2026
 
 **Separate branch:** `cs/pseudocode-workshop` (created from `cs/paper2-notes`)  
-**Branch comparison:** 24 commits ahead / 1 behind `cs/paper2-notes`; three workshop design documents are added. All four Section 9–12 Markdown note blobs match exactly between the branches. The one-behind difference is in the research document, not chapter notes; no merge/rebase was performed.
+**Branch comparison:** 27 commits ahead / 2 behind `cs/paper2-notes`; three workshop design documents are added. All four Section 9–12 Markdown note blobs match exactly between the branches. The one-behind difference is in the research document, not chapter notes; no merge/rebase was performed.
 
 ### Design documents
-- `cs/paper2/pseudocode-workshop-spec.md` — product goals, AS syllabus boundary, interface, execution architecture, bounded runtime, privacy, snippet library, deterministic learning feedback, phases and acceptance matrix. Latest blob: `94a15f9512c8eb92c0dce733f7dd4a6c5f5a63ee`.
+- `cs/paper2/pseudocode-workshop-spec.md` — product goals, AS syllabus boundary, interface, execution architecture, bounded runtime, privacy, snippet library, deterministic learning feedback, phases and acceptance matrix. Latest blob: `1bca4f3475eb82e99d2ff699504062e32f7738ba`.
 - `cs/paper2/pseudocode-workshop-grammar.md` — lexer rules, EBNF-style syntax, procedure/function semantics, statements, expressions, built-ins, types, files, errors and guide crosswalk. Latest blob: `d40391ea2f52cbbb546177b78cc57aa9d50e3c9c`.
-- `cs/paper2/pseudocode-workshop-test-vectors.md` — 29 original regression/acceptance vectors for arithmetic, strings, control flow, BYVAL/BYREF, procedures/functions, arrays/records, sorting/searching, text files, DATE, diagnostics, debugger and safety. Latest blob: `d8a55be3e59991484e81d5bd0b72caa1b732172c`.
+- `cs/paper2/pseudocode-workshop-test-vectors.md` — 31 original regression/acceptance vectors for arithmetic, strings, control flow, BYVAL/BYREF, procedures/functions, arrays/records, sorting/searching, text files, DATE, diagnostics, debugger and safety. Latest blob: `33fd1dc47bea3d09e703c90cea5451e790bb44c6`.
 
 ### User requirements carried into the design
 - Browser-based execution and visible output.
@@ -1860,14 +1860,14 @@ Workshop specification and grammar drafts are now saved on the separate `cs/pseu
 - Pseudocode Pro is a public feature reference only; no proprietary code/assets or access-control bypass.
 
 ### Current status
-- Product specification, formal grammar and 29 concrete test vectors exist; no lexer, parser, interpreter, editor or worker implementation has been created.
-- The branch is separate from the notes branch and production.
+- Product specification, formal grammar and 31 concrete test vectors exist; no lexer, parser, interpreter, editor or worker implementation has been created.
+- The branch is separate from the notes branch and production. All four Section 9–12 Markdown note blobs match the latest notes branch; the two-behind delta is research metadata, not chapter content. No merge/rebase was performed.
 - No Paper 1, main, Supabase or deployment changes.
 
 ### Next work
 1. Review grammar against the official guide and representative Section 10/11/12 examples.
-2. Resolve remaining semantic decisions: negative DIV/MOD, NOT/operator precedence, DATE input, output formatting and statement-step granularity.
-3. Refine the grammar and acceptance suite.
+2. Continue the syntax audit against the official guide and chapter examples, including array-of-record field access and wrapped declarations.
+3. Test the documented runtime conventions: negative DIV/MOD, NOT/AND/OR precedence, DATE/CHAR input, OUTPUT formatting, and statement-step granularity.
 4. Only then begin the lexer/parser, with tests before UI work.
 
 **Resume phrase:** Resume StudyHub from Section 74 on `cs/pseudocode-workshop`: validate the grammar and runtime semantics against Cambridge 9618 2027–2029 before writing any interpreter code.
