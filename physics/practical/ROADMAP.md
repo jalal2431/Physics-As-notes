@@ -202,7 +202,7 @@ Add a student lab notebook and consider separate Supabase tables only after sche
 - [x] Reconcile Open Lab README, apparatus descriptions, QA report and this roadmap with current implementation.
 
 **Build 04 — remaining release QA (not complete):**
-- [ ] Inspect the current branch tip in a fresh Vercel preview; the currently discoverable preview is stale and points to commit `f886ced`, not the latest branch tip.
+- [x] Confirm that Vercel generated a READY preview for the latest feature-branch head (`f8621c73bd6638d3bc90af94dca122371fa2fe07`); browser acceptance of that preview remains pending.
 - [ ] Real-browser desktop smoke tests for all seven investigations.
 - [ ] Real mobile touch, drag, viewport, graph scrolling and apparatus layout tests.
 - [ ] Keyboard-only and screen-reader review, including focus order and status announcements.
@@ -241,7 +241,7 @@ Add a student lab notebook and consider separate Supabase tables only after sche
 - Results tables and CSV include branch-current sum, horizontal and vertical force residuals, ideal balance position and the moments load-position field where relevant. Local-save failure is visible and JSON export remains available.
 - Latest automated result: 7/7 module syntax checks and 92/92 module self-checks pass (48 models, 11 connections, 19 topology, 7 geometry, 7 placement). Refreshed fake-DOM integration passes for all seven investigations, including setup unlock, two readings per investigation, table/CSV column alignment, graphs, CSV/JSON payload shape, persistence, corrupted-session recovery, legacy force-residual migration and open-switch measurement lockout. Additional interaction tests cover drag, keyboard, rotation, duplicate/invalid ports, extra apparatus and clearing.
 - Full details and limitations: `physics/practical/open-lab/QA_REPORT.md`.
-- Still not passed: real desktop/mobile browser QA, native downloaded-file verification, screen-reader/keyboard review, browser console/network/performance checks, full subject regression and a fresh Vercel preview. No merge, PR or deployment.
+- Still not passed: real desktop/mobile browser QA, native downloaded-file verification, screen-reader/keyboard review, browser console/network/performance checks, full subject regression and a browser acceptance of the READY Vercel preview. No merge, PR or production deployment.
 
 **Build 04 — saved switch-state recovery follow-up (2026-12-03):** session loading now treats only the literal boolean `true` as a closed switch for the series, filament-lamp and parallel investigations. Malformed truthy strings such as `"false"` no longer restore a circuit as closed. Explicit false values remain open, and legacy sessions with the fields absent retain the fresh-session default. An isolated V8/fake-DOM regression check passed; browser storage QA remains outstanding.
 
