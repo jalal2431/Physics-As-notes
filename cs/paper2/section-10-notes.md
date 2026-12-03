@@ -364,6 +364,43 @@ FOR Index ← 1 TO 100
 NEXT Index
 ```
 
+### Two-dimensional arrays of records
+
+The two array dimensions can also be used when each position must store a record. This combines the 2D array structure with the fields of a record.
+
+Example: a school stores a record for each student's result in each subject.
+
+```text
+TYPE ResultRecord
+    DECLARE Mark : INTEGER
+    DECLARE Grade : CHAR
+    DECLARE IsAbsent : BOOLEAN
+ENDTYPE
+
+DECLARE Results : ARRAY[1:6,1:3] OF ResultRecord
+```
+
+The first index selects the student, the second selects the subject, and dot notation selects the field.
+
+```text
+Results[2,3].Mark ← 78
+Results[2,3].Grade ← 'A'
+Results[2,3].IsAbsent ← FALSE
+```
+
+A nested loop can process every record and its fields:
+
+```text
+FOR Student ← 1 TO 6
+    FOR Subject ← 1 TO 3
+        OUTPUT Results[Student, Subject].Mark
+        OUTPUT Results[Student, Subject].Grade
+    NEXT Subject
+NEXT Student
+```
+
+This is still a 2D array: it has two indices. Each element happens to be a record containing several fields.
+
 ### Reading an array of records carefully
 
 - The array index selects which record.
@@ -724,8 +761,6 @@ The two largest values are now in their final positions.
 1. Compare 3 and 2. Swap: `[2, 3, 5, 7]`
 
 The array is sorted.
-
-<text></text>
 
 ## 4.4 Bubble sort pseudocode
 
@@ -1389,6 +1424,14 @@ Conceptually:
 **Peek**
 - Read Stack[Top] without changing Top.
 
+### Adding, editing and deleting stack data
+
+- **Add:** push a new item onto the top of the stack.
+- **Delete:** pop the top item from the stack.
+- **Edit:** change the value stored in the required item without changing the stack's order. The top item is directly accessible through the normal stack interface. If a lower item must be edited, items above it may need to be temporarily removed and then restored in the same order.
+
+The defining LIFO order must be preserved. Do not describe a stack as if every item can be removed from any position without affecting the items above it.
+
 ### Overflow and underflow
 
 - **Overflow:** trying to push an item when the array-based stack is full.
@@ -1447,6 +1490,14 @@ Examples:
 - packets waiting to be transmitted.
 
 If the order of arrival must be preserved, a queue is usually appropriate.
+
+### Adding, editing and deleting queue data
+
+- **Add:** enqueue a new item at the rear.
+- **Delete:** dequeue the item at the front.
+- **Edit:** update the data in the required queue item while preserving the relative order of all items. If the queue is being treated strictly through its front/rear operations, items before the target may need to be processed and reinserted in the same order.
+
+The defining FIFO order must be preserved: editing an item does not make it jump to the front or rear.
 
 ## 9.4 Implementing a queue using an array
 
@@ -2040,6 +2091,7 @@ DECLARE Data : ARRAY[1:10] OF INTEGER
 DECLARE Target, Index : INTEGER
 DECLARE Found : BOOLEAN
 
+INPUT Target
 Found ← FALSE
 Index ← 1
 
@@ -2204,7 +2256,7 @@ Describe the purpose of Front and Rear in an array-based queue.
 <summary>Suggested answer and marking guidance</summary>
 
 - Front identifies the position of the next item to be removed.
-- Rear identifies the position of the most recently added item / next insertion position, depending on the implementation convention.
+- Rear identifies the position of the most recently added item in the convention used in these notes. An enqueue moves Rear to the next available position before storing the new item.
 - Enqueue adds at the rear; dequeue removes from the front.
 
 </details>
