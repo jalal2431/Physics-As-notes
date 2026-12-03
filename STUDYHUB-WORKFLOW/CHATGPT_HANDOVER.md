@@ -925,3 +925,44 @@ Executed the actual hub quiz functions (`startQuiz`, `answerQuestion`, `finishQu
 No source files were changed in this test pass. Latest task-branch source commit remains `88ec5c20695fa35f9df17353e759bdf1ca7e003e`; branch comparison is 51 ahead / 0 behind `main`. The combined GitHub check still reports the Vercel build-rate-limit/upgrade failure; no preview containing the latest source commit has been verified. Production main remains `8c084c09bd8a2d575c805c0f8bfde58489512356`.
 
 No Maths/Physics, database, auth, billing, production or access-control changes were made. No merge, promotion, metered browser resource or rate-limit bypass was attempted.
+
+## 30. Interactive visual-learning upgrade — first pass — 4 December 2026
+
+The user approved a sequential visual-learning upgrade across all four CS chapters, with a preference for controllable, variable-driven simulations that show inputs, internal processing and outputs. Work remains confined to cs/notes-quality-upgrade; no Maths or Physics files were changed.
+
+**Chapter 1 — Information Representation**
+- Expanded the digital-sound sampling visualiser so the analogue waveform, sample positions and quantised sample levels are shown together.
+- The visualiser now uses the selected sampling resolution to display the number of possible amplitude levels (2, 4, 8, 16 or 24 bits), while the file-size calculation continues to use the entered sampling rate, duration, channel count and bit depth.
+- Updated the wording to distinguish the illustrative number of plotted samples from the actual sampling rate used in the size calculation.
+- Tested the actual extracted draw function: 2-bit mode displayed four possible levels; 24-bit mode displayed 16,777,216 possible levels; both retained the selected ten sample markers.
+
+**Chapter 2 — Communication**
+- Improved the topology journey SVG so the selected Host A → destination route is highlighted with a yellow dashed path over the selected topology, in addition to the existing step marker and step-by-step explanation.
+- Executed the actual topology-rendering function in an isolated harness for star, bus, mesh and hybrid topologies with Host D as the destination. All four rendered a route polyline and the correct destination label. Hybrid route retained its five-step cross-segment journey.
+
+**Chapter 3 — Hardware**
+- Replaced the fixed-rate buffer demonstration with a variable-controlled producer–buffer–consumer simulation.
+- Students can choose producer blocks per time step, consumer blocks per time step and buffer capacity. The visual updates accepted blocks, processed blocks, rejected/blocked blocks, occupancy and the producer → buffer → consumer diagram.
+- The model explicitly documents its time-step assumption and the fact that buffering does not make either device faster.
+- Actual extracted simulation code was exercised:
+  - Producer faster than consumer fills the queue and eventually blocks new data.
+  - Consumer faster than producer leaves the queue empty rather than inventing data.
+  - Reducing capacity below current occupancy is rejected and the existing capacity retained until the queue is reset.
+  - Occupancy and counters remained consistent in tested scenarios.
+
+**Chapter 4 — Processor Fundamentals**
+- Added an interactive CPU–memory bus transfer diagram.
+- Students can choose memory read or memory write and step through the address, data and control bus transfers. A moving marker indicates the active bus and transfer direction.
+- Actual extracted simulator code was exercised through all four steps of both read and write operations; both completed with the correct final MDR/read or memory-store explanation.
+
+**Regression checks**
+- All four chapter JavaScript files passed parser compilation.
+- Static ID audit: CS hub 56 IDs, Information Representation 66, Communication 67, Hardware 71, Processor Fundamentals 86; no duplicate IDs.
+- Static JavaScript-to-HTML ID-reference audit found no unresolved static references in the four chapter scripts.
+- Confirmed the new sound quantisation, topology route overlay, hardware buffer diagram and processor bus diagram are present in the latest source.
+- The branch comparison against main reports 60 commits ahead / 0 behind. Main remains 8c084c09bd8a2d575c805c0f8bfde58489512356. The compare response lists changes only in the cs/ directory.
+- Latest source commit at checkpoint: 2fbf9e20b58203d384369fa712d929147d32cf4f.
+- GitHub's Vercel check remains failed with the build-rate-limit/upgrade notice. No new preview containing this latest source has been verified. Do not claim these changes are deployed.
+- Browser-only visual/responsive/keyboard/screen-reader acceptance remains unverified. No metered desktop, rate-limit bypass, billing change, merge, production deployment or promotion was attempted.
+
+**Next work:** Continue the four-chapter visual pass. Add or improve meaningful annotated diagrams where the current notes remain text-heavy; enhance interactive controls only when they teach a distinct syllabus concept; then audit each topic against the official Cambridge 9618 syllabus and relevant past-paper question styles. Check that students can answer representative questions from the notes, identify gaps, and improve notes with worked examples and diagrams. Preserve all existing working content and keep the scope restricted to the CS task branch.
