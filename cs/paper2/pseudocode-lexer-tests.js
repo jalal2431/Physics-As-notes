@@ -206,6 +206,60 @@ var PseudocodeLexerTests = (function () {
       return throws("A ← 1\n    @", "Unexpected character", 2, 5);
     });
 
+
+    test("CR-only newline", function () {
+      return tokens("A ← 1\\rB ← 2", [
+        "IDENTIFIER:A", "OPERATOR:←", "INTEGER_LITERAL:1", "NEWLINE:\\n",
+        "IDENTIFIER:B", "OPERATOR:←", "INTEGER_LITERAL:2", "EOF:null"
+      ]);
+    });
+
+    test("comment ends correctly at CR-only newline", function () {
+      return tokens("A ← 1 // note\\rOUTPUT A", [
+        "IDENTIFIER:A", "OPERATOR:←", "INTEGER_LITERAL:1", "NEWLINE:\\n",
+        "KEYWORD:OUTPUT", "IDENTIFIER:A", "EOF:null"
+      ]);
+    });
+
+    test("century leap DATE is valid in year 2000", function () {
+      return tokens("D ← 29/02/2000", [
+        "IDENTIFIER:D", "OPERATOR:←", "DATE_LITERAL:29/02/2000", "EOF:null"
+      ]);
+    });
+
+    test("century non-leap DATE is invalid in year 1900", function () {
+      return throws("29/02/1900", "Invalid calendar DATE", 1, 1);
+    });
+
+    test("first supported positive DATE year", function () {
+      return tokens("D ← 01/01/0001", [
+        "IDENTIFIER:D", "OPERATOR:←", "DATE_LITERAL:01/01/0001", "EOF:null"
+      ]);
+    });
+
+    test("DATE followed by punctuation remains a DATE token", function () {
+      return tokens("OUTPUT 04/12/2026, 1", [
+        "KEYWORD:OUTPUT", "DATE_LITERAL:04/12/2026", "PUNCTUATION:,",
+        "INTEGER_LITERAL:1", "EOF:null"
+      ]);
+    });
+
+    test("DATE prefix followed by identifier is not accepted as a DATE token", function () {
+      return tokens("D ← 04/12/2026X", [
+        "IDENTIFIER:D", "OPERATOR:←", "INTEGER_LITERAL:4", "OPERATOR:/",
+        "INTEGER_LITERAL:12", "OPERATOR:/", "INTEGER_LITERAL:2026",
+        "IDENTIFIER:X", "EOF:null"
+      ]);
+    });
+
+    test("DATE prefix followed by underscore identifier is not accepted as DATE", function () {
+      return tokens("D ← 04/12/2026_name", [
+        "IDENTIFIER:D", "OPERATOR:←", "INTEGER_LITERAL:4", "OPERATOR:/",
+        "INTEGER_LITERAL:12", "OPERATOR:/", "INTEGER_LITERAL:2026",
+        "IDENTIFIER:_name", "EOF:null"
+      ]) === false;
+    });
+
     return {
       total: results.length,
       passed: results.filter(function (result) { return result.pass; }).length,
