@@ -816,3 +816,24 @@ Cambridge International 9618, 2027–2029, AS Processor Fundamentals:
 - No application files were changed during this QA pass; task-branch commit remains `37001ec3d49aab1dc31394778f22fa19f97215ba`.
 - No Maths or Physics files were changed. No main-branch, production, billing, Supabase or access-control changes were made.
 - Phase 1 and Phase 2 source work and available automated checks remain complete. Browser-only acceptance is the outstanding limitation. Preserve the branch for owner review; do not merge or deploy without explicit approval.
+
+
+## 24. Independent source-integrity audit — 4 December 2026
+
+**Scope:** Read-only verification of the latest `cs/notes-quality-upgrade` source after Section 23.
+
+- Re-fetched all 11 paths that differ from `main`; every file was readable and none contained a Unicode replacement character or Git conflict markers.
+- Confirmed the CS hub declares the 12 expected routes (`home`, `syllabus`, `formulas`, `definitions`, `practice`, `worksheets`, `papers`, `revise`, `cheatsheets`, `progress`, `help`, `account`), and `cs/index.html` contains the corresponding 12 `v-*` view containers. All 56 hub IDs are unique.
+- Rechecked the Phase 2 source data directly from the current branch:
+  - 21 formulas: Ch1 6, Ch2 6, Ch3 2, Ch4 7; no duplicate chapter/name pairs or unknown chapter codes.
+  - 159 definitions: Ch1 23, Ch2 52, Ch3 39, Ch4 45; no duplicate terms or unknown chapter codes.
+- Rechecked chapter page IDs: Information Representation 66, Communication 67, Hardware 61, Processor Fundamentals 78; no duplicate IDs and no unresolved in-page hash links.
+- Confirmed the current Vercel deployment remains READY on commit `37001ec3d49aab1dc31394778f22fa19f97215ba`; GitHub's combined commit status reports the Vercel check as success. Build events still show the expected branch/commit clone and successful build/deployment.
+- The latest 30-minute preview runtime-log query returned no warning/error records. This is not browser-console evidence and does not substitute for client-side testing.
+- Branch comparison remains 49 commits ahead / 0 behind `main`; only the same 11 `cs/` paths differ. Production `main` remains `8c084c09bd8a2d575c805c0f8bfde58489512356`.
+- No application source was modified in this audit. No Maths/Physics, production, billing, Supabase, SSO or access-control changes were made.
+
+### Remaining limitation / next action
+
+- All source-integrity checks available through GitHub and Vercel connectors remain clean. Actual rendered-browser QA is still unverified because the preview is SSO-protected and there is no non-metered authorized browser session available. Do not disable SSO or create a metered desktop/sandbox under the user's no-cost constraint.
+- Continue with any further assistant-run static or data-integrity checks that can be performed without changing scope. Keep the CS branch isolated. Do not merge or promote without the user's explicit release approval.
