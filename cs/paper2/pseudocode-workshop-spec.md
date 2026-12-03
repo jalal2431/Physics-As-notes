@@ -143,8 +143,8 @@ Mobile layout:
 
 ### 4.2 Editor
 
-- Use a lightweight editor approach that does not require a large framework or a slow external code editor dependency.
-- Preserve a real, keyboard-accessible text input as the editing surface.
+- Use a lightweight editor built around a real HTML textarea, a synchronized syntax-highlighted mirror and a line-number gutter. Do not add a large framework or slow external editor dependency in the first release.
+- Preserve the textarea as the actual keyboard-accessible editing surface; the highlight mirror is presentational only.
 - Provide line numbers, syntax highlighting, matching block hints and clear error underlining/markers.
 - Keep indentation and tabs predictable.
 - Provide basic undo/redo and select-all/copy/paste behaviour through normal browser editing.
@@ -251,17 +251,19 @@ The interpreter must follow Cambridge behaviour, including the following determi
 
 The interpreter must never be able to freeze the StudyHub page indefinitely or access the host environment.
 
-Proposed initial limits (final values to be chosen through performance tests):
-- maximum executed statement steps per run;
-- maximum loop/recursion depth;
-- maximum array cell count and record count;
-- maximum output lines/characters;
-- maximum virtual-file size;
-- maximum trace rows.
+Proposed conservative initial limits (tune only after measured performance tests):
+- 100,000 executed statement/control steps per run;
+- maximum call depth of 64;
+- maximum 100,000 total array cells per run;
+- maximum 10,000 output lines or 1 MB of output, whichever comes first;
+- maximum 10,000 trace rows;
+- maximum 1 MB per virtual text file and a small fixed number of open handles.
+
+The interpreter must stop before exceeding a limit and return a clear diagnostic. Limits are runtime safeguards, not pseudocode syntax.
 
 When a limit is reached, stop cleanly and explain which limit was reached. The student can reset and correct the algorithm.
 
-Use a Web Worker for execution if it proves reliable on the target browsers; otherwise use cooperative, time-sliced execution with strict step budgets. The editor and controls must remain responsive while a program runs.
+Use a same-origin Web Worker as the primary execution environment. Process RUN requests in bounded chunks and return state snapshots; STEP executes exactly one interpreter step. If Workers are unavailable, use cooperative time-sliced execution with the same strict step budgets. The editor and controls must remain responsive while a program runs.
 
 No access to:
 - network requests;
@@ -337,7 +339,7 @@ Each built-in task can include:
 - a run/trace path;
 - explanation of common mistakes.
 
-The checker should compare observable behaviour and required structural properties where appropriate. It must not mark a program correct merely because it produces one expected output for one test case.
+The checker should compare observable behaviour and required structural properties where appropriate. It must not mark a program correct merely because it produces one expected output for one test case. Each report should show each test case, expected output, actual output, pass/fail and a concise reason; structural checks should name the missing requirement rather than pretending to award official Cambridge marks.
 
 Use multiple test cases, including normal, abnormal and boundary values where relevant. For algorithms, include empty/single-element cases only when those cases are valid under the declared array bounds and task assumptions.
 
@@ -460,13 +462,13 @@ Concrete original source/input/output/error vectors are listed in `pseudocode-wo
 - Code remains readable without horizontal page overflow.
 - Output, errors and trace tables remain usable on mobile.
 
-## 12. Open design decisions to resolve before implementation
+## 12. Decisions to validate before implementation
 
-1. Whether the first editor uses a lightweight textarea/highlight overlay or a small maintained editor library; prefer the lowest-lag accessible option.
-2. Exact run/trace/recursion/array/file limits after performance tests.
-3. Whether the Web Worker approach works consistently in local development and Vercel static hosting; retain a bounded fallback if needed.
-4. How to display a test report when a task has multiple expected outputs or structural marking points.
-5. Whether a small built-in task set should be included in the first release or introduced after the interpreter is stable.
+1. Confirm textarea/highlight-mirror alignment, keyboard access and screen-reader behaviour in desktop and mobile browsers.
+2. Measure the proposed execution limits and adjust only from test evidence.
+3. Verify the same-origin Worker and time-sliced fallback in local development and Vercel static hosting.
+4. Validate the test-report layout for multiple test cases and structural marking points.
+5. Select the initial task set: input/validation, totals/averages, max/min, linear search, bubble sort ascending/descending, 2D arrays, records, text files, procedures/functions with BYVAL/BYREF, and debugging.
 
 No open decision permits use of `eval`, cloud execution, paid services or changes to the production database.
 
