@@ -837,3 +837,24 @@ Cambridge International 9618, 2027–2029, AS Processor Fundamentals:
 
 - All source-integrity checks available through GitHub and Vercel connectors remain clean. Actual rendered-browser QA is still unverified because the preview is SSO-protected and there is no non-metered authorized browser session available. Do not disable SSO or create a metered desktop/sandbox under the user's no-cost constraint.
 - Continue with any further assistant-run static or data-integrity checks that can be performed without changing scope. Keep the CS branch isolated. Do not merge or promote without the user's explicit release approval.
+
+
+## 25. Communication progress-map listener fix — 4 December 2026
+
+**Finding:** During a further review of the chapter scripts, Communication's `buildMap()` attached a new `change` listener each time it rebuilt the syllabus progress map. Unlike the Hardware and Processor implementations, it did not guard against duplicate registration. Repeated status changes could therefore accumulate listeners and repeat writes/renders.
+
+**Change made:**
+- Updated only `cs/communication.js` on `cs/notes-quality-upgrade`.
+- Added a `box.dataset.bound` guard so the map's change listener is attached once, matching the existing Hardware and Processor pattern.
+- No other application file was changed.
+
+**Verification:**
+- Compiled all five CS JavaScript files with the JavaScript parser: `app.js`, `chapter.js`, `communication.js`, `hardware.js`, `processor-fundamentals.js` — all passed.
+- Executed the actual extracted Communication `buildMap()` function in an isolated mock-DOM harness. Two consecutive map builds registered exactly one listener. Two separate objective status changes each caused exactly one storage write and one progress refresh; listener count remained one.
+- Vercel automatically created a new preview deployment for commit `fd807648f400cabb351a51b859cb51a4a90341bf`; deployment `dpl_FD4egvCBEKCUURLX1cfFfKX359TR` is READY. Build events confirm the expected branch and commit were cloned and deployment completed. GitHub's Vercel commit status is success.
+- The latest 30-minute preview runtime warning/error query returned no records; this does not test browser-side errors.
+- Task branch now compares as 50 commits ahead / 0 behind `main`; the same 11 changed paths remain, all under `cs/`. Production `main` is unchanged at `8c084c09bd8a2d575c805c0f8bfde58489512356`.
+
+**Updated preview URL:** https://studyhub-gs7wtpzhv-jalal2431.vercel.app
+
+**Scope:** No Maths/Physics changes, merge, production deployment, billing change, SSO/access-control change or metered resource use.
