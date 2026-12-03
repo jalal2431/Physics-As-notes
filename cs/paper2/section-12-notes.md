@@ -1706,18 +1706,6 @@ Suggest a suitable module hierarchy using a structure chart-style tree.
 <summary>Suggested answer and marking guidance</summary>
 
 ```text
-                    Main
-              /      |       \
-        ReadOrder  ValidateOrder  CalculateFinalCost
-                                      |
-                                  ApplyDiscount
-              \
-               DisplayResult
-```
-
-A clearer hierarchy may place DisplayResult as another child of Main:
-
-```text
 Main
 ├── ReadOrder
 ├── ValidateOrder
