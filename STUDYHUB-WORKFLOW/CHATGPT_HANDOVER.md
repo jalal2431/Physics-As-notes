@@ -2210,9 +2210,9 @@ Resume StudyHub Paper 2 at Section 65: the global Sections 9–12 research gate 
 ## 71. Section 11 first complete notes draft and StudyHub page created — 4 December 2026
 
 **Markdown source:** `cs/paper2/section-11-notes.md`  
-**Markdown blob:** `5fc3911bf031a2459f256f7bd8dbb9d9e9a300d5`  
+**Markdown blob:** `ebd90fc07948dfb48c8b856936afd0f1a0f01d52`  
 **Rendered page:** `cs/paper2/section-11.html`  
-**HTML blob:** `8e21dfac41ddcc03e85770f5ec74a762592ade5d`  
+**HTML blob:** `eecdfc2ecb4c41feac1c52a39286a1668860ec08`  
 **Paper 2 overview:** `cs/paper2/index.html`  
 **Research update commit:** `d01c1840aaba9163fc90e5a21f9e14060ab568d2`
 
@@ -2246,3 +2246,44 @@ Resume StudyHub Paper 2 at Section 65: the global Sections 9–12 research gate 
 4. No pseudocode workshop until all four chapters are complete and audited.
 
 **Resume phrase:** Resume StudyHub Paper 2 from Section 71: final-proofread Section 11, then draft Section 12 software-development notes from the saved research and audit them before moving to the pseudocode workshop.
+
+
+## 72. Section 12 first complete notes draft and StudyHub page created — 4 December 2026
+
+**Markdown source:** `cs/paper2/section-12-notes.md`  
+**Markdown blob:** `0a5c0b3423b4b99a9fc50521a7f93ca3a99349b4`  
+**Rendered page:** `cs/paper2/section-12.html`  
+**HTML blob:** `9274432fec06ec65e86658fa452bdfefd2018626`  
+**Paper 2 overview:** `cs/paper2/index.html`  
+**Research update commit:** `38a7eb83c903901c19604617ce5d011b0203f13f`
+
+### Work completed
+- Created a comprehensive first teaching draft for Section 12: life cycle purpose and stages, Waterfall/Iterative/RAD, structure charts and parameters, state-transition diagrams, errors/debugging, testing methods, test strategy/plan, test data, maintenance and program amendments.
+- Used the saved mark-scheme and examiner-report research, including the curved-arrow repetition notation and advice to isolate validation rules in test data.
+- Included worked diagrams, tables, 31 original practice questions, expandable suggested answers and a full syllabus checklist.
+- Added practice for constructing a structure chart and state-transition diagram, deriving full modular pseudocode, test-plan contents, and fault prevention/exposure.
+- Created the rendered Section 12 page and linked it from the Paper 2 overview.
+
+### Internal QA
+- Section 12 syllabus-to-notes coverage matrix completed.
+- Notes-only answerability review passed internally against the saved representative question families.
+- 31 practice questions and 47 checklist items.
+- Markdown code fences and details blocks balanced.
+- HTML page: one H1, unique heading IDs, no broken navigation targets, 31 balanced details/summary sections, 13 tables, 25 balanced pre blocks and seven Mermaid diagrams.
+- Responsive CSS, skip link, semantic table headers, accessible checklist markers and text-source fallback present.
+- Paper 2 overview links Sections 9, 10, 11 and 12.
+
+### Remaining limitations
+- Internal review only; not an external teacher review or timed student trial.
+- No live browser visual/keyboard acceptance or deployment rendering.
+- No Vercel preview or production deployment.
+- Main CS/Paper 1 dashboard remains untouched. Paper 2 remains isolated under `cs/paper2/`.
+
+### Next work — global four-chapter audit
+1. Final editorial proofread of Section 12.
+2. Cross-audit Sections 9–12 against the current syllabus and saved paper/mark-scheme evidence.
+3. Check for scope gaps, contradictions, inconsistent pseudocode conventions and duplicated/missing explanations.
+4. Run a notes-only answerability review across representative Paper 2 question families.
+5. Only after the four chapters pass, plan and build the Cambridge AS pseudocode workshop.
+
+**Resume phrase:** Resume StudyHub Paper 2 from Section 72: final-proofread Section 12, then run the global four-chapter syllabus, syntax and notes-only answerability audit before designing the pseudocode workshop.
