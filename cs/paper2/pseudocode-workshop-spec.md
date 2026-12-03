@@ -162,7 +162,7 @@ Required controls:
 - **Clear output:** clear only the output panel, not the source.
 - **Test:** run the selected test cases and report pass/fail.
 
-When a program reaches `INPUT`, pause execution and display a typed input prompt. Resume only after a valid input has been supplied or the student cancels/resets.
+When a program reaches `INPUT`, pause execution and display a typed input prompt. Resume only after a valid input has been supplied or the student cancels/resets. If the target is a whole record variable (or an array element whose type is a record), display a field-by-field typed form so each record field receives a correctly typed value.
 
 **Step granularity:** one step executes the next source statement or control-flow event. IF/CASE conditions, FOR initialisation, NEXT increment/check, WHILE condition checks and REPEAT UNTIL checks are visible steps. A CALL enters a procedure/function; provide Step Into as the default and consider Step Over/Step Out if they can be implemented without making the interface confusing. Breakpoints pause before the selected source line executes. A trace row is recorded after each completed step, with watched variable values. INPUT pauses at the statement until a value is supplied.
 
@@ -238,7 +238,7 @@ The interpreter must follow Cambridge behaviour, including the following determi
 - CASE checks branches in sequence; the first matching branch executes; OTHERWISE must be last and runs only when no earlier branch applies.
 - A function returns a single value; `RETURN` exits immediately.
 - A procedure is called with `CALL`; a function is used as part of an expression and is not called with `CALL`.
-- `INPUT` reads into one assignable variable/array element/record field according to its declared type; prompt text is output separately.
+- `INPUT` reads into one assignable variable/array element/record field according to its declared type; prompt text is output separately. INPUT to a whole record variable uses a structured field-by-field prompt.
 - `OUTPUT` evaluates comma-separated values from left to right, concatenates their text without automatic separators, and ends the statement with a newline. Students include spaces explicitly in STRING literals where needed.
 - BYVAL is the default; BYREF allows a procedure to change the caller's variable.
 - Arrays enforce their declared lower and upper bounds and contain elements of one declared type.
