@@ -1166,6 +1166,33 @@ These are not interchangeable.
 
 A function that calculates a value should normally RETURN it. If it only OUTPUTs the value, the calling program cannot use that value in a further calculation.
 
+### Functions using record data
+
+A function parameter can use a user-defined record type. This is useful when an array element is itself a record: select the required element using its array indices, then pass that record to the function.
+
+Example:
+
+```text
+TYPE BinRecord
+    DECLARE Active : BOOLEAN
+    DECLARE StockLevel : INTEGER
+ENDTYPE
+
+FUNCTION NeedsRestock(Item : BinRecord, Minimum : INTEGER) RETURNS BOOLEAN
+    RETURN Item.Active = TRUE AND Item.StockLevel < Minimum
+ENDFUNCTION
+```
+
+If `Bins` is a 2D array of BinRecord, a call can pass one selected record:
+
+```text
+IF NeedsRestock(Bins[Row, Column], 5) THEN
+    OUTPUT "Restock required"
+ENDIF
+```
+
+The array indices select the record; the function parameter receives that record and can use its fields with dot notation. The function returns a BOOLEAN value that is used in the IF condition.
+
 ## 10.6 Function interface
 
 A function interface includes:
@@ -2041,6 +2068,36 @@ Limit ← GetMaximumAttempts()
 
 
 ---
+
+
+## Question 26 — Function using a record [5]
+
+A 2D array `Bins` stores elements of type BinRecord. Each record contains:
+- Active : BOOLEAN
+- StockLevel : INTEGER
+
+A function must return TRUE if the selected bin is active and its stock level is below a supplied minimum.
+
+(a) Write the function header with suitable parameters and return type. [2]  
+(b) Write the RETURN expression. [1]  
+(c) Show a call using `Bins[2,4]` and a minimum of 5 inside an IF condition. [2]
+
+<details>
+<summary>Suggested answer and marking guidance</summary>
+
+```text
+FUNCTION NeedsRestock(Item : BinRecord, Minimum : INTEGER) RETURNS BOOLEAN
+    RETURN Item.Active = TRUE AND Item.StockLevel < Minimum
+ENDFUNCTION
+
+IF NeedsRestock(Bins[2,4], 5) THEN
+    OUTPUT "Restock required"
+ENDIF
+```
+
+The selected 2D array element is a record, so it can be passed as an argument. The function returns a BOOLEAN value used by the IF condition.
+
+</details>
 
 # 16. Quick revision sheet
 
