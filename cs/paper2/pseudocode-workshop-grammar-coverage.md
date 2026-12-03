@@ -11,6 +11,7 @@ This matrix is a test-planning artefact, not a claim that a parser exists. The 2
 | Grammar family / production | Positive coverage planned | Negative coverage planned | Current evidence / gap |
 |---|---|---|---|
 | Program and top-level items | Empty source; declarations and statements; mixed declarations and routine definitions | Unexpected token at top level; duplicate declaration | Lexer only; parser cases still required |
+| Statement sequences and separators | Multiple top-level items; multi-statement IF/CASE/loop/routine bodies; blank-line policy; wrapped array OF clause | Missing statement separator; malformed/mismatched block terminator; invalid blank-line placement | Concrete statement-boundary assertions added to parser test plan; not executed |
 | Identifiers and reserved words | Mixed case; underscore; digits after first character; case-insensitive lookup | Leading digit; reserved keyword; accented identifier; duplicate differing only by case | Lexer covers valid identifier and case-insensitive keywords; parser/symbol-table tests missing |
 | Literals | INTEGER, REAL, CHAR, STRING (including empty), BOOLEAN, DATE; negative numeric values | Malformed REAL; empty/multi-character CHAR; unterminated quotes; invalid DATE | Lexer tests cover these except negative value composition at parser level |
 | Constant declaration | One literal of every supported literal family; negative INTEGER/REAL constant parsed from minus + number tokens | Expression, identifier or another constant on right side; repeated sign | Concrete cases SG01–SG12 in parser test plan; not executed because parser does not exist |
@@ -35,7 +36,9 @@ This matrix is a test-planning artefact, not a claim that a parser exists. The 2
 | Runtime limits and isolation | Bounded loops, recursion, arrays, output and virtual files | Limit exceeded; attempts to use non-language runtime capabilities | T028/T029 acceptance designs only; no runtime exists |
 | Debugger and UI | Statement stepping, trace, breakpoints, input pause/resume, reset, keyboard and accessibility | Invalid step state; stale trace; inaccessible controls | T027 acceptance design only; no UI exists |
 
-## Detailed parser test plan\n\nConcrete expression AST, DATE-versus-division, signed-constant, CASE-boundary, nested-block and source-span cases are specified in `pseudocode-workshop-parser-test-plan.md`. These remain planned tests until a parser exists.\n\n## Parser implementation gate
+## Detailed parser test plan
+
+The formal grammar now defines NEWLINE-separated top-level items and statement sequences, requires non-empty IF/CASE/loop bodies, and uses matching terminators as block boundaries. The parser suite must assert these boundaries explicitly.\n\nConcrete expression AST, DATE-versus-division, signed-constant, CASE-boundary, nested-block and source-span cases are specified in `pseudocode-workshop-parser-test-plan.md`. These remain planned tests until a parser exists.\n\n## Parser implementation gate
 
 Do not start the parser until the following are completed:
 
