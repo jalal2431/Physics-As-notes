@@ -426,3 +426,68 @@ Continue the careful content/accuracy review and targeted polish. Re-run the com
 ### Next exact action
 
 Begin the detailed Chapter 3 Hardware audit on `cs/notes-quality-upgrade`. Read the current official 9618 syllabus coverage for Chapter 3, inspect the existing page and script, preserve useful notes/tools, then improve only Chapter 3. Do not start Chapter 4 until Chapter 3 is reviewed, implemented and validated. Keep Phase 2 definitions/formulas/cheat sheets until all four chapter content passes are complete. Do not merge or deploy without the owner's explicit approval.
+
+
+## 16. Chapter 3 Hardware — audit and first improvement milestone in progress
+
+**Status date:** 3 December 2026  
+**Task branch:** `cs/notes-quality-upgrade`  
+**Latest task-branch commit:** `e18ad7bcacde93b3a98b27240640dee55f0fdaa4`  
+**Baseline main:** `8c084c09bd8a2d575c805c0f8bfde58489512356`  
+**Branch comparison:** 27 commits ahead, 0 behind. The only paths differing from main are:
+- `cs/chapter.js`
+- `cs/communication.html`
+- `cs/communication.js`
+- `cs/cs.css`
+- `cs/hardware.html`
+- `cs/hardware.js`
+- `cs/information-representation.html`
+
+### Official syllabus review
+
+Chapter 3 is based on Cambridge International 9618, 2027–2029, AS sections 3.1 and 3.2:
+- 3.1: need for input/output/primary memory/secondary (including removable) storage; embedded systems and trade-offs; operations of laser printer, 3D printer, microphone, speakers, magnetic HDD, solid-state flash, optical disc reader/writer, touchscreen and VR headset; buffers; RAM/ROM; SRAM/DRAM and their uses; PROM/EPROM/EEPROM; monitoring/control, sensors, actuators and feedback.
+- 3.2: symbols and functions of NOT, AND, OR, NAND, NOR and XOR; two inputs for every gate except NOT; truth tables; constructing circuits, truth tables and expressions from each of the other representations and from problem statements.
+- Official reference: https://www.cambridgeinternational.org/Images/721397-2027-2029-syllabus.pdf
+- Official syllabus update link added to the page: https://www.cambridgeinternational.org/Images/747147-2027-2029-syllabus-update.pdf
+
+### Chapter 3 first improvements implemented
+
+- Explicit removable-secondary-storage note with examples (USB flash drive, memory card, external HDD, optical disc), non-volatility and selection considerations.
+- Laser-printer stepper now includes a responsive six-stage visual sequence; current stage is highlighted and exposed through an updated accessible label.
+- Added an accessible closed-loop monitoring/control diagram: sensor → controller → actuator → process, with a feedback path.
+- Added a worked XOR example deriving an expression and circuit from the truth-table rows where Q=1.
+- Added a reverse-reading explanation for the existing three-input circuit, including the full eight-row truth table with intermediate output X.
+- Expanded original MCQs from 15 to 20 and structured questions from 7 to 10.
+- Corrected the initial quiz counter from 15 to 20.
+- Split the combined logic-conversion objective into separate, precise objectives for constructing a truth table and constructing a logic expression. Chapter 3 now has 13 mapped StudyHub objectives; the hero count and objective-code array match.
+
+### Chapter 3 validation actually performed
+
+- Complete `hardware.js` syntax compilation: passed.
+- HTML ID audit: 61 IDs, zero duplicates.
+- Static JavaScript DOM-reference audit: zero missing IDs.
+- In-page anchor audit: zero broken anchors.
+- HTML section opening/closing counts: balanced (11 each); SVG opening/closing counts: balanced (10 each); all 10 SVGs have `role="img"` and `aria-label`.
+- MCQ extraction: 20 questions; all answer indices valid and explanations present.
+- Structured practice extraction: 10 questions; each has question text, indicative answer and mark value.
+- The three-input circuit truth table has all 8 combinations and its intermediate/output values were checked.
+- Executed the actual `hardware.js` boot and lab functions in an isolated V8 harness with stub DOM/localStorage:
+  - all 13 objective rows rendered and progress display showed 0/13;
+  - laser-printer stepper advanced and highlighted stage 2;
+  - all six gate functions passed all four two-input combinations (NOT checked for both values of A while B was varied);
+  - XOR truth-table check passed;
+  - device classification, memory selection and circuit scenario feedback passed;
+  - buffer simulation reached 5/6 occupancy after eight steps, with 13 blocks sent and 8 processed;
+  - interactive-use progress was persisted.
+- No browser-based visual/mobile/keyboard/screen-reader QA has been completed.
+
+### Remaining Chapter 3 work
+
+- Continue the detailed accuracy and teaching-flow review of all 3.1 and 3.2 sections.
+- Check the named-device explanations, RAM/ROM examples, monitoring/control terminology, logic symbol rendering and practice coverage once more.
+- Re-run the final static and functional checks after any additional edits.
+- Real-browser visual/mobile/accessibility QA remains pending until a fresh Vercel preview can be obtained under the existing free quota. Do not retry or bypass the previous HTTP 402 daily limit; no billing change or production deployment.
+- Do not begin Chapter 4 until Chapter 3 is complete and validated.
+
+**Next exact action:** Continue the Chapter 3 accuracy review on `cs/notes-quality-upgrade`, make only targeted syllabus-aligned improvements, then complete final tests and checkpoint. Mathematics and Physics remain untouched. Phase 2 definitions/formulas/cheat sheets remains after all four chapter reviews.
