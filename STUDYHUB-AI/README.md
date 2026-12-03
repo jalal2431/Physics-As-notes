@@ -1,3 +1,15 @@
+> # ARCHIVED — OLD AI TEAM PLAN — NOT CURRENT INSTRUCTIONS
+>
+> **Status:** Retired on 3 December 2026 by the project owner.
+>
+> This folder preserves the previous multi-agent orchestration experiment for historical reference only. Do **not** follow its old role assignments, Cursor/AlphaCode setup steps, delegation model, task queues, or startup instructions. They are superseded by the current two-assistant workflow in [STUDYHUB-WORKFLOW/README.md](../STUDYHUB-WORKFLOW/README.md).
+>
+> The old files are intentionally preserved; they have not been deleted. Nothing in this archive authorizes application changes, merges, deployments, database changes, or other consequential actions. The owner now works directly with **ChatGPT and Claude independently**.
+>
+> If any old file conflicts with STUDYHUB-WORKFLOW/, the new workflow and the owner's latest explicit instruction take precedence.
+>
+> ---
+>
 # StudyHub AI Development Team — Operating Handbook
 
 **Version:** 2.2  
