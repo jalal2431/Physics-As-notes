@@ -1281,3 +1281,35 @@ The evidence base is deliberately recorded with its limits:
 - October/November 2025 Paper 22 question paper and mark scheme: https://ciebuddy.com/mark-schemes/9618/w25-22
 - May/June 2026 Paper 21 mark scheme and paper: https://ciebuddy.com/mark-schemes/9618/s26-21
 - May/June 2026 Paper 22 mark scheme and examiner report: https://dynamicpapers.com/paper/2026/11/9618%20Computer%20Science%20June%202026%20Examiner%20Report/
+
+
+## 27. Section 9 first complete teaching draft saved — internal audit pending — 4 December 2026
+
+**Paper 2 branch:** `cs/paper2-notes`  
+**Notes draft:** `cs/paper2/section-9-notes.md`  
+**Current notes blob:** `57f58fcad583519f57f78d57a72b5c03c1a8c119`
+
+### Draft contents
+- Created a full original teaching draft for Section 9 (Paper 2 Chapter 1).
+- Covers abstraction and abstract models; decomposition; algorithms; identifiers and identifier tables; IPO; sequence, selection and iteration; structured English; flowcharts; pseudocode; representation translation; stepwise refinement; and Boolean logic.
+- Includes a coherent worked design, a complete three-representation translation example, trace checks, exam-answer technique, common mistakes, a quick revision sheet and a syllabus checklist.
+- Includes 13 original exam-style questions with suggested answers and marking guidance. No Cambridge question text or mark-scheme passages are reproduced.
+- Includes three Mermaid flowchart diagrams. Assignment operations in flowchart process boxes use assignment arrows rather than comparison symbols.
+
+### Automated first-pass checks
+- Draft size: 62,650 characters; 1,823 lines.
+- 13 original practice questions.
+- 21 syllabus checklist items.
+- 3 Mermaid diagrams.
+- 52 Markdown code-fence delimiters; count is even, so fences are balanced.
+- Automated term/coverage checks passed for abstraction, decomposition, algorithm, identifiers, IPO, sequence/selection/iteration, structured English, flowcharts, pseudocode, stepwise refinement and logic.
+- No stale Version 3 / October 2026 syllabus claim remains in the notes.
+
+### Important status
+- This is a **complete first teaching draft**, not yet approved as final notes.
+- The notes-only answerability audit has **not** yet passed. Next, independently test the draft against every Section 9 syllabus bullet and representative theory, structured-English, flowchart, pseudocode, translation and logic question forms. Fix any weakness before moving to Section 10.
+- The draft is saved as Markdown in the Paper 2 branch. It has not yet been integrated into the StudyHub page/navigation; keep Paper 1 frozen and integrate the Paper 2 chapters only through the separate Paper 2 workstream.
+- Do not start Section 10 student notes until Section 9's content audit and answerability audit are passed.
+- No pseudocode workshop/interpreter work until all four chapters are complete and audited.
+
+**Resume phrase:** Resume StudyHub Paper 2 at Section 27: audit the saved Section 9 teaching draft for completeness and notes-only answerability, fix issues, then prepare its StudyHub page before moving to Section 10.
