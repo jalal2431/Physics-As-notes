@@ -1835,7 +1835,7 @@ Workshop specification and grammar drafts are now saved on the separate `cs/pseu
 ## 35. Pseudocode workshop design phase started — 4 December 2026
 
 **Separate branch:** `cs/pseudocode-workshop` (created from `cs/paper2-notes`)  
-**Branch comparison:** 30 commits ahead / 4 behind `cs/paper2-notes`; three workshop design documents are added. All four Section 9–12 Markdown note blobs match exactly between the branches. The one-behind difference is in the research document, not chapter notes; no merge/rebase was performed.
+**Branch comparison:** 30 commits ahead / 5 behind `cs/paper2-notes`; three workshop design documents are added. All four Section 9–12 Markdown note blobs match exactly between the branches. The one-behind difference is in the research document, not chapter notes; no merge/rebase was performed.
 
 ### Design documents
 - `cs/paper2/pseudocode-workshop-spec.md` — product goals, AS syllabus boundary, interface, execution architecture, bounded runtime, privacy, snippet library, deterministic learning feedback, phases and acceptance matrix. Latest blob: `3f050ef6d9cbbccf27bbea8d441efff0af0d72cb`.
