@@ -57,6 +57,11 @@ The intended supported subset covers the pseudocode required across Paper 2 Sect
 **Fundamentals**
 - Identifiers, comments (`//`), declarations and constants.
 - `INTEGER`, `REAL`, `CHAR`, `STRING`, `BOOLEAN`, `DATE`.
+- Keywords are uppercase; identifiers use mixed case, are case-insensitive, begin with a letter and contain only letters, digits or underscores. Reserved keywords cannot be identifiers.
+- Integer literals use denary notation. REAL literals contain at least one digit on each side of the decimal point. CHAR literals use single quotes; STRING literals use double quotes and may be empty. BOOLEAN literals are `TRUE` and `FALSE`.
+- DATE values are valid calendar dates, normally written `dd/mm/yyyy`; the task's stated date format must be followed and the value should be treated explicitly as DATE.
+- `DECLARE` uses one identifier per declaration: `DECLARE Identifier : DataType`.
+- `CONSTANT Identifier = LiteralValue` accepts a literal only; do not allow a variable, another constant or an expression as the constant value.
 - Assignment using `←`.
 - Arithmetic, relational and Boolean expressions.
 - `DIV`, `MOD`, string concatenation using `&`.
@@ -86,7 +91,7 @@ The intended supported subset covers the pseudocode required across Paper 2 Sect
 - Local variables, parameter scope and call stack.
 
 **Data structures**
-- Fixed-length, homogeneous 1D and 2D arrays with explicit lower/upper bounds.
+- Fixed-length, homogeneous 1D and 2D arrays with explicit lower/upper bounds, using square brackets and the Cambridge `ARRAY[lower:upper]` / `ARRAY[lower1:upper1,lower2:upper2]` forms.
 - Array indexing and bounds checking.
 - User-defined record types and field access using dot notation.
 - Arrays of records, including 2D arrays where appropriate.
@@ -225,8 +230,10 @@ The interpreter must follow Cambridge behaviour, including:
 - A function returns a single value; `RETURN` exits immediately.
 - A procedure is called with `CALL`; a function is used as part of an expression and is not called with `CALL`.
 - BYVAL is the default; BYREF allows a procedure to change the caller's variable.
-- Arrays enforce their declared lower and upper bounds.
+- Arrays enforce their declared lower and upper bounds and contain elements of one declared type.
 - Records enforce declared field names and field types.
+- Identifiers are case-insensitive; two names differing only by letter case cannot be declared separately.
+- CHAR/STRING/REAL/DATE literal formatting follows the official guide; DATE defaults to `dd/mm/yyyy` unless the question states another format.
 - Text files use virtual handles and the specified file modes.
 
 ### 5.4 Safe, bounded execution
@@ -442,12 +449,11 @@ No changes to `cs/app.js`, `cs/sync.js`, `config.js`, Supabase or Paper 1 are re
 
 ## 12. Open design decisions to resolve before implementation
 
-1. Exact supported DATE literal/input semantics, based on the guide and exam expectations.
-2. Whether the first editor uses a lightweight textarea/highlight overlay or a small maintained editor library; prefer the lowest-lag accessible option.
-3. Exact run/trace/recursion/array/file limits after performance tests.
-4. Whether the Web Worker approach works consistently in local development and Vercel static hosting; retain a bounded fallback if needed.
-5. How to display a test report when a task has multiple expected outputs or structural marking points.
-6. Whether a small built-in task set should be included in the first release or introduced after the interpreter is stable.
+1. Whether the first editor uses a lightweight textarea/highlight overlay or a small maintained editor library; prefer the lowest-lag accessible option.
+2. Exact run/trace/recursion/array/file limits after performance tests.
+3. Whether the Web Worker approach works consistently in local development and Vercel static hosting; retain a bounded fallback if needed.
+4. How to display a test report when a task has multiple expected outputs or structural marking points.
+5. Whether a small built-in task set should be included in the first release or introduced after the interpreter is stable.
 
 No open decision permits use of `eval`, cloud execution, paid services or changes to the production database.
 
