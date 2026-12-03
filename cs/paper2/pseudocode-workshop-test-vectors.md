@@ -308,3 +308,27 @@ Expected result: Student.Name is Amina and Student.Score is 82; the runtime vali
 All valid vectors must pass; invalid vectors must fail with useful source-located diagnostics. Output and virtual-file contents must match exactly. Debugger, safety, responsive layout, keyboard operation and accessibility checks must pass before the workshop is considered ready.
 
 **Implementation gate:** this document defines tests only. It does not imply that the lexer, parser, interpreter or UI has been implemented.
+
+### T031 — Typed scalar INPUT
+
+~~~text
+DECLARE Count : INTEGER
+DECLARE Rate : REAL
+DECLARE Initial : CHAR
+DECLARE Name : STRING
+DECLARE Active : BOOLEAN
+DECLARE StartDate : DATE
+
+INPUT Count
+INPUT Rate
+INPUT Initial
+INPUT Name
+INPUT Active
+INPUT StartDate
+OUTPUT Count, "|", Rate, "|", Initial, "|", Name, "|", Active, "|", StartDate
+~~~
+
+Input sequence: 12; 3.5; Q; Hello; TRUE; 04/12/2026.
+
+Expected output: 12|3.5|Q|Hello|TRUE|04/12/2026. Each input is validated against the declared type; DATE uses dd/mm/yyyy.
+
