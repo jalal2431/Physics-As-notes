@@ -47,6 +47,7 @@ The exam question may state a date format explicitly. The runtime must follow th
 ### 1.4 Newlines and comments
 
 - Newlines separate statements except where a statement is syntactically continued, such as a wrapped declaration or function header.
+- Ignore newlines inside parentheses and square brackets. Permit a line break between an array's closing bracket and its OF clause, as in the guide's wrapped array declaration form.
 - Indentation is not required to determine block structure; closing keywords do that. Indentation should still be preserved and encouraged for readability.
 - A comment is ignored by the interpreter but retained in the editor.
 - Line and column positions must be retained for every token.
@@ -142,7 +143,7 @@ scalarType          ::= "INTEGER" | "REAL" | "CHAR" | "STRING"
 
 arrayType           ::= "ARRAY" "[" bound ":" bound
                         [ "," bound ":" bound ] "]"
-                        "OF" arrayElementType
+                        [ newline ] "OF" arrayElementType
 
 arrayElementType    ::= scalarType | identifier
 
