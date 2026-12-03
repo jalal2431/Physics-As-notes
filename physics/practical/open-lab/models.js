@@ -173,6 +173,8 @@
       lampOpenSwitch: lampOpen.currentA===0&&lampOpen.lampVoltageV===0,
       forceBalanceHorizontal: Math.abs(balanced.idealLeftTensionN*Math.cos(35*Math.PI/180)-balanced.idealRightTensionN*Math.cos(55*Math.PI/180)) < 1e-10,
       forceBalanceVertical: Math.abs(balanced.idealLeftTensionN*Math.sin(35*Math.PI/180)+balanced.idealRightTensionN*Math.sin(55*Math.PI/180)-1.2) < 1e-10,
+      forceBalanceVerticalResidualIdentity: Math.abs(balanced.verticalResidualN-(balanced.verticalResultantN-balanced.weightN)) < 1e-12,
+      forceBalanceMeasuredResidual: Math.abs(balanced.verticalResidualN) < 0.02 && Math.abs(balanced.horizontalResidualN) < 0.02,
       forceBalanceAngleSensitivity: steeper.idealLeftTensionN !== balanced.idealLeftTensionN,
       forceBalanceResolution: Math.abs(balanced.measuredLeftTensionN/.01-Math.round(balanced.measuredLeftTensionN/.01)) < 1e-10,
       forceBalanceRangeEnforced: forceRangeRejected,
