@@ -168,7 +168,8 @@ Scope:
 ## 5. Statements
 
 ```ebnf
-statement           ::= variableDeclaration
+statement           ::= constantDeclaration
+                      | variableDeclaration
                       | assignmentStatement
                       | inputStatement
                       | outputStatement
@@ -238,7 +239,8 @@ Additional grammar notes:
 - The identifier after NEXT must match the FOR control variable.
 - FOR control variables and STEP values are INTEGER.
 - INPUT targets must be assignable.
-- OUTPUT accepts multiple comma-separated values in one statement.
+- OUTPUT accepts multiple comma-separated values in one statement. Evaluate values from left to right, concatenate their text representations without inserting automatic separators, and end the statement with a newline; examples must include spaces explicitly in STRING literals.
+- INPUT has no prompt argument. Any prompt text is displayed using a preceding OUTPUT statement.
 - File identifiers are a string literal or a STRING variable.
 - READFILE's destination must be STRING.
 
