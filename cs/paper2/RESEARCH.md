@@ -1429,3 +1429,77 @@ Static checks on the generated page:
 
 ### Next work
 Begin Section 10 student notes using the preserved Section 10 research and the official guide syntax. Draft the chapter fully, then run the same syllabus coverage and notes-only answerability audit before moving to Section 11. Keep the Markdown source and rendered page synchronised. Do not start the pseudocode workshop.
+
+
+## 30. Section 10 first complete teaching draft and internal coverage audit — 4 December 2026
+
+**Markdown source:** `cs/paper2/section-10-notes.md`  
+**Current Markdown blob:** `1c07136bc57525325998b8ff7fead0b565179618`  
+**Rendered page:** `cs/paper2/section-10.html`  
+**Current HTML blob:** `dfc4aec63f81ee01e256d4c90a7878272c03b309`
+
+### 30.1 Syllabus-to-notes coverage matrix
+
+| Current syllabus requirement | Notes location | Original practice | Internal verdict |
+|---|---|---|---|
+| Select and use INTEGER, REAL, CHAR, STRING, BOOLEAN and DATE | Sections 1.1–1.3 | Q1–2 | Covered |
+| Recognise pseudocode ARRAY and FILE types | Sections 1.2, 3 and 6 | Q5–7, Q13–16 | Covered |
+| Explain purpose of records | Section 2.1 | Q3, Q21 | Covered |
+| Define records with fields of different types | Section 2.2 | Q3, Q8, Q27 | Covered |
+| Read/write record fields and use dot notation | Sections 2.3–2.5 | Q4, Q8, Q21, Q27 | Covered |
+| Use arrays of records | Sections 2.6–2.7 | Q8, Q27 | Covered |
+| Explain index, lower bound and upper bound | Sections 3.1–3.2 | Q5 | Covered |
+| Choose suitable 1D and 2D arrays | Sections 3.3–3.5 | Q6–7 | Covered |
+| Declare, initialise, access, traverse and process arrays | Sections 3.3–3.6 | Q6–7, Q29 | Covered |
+| Process 2D arrays with nested loops | Section 3.5 | Q7 | Covered |
+| Write/trace bubble sort | Sections 4.1–4.7 | Q9–10 | Covered |
+| Change bubble sort to descending order | Section 4.5 | Q11 | Covered |
+| Explain bubble-sort efficiency and early termination | Section 4.7 | Q26 | Covered |
+| Write/trace linear search, including not-found handling | Sections 5.1–5.7 | Q12 | Covered |
+| Explain why files are needed | Section 6.1 | Q13 | Covered |
+| Read/write text files containing one or more lines | Sections 6.2–6.11 | Q14–15, Q25 | Covered |
+| Explain delimiter design and collision | Section 6.12 | Q16 | Covered |
+| Define ADTs and explain stack, queue and linked-list features/use | Sections 7–11 | Q17, Q21 | Covered |
+| Add/edit/delete data in stack, queue and linked list | Sections 8.3, 9.3, 10.4 | Q22–24, Q28, Q30 | Covered |
+| Describe array implementation of stack, queue and linked list | Sections 8.4, 9.4, 10.5 | Q18–20, Q24, Q28, Q30 | Covered |
+
+### 30.2 Notes-only answerability audit
+
+The draft was checked against the question patterns and mark-scheme observations preserved in Sections 23–24:
+
+- Data-type selection, especially INTEGER/REAL and CHAR/STRING distinctions: covered with examples and original selection practice.
+- Record declarations, mixed field types, dot notation and arrays of records: covered, including a two-dimensional array of records.
+- Array declarations, bounds, element counts, 1D/2D traversal, nested loops, totals and counters: covered with worked examples and practice.
+- Bubble-sort pass tracing, adjacent swaps, inner/outer loop bounds, descending comparison and efficiency: covered with a full algorithm, trace and practice.
+- Linear search, first-match behaviour, bounds, early stopping and not-found handling: covered with algorithm and practice.
+- Text-file READ/WRITE/APPEND, EOF, READFILE, WRITEFILE, CLOSEFILE, file search and delimiter collision: covered with full examples and practice.
+- Stack LIFO, queue FIFO, linked-list nodes/links, Start/NULL and array representations: covered with explanations, diagrams and operation traces.
+- Add/edit/delete operations are explained for all three ADTs and practised without requiring implementation pseudocode.
+
+**Internal result:** all current Section 10 syllabus requirements have a teaching location, and the representative question families recorded in the saved research have an explanation or original practice task. The first internal notes-only answerability review passes.
+
+### 30.3 Scope controls checked
+
+- Binary search and insertion sort remain explicitly identified as A Level scope, not Section 10 AS requirements.
+- Random-file handling is not taught as a Section 10 AS requirement.
+- ADT implementation pseudocode is not taught as required exam content; conceptual behaviour, operations and array implementation are taught instead.
+- The official Cambridge 2027–2029 pseudocode guide was re-opened for array declarations/indexing, record TYPE/ENDTYPE and dot notation, and text-file OPENFILE/READFILE/EOF/WRITEFILE/CLOSEFILE syntax.
+- Built-in string function signatures are not memorised; students are directed to the examination Insert.
+
+### 30.4 Static StudyHub page QA
+
+- Created `cs/paper2/section-10.html` and linked it from `cs/paper2/index.html`.
+- Markdown source remains the editable source of truth.
+- 30 original practice questions with expandable suggested answers.
+- 51 syllabus checklist items.
+- 142 Markdown code-fence delimiters; balanced.
+- 30 details/summary pairs; balanced.
+- Rendered page has one page-level H1, unique heading IDs, all in-page navigation targets valid, 19 tables and 71 balanced preformatted code blocks.
+- Responsive CSS, skip link, semantic table headers, accessible static checklist markers and text-source fallback are present.
+- Section 9 and Section 10 are both linked from the standalone Paper 2 overview.
+
+**Not yet verified:** live browser visual/keyboard acceptance and actual deployment rendering. No Vercel preview or production deployment was initiated. Main CS/Paper 1 dashboard remains untouched; integration is deferred until all four Paper 2 chapters are complete.
+
+### 30.5 Next step
+
+Perform a final editorial review of the Section 10 pseudocode, examples and mark-scheme alignment. Fix any issue found and keep Markdown/HTML synchronised. Then proceed to Section 11 notes and repeat the full coverage/answerability audit before Section 12.
