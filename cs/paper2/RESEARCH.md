@@ -807,3 +807,70 @@ The Section 9 notes may explain decomposition's relationship to modules, but sho
 - Complete the final official syllabus-to-notes-plan and pseudocode-guide scope cross-audit.
 - Check whether a published November 2024 variant adds any distinct Section 9 evidence; if not, record the sample as sufficient and stop broadening research without a clear gap.
 - Freeze the Section 9 research checklist; only then begin student-facing Chapter 1 notes.
+
+
+## 22. Final Chapter 1 scope cross-audit — official syllabus, guide and November 2024
+
+### November 2024 gap check: additional direct abstraction evidence
+
+October/November 2024 Paper 22 Question 7 provides another direct Section 9.1 abstraction example:
+- The scenario describes a loyalty-card system and a module that selects customers who have not visited recently and generates personalised emails with voucher codes.
+- Q7(a) asks candidates to identify three items of customer information used by the module and justify each choice.
+- Q7(b) asks candidates to identify the computational-thinking skill used in answering part (a).
+- The published mark scheme identifies the skill as abstraction and awards one mark per relevant item plus justification in Q7(a). Examples include customer ID to reference customer details, email address to send the message, name to personalise it, date of last visit to select eligible customers, and a unique voucher code/method of generation for the message.
+
+This reinforces the correct teaching method for abstraction: begin with a task-specific requirement, identify the subset of stored information needed by that task, and justify each selection by its role. The whole database contains other information, but the algorithm does not need every field to perform this task. The notes should explicitly distinguish abstraction from simply simplifying code or making information easier to read.
+
+Q7(c) asks for other design-stage artefacts, including data structures, data dictionary, identifier tables, validation rules, data-flow diagram, state-transition diagram, user interface, testing method/data, language and development environment. This is useful cross-topic context, but only the identifier-table item is Section 9.2 material. Q7(d)'s structure chart and module hierarchy are in Section 12.2 and should remain in Chapter 4. Do not pull structure-chart construction into Chapter 1.
+
+### Final official syllabus cross-audit — Section 9
+
+The official 2027–2029 syllabus Section 9.1 and 9.2 has now been checked against the planned Chapter 1 coverage, including the exact listed requirements:
+- abstraction: need, benefits, purpose and an abstract model containing only essential details;
+- decomposition: break a problem into sub-problems leading to the concept of program modules (procedures/functions);
+- algorithm definition as a solution expressed as a sequence of defined steps;
+- suitable identifiers and identifier tables;
+- pseudocode containing input, process and output;
+- sequence, selection and iteration;
+- document a simple algorithm in structured English, flowchart or pseudocode;
+- write pseudocode from structured English and from a flowchart;
+- draw a flowchart from structured English and pseudocode;
+- stepwise refinement to a level of detail from which the task may be programmed;
+- logic statements to define parts of an algorithm solution.
+
+All of these have a corresponding planned note section or worked exercise. Every listed skill is either linked to direct past-paper evidence or, in the case of stepwise refinement, explicitly identified as a syllabus-required skill for which original practice must be created because a standalone named question was not confirmed in the sampled recent variants.
+
+### Official pseudocode-guide scope cross-audit
+
+The official 2027–2029 pseudocode guide is a whole-qualification guide, not a Chapter 1 syllabus checklist. For Chapter 1, use only the relevant portions as needed:
+- Section 1: examined pseudocode presentation (monospaced font, indentation, keyword case, line numbering, comments);
+- Section 2: data types/literals/identifiers/declarations where needed to explain identifier tables and pseudocode variables;
+- Section 5.1: INPUT and OUTPUT;
+- Sections 5.2–5.4: arithmetic, relational and logical operations;
+- Section 6: selection syntax;
+- Section 7: iteration syntax.
+- Section 8 (procedures/functions) may be referenced conceptually when decomposition introduces modules, but full headers, calls, return values and BYVAL/BYREF belong to Chapter 3 / Section 11.3.
+- Section 3 arrays and Section 9 file handling are not general Chapter 1 content; use only as context if a problem requires existing data, and teach their syllabus content in Chapter 2.
+- Section 4's enumerated/pointer/set/class content and Section 9.2 random-file handling are A2 or otherwise outside this AS Chapter 1 scope; do not import them into the chapter.
+- The guide's supplied functions/operators are to be used as the authority for syntax; the exam Insert supplies built-ins/operators during Paper 2. Notes should teach candidates to read and apply the Insert, not memorise a large library of functions.
+
+### Chapter 1 research completion decision
+
+The targeted Section 9 research is now complete to the agreed standard:
+- all official syllabus bullets have been mapped to a planned teaching section or exercise;
+- direct question evidence has been gathered for abstraction, decomposition, identifier tables, constructs/logic, structured English and flowchart completion/correction;
+- stepwise refinement's weaker standalone-paper evidence is explicitly acknowledged and addressed through original syllabus-aligned practice;
+- flowchart symbols and conventions have been verified against an endorsed computing text and actual Cambridge Paper 2 question/mark-scheme evidence;
+- boundaries to Sections 10, 11 and 12 have been checked to prevent content drift;
+- no copyrighted question text, mark scheme text or diagrams will be copied into StudyHub.
+
+**Important sequencing note:** This closes the Chapter 1 targeted research only. The overall Paper 2 research document remains open until the wider Sections 9–12 examiner-evidence and source audit is formally completed. Do not start student-facing notes yet if the overall research gate remains open. Once the overall research gate is signed off, Chapter 1 is ready to draft without another broad research cycle.
+
+### Sources added/checked
+- Cambridge October/November 2024 Paper 22 question paper (public mirror): https://dynamicpapers.com/paper/2015/09/9618_w24_qp_22/
+- Cambridge October/November 2024 Paper 22 mark scheme (public mirror of published mark scheme): https://dynamicpapers.com/paper/2015/09/9618_w24_ms_22/
+- Official Cambridge 2027–2029 syllabus, Section 9 and neighbouring sections: https://www.cambridgeinternational.org/Images/721397-2027-2029-syllabus.pdf
+- Official Cambridge 2027–2029 pseudocode guide: https://www.cambridgeinternational.org/Images/721401-2027-2029-pseudocode-guide.pdf
+
+### Next research task
+Resume the overall Paper 2 audit (not Chapter 1 notes drafting): formally close the global Section 9–12 syllabus-to-question/mark-scheme matrix, then verify any remaining examiner-report coverage and the source inventory. Once that gate is closed, begin Chapter 1 notes using the completed Section 9 research.
