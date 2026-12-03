@@ -224,13 +224,13 @@ Examples:
 
 ### 5.3 Runtime semantics
 
-The interpreter must follow Cambridge behaviour, including:
-- `/` produces a REAL result, even when both operands are INTEGER; `DIV` produces the integer quotient; `MOD` produces the remainder.
+The interpreter must follow Cambridge behaviour, including the following deterministic workshop conventions where the guide leaves display or edge-case behaviour unspecified:
+- `/` produces a REAL result, even when both operands are INTEGER; `DIV` produces the integer quotient; `MOD` produces the remainder. For negative operands, use truncation toward zero for DIV and `MOD = a - (a DIV b) * b`; this deterministic convention must be covered by tests.
 - Relational operators are `>`, `<`, `>=`, `<=`, `=` and `<>`; their result is BOOLEAN. The logical operators are AND, OR and NOT.
 - `&` concatenates strings. `MID` uses a one-based start position; `RIGHT` returns the rightmost requested characters; `LENGTH` returns the number of characters.
 - `LCASE` and `UCASE` operate on CHAR and leave a character unchanged when it is not in the relevant alphabetic case.
-- `INT` returns the integer part of a REAL value; it does not round. `RAND(x)` returns a REAL in the range zero inclusive to x exclusive.
-- FOR bounds are inclusive; the control variable is INTEGER; STEP may be negative; if the starting value is greater than the ending value, the body is skipped.
+- `INT` returns the integer part of a REAL value by truncating toward zero; it does not round. `RAND(x)` requires a positive INTEGER and returns a REAL in the range zero inclusive to x exclusive; tests use a seeded generator.
+- FOR bounds are inclusive when reached; the control variable and STEP are INTEGER; omitted STEP defaults to +1; STEP cannot be zero. A positive STEP skips the body if start is greater than end, while a negative STEP skips it if start is less than end. The loop stops when the next increment would pass the ending value.
 - REPEAT executes at least once and tests its condition after the body; TRUE terminates the loop.
 - WHILE tests its condition before each body execution; if initially FALSE, the body is skipped.
 - CASE checks branches in sequence; the first matching branch executes; OTHERWISE must be last and runs only when no earlier branch applies.
@@ -243,7 +243,7 @@ The interpreter must follow Cambridge behaviour, including:
 - Records enforce declared field names and field types.
 - Identifiers are case-insensitive; two names differing only by letter case cannot be declared separately.
 - CHAR/STRING/REAL/DATE literal formatting follows the official guide; DATE defaults to `dd/mm/yyyy` unless the question states another format.
-- Text files use virtual handles and the specified file modes.
+- Text files use virtual handles and the specified file modes; each WRITEFILE call writes one line.
 
 ### 5.4 Safe, bounded execution
 
