@@ -2525,6 +2525,49 @@ The node containing B must be deleted.
 
 </details>
 
+
+## Question 29 — Process a one-dimensional array [7]
+
+An array Temperatures stores 10 REAL values. Write pseudocode to:
+- calculate the total of all temperatures;
+- count how many temperatures are greater than 30;
+- output the total and the count.
+
+All variables must be declared. [7]
+
+<details>
+<summary>Suggested answer and marking guidance</summary>
+
+```text
+DECLARE Temperatures : ARRAY[1:10] OF REAL
+DECLARE Index, HotCount : INTEGER
+DECLARE Total : REAL
+
+Total ← 0
+HotCount ← 0
+
+FOR Index ← 1 TO 10
+    Total ← Total + Temperatures[Index]
+    IF Temperatures[Index] > 30 THEN
+        HotCount ← HotCount + 1
+    ENDIF
+NEXT Index
+
+OUTPUT Total
+OUTPUT HotCount
+```
+
+Marking points:
+- correct declarations and data types;
+- initialise Total and HotCount;
+- loop through all 10 elements;
+- add each element to Total;
+- test each element using the correct condition;
+- increment HotCount only when the condition is true;
+- output both results after the loop.
+
+</details>
+
 # 14. Quick revision sheet
 
 ## Data types
