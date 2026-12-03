@@ -2024,3 +2024,32 @@ Resume the overall Paper 2 audit: formally close the global Sections 9–12 syll
 4. Then begin Chapter 1 notes and run the notes-only answerability audit.
 
 **Resume phrase:** Resume StudyHub Paper 2 from Section 64; spot-check Section 11–12 mark-scheme details and finish Section 10/global research cross-audit before drafting notes.
+
+
+## 65. Paper 2 global research gate closed; Chapter 1 notes authorised — 4 December 2026
+
+**Research branch:** `cs/paper2-notes`  
+**Research file:** `cs/paper2/RESEARCH.md` (Sections 1–26; Section 26 closes the global audit).
+
+### Work completed since Section 64
+- Rechecked the official Cambridge 2027–2029 syllabus update. Corrected a source-version mistake: the latest published update is **version 2, December 2025**, not version 3/October 2026. The research-file header and Section 26 now state this accurately.
+- Spot-checked the May/June 2025 Paper 22 mark scheme for lifecycle-choice factors, stepwise refinement, test data, stub modules, error-type descriptions and state-transition-diagram marking.
+- Spot-checked October/November 2025 Paper 22 for exact lifecycle-stage classification, acceptance testing, structure-chart repetition notation, module call order and parameterised procedure/function headers.
+- Cross-checked May/June 2026 Paper 21 lifecycle and testing questions for analysis activities, design before coding, modules, integration/alpha/beta testing and adaptive maintenance.
+- Completed the final Section 10 syllabus audit: all data types and records, arrays, bubble sort, linear search, text files and ADTs have a mapped teaching/practice requirement. Preserved current-syllabus boundaries: no AS binary search/insertion sort requirement and no requirement to write ADT implementation pseudocode.
+- Logged source-coverage limits honestly: 2026 examiner-report variants 21 and 22 checked, not 23; 2025 June report commentary 21–23 recorded; November 2025 report not verified in this pass; School Support Hub remains access-controlled.
+- Added a clear distinction between direct recent exam evidence and syllabus-required teaching/practice where the sampled papers do not directly test an objective, especially test strategy/test plan contents.
+
+### Gate decision
+- Section 9 targeted research: complete.
+- Section 10 targeted research and syllabus audit: complete for notes drafting.
+- Sections 11–12 syllabus maps and mark-scheme spot-checks: complete for notes drafting.
+- Overall Paper 2 Sections 9–12 research gate: **closed for beginning Chapter 1 notes**.
+- No student-facing Paper 2 notes have yet been built.
+- Chapter 1 Section 9 research remains preserved in RESEARCH.md Sections 17–22 and is ready to use. Do not reconstruct it from memory.
+- Next work: begin Chapter 1 notes from the saved evidence. Build complete explanations, original examples, diagrams only where they improve understanding, worked algorithms, common errors and exam-style practice. Then perform the notes-only answerability audit against every Section 9 objective and representative theory/algorithm question forms before starting Chapter 2.
+- Do not begin the pseudocode workshop until all four chapters are complete and audited.
+- Paper 1 remains frozen at Section 52. No merge, production deployment or promotion.
+
+### Resume phrase
+Resume StudyHub Paper 2 at Section 65: the global Sections 9–12 research gate is closed; begin Chapter 1 notes using the saved Section 9 research, then run the notes-only answerability audit before Chapter 2.
