@@ -256,6 +256,32 @@ var PseudocodeLexerTests = (function () {
       return throws("D ← 04/12/2026_name", "Unexpected character", 1, 15);
     });
 
+
+    test("TRUE and FALSE are BOOLEAN_LITERAL tokens", function () {
+      return tokens("OUTPUT TRUE, false", [
+        "KEYWORD:OUTPUT", "BOOLEAN_LITERAL:true", "PUNCTUATION:,",
+        "BOOLEAN_LITERAL:false", "EOF:null"
+      ]);
+    });
+
+    test("maximum safe INTEGER literal is accepted exactly", function () {
+      return tokens("9007199254740991", [
+        "INTEGER_LITERAL:9007199254740991", "EOF:null"
+      ]);
+    });
+
+    test("INTEGER literal beyond safe range is rejected", function () {
+      return throws("9007199254740992", "safe integer range", 1, 1);
+    });
+
+    test("REAL literal overflow is rejected", function () {
+      return throws("9".repeat(400) + ".0", "outside the supported numeric range", 1, 1);
+    });
+
+    test("REAL literal underflow is rejected", function () {
+      return throws("0." + "0".repeat(400) + "1", "too small to represent", 1, 1);
+    });
+
     return {
       total: results.length,
       passed: results.filter(function (result) { return result.pass; }).length,
