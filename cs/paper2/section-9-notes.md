@@ -1705,8 +1705,8 @@ An algorithm must input exactly four numbers, count how many are negative and ou
 
 ```mermaid
 flowchart TD
-    A([Start]) --> B[NegativeCount = 0]
-    B --> C[Index = 1]
+    A([Start]) --> B[NegativeCount ← 0]
+    B --> C[Index ← 1]
     C --> D{Index <= 4?}
     D -->|Yes| E[/Input Number/]
     E --> F{Number < 0?}
