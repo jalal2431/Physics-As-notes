@@ -17,6 +17,7 @@ On 3 December 2026, the owner explicitly approved:
 - A task-specific folder and README for each approved task.
 - The proposed structure under `STUDYHUB-AI/agents/` and `STUDYHUB-AI/tasks/`.
 - Proceeding with setup of the AI working team.
+- The single-command coordination model: owner gives the goal to ChatGPT; ChatGPT centrally manages intake, planning, delegation, worker prompts, progress tracking, review and handovers, while the owner retains final authority.
 
 ## Scope
 Allowed:
@@ -46,6 +47,7 @@ Forbidden:
 - [x] One WORKLOG.md and CURRENT.md exist for ChatGPT, Cursor and Claude.
 - [x] Task register and TASK-001 record exist.
 - [x] Automation limitations and context-recovery procedure are explicit and honest.
+- [x] Owner-approved ChatGPT central-manager workflow documented in `agents/chatgpt/MANAGER_GUIDELINES.md`.
 - [ ] Owner pulls latest handbook branch into local Cursor clone.
 - [ ] Cursor free-plan status is verified without trial/payment.
 - [ ] Cursor project rules and safe local workflow are configured.
@@ -60,10 +62,11 @@ ChatGPT can coordinate through its connected GitHub actions and maintain reposit
 Record exact GitHub commit SHAs and fetch the saved files after creation. Local Cursor checks must be run by the owner/agent and recorded only after actual execution.
 
 ## Next action
-1. Verify all created files on this branch.
-2. Update agent CURRENT/WORKLOG and this task record with the final setup commit.
-3. Ask owner to pull the latest branch in Cursor using a safe, copy-ready command.
-4. Continue with free-plan verification, Cursor project rules and local test inventory.
+1. Owner fast-forward-pulls the latest `ai-team/operating-handbook` branch in the local Cursor clone.
+2. Verify Cursor free-plan status without trial/payment.
+3. Inspect/configure Cursor project rules without modifying application code.
+4. Inventory local test commands and capture baseline results.
+5. Demonstrate the first scoped Cursor handoff and independent Claude review when available.
 
 ## Change log
 - 2026-12-03: Owner approved the agent workspace/task-record structure. ChatGPT updated the canonical handbook to v2.1 and initialized persistent records.
@@ -84,3 +87,5 @@ The following file-creation commits were returned by GitHub and the saved files 
 - TASK-001 record: `274d600fb63880e70974bcdeddac02896a5631d1`
 
 All nine expected paths were fetched again from the branch and returned non-empty content. The handbook then received a follow-up update to correct the Cursor next-step instructions; its commit is `f56e0b0899ebc2786709d777b94d9d5aaad7587d`.
+
+- 2026-12-03: Owner approved ChatGPT as the central manager/single command interface. Created `agents/chatgpt/MANAGER_GUIDELINES.md` (commit `17efbb9e7951cd7875d6264f2bc352d4fc6fe07f`) and updated the central handbook and ChatGPT records to make this workflow persistent.
