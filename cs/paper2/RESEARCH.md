@@ -1054,3 +1054,148 @@ The May/June 2026 Principal Examiner Report for Teachers was reviewed for Paper 
 - Cambridge May/June 2026 Principal Examiner Report for Teachers, Paper 21 and Paper 22 sections: https://dynamicpapers.com/paper/2026/11/9618%20Computer%20Science%20June%202026%20Examiner%20Report/
 - Cambridge May/June 2026 Paper 21 question paper/mark scheme: https://dynamicpapers.com/paper/2026/11/9618%20Computer%20Science%20June%202026%20Question%20Paper%20%2021/ and https://dynamicpapers.com/paper/2026/11/9618%20Computer%20Science%20June%202026%20Mark%20Scheme%20%2021/
 - Cambridge May/June 2026 Paper 22 question paper/mark scheme: https://dynamicpapers.com/paper/2026/11/9618%20Computer%20Science%20June%202026%20Question%20Paper%20%2022/ and https://dynamicpapers.com/paper/2026/11/9618%20Computer%20Science%20June%202026%20Mark%20Scheme%20%2022/
+
+
+## 25. Sections 11–12 syllabus-to-assessment map — current 2027–2029 scope
+
+This entry formalises the Section 11 and 12 evidence already surfaced in Sections 18, 23 and 24. It distinguishes the exact syllabus objectives from integrated past-paper tasks.
+
+### Section 11 — Programming
+
+#### 11.1 Programming Basics
+
+**Syllabus requirements**
+- Translate a given design in a flowchart or structured English into pseudocode.
+- Declare and initialise constants; declare variables; assign values; write arithmetic/logical expressions; input from keyboard; output to console.
+- Use built-in functions and library routines. Functions not included in the pseudocode guide will be supplied; string manipulation functions will always be supplied.
+
+**Assessment evidence and mark expectations**
+- May/June 2026 Paper 21 Q2 tests Boolean variables, AND logic, a compound expression and assignment to a status variable. The examiner report notes candidates substituted language-specific logical operators for Cambridge pseudocode AND and omitted grouping brackets.
+- May/June 2026 Paper 22 Q1 tests STRING declaration, password-length checks, per-character extraction and classification using supplied functions. The examiner report records wrong data types (VARCHAR), incorrect function names instead of LENGTH/MID/IS_NUM, hard-coded length values and incorrect flag logic.
+- May/June 2026 Paper 23 Q5 tests file input and string parsing in a procedure; the mark scheme requires opening the text file, reading lines, extracting substrings, comparing the correct fields, handling EOF and closing the file. The string/file content is Section 10, while the subroutine framework is Section 11.3.
+- May/June 2026 Paper 22 Q6 tests a function with input validation, a returned padded string and a 2D array population procedure; the examiner report highlights loops, correct character extraction and exact CHAR array syntax.
+- May/June 2026 Paper 21 Q5 expects use of DIV and MOD for pack/remainder calculations, with a REAL result. The report explicitly notes the need to use the Insert and not use CALL for a function in an expression/assignment.
+
+**Teaching implications**
+- Teach exact Cambridge pseudocode vocabulary and syntax, not a mixture of Python/C-like constructs.
+- Distinguish assignment from comparison; explain when parentheses are needed to preserve Boolean meaning.
+- Teach how to read the Insert's function name, parameters, argument types, return type and examples; don't require memorising supplied functions.
+- Model the complete path from a design to pseudocode: variables, initial values, inputs, processing, decisions/loops, outputs.
+- Include tracing and correction of syntax/type/function errors as well as writing from scratch.
+
+#### 11.2 Constructs
+
+**Syllabus requirements**
+- IF with ELSE and nested IF; CASE.
+- Count-controlled, post-condition and pre-condition loops.
+- Justify why one loop structure may be better suited than another.
+
+**Assessment evidence**
+- June 2026 Paper 21 Q1 and Paper 23 Q1 test identifying and tracing loop types, including count-controlled loops with STEP and post-condition loops.
+- June 2026 Paper 21 Q2 and Paper 23 Q2 test IF and Boolean conditions.
+- June 2026 Paper 22 Q1 uses nested validation logic and a loop over password characters.
+- June 2026 Paper 22 Q6 uses a post-condition loop to validate plaintext length and a nested-loop 2D-array fill.
+- October/November 2025 Paper 22 Q3 uses nested FOR loops to populate a Boolean lookup array.
+- The June 2026 examiner report says candidates often failed to distinguish a count-controlled loop from simply naming a FOR loop; STEP caused trace errors. It also identifies missing loop boundaries/termination conditions, Boolean operator substitutions, and incorrect use of functions.
+
+**Teaching implications**
+- Teach loop selection by control requirement: known number of repetitions, condition checked before entry, or condition checked after at least one execution.
+- Compare pre-condition vs post-condition and show zero-iteration vs at-least-one-iteration behaviour.
+- Teach FOR bounds as inclusive and STEP effects; trace start/end/step explicitly.
+- For every loop, students should identify initialisation, repeated work, update and termination condition.
+- Teach nested IF/CASE where they simplify multi-way decisions; avoid using CASE for conditions that cannot be expressed as a selector/value match.
+
+#### 11.3 Structured Programming
+
+**Syllabus requirements**
+- Define and use procedures; explain when they are appropriate.
+- Use zero, one or more parameters passed by value or reference.
+- Define and use functions; explain when appropriate.
+- Use terminology: header, interface, parameter, argument, return value.
+- Write efficient pseudocode.
+
+**Assessment evidence**
+- June 2026 Paper 21 Q5 tests a function returning a calculated price and a call in an assignment; the examiner report explicitly says CALL is not used for a function call in an expression.
+- June 2026 Paper 22 Q5 integrates bubble sort with a Swap procedure and asks about parameter passing; the examiner report says many candidates failed to explain BYVAL vs BYREF effects and incorrectly introduced globals when asked to change a procedure's parameter mode.
+- June 2026 Paper 23 Q5 requires a procedure with parameters and file operations; Q8 requires a function using a 2D array of records and returning a result.
+- October/November 2025 Paper 22 Q6 requires a four-parameter string-comparison function; Q7 asks candidates to explain a structure-chart interface symbol and write module headers with parameters; Q8 uses a module over an array of records.
+
+**Teaching implications**
+- Procedure: performs an action; call with CALL; may have parameters; no return value.
+- Function: computes and returns a value; used in an expression/assignment; one return value; no CALL prefix.
+- Distinguish parameter (formal name in header) from argument (actual value supplied at call).
+- Teach header/interface syntax, local declarations, parameter types, return type and return statement.
+- BYVAL passes a value/copy; BYREF allows the subroutine to change the caller's variable. Use examples that visibly compare before/after values.
+- Teach efficient design: avoid redundant passes/loops, use appropriate data structures and terminate searches when possible. Keep efficiency explanation tied to the actual algorithm, not vague claims such as “faster”.
+
+### Section 12 — Software Development
+
+#### 12.1 Program Development Life Cycle
+
+**Syllabus requirements**
+- Purpose of a development life cycle.
+- Need for different lifecycles depending on program; waterfall, iterative and RAD.
+- Principles, benefits and drawbacks of each.
+- Analysis, design, coding, testing and maintenance stages.
+
+**Assessment evidence**
+- October/November 2025 Paper 22 Q7 asks candidates to identify the lifecycle stage for specific activities (structure chart production, adapting software to new hardware, gathering customer requirements, IDE auto-complete) and name the customer testing stage after alpha and beta.
+- May/June 2026 Paper 21 Q3 uses a business system replacement scenario and asks about feasibility study, stages and testing. May/June 2026 Paper 22 Q1 asks for lifecycle stages and design-stage outputs in an alarm-system scenario.
+- The 2026 examiner report warns candidates to identify the stage actually described: for example, an analysis-stage activity should not be answered with testing or feasibility-study terms when the question asks for a different activity. It also emphasises exact testing-method terminology.
+
+**Teaching implications**
+- Teach each stage with purpose, typical inputs/activities and outputs, not just a memorised list.
+- Compare waterfall, iterative and RAD in terms of sequence, customer feedback, flexibility, speed/prototyping, documentation/control and suitability. Each advantage/disadvantage must be tied to the model.
+- Use scenario classification exercises where students match an activity to the stage and justify the match.
+- Distinguish alpha, beta and acceptance testing; customer-run final acceptance is not interchangeable with developer testing.
+
+#### 12.2 Program Design
+
+**Syllabus requirements**
+- Use structure charts to decompose a problem into sub-tasks and show parameters passed between modules/procedures/functions.
+- Describe purpose; construct a structure chart; derive equivalent pseudocode.
+- Understand purpose of state-transition diagrams to document an algorithm.
+
+**Assessment evidence**
+- October/November 2025 Paper 22 Q7 asks candidates to interpret a curved arrow on a structure chart and write module headers for named modules with given data requirements.
+- May/June 2026 Paper 22 Q1 asks candidates to identify states and events in an alarm-system state-transition diagram and Q1(d) asks for design-stage artefacts.
+- June 2026 examiner report notes candidates confused a state with an event, suggested states unrelated to the scenario, or repeated events already provided.
+- June 2024/2025 and November 2025 Paper 21/22 examples show that structure charts can be used as design artefacts alongside identifier tables and flowcharts; keep the chart's purpose, module hierarchy and parameter/interface notation distinct from a flowchart's control-flow notation.
+
+**Teaching implications**
+- Structure chart: hierarchy of modules/subtasks and their relationships/interfaces/parameters; it is not a flowchart and does not show step-by-step control flow.
+- Teach module decomposition from a scenario, parameter passing directions where shown, and how the chart maps to procedure/function headers and calls.
+- State-transition diagram: states are the system's conditions/modes; events trigger transitions; transitions may have conditions/actions as appropriate. Keep the example scenario consistent and distinguish state names from events.
+- Teach deriving equivalent pseudocode from a small structure chart, while reserving detailed procedure/function syntax for Section 11.3.
+
+#### 12.3 Program Testing and Maintenance
+
+**Syllabus requirements**
+- Expose and avoid faults; locate, identify and correct syntax, logic and run-time errors.
+- Understand and select testing methods: dry run, walkthrough, white-box, black-box, integration, alpha, beta, acceptance, stub.
+- Understand need/content of a test strategy and test plan.
+- Choose normal, abnormal and extreme/boundary data.
+- Explain continuing maintenance and distinguish perfective, adaptive and corrective.
+- Analyse an existing program and amend it to enhance functionality.
+
+**Assessment evidence**
+- May/June 2026 Paper 22 Q1(c) asks for invalid test data where each example violates one validation rule but satisfies the other two. Examiner feedback says some candidates violated more than one rule, used the wrong character case or gave a reason inconsistent with the tested rule.
+- May/June 2026 Paper 22 Q1(f) asks for integration testing and a method to replace a module that does not work as expected so testing can continue; the mark scheme describes a stub as a simple/dummy replacement module that returns an expected value or output.
+- May/June 2026 Paper 21 Q3 tests development stages and testing vocabulary; October/November 2025 Paper 22 Q7 tests the customer acceptance stage after alpha and beta.
+- The June 2026 examiner report says testing-method names alone may not be enough when a description is requested; test-data examples need precise, isolated rule violations and reasons.
+- The 2026 Paper 22 examiner report also records confusion between states and events, relevant to Section 12.2 rather than testing itself.
+
+**Teaching implications**
+- Define each error type and show how it appears: syntax (invalid language form), logic (runs but wrong result), run-time (failure during execution).
+- Teach a systematic debugging path: reproduce, locate, identify error category, correct, re-test relevant cases.
+- Compare testing methods by who performs them, when, what is examined and why selected.
+- Distinguish a test strategy (overall approach/coverage) from a test plan (specific tests, data, expected results, execution).
+- Test data should include normal, abnormal and extreme/boundary values; a good test isolates the condition being tested and states the expected result/reason.
+- Maintenance: corrective fixes faults; adaptive changes to a changed environment; perfective improves/enhances performance or functionality. Tie each to a concrete scenario.
+
+### Current global audit judgement
+
+- Section 9 is fully researched and closed.
+- Section 10 has a substantial evidence map and a dedicated 2026 examiner-report review; the remaining step is a final checklist against all 2027–2029 bullets and any gaps in 2024–2025 examiner evidence.
+- Sections 11 and 12 now have full syllabus-to-question-form maps and recent examiner-report observations. The remaining step is a final mark-scheme spot-check for any unsupported claims and a cross-check against the 2027–2029 guide and syllabus.
+- The overall Paper 2 research gate is not yet closed. No student notes should be drafted until the remaining cross-audit and source inventory are complete.
