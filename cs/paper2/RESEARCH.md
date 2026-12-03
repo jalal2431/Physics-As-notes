@@ -1963,3 +1963,31 @@ The remaining blank-line policy is now explicit: one-or-more NEWLINE tokens sepa
 A final lightweight EBNF reference scan reports **69 productions and zero unresolved lower-case references**, after accounting for documented semantic aliases and lexical character classes. This is a static documentation check only. The lexer still passes 29/29; no parser execution is claimed.
 
 Latest workshop branch head: `8eff32d05c214fb9a2b0a94c718164b6ad440c77`.
+
+
+## 38. Lexer boundary regression expansion and grammar-token alignment — 4 December 2026
+
+**Workshop branch head:** `9e8b44ee12bc47662c43e079e98c955247bc8f4c`
+
+### Lexer regression expansion
+Added eight edge-case tests, bringing the suite from 29 to **37 tests**:
+- CR-only line endings;
+- comments terminated by CR-only line endings;
+- Gregorian century leap-year validation (2000 accepted, 1900 rejected);
+- first supported positive DATE year 0001;
+- DATE token followed by punctuation;
+- DATE-shaped prefix followed by an identifier or underscore suffix is not silently accepted as a DATE token.
+
+The saved lexer and test suite were re-fetched from the branch and executed together in an isolated JavaScript runtime: **37/37 passed**. This is a direct test execution, not a GitHub Actions/CI result.
+
+### Grammar/lexer alignment
+- Replaced an over-escaped physical-newline EBNF spelling with the actual lexical token: `newline ::= NEWLINE`. The lexer normalises LF, CRLF and CR into that token.
+- Removed duplicate semantic-alias definitions from the grammar notes.
+- A fresh static EBNF reference scan reports **68 productions and zero unresolved lower-case production references**, after accounting for documented semantic aliases and lexical character classes.
+- Updated the grammar, coverage matrix, parser test plan and product specification to report 37 lexer tests.
+
+### Scope and remaining work
+- Parser, AST builder, semantic analyser, interpreter, execution worker, editor UI and debugger are still not implemented.
+- The 31 end-to-end vectors remain acceptance designs and have not been run.
+- No production files, Paper 1 files, database, authentication or deployment settings were changed.
+- Next: continue the official-guide-to-grammar audit and turn the parser conformance plan into automated tests as the parser is implemented. Do not claim parser coverage until the parser exists.
