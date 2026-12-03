@@ -497,7 +497,86 @@ Reviewed the full question-paper text and selected sections:
 - Cambridge official 2027–2029 syllabus: https://www.cambridgeinternational.org/Images/721397-2027-2029-syllabus.pdf
 - Cambridge official 2027–2029 pseudocode guide: https://www.cambridgeinternational.org/Images/721401-2027-2029-pseudocode-guide.pdf
 
-## 16. Current progress checkpoint
+
+
+## 17. Chapter 1 specific research — Section 9 (research kickoff, not notes draft)
+
+Overall research has progressed enough to begin the first chapter's targeted evidence review. This section records the research findings and design requirements; it is not the finished student-facing chapter.
+
+### Chapter 1 exact coverage
+Chapter 1 must cover only the official Section 9 requirements:
+- 9.1 Abstraction: why it is needed, benefits, purpose, and constructing an abstract model by retaining essential details.
+- 9.1 Decomposition: break a problem into sub-problems, leading to modules (procedures/functions).
+- 9.2 Algorithm: a solution to a problem expressed as a sequence of defined steps.
+- Meaningful identifiers and identifier tables.
+- Input, process and output.
+- Sequence, selection and iteration.
+- Structured English, flowcharts and pseudocode as ways to document algorithms.
+- Convert structured English to pseudocode; convert flowcharts to pseudocode; draw flowcharts from structured English and pseudocode.
+- Stepwise refinement until the algorithm is sufficiently detailed to be programmed.
+- Use logic statements to define parts of a solution.
+
+Boundary: procedures/functions are introduced here as the consequence of decomposition, but their full syntax, interfaces, parameters, BYVAL/BYREF and return behaviour belong to Section 11.3 and should be developed in Chapter 3. State-transition diagrams are explicitly in Section 12.2, so they belong in Chapter 4, not Chapter 1. Searching/sorting algorithms such as bubble sort and linear search belong in Chapter 2 (Section 10.2), not Chapter 1.
+
+### Past-paper evidence for Section 9
+- May/June 2026 Paper 22 includes a scenario-based abstraction question (tool-hire system), asking candidates to identify relevant data/process information and explain abstraction. The 2026 question-by-question mark-scheme analysis highlights that responses need to distinguish essential data from irrelevant stored information and justify choices in the context of the task.
+- May/June 2024 Paper 21 includes expression/data-type evaluation in the opening question; this is useful integrated practice for algorithm-reading foundations but is not itself a direct Section 9-only question.
+- 2021–2023 topical Section 9.1/9.2 compilation contains abstraction, decomposition, algorithm representations, flowchart interpretation, state-transition material, validation and algorithm completion. However, some questions are cross-tagged or overlap with Section 12; use the official syllabus location rather than trusting a topical site's label.
+- Recent 2025/2026 questions repeatedly combine Section 9 planning with Section 10/11/12 content. Therefore notes must teach Section 9 as the design foundation for later data/programming chapters, while preserving clear section boundaries.
+
+### Mark-scheme and examiner technique for Section 9
+- For abstraction: state what is kept and why it is needed for the specific task; state what is removed because it is not relevant to the task. "Remove unnecessary details" alone may be too generic when the question asks for examples or justification.
+- For decomposition: identify actual sub-problems from the scenario and explain how each becomes a manageable module. Generic "break it into smaller parts" may not satisfy a question asking for examples or context.
+- For algorithm definitions: include the key idea of a finite/ordered sequence of defined steps that solves a problem; distinguish an algorithm from a program implementation where relevant.
+- For identifier tables: use meaningful names; identify type and purpose in the scenario. "Stores an integer" describes type, not purpose.
+- For IPO: explicitly separate information received, transformations/decisions, and results produced. Some algorithms use existing data as well as keyboard input; do not imply all input must be typed by a user.
+- For constructs: identify both the construct and the role it plays in the given algorithm. Selection chooses a path based on a condition; iteration repeats steps; sequence runs steps in order.
+- For flowcharts: symbols and arrow direction must match the logic; decisions need clearly labelled branches; loops must return to the correct condition/step; translation must preserve initialisation, tests, actions and termination.
+- For stepwise refinement: show a hierarchy of increasingly detailed steps, not merely a list of unrelated tasks. The final level should be specific enough to implement.
+- For logic statements: make the Boolean condition match the scenario exactly; explain AND/OR/NOT using the condition being tested, not vague paraphrase.
+
+### Public teaching-resource comparison — Section 9
+**Examplicity (public revision guide):**
+- Organises Section 9 into abstraction, decomposition, identifier tables/IPO, three constructs, algorithm representations, loop-stopping patterns, flowcharts, stepwise refinement, logic statements and additional common algorithm patterns.
+- Strengths observed: scenario-based explanation, examples that retain the same logic across structured English/pseudocode/flowchart, worked traces, interactive checks, and explicit exam-focus notes.
+- Useful design inspiration: one concept → one worked example → one guided check → exam application. The chapter should connect each representation, not teach them as isolated definitions.
+- Scope caution: the site includes additional general patterns (totals, averages, maximum/minimum, sentinel/rogue values, validation loops) that are useful transferable algorithm practice but are not all separately named Section 9 learning objectives. Include them only where they support an explicit objective or recur in current-syllabus questions, and label as common patterns rather than syllabus headings.
+
+**Tes teacher resource bundle:**
+- Public listing shows a paid 2027–2029 Section 9 lesson set for abstraction/decomposition, identifiers/IPO, constructs, representations/flowcharts, stepwise refinement and logic statements.
+- The listing confirms an independent teacher's useful lesson decomposition and advertises slides, worksheets and mark-scheme-style answers. Full materials are paid and have not been accessed; no purchase or copying is required.
+
+**Pastlit topical bank:**
+- Public topical bank presents 2021–2023 computational-thinking questions with mark schemes and variants.
+- Useful for locating older practice on abstraction, decomposition and algorithm representation. Since some included material overlaps Section 12 (e.g. state-transition diagrams) and older syllabus wording, reclassify each question against 2027–2029 sections before using it.
+- Do not copy question wording, images or mark schemes into StudyHub.
+
+### Chapter 1 teaching design requirements (to apply after research is complete)
+1. Begin with a real-world problem and show how the task requirements determine what information is relevant.
+2. Use a clear before/after abstraction model only if the model visibly shows what was retained/removed and why.
+3. Show decomposition as a hierarchy from one problem to meaningful sub-problems/modules. Do not over-teach procedure/function syntax here.
+4. Use one coherent scenario to demonstrate identifier table, IPO, algorithm and representation translation.
+5. Flowchart symbols must be labelled accurately and linked to corresponding pseudocode/structured-English steps.
+6. Include a worked translation in both directions, not just three disconnected examples.
+7. Use a small stepwise-refinement example with progressive detail and an explicit stopping criterion (when sufficiently detailed to implement).
+8. Teach Boolean logic in context, including how to reason about combined conditions.
+9. Include common exam command words and answer structures (state, identify, describe, explain, construct/complete) with original questions and fully reasoned answers.
+10. Add a small interactive flowchart/logic or refinement activity only if it enables learners to manipulate the algorithm and see the effect; do not add a generic quiz widget just to increase interactivity.
+
+### Chapter 1 outstanding research
+- Finish a per-bullet question-to-mark-scheme map for each 9.1/9.2 requirement.
+- Inspect additional question variants (2024–2026) for direct abstraction/decomposition/flowchart/identifier-table/IPO/refinement/logic questions and record their task types, not copyrighted wording.
+- Verify standard flowchart symbols and conventions using a reliable computing education reference, then keep the syllabus and exam papers as assessment authorities.
+- Compare alternative explanations of abstraction/decomposition and algorithm representation; resolve any terminology differences in favour of Cambridge wording.
+- After research, draft Chapter 1 and run a strict "notes-only answerability" audit using original questions modelled on past-paper structures plus selected public questions where copyright permits analysis only.
+
+### Additional Section 9 research links
+- Examplicity Section 9 guide: https://revision.examplicity.org/computer-science/9618/algorithm-design-and-problem-solving
+- Pastlit Section 9.1 computational-thinking question bank: https://pastlit.com/alevel/computer-science-9618/topical/9-algorithm-design-and-problem-solving/9-1-computational-thinking-skills/paper-2
+- Tes Section 9 teacher-resource listing: https://www.tes.com/en-us/teaching-resource/cambridge-a-level-computer-science-9618-section-9-algorithm-design-and-problem-solving-5-lessons-13633585
+- Cambridge 2027–2029 Section 9 syllabus: https://www.cambridgeinternational.org/Images/721397-2027-2029-syllabus.pdf
+
+## 18. Current progress checkpoint
 
 - Paper 1 remains frozen at final release-readiness checkpoint Section 52; no deployment or merge has occurred.
 - New Paper 2 branch created: `cs/paper2-notes`, based on `cs/notes-quality-upgrade`.
@@ -505,4 +584,4 @@ Reviewed the full question-paper text and selected sections:
 - Reviewed June 2026 variants 21/22/23; November 2025 variants 21/22/23; June 2025 variant 21 and June/November 2024 examiner-report commentary (variants 21/22/23 where available). The 2027–2029 syllabus has been rechecked line-by-line for sections 9–12, and the official pseudocode guide's full structure and Paper 2-relevant syntax have been audited.
 - Pseudocode Pro, PapersDock, CS with ZAK, Sir Aamir Iqbal, Wai Lin Htet, Save My Exams, ZNotes and Cambridge-endorsed textbook resources reviewed at public-page level; source/material reuse not authorised.
 - No Paper 2 source code or chapter notes have been implemented yet.
-- Next task: continue the full research matrix and theory-question coverage audit, then do chapter-specific research in order. Do not draft chapter notes until the overall research baseline is sufficiently broad and the chapter-specific evidence is ready.
+- Next task: continue the Section 9 chapter-specific question-to-mark-scheme map and verify flowchart conventions; then complete Chapter 1 research before drafting. No notes should be drafted until that chapter-specific evidence is ready.
