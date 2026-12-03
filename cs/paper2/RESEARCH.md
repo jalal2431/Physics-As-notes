@@ -585,3 +585,89 @@ Boundary: procedures/functions are introduced here as the consequence of decompo
 - Pseudocode Pro, PapersDock, CS with ZAK, Sir Aamir Iqbal, Wai Lin Htet, Save My Exams, ZNotes and Cambridge-endorsed textbook resources reviewed at public-page level; source/material reuse not authorised.
 - No Paper 2 source code or chapter notes have been implemented yet.
 - Next task: continue the Section 9 chapter-specific question-to-mark-scheme map and verify flowchart conventions; then complete Chapter 1 research before drafting. No notes should be drafted until that chapter-specific evidence is ready.
+
+
+## 19. Chapter 1 Section 9 research — question-to-assessment map and flowchart conventions
+
+This section extends the targeted research in Section 17. It remains research documentation, not student-facing notes. Evidence below distinguishes direct Section 9 assessment from questions that integrate later syllabus sections.
+
+### Flowchart conventions verified against Cambridge assessment evidence
+
+The Cambridge May/June 2024 Paper 21 Question 2(a) asks candidates to complete a five-mark program flowchart. The official Cambridge mark scheme explicitly awards marks for:
+- initialising both counters;
+- incrementing the attempt counter for each input pair;
+- comparing the two inputs and conditionally incrementing a success counter;
+- testing whether the required number of successful comparisons has been reached, with Yes/No branch labels;
+- outputting the required result when complete, otherwise returning to the input step.
+
+The paper and mark scheme demonstrate the required conventions in actual 9618 assessment: START/END terminators; process boxes for initialisation and updates; input/output parallelograms; decision diamonds; directional flow lines; labelled decision exits; and loop-back arrows that return to the correct point. The flowchart must show the actual algorithm state and control flow, not merely contain the right symbols. The mark scheme's five-mark breakdown makes initialisation, update placement, decision logic, branch labels and termination/output separately assessable.
+
+For the chapter, teach the standard basic symbol set:
+- rounded terminator: start/end;
+- rectangle: process (assignment/calculation);
+- parallelogram: input/output;
+- diamond: decision, with two clearly labelled exits in the simple selection/iteration diagrams used for this course;
+- arrow: direction/order of control flow.
+A predefined-process symbol may be introduced only when needed to show a named module defined elsewhere; it is not a substitute for explaining the algorithm's control flow. Do not overload the first explanation with document, database, preparation or other specialist symbols.
+
+A reliable reference for the basic symbol meanings is the Cambridge-endorsed *Cambridge IGCSE and O Level Computer Science* second edition, chapter 7.2, which explains terminators, process, input/output and decision symbols and specifically notes that decision symbols can represent selection and repetition, with two outgoing branches labelled. However, the current 9618 Paper 2 question paper and Cambridge mark scheme remain the assessment authority. The 2024 Paper 21 official mark scheme is the strongest direct evidence for what students must be able to read and complete.
+
+### Section 9 requirement → question form → mark-worthy response map
+
+| Official Section 9 skill | Representative assessment form/evidence | What a complete response must demonstrate |
+|---|---|---|
+| Explain the need, benefits and purpose of abstraction | June 2026 Paper 22, Question 2(a) asks about abstraction in a scenario; 2(b) asks for relevant data items. Examiner report says generic claims such as “simplify the program” or “make data easy to understand” were too vague. | Explain that abstraction creates a task-relevant model by retaining essential details and excluding irrelevant complexity; link the retained data/processes to the specific task. When asked for items, give distinct, scenario-relevant items, not overlapping examples or information outside the stated system. |
+| Produce an abstract model with essential details | June 2026 Paper 22, Question 2(b) asks for four data items in the tool-hire context; report notes that customer name and address were not distinct enough as separate responses and unrelated data such as “number of items” was outside the scenario. | Identify distinct information genuinely required by the task; distinguish entities/attributes that are useful from incidental details. If asked to justify, state why each retained detail is needed and why omitted detail is irrelevant. |
+| Decompose a problem into sub-problems/modules | Mixed scenario-design questions; June 2024 Paper 21 Question 7 is associated with abstraction, data, module and structure-chart concepts, but it also reaches beyond Section 9 into program modules/subroutines. June 2026 Paper 22 Question 2(d) recognises a flowchart and identifier table as design artefacts. | Name meaningful sub-problems drawn from the scenario (e.g. collect inputs, validate them, calculate a result, produce a report), show how each contributes to the whole solution, and identify the module boundary. Do not answer only “split it into smaller parts”. Teach the module idea here; reserve procedure/function syntax, interfaces and parameter passing for Section 11.3. |
+| Define an algorithm | Tested as an underpinning concept across algorithm-design and pseudocode questions rather than isolated in the sampled recent variants. | State that an algorithm is a solution to a problem expressed as a sequence of defined steps. A program is an implementation of an algorithm in a programming language; do not conflate the two. |
+| Choose meaningful identifiers and construct an identifier table | June 2025 Paper 21 Question 1 uses an identifier table in a shop-stock scenario; June 2026 Paper 22 Question 2(d) names an identifier table as a design artefact. | Use valid, meaningful, consistent identifiers; for each entry provide the correct data type and a scenario-specific purpose/meaning. A data type alone (e.g. “INTEGER”) is not an explanation of purpose. Avoid names that are reserved words or too vague to reveal their role. |
+| Separate input, process and output | June 2024 Paper 21 Question 2(a) flowchart requires repeated input, counter updates/comparisons, and a final output; June 2026 Paper 22 Question 3 requires a coherent structured-English algorithm. | Identify the information entering the algorithm (not necessarily only keyboard input), the transformations/calculations/decisions, and the result(s) produced. Ensure every output follows from the required processing and is not confused with an internal variable update. |
+| Use sequence, selection and iteration | June 2026 Paper 21 Question 1(a) tests recognition of a count-controlled loop and 1(b) traces its iterations; Question 2(a)(ii)–(iii) tests Boolean conditions and alternative selection forms. June 2026 Paper 22 Question 3/4 tests the construction and logical flow of an algorithm. | Identify the correct construct and explain its role. Sequence executes in order; selection chooses a path based on a Boolean condition; iteration repeats a block under a defined control/termination rule. For a loop, state where it begins, what is repeated and the precise stopping condition. |
+| Document an algorithm using structured English | June 2026 Paper 22 Question 3: the examiner report praises coherent, well-structured structured-English algorithms and criticises vague steps, unclear flow, copied wording from the question and missing logical order. | Write actionable steps in a logical sequence, use precise verbs and conditions, state repetitions and termination, and show how information moves through the solution. Repeating the scenario statement is not an algorithm. |
+| Translate between structured English, flowcharts and pseudocode | June 2024 Paper 21 Question 2(a) is a direct flowchart completion task; June 2026 Paper 22 Question 3 tests structured-English construction. These support a single worked algorithm translated between all three representations. | Preserve the same initialisation, inputs, processing, condition tests, branch outcomes, loop-back point and outputs in every representation. Translation changes notation, not the algorithm's behaviour. |
+| Use stepwise refinement | Recent sample evidence is mostly integrated design work rather than a clearly isolated question explicitly naming stepwise refinement. The 2026 Paper 22 design-artefact question and its structured-English algorithm question provide adjacent evidence for breaking a scenario into progressively more precise design steps. | Start with a high-level task, expand each vague step into smaller operations, and stop when every step is sufficiently precise to implement. Make clear that refinement adds detail without changing the overall goal. Avoid claiming the sampled questions explicitly assessed the term when they did not. |
+| Use logic statements to define parts of a solution | June 2026 Paper 21 Question 2(a)(ii)–(iii) requires Boolean conditions using AND/OR and correct grouping; examiner report identifies use of programming-language equivalents instead of Cambridge pseudocode AND and omission of brackets around a combined OR clause as errors. June 2026 Paper 22 algorithm work also requires conditions that match scenario rules. | Translate each rule into a Boolean expression; use AND, OR and NOT with correct grouping; distinguish assignment from comparison; ensure the condition accepts exactly the intended cases. Use the Paper 2 Insert's syntax, not a programming-language substitute. |
+
+### Additional examiner evidence and teaching implications
+
+**June 2026 Paper 21 examiner report**
+- Q1(a) candidates were expected to identify a count-controlled loop; simply saying “FOR loop” was not the technical description sought. Q1(b) required tracing the number of iterations and understanding STEP.
+- Q2(a)(ii) accepted a Boolean condition in prose or pseudocode, but candidates lost accuracy by using a language-specific operator instead of the Cambridge pseudocode operator AND. Q2(a)(iii) allowed either an IF structure or a single assignment, but grouping brackets around a combined OR clause mattered.
+- Q4 required turning a scenario into ordered steps. Candidates often failed to distinguish a total from a count, omitted where a loop begins/ends or its terminating condition, or repeated the question rather than describing processing.
+- General guidance stresses command words: state/name can be brief; explain/describe need developed detail. It also stresses precise technical language and clear, complete algorithm structure.
+
+**June 2026 Paper 22 examiner report**
+- Q2(a) shows that a definition-like generic phrase is not enough to explain abstraction; Q2(b) shows that chosen data must be distinct and scenario-relevant.
+- Q2(d) identifies a flowchart and identifier table among acceptable design artefacts. This supports teaching them as planning representations, not merely as diagram/table definitions.
+- Q3 shows that structured English is assessed for coherence, precise steps and visible logical flow; copying the question stem is not a substitute.
+- Q4's stack/ADT content is not Chapter 1; it is recorded here only as a reminder not to over-classify every question in a mixed paper as Section 9.
+
+**June 2024 Paper 21**
+- Q2(a) is direct evidence for flowchart completion and the mark scheme makes each control-flow feature explicit.
+- The 2024 examiner report's overall Paper 2 guidance says candidates must analyse and understand the scenario before designing a solution, use precise and specific answers, and follow the question's command word. This aligns with the 2026 examiner feedback.
+
+### Current chapter coverage judgement
+
+The evidence now supports a complete teaching design for the Section 9 syllabus bullets. The strongest direct recent assessment anchors are:
+- abstraction and task-relevant data selection: June 2026 Paper 22 Q2(a)–(c);
+- identifier table and design artefacts: June 2025 Paper 21 Q1; June 2026 Paper 22 Q2(d);
+- structured English and scenario-to-steps design: June 2026 Paper 22 Q3 and June 2026 Paper 21 Q4;
+- Boolean logic and construct selection/tracing: June 2026 Paper 21 Q1–Q2;
+- flowchart conventions and completion: June 2024 Paper 21 Q2(a), with a published Cambridge mark scheme.
+
+Evidence is less direct for a standalone decomposition or stepwise-refinement question in the sampled recent variants. These must still be fully taught because they are explicit syllabus outcomes; create original scenario-based exercises and model answers rather than implying that the recent sample directly asked those exact terms.
+
+### Sources added/checked
+- Cambridge May/June 2024 Paper 21 question paper: https://www.cambridgeinternational.org/Images/673630-june-2024-question-paper-21.pdf
+- Cambridge May/June 2024 Paper 21 mark scheme: https://www.cambridgeinternational.org/Images/673622-june-2024-mark-scheme-paper-21.pdf
+- Cambridge May/June 2024 examiner report (Paper 2 section): https://www.cambridgeinternational.org/Images/673617-june-2024-examiner-report.pdf
+- Cambridge May/June 2026 examiner report (Paper 2 variants 21–23; accessible text copy of the Cambridge report): https://dynamicpapers.com/paper/2026/11/9618%20Computer%20Science%20June%202026%20Examiner%20Report/
+- Cambridge-endorsed *Cambridge IGCSE and O Level Computer Science* second edition, section 7.2 (flowchart symbols): https://www.bisicomputing.com/wp-content/uploads/2022/12/IGCSE_ComputerScience_2023.pdf
+- Cambridge 2027–2029 official syllabus: https://www.cambridgeinternational.org/Images/721397-2027-2029-syllabus.pdf
+- Cambridge 2027–2029 official pseudocode guide: https://www.cambridgeinternational.org/Images/721401-2027-2029-pseudocode-guide.pdf
+
+### Remaining research before Chapter 1 notes
+- Check the remaining June/November 2024–2025 Paper 2 variants for any additional direct decomposition, stepwise-refinement, IPO and flowchart/structured-English evidence, and classify each as direct, integrated or out-of-scope.
+- Verify the exact 2025 identifier-table mark expectations from the corresponding public question/mark scheme.
+- Complete the cross-check of all Section 9 bullets against the official syllabus and current pseudocode guide, then freeze the Chapter 1 research checklist.
+- Only after those checks, draft Chapter 1 and perform the notes-only answerability audit with original questions and mark-point rubrics.
