@@ -1266,3 +1266,24 @@ Continued the Chapter 1 interactive-tool audit and found a small numerical incon
 - No merge, production deployment/promotion, billing change, quota bypass or metered desktop/browser use occurred. Visual/responsive, keyboard-only, screen-reader and live cloud-sync acceptance remain outstanding.
 
 **Next:** Continue the targeted interactive-tool and exam-answerability audit, then run a consolidated regression. Preserve the CS-only branch boundary and update this handover after the next substantial milestone.
+
+
+## 41. Processor bus-write visual completion correction — 4 December 2026
+
+Continued the Processor Fundamentals interactive-lab review and found that the bus-transfer stepper's final memory-write stage left its moving marker on the control bus. The explanatory text correctly said memory stored the data, but the visual marker implied that the control signal was still the active transfer.
+
+**Correction — Chapter 4**
+- The final write stage now moves the marker into the Main memory block (x=532, y=100) and labels it MEMORY.
+- The label is positioned next to the marker inside the memory block.
+- The preceding stages remain: address bus to memory, data bus to memory, WRITE control signal to memory, then memory stores the value.
+- The read sequence remains unchanged and ends with the data marker at the CPU-side data-bus endpoint, representing receipt into the MDR.
+
+**Verification**
+- Executed the actual updated `showBusFlow` function in an isolated harness.
+- All eight stages passed position/label checks: four read stages and four write stages. The final read stage ends at the CPU-side data bus; the final write stage ends inside Main memory with the MEMORY label.
+- Processor JavaScript parser compilation passed.
+- Latest source commit: `dab110698a626dbb8c89cb191b493c77ccd62fee`.
+- The earlier Section 40 sound-calculator tests remain passing at source commit `ddea4f717102192018110a051ffe9b9ab46147db`; the bus-stepper change is isolated to `cs/processor-fundamentals.js`.
+- No production, Maths or Physics files were changed. No merge, production deployment/promotion, billing change, quota bypass or metered desktop/browser use occurred.
+
+**Next:** Continue the targeted tool review and perform a consolidated regression across the full CS branch. Browser visual/accessibility and live cloud-sync acceptance remain outstanding.
