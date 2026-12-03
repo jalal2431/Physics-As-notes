@@ -2568,6 +2568,23 @@ Marking points:
 
 </details>
 
+
+## Question 30 — Editing linked-list data [2]
+
+A linked list is stored using Data and Next arrays. The node containing B is at index 4. The node must be edited so that it stores X instead.
+
+State:
+(a) which array element must be changed; [1]  
+(b) whether any Next value needs to change. [1]
+
+<details>
+<summary>Suggested answer and marking guidance</summary>
+
+(a) Change `Data[4]` to X.  
+(b) No. The node remains in the same position in the linked list, so its link and the links to it do not need to change.
+
+</details>
+
 # 14. Quick revision sheet
 
 ## Data types
