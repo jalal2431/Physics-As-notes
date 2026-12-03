@@ -313,10 +313,15 @@ Passing one category does not imply another passed. A READY Vercel deployment pr
 - Created `ai-team/operating-handbook` from current `main` so the updated handbook is not based on the old branch that is 247 commits behind main.
 - This file is the same canonical handbook path, updated in place as the team's sole operating document; no extra handover report is intended.
 
-### Pending in this session
+### Completed in this session
 
-- Write and re-fetch this updated handbook on `ai-team/operating-handbook`.
-- Verify the saved content and commit.
+- Wrote the updated handbook to `STUDYHUB-AI/README.md` on `ai-team/operating-handbook`.
+- Re-fetched the saved file and verified its contents (349 lines; current blob SHA `82229b963baff853e4efaa8bacec3f2c6cddaeed`).
+- Compared the handbook branch with `main`: it is exactly one commit ahead, zero behind, and the only changed path is this handbook.
+- Handbook commit: `79526cfea6a253aca266fb3a63d5b2b948f64e2f`.
+
+### Still pending
+
 - Continue local Cursor setup with the owner.
 
 ### Next owner action
