@@ -1446,3 +1446,30 @@ Continued the Chapter 4 interactive-lab audit with direct tests of the actual sh
 - Live visual/responsive, keyboard-only, screen-reader and cloud-sync acceptance remain pending.
 
 **Next:** Continue checking Chapter 2 topology/subnet labs and Chapter 3 buffer/control labs, then run the consolidated CS regression and checkpoint the results.
+
+
+## 48. IPv4 /31 and /32 subnet display accuracy — 4 December 2026
+
+Continued the Chapter 2 subnet-calculator audit. The existing host counts were correct for /31 and /32, but the output still displayed a conventional Broadcast field for both cases. This was misleading: RFC 3021 specifies that both addresses in a /31 point-to-point link are interpreted as host addresses and that directed broadcast to that link is not possible; RFC 4632 identifies /32 as a one-address host route.
+
+**Correction — Chapter 2 (cs/communication.js)**
+- /31 now displays the point-to-point prefix, both endpoint addresses, two usable addresses and an explicit note that the link has no directed-broadcast address; it no longer labels either endpoint as a broadcast address.
+- /32 now displays a host route and its single host address; it no longer labels that address as a subnet broadcast.
+- Ordinary prefix lengths (/0 through /30) retain their network ID, broadcast, usable range and host-count output.
+- Technical basis: RFC 3021, sections 2.1–2.2 (https://www.rfc-editor.org/rfc/rfc3021.html); RFC 4632, CIDR prefix table (https://www.rfc-editor.org/info/rfc4632/).
+
+**Verification**
+- Executed the actual updated subnet-calculator function and its actual IPv4 parser/formatter in an isolated harness.
+- /24 case 192.168.4.37 returned mask 255.255.255.0, network 192.168.4.0, broadcast 192.168.4.255 and 254 usable addresses.
+- /31 case 192.0.2.8 returned endpoints 192.0.2.8 and 192.0.2.9, two usable addresses and no misleading Broadcast field.
+- /32 case 192.0.2.8 returned a single-host route and one host address, with no misleading Broadcast field.
+- /0 calculation returned the expected 0.0.0.0 mask and 4,294,967,294 conventional usable addresses.
+- Invalid IPv4 octet 256 was rejected.
+- All five CS JavaScript files passed parser compilation using new Function.
+- GitHub compare: 115 commits ahead / 0 behind main; changed paths remain confined to cs/.
+- Latest source commit: 0fd66753cac87a8bc17d5755644e8f0e0240ae67.
+- Production main remains 8c084c09bd8a2d575c805c0f8bfde58489512356.
+- Live browser visual/responsive, keyboard-only, screen-reader and cloud-sync acceptance remain pending. No preview for this source SHA is verified.
+- No merge, production deployment/promotion, billing change, quota bypass, Maths/Physics edit or metered desktop/browser use occurred.
+
+**Next:** Continue testing the Chapter 2 topology and packet journey and Chapter 3 producer-buffer/control labs, then run the consolidated CS regression and checkpoint the results.
