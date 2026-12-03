@@ -55,6 +55,7 @@ var PseudocodeLexer = (function () {
     var source = String(sourceText == null ? "" : sourceText);
     var tokens = [];
     var index = 0;
+    var delimiterDepth = 0;
     var line = 1;
     var column = 1;
 
@@ -109,7 +110,9 @@ var PseudocodeLexer = (function () {
         } else {
           advance();
         }
-        add("NEWLINE", "\n", "\n", nlLine, nlColumn);
+        if (delimiterDepth === 0) {
+          add("NEWLINE", "\n", "\n", nlLine, nlColumn);
+        }
         continue;
       }
 
@@ -235,6 +238,8 @@ var PseudocodeLexer = (function () {
       if (ch === ":" || ch === "," || ch === "." || ch === "[" || ch === "]" ||
           ch === "(" || ch === ")") {
         advance();
+        if (ch === "[" || ch === "(") delimiterDepth += 1;
+        if ((ch === "]" || ch === ")") && delimiterDepth > 0) delimiterDepth -= 1;
         add("PUNCTUATION", ch, ch, startLine, startColumn);
         continue;
       }
