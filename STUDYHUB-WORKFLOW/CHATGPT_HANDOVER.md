@@ -982,3 +982,25 @@ Further extended the Chapter 1 bitmap calculator:
 - Browser visual, responsive, keyboard and screen-reader acceptance remains pending.
 
 Next: continue visual/interaction improvements across the remaining topics in all four chapters, then perform a Cambridge syllabus and past-paper coverage audit to ensure the notes enable students to answer representative questions.
+
+## 32. Live logic-gate diagram and mesh-link failure simulation — 4 December 2026
+
+**Chapter 3 — Hardware**
+- Added a live input/output diagram to the logic-gate explorer. Selecting NOT, AND, OR, NAND, NOR or XOR and changing A/B now updates the gate block, input-wire states, output-wire state, output indicator and accessible SVG description.
+- The NOT gate correctly hides the B input control; two-input gates show both inputs.
+- Tested the actual gate-value and gate-rendering functions for all six gate types and all four A/B combinations (24 cases). Every displayed diagram output matched the computed truth-table output.
+
+**Chapter 2 — Communication**
+- Added a mesh-only direct-link availability control to the topology simulator.
+- With the direct link available, Host A uses the direct route to the destination. When the direct link is marked failed, the simulator demonstrates an alternate route through intermediate hosts. The alternate path and number of steps change correctly for both Host C and Host D destinations.
+- Executed the actual topology-rendering function for both direct-link states and both destinations. Results: available link → two route vertices / three instructional steps; failed link to D → three route vertices / three steps; failed link to C → four route vertices / four steps. The route overlay and alternate-route explanation were present in each failure case.
+
+**Regression checks**
+- All four CS chapter scripts passed parser compilation.
+- Static IDs: hub 56, Chapter 1 67, Chapter 2 69, Chapter 3 72, Chapter 4 86; no duplicate IDs.
+- Static JS-to-HTML ID-reference scan found no unresolved references in the four chapter scripts.
+- Latest source commit: 8684716455d6cbc550d40c7694d5ebda0223b9d8. Branch comparison: 67 ahead / 0 behind main; compare lists only cs/ paths. Main SHA remains 8c084c09bd8a2d575c805c0f8bfde58489512356.
+- Vercel status still reports the build-rate-limit/upgrade notice. No preview containing this source has been verified. No metered desktop, bypass, billing change, merge, production deployment or promotion occurred.
+- Browser visual/responsive/keyboard/screen-reader acceptance remains pending.
+
+Next: continue adding carefully chosen diagrams and controllable demonstrations across the chapters, then perform the syllabus and past-paper answerability audit.
