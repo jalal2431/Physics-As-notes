@@ -675,3 +675,73 @@ Cambridge International 9618, 2027–2029, AS Processor Fundamentals:
 **Chapter 4 source review and available static/functional validation are complete.** Browser-based visual/mobile/accessibility acceptance remains pending until a fresh preview is available under the existing free allowance.
 
 **Next phase:** Begin Phase 2. Audit the Computer Science definitions and formulas tabs across all CS chapters, improve their syllabus alignment and usability, then add the CS cheat sheets. Preserve the completed chapter notes. Do not edit Mathematics or Physics. After Phase 2, run comprehensive cross-chapter regression checks. Do not merge or deploy without explicit approval.
+
+
+## 21. Phase 2 — definitions, formulas and CS cheat sheets complete
+
+**Status date:** 3 December 2026  
+**Task branch:** `cs/notes-quality-upgrade`  
+**Latest task-branch commit:** `37001ec3d49aab1dc31394778f22fa19f97215ba`  
+**Baseline main:** `8c084c09bd8a2d575c805c0f8bfde58489512356`  
+**Branch comparison:** 49 commits ahead, 0 behind. Exactly 11 paths differ from main, all within `cs/`:
+- `cs/app.js`
+- `cs/chapter.js`
+- `cs/communication.html`
+- `cs/communication.js`
+- `cs/cs.css`
+- `cs/hardware.html`
+- `cs/hardware.js`
+- `cs/index.html`
+- `cs/information-representation.html`
+- `cs/processor-fundamentals.html`
+- `cs/processor-fundamentals.js`
+
+### Definitions and formulas tabs
+
+- Expanded the formula sheet from Chapter 1 only to all four chapters: **21 formulas total**.
+  - Chapter 1 Information Representation: 6
+  - Chapter 2 Communication: 6
+  - Chapter 3 Hardware: 2
+  - Chapter 4 Processor Fundamentals: 7
+- Expanded the definition sheet to **159 definitions total**.
+  - Chapter 1: 23
+  - Chapter 2: 52
+  - Chapter 3: 39
+  - Chapter 4: 45
+- Added chapter filters to both tabs and dynamic chapter labels to each result.
+- Formula search now includes the conditions/limitations text; definitions filter by their stored chapter code. Existing Chapter 1 definitions without an explicit chapter field continue to default to Chapter 1.
+- Added accurate caveats for IPv4 subnet host counts (/31 and /32), address-bus capacity, signed overflow, relative branch-address conventions and shifts.
+- Corrected the syllabus tracker metadata: Chapter 2 now has 15 objective codes; Chapter 3 has 13 separate objectives/codes and 13 section mappings; Chapter 4 tracks all 10 marked tools.
+
+### CS cheat sheets
+
+- Added a dedicated **Cheat sheets** navigation tab and static view with four expandable chapter sheets.
+- Chapter 1 covers bases, BCD, character encodings, two’s complement, multimedia calculations and compression.
+- Chapter 2 covers network models/topologies/devices/media, cloud, streaming, IP/subnetting, DNS/URL and internet access.
+- Chapter 3 covers memory, storage, buffers, monitoring/control, gates, truth-table construction and named device examples.
+- Chapter 4 covers registers, buses, Fetch–Decode–Execute within the F–E cycle, interrupts, assembly/addressing, shifts and masks.
+- Added responsive details-card styling; all four cards link back to their chapter notes/practice.
+
+### Phase 2 and cross-chapter validation performed
+
+- `cs/app.js` syntax compilation passed.
+- Formula entries: 21 total, all required fields present, no duplicate chapter/name pairs.
+- Definition entries: 159 total, all required fields/chapter codes valid, no duplicate terms.
+- Executed the actual `renderF` and `renderD` functions in an isolated harness: all-chapter and individual chapter filters returned the expected counts; searches for subnet formulas and EEPROM definitions returned matches.
+- Verified all four cheat-sheet cards, navigation link, view registration, chapter filters and responsive styles.
+- The central syllabus tracker matches each chapter page:
+  - Chapter 1: 17 objectives/codes/section mappings
+  - Chapter 2: 15 objectives/codes/section mappings
+  - Chapter 3: 13 objectives/codes/section mappings
+  - Chapter 4: 17 objectives/codes/section mappings
+- All four chapter JavaScript files compile. Their objective, MCQ and structured-question data were checked; no invalid answers or missing answer guidance/marks.
+- All four chapter HTML pages have no duplicate IDs or missing static JavaScript references.
+- Chapter-specific functional checks from Sections 14–20 remain passed: conversions/arithmetic/media calculations/progress; communication scenarios, subnetting and packet stepper; hardware device/memory/logic labs; processor F-E sequence, shifts, masks, addressing, assembler and trace interactions.
+- `cs/index.html`: 56 IDs, no duplicates; section/div/details tag counts balanced; all navigation targets resolve to registered views.
+- No Maths or Physics files changed.
+
+### Remaining limitation and next action
+
+- Real-browser visual, mobile, keyboard and screen-reader acceptance is still pending. A fresh Vercel preview attempt previously returned HTTP 402 because the Free daily deployment/API quota was exhausted. Do not retry or bypass this limit; no billing changes.
+- No merge or deployment occurred. Production `main` remains at `8c084c09bd8a2d575c805c0f8bfde58489512356`.
+- **Phase 2 source work and available regression checks are complete.** Next, wait until a preview can be created within the existing free quota and perform browser QA. Present the branch/checkpoint for user review; do not merge or deploy without explicit approval.
