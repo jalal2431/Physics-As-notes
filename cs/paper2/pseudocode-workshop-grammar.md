@@ -338,7 +338,7 @@ This precedence is the proposed parser baseline:
 7. AND.
 8. OR.
 
-The guide identifies the operators and recommends parentheses for complex expressions, but does not define every logical precedence relationship. This is the workshop's explicit, conventional parser rule: comparisons bind before NOT, NOT before AND, and AND before OR. Use parentheses in teaching examples whenever a compound expression could be misread.
+The guide identifies the operators and recommends parentheses for complex expressions, but does not define every logical precedence relationship. This is the workshop's explicit, conventional parser rule: comparisons bind before NOT, NOT before AND, and AND before OR. Use parentheses in teaching examples whenever a compound expression could be misread. The chosen rule is a workshop implementation convention where the guide does not specify a complete logical precedence table.
 
 ## 7. Built-in functions
 
@@ -364,6 +364,7 @@ The Insert is authoritative for functions supplied in a particular examination. 
 - Keep INTEGER, REAL, CHAR, STRING, BOOLEAN and DATE distinct.
 - Require assignment values to match the declared type unless the official conventions explicitly permit a conversion.
 - Do not silently convert a STRING to a number or a REAL to an INTEGER.
+- DATE values are validated calendar dates, compared chronologically, and displayed in dd/mm/yyyy format; no date arithmetic is required in the first release.
 - Division using `/` produces REAL, including when both operands are INTEGER.
 - DIV returns an integer quotient; MOD returns the remainder. For negative operands, use truncation toward zero for DIV and define MOD as `a - (a DIV b) * b`, so the remainder has the dividend's sign. This is a deterministic runtime convention and must be covered by tests; exam examples should prefer non-negative operands unless the question specifies otherwise.
 - INT returns the integer part by truncating toward zero; it does not round.
@@ -371,6 +372,7 @@ The Insert is authoritative for functions supplied in a particular examination. 
 - Reject division by zero and invalid type combinations with a source-located diagnostic.
 - Identifiers are case-insensitive.
 - Constants cannot be assigned after declaration.
+- BOOLEAN values display as TRUE/FALSE. REAL output uses a stable decimal formatter that avoids binary floating-point artefacts and preserves at least one digit on both sides of the decimal point. CHAR and STRING output their character content.
 
 ### 8.2 Arrays and records
 
@@ -399,7 +401,7 @@ Use only virtual in-memory files:
 - Only one mode is active per open handle.
 - READFILE reads the next complete line into a STRING.
 - EOF is TRUE when the next read would have no line, including an empty file.
-- Each WRITEFILE call writes one line, using a documented deterministic text representation for the supplied value.
+- Each WRITEFILE call writes one line, using the same deterministic value formatter as OUTPUT.
 - CLOSEFILE releases the open handle.
 - Reject reads from a file not open in READ mode, writes to a file not open in WRITE/APPEND mode, and use of a closed handle.
 
@@ -454,7 +456,7 @@ The test suite must include valid and invalid examples for every grammar family.
 1. Verify negative DIV/MOD behaviour with the official guide's definition and a documented test set; retain the stated deterministic convention unless evidence requires a change.
 2. Test the chosen conventional precedence for NOT/AND/OR; use parentheses in all teaching examples.
 3. Confirm the browser input UX for DATE and CHAR values.
-4. Confirm deterministic OUTPUT and WRITEFILE formatting with end-to-end tests.
+4. Confirm deterministic OUTPUT and WRITEFILE formatting with end-to-end tests; ensure REAL values retain a decimal point and DATE values retain dd/mm/yyyy.
 5. Test the chosen statement-step granularity for FOR/NEXT, CASE and procedure calls.
 6. Set safe execution budgets from measured performance, not guesses.
 
