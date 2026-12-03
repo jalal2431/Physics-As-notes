@@ -70,9 +70,14 @@ The grammar below uses EBNF-style notation:
 This is the proposed AS grammar subset. The parser may be implemented as recursive descent or another deterministic parser, provided it produces equivalent source-located syntax trees.
 
 
-The following semantic aliases are used by the grammar:
+The following semantic aliases and lexical character classes are used by the grammar:
 
+- `integerExpression` is any syntactically valid expression whose evaluated type must be INTEGER.
+- `booleanExpression` is any syntactically valid expression whose evaluated type must be BOOLEAN.
+- `fileIdentifier` is a STRING literal or a variable declared as STRING.
 - `literal` is an INTEGER, REAL, CHAR, STRING, BOOLEAN or DATE literal.
+- `anyCharacterExceptSingleQuoteOrNewline`, `anyCharacterExceptDoubleQuoteOrNewline` and `anyCharacterExceptNewline` are lexical character classes; they exclude the delimiters/newline characters named in their identifiers.
+- `lineBreak` is one LF, CRLF or CR physical line ending.
 - `integerExpression` is an expression whose evaluated type is INTEGER.
 - `booleanExpression` is an expression whose evaluated type is BOOLEAN.
 - `fileIdentifier` is a STRING literal or a variable declared as STRING.
@@ -129,9 +134,7 @@ Numeric tokens are unsigned. A negative numeric constant is represented by a sep
 program             ::= { newline } [ topLevelItem { newline topLevelItem } ]
                         { newline }
 
-topLevelItem        ::= constantDeclaration
-                      | recordTypeDeclaration
-                      | variableDeclaration
+topLevelItem        ::= recordTypeDeclaration
                       | procedureDefinition
                       | functionDefinition
                       | statement
@@ -254,8 +257,8 @@ caseStatement      ::= "CASE" "OF" identifier newline
 caseBranch         ::= caseValue ":" ( statement | newline statement )
                         { newline statement }
 
-caseValue          ::= literal
-                      | literal "TO" literal
+caseValue          ::= constantLiteral
+                      | constantLiteral "TO" constantLiteral
 
 otherwiseBranch    ::= "OTHERWISE" ":" ( statement | newline statement )
                         { newline statement }
