@@ -16,9 +16,10 @@ const LOS=[
 'Recognise the symbols and define the functions of NOT, AND, OR, NAND, NOR and XOR gates',
 'Construct truth tables for the specified logic gates',
 'Construct a logic circuit from a problem statement, logic expression or truth table',
-'Construct a truth table and logic expression from a problem statement, circuit or expression'
+'Construct a truth table from a problem statement, logic circuit or logic expression',
+'Construct a logic expression from a problem statement, logic circuit or truth table'
 ];
-const CODES=['3.1.1','3.1.2','3.1.3','3.1.4','3.1.5','3.1.6','3.1.7','3.1.8','3.2.1','3.2.2','3.2.3','3.2.4'];
+const CODES=['3.1.1','3.1.2','3.1.3','3.1.4','3.1.5','3.1.6','3.1.7','3.1.8','3.2.1','3.2.2','3.2.3','3.2.4','3.2.5'];
 const ST=[['none','Not started'],['learning','In progress'],['practised','Practised'],['done','Completed'],['revise','Needs revision']];
 function obj(){const o=get('cs-lo',{});o[CH]=o[CH]||[];return o;}
 function read(){return get('cs-sec',{})[CH]||[];}
