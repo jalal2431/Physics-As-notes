@@ -25,4 +25,4 @@
 - Do not use paid APIs, subscriptions, trials, background-agent usage or paid automation.
 
 ## Next action
-Verify the newly created GitHub records and update this file with the final TASK-001 commit/checkpoint. Then guide the owner to pull the latest branch locally before configuring Cursor.
+Guide the owner to pull the latest branch locally before configuring Cursor. Latest ChatGPT work-log update commit: `1c27237da8be8e1f133e92bc742b8939056e51fe`; latest task-record update commit: `96e6b536fe9f5b68736265eb4245f9052093e8ed`; latest handbook update commit: `f56e0b0899ebc2786709d777b94d9d5aaad7587d`.
