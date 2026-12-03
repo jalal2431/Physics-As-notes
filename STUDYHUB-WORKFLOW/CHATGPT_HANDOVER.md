@@ -304,3 +304,38 @@ Executed the actual `setupLabs` function from repository source in a V8 harness 
 ### Next action
 
 Continue Chapter 2’s detailed accuracy/quality review, make targeted improvements only where they add learning value, then re-run its tests and checkpoint. Keep the work on `cs/notes-quality-upgrade`. Do not merge, deploy production, alter main, or touch Mathematics content. Chapter 3 then Chapter 4 follow the user's chapter-by-chapter order. Phase 2 definitions/formulas/cheat sheets remains after the chapter content review.
+
+
+## 13. Chapter 2 packet-journey visual interaction milestone
+
+**Latest task-branch commit:** `eebba08e0b860caaca4cffe4b95753cdce5068cf`
+
+- Added a step-through packet/frame journey to the topology lab with Previous, Next and Reset controls.
+- The diagram now shows a high-contrast yellow marker moving through the current stage.
+- The step sequence adapts to star, bus, mesh and hybrid topologies.
+- Corrected an important hybrid-topology distinction: Host C is in the same local star segment as Host A, so its frame does not need to cross the interconnection; Host D is in the other segment and does cross it.
+- Added responsive styling for the controls on narrow screens.
+
+### Chapter 2 stepper tests
+
+- The actual `setupLabs` function was run in a V8 harness with stub DOM/localStorage elements.
+- Star topology: 3 steps; marker moved from Host A to switch to Host C.
+- Bus topology: shared-backbone route shown.
+- Mesh topology: direct link and alternate-route explanation shown.
+- Hybrid to Host D: 5 steps; marker ended at Host D.
+- Hybrid to Host C: 3 steps; explanation correctly states that the interconnection is not needed.
+- Previous/Next/Reset controls and disabled states behaved as expected.
+- Chapter 2 tool-use progress was saved.
+
+Latest static checks: complete `communication.js` syntax compilation passed; all referenced element IDs exist in the HTML; no duplicate HTML IDs. Chapter 2 has 11 interactive labs, 15 mapped learning objectives, 15 MCQs and 7 structured questions.
+
+### Current repository boundary
+
+At this checkpoint, branch `cs/notes-quality-upgrade` is 16 commits ahead and 0 behind `main`. The only changed paths compared with `main` are:
+- `cs/chapter.js`
+- `cs/communication.html`
+- `cs/communication.js`
+- `cs/cs.css`
+- `cs/information-representation.html`
+
+The latest Vercel preview is still older than the latest branch commit. The daily free deployment limit blocked a new preview build; do not attempt another build or change billing today. No merge, production deployment or `main` modification has occurred.
