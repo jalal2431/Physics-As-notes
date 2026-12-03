@@ -44,10 +44,10 @@ var PseudocodeLexerTests = (function () {
       ]);
     });
 
-    test("FILE data type keyword", function () {
-      return tokens("DECLARE InputFile : FILE", [
-        "KEYWORD:DECLARE", "IDENTIFIER:InputFile", "PUNCTUATION::",
-        "KEYWORD:FILE", "EOF:null"
+    test("FILE is not a primitive type keyword", function () {
+      return tokens("DECLARE FILE : STRING", [
+        "KEYWORD:DECLARE", "IDENTIFIER:FILE", "PUNCTUATION::",
+        "KEYWORD:STRING", "EOF:null"
       ]);
     });
 
