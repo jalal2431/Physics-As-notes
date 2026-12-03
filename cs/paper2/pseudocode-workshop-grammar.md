@@ -452,14 +452,72 @@ The test suite must include valid and invalid examples for every grammar family.
 - Wrong number/type/order of arguments.
 - Array access has wrong number of indices or an invalid index type.
 
-## 11. Decisions still requiring implementation tests
+## 11. Runtime decisions and implementation tests
 
-1. Verify negative DIV/MOD behaviour with the official guide's definition and a documented test set; retain the stated deterministic convention unless evidence requires a change.
-2. Test the chosen conventional precedence for NOT/AND/OR; use parentheses in all teaching examples.
-3. Confirm the browser input UX for DATE and CHAR values.
-4. Confirm deterministic OUTPUT and WRITEFILE formatting with end-to-end tests; ensure REAL values retain a decimal point and DATE values retain dd/mm/yyyy.
-5. Test the chosen statement-step granularity for FOR/NEXT, CASE and procedure calls.
-6. Set safe execution budgets from measured performance, not guesses.
+The following decisions separate Cambridge requirements from workshop-defined behaviour.
+
+### 11.1 Operator precedence
+
+Cambridge explicitly states that multiplication and division have higher precedence than addition and subtraction. It lists relational and logical operators and advises parentheses for complex expressions, but does not publish a complete precedence table for all relational/logical combinations.
+
+Workshop parser convention:
+1. Parentheses, literals, identifiers, array/record access and function calls.
+2. Unary minus.
+3. `*`, `/`, `DIV`, `MOD`.
+4. `+`, `-`, `&`.
+5. One relational operator: `=`, `<>`, `<`, `>`, `<=`, `>=`.
+6. `NOT`.
+7. `AND`.
+8. `OR`.
+
+This is an explicit workshop convention, not a claim about a Cambridge-mandated logical precedence. Chained relational comparisons are rejected unless parenthesised as separate comparisons. Teaching examples should parenthesise compound Boolean expressions.
+
+### 11.2 DIV and MOD, including negative operands
+
+Cambridge defines DIV as the integer quotient and MOD as the remainder, but the guide does not spell out a negative-operand rounding convention. The workshop chooses truncation toward zero:
+- `q = trunc(a / b)`
+- `r = a - q * b`
+- Therefore `a = q * b + r`, and a non-zero remainder has the sign of the dividend.
+- Division by zero is a run-time error.
+
+This is a documented workshop convention, not an additional Cambridge rule. Acceptance tests must cover all sign combinations: (-7, 3), (7, -3), (-7, -3), and (7, 3).
+
+### 11.3 INPUT validation
+
+INPUT always targets an assignable variable or element. Parse the entered text according to the target's declared type; do not silently coerce malformed values:
+- INTEGER: optional leading sign followed by one or more decimal digits; reject fractional text and trailing characters.
+- REAL: optional leading sign and digits on both sides of the decimal point; reject locale commas and trailing characters.
+- CHAR: exactly one Unicode code point.
+- STRING: preserve the entered text, including an empty value if the UI allows it.
+- BOOLEAN: accept TRUE or FALSE case-insensitively; reject all other values.
+- DATE: require a valid calendar date in the format explicitly configured for the task; default to dd/mm/yyyy. Do not infer month/day order from the user's locale.
+
+A failed conversion reports an input error at the INPUT statement and allows the user to correct the value; it must not mutate the target variable.
+
+### 11.4 OUTPUT and WRITEFILE formatting
+
+Cambridge demonstrates comma-separated OUTPUT values and states that text-file lines are read/written as strings. It does not define a universal console newline policy or a complete REAL display formatter.
+
+Workshop convention:
+- Evaluate OUTPUT expressions from left to right.
+- Concatenate their rendered values without automatic separators; spaces must be included explicitly in STRING literals.
+- Each OUTPUT statement appends exactly one line terminator.
+- STRING and CHAR render as their character content; BOOLEAN renders as uppercase TRUE/FALSE; DATE uses the task's configured format; INTEGER uses base-10 digits.
+- REAL uses locale-independent decimal notation without binary floating-point artefacts and retains at least one fractional digit (for example, 3.0).
+- WRITEFILE accepts a STRING value and writes exactly one line. Numeric values must be converted explicitly using a method supplied by the task/Insert rather than silently formatted by the runtime.
+
+These are predictable workshop conventions, not claims that Cambridge requires a particular screen formatter.
+
+### 11.5 Debugger stepping and execution limits
+
+- A source step executes one complete simple statement. A compound statement (IF, CASE, FOR, REPEAT, WHILE) enters its body and advances through its contained statements; loop conditions and control transitions appear as trace events.
+- A procedure call is one call-entry event, followed by statement-level stepping inside the procedure; RETURN is a distinct event that resumes the caller.
+- Expression evaluation is atomic in the first release; a later expression-level debugger may be added without changing language semantics.
+- Set statement, call-depth and wall-clock limits from measured tests. Never run unbounded student code on the UI thread.
+
+### 11.6 Remaining validation gate
+
+Before parser implementation, turn every rule above into tests, verify every grammar production has at least one positive and negative case, and inspect ambiguous DATE-versus-division token sequences. After parser implementation, execute all 31 end-to-end vectors and add further vectors for the cases listed above.
 
 **Implementation gate:** do not write the lexer/parser/runtime until the grammar, semantics and test cases have been checked against the official guide and the chapter notes.
 
