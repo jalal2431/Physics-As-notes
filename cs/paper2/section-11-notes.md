@@ -506,7 +506,7 @@ A **function** is a named operation that produces a value.
 
 A built-in or library function is already provided by the pseudocode environment or programming system. It can be used without writing its internal implementation.
 
-The examination Insert provides the functions and operators needed for the question. You are expected to understand how to use them, not memorise every function signature.
+The examination Insert provides the pseudocode functions used in a question and their signatures. You are expected to understand how to read and use them, not memorise every function signature.
 
 ## 6.2 Read the function signature
 
@@ -532,7 +532,7 @@ The official guide includes examples such as:
 | `LCASE(Character)` | Returns the lower-case equivalent of a CHAR |
 | `UCASE(Character)` | Returns the upper-case equivalent of a CHAR |
 | `INT(RealValue)` | Returns the integer part of a REAL value |
-| `RAND(Maximum)` | Returns a random REAL value in the range specified by the function |
+| `RAND(Maximum)` | Returns a random REAL value from 0 up to, but not including, the supplied maximum |
 
 The examination Insert is authoritative. It may provide additional functions or a different signature for a question.
 
