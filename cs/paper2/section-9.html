@@ -714,8 +714,8 @@ OUTPUT Total</code></pre>
 <ul><li>Initialise NegativeCount to zero and the loop index to one.</li><li>Input one number on each repetition.</li><li>If Number is less than zero, increment NegativeCount.</li><li>Increment the loop index and repeat until four numbers have been processed.</li><li>Output NegativeCount after the loop.</li></ul>
 <p><strong>Flowchart</strong></p>
 <pre class="mermaid">flowchart TD
-    A([Start]) --&gt; B[NegativeCount = 0]
-    B --&gt; C[Index = 1]
+    A([Start]) --&gt; B[NegativeCount ← 0]
+    B --&gt; C[Index ← 1]
     C --&gt; D{Index &lt;= 4?}
     D --&gt;|Yes| E[/Input Number/]
     E --&gt; F{Number &lt; 0?}
