@@ -167,3 +167,51 @@ The new session must read this file and `STUDYHUB-WORKFLOW/README.md`, verify li
 **Implementation plan:** Make the above Chapter 1 improvements only on `cs/notes-quality-upgrade`. Then inspect the diff and run the available checks. Do not begin Chapter 2 until Chapter 1 has passed its review and validation.
 
 **Current status:** Detailed Chapter 1 audit complete. Implementation has not yet begun.
+
+## 11. Chapter 1 implementation milestone — committed to task branch
+
+**Task branch:** `cs/notes-quality-upgrade`  
+**Latest task-branch commit:** `1a2b137d40597ca1691e0cd3aae0ebcdc78a26d8`  
+**Baseline main:** `8c084c09bd8a2d575c805c0f8bfde58489512356`  
+**Branch comparison:** 8 commits ahead, 0 behind. Only three application files differ from the baseline:
+- `cs/information-representation.html`
+- `cs/chapter.js`
+- `cs/cs.css`
+
+### Implemented on Chapter 1
+
+- Added a colour-coded place-value breakdown to the number-base converter.
+- Rendered BCD digit-to-4-bit-nibble groups visually.
+- Added three visual stages for negative two's-complement conversion: magnitude, inverted bits and add one.
+- Added bit-column visualisation for fixed-width signed addition and overflow.
+- Added a bitmap data-size flow: pixel count → bits per pixel → total bits → bytes.
+- Added responsive, accessible bitmap-pixel-grid versus vector-object diagrams.
+- Corrected tool numbering to follow reading order.
+- Reworked RLE to show consecutive runs, encoded count-symbol pairs and the reconstructed text. Removed the misleading delimiter-heavy encoded-length comparison.
+- Added a Chapter 1 Common Exam Traps section with the `#traps` anchor.
+
+Existing explanations, all eight tools, the sound waveform visualiser and the original 15 MCQs / 5 structured questions were preserved. No Chapter 2–4 files were edited.
+
+### Validation actually performed
+
+- Static HTML audit: no duplicate IDs; all JavaScript `$('id')` targets exist; all eight tool containers exist; 13 opening/closing section tags, 110 opening/closing div tags, 3 figure pairs and 5 SVG pairs are balanced.
+- Static accessibility/style checks: SVG diagrams have title/description labels; keyboard focus styling and reduced-motion CSS remain present; bit-cell CSS classes match generated markup.
+- Executed the changed calculation/visualisation function snippets in a V8 test harness with stub elements:
+  - `11010110₂ → 214 denary → D6 hexadecimal`, with positional breakdown.
+  - BCD `5907 → 0101 1001 0000 0111`.
+  - 8-bit two's complement `−5 → 11111011`.
+  - 4-bit signed addition `7 + 3 → stored pattern 1010`, overflow correctly reported.
+  - Bitmap `800 × 600 × 24 → 11,520,000 bits → 1,440,000 bytes`.
+  - RLE `AAAAABBBCCDDDD` grouped into 4 runs and reconstructed exactly.
+- GitHub compare confirms only the three listed CS Chapter 1 files changed.
+- Vercel automatically produced a **READY preview deployment** from branch `cs/notes-quality-upgrade`, commit `1a2b137d40597ca1691e0cd3aae0ebcdc78a26d8`. Preview URL: https://studyhub-git-cs-notes-quality-upgrade-jalal2431.vercel.app
+- No production deployment, merge or change to `main` occurred.
+
+### Not yet performed
+
+- `node --check` on the complete `cs/chapter.js` file in the owner's local environment.
+- Real browser interaction/visual QA, including narrow mobile layout, keyboard navigation and screen-reader behaviour.
+- Owner acceptance of Chapter 1 preview.
+- Chapter 2–4 work and Phase 2 master tabs/cheat sheets.
+
+**Next exact action:** Ask the owner to open the preview and check the Chapter 1 visuals/interactions on their device. Resolve any reported issue, then complete Chapter 1 acceptance before starting Chapter 2. Do not merge or deploy to production without explicit approval.
