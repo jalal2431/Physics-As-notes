@@ -75,6 +75,34 @@ The following semantic aliases are used by the grammar:
 - `fileIdentifier` is a STRING literal or a variable declared as STRING.
 - `functionCall` is an identifier followed by parentheses and zero or more arguments; semantic checking confirms that it names a function, not a procedure.
 
+
+## 2.1 Core lexical grammar
+
+```ebnf
+identifier          ::= letter { letter | digit | "_" }
+
+integerLiteral      ::= digit { digit }
+
+realLiteral         ::= digit { digit } "." digit { digit }
+
+charLiteral         ::= "'" oneCharacter "'"
+
+stringLiteral       ::= "\"" { stringCharacter } "\""
+
+booleanLiteral      ::= "TRUE" | "FALSE"
+
+dateLiteral         ::= twoDigits "/" twoDigits "/" fourDigits
+
+literal             ::= integerLiteral | realLiteral | charLiteral
+                      | stringLiteral | booleanLiteral | dateLiteral
+
+comment             ::= "//" { anyCharacterExceptNewline }
+
+newline             ::= lineBreak
+```
+
+A leading minus sign is parsed as a unary operator, not part of the numeric token. The lexer should recognise a strict `dd/mm/yyyy` token as DATE before treating its slashes as division operators; the parser then validates the actual calendar date.
+
 ## 3. Program structure and declarations
 
 ```ebnf
@@ -198,12 +226,12 @@ caseStatement      ::= "CASE" "OF" identifier newline
                         [ otherwiseBranch ]
                         "ENDCASE"
 
-caseBranch         ::= caseValue ":" newline { statement }
+caseBranch         ::= caseValue ":" [ statement ] newline { statement }
 
 caseValue          ::= literal
                       | literal "TO" literal
 
-otherwiseBranch    ::= "OTHERWISE" ":" newline { statement }
+otherwiseBranch    ::= "OTHERWISE" ":" [ statement ] newline { statement }
 
 forStatement       ::= "FOR" identifier "←" integerExpression
                         "TO" integerExpression
