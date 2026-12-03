@@ -1138,3 +1138,40 @@ Continued the CS Paper 1 answerability review and focused on applied network-des
 - No merge, production deployment, promotion, billing change, rate-limit bypass or metered desktop/browser use occurred. Browser visual/responsive/keyboard/screen-reader acceptance remains pending.
 
 **Next:** Continue integrated question audits in Chapters 1, 3 and 4; inspect the interactive tools and persistence paths for state/answer correctness; compare coverage against the 2027–2029 syllabus and representative recent Paper 1 styles. Keep all changes on the CS task branch and record a checkpoint after the next substantial test milestone.
+
+
+## 37. Integrated multimedia, indexed-addressing and buffer-rate practice — 4 December 2026
+
+Continued the applied-question audit across Chapters 1, 3 and 4. Added three original structured questions designed to combine syllabus concepts and require multi-step calculations/tracing rather than isolated recall.
+
+**Chapter 1 — Information Representation**
+- Added a combined animation/audio file-size question.
+- Scenario: 10 uncompressed 320 × 240 bitmap frames at 8 bits per pixel, plus 5 seconds of stereo audio sampled at 22,050 Hz and 16 bits per sample.
+- Worked result: bitmap = 768,000 bytes; audio = 441,000 bytes; combined raw data = 1,209,000 bytes = 1.209 decimal MB (headers and compression excluded).
+- Structured bank now 13 questions.
+
+**Chapter 3 — Hardware**
+- Added a quantitative producer–buffer–consumer scenario.
+- Scenario: 12 kB/s incoming, 9 kB/s processed, 20 kB buffer; after two seconds occupancy is 6 kB. When 25 kB arrives in the next second, 14 kB is accepted, 11 kB rejected, then 9 kB processed, leaving 11 kB.
+- This reinforces that buffers smooth temporary rate differences but finite capacity cannot prevent overflow when sustained or burst input exceeds available capacity.
+- Structured bank now 16 questions.
+- Independently evaluated all six logic-gate truth tables (AND, OR, NAND, NOR, XOR and NOT) against their expected outputs; all passed.
+
+**Chapter 4 — Processor Fundamentals**
+- Added a trace question combining immediate loading into IX, indexed addressing and addition.
+- Memory[402] = 9 and Memory[403] = 4; LDR #2 sets IX=2, LDX 400 reads Memory[402], and ADD 403 produces ACC=13. Final values: IX=2, ACC=13.
+- Structured bank now 13 questions.
+
+**Regression verification**
+- All five CS JavaScript files compile with the JavaScript parser.
+- Structured question counts: Chapter 1 13, Chapter 2 12, Chapter 3 16, Chapter 4 13; total 54. All entries passed structural prompt/answer/marks validation.
+- HTML IDs remain unique: hub 56, Chapter 1 74, Chapter 2 69, Chapter 3 73, Chapter 4 86.
+- All static element references in the four chapter scripts resolve to HTML IDs. The hub script also contains feedback and nextq references that are dynamically created by its quiz renderer, not missing static elements.
+- Recalculated the new multimedia and buffer scenarios independently; all expected results match the answer guidance.
+- Gate truth-table checks passed for all supported gates.
+- Latest source commit: 20733cfd60cded4da16cc349d06055833dd57121.
+- Branch comparison: 96 commits ahead / 0 behind main; all changed paths remain within cs/. Production main remains 8c084c09bd8a2d575c805c0f8bfde58489512356.
+- Latest combined status remains Vercel build-rate-limit/upgrade failure. No preview from the latest source is verified.
+- No merge, production deployment/promotion, billing change, quota bypass or metered desktop/browser use occurred. Browser visual/responsive/keyboard/screen-reader acceptance remains pending.
+
+**Next:** Inspect and test the actual interaction/persistence paths (progress map, bookmarks, chapter tools, quiz history, backup export/import) with isolated harnesses. Continue auditing for any ambiguous technical wording or question-answer mismatches. Preserve the CS-only branch boundary.
