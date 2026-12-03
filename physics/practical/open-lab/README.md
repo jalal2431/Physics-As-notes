@@ -117,7 +117,7 @@ The Hooke's-law investigation now requires five explicit port-to-port relationsh
 
 Legacy saved links without port identities are discarded when the session loads. This is intentional: the new engine does not silently treat old generic links as correctly wired. Students can reconnect the setup using the typed-port selectors.
 
-This remains a constrained connection engine, not freeform wire drawing or a general circuit solver. The next Build 02 increment adds a spatial workbench: apparatus can be repositioned with pointer/touch dragging or keyboard arrow keys, positions snap to a 5% grid, and the apparatus icon can be rotated in quarter turns. Relationship lines are drawn between placed items. These lines visualise the saved required relationships; they are not electrical wires or a solved circuit diagram. Collision avoidance, port-level visual anchors, freeform wire routing and general circuit topology remain future work.
+This remains a constrained connection engine, not freeform wire drawing or a general circuit solver. The spatial workbench is implemented: apparatus can be repositioned with pointer/touch dragging or keyboard arrow keys, positions snap to a 5% grid, and the apparatus icon can be rotated in quarter turns. Relationship lines use port-anchored schematic connectors to visualise saved relationships; they are not detailed electrical cable simulations. Arbitrary wire routing and general circuit topology remain out of scope.
 
 
 ## Build 02 typed-port validation record
@@ -137,7 +137,7 @@ These are automated/fake-DOM integration checks, not real-browser acceptance. Re
 
 The virtual workbench now places selected apparatus as individual items on a gridded stage. Items can be moved with pointer/touch dragging or with the arrow keys while the move handle is focused. Positions are normalized to the stage, bounded within the usable area and snapped to a 5% grid. A rotate control turns the apparatus icon in 90° increments while keeping its text controls upright. Relationship lines are rendered beneath the items from the saved connection records.
 
-Placement state is stored in the existing isolated Open Laboratory local session. Older sessions are upgraded with default positions, and invalid coordinates/rotation values are normalized. Removing apparatus also removes its position and any relationships involving it. This is a visual placement layer; it does not yet implement collision avoidance, physical support constraints, port-anchored wires, or a topology-derived circuit solver.
+Placement state is stored in the isolated Open Laboratory local session. Older sessions are upgraded with default positions, and invalid coordinates/rotation values are normalized. Removing apparatus also removes its position and any relationships involving it. Current placement includes overlap-aware nearest-free-grid selection, port-anchored schematic connectors and experiment-specific support/topology validation. It is not a physical collision engine.
 
 Automated fake-DOM integration validation covers placement bounds, default positions, grid snapping, rotation normalization, pointer-drag state updates, keyboard arrow-key movement, local persistence across app reinitialization, and successful setup/measurement in both experiments. Existing physics and typed-connection regression checks also pass. Browser-based touch/keyboard accessibility testing remains outstanding.
 
@@ -218,7 +218,7 @@ Every Open Laboratory investigation displays a live SVG plot derived from its re
 
 ## Build 03 — simple pendulum investigation
 
-A seventh investigation, **Simple pendulum**, adds a light string, bob and stopwatch. Students vary length from 0.30 m to 0.70 m, time ten oscillations and record total time, period and period squared. The model uses T = 2π√(L/g), g = 9.81 m s⁻², 0.01 s total-time resolution and bounded deterministic timing scatter. It assumes a point bob, light inextensible string, small angular displacement and negligible damping. The live graph plots T² against length; students can estimate g from a manually determined gradient. The graph does not fit a best-fit line.
+A seventh investigation, **Simple pendulum**, adds a light string, bob and stopwatch. Students vary length from 0.30 m to 0.70 m, time ten oscillations and record total time, period and period squared. The model uses T = 2π√(L/g), g = 9.81 m s⁻², 0.01 s total-time resolution and bounded deterministic timing scatter. It assumes a point bob, light inextensible string, small angular displacement and negligible damping. The live graph plots T² against length and displays a least-squares fit with gradient/intercept and a derived estimate of g.
 
 ## Build 03 — model repeatability and graph semantics
 
