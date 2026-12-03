@@ -88,7 +88,10 @@ integerLiteral      ::= digit { digit }
 
 realLiteral         ::= digit { digit } "." digit { digit }
 
-signedNumericLiteral ::= [ "-" ] ( integerLiteral | realLiteral )
+constantNumericLiteral ::= [ "-" ] ( integerLiteral | realLiteral )
+
+constantLiteral     ::= constantNumericLiteral | charLiteral
+                      | stringLiteral | booleanLiteral | dateLiteral
 
 charLiteral         ::= "'" oneCharacter "'"
 
@@ -106,7 +109,7 @@ oneCharacter       ::= anyCharacterExceptSingleQuoteOrNewline
 
 stringCharacter    ::= anyCharacterExceptDoubleQuoteOrNewline
 
-literal             ::= signedNumericLiteral | charLiteral
+literal             ::= integerLiteral | realLiteral | charLiteral
                       | stringLiteral | booleanLiteral | dateLiteral
 
 letter              ::= "A" | ... | "Z" | "a" | ... | "z"
@@ -118,7 +121,7 @@ comment             ::= "//" { anyCharacterExceptNewline }
 newline             ::= lineBreak
 ```
 
-Numeric tokens are unsigned; the grammar applies an optional leading minus when a signed numeric literal is required. The lexer should recognise a strict `dd/mm/yyyy` token as DATE before treating its slashes as division operators; the parser then validates the actual calendar date. The first release does not need non-Cambridge escape sequences inside CHAR or STRING literals.
+Numeric tokens are unsigned. A negative numeric constant is represented by a separate `constantNumericLiteral` production that consumes an optional minus token followed by an INTEGER or REAL token; the lexer does not emit a signed-number token. In ordinary expressions, a leading minus is parsed by `unaryExpression`. This keeps negative constants distinct from arbitrary unary expressions and enforces the literal-only constant rule. The lexer should recognise a strict `dd/mm/yyyy` token as DATE before treating its slashes as division operators; the parser then validates the actual calendar date. The first release does not need non-Cambridge escape sequences inside CHAR or STRING literals.
 
 ## 3. Program structure and declarations
 
@@ -132,7 +135,7 @@ topLevelItem        ::= constantDeclaration
                       | functionDefinition
                       | statement
 
-constantDeclaration ::= "CONSTANT" identifier "=" literal
+constantDeclaration ::= "CONSTANT" identifier "=" constantLiteral
 
 variableDeclaration ::= "DECLARE" identifier ":" typeReference
 
@@ -245,12 +248,14 @@ caseStatement      ::= "CASE" "OF" identifier newline
                         [ otherwiseBranch ]
                         "ENDCASE"
 
-caseBranch         ::= caseValue ":" [ statement ] { newline statement }
+caseBranch         ::= caseValue ":" ( statement | newline statement )
+                        { newline statement }
 
 caseValue          ::= literal
                       | literal "TO" literal
 
-otherwiseBranch    ::= "OTHERWISE" ":" [ statement ] { newline statement }
+otherwiseBranch    ::= "OTHERWISE" ":" ( statement | newline statement )
+                        { newline statement }
 
 forStatement       ::= "FOR" identifier "←" integerExpression
                         "TO" integerExpression
@@ -283,7 +288,7 @@ closeFileStatement ::= "CLOSEFILE" fileIdentifier
 Additional grammar notes:
 - A CASE range must use compatible ordered values and includes both endpoints; validate the selector and range types.
 - CASE branches are tested in source order; only the first matching branch runs. OTHERWISE, if present, is the final CASE branch.
-- CASE branch bodies may start with a statement on the same line as the label and continue on following lines. The parser must stop a branch body when it reaches the next case label, OTHERWISE or ENDCASE at the CASE nesting level; nested IF/CASE/loop constructs are parsed as complete statements before checking for the next branch. Indentation is preserved for display but is not the only way to determine branch boundaries.
+- CASE branch bodies must contain at least one statement. The first statement may appear on the same line as the label or on the following line; subsequent statements continue on following lines. Empty branches are rejected by this workshop grammar. The parser must stop a branch body when it reaches the next case label, OTHERWISE or ENDCASE at the CASE nesting level; nested IF/CASE/loop constructs are parsed as complete statements before checking for the next branch. Indentation is preserved for display but is not the only way to determine branch boundaries.
 - The identifier after NEXT must match the FOR control variable.
 - FOR control variables and STEP values are INTEGER; STEP must not be zero.
 - With a positive STEP, a starting value greater than the ending value skips the body; with a negative STEP, a starting value less than the ending value skips the body. The loop stops when the next increment would pass the ending value.
