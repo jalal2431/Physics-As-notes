@@ -200,7 +200,7 @@
 <p>Do not draw a flowchart when the question asks for a structure chart.</p>
 <h3 id="33-reading-a-simple-structure-chart">3.3 Reading a simple structure chart</h3>
 <p>A simple hierarchy may look like this:</p>
-<pre><code class="language-text>                 Main
+<pre><code class="language-text">                 Main
               /        \
         GetInput       Process
                          |
@@ -241,9 +241,9 @@
 <p>Example module requirements:</p>
 <ul><li>module name: CalculateTotal;</li><li>input parameters: Quantity (INTEGER), UnitPrice (REAL);</li><li>returned value: REAL.</li></ul>
 <p>A suitable function header is:</p>
-<pre><code class="language-text>FUNCTION CalculateTotal(Quantity : INTEGER, UnitPrice : REAL) RETURNS REAL</code></pre>
+<pre><code class="language-text">FUNCTION CalculateTotal(Quantity : INTEGER, UnitPrice : REAL) RETURNS REAL</code></pre>
 <p>If the module performs an action and does not return a value, a procedure header is suitable:</p>
-<pre><code class="language-text>PROCEDURE DisplayTotal(Total : REAL)</code></pre>
+<pre><code class="language-text">PROCEDURE DisplayTotal(Total : REAL)</code></pre>
 <p>If a parameter must be changed by the module, use BYREF where required by the design.</p>
 <p>The header should match:</p>
 <ul><li>module name;</li><li>parameter names;</li><li>parameter data types;</li><li>parameter passing method where specified;</li><li>return type for a function.</li></ul>
@@ -327,28 +327,28 @@
 <p>Identifying an error type is only the first step. You must also locate the cause and make a correction that preserves the intended behaviour.</p>
 <h4 id="syntax-error-example">Syntax error example</h4>
 <p>Incorrect:</p>
-<pre><code class="language-text>IF Score &gt;= 50 THEN
+<pre><code class="language-text">IF Score &gt;= 50 THEN
     OUTPUT &quot;Pass&quot;</code></pre>
 <p>The IF statement is not closed. Add the missing <code>ENDIF</code>:</p>
-<pre><code class="language-text>IF Score &gt;= 50 THEN
+<pre><code class="language-text">IF Score &gt;= 50 THEN
     OUTPUT &quot;Pass&quot;
 ENDIF</code></pre>
 <h4 id="logic-error-example">Logic error example</h4>
 <p>A program calculates the average of <code>Count</code> values. The divisor must be the number of values, not one more than that number.</p>
 <p>Incorrect:</p>
-<pre><code class="language-text>Average ← Total / (Count + 1)</code></pre>
+<pre><code class="language-text">Average ← Total / (Count + 1)</code></pre>
 <p>Correct:</p>
-<pre><code class="language-text>Average ← Total / Count</code></pre>
+<pre><code class="language-text">Average ← Total / Count</code></pre>
 <p>This assumes <code>Count</code> is greater than zero; the program should validate or handle the zero-count case if it is possible.</p>
 <h4 id="run-time-error-example">Run-time error example</h4>
 <p>An array is declared with indices 1 to 5. A loop that accesses index 0 or 6 goes outside the valid bounds.</p>
 <p>Incorrect:</p>
-<pre><code class="language-text>DECLARE Index : INTEGER
+<pre><code class="language-text">DECLARE Index : INTEGER
 FOR Index ← 0 TO 5
     OUTPUT Values[Index]
 NEXT Index</code></pre>
 <p>Correct for this array:</p>
-<pre><code class="language-text>FOR Index ← 1 TO 5
+<pre><code class="language-text">FOR Index ← 1 TO 5
     OUTPUT Values[Index]
 NEXT Index</code></pre>
 <p>The correction must match the array&#39;s actual declared bounds. Do not blindly change every loop to start at 1; first check the declaration.</p>
@@ -506,12 +506,12 @@ NEXT Index</code></pre>
 <ol><li>Read the requirement carefully.</li><li>Identify what the existing program currently does.</li><li>Identify the variables, data structures and modules involved.</li><li>Trace the relevant part of the program.</li><li>Identify where the new behaviour should be added.</li><li>Make the smallest suitable change.</li><li>Check that existing functionality is preserved.</li><li>Test the changed feature with normal, abnormal and boundary data as appropriate.</li><li>Re-test related features to check that the change has not introduced another fault.</li></ol>
 <h3 id="102-example-add-a-discount-feature">10.2 Example: add a discount feature</h3>
 <p>Existing program:</p>
-<pre><code class="language-text>Total ← Quantity * UnitPrice
+<pre><code class="language-text">Total ← Quantity * UnitPrice
 OUTPUT Total</code></pre>
 <p>New requirement:</p>
 <ul><li>if the customer is a member, apply a 10% discount;</li><li>otherwise, charge the original total.</li></ul>
 <p>Amended pseudocode:</p>
-<pre><code class="language-text>Total ← Quantity * UnitPrice
+<pre><code class="language-text">Total ← Quantity * UnitPrice
 
 IF IsMember = TRUE THEN
     Total ← Total * 0.9
@@ -609,7 +609,7 @@ OUTPUT Total</code></pre>
 <p>Write a suitable function header.</p>
 <details>
 <summary>Suggested answer and marking guidance</summary>
-<pre><code class="language-text>FUNCTION CalculateFine(DaysLate : INTEGER, DailyRate : REAL) RETURNS REAL</code></pre>
+<pre><code class="language-text">FUNCTION CalculateFine(DaysLate : INTEGER, DailyRate : REAL) RETURNS REAL</code></pre>
 <p>The header includes the correct module name, parameter names and types, and return type.</p>
 </details>
 <h3 id="question-10-state-versus-event-4">Question 10 — State versus event [4]</h3>
@@ -700,13 +700,13 @@ OUTPUT Total</code></pre>
 </details>
 <h3 id="question-21-amend-an-existing-program-5">Question 21 — Amend an existing program [5]</h3>
 <p>An existing program calculates the total cost:</p>
-<pre><code class="language-text>Total ← Quantity * UnitPrice
+<pre><code class="language-text">Total ← Quantity * UnitPrice
 OUTPUT Total</code></pre>
 <p>A new requirement states that members receive a 10% discount.</p>
 <p>Amend the pseudocode so that the discount is applied only when IsMember is TRUE.</p>
 <details>
 <summary>Suggested answer and marking guidance</summary>
-<pre><code class="language-text>Total ← Quantity * UnitPrice
+<pre><code class="language-text">Total ← Quantity * UnitPrice
 
 IF IsMember = TRUE THEN
     Total ← Total * 0.9
@@ -738,9 +738,9 @@ OUTPUT Total</code></pre>
 <details>
 <summary>Suggested answer and marking guidance</summary>
 <p>(a)</p>
-<pre><code class="language-text>FUNCTION CalculateAverage(Total : REAL, Count : INTEGER) RETURNS REAL</code></pre>
+<pre><code class="language-text">FUNCTION CalculateAverage(Total : REAL, Count : INTEGER) RETURNS REAL</code></pre>
 <p>(b)</p>
-<pre><code class="language-text>Average ← CalculateAverage(Total, Count)</code></pre>
+<pre><code class="language-text">Average ← CalculateAverage(Total, Count)</code></pre>
 <p>(c) It calculates and returns a value that is used by Main. A function is suitable because the result is needed in an assignment.</p>
 </details>
 <h3 id="question-25-testing-after-a-change-4">Question 25 — Testing after a change [4]</h3>
@@ -764,7 +764,7 @@ OUTPUT Total</code></pre>
 <p>Suggest a suitable module hierarchy using a structure chart-style tree.</p>
 <details>
 <summary>Suggested answer and marking guidance</summary>
-<pre><code class="language-text>Main
+<pre><code class="language-text">Main
 ├── ReadOrder
 ├── ValidateOrder
 ├── CalculateFinalCost
@@ -795,13 +795,24 @@ OUTPUT Total</code></pre>
 <p>Test plan, any two:</p>
 <ul><li>test data/input;</li><li>expected result;</li><li>actual result;</li><li>pass/fail outcome;</li><li>test identifier or tester/date.</li></ul>
 </details>
+<h3 id="question-31-exposing-and-avoiding-faults-5">Question 31 — Exposing and avoiding faults [5]</h3>
+<p>A team is developing a program that accepts a mark, calculates an average and stores results in an array.</p>
+<p>Suggest two practices that could help prevent faults during development and two methods that could help expose faults before release. Explain one of your suggestions. [5]</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<p>Suitable prevention practices include:</p>
+<ul><li>check requirements and design the algorithm before coding;</li><li>initialise variables and use suitable data types;</li><li>validate input and check array bounds;</li><li>use clear modules and meaningful identifiers.</li></ul>
+<p>Suitable fault-exposure methods include:</p>
+<ul><li>dry run/trace table;</li><li>walkthrough or code review;</li><li>white-box testing of branches and loops;</li><li>black-box testing with normal, abnormal and boundary data;</li><li>integration testing of connected modules.</li></ul>
+<p>Award credit for relevant suggestions and an explanation linked to how the practice prevents or exposes a fault.</p>
+</details>
 <h3 id="question-30-derive-pseudocode-from-a-structure-chart-8">Question 30 — Derive pseudocode from a structure chart [8]</h3>
 <p>A structure chart shows that <code>Main</code> calls three modules in this order:</p>
 <ol><li><code>ReadValues</code>, which supplies <code>Quantity : INTEGER</code> and <code>UnitPrice : REAL</code> to the calling module;</li><li><code>CalculateTotal</code>, which receives <code>Quantity : INTEGER</code> and <code>UnitPrice : REAL</code> and returns <code>Total : REAL</code>;</li><li><code>DisplayTotal</code>, which receives <code>Total : REAL</code>.</li></ol>
 <p>Write suitable pseudocode for <code>Main</code> and suitable headers/bodies for the three modules. <code>ReadValues</code> must obtain the two values from the user.</p>
 <details>
 <summary>Suggested answer and marking guidance</summary>
-<pre><code class="language-text>PROCEDURE ReadValues(BYREF Quantity : INTEGER, UnitPrice : REAL)
+<pre><code class="language-text">PROCEDURE ReadValues(BYREF Quantity : INTEGER, UnitPrice : REAL)
     INPUT Quantity
     INPUT UnitPrice
 ENDPROCEDURE
@@ -867,7 +878,7 @@ ENDPROCEDURE</code></pre>
 <ul><li>Section 12.1 requires the purpose of a development life cycle; Waterfall, Iterative and RAD; their principles, benefits and drawbacks; and the Analysis, Design, Coding, Testing and Maintenance stages.</li><li>Section 12.2 requires structure charts, module decomposition, parameters, deriving pseudocode and state-transition diagrams.</li><li>Section 12.3 requires error identification/correction, the named testing methods, test strategy/test plan, normal/abnormal/extreme test data, maintenance types and program amendments.</li><li>The distinction between test strategy and test plan is taught from the syllabus requirement and standard testing practice; the saved recent-paper sample did not contain a complete direct test-strategy/test-plan question.</li><li>The 2025 Paper 22 mark scheme&#39;s curved-arrow structure-chart notation indicates repeated module calls in the order shown.</li><li>Detailed past-paper evidence and examiner-report limitations are preserved in <code>cs/paper2/RESEARCH.md</code>, Sections 25–26.</li></ul>
 </article>
 </main>
-<footer class="wrap"><span>StudyHub · Independent student project · Not affiliated with Cambridge International.</span><span><a href="section-12-notes.md">Text version</a> · <a href="../index.html">All subjects</a></span></footer>
+<footer class="wrap"><span>StudyHub · Independent student project · Not affiliated with Cambridge International.</span><span><a href="section-12-notes.md">Text version</a> · <a href="index.html">Paper 2 overview</a></span></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:true,theme:'dark',securityLevel:'strict'});}</script>
 </body></html>
