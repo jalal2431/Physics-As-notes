@@ -186,20 +186,31 @@ var PseudocodeLexer = (function () {
       }
 
       if (isDigit(ch)) {
-        var numberMatch = rest.match(/^\d+\.\d+/);
+        var numberMatch = rest.match(/^\\d+\\.\\d+/);
         if (numberMatch) {
           var realRaw = numberMatch[0];
+          var realValue = Number(realRaw);
+          if (!Number.isFinite(realValue)) {
+            fail("REAL literal is outside the supported numeric range", startLine, startColumn);
+          }
+          if (realValue === 0 && /[1-9]/.test(realRaw)) {
+            fail("REAL literal is too small to represent", startLine, startColumn);
+          }
           for (var r = 0; r < realRaw.length; r += 1) advance();
-          add("REAL_LITERAL", Number(realRaw), realRaw, startLine, startColumn);
+          add("REAL_LITERAL", realValue, realRaw, startLine, startColumn);
           continue;
         }
-        var integerMatch = rest.match(/^\d+/);
+        var integerMatch = rest.match(/^\\d+/);
         var integerRaw = integerMatch[0];
+        var integerValue = Number(integerRaw);
+        if (!Number.isSafeInteger(integerValue)) {
+          fail("INTEGER literal exceeds the supported safe integer range", startLine, startColumn);
+        }
         for (var n = 0; n < integerRaw.length; n += 1) advance();
         if (current() === ".") {
           fail("REAL literal must have at least one digit after the decimal point", startLine, startColumn);
         }
-        add("INTEGER_LITERAL", Number(integerRaw), integerRaw, startLine, startColumn);
+        add("INTEGER_LITERAL", integerValue, integerRaw, startLine, startColumn);
         continue;
       }
 
