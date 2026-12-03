@@ -214,7 +214,7 @@ Cambridge pseudocode uses the left arrow:
 Identifier ← Expression
 ```
 
-The expression on the right is evaluated, and its value is stored in the variable on the left.
+The expression on the right is evaluated, and its value is stored in the variable on the left. The value must have a data type compatible with the variable.
 
 Example:
 
@@ -721,7 +721,7 @@ CASE OF Mark
 ENDCASE
 ```
 
-The ranges should not overlap unintentionally, and the OTHERWISE branch handles values not covered by the listed cases.
+The range endpoints are included. The ranges should not overlap unintentionally, and the OTHERWISE branch handles values not covered by the listed cases. CASE clauses are checked in sequence; once a matching case is found, the CASE statement is complete and control continues after ENDCASE.
 
 ## 7.5 IF versus CASE
 
@@ -794,7 +794,7 @@ FOR Number ← 10 TO 1 STEP -1
 NEXT Number
 ```
 
-The increment must be an integer expression. A negative STEP can be used for a descending sequence.
+The increment must be an integer expression. A negative STEP can be used for a descending sequence. The loop stops when the next increment would pass the end value.
 
 ### Nested FOR loops
 
@@ -1218,6 +1218,7 @@ After the call, Score becomes 11 because Number refers to the original variable.
 
 - If the parameter passing method is not specified, assume BYVAL.
 - BYVAL or BYREF is written in the subroutine definition.
+- If several consecutive parameters use the same passing method, the keyword may be written once for that group, as in the Swap example.
 - The argument supplied must be compatible with the parameter's type.
 - The order of arguments must match the order of parameters.
 - Parameters should not be passed BYREF to a function.
