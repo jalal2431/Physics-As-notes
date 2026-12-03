@@ -75,39 +75,41 @@ The catalogue currently contains 29 virtual apparatus items. It includes the app
 
 Model code is separate from presentation. The UI does not invent readings independently: displayed meter values and recorded values are derived from the same model functions.
 
-## Known limitations / next build targets
+## Current limitations and release gates
 
-Build 01 is deliberately a controlled apparatus workbench, not yet a universal freeform CAD-like lab. It currently validates required apparatus-to-apparatus relationships, not individual electrical terminals. It does not yet support arbitrary wire routing, connector snapping, user-defined apparatus geometry, a general-purpose circuit topology solver, thermal experiments or cloud notebooks.
+The current implementation is a **constrained virtual workbench**, not a universal freeform laboratory. It supports seven documented investigations with typed apparatus ports, experiment-specific topology validators, a spatial workbench, deterministic physics models, results tables, live graphs and CSV/JSON session export.
 
-### Build 02 — apparatus interaction engine
+The following capabilities are intentionally not claimed as complete:
+- Arbitrary user-defined electrical networks or a general-purpose circuit solver.
+- General mechanical constraint solving or physical apparatus dynamics.
+- Detailed cable routing, physical apparatus geometry or a general CAD-style editor.
+- Thermal investigations and cloud notebooks.
+- Replacement for supervised hands-on practical work.
 
-- Introduce typed connection ports and compatibility rules.
-- Add free placement, snapping, rotate/adjust controls and touch-friendly manipulation.
-- Require valid mechanical support/connection relationships before enabling a model.
-- Build a genuine circuit connection graph rather than treating the circuit as a fixed preset.
-- Keep the physical solver independent of the interaction layer.
+### Implemented interaction and model layers
 
-### Build 03 — model families
+- Typed support, hook and electrical terminal/probe ports with compatibility validation.
+- Experiment-specific mechanical support graphs and constrained series, lamp and parallel-circuit topology checks.
+- Pointer/touch drag handling, keyboard repositioning, 5% snapping, quarter-turn icon rotation and overlap-aware placement.
+- Port-anchored schematic relationship connectors; these are not detailed cable simulations.
+- Seven independent models with documented equations, assumptions, supported ranges, instrument resolution and repeatability.
+- Experiment-specific result tables, live SVG plots, CSV reading export and JSON session export.
+- Isolated local session persistence under `studyhub.physics.openlab.v1`, with legacy migration and malformed-record recovery.
 
-- Extend mechanics with force balance, moments and oscillation components.
-- Extend electricity with variable-resistance investigations and non-ohmic components.
-- Add thermal equipment only after mechanics/electricity models and measurement behaviour are validated.
-- Each model must document equations, assumptions, operating limits, instrument precision and test cases.
+### Release gates still open
 
-### Quality gates
+- Real desktop browser execution for all seven investigations.
+- Actual native CSV and JSON download verification.
+- Real mobile touch, drag, viewport, graph-scroll and responsive-layout testing.
+- Keyboard-only and screen-reader review.
+- Browser refresh/persistence testing, including legacy sessions and unavailable storage.
+- Browser console, network and performance inspection.
+- Regression checks for Physics P1/P2, Maths, Computer Science, authentication and the main homepage.
+- A fresh Vercel preview for the exact branch tip.
 
-Before release:
-- Browser tests for both investigations and every apparatus requirement.
-- Verify slider changes update live readings before recording.
-- Verify repeated measurements, resolution, CSV and JSON exports.
-- Verify local persistence after refresh and safe reset.
-- Keyboard and screen-reader review; touch/mobile layout.
-- Test missing equipment, open switch, invalid stored state and unavailable localStorage.
-- Verify no changes outside `physics/practical/`.
-- Do not claim visual QA until a real browser test is performed.
+Do not describe these release gates as passed until the corresponding checks have actually been run. Do not merge, open a release PR or deploy without the owner's explicit approval.
 
-
-## Build 02 progress — typed apparatus ports
+## Build history — incremental implementation notes
 
 The first Build 02 increment replaces generic apparatus-to-apparatus links with typed virtual connection endpoints. Each endpoint has an apparatus identity, port identity and compatibility family. The current families are support mounts, mechanical hooks, electrical terminals and electrical meter probes. Meter probes may connect to electrical terminals; incompatible families are rejected before a connection is saved.
 
@@ -211,7 +213,7 @@ The topology validator explicitly checks that both branches connect the split an
 
 ## Build 03 — live relationship graphs
 
-Every Open Laboratory investigation now displays a live SVG plot derived from its recorded readings. The graph configuration is experiment-specific: force against extension for Hooke's law; current against total resistance for the series circuit; balance point against added mass for the metre rule; both support tensions against angle for force equilibrium; current against lamp potential difference for the filament lamp; and total/branch currents against rheostat resistance for the parallel network. Axes, tick labels, legends and measured points update after each reading. The plotted points are joined to show the trend; this is not a best-fit regression line and does not claim to perform examiner-style graph analysis. The notebook remains the raw/processed numerical record, and CSV/JSON export remains available.
+Every Open Laboratory investigation displays a live SVG plot derived from its recorded readings. The graph configuration is experiment-specific: force against extension for Hooke's law; current against total resistance for the series circuit; balance point against added mass for the metre rule; both support tensions against angle for force equilibrium; current against lamp potential difference for the filament lamp; T² against length for the pendulum; and total/branch currents against rheostat resistance for the parallel network. Axes, tick labels, legends and measured points update after each reading. Hooke's law and the pendulum display least-squares straight-line fits with gradient/intercept summaries and derived k or g; the other five investigations display measured scatter without an inappropriate linear fit. The notebook remains the numerical record, and CSV/JSON export remains available.
 
 
 ## Build 03 — simple pendulum investigation
