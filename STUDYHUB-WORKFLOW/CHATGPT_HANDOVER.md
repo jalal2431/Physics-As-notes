@@ -878,3 +878,26 @@ After the Communication listener fix, additional source-level regression checks 
 - Browser-only visual, responsive, keyboard and screen-reader acceptance remains unverified for the reasons recorded in Section 23.
 
 No Maths/Physics, production, billing, SSO or access-control changes were made. No merge or promotion occurred.
+
+
+## 27. Worksheet external-link scheme hardening — 4 December 2026
+
+**Finding:** The CS Worksheets tracker rendered a user-entered optional resource URL directly into an anchor after HTML escaping. HTML escaping protects the attribute syntax but does not restrict URL schemes. A crafted non-web scheme could therefore be stored and later exposed as a clickable link.
+
+**Change made:**
+- Updated only `cs/app.js` on `cs/notes-quality-upgrade`.
+- Added `safeExternalUrl()`, which trims the value, requires an explicit HTTP(S) scheme, parses it with the browser URL parser, and returns a normalized URL only when its protocol is `http:` or `https:`.
+- The worksheet renderer now emits the external link only for a validated URL and uses `rel="noopener noreferrer"` with `target="_blank"`. Unsafe or malformed legacy values remain stored but are not rendered as clickable links.
+- No database, authentication, Maths, Physics, production or deployment configuration was changed.
+
+**Verification:**
+- The updated `cs/app.js` passed JavaScript parser compilation.
+- Isolated helper tests passed for valid HTTP and HTTPS links and rejection of JavaScript, data, protocol-relative, empty, malformed and incomplete URLs. The harness supplied a URL-parser mock because the isolated V8 runner does not expose the browser's native `URL` global; the deployed browser uses the standard native URL parser.
+- Task branch compares as 51 commits ahead / 0 behind `main`. Current main SHA: `8c084c09bd8a2d575c805c0f8bfde58489512356`. Current task-branch head: `see GitHub branch`.
+- GitHub's Vercel check for the new commit reports failure with a build-rate-limit/upgrade notice. Vercel's latest deployment listing still shows the previous commit `fd807648f400cabb351a51b859cb51a4a90341bf` as READY; there is no verified preview deployment containing this link-hardening change yet. Do not claim the latest code is deployed.
+- No attempt was made to bypass the limit, change plan/billing, create a metered desktop, or promote to production. Retry preview deployment only when the platform permits it under the existing no-cost constraints.
+
+**Current source commit:** `88ec5c20695fa35f9df17353e759bdf1ca7e003e`.
+**Previous READY preview:** https://studyhub-gs7wtpzhv-jalal2431.vercel.app (does not include this latest commit).
+
+Browser visual, responsive, keyboard and screen-reader acceptance remains unverified.
