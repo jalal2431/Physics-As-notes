@@ -1,6 +1,6 @@
 # StudyHub AI Development Team — Operating Handbook
 
-**Version:** 2.1  
+**Version:** 2.2  
 **Last updated:** 3 December 2026  
 **Repository:** `jalal2431/StudyHub` (private)  
 **Website:** https://studyhub001.vercel.app/  
@@ -82,6 +82,7 @@ STUDYHUB-AI/
     chatgpt/
       WORKLOG.md
       CURRENT.md
+      MANAGER_GUIDELINES.md
     cursor/
       WORKLOG.md
       CURRENT.md
@@ -95,6 +96,7 @@ STUDYHUB-AI/
 ```
 
 - Each agent has **one continuous WORKLOG.md** across all StudyHub projects. Add dated entries tagged with project and Task ID; do not create a separate log for every project or conversation.
+- ChatGPT also maintains `agents/chatgpt/MANAGER_GUIDELINES.md`, a dedicated role guide for session startup, single-command intake, delegation, task-packet quality, owner-facing instructions, evidence review and context recovery. Every future ChatGPT session must read it after the central handbook. The owner approved this guide on 3 December 2026.
 - Each agent has **one CURRENT.md** describing only its latest verified position, active assignment, branch/commit, local-vs-remote status, blockers and exact next action. Replace this file as the position changes.
 - Each task gets one folder and one README.md containing its assignment, owner approval, scope, base SHA, allowed/forbidden paths, acceptance criteria, test evidence, decisions and handover.
 - The central handbook governs roles, safety, project state and operating rules. Agent records and task records are supporting evidence, not competing sources of truth.
@@ -105,7 +107,7 @@ STUDYHUB-AI/
 
 ### Automation boundaries and context recovery
 
-The owner’s intended interface is **one command to ChatGPT, the lead coordinator**. ChatGPT should prepare and track assignments, inspect GitHub, create/update task records, review diffs and prepare exact instructions for the assigned worker.
+The owner’s intended interface is **one command to ChatGPT, the lead coordinator**. ChatGPT is the central project manager: it owns intake, planning, task assignment, prompt preparation, coordination, progress tracking, review, evidence checking and handovers. The owner should not need to independently brief Cursor or Claude. See `agents/chatgpt/MANAGER_GUIDELINES.md` for the detailed role procedure. ChatGPT should prepare and track assignments, inspect GitHub, create/update task records, review diffs and prepare exact instructions for the assigned worker.
 
 Current constraints must be stated honestly:
 - The GitHub connection lets ChatGPT read and write authorized repository files and manage supported GitHub records. It does **not** provide a guaranteed remote-control channel into the owner's open Cursor desktop session.
@@ -144,7 +146,8 @@ Update the single handbook's **Current session handover** section at the end of 
 ### New-session recovery procedure
 
 1. Read this handbook.
-2. Read the relevant agent's CURRENT.md and the active task's README.md; consult WORKLOG.md for history only when needed.
+2. If the session is ChatGPT, read `agents/chatgpt/MANAGER_GUIDELINES.md`.
+3. Read the relevant agent's CURRENT.md and the active task's README.md; consult WORKLOG.md for history only when needed.
 3. Check live GitHub branches, current commit, open PRs and task-branch diff.
 4. Check Vercel deployment history only when relevant; distinguish preview from production.
 5. Compare live state with the last handover. If they differ, reconcile and update the records before editing.
@@ -363,6 +366,8 @@ Passing one category does not imply another passed. A READY Vercel deployment pr
 ### Completed in this session
 
 - Reconfirmed the canonical handbook from the live GitHub branch.
+- Owner explicitly approved the central-manager workflow: the owner gives the goal to ChatGPT; ChatGPT plans, delegates, prepares Cursor/Claude prompts, tracks results and maintains handovers.
+- Created `STUDYHUB-AI/agents/chatgpt/MANAGER_GUIDELINES.md` at commit `17efbb9e7951cd7875d6264f2bc352d4fc6fe07f`; the file defines ChatGPT's startup, intake, delegation, task packet, review, recordkeeping, approval, zero-cost and context-recovery procedures.
 - Owner approved one continuous WORKLOG.md and one replaceable CURRENT.md per agent, plus task-specific records.
 - Added explicit automation boundaries: GitHub repository coordination is available, but direct control of the local Cursor GUI and silent Claude session dispatch are not established.
 - Added a context-recovery procedure that uses GitHub records rather than relying on a full chat transcript.
@@ -378,7 +383,7 @@ Passing one category does not imply another passed. A READY Vercel deployment pr
 
 ### Next action
 
-Continue TASK-001: review the newly created records on GitHub, then have the owner pull the latest `ai-team/operating-handbook` branch in the local Cursor clone before local configuration. Do not start simulation research or modify application code.
+Have the owner pull the latest `ai-team/operating-handbook` branch in the local Cursor clone. Then inspect/configure Cursor project rules and complete the local test-command inventory. ChatGPT must read `MANAGER_GUIDELINES.md` at every new session. Do not start simulation research or modify application code.
 
 ### Active task boundaries
 
