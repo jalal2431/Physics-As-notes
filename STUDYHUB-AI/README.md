@@ -300,14 +300,13 @@ Do not weaken PowerShell execution policy just to make `npm` work. Use `npm.cmd`
 
 ### Next local setup sequence
 
-1. Open Cursor from the Windows Start menu.
-2. Confirm the signed-in account and verify that the plan is free/Hobby. Do not start a trial, enter payment details or click upgrade.
-3. Confirm Cursor opens normally. Do not yet open/edit the active Physics worktree.
-4. Once confirmed, configure GitHub repository access and a safe local workspace.
-5. Before cloning or editing, confirm the owner is not using that same local folder/branch for another agent's active work.
-6. Establish project rules and verify Git status/branch before any file changes.
-7. Inventory existing local test commands and run baseline checks locally.
-8. Consider GitHub Actions only after the owner verifies billing safeguards; local tests remain the default.
+1. Cursor is already installed and the StudyHub local repository has been opened.
+2. Verify the signed-in Cursor account's exact plan and included usage. Use only free access; do not start a trial, enter payment details or click upgrade.
+3. In the local repository, fetch and pull the latest `ai-team/operating-handbook` branch. GitHub received handbook and team-record commits after the last reported local HEAD (`8d46dcd`).
+4. Confirm the branch is `ai-team/operating-handbook`, the working tree is clean, and local HEAD matches the remote tracking branch.
+5. Inspect/configure Cursor project rules without allowing broad edits; verify that task-specific allowed/forbidden paths and no-deploy/no-merge rules are followed.
+6. Inventory existing local test commands and run baseline checks locally; record actual commands and results.
+7. Consider GitHub Actions only after the owner verifies billing safeguards; local tests remain the default.
 
 ## 10. QA evidence standard
 
