@@ -491,3 +491,32 @@ Chapter 3 is based on Cambridge International 9618, 2027–2029, AS sections 3.1
 - Do not begin Chapter 4 until Chapter 3 is complete and validated.
 
 **Next exact action:** Continue the Chapter 3 accuracy review on `cs/notes-quality-upgrade`, make only targeted syllabus-aligned improvements, then complete final tests and checkpoint. Mathematics and Physics remain untouched. Phase 2 definitions/formulas/cheat sheets remains after all four chapter reviews.
+
+
+## 17. Chapter 3 Hardware — device examples and practice expansion
+
+**Latest task-branch commit:** `82212411790ef229c570f1b8fb4670d00ba15702`  
+**Baseline main:** `8c084c09bd8a2d575c805c0f8bfde58489512356`  
+**Branch comparison:** 30 commits ahead, 0 behind. The only changed paths compared with main are the seven paths listed in Section 16.
+
+### Follow-up improvements
+
+- Added concrete RAM/ROM examples: laptop RAM holding the operating system, open applications and current data; embedded-controller non-volatile firmware and RAM for sensor readings/temporary calculations.
+- Expanded device-operation practice with original questions on fused-filament 3D printing, optical-disc reading, capacitive touchscreens, loudspeakers and magnetic HDDs.
+- Chapter 3 practice now contains **25 original MCQs** and **13 structured questions**.
+- Updated the static and dynamic quiz counter to 25.
+- Chapter 3 remains at **13 mapped learning objectives** and 8 existing interactive labs, with the laser-stage visual added to its existing sequence tool.
+
+### Latest checks
+
+- JavaScript syntax compilation passed.
+- 13 learning objectives and 13 objective codes.
+- 25 MCQs with valid answer indices and explanations; 13 structured questions with question, indicative answer and mark value.
+- 61 HTML IDs; no duplicates, missing JavaScript DOM references or broken in-page anchors.
+- 10 SVGs; all have accessible role/name attributes.
+- 11 HTML sections have balanced opening/closing tags.
+- Full 8-row truth table for `Q = (A AND B) OR C` checked.
+- Actual page boot in a V8 harness: quiz counter rendered “Question 1 of 25”; 13 objective rows and 13 structured questions rendered; all six gate functions passed all two-input combinations; XOR truth-table check passed; laser stepper highlighted stage 2; buffer simulation and progress persistence passed.
+- No browser visual/mobile/accessibility QA completed; preview quota limitation from Section 15/16 remains.
+
+**Status remains:** Chapter 3 audit and targeted improvements are underway, not yet signed off. Continue the detailed content review, run final regression checks, then checkpoint Chapter 3 completion before starting Chapter 4. Do not edit Mathematics or Physics; do not merge or deploy.
