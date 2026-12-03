@@ -9,6 +9,8 @@ This document converts the official pseudocode conventions into an implementatio
 
 ---
 
+**Parser test planning:** see `pseudocode-workshop-grammar-coverage.md` for the production-by-production positive/negative test matrix and parser implementation gate.
+
 ## 1. Lexer requirements
 
 ### 1.1 Token categories
