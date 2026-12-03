@@ -1503,3 +1503,31 @@ The draft was checked against the question patterns and mark-scheme observations
 ### 30.5 Next step
 
 Perform a final editorial review of the Section 10 pseudocode, examples and mark-scheme alignment. Fix any issue found and keep Markdown/HTML synchronised. Then proceed to Section 11 notes and repeat the full coverage/answerability audit before Section 12.
+
+
+## 31. Section 10 editorial pass complete; Section 11 notes authorised — 4 December 2026
+
+### Editorial checks completed
+- Reviewed Section 10 pseudocode blocks, array declarations, record declarations, bubble-sort passes/swaps, linear-search bounds and text-file operations.
+- Ensured complete algorithm examples declare their variables and that snippets relying on previously declared arrays are presented in context.
+- Added a two-dimensional array-of-records example to match recent integrated-paper patterns.
+- Added explicit ADT add/edit/delete explanations and original operation-trace questions for stack, queue and linked list.
+- Added practice for file searching, bubble-sort efficiency, 2D records, linked-list insertion/deletion/editing and array totals/counting.
+- Clarified that queue editing must preserve FIFO order and that the array representation can update an occupied position without moving the item.
+- Clarified WRITEFILE data must be in the required text form; numeric-to-text formatting should follow the method supplied in the question or Insert.
+- Removed an empty placeholder and simplified formula rendering for the static page.
+
+### Final Section 10 status
+- Syllabus coverage matrix: passed internally.
+- Notes-only answerability review: passed internally against the representative Section 10 question families in Sections 23–24.
+- 30 original practice questions and suggested solutions.
+- 51 syllabus checklist items.
+- Markdown blob: `f278ef8125f10524bd5b2a0de626d653c7453fc9`.
+- HTML blob: `0b18f51d20d9cd58f95ac4a214ecbe7bec40324d`.
+- Static QA: 142 Markdown code-fence delimiters balanced; 30 details/summary pairs balanced; rendered page one H1, unique IDs, no broken navigation targets, 19 tables and 71 balanced preformatted blocks; responsive styles, skip link and text-source fallback present.
+- Paper 2 overview links both Section 9 and Section 10.
+- No live browser/keyboard acceptance, Vercel preview or production deployment.
+- Paper 1 remains untouched.
+
+### Section 11 drafting gate
+Section 11 research is preserved in RESEARCH.md Section 25 and global audit Section 26. Chapter 3 notes may now begin using the official Cambridge pseudocode guide and the saved evidence map. Cover declarations, constants, assignment, expressions, input/output, Insert-provided library functions, selection, iteration, procedures/functions, parameters, BYVAL/BYREF and efficient pseudocode. Keep Section 12 lifecycle/design/testing content for the next chapter.
