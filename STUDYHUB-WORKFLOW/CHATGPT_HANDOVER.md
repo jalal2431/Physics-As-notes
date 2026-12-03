@@ -2340,7 +2340,7 @@ Design the specification before coding: exact Cambridge 2027–2029 syntax subse
 
 **Branch:** `cs/pseudocode-workshop`  
 **Base:** `cs/paper2-notes`  
-**Branch comparison:** 30 commits ahead / 4 behind `cs/paper2-notes`; only three design documents added. All four Section 9–12 Markdown note blobs match exactly across the branches; the four-behind delta is research metadata, not chapter content. No merge/rebase was performed. The one-behind difference is the research document update; no merge/rebase was performed.  
+**Branch comparison:** 30 commits ahead / 5 behind `cs/paper2-notes`; only three design documents added. All four Section 9–12 Markdown note blobs match exactly across the branches; the five-behind delta is research metadata, not chapter content. No merge/rebase was performed. The one-behind difference is the research document update; no merge/rebase was performed.  
 **Specification:** `cs/paper2/pseudocode-workshop-spec.md` — blob `3f050ef6d9cbbccf27bbea8d441efff0af0d72cb`.  
 **Grammar:** `cs/paper2/pseudocode-workshop-grammar.md` — blob `e6255be1c1b91b8faa79727b941a419b8f329730`.  
 **Test vectors:** `cs/paper2/pseudocode-workshop-test-vectors.md` — blob `33fd1dc47bea3d09e703c90cea5451e790bb44c6` (31 original regression/acceptance vectors).
