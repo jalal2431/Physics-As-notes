@@ -54,7 +54,7 @@ Forbidden:
 - [ ] Any further automation is verified to be supported and zero-cost before enabling.
 
 ## Current automation reality
-ChatGPT can coordinate through its connected GitHub actions and maintain repository records. It cannot currently be assumed to control the local Cursor desktop, silently launch Claude Free, or detect/intercept context-window exhaustion. The recovery design is checkpoint-based: GitHub holds the latest verified handbook, task record, agent CURRENT.md and WORKLOG.md; a new ChatGPT chat retrieves them and verifies live state.
+ChatGPT can coordinate through its connected GitHub actions and maintain repository records. Cursor's current official pricing places Cloud Agents and Automations on Premium and above, so those dispatch mechanisms are outside the Rs 0 policy. The owner's exact account plan remains unverified. The local Cursor Agent can still be used within its limited free allowance, but the owner must start it and supply the scoped task. ChatGPT cannot silently launch Claude Free or detect/intercept context-window exhaustion. Sources: [Cursor pricing](https://cursor.com/pricing), [plan documentation](https://cursor.com/docs/models-and-pricing). The recovery design is checkpoint-based: GitHub holds the latest verified handbook, task record, agent CURRENT.md and WORKLOG.md; a new ChatGPT chat retrieves them and verifies live state.
 
 ## Verification and evidence
 Record exact GitHub commit SHAs and fetch the saved files after creation. Local Cursor checks must be run by the owner/agent and recorded only after actual execution.
