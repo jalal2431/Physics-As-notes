@@ -1,5 +1,5 @@
-# Chapter 1 — Algorithm Design and Problem-solving
-## Cambridge International AS & A Level Computer Science 9618 · Paper 2 · Section 9
+# Section 9 — Algorithm Design and Problem-solving
+## Paper 2 Chapter 1 · Cambridge International AS & A Level Computer Science 9618
 **Exam target:** May/June 2027 · Syllabus: 2027–2029 (latest published update: Version 2, December 2025)  
 **Status:** First complete teaching draft — awaiting internal coverage and answerability audit  
 **Research source:** `cs/paper2/RESEARCH.md`, Sections 1–22 and 26
@@ -776,6 +776,75 @@ All three descriptions perform the same task.
 Use a small set of sample inputs and mentally follow both representations.
 
 For example, inputs 4, -2, 0 and 7 should produce a count of 2. If the flowchart produces 3 or the pseudocode produces 1, at least one representation does not preserve the intended logic.
+
+
+### Complete conversion example: structured English ↔ flowchart ↔ pseudocode
+
+Task: input exactly five integers and output how many are positive.
+
+**Structured English**
+
+1. Set PositiveCount to zero.
+2. Repeat five times:
+   - Input Number.
+   - If Number is greater than zero, increase PositiveCount by one.
+3. Output PositiveCount.
+
+**Pseudocode**
+
+```text
+PositiveCount ← 0
+
+FOR Index ← 1 TO 5
+    INPUT Number
+    IF Number > 0 THEN
+        PositiveCount ← PositiveCount + 1
+    ENDIF
+NEXT Index
+
+OUTPUT PositiveCount
+```
+
+**Flowchart**
+
+```mermaid
+flowchart TD
+    A([Start]) --> B[Set PositiveCount to 0]
+    B --> C[Set Index to 1]
+    C --> D{Index <= 5?}
+    D -->|Yes| E[/Input Number/]
+    E --> F{Number > 0?}
+    F -->|Yes| G[PositiveCount = PositiveCount + 1]
+    F -->|No| H[Index = Index + 1]
+    G --> H
+    H --> D
+    D -->|No| I[/Output PositiveCount/]
+    I --> J([End])
+```
+
+**How the translation works**
+
+- The first structured-English step becomes the initialisation process.
+- “Repeat five times” becomes a loop counter and a decision that checks whether the counter is still within the required range.
+- “Input Number” becomes an input/output symbol and an `INPUT` statement.
+- “If Number is greater than zero” becomes a decision diamond and an `IF` statement.
+- The increment occurs only on the Yes/True branch.
+- The loop counter is updated on both paths, so the algorithm cannot get stuck when a number is zero or negative.
+- When five values have been processed, the algorithm outputs the count and ends.
+
+**Trace check**
+
+For inputs 4, -2, 0, 7 and 1, the counter changes as follows:
+
+| Input | Is it positive? | PositiveCount after processing |
+|---:|---|---:|
+| 4 | Yes | 1 |
+| -2 | No | 1 |
+| 0 | No | 1 |
+| 7 | Yes | 2 |
+| 1 | Yes | 3 |
+
+The expected output is 3. The structured English, flowchart and pseudocode must all produce this same result.
 
 ---
 
@@ -1610,6 +1679,46 @@ Age >= 14 AND Age <= 17
 | 18 | No |
 
 (c) The boundary values 14 and 17 are included in the permitted range.
+
+</details>
+
+
+## Question 13 — Translate pseudocode into a flowchart [6]
+
+An algorithm must input exactly four numbers, count how many are negative and output the count.
+
+(a) State the initialisation, repeated input, decision and update needed. [4]  
+(b) Draw a flowchart for the algorithm. [2]
+
+<details>
+<summary>Suggested answer and marking guidance</summary>
+
+**Key operations**
+
+- Initialise NegativeCount to zero and the loop index to one.
+- Input one number on each repetition.
+- If Number is less than zero, increment NegativeCount.
+- Increment the loop index and repeat until four numbers have been processed.
+- Output NegativeCount after the loop.
+
+**Flowchart**
+
+```mermaid
+flowchart TD
+    A([Start]) --> B[NegativeCount = 0]
+    B --> C[Index = 1]
+    C --> D{Index <= 4?}
+    D -->|Yes| E[/Input Number/]
+    E --> F{Number < 0?}
+    F -->|Yes| G[NegativeCount = NegativeCount + 1]
+    F -->|No| H[Index = Index + 1]
+    G --> H
+    H --> D
+    D -->|No| I[/Output NegativeCount/]
+    I --> J([End])
+```
+
+The flowchart must show the counter initialisation, four repetitions, input, negative-number decision, conditional count update, index update and final output. Both decision branches must lead to the loop update.
 
 </details>
 
