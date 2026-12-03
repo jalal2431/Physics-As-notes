@@ -803,6 +803,30 @@ NEXT Index
 
 The correction must match the array's actual declared bounds. Do not blindly change every loop to start at 1; first check the declaration.
 
+## 5.9 Exposing and avoiding faults
+
+A fault is a defect in the design or program. Testing and review help expose faults; careful development practices help prevent them.
+
+Ways to reduce the chance of faults include:
+- clarify and check the requirements before coding;
+- design the algorithm and module interfaces before implementation;
+- use meaningful identifiers, suitable data types and consistent pseudocode conventions;
+- initialise variables before using them;
+- validate input and check array bounds and other constraints;
+- keep modules focused so that each has a clear responsibility;
+- review code and algorithms with a walkthrough;
+- test changes and repeat relevant tests after amendments.
+
+Ways to expose faults include:
+- dry runs and trace tables to follow values through an algorithm;
+- walkthroughs and code reviews to identify missing or incorrect logic;
+- syntax checking to detect invalid statements;
+- white-box tests to exercise internal branches and paths;
+- black-box tests using normal, abnormal and boundary data;
+- integration tests to reveal faults in module interactions.
+
+No single method finds every fault. Use several suitable methods and choose test data that targets the conditions in the specification.
+
 ---
 
 # 6. Testing methods
@@ -1852,6 +1876,32 @@ Test plan, any two:
 
 </details>
 
+## Question 31 — Exposing and avoiding faults [5]
+
+A team is developing a program that accepts a mark, calculates an average and stores results in an array.
+
+Suggest two practices that could help prevent faults during development and two methods that could help expose faults before release. Explain one of your suggestions. [5]
+
+<details>
+<summary>Suggested answer and marking guidance</summary>
+
+Suitable prevention practices include:
+- check requirements and design the algorithm before coding;
+- initialise variables and use suitable data types;
+- validate input and check array bounds;
+- use clear modules and meaningful identifiers.
+
+Suitable fault-exposure methods include:
+- dry run/trace table;
+- walkthrough or code review;
+- white-box testing of branches and loops;
+- black-box testing with normal, abnormal and boundary data;
+- integration testing of connected modules.
+
+Award credit for relevant suggestions and an explanation linked to how the practice prevents or exposes a fault.
+
+</details>
+
 ## Question 30 — Derive pseudocode from a structure chart [8]
 
 A structure chart shows that `Main` calls three modules in this order:
@@ -1997,6 +2047,7 @@ Mark an objective complete only when you can explain it and answer a new questio
 
 ### 12.3 Program testing and maintenance
 
+- [ ] Explain ways to expose and avoid faults in programs.
 - [ ] Identify syntax errors.
 - [ ] Identify logic errors.
 - [ ] Identify run-time errors.
