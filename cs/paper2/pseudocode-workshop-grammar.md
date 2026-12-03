@@ -276,13 +276,13 @@ closeFileStatement ::= "CLOSEFILE" fileIdentifier
 ```
 
 Additional grammar notes:
-- A CASE range must use compatible ordered values; validate the selector and range types.
-- OTHERWISE, if present, is the final CASE branch.
+- A CASE range must use compatible ordered values and includes both endpoints; validate the selector and range types.
+- CASE branches are tested in source order; only the first matching branch runs. OTHERWISE, if present, is the final CASE branch.
 - The identifier after NEXT must match the FOR control variable.
 - FOR control variables and STEP values are INTEGER; STEP must not be zero.
 - With a positive STEP, a starting value greater than the ending value skips the body; with a negative STEP, a starting value less than the ending value skips the body. The loop stops when the next increment would pass the ending value.
 - INPUT targets must be assignable.
-- OUTPUT accepts multiple comma-separated values in one statement. Evaluate values from left to right, concatenate their text representations without inserting automatic separators, and end the statement with a newline; examples must include spaces explicitly in STRING literals.
+- OUTPUT accepts multiple comma-separated values in one statement. As a deterministic workshop display convention (not an extra Cambridge syntax rule), evaluate values from left to right, concatenate their text representations without inserting automatic separators, and end the statement with a newline; examples must include spaces explicitly in STRING literals.
 - INPUT has no prompt argument. Any prompt text is displayed using a preceding OUTPUT statement.
 - File identifiers are a string literal or a STRING variable.
 - READFILE's destination must be STRING.
