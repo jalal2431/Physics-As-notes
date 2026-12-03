@@ -374,3 +374,55 @@ The source links in both Chapter 1 and Chapter 2 now distinguish the original 20
 ### Remaining Chapter 2 work
 
 Continue the careful content/accuracy review and targeted polish. Re-run the complete checks after the final Chapter 2 changes. Do not attempt another Vercel deployment today: the free daily API deployment quota has been reached. Do not bypass it or change billing. Browser-based visual/mobile/accessibility QA remains pending until a fresh preview can be obtained without changing the user's plan.
+
+
+## 15. Chapter 2 Communication — completed; Chapter 3 next
+
+**Status date:** 3 December 2026  
+**Task branch:** `cs/notes-quality-upgrade`  
+**Latest task-branch commit:** `cb037562c45ab601c7089517a67fabf60b29b6f2`  
+**Baseline main:** `8c084c09bd8a2d575c805c0f8bfde58489512356`  
+**Branch comparison:** 20 commits ahead, 0 behind. The only paths differing from main remain:
+- `cs/chapter.js`
+- `cs/communication.html`
+- `cs/communication.js`
+- `cs/cs.css`
+- `cs/information-representation.html`
+
+### Chapter 2 final content status
+
+- Completed the section 2.1 syllabus review; all 15 mapped StudyHub learning objectives are represented.
+- Improved explanations of networking purpose/benefits, network-interface IP addressing, DNS terminology, dedicated lines, topology packet/frame paths, and the hybrid-topology local-versus-inter-segment route.
+- Added the topology journey stepper with Previous/Next/Reset, visible stage marker and four topology modes.
+- Expanded original practice to 20 MCQs and 8 structured questions.
+- Final MCQ review: all answer indices valid and all 20 questions have explanations.
+- Added a final terminology polish to the IPv4 classifier: non-private results now say “outside the RFC 1918 private ranges”, avoiding the ambiguous former label “non-RFC1918-private”.
+- Chapter 2 now contains 15 mapped objectives, 20 original MCQs, 8 structured questions and 11 interactive labs.
+
+### Chapter 2 validation actually performed
+
+- Complete `communication.js` syntax compilation after the final wording edit: passed.
+- HTML ID audit: 67 IDs, zero duplicates.
+- Static JavaScript DOM-reference audit: zero missing IDs.
+- MCQ data extraction: 20 questions; zero invalid answer indices.
+- Structured question data extraction: 8 entries.
+- Earlier in this chapter milestone, the actual `setupLabs` function was executed in an isolated V8 harness with stub DOM/localStorage. Covered network scenarios, client/server models, all four topologies, cloud cases, transmission media, hardware choices, streaming calculations, subnet calculations, IP-range classification, DNS and CSMA/CD steppers, and topology-stepper navigation/reset states.
+- Earlier topology-stepper tests specifically covered star, bus, mesh, hybrid-to-Host-C and hybrid-to-Host-D routes. Hybrid-to-C correctly stays in its local star segment; hybrid-to-D crosses the interconnection.
+- No real-browser visual, mobile, keyboard, screen-reader or full accessibility QA has been completed for the latest branch source.
+
+### Preview and deployment boundary
+
+- Vercel's free daily API deployment limit previously rejected a fresh preview build with HTTP 402 after more than 100 deployments that day.
+- Do not retry or bypass the quota, change billing, or use an older preview as proof of the latest branch source.
+- Wait until a fresh preview can be obtained within the existing free allowance before browser-based QA.
+- No production deployment, merge, main-branch edit, billing change or quota workaround occurred.
+
+### Chapter 1 and Chapter 2 status
+
+- Chapter 1 Information Representation: syllabus coverage and functional source checks completed; 17 objectives, 15 MCQs and 5 structured questions. Browser/mobile/accessibility QA remains pending for the same preview limitation.
+- Chapter 2 Communication: content review, targeted improvements and available source/function checks completed; browser/mobile/accessibility QA remains pending.
+- Mathematics and Physics remain untouched.
+
+### Next exact action
+
+Begin the detailed Chapter 3 Hardware audit on `cs/notes-quality-upgrade`. Read the current official 9618 syllabus coverage for Chapter 3, inspect the existing page and script, preserve useful notes/tools, then improve only Chapter 3. Do not start Chapter 4 until Chapter 3 is reviewed, implemented and validated. Keep Phase 2 definitions/formulas/cheat sheets until all four chapter content passes are complete. Do not merge or deploy without the owner's explicit approval.
