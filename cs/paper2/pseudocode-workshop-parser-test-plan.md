@@ -1,0 +1,178 @@
+# Parser Conformance Test Plan — Expressions, CASE, Literals and Source Boundaries
+
+**Branch:** `cs/pseudocode-workshop`  
+**Authority:** Cambridge International AS & A Level Computer Science 9618 Pseudocode Guide, 2027–2029  
+**Status:** Test specification only. No parser or AST implementation exists.  
+**Related documents:** `pseudocode-workshop-grammar.md`, `pseudocode-workshop-grammar-coverage.md`, `pseudocode-workshop-test-vectors.md`
+
+This document turns the highest-risk grammar gaps into concrete parser-level tests. These are required tests, not executed results. The existing 29/29 result applies only to the lexer.
+
+## 1. Parser test contract
+
+Every successful parse test must assert more than “no error”:
+
+- the expected AST node kinds and nesting;
+- operator grouping and associativity;
+- exact source spans (start and end line/column);
+- declaration/statement boundaries;
+- preservation of source order where order is meaningful.
+
+Every rejected input must assert:
+
+- a syntax or semantic category appropriate to the failure;
+- a useful primary source location;
+- no crash, hang or unbounded cascade of secondary diagnostics.
+
+Parser tests must use the real lexer output. Do not hand-build token arrays for integration cases, except for isolated parser-unit tests where the token stream itself is the subject.
+
+## 2. Expression grammar and AST-shape suite
+
+Use identifiers A, B, C and D as INTEGER or BOOLEAN values as appropriate. The parser's workshop precedence is: primary/postfix, unary minus, multiplicative, additive/concatenation, relational, NOT, AND, OR.
+
+| ID | Source expression | Required AST / result |
+|---|---|---|
+| EX01 | `A + B * C` | Add(A, Multiply(B,C)) |
+| EX02 | `(A + B) * C` | Multiply(Add(A,B),C) |
+| EX03 | `A - B - C` | Subtract(Subtract(A,B),C), left associative |
+| EX04 | `A / B * C` | Multiply(Divide(A,B),C), left associative |
+| EX05 | `-A * B` | Multiply(Negate(A),B) |
+| EX06 | `A DIV B MOD C` | Modulo(IntegerDivide(A,B),C), left associative |
+| EX07 | `A & B & C` | Concatenate(Concatenate(A,B),C), left associative |
+| EX08 | `A < B AND C < D` | And(LessThan(A,B),LessThan(C,D)) |
+| EX09 | `NOT A = B` | Not(Equal(A,B)) under the documented workshop convention |
+| EX10 | `A AND B OR C` | Or(And(A,B),C) |
+| EX11 | `A OR B AND C` | Or(A,And(B,C)) |
+| EX12 | `NOT (A OR B) AND C` | And(Not(Or(A,B)),C) |
+| EX13 | `MID(Text, 2, 3) = "abc"` | FunctionCall is the left operand of Equal |
+| EX14 | `Students[Index].Score + 1` | Add(FieldAccess(ArrayAccess(Students,Index),Score),1) |
+| EX15 | `A < B < C` | Reject unparenthesised chained relational operators |
+| EX16 | `A +` | Reject missing right operand at end of expression |
+| EX17 | `(A + B` | Reject unclosed parenthesis at the opening or end location |
+| EX18 | `A AND 4` | Parse syntactically; semantic/type checker rejects non-BOOLEAN operand |
+| EX19 | `A / B / C` | Parse as Divide(Divide(A,B),C); do not reinterpret slashes as DATE after the first token |
+| EX20 | `A = (B < C)` | Parse; semantic checker rejects incompatible comparison types if A is not BOOLEAN |
+
+The precedence in this table is an explicit workshop convention. It must not be described as a complete Cambridge-mandated logical precedence table. Teaching examples should use parentheses where a reader might reasonably be uncertain.
+
+## 3. DATE versus division tokenisation and parsing
+
+The lexer gives an exact, unspaced `dd/mm/yyyy` sequence priority as a DATE token. This is an intentional lexical convention because the source form is otherwise indistinguishable from two divisions.
+
+| ID | Source | Lexer expectation | Parser expectation |
+|---|---|---|---|
+| DT01 | `D ← 04/12/2026` | DATE_LITERAL | Assignment of DATE literal |
+| DT02 | `D ← 29/02/2024` | DATE_LITERAL | Valid leap-day assignment |
+| DT03 | `D ← 31/02/2026` | Lexical error | Invalid calendar date at literal start |
+| DT04 | `N ← 8/2` | INTEGER, slash, INTEGER | Two-operand division |
+| DT05 | `N ← 8/2/4` | INTEGER, slash, INTEGER, slash, INTEGER | Left-associative chained division |
+| DT06 | `N ← 8 / 2 / 4` | Same operator sequence | Same AST as DT05 |
+| DT07 | `D ← 4/12/2026` | Integer and slash tokens (not DATE) | Not a DATE literal; parse as arithmetic if grammar permits, then type-check |
+| DT08 | `D ← 04 / 12 / 2026` | Integer and slash tokens | Arithmetic expression; DATE target assignment is a type error |
+| DT09 | `D ← 04/12/2026X` | Must not silently accept a DATE prefix | Reject as malformed token sequence / unexpected adjacent identifier |
+| DT10 | `D ← 04/12/2026 + 1` | DATE, plus, INTEGER | Parse expression; semantic checker rejects unsupported DATE arithmetic |
+
+Do not “fix” DT07 or DT08 by guessing the student's intent. The source spelling determines tokenisation. The editor should make the DATE-versus-division rule discoverable.
+
+## 4. Signed numeric constants and unary minus
+
+The lexer emits a minus sign as an OPERATOR token and the following number as an INTEGER_LITERAL or REAL_LITERAL. It does not emit a signed-number token. The parser must therefore distinguish a negative numeric constant value from a unary-minus expression.
+
+| ID | Source | Required outcome |
+|---|---|---|
+| SG01 | `CONSTANT Limit = 7` | Accept INTEGER constant |
+| SG02 | `CONSTANT Offset = -7` | Accept negative INTEGER constant; store numeric value -7 |
+| SG03 | `CONSTANT Rate = -3.5` | Accept negative REAL constant |
+| SG04 | `CONSTANT Flag = TRUE` | Accept BOOLEAN constant |
+| SG05 | `CONSTANT Start = 04/12/2026` | Accept DATE constant |
+| SG06 | `CONSTANT Letter = 'Q'` | Accept CHAR constant |
+| SG07 | `CONSTANT Empty = ""` | Accept empty STRING constant |
+| SG08 | `CONSTANT Bad = 2 + 3` | Reject: constant RHS must be one literal value |
+| SG09 | `CONSTANT Bad = Existing` | Reject: identifier is not a literal |
+| SG10 | `CONSTANT Bad = --7` | Reject: repeated unary sign is not a constant literal |
+| SG11 | `A ← -7` | Parse as assignment with unary-minus expression |
+| SG12 | `A ← -(B + 7)` | Parse as unary minus applied to parenthesised expression |
+
+The grammar should express a separate `constantLiteral` production (optional minus only before INTEGER/REAL) rather than implying that the lexer produces a signed numeric token. The general expression grammar continues to use unary minus.
+
+## 5. CASE branch boundaries and nested blocks
+
+The parser must not use indentation as the sole branch terminator. A CASE branch continues until the next case label, OTHERWISE or ENDCASE at that CASE's nesting depth. Nested statements must be fully parsed before the outer CASE checks for its next branch.
+
+| ID | Source shape | Required outcome |
+|---|---|---|
+| CS01 | One inline assignment after a label | Branch contains exactly one statement |
+| CS02 | Inline assignment then two following OUTPUT statements | All three statements belong to the same branch |
+| CS03 | First branch has multiple lines; next label follows | Next label begins a new branch |
+| CS04 | Nested IF with ELSE/ENDIF inside a branch | ELSE/ENDIF close the IF, not the CASE branch |
+| CS05 | Nested CASE with its own OTHERWISE/ENDCASE | Inner OTHERWISE belongs to inner CASE; outer branch continues after inner ENDCASE |
+| CS06 | Loop inside a branch followed by next case label | Loop terminator closes loop; next label closes the branch |
+| CS07 | OTHERWISE contains multiple statements | All statements belong to OTHERWISE |
+| CS08 | OTHERWISE followed by another case label | Reject: OTHERWISE must be final |
+| CS09 | Two OTHERWISE branches | Reject duplicate OTHERWISE |
+| CS10 | Missing ENDCASE | Reject with source location of opening CASE or end of input |
+| CS11 | Empty branch followed by next label | Accept only if the grammar deliberately permits an empty branch; otherwise reject consistently. Decision must be explicit before parser coding |
+| CS12 | Label has no colon | Reject at the malformed label |
+| CS13 | Range label `1 TO 4` | Accept; AST records inclusive range |
+| CS14 | Reversed or incompatible range | Parse where syntactically valid; semantic checker rejects invalid ordering/type |
+| CS15 | Duplicate/overlapping labels | Semantic policy must be documented; at minimum, detect exact duplicates rather than silently choosing ambiguous behaviour |
+
+**Open design decision:** the current EBNF's `[ statement ] { newline statement }` permits an empty CASE branch. Decide whether that is intentional, then update the grammar and this test before parser implementation. Do not leave it to accidental parser behaviour.
+
+## 6. Nested constructs and matching terminators
+
+| ID | Source shape | Required outcome |
+|---|---|---|
+| NB01 | IF inside IF, each with ELSE | Each ELSE binds to the nearest unmatched IF |
+| NB02 | CASE inside IF | Inner ENDCASE does not close IF |
+| NB03 | IF inside CASE branch | ENDIF closes IF; branch continues until next outer label |
+| NB04 | FOR inside WHILE | NEXT closes FOR; ENDWHILE closes WHILE |
+| NB05 | REPEAT inside FOR | UNTIL closes REPEAT; NEXT closes FOR |
+| NB06 | Nested FOR loops with distinct identifiers | Each NEXT matches its corresponding FOR |
+| NB07 | Mismatched NEXT identifier | Reject with both expected and actual identifier in diagnostic |
+| NB08 | Missing nested terminator | Report the innermost unclosed construct first; avoid misleading cascades |
+| NB09 | ELSE without unmatched IF | Reject |
+| NB10 | ENDCASE/ENDIF/ENDWHILE at top level | Reject as unexpected closing keyword |
+
+## 7. Source spans, newlines and parser recovery
+
+- Verify the AST span for a declaration and expression on a single line.
+- Verify the AST span for an array declaration whose `OF` appears on the next line.
+- Verify function/procedure headers wrapped inside parentheses do not create statement boundaries.
+- Verify a syntax error after a suppressed newline reports the physical source line and column, not a logical token-line count.
+- Verify CRLF and LF files produce equivalent ASTs and equivalent logical source locations.
+- Verify comments before, after and between statements do not change AST structure.
+- Verify unmatched opening parentheses/brackets are diagnosed at a useful location.
+- Verify mismatched closing delimiters are rejected; the parser must not accept a `]` that closes a `(` or vice versa.
+- Verify one malformed statement followed by a valid statement either recovers at a safe newline/block boundary or stops with one primary diagnostic. It must never fabricate executable AST nodes from the damaged region.
+- Verify every token consumed by the parser advances the cursor; malformed input must not cause an infinite loop.
+
+## 8. Semantic tests that follow parsing
+
+These are not parser grammar tests, but the parser/semantic acceptance suite must keep them distinct:
+
+1. INTEGER and REAL assignment compatibility.
+2. BOOLEAN-only IF, WHILE, REPEAT and logical operands.
+3. INTEGER-only array indices, FOR bounds and STEP.
+4. DATE/STRING/CHAR type separation.
+5. Constant assignment rejection.
+6. Procedure versus function call context.
+7. BYREF actual argument assignability.
+8. Function return type and all-path return analysis (if implemented).
+9. Array dimensionality and declared bounds.
+10. Record field existence and field type.
+11. CASE selector/label/range compatibility and duplicate labels.
+12. File identifier STRING requirement and READFILE STRING destination.
+13. Built-in arity and argument types, especially RAND and EOF.
+
+## 9. Implementation gate
+
+Do not begin parser implementation until:
+
+- the grammar is updated to resolve the signed-constant token/grammar mismatch;
+- the empty CASE branch decision is made and documented;
+- every grammar production has at least one positive and relevant negative parser test;
+- EX01–EX20, DT01–DT10, SG01–SG12, CS01–CS15 and NB01–NB10 are represented in automated parser/semantic test files or explicitly justified as not applicable;
+- AST-shape, source-span and malformed-input tests are specified;
+- all 31 end-to-end vectors are mapped to grammar productions and semantic rules.
+
+After parser implementation, run these tests and all 31 end-to-end vectors. Until then, report them only as planned acceptance criteria.
