@@ -2,7 +2,7 @@
 
 **Qualification:** Cambridge International AS & A Level Computer Science 9618  
 **Exam target:** May/June 2027, Administrative Zone 4  
-**Syllabus authority:** 2027–2029 syllabus, latest update version 3 (October 2026)  
+**Syllabus authority:** 2027–2029 syllabus, latest update version 2 (December 2025; rechecked 4 December 2026)  
 **Project branch:** `cs/paper2-notes`  
 **Status:** Research phase in progress. No Paper 2 note chapters or pseudocode interpreter have been implemented yet.
 
@@ -1199,3 +1199,85 @@ This entry formalises the Section 11 and 12 evidence already surfaced in Section
 - Section 10 has a substantial evidence map and a dedicated 2026 examiner-report review; the remaining step is a final checklist against all 2027–2029 bullets and any gaps in 2024–2025 examiner evidence.
 - Sections 11 and 12 now have full syllabus-to-question-form maps and recent examiner-report observations. The remaining step is a final mark-scheme spot-check for any unsupported claims and a cross-check against the 2027–2029 guide and syllabus.
 - The overall Paper 2 research gate is not yet closed. No student notes should be drafted until the remaining cross-audit and source inventory are complete.
+
+
+## 26. Final mark-scheme spot-check and global research quality gate — 4 December 2026
+
+This section records the final targeted spot-check for the outstanding Sections 10–12 questions, plus a source-inventory audit. It is research documentation, not student-facing notes.
+
+### 26.1 Syllabus-version correction (important source-control fix)
+
+A recheck of Cambridge's official syllabus-update PDF found that the latest published version for the 2027–2029 9618 syllabus is **version 2, published December 2025**. The update clarifies paper entry and calculator information; it does not add a new Paper 2 topic. The earlier header in this research file incorrectly said version 3 (October 2026). That statement is corrected here and in the file header. Do not repeat the earlier version-3 claim.
+
+The official syllabus PDF currently linked by Cambridge still displays Version 1 on its cover, while the official update PDF identifies Version 2 as the latest update. For teaching scope, retain the PDF's Sections 9–12 objectives and apply the update's entry/calculator clarification. Recheck Cambridge's qualification page before final notes sign-off in case a newer document is published.
+
+### 26.2 Section 11–12 mark-scheme spot-check
+
+#### Section 12.1 — lifecycle choice, stages and maintenance
+
+- **May/June 2025 Paper 22 Q1(a)(i):** a lifecycle-choice explanation can earn credit by linking the chosen approach to the method required, or naming a relevant selection factor. Mark-scheme examples include prototype need, complexity, team skills/size, time/budget/resources, client involvement, flexibility of requirements and whether requirements are fixed at the outset. Teach students to connect the factor to the scenario and the lifecycle's characteristics, rather than list generic advantages.
+- **October/November 2025 Paper 22 Q5:** direct stage-classification evidence: producing a structure chart is Design; adapting software for new hardware is Maintenance; identifying customer requirements is Analysis; IDE auto-complete is associated with Coding. The final customer testing after alpha and beta is Acceptance testing.
+- **May/June 2026 Paper 21 Q3:** a scenario maps analysis activities (investigating current systems, interviewing/consulting users, observing use, producing requirements) to the Analysis stage; design must be completed before programming; a large task can be divided into modules/subtasks; completed modules are integration-tested; alpha testing is in-house; beta testing occurs at the initial real-world site; extra features not originally agreed are classified as Adaptive maintenance in that scenario.
+- **Teaching decision:** explain each lifecycle stage through purpose, activities and deliverables; compare Waterfall, Iterative and RAD by sequence, feedback/prototyping, ability to revisit/change requirements, speed, documentation/control and suitability. Do not teach the 2025 M/J Q1(b)(ii) maintenance mark as reliable evidence: the published mark scheme itself states that all candidates received full marks for Q1(a)(ii) and Q1(b)(ii) because of a series-specific issue, and those mark-scheme answers were not used by examiners. Use other clean evidence for maintenance classification.
+
+#### Section 12.2 — structure charts and state-transition diagrams
+
+- **October/November 2025 Paper 22 Q7:** the curved arrow in a structure chart represents repetition: the calling module repeatedly invokes the named modules in the shown order. The mark scheme expects the candidate to identify repetition and state/name the modules and sequence. It also directly tests module headers: a procedure with an INTEGER parameter, a function with a STRING parameter and INTEGER return type, and a procedure with a BYREF BOOLEAN parameter. This confirms that students must read the chart's module names, relationships, repeated calls and parameter/interface information, then derive appropriate headers.
+- **May/June 2025 Paper 22 Q5(a):** state-transition-diagram marking separately credits correctly named states, then events labelled on arrows connecting the correct states in the correct direction; full credit requires the complete set of required transitions, without adding irrelevant ones. Teach state as a system mode/condition and event as the trigger that moves the system between states.
+- **Teaching decision:** make the structure-chart vs flowchart distinction explicit. A structure chart communicates hierarchy, module decomposition, interfaces/parameters and any shown repetition; it does not describe the algorithm's full statement-by-statement control flow. Practise constructing a chart from a scenario, interpreting parameter flow, writing matching module headers, and deriving pseudocode at an appropriate level. For state-transition diagrams, practise state/event identification, arrow direction and complete transition coverage.
+
+#### Section 12.3 — errors, testing, test strategy/plan and maintenance
+
+- **May/June 2025 Paper 22 Q2(b)(ii):** a stub is a simple/dummy module used in place of an unfinished or unavailable module so the rest of the program can be tested; the scheme credits that it returns an expected value or outputs a message showing it was called.
+- **May/June 2025 Paper 22 Q2(b)(iii):** when asked to identify an error type and describe it, the mark scheme awards separate credit for the type and the matching description. Logic error: the program does not behave as expected/gives the wrong result. Run-time error: the program performs an illegal operation. Notes must teach both recognition and correction, not definitions alone.
+- **May/June 2025 Paper 22 Q2(b)(i):** test data must cover the combinations of the two decision conditions and their expected outputs; students should build a small, systematic table rather than select arbitrary values.
+- **May/June 2026 Paper 22 Q1(c):** invalid test examples must isolate the specific validation rule being tested while satisfying the other stated rules; the reason must accurately identify the one failed condition.
+- **May/June 2026 Paper 22 Q1(f):** integration testing checks modules working together; a stub allows testing to continue when a module is unfinished or not working as expected.
+- **Testing-plan coverage gap:** the sampled recent mark schemes do not provide a sufficiently direct, complete question on the likely contents of a test strategy versus a test plan. This remains an explicit syllabus requirement and must be taught, but notes must label the detail as syllabus-derived rather than claim it is a recent recurring question. Teach a strategy as the overall testing approach/scope/levels/resources/responsibilities/environment; teach a plan as specific test cases, data, expected results, actual results, pass/fail and relevant execution details. Explain that schools/projects may use different templates.
+- **Maintenance distinction:** corrective = fix an identified fault; adaptive = modify the system for a changed environment or requirement; perfective = improve performance, usability or functionality. Use scenario classification and explain why the example belongs to that category. The 2026/21 question supplies direct evidence for adaptive maintenance when new features are required after deployment.
+- **Teaching decision:** include syntax, logic and run-time error diagnosis/correction; dry runs and walkthroughs; white-box vs black-box; integration; alpha, beta and acceptance; stub; test-data selection and expected results; test strategy/plan; and all three maintenance types. A method name alone is not enough when the command word asks for explanation.
+
+### 26.3 Final Section 10 syllabus-to-assessment cross-audit
+
+The official 2027–2029 syllabus text at Sections 10.1–10.4 was checked line by line. Every listed objective now has a defined teaching and practice requirement:
+
+- **10.1 Data types:** select and use INTEGER, REAL, CHAR, STRING, BOOLEAN and DATE; understand pseudocode ARRAY and FILE types; choose types from the data's meaning and constraints. Contrast CHAR/STRING and INTEGER/REAL. **Records:** explain why a record groups different data types under one identifier; define a record; read and write its fields; use dot notation; apply records within arrays where appropriate.
+- **10.2 Arrays:** define and use index, lower bound and upper bound; calculate element counts correctly; choose 1D or 2D arrays for a data relationship; declare, initialise, read, write, traverse and process arrays; use nested loops for 2D arrays. **Bubble sort:** compare adjacent elements, conditionally swap, trace passes and loop limits, and reverse sort order by changing the comparison. **Linear search:** inspect elements sequentially, compare against the target, handle found/not-found outcomes, stop when found where appropriate, and respect array bounds. Do not silently add binary search or insertion sort as AS objectives; they are A Level scope.
+- **10.3 Files:** explain persistence and why files are needed; write pseudocode for text files with one or more lines. Teach complete open/read-or-write/EOF/process/close lifecycle and the relevant READ, WRITE and APPEND modes and Insert-defined syntax. Teach parsing lines and delimiter suitability/collision using original examples.
+- **10.4 ADTs:** define ADT as data plus operations; explain stack, queue and linked-list features and use-case suitability; perform/trace add, edit and delete operations; describe array-based implementations (including indices/pointers and empty/end conditions). The current syllabus explicitly excludes a requirement to write pseudocode for these ADT structures. Keep this boundary visible in notes and practice.
+
+**Section 10 marking/teaching controls**
+- A declaration mark can depend on both correct bounds and the rest of the exact ARRAY declaration; do not treat a correct dimension count as a complete declaration.
+- For 2D arrays and arrays of records, use correct row/column loop bounds and indexed field access.
+- Bubble-sort explanations should name the relevant comparisons, passes/loops and any early-stop condition actually present; vague claims that one version is “faster” are insufficient.
+- Linear-search solutions must not assume sorting; explain the sequence of checks and termination.
+- File answers need correct mode, file name, READFILE/WRITEFILE syntax, EOF behaviour and CLOSEFILE. Do not omit the final close or accidentally skip/duplicate a line.
+- ADT explanations must use distinct defining features (e.g. FIFO, LIFO, node/data/next pointer/start/null pointer), not two paraphrases of the same feature.
+
+### 26.4 Examiner-report and source inventory — what was and was not checked
+
+The evidence base is deliberately recorded with its limits:
+- May/June 2026 Principal Examiner Report: Paper 2 variants 21 and 22 reviewed. No claim is made here that the 2026/23 report section was reviewed.
+- May/June 2025 Principal Examiner Report: variants 21, 22 and 23 commentary is recorded in the earlier research. The May/June 2025 Paper 22 mark scheme was additionally spot-checked directly for lifecycle choice, stepwise refinement, stub, error definitions and state-transition-diagram marking.
+- 2024 examiner-report commentary and Paper 2 samples are recorded in the earlier research where available; they are supporting historical evidence, not a complete report-by-report inventory of every variant.
+- October/November 2025 Paper 22 question paper and mark scheme were reviewed directly for lifecycle stages, acceptance testing, structure-chart repetition/parameters, arrays/records and module design. An October/November 2025 Principal Examiner Report was not verified in this audit.
+- May/June 2026 Papers 21/22/23 and mark schemes were reviewed in the existing evidence map; 2026 examiner-report commentary is specifically limited to variants 21 and 22.
+- Cambridge School Support Hub materials remain access-controlled and were not claimed as reviewed. Public endorsed textbooks and openly accessible teaching resources are supplementary; official syllabus and pseudocode guide remain authoritative.
+
+### 26.5 Global research gate decision
+
+- Section 9 targeted research: closed.
+- Section 10 syllabus coverage and recent question/mark-scheme evidence: closed for drafting purposes, with older-paper scope boundaries preserved.
+- Section 11: syllabus and recent question-form evidence mapped; direct mark-scheme checks support the key syntax, constructs and subroutine teaching points.
+- Section 12: syllabus and question-form evidence mapped; direct mark-scheme checks now support lifecycle stages, structure-chart repetition/parameters, state-transition diagrams, stubs, error descriptions and testing data.
+- Remaining limitations are explicitly logged: not every examiner-report variant is available/reviewed, and the sampled recent papers do not give a complete direct test-strategy/test-plan question. These are not reasons to omit syllabus objectives; notes must teach them and create original practice.
+- **Overall Sections 9–12 research gate: closed for beginning Chapter 1 notes.** Continue using the saved research and preserve the distinction between direct exam evidence and syllabus-required original teaching. Do not delay notes indefinitely in pursuit of every inaccessible report or repeat completed research without a specific evidence gap.
+- Chapter 1 notes may now begin. The notes-only answerability audit remains mandatory before moving to Chapter 2. No pseudocode interpreter/workshop until all four chapters are complete.
+
+### Sources checked for this update
+- Official Cambridge 2027–2029 syllabus and Section 9–12 content: https://www.cambridgeinternational.org/Images/721397-2027-2029-syllabus.pdf
+- Official Cambridge 2027–2029 syllabus update, latest version 2 (December 2025): https://www.cambridgeinternational.org/Images/747147-2027-2029-syllabus-update.pdf
+- May/June 2025 Paper 22 mark scheme: https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s25_ms_22.pdf
+- October/November 2025 Paper 22 question paper and mark scheme: https://ciebuddy.com/mark-schemes/9618/w25-22
+- May/June 2026 Paper 21 mark scheme and paper: https://ciebuddy.com/mark-schemes/9618/s26-21
+- May/June 2026 Paper 22 mark scheme and examiner report: https://dynamicpapers.com/paper/2026/11/9618%20Computer%20Science%20June%202026%20Examiner%20Report/
