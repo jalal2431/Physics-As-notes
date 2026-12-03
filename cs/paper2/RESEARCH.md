@@ -1835,11 +1835,11 @@ Workshop specification and grammar drafts are now saved on the separate `cs/pseu
 ## 35. Pseudocode workshop design phase started — 4 December 2026
 
 **Separate branch:** `cs/pseudocode-workshop` (created from `cs/paper2-notes`)  
-**Branch comparison:** 27 commits ahead / 3 behind `cs/paper2-notes`; three workshop design documents are added. All four Section 9–12 Markdown note blobs match exactly between the branches. The one-behind difference is in the research document, not chapter notes; no merge/rebase was performed.
+**Branch comparison:** 30 commits ahead / 4 behind `cs/paper2-notes`; three workshop design documents are added. All four Section 9–12 Markdown note blobs match exactly between the branches. The one-behind difference is in the research document, not chapter notes; no merge/rebase was performed.
 
 ### Design documents
-- `cs/paper2/pseudocode-workshop-spec.md` — product goals, AS syllabus boundary, interface, execution architecture, bounded runtime, privacy, snippet library, deterministic learning feedback, phases and acceptance matrix. Latest blob: `1bca4f3475eb82e99d2ff699504062e32f7738ba`.
-- `cs/paper2/pseudocode-workshop-grammar.md` — lexer rules, EBNF-style syntax, procedure/function semantics, statements, expressions, built-ins, types, files, errors and guide crosswalk. Latest blob: `d40391ea2f52cbbb546177b78cc57aa9d50e3c9c`.
+- `cs/paper2/pseudocode-workshop-spec.md` — product goals, AS syllabus boundary, interface, execution architecture, bounded runtime, privacy, snippet library, deterministic learning feedback, phases and acceptance matrix. Latest blob: `3f050ef6d9cbbccf27bbea8d441efff0af0d72cb`.
+- `cs/paper2/pseudocode-workshop-grammar.md` — lexer rules, EBNF-style syntax, procedure/function semantics, statements, expressions, built-ins, types, files, errors and guide crosswalk. Latest blob: `e6255be1c1b91b8faa79727b941a419b8f329730`.
 - `cs/paper2/pseudocode-workshop-test-vectors.md` — 31 original regression/acceptance vectors for arithmetic, strings, control flow, BYVAL/BYREF, procedures/functions, arrays/records, sorting/searching, text files, DATE, diagnostics, debugger and safety. Latest blob: `33fd1dc47bea3d09e703c90cea5451e790bb44c6`.
 
 ### User requirements carried into the design
