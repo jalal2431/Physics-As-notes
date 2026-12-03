@@ -65,7 +65,7 @@ The intended supported subset covers the pseudocode required across Paper 2 Sect
 - Assignment using `←`.
 - Arithmetic, relational and Boolean expressions.
 - `DIV`, `MOD`, string concatenation using `&`.
-- `INPUT` and `OUTPUT`.
+- `INPUT` and `OUTPUT`; INPUT accepts a variable/assignable target, while OUTPUT accepts one or more comma-separated values.
 - Parentheses and Cambridge operator precedence.
 
 **Selection**
@@ -234,6 +234,8 @@ The interpreter must follow Cambridge behaviour, including:
 - CASE checks branches in sequence; the first matching branch executes; OTHERWISE must be last and runs only when no earlier branch applies.
 - A function returns a single value; `RETURN` exits immediately.
 - A procedure is called with `CALL`; a function is used as part of an expression and is not called with `CALL`.
+- `INPUT` reads into one assignable variable/array element/record field according to its declared type; prompt text is output separately.
+- `OUTPUT` evaluates comma-separated values from left to right, concatenates their text without automatic separators, and ends the statement with a newline. Students include spaces explicitly in STRING literals where needed.
 - BYVAL is the default; BYREF allows a procedure to change the caller's variable.
 - Arrays enforce their declared lower and upper bounds and contain elements of one declared type.
 - Records enforce declared field names and field types.
