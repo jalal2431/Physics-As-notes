@@ -814,8 +814,8 @@ flowchart TD
     C --> D{Index <= 5?}
     D -->|Yes| E[/Input Number/]
     E --> F{Number > 0?}
-    F -->|Yes| G[PositiveCount = PositiveCount + 1]
-    F -->|No| H[Index = Index + 1]
+    F -->|Yes| G[PositiveCount ← PositiveCount + 1]
+    F -->|No| H[Index ← Index + 1]
     G --> H
     H --> D
     D -->|No| I[/Output PositiveCount/]
@@ -1710,8 +1710,8 @@ flowchart TD
     C --> D{Index <= 4?}
     D -->|Yes| E[/Input Number/]
     E --> F{Number < 0?}
-    F -->|Yes| G[NegativeCount = NegativeCount + 1]
-    F -->|No| H[Index = Index + 1]
+    F -->|Yes| G[NegativeCount ← NegativeCount + 1]
+    F -->|No| H[Index ← Index + 1]
     G --> H
     H --> D
     D -->|No| I[/Output NegativeCount/]
