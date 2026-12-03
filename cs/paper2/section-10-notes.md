@@ -1495,7 +1495,7 @@ If the order of arrival must be preserved, a queue is usually appropriate.
 
 - **Add:** enqueue a new item at the rear.
 - **Delete:** dequeue the item at the front.
-- **Edit:** update the data in the required queue item while preserving the relative order of all items. If the queue is being treated strictly through its front/rear operations, items before the target may need to be processed and reinserted in the same order.
+- **Edit:** update the data stored at the required queue position while keeping Front, Rear and the relative order of the items unchanged. In an array-based representation, the relevant occupied position can be updated without moving the item to a different place.
 
 The defining FIFO order must be preserved: editing an item does not make it jump to the front or rear.
 
@@ -2111,11 +2111,11 @@ ENDIF
 ```
 
 Marking points:
-- initialise Found;
-- initialise Index;
-- correct loop bound;
-- compare the current array element with Target;
-- update Found or Index correctly;
+- declare the array and variables;
+- input Target;
+- initialise Found and Index;
+- use the correct loop bound and compare the current element with Target;
+- update Found or Index correctly and stop at the first match;
 - output the correct found/not-found result.
 
 </details>
