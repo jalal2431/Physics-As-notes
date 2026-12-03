@@ -1935,3 +1935,29 @@ The owner confirmed the research → chapter-specific research → notes-writing
 3. Freeze the research checklist, then draft Chapter 1 and run the notes-only answerability audit.
 
 **Resume phrase:** Resume StudyHub Paper 2 from Section 61; finish the official Section 9/pseudocode-guide cross-audit and November 2024 gap check before drafting Chapter 1.
+
+
+## 62. Chapter 1 Section 9 research closed — overall Paper 2 gate remains open — 4 December 2026
+
+**Paper 2 branch:** `cs/paper2-notes`  
+**Research file:** `cs/paper2/RESEARCH.md` (Section 22 added).
+
+### Work completed
+- Checked October/November 2024 Paper 22 Question 7. It directly assesses abstraction in a loyalty-card email scenario: candidates select and justify relevant data items, then identify abstraction as the computational-thinking skill. The mark scheme confirms the exact response pattern.
+- Confirmed Q7(c)'s design artefacts are mixed-syllabus; identifier tables fit Section 9.2, while structure charts are Section 12.2. Do not move the structure-chart lesson into Chapter 1.
+- Rechecked the official 2027–2029 syllabus Section 9.1/9.2 line by line and mapped every listed objective to the Chapter 1 plan.
+- Rechecked the official pseudocode guide and filtered its whole-qualification scope: Chapter 1 uses presentation, identifiers/declarations as needed, I/O, arithmetic/relational/logic operations, selection and iteration. Full procedure/function syntax remains Chapter 3; arrays/files remain Chapter 2; A2-only types and random files remain out of scope.
+- Confirmed flowchart symbol/convention coverage through an endorsed computing text and actual Cambridge Paper 2 question/mark-scheme evidence.
+- Closed the targeted Chapter 1 Section 9 research checklist. Stepwise refinement remains mandatory even though no standalone named question was confirmed in the sampled recent variants; it will receive original syllabus-aligned teaching and practice.
+
+### Gate status
+- **Chapter 1 targeted research:** complete.
+- **Overall Paper 2 research:** still open; do not start student-facing notes until the global Sections 9–12 research gate is formally signed off.
+- **Paper 2 notes:** none drafted.
+- **Pseudocode workshop/interpreter:** not implemented.
+- **Paper 1:** remains frozen at Section 52; no merge or production release.
+
+### Next
+Resume the overall Paper 2 audit: formally close the global Sections 9–12 syllabus-to-question/mark-scheme matrix, verify remaining examiner-report coverage and source inventory, then begin Chapter 1 notes once that gate is closed.
+
+**Resume phrase:** Resume StudyHub Paper 2 from Section 62; Chapter 1 Section 9 research is complete—finish the overall Sections 9–12 research gate before drafting notes.
