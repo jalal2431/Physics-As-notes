@@ -2,7 +2,7 @@
 
 **Parent specification:** `pseudocode-workshop-spec.md`  
 **Authority:** Cambridge 9618 Pseudocode Guide for Teachers, 2027–2029  
-**Status:** Design draft — lexer prototype and 28-case lexer regression suite exist; parser and interpreter are not yet implemented. Original concrete test vectors are in `pseudocode-workshop-test-vectors.md`.  
+**Status:** Design draft — lexer prototype and 29-case lexer regression suite exist; parser and interpreter are not yet implemented. Original concrete test vectors are in `pseudocode-workshop-test-vectors.md`.  
 **Target:** Paper 2 AS subset, Sections 9–12
 
 This document converts the official pseudocode conventions into an implementation-oriented grammar. It is a design aid, not a replacement for the Cambridge guide. Any syntax not explicitly required by the AS syllabus is excluded unless a later documented decision adds it.
@@ -243,12 +243,12 @@ caseStatement      ::= "CASE" "OF" identifier newline
                         [ otherwiseBranch ]
                         "ENDCASE"
 
-caseBranch         ::= caseValue ":" [ statement ] newline { statement }
+caseBranch         ::= caseValue ":" [ statement ] { newline statement }
 
 caseValue          ::= literal
                       | literal "TO" literal
 
-otherwiseBranch    ::= "OTHERWISE" ":" [ statement ] newline { statement }
+otherwiseBranch    ::= "OTHERWISE" ":" [ statement ] { newline statement }
 
 forStatement       ::= "FOR" identifier "←" integerExpression
                         "TO" integerExpression
@@ -281,6 +281,7 @@ closeFileStatement ::= "CLOSEFILE" fileIdentifier
 Additional grammar notes:
 - A CASE range must use compatible ordered values and includes both endpoints; validate the selector and range types.
 - CASE branches are tested in source order; only the first matching branch runs. OTHERWISE, if present, is the final CASE branch.
+- CASE branch bodies may start with a statement on the same line as the label and continue on following lines. The parser must stop a branch body when it reaches the next case label, OTHERWISE or ENDCASE at the CASE nesting level; nested IF/CASE/loop constructs are parsed as complete statements before checking for the next branch. Indentation is preserved for display but is not the only way to determine branch boundaries.
 - The identifier after NEXT must match the FOR control variable.
 - FOR control variables and STEP values are INTEGER; STEP must not be zero.
 - With a positive STEP, a starting value greater than the ending value skips the body; with a negative STEP, a starting value less than the ending value skips the body. The loop stops when the next increment would pass the ending value.
