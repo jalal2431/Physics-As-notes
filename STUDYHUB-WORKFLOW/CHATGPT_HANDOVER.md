@@ -775,3 +775,44 @@ Cambridge International 9618, 2027–2029, AS Processor Fundamentals:
 - Therefore real-browser visual QA, mobile layout, keyboard navigation, screen-reader checks and hands-on interactive acceptance remain **pending**. A READY build and empty recent runtime warning/error query do not prove those checks passed.
 - Next action: have the user open the preview URL in their existing browser and report whether it loads. Then guide a short, low-screenshot acceptance pass: navigate to CS; open the four chapter pages; test formula/definition chapter filters and search; open each cheat sheet; test one key interactive tool in each chapter; check the layout at desktop and a narrow/mobile viewport; check tab/keyboard focus. Record actual observations and any defects in this handover before fixing.
 - Do not merge or promote until the user has reviewed the preview and explicitly approves release.
+
+
+## 23. Assistant-led QA update — 4 December 2026
+
+**Owner instruction:** The owner explicitly asked ChatGPT to perform all available checks independently and continue the work, rather than asking the owner to click through the site or report each test result. Do not ask for step-by-step manual acceptance checks. Perform source, repository, deployment and automated checks directly wherever possible.
+
+### Live branch and preview verification
+
+- Task branch remains `cs/notes-quality-upgrade`, latest commit `37001ec3d49aab1dc31394778f22fa19f97215ba`.
+- Vercel deployment `dpl_AvUsnWsuwxYVXJ1c3b3R6H29tQe2` is **READY** and its metadata identifies the exact task branch and exact commit above.
+- Build events confirm Vercel cloned `cs/notes-quality-upgrade` at commit `37001ec`, ran `vercel build`, reported `Build Completed`, and ended with `Deployment completed`.
+- Preview URL: https://studyhub-cwmhire3e-jalal2431.vercel.app
+- The branch comparison still reports 49 commits ahead and 0 behind `main`; exactly 11 changed paths, all under `cs/`.
+- Production `main` remains at `8c084c09bd8a2d575c805c0f8bfde58489512356`. No merge, promotion or production deployment occurred.
+
+### Assistant-run source and regression checks
+
+- JavaScript syntax compilation passed for all five CS scripts: `app.js`, `chapter.js`, `communication.js`, `hardware.js`, and `processor-fundamentals.js`.
+- Per-chapter static HTML checks passed:
+  - Information Representation: 66 IDs; Communication: 67; Hardware: 61; Processor Fundamentals: 78.
+  - No duplicate IDs in any chapter.
+  - All statically referenced chapter-script DOM IDs resolve.
+  - All chapter in-page hash links resolve.
+  - All inline SVGs have an accessible role/name; no image tags without alt text were found.
+  - Section and div opening/closing counts balance on every chapter page.
+- CS hub source audit: 56 IDs, no duplicate IDs; all 11 navigation links map to registered views (the account view is an additional route). Formula/definition filters and chapter counts remain covered by the earlier Phase 2 functional tests in Section 21.
+- CSS contains visible keyboard focus styling, reduced-motion handling and seven responsive media-query blocks.
+- Vercel runtime-log query for the preview's latest 30-minute window returned no records. This is only a serverless runtime-log observation; it does not prove the absence of client-side browser console errors.
+
+### Browser QA limitation — accurately recorded
+
+- The preview URL cannot be opened by the available public web retrieval path. Vercel project metadata shows SSO protection is enabled for non-custom domains, which includes the preview hostname.
+- No currently running browser desktop/session was available. The existing QA-related sandbox sessions found in the project were stopped; the inspected runner session only checked Node/npm and did not contain a browser. Creating or resuming a Vercel Sandbox desktop would consume a metered team resource, so none was created or resumed under the standing Rs 0 / no-metered-usage rule.
+- Therefore actual rendered-page visual inspection, responsive viewport screenshots, keyboard interaction, screen-reader behavior and live browser interaction are **not verified**. Do not claim these passed. Do not disable SSO or weaken deployment protection to make the preview publicly accessible.
+- Continue assistant-led source and automated QA without asking the owner to perform individual clicks. If a real-browser pass later becomes essential, first identify a genuinely non-metered, already-authorized browser path; do not incur a charge or alter access controls.
+
+### Scope and next action
+
+- No application files were changed during this QA pass; task-branch commit remains `37001ec3d49aab1dc31394778f22fa19f97215ba`.
+- No Maths or Physics files were changed. No main-branch, production, billing, Supabase or access-control changes were made.
+- Phase 1 and Phase 2 source work and available automated checks remain complete. Browser-only acceptance is the outstanding limitation. Preserve the branch for owner review; do not merge or deploy without explicit approval.
