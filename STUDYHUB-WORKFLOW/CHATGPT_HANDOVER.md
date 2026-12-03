@@ -1049,3 +1049,42 @@ This milestone follows the user's instruction to improve all four AS CS chapters
 - Real-browser visual/responsive/keyboard/screen-reader acceptance remains pending.
 
 **Next work:** Continue comparing other recent Paper 1 variants and sessions to the four chapters; identify gaps in application-style questions and answerability; improve notes with original worked examples/diagrams where needed; test all interactive tools and regression paths; keep the scope restricted to the CS branch. Do not claim deployment until a READY preview built from the latest source SHA is verified.
+
+## 34. Multi-variant Paper 1 audit and application-practice expansion — 4 December 2026
+
+Continued the exam-readiness audit using question/topic summaries for the May/June 2026 Paper 1 variants 11, 12 and 13, plus Oct/Nov 2025 variant 11. This is an additional cross-check, not a claim that one paper predicts future questions. Official Cambridge syllabus remains the content authority; question text has not been copied.
+
+**Additional question styles found**
+- May/June 2026 variant 11: Unicode character-value conversion; bitmap versus vector logo choice; logic-circuit expression construction; assembly instruction-set interpretation; register roles and processor cores; thin-client game hosted on a school LAN.
+- May/June 2026 variant 12: pixel definition; sampling-rate meaning and sampling resolution expressed in bytes; denary/binary/hexadecimal/BCD conversions; a wearable monitor transmitting sensor readings to a smartphone; logic-circuit truth table.
+- Oct/Nov 2025 variant 11: binary-to-hex, denary-to-BCD and signed binary conversion; logic-expression-to-circuit; bitwise AND instruction interpretation; ACC/CIR register roles and processor cores; public/static IP descriptions and invalid IPv4 notation; monitoring versus control; 3D printing and buffers.
+
+**Further targeted improvements**
+- Chapter 1 — Information Representation:
+  - Added original structured practice for interpreting 44.1 kHz, pixel definition and the difference between image and screen resolution, selecting vector graphics for a resizable logo and describing drawing objects/properties/drawing lists, and converting a supplied Unicode code point to denary and binary.
+  - Chapter 1 structured bank now contains 12 questions. Earlier sound-resolution-in-bytes, minimum-bit-width, and BCD matching practice remains.
+- Chapter 2 — Communication:
+  - Added original structured practice for a thin-client networked game scenario, requiring server/client role, benefit and drawback.
+  - Added original structured practice distinguishing public and static IPv4 addresses and explaining why 256.0.0.A is invalid.
+  - Chapter 2 structured bank now contains 11 questions. Earlier wireless-advantages practice remains.
+- Chapter 3 — Hardware:
+  - Added an annotated wearable-monitor data-flow diagram: sensor → processor → temporary buffer → radio link → smartphone app.
+  - The caption distinguishes monitoring/data transfer from closed-loop control: displaying readings alone does not operate an actuator to change the measured condition.
+  - Added original structured practice requiring the roles of the sensor, processor, buffer and radio link, plus the monitoring/control distinction.
+  - Chapter 3 structured bank now contains 15 questions.
+- Chapter 4 — Processor Fundamentals:
+  - The existing 12-question bank includes both explanation and identification practice for the five addressing modes, as well as register roles, performance, assembly tracing, interrupts and bit manipulation.
+
+**Latest regression results**
+- Latest source commit: `8f6fc321d201c89e9326d1c6315f07e8b5973a9b`.
+- All five CS JavaScript files passed parser compilation.
+- Structured banks: Ch1 12, Ch2 11, Ch3 15, Ch4 12; every entry has a prompt, answer/marking guidance and marks metadata.
+- Master formula sheet remains 23 entries; master definitions remain 159; no duplicate formula chapter/name pairs.
+- Static IDs: hub 56, Ch1 74, Ch2 69, Ch3 73, Ch4 86; no duplicates.
+- Static JS-to-HTML reference scan found no unresolved references in the four chapter scripts.
+- Exam-style coverage checks passed for all newly added question categories: sampling rate, pixel/image/screen resolution, vector choice, supplied Unicode code point, thin-client scenario, invalid IPv4/public/static IP, wearable monitor data path, and addressing modes.
+- Branch comparison: 90 commits ahead / 0 behind main. All changed paths remain within cs/. Production main remains `8c084c09bd8a2d575c805c0f8bfde58489512356`.
+- Vercel status still reports the build-rate-limit/upgrade notice. No preview containing this latest source is verified; no bypass, metered desktop, billing change, merge, production deployment or promotion occurred.
+- Real-browser visual/responsive/keyboard/screen-reader acceptance remains pending.
+
+**Next:** Continue past-paper comparison across additional sessions and variants; check notes for answerability on applied scenarios and questions requiring comparisons, calculations, justifications or diagram construction. Improve any remaining gaps with original examples and diagrams, run functional/regression tests, and preserve the CS-only branch boundary.
