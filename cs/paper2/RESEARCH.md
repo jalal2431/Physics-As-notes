@@ -1531,3 +1531,84 @@ Perform a final editorial review of the Section 10 pseudocode, examples and mark
 
 ### Section 11 drafting gate
 Section 11 research is preserved in RESEARCH.md Section 25 and global audit Section 26. Chapter 3 notes may now begin using the official Cambridge pseudocode guide and the saved evidence map. Cover declarations, constants, assignment, expressions, input/output, Insert-provided library functions, selection, iteration, procedures/functions, parameters, BYVAL/BYREF and efficient pseudocode. Keep Section 12 lifecycle/design/testing content for the next chapter.
+
+
+## 32. Section 11 first complete teaching draft and internal coverage audit — 4 December 2026
+
+**Markdown source:** `cs/paper2/section-11-notes.md`  
+**Markdown blob:** `5fc3911bf031a2459f256f7bd8dbb9d9e9a300d5`  
+**Rendered page:** `cs/paper2/section-11.html`  
+**HTML blob:** `8e21dfac41ddcc03e85770f5ec74a762592ade5d`
+
+### 32.1 Syllabus-to-notes coverage matrix
+
+| Current syllabus requirement | Notes location | Original practice | Internal verdict |
+|---|---|---|---|
+| Declare variables with suitable data types | Sections 1.1–1.3 | Q1, Q6 | Covered |
+| Declare constants | Section 2 | Q2 | Covered |
+| Use assignment statements | Section 3 | Q3, Q24 | Covered |
+| Construct and evaluate expressions | Section 4 | Q4–5, Q24 | Covered |
+| Use input and output | Section 5 | Q6, Q24 | Covered |
+| Use built-in/library functions supplied in the Insert | Section 6 | Q7 | Covered |
+| Use IF and IF/ELSE | Section 7.1–7.2 | Q8 | Covered |
+| Use nested IF statements | Section 7.3 | Q9 | Covered |
+| Use CASE statements, ranges and OTHERWISE | Section 7.4 | Q10–11 | Covered |
+| Use FOR loops and STEP | Section 8.1 | Q12, Q14–15 | Covered |
+| Use REPEAT loops | Section 8.2 | Q13–14 | Covered |
+| Use WHILE loops | Section 8.3 | Q13–14 | Covered |
+| Choose and justify an appropriate loop | Section 8.4 | Q13–15 | Covered |
+| Define and call procedures with/without parameters | Section 9 | Q16–17 | Covered |
+| Explain procedure interfaces | Sections 9.5–9.6 | Q16–17 | Covered |
+| Define and use functions with/without parameters | Section 10 | Q18, Q25 | Covered |
+| Explain function interfaces and return values | Sections 10.2–10.6 | Q18–19, Q23, Q25 | Covered |
+| Distinguish parameters and arguments | Section 9.5 | Q17 | Covered |
+| Explain and use BYVAL/BYREF | Section 11 | Q20–22 | Covered |
+| Write clear and efficient pseudocode | Section 12 and integrated example | Q24 | Covered |
+
+### 32.2 Notes-only answerability audit
+
+The draft was checked against the question patterns and mark-scheme observations recorded in RESEARCH.md Sections 25–26:
+
+- Variable declarations, constants, assignment and Boolean expressions: covered with examples and original practice.
+- DIV/MOD, REAL division, expression precedence and string concatenation: covered with worked examples.
+- Built-in functions and function signatures from the examination Insert: covered; the notes explicitly say not to memorise signatures.
+- IF/ELSE, nested IF, CASE, OTHERWISE and CASE ranges: covered with worked examples and practice.
+- FOR/STEP tracing, REPEAT versus WHILE, nested loops and loop-choice justification: covered with examples, diagrams and practice.
+- Procedure/function definitions, headers, interfaces, parameters/arguments, CALL, RETURN and OUTPUT-versus-RETURN: covered.
+- BYVAL and BYREF effects on the caller's variables, including Swap: covered and practised.
+- Functions operating on record data selected from a 2D array of records: covered with an original worked example and practice question, matching a recent integrated-paper question form.
+- Efficient pseudocode: covers suitable structures, initialisation, code reuse, subroutines, avoiding unnecessary repetition and clear interfaces.
+
+**Internal result:** every current Section 11 syllabus objective has a teaching location, and each representative question family in the saved research has an explanation or original practice task. The first internal notes-only answerability review passes.
+
+### 32.3 Official syntax spot-check
+
+The official Cambridge 2027–2029 pseudocode guide was re-opened and checked for:
+- arithmetic, relational and Boolean operators;
+- string and numeric functions, including RAND's exclusive upper bound;
+- IF and CASE syntax, range cases and OTHERWISE placement;
+- FOR inclusivity, STEP and negative increments;
+- REPEAT and WHILE condition behaviour;
+- procedure/function definitions and calls;
+- immediate RETURN behaviour;
+- BYVAL default and BYREF rules, including the prohibition on BYREF function parameters.
+
+The notes use original examples rather than reproducing the guide's example passages.
+
+### 32.4 Static StudyHub page QA
+
+- Created `cs/paper2/section-11.html` and linked it from `cs/paper2/index.html`.
+- 26 original practice questions with expandable suggested answers.
+- 34 syllabus checklist items.
+- 200 Markdown code-fence delimiters; balanced.
+- 26 details/summary pairs; balanced.
+- Three Mermaid diagrams for IF, REPEAT and WHILE control flow.
+- Rendered page: one H1, unique heading IDs, no broken in-page navigation, 13 tables and 100 balanced preformatted blocks.
+- Responsive CSS, skip link, semantic table headers, accessible static checklist markers and text-source fallback are present.
+- Paper 2 overview links Sections 9, 10 and 11.
+
+**Not yet verified:** live browser visual/keyboard acceptance and actual deployment rendering. No Vercel preview or production deployment was initiated. Main CS/Paper 1 dashboard remains untouched; integration is deferred until all four chapters are complete.
+
+### 32.5 Next step
+
+Perform the final editorial pass on Section 11, then begin Section 12 notes using the preserved research in RESEARCH.md Section 25 and the global audit in Section 26. Repeat the same syllabus coverage and notes-only answerability audits before considering the four chapters complete.
