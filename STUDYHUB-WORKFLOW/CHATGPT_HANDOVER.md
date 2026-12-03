@@ -2205,3 +2205,44 @@ Resume StudyHub Paper 2 at Section 65: the global Sections 9–12 research gate 
 - No pseudocode workshop until all four chapters are complete and audited.
 
 **Resume phrase:** Resume StudyHub Paper 2 from Section 70: draft Section 11 programming notes using saved research and the official pseudocode guide, then run the coverage and notes-only answerability audit.
+
+
+## 71. Section 11 first complete notes draft and StudyHub page created — 4 December 2026
+
+**Markdown source:** `cs/paper2/section-11-notes.md`  
+**Markdown blob:** `5fc3911bf031a2459f256f7bd8dbb9d9e9a300d5`  
+**Rendered page:** `cs/paper2/section-11.html`  
+**HTML blob:** `8e21dfac41ddcc03e85770f5ec74a762592ade5d`  
+**Paper 2 overview:** `cs/paper2/index.html`  
+**Research update commit:** `d01c1840aaba9163fc90e5a21f9e14060ab568d2`
+
+### Work completed
+- Created a comprehensive first teaching draft for all Section 11 areas: declarations, constants, assignment, expressions, input/output, supplied functions, selection, iteration, procedures, functions and parameter passing.
+- Used official Cambridge 2027–2029 pseudocode syntax.
+- Included worked examples, three flow-control diagrams, common mistakes, an integrated program, 26 original practice questions and a full syllabus checklist.
+- Added examples for functions with/without parameters, BYVAL/BYREF, Swap, and a function operating on a record selected from a 2D array of records.
+- Preserved scope boundaries: OOP and Section 12 lifecycle/design/testing content are not mixed into Section 11.
+- Created the rendered Section 11 page and linked it from the standalone Paper 2 overview.
+
+### Internal QA
+- Syllabus-to-notes coverage matrix completed.
+- Notes-only answerability review passed internally against the saved representative question families.
+- 26 practice questions and 34 checklist items.
+- Markdown code fences and details blocks balanced.
+- HTML page: one H1, unique heading IDs, no broken navigation targets, 26 balanced details/summary sections, 13 tables, 100 balanced pre blocks and three Mermaid diagrams.
+- Responsive CSS, skip link, semantic table headers, accessible checklist markers and text-source fallback present.
+- Paper 2 overview links Sections 9, 10 and 11.
+
+### Remaining limitations
+- Internal review only; not an external teacher review or timed student trial.
+- No live browser visual/keyboard acceptance or deployment rendering.
+- No Vercel preview or production deployment.
+- Main CS/Paper 1 dashboard remains untouched. Paper 2 remains isolated under `cs/paper2/`.
+
+### Next work
+1. Final editorial proofread of Section 11 and synchronise its Markdown/HTML if corrections are made.
+2. Begin Section 12 notes using the saved Section 12 research in RESEARCH.md Section 25 and global audit Section 26.
+3. Complete the same syllabus and notes-only answerability audits for Section 12.
+4. No pseudocode workshop until all four chapters are complete and audited.
+
+**Resume phrase:** Resume StudyHub Paper 2 from Section 71: final-proofread Section 11, then draft Section 12 software-development notes from the saved research and audit them before moving to the pseudocode workshop.
