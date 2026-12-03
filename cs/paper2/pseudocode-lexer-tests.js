@@ -99,6 +99,25 @@ var PseudocodeLexerTests = (function () {
       ]);
     });
 
+    test("newline inside array brackets is suppressed", function () {
+      return tokens("DECLARE Grid : ARRAY[1:3,\n1:3] OF INTEGER", [
+        "KEYWORD:DECLARE", "IDENTIFIER:Grid", "PUNCTUATION::",
+        "KEYWORD:ARRAY", "PUNCTUATION:[", "INTEGER_LITERAL:1",
+        "PUNCTUATION::", "INTEGER_LITERAL:3", "PUNCTUATION:,",
+        "INTEGER_LITERAL:1", "PUNCTUATION::", "INTEGER_LITERAL:3",
+        "PUNCTUATION:]", "KEYWORD:OF", "KEYWORD:INTEGER", "EOF:null"
+      ]);
+    });
+
+    test("newline inside parameter parentheses is suppressed", function () {
+      var result = PseudocodeLexer.lex("FUNCTION Add(\nA : INTEGER,\nB : INTEGER\n) RETURNS INTEGER");
+      return result.filter(function (token) { return token.type === "NEWLINE"; }).length === 0;
+    });
+
+    test("source positions advance across suppressed newlines", function () {
+      return throws("Call(\n @)", "Unexpected character", 2, 2);
+    });
+
     test("empty STRING literal", function () {
       return tokens('OUTPUT ""', [
         "KEYWORD:OUTPUT", "STRING_LITERAL:", "EOF:null"
