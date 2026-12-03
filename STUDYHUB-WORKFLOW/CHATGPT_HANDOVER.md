@@ -1240,3 +1240,29 @@ Continued the isolated interaction/persistence audit using controlled in-memory 
 - Vercel status remains build-rate-limit/upgrade failure; no current preview is verified. No merge, deployment, promotion, billing change or quota bypass occurred.
 
 **Next:** Continue targeted review of the chapter interactive labs and question banks for consistency, then consolidate a complete regression report. Do not claim live-browser or cloud-sync acceptance without executing those environments.
+
+
+## 40. Sound sample-count and byte-size consistency — 4 December 2026
+
+Continued the Chapter 1 interactive-tool audit and found a small numerical inconsistency in the digital sound calculator: the displayed sample count was rounded to a whole sample, but the data-size calculation used the unrounded product of sampling rate and duration. The stored-byte display also rounded to the nearest byte rather than ensuring that a partial byte occupied a whole storage byte.
+
+**Correction — Chapter 1**
+- The calculator now requires a positive whole-number sampling rate.
+- It calculates a whole sample count from sampling rate × duration (rounded to the nearest sample), then uses that same count for the raw bit total.
+- Stored sample data is rounded up to the next whole byte when the bit total is not byte-aligned.
+- The output labels explain the sample-count rounding and byte rounding, and singular/plural byte wording is correct.
+- The calculator rejects unsafe sample counts or bit totals instead of displaying imprecise results.
+- The standard worked example remains unchanged: 22,050 Hz × 10 s × 16 bits × 2 channels = 7,056,000 bits = 882,000 bytes.
+
+**Verification**
+- Executed the actual updated sound-calculator function in an isolated harness with DOM-like input/output elements.
+- Five cases passed: standard stereo calculation; fractional duration rounded to a whole sample; non-byte-aligned sample data rounded up to a whole byte; fractional sampling rate rejected; unsafe sample count rejected.
+- All five CS JavaScript files passed parser compilation.
+- All five CS HTML pages were checked: hub 56 IDs, Chapter 1 74, Chapter 2 69, Chapter 3 73, Chapter 4 86; no duplicate IDs found.
+- Branch comparison: 101 commits ahead / 0 behind `main`; changed paths remain confined to `cs/`.
+- Latest source commit: `ddea4f717102192018110a051ffe9b9ab46147db`.
+- Production `main` remains `8c084c09bd8a2d575c805c0f8bfde58489512356`.
+- GitHub combined status still reports Vercel failure with the build-rate-limit/upgrade notice. No preview containing the latest source SHA is verified.
+- No merge, production deployment/promotion, billing change, quota bypass or metered desktop/browser use occurred. Visual/responsive, keyboard-only, screen-reader and live cloud-sync acceptance remain outstanding.
+
+**Next:** Continue the targeted interactive-tool and exam-answerability audit, then run a consolidated regression. Preserve the CS-only branch boundary and update this handover after the next substantial milestone.
