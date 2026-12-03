@@ -3,7 +3,7 @@
 
 **Exam target:** May/June 2027  
 **Syllabus:** 2027–2029 (latest published update: Version 2, December 2025)  
-**Status:** First teaching draft — awaiting coverage and notes-only answerability audit  
+**Status:** Editorial draft — syllabus coverage and notes-only answerability audit in progress  
 **Research source:** `cs/paper2/RESEARCH.md`, Sections 1–18, 25–26 and 32  
 **Pseudocode authority:** Cambridge 9618 Pseudocode Guide for Teachers for examinations in 2027–2029.
 
@@ -316,6 +316,19 @@ RAD is related to iterative development, but it places particular emphasis on ra
 - reusable components and development tools may speed up implementation;
 - the design can be refined as users evaluate prototypes.
 
+A simplified RAD cycle is:
+
+```mermaid
+flowchart TD
+    A[Agree key requirements] --> B[Build a rapid prototype]
+    B --> C[User evaluates prototype]
+    C --> D[Refine and develop]
+    D --> B
+    D --> E[Release when requirements are met]
+```
+
+The short feedback cycle is central to RAD. The diagram is a simplified learning model; real RAD projects may organise their phases differently.
+
 ### Benefits
 
 - working prototypes can be produced quickly;
@@ -477,6 +490,8 @@ When reading a chart:
 3. Read the parameter labels exactly.
 4. Follow the arrow or notation to determine the direction of the data.
 5. Use the parameter names and data types when writing the module header.
+
+For example, if `Main` calls `CalculateTotal` and passes `Quantity : INTEGER` and `UnitPrice : REAL`, those values are inputs to the called module. If the module returns `Total : REAL`, the calling module receives that result and can assign it to a variable. The chart's labels and arrow directions—not assumptions about the module name—determine what is passed and returned.
 
 Do not invent parameters that are not required by the module's task or shown by the question.
 
@@ -726,6 +741,68 @@ A **walkthrough** is a systematic manual review of an algorithm or program, ofte
 
 A dry run focuses on manually tracing execution with data. A walkthrough focuses on reviewing the logic and design step by step.
 
+## 5.8 Locating and correcting errors
+
+Identifying an error type is only the first step. You must also locate the cause and make a correction that preserves the intended behaviour.
+
+### Syntax error example
+
+Incorrect:
+
+```text
+IF Score >= 50 THEN
+    OUTPUT "Pass"
+```
+
+The IF statement is not closed. Add the missing `ENDIF`:
+
+```text
+IF Score >= 50 THEN
+    OUTPUT "Pass"
+ENDIF
+```
+
+### Logic error example
+
+A program calculates the average of `Count` values. The divisor must be the number of values, not one more than that number.
+
+Incorrect:
+
+```text
+Average ← Total / (Count + 1)
+```
+
+Correct:
+
+```text
+Average ← Total / Count
+```
+
+This assumes `Count` is greater than zero; the program should validate or handle the zero-count case if it is possible.
+
+### Run-time error example
+
+An array is declared with indices 1 to 5. A loop that accesses index 0 or 6 goes outside the valid bounds.
+
+Incorrect:
+
+```text
+DECLARE Index : INTEGER
+FOR Index ← 0 TO 5
+    OUTPUT Values[Index]
+NEXT Index
+```
+
+Correct for this array:
+
+```text
+FOR Index ← 1 TO 5
+    OUTPUT Values[Index]
+NEXT Index
+```
+
+The correction must match the array's actual declared bounds. Do not blindly change every loop to start at 1; first check the declaration.
+
 ---
 
 # 6. Testing methods
@@ -852,7 +929,7 @@ Do not confuse acceptance testing with beta testing. Beta testing gathers extern
 
 A **test strategy** describes the overall approach to testing a system.
 
-It is high-level and explains how testing will be organised.
+It is high-level and explains how testing will be organised. It helps ensure that important areas are covered, responsibilities and resources are planned, and testing is carried out consistently rather than ad hoc.
 
 A strategy may include:
 - scope and objectives of testing;
@@ -869,6 +946,8 @@ The exact contents depend on the project.
 ## 7.2 Test plan
 
 A **test plan** describes the specific tests that will be carried out.
+
+It helps testers repeat tests, compare actual results with expected results, record faults and provide evidence that requirements have been checked.
 
 It may include:
 - test case or test identifier;
@@ -1407,20 +1486,20 @@ The arrow direction must match the change of state.
 
 </details>
 
-## Question 12 — Error types [6]
+## Question 12 — Identify and correct error types [9]
 
-Identify the error type in each situation and explain your answer.
+For each situation, identify the error type and give a suitable correction.
 
-(a) An IF statement is missing ENDIF. [2]  
-(b) A program calculates an average using the number of subjects plus one. [2]  
-(c) A program attempts to access an array element outside its declared bounds. [2]
+(a) An IF statement is missing `ENDIF`. [3]  
+(b) A program calculates an average using `Total / (Count + 1)` when `Count` is the number of values. [3]  
+(c) An array is declared with bounds 1 to 5, but a loop accesses indices 0 to 5. [3]
 
 <details>
 <summary>Suggested answer and marking guidance</summary>
 
-(a) Syntax error — the statement does not follow the pseudocode/programming language rules.  
-(b) Logic error — the program runs but calculates the wrong result.  
-(c) Run-time error — an invalid array access occurs during execution.
+(a) Syntax error — add the missing `ENDIF` to close the IF statement.  
+(b) Logic error — change the divisor to `Count`, after ensuring `Count` is greater than zero.  
+(c) Run-time error — change the loop bounds to match the declared array bounds, 1 to 5.
 
 </details>
 
@@ -1770,6 +1849,53 @@ Test plan, any two:
 - actual result;
 - pass/fail outcome;
 - test identifier or tester/date.
+
+</details>
+
+## Question 30 — Derive pseudocode from a structure chart [8]
+
+A structure chart shows that `Main` calls three modules in this order:
+1. `ReadValues`, which supplies `Quantity : INTEGER` and `UnitPrice : REAL` to the calling module;
+2. `CalculateTotal`, which receives `Quantity : INTEGER` and `UnitPrice : REAL` and returns `Total : REAL`;
+3. `DisplayTotal`, which receives `Total : REAL`.
+
+Write suitable pseudocode for `Main` and suitable headers/bodies for the three modules. `ReadValues` must obtain the two values from the user.
+
+<details>
+<summary>Suggested answer and marking guidance</summary>
+
+```text
+PROCEDURE ReadValues(BYREF Quantity : INTEGER, UnitPrice : REAL)
+    INPUT Quantity
+    INPUT UnitPrice
+ENDPROCEDURE
+
+FUNCTION CalculateTotal(Quantity : INTEGER, UnitPrice : REAL) RETURNS REAL
+    RETURN Quantity * UnitPrice
+ENDFUNCTION
+
+PROCEDURE DisplayTotal(Total : REAL)
+    OUTPUT Total
+ENDPROCEDURE
+
+PROCEDURE Main()
+    DECLARE Quantity : INTEGER
+    DECLARE UnitPrice : REAL
+    DECLARE Total : REAL
+
+    CALL ReadValues(Quantity, UnitPrice)
+    Total ← CalculateTotal(Quantity, UnitPrice)
+    CALL DisplayTotal(Total)
+ENDPROCEDURE
+```
+
+Marking points:
+- correct module headers, parameter names and data types;
+- BYREF used for the two values supplied back to `Main`;
+- function returns a REAL value;
+- procedure called with `CALL`;
+- function used in an assignment without `CALL`;
+- modules called in the chart's order.
 
 </details>
 
