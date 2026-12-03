@@ -671,3 +671,83 @@ Evidence is less direct for a standalone decomposition or stepwise-refinement qu
 - Verify the exact 2025 identifier-table mark expectations from the corresponding public question/mark scheme.
 - Complete the cross-check of all Section 9 bullets against the official syllabus and current pseudocode guide, then freeze the Chapter 1 research checklist.
 - Only after those checks, draft Chapter 1 and perform the notes-only answerability audit with original questions and mark-point rubrics.
+
+
+## 20. Further Section 9 evidence — June 2025 direct decomposition and identifier marking
+
+The May/June 2025 Paper 21 Question 1 is especially useful because it directly assesses several Section 9 foundations in one stock-control scenario.
+
+### Direct decomposition question and mark-scheme expectations
+
+Question 1(c) asks candidates to describe decomposition in the context of a shop stock-control program (3 marks). The published Cambridge mark scheme gives four possible marking points, with a maximum of three:
+1. breaking a problem down into sub-problems;
+2. enabling the process/task (here, managing stock control) to be understood or explained in more detail;
+3. leading to the program being designed as a series of modules/procedures/functions, or giving examples of stock-control modules;
+4. making the program easier to test/debug.
+
+The mark scheme caps the award at two if the answer does not mention the stock-control context. This is strong direct evidence that students must apply the concept to the scenario and connect decomposition to modular design; a generic one-line definition is not enough for full marks. It also gives a useful nuance for the notes: testing/debugging is a benefit of modular decomposition, but it should not replace the core explanation of sub-problems and modules.
+
+The student notes should model a concise three-point response structure:
+- identify the decomposition action (split the stock-control problem into sub-problems);
+- give context-specific examples (e.g. maintain item records, record sales, update stock levels, generate stock reports);
+- explain that these can become separate modules and can be tested/debugged independently.
+Do not imply that these example module names are required wording; they are original contextual illustrations.
+
+### Identifier table: exact 2025 marking standard
+
+Question 1(a) asks candidates to complete four rows with a variable name and data type, where the example value and purpose are already supplied. The Cambridge mark scheme awards one mark per row for the pair of a suitable identifier and correct data type:
+- stock category: meaningful name such as Category; STRING;
+- date on which an item was sold: DateSold; DATE;
+- item cost: ItemCost or Price; REAL;
+- whether the item is in stock: ItemInStock or InStock; BOOLEAN.
+
+The June 2025 examiner report clarifies the identifier-quality standard:
+- the name must convey the purpose (e.g. DateSold, not a generic Date);
+- it must represent the specific data item (ItemCost/Price for cost; InStock for a Boolean status);
+- candidates sometimes entered additional data items or repeated types instead of identifiers;
+- there is a balance between meaningful names and unnecessarily long names.
+
+This evidence means the identifier-table lesson should teach the difference between a data type, a value/example and an identifier. Students should practise naming variables from a purpose statement, not merely guess a type from a literal. Include the full four-column table format: example value, explanation/purpose, variable name, data type.
+
+### Further flowchart evidence: June 2025 Paper 21 Question 2
+
+The paper includes a flowchart for a bonus-calculation function. The question asks candidates to identify and explain a correction to the order/conditions of two decision boxes. The mark scheme identifies that the two decision boxes are in the wrong order and that the first must check for values greater than or equal to 2000; the second checks values above 4000. This reinforces that:
+- a flowchart is assessed for the logic and order of its decisions, not just the shapes;
+- decision order can change whether all cases are handled correctly;
+- threshold conditions must match the wording exactly (including inclusive versus exclusive boundaries);
+- a candidate should explain the actual correction, not merely say “the flowchart is wrong”.
+
+Together, June 2024 Paper 21 Q2(a) and June 2025 Paper 21 Q2 provide two complementary flowchart question forms: completing missing process/decision/loop/output logic, and finding/correcting faulty decision logic.
+
+### Updated Section 9 evidence matrix
+
+| Requirement | Strongest evidence now recorded | Classification |
+|---|---|---|
+| Abstraction and task-relevant model | June 2026 Paper 22 Q2(a)–(c), with examiner feedback on vague definitions and irrelevant/overlapping data | Direct |
+| Decomposition into sub-problems/modules | June 2025 Paper 21 Q1(c), 3 marks, context cap and module/testing points | Direct |
+| Identifier table and meaningful identifiers | June 2025 Paper 21 Q1(a), exact variable-name/data-type pairs and examiner report; June 2024 Paper 22 Q1(c) asks what an identifier table records | Direct |
+| IPO and ordered processing | June 2024 Paper 21 Q2(a) flowchart; June 2026 Paper 22 Q3 structured English and Paper 21 Q4 scenario-to-steps | Integrated/direct algorithm design evidence |
+| Sequence/selection/iteration | June 2025 Paper 21 Q1(b) classifies pseudocode constructs; June 2026 Paper 21 Q1–Q2 recognition, tracing and Boolean conditions | Direct |
+| Structured English | June 2026 Paper 22 Q3; examiner feedback on precision, coherence and clear algorithm flow | Direct |
+| Flowchart construction/interpretation/correction | June 2024 Paper 21 Q2(a); June 2025 Paper 21 Q2 | Direct |
+| Stepwise refinement | No standalone named question confirmed in the sampled recent variants; teach as an explicit syllabus outcome and assess with original progressive-detail tasks | Syllabus-required; limited direct sample evidence |
+| Logic statements | June 2026 Paper 21 Q2(a)(ii)–(iii), exact AND/OR syntax and bracket grouping | Direct/integrated |
+
+### Research interpretation and guardrails
+
+- The June 2025 decomposition mark scheme is now the primary direct question anchor for that syllabus bullet. It corrects the earlier evidence gap: decomposition is not merely inferred from integrated design questions.
+- The 2025 identifier question is particularly strong because the examiner report comments on variable-name quality, not just the correct data types.
+- The 2025 flowchart question makes threshold ordering and boundary operators part of flowchart interpretation. The notes should explicitly teach that decision conditions are not interchangeable.
+- The 2024 flowchart completion question and 2025 flowchart correction question should be represented by original, non-copied practice tasks in StudyHub.
+- Do not copy the original Cambridge questions or mark schemes into the product. Use their assessment patterns to create fresh scenarios and original model answers.
+
+### Sources added/checked
+- Cambridge May/June 2025 Paper 21 question paper (public mirror of Cambridge paper): https://dynamicpapers.com/paper/2015/09/9618_s25_qp_21/
+- Cambridge May/June 2025 Paper 21 mark scheme (public mirror of published Cambridge mark scheme): https://dynamicpapers.com/paper/2015/09/9618_s25_ms_21/
+- Cambridge May/June 2025 examiner report (public mirror of Cambridge report): https://dynamicpapers.com/paper/2015/09/9618_s25_er/
+- Cambridge May/June 2024 Paper 22 mark scheme (identifier-table purpose/elements): https://dynamicpapers.com/wp-content/uploads/2015/09/9618_s24_ms_22.pdf
+
+### Remaining Chapter 1 research
+- Inspect at least one additional November 2024 or November 2025 variant for Section 9 evidence, especially whether any direct stepwise-refinement or IPO question appears.
+- Complete a final audit of each Section 9 bullet against the official 2027–2029 syllabus and Paper 2-relevant parts of the official pseudocode guide.
+- Freeze the Chapter 1 research checklist only after that audit; then draft notes and run the notes-only answerability test.
