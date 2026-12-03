@@ -1084,7 +1084,7 @@ AttemptLimit ← GetDefaultAttempts()
 
 The empty parentheses show that no arguments are supplied. The function still has a return data type and uses RETURN to send its value back.
 
-## 10.3 Using a function
+## 10.4 Using a function
 
 A function call produces a value, so it can be used in an expression.
 
@@ -1101,7 +1101,7 @@ CALL Maximum(12, 19)
 
 CALL is for procedures. A function returns a value that replaces the function call in the expression.
 
-## 10.4 Procedure versus function
+## 10.5 Procedure versus function
 
 | Procedure | Function |
 |---|---|
@@ -1121,7 +1121,7 @@ These are not interchangeable.
 
 A function that calculates a value should normally RETURN it. If it only OUTPUTs the value, the calling program cannot use that value in a further calculation.
 
-## 10.5 Function interface
+## 10.6 Function interface
 
 A function interface includes:
 - function name;
@@ -1927,24 +1927,6 @@ ENDFUNCTION
 </details>
 
 
-## Question 25 — Function without parameters [3]
-
-Define a function called GetMaximumAttempts that takes no parameters and returns the INTEGER value 4. Write a statement that stores the returned value in Limit.
-
-<details>
-<summary>Suggested answer and marking guidance</summary>
-
-```text
-FUNCTION GetMaximumAttempts() RETURNS INTEGER
-    RETURN 4
-ENDFUNCTION
-
-DECLARE Limit : INTEGER
-Limit ← GetMaximumAttempts()
-```
-
-</details>
-
 ## Question 24 — Integrated programming question [8]
 
 A program processes 5 product prices. It must:
@@ -1990,6 +1972,25 @@ Marking points:
 - output both final results.
 
 </details>
+
+## Question 25 — Function without parameters [3]
+
+Define a function called GetMaximumAttempts that takes no parameters and returns the INTEGER value 4. Write a statement that stores the returned value in Limit.
+
+<details>
+<summary>Suggested answer and marking guidance</summary>
+
+```text
+FUNCTION GetMaximumAttempts() RETURNS INTEGER
+    RETURN 4
+ENDFUNCTION
+
+DECLARE Limit : INTEGER
+Limit ← GetMaximumAttempts()
+```
+
+</details>
+
 
 ---
 
