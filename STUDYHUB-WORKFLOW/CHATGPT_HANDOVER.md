@@ -1713,3 +1713,35 @@ Important scope controls reinforced:
 **Current state:** Phase 1 research is still in progress. No chapter notes or pseudocode interpreter have been implemented. Continue sampling the recent 21/22/23 variants, map question styles to the exact 2027–2029 syllabus, then begin Chapter 1 only after research coverage is sufficiently broad.
 
 **Resume phrase:** Resume StudyHub Paper 2 from Section 55 and continue Phase 1 research before drafting the four chapter notes.
+
+
+## 56. Paper 2 examiner-report expansion and Pseudocode Pro review — 4 December 2026
+
+**Latest Paper 2 research commit:** `aad2dce3b4549107dcd60fdbae1d9b0944f8d0d4` on `cs/paper2-notes`.
+
+Expanded `cs/paper2/RESEARCH.md` with:
+- May/June 2024 Paper 2 examiner-report findings for variants 21 and 22.
+- October/November 2024 Paper 2 examiner-report findings for variants 21 and 22.
+- Combined 2024–2026 examiner observations and a legacy-content filter.
+- More exact Pseudocode Pro public-feature review and an explicit source-code/licence finding.
+
+### Examiner patterns strengthened by 2024–2026 reports
+- Analyse the scenario and requirements before writing pseudocode.
+- Use exact conditions, data types, identifiers, parameters and module interfaces.
+- Do not confuse literal values with identifiers, or OUTPUT with RETURN.
+- Use functions by capturing their return values; do not call a function and then test an unrelated flag.
+- Keep loop bounds safe for string/array access; initialise counters and totals.
+- Use exact Cambridge syntax and only functions/operators listed in the exam Insert.
+- File handling must use the correct mode, file identifier, EOF condition and close sequence.
+- Answer the precise subpart and justify a design choice in the context of the scenario.
+
+Older papers include ADT implementation and binary-search pseudocode. They are useful for general algorithmic reasoning but must be labelled legacy/out-of-current-AS scope where the 2027–2029 syllabus does not require those implementation algorithms.
+
+### Pseudocode Pro source-code clarification
+The public Pseudocode Pro site/editor/FAQ has now been reviewed directly. It advertises local browser execution, live/run-on-exit/run-on-click modes, syntax highlighting, error locations, trace tables, breakpoints, token/AST views, snippets/templates, pretty-printing, saving/sharing and language conversion. Its FAQ describes a tokenise → parse → transpile-to-JavaScript → browser execution pipeline and a default execution timeout. The product supports a broad set of IGCSE/O-Level/AS/A2 syntax and extensions.
+
+No public source repository or open-source licence was identified on the public site/editor/FAQ. A public website is not itself an open-source code licence; do not copy its implementation or inspect proprietary bundles. Use the public product as a feature/learning-design reference only. The future StudyHub tool should focus on a fast, understandable, Cambridge AS 9618 2027–2029 subset rather than duplicating every advanced feature.
+
+**Current status:** Paper 1 remains frozen; Paper 2 Phase 1 research continues. No chapter notes or interpreter code have been implemented. Next: complete the broader variant evidence matrix and remaining syllabus coverage audit, then draft Chapter 1.
+
+**Resume phrase:** Resume StudyHub Paper 2 from Section 56 and continue Phase 1 research before drafting the four chapter notes.
