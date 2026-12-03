@@ -19,7 +19,7 @@ The workshop should be more interactive than static notes but remain focused on 
 
 The workshop is a learning environment, not a general-purpose programming IDE and not a copy of Pseudocode Pro.
 
-The formal implementation grammar and semantic notes are maintained separately in [`pseudocode-workshop-grammar.md`](pseudocode-workshop-grammar.md).
+The formal implementation grammar and semantic notes are maintained separately in [`pseudocode-workshop-grammar.md`](pseudocode-workshop-grammar.md). Original regression and acceptance vectors are maintained in [`pseudocode-workshop-test-vectors.md`](pseudocode-workshop-test-vectors.md).
 
 ### Core outcomes
 
@@ -400,6 +400,8 @@ No changes to `cs/app.js`, `cs/sync.js`, `config.js`, Supabase or Paper 1 are re
 - Only after approval, link the workshop from the Paper 2 overview. Keep production deployment separate and require explicit approval.
 
 ## 11. Acceptance test matrix
+
+Concrete original source/input/output/error vectors are listed in `pseudocode-workshop-test-vectors.md`; this section groups the required coverage.
 
 ### 11.1 Language and parser tests
 
