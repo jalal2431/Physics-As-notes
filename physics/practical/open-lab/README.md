@@ -36,7 +36,7 @@ This is a virtual learning environment. It is not a substitute for supervised ha
 4. **Equilibrium of forces (mechanics)**
    - Two virtual 0–5 N force sensors support a 1.20 N load through a central ring.
    - Left angle varies from 25° to 55°; right angle remains at 55°.
-   - Sensor resolution is 0.01 N; model reports force components and equilibrium residuals.
+   - Sensor resolution is 0.01 N; model reports force components, vertical resultant and horizontal/vertical equilibrium residuals.
 
 5. **Simple pendulum (mechanics)**
    - Length varies from 0.30 m to 0.70 m; ten oscillations are timed per reading.
@@ -192,7 +192,7 @@ The model solves the two-dimensional static equilibrium equations for a 1.20 N d
 
 The Open Laboratory now also includes **Equilibrium of forces**. Students assemble a force board, two 0–5 N force sensors, a force ring, hanger and slotted masses. Six typed connections are required, including both sensor mounts and both sensor-to-ring branches. The left support angle can be varied from 25° to 55° while the right support angle remains fixed at 55°. The load is 1.20 N downward.
 
-The model solves the two-dimensional static equilibrium equations, reports both ideal and 0.01 N-quantised support tensions, and calculates horizontal residual and vertical resultant. It assumes massless connectors, ideal sensors and static equilibrium. The operating range is explicitly bounded. This is a constrained two-support model, not a general force-network solver.
+The model solves the two-dimensional static equilibrium equations, reports both ideal and 0.01 N-quantised support tensions, and calculates vertical resultant plus horizontal and vertical equilibrium residuals. It assumes massless connectors, ideal sensors and static equilibrium. The operating range is explicitly bounded. This is a constrained two-support model, not a general force-network solver.
 
 Automated checks verify horizontal and vertical equilibrium, angle sensitivity, sensor resolution and operating-range enforcement. The topology graph accepts the complete sensor/ring/load arrangement and rejects a missing sensor branch. Fake-DOM integration confirms apparatus assembly, control unlock, reading capture and results table columns. Real-browser QA and actual download verification remain release gates.
 
