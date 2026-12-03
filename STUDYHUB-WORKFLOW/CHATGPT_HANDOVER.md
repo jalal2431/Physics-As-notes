@@ -1687,3 +1687,29 @@ The 2027–2029 syllabus states that Paper 2 is **60% AO3, 40% AO2, and 0% AO1**
 Continue reviewing recent Paper 2 variants 21/22/23, mark schemes and examiner reports, then create a structured topic-to-question evidence matrix. Inspect the pseudocode guide section-by-section and complete the syllabus scope audit before drafting Chapter 1. Keep Paper 1 frozen at Section 52 until the owner returns to release work.
 
 **Resume phrase:** Resume StudyHub Paper 2 from Section 54 and continue Phase 1 research before drafting the four chapter notes.
+
+
+## 55. Official pseudocode guide audit — 4 December 2026
+
+**Latest Paper 2 research commit:** `ff45b2ac29314b6d8adf24b0e4d269162e332a15` on `cs/paper2-notes`.  
+**Research document:** `cs/paper2/RESEARCH.md` (Sections 1–11).
+
+Completed a focused audit of the 2027–2029 Cambridge pseudocode guide for Paper 2-relevant syntax:
+- declarations, constants, assignment, data types, identifiers and literal conventions;
+- 1D/2D arrays, index bounds and record fields;
+- arithmetic/logical expressions, input/output and string concatenation;
+- IF/CASE and FOR/REPEAT/WHILE structures;
+- procedures/functions, parameters, return values and BYVAL/BYREF;
+- text-file handling with OPENFILE, READFILE, WRITEFILE, EOF and CLOSEFILE.
+
+Important scope controls reinforced:
+- The full pseudocode guide serves the entire qualification; it contains A2-only features that must not leak into AS Paper 2 notes.
+- AS Section 9.1 requires abstraction and decomposition; pattern recognition is not explicitly listed as a Paper 2 objective.
+- AS Section 10.2 explicitly specifies bubble sort and linear search; binary search is A Level Section 19.1.
+- AS Section 10.4 does not require candidates to write pseudocode for stack, queue or linked-list structures.
+- AS 10.3 covers text files, not A2 random/direct file access.
+- Paper 2 function/identifier syntax must be Cambridge-specific; supplied exam Insert takes precedence for built-in functions and their signatures.
+
+**Current state:** Phase 1 research is still in progress. No chapter notes or pseudocode interpreter have been implemented. Continue sampling the recent 21/22/23 variants, map question styles to the exact 2027–2029 syllabus, then begin Chapter 1 only after research coverage is sufficiently broad.
+
+**Resume phrase:** Resume StudyHub Paper 2 from Section 55 and continue Phase 1 research before drafting the four chapter notes.
