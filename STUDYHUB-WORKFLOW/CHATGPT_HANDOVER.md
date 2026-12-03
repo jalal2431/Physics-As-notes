@@ -2178,3 +2178,30 @@ Resume StudyHub Paper 2 at Section 65: the global Sections 9–12 research gate 
 4. No pseudocode workshop until all four chapters are complete and audited.
 
 **Resume phrase:** Resume StudyHub Paper 2 from Section 69: final-proofread Section 10, synchronise its HTML page, then begin Section 11 notes from the saved research.
+
+
+## 70. Section 10 editorial pass complete; begin Section 11 notes — 4 December 2026
+
+**Latest Section 10 Markdown blob:** `f278ef8125f10524bd5b2a0de626d653c7453fc9`  
+**Latest Section 10 HTML blob:** `0b18f51d20d9cd58f95ac4a214ecbe7bec40324d`  
+**Research update commit:** `a8364bc0c653bdeaaf88a501f077e6751fb93395`
+
+### Section 10 final status
+- Reviewed pseudocode blocks, array/record syntax, bubble sort, linear search, file operations and ADT explanations.
+- Added two-dimensional arrays of records and more practice for file search, bubble-sort efficiency, array totals/counts, and ADT add/edit/delete operations.
+- Corrected file output explanation and queue-editing explanation.
+- 30 original practice questions and 51 syllabus checklist items.
+- Internal syllabus coverage and notes-only answerability reviews passed.
+- Static page QA passed: 1 H1, unique heading IDs, no broken navigation targets, 30 balanced details/summary answer sections, 19 balanced tables, 71 balanced pre blocks, responsive CSS, skip link and text-source fallback.
+- Section 9 and Section 10 both linked from the standalone Paper 2 overview.
+- No browser visual/keyboard acceptance or deployment rendering; no Vercel preview or production deployment.
+- Main CS/Paper 1 dashboard remains untouched.
+
+### Next work — Section 11
+- Start Section 11 notes from the preserved Section 11 research in RESEARCH.md Section 25 and the global audit in Section 26.
+- Cover declarations/constants/assignment/expressions/input/output, Insert-provided functions, IF/CASE, FOR/REPEAT/WHILE, procedures/functions, parameters, BYVAL/BYREF and efficient pseudocode.
+- Use exact Cambridge syntax and original worked examples; do not reproduce Cambridge questions or mark schemes.
+- Build a complete draft, then audit against every syllabus objective and representative question forms before Section 12.
+- No pseudocode workshop until all four chapters are complete and audited.
+
+**Resume phrase:** Resume StudyHub Paper 2 from Section 70: draft Section 11 programming notes using saved research and the official pseudocode guide, then run the coverage and notes-only answerability audit.
