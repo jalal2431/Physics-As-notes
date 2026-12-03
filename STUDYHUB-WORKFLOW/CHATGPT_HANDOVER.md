@@ -568,3 +568,69 @@ Chapter 3 is based on Cambridge International 9618, 2027–2029, AS sections 3.1
 **Chapter 3 source review and available static/functional validation are complete.** Browser-based visual/mobile/accessibility acceptance remains pending until a fresh preview is available under the existing free plan. No merge, production deployment or main-branch change occurred.
 
 **Next exact action:** Begin the Chapter 4 Processor Fundamentals audit on `cs/notes-quality-upgrade`, preserving the existing content and improving it against AS syllabus sections 4.1–4.3. The requested highly visual, colour-coded annotated Fetch–Decode–Execute cycle is a key target. Do not touch Mathematics or Physics. Phase 2 definitions/formulas/cheat sheets remains after Chapter 4 is complete.
+
+
+## 19. Chapter 4 Processor Fundamentals — first improvement milestone in progress
+
+**Status date:** 3 December 2026  
+**Task branch:** `cs/notes-quality-upgrade`  
+**Latest task-branch commit:** `aba5ff5aa9ddf07a6e3c58a4dbcaa4efb89a2c1e`  
+**Baseline main:** `8c084c09bd8a2d575c805c0f8bfde58489512356`  
+**Branch comparison:** 36 commits ahead, 0 behind. The only paths differing from main are:
+- `cs/chapter.js`
+- `cs/communication.html`
+- `cs/communication.js`
+- `cs/cs.css`
+- `cs/hardware.html`
+- `cs/hardware.js`
+- `cs/information-representation.html`
+- `cs/processor-fundamentals.html`
+- `cs/processor-fundamentals.js`
+
+### Official syllabus basis
+
+Cambridge International 9618, 2027–2029, AS Processor Fundamentals:
+- 4.1 CPU architecture: Von Neumann/stored-program model; general-purpose and special-purpose registers; PC, MDR, MAR, ACC, IX, CIR and status register; ALU, CU, clock, IAS; address/data/control buses; processor type/cores/bus width/clock/cache; USB, HDMI and VGA; Fetch–Execute cycle and register-transfer notation; interrupts, causes, applications, ISR, timing and handling.
+- 4.2 Assembly: relationship to machine code; two-pass assembler; trace simple programs; instruction groups; immediate, direct, indirect, indexed and relative addressing.
+- 4.3 Bit manipulation: logical, arithmetic and cyclic left/right shifts; AND/OR/XOR operations; monitor/control a device; test and set bits using masks.
+- Official sources:
+  - https://www.cambridgeinternational.org/Images/721397-2027-2029-syllabus.pdf
+  - Section 4.1: https://www.cambridgeinternational.org/Images/721397-2027-2029-syllabus.pdf#page=19
+  - Section 4.2: https://www.cambridgeinternational.org/Images/721397-2027-2029-syllabus.pdf#page=20
+  - Section 4.3: https://www.cambridgeinternational.org/Images/721397-2027-2029-syllabus.pdf#page=22
+
+### Chapter 4 improvements implemented so far
+
+- Added a large, colour-coded, annotated Fetch–Decode–Execute diagram with separate Fetch (blue), Decode (purple) and Execute (green) panels, annotated register/bus movements, and a repeat-cycle arrow.
+- Preserved Cambridge's official term **Fetch–Execute (F–E) cycle** and explicitly explained that Fetch, Decode and Execute are the three teaching stages within that cycle.
+- Connected the diagram to the interactive fetch stepper: the active stage is highlighted and the live stage label updates.
+- Expanded the fetch stepper from 5 compressed states to 7 clear states: initial PC state, PC→MAR, memory→MDR, PC increment, MDR→CIR, Decode, Execute. Added a live step counter.
+- Added arithmetic-left to the 8-bit shift visualiser. The tool now checks signed 8-bit overflow (−128 to 127) and explains the resulting bit pattern; this completes the left/right shift-type coverage already described in the notes.
+- Expanded original practice from 15 to 20 MCQs and from 8 to 11 structured questions, covering processor cores, HDMI, relative addressing, arithmetic right shift, XOR masks, performance factors, ports and assembly tracing.
+- Updated the static and dynamic quiz counter to 20.
+
+### Chapter 4 checks performed so far
+
+- Complete `processor-fundamentals.js` syntax compilation: passed.
+- 17 mapped objectives and 17 objective codes.
+- 20 MCQs with valid answer indices and explanations; 11 structured questions with question text, indicative answer and marks.
+- 78 HTML IDs; no duplicate IDs, missing static JavaScript references or broken in-page anchors.
+- 19 HTML sections and 70 div elements have balanced opening/closing counts.
+- Both SVGs have accessible role/name attributes.
+- Actual page boot/lab code exercised in isolated V8 harness:
+  - quiz counter rendered “Question 1 of 20”;
+  - F-E stepper advanced through all seven states, highlighted Fetch/Decode/Execute correctly, disabled Next at the end and reset to Fetch;
+  - arithmetic-left overflow and non-overflow cases passed;
+  - arithmetic-right sign extension and cyclic-left rotation passed;
+  - bit-mask test/set/clear/toggle passed;
+  - architecture check, bus check, first interrupt-order step, addressing-mode explorer, assembly trace, and two-pass assembler Pass 1/Pass 2/reset passed.
+- No real-browser visual/mobile/keyboard/screen-reader QA completed.
+
+### Remaining Chapter 4 work
+
+- Continue detailed content/accuracy review of all 4.1–4.3 sections, especially register roles, bus transfers, interrupts, assembler examples, addressing modes, and bit-manipulation explanations.
+- Run final regression checks after any further changes.
+- Browser-based visual/mobile/accessibility QA remains pending until a fresh Vercel preview can be obtained within the existing free quota. Do not bypass the previous HTTP 402 daily deployment limit or change billing.
+- Do not merge or deploy.
+
+**Next exact action:** Continue the Chapter 4 detailed review on `cs/notes-quality-upgrade`, preserve existing material, make targeted syllabus-aligned improvements, then complete final tests and checkpoint before Phase 2 definitions/formulas/cheat sheets. Mathematics and Physics remain untouched.
