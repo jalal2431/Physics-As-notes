@@ -169,12 +169,81 @@ Use original examples and original practice questions. Do not reproduce copyrigh
 
 Do not build empty decorative widgets, gratuitous diagrams, generic filler, arbitrary definitions/formulas lists, or interactive features without a clear learning purpose. There are no conventional calculation formulas expected as a major Paper 2 revision sheet; use syntax references, algorithm patterns, decision guides and exam checklists where appropriate.
 
-## 8. Current progress checkpoint
+
+
+## 9. Further teaching-resource and competitor review — 4 December 2026
+
+### Official assessment-objective weighting — important design finding
+The 2027–2029 syllabus specifies Paper 2 as **60% AO3 and 40% AO2, with 0% AO1**. AO3 is designing, programming and evaluating systems to solve problems; AO2 is applying knowledge and analysing problems computationally. This confirms that Paper 2 notes should not be built as a passive definitions-only textbook. Learners need to understand concepts, apply them to unfamiliar scenarios, design solutions, write precise pseudocode and evaluate/debug their work. This is directly confirmed by the official syllabus assessment-objective table.
+
+### Cambridge-endorsed textbooks and teacher resources
+Cambridge's published-resources page identifies:
+- *Computer Science for Cambridge International AS & A Level*, Cambridge University Press, 2019 (supports the syllabus from 2021); accompanying digital teacher resource includes chapter-by-chapter support, lesson plans, answers and printable worksheets.
+- *Cambridge International AS & A Level Computer Science: Student's Book*, Hachette Learning, 2019 (also supports the syllabus from 2021).
+- A revision guide and digital teacher resource are listed as related endorsed titles.
+
+The 2027–2029 syllabus update says earlier endorsed textbooks remain suitable; however, the official syllabus v3 and 2027–2029 pseudocode guide still control exact coverage and syntax. Teacher resources may require school/teacher access. Do not claim to have read restricted materials.
+
+### CS with ZAK — direct Paper 2 competitor/reference
+Public product page: https://cswithzak.com/books/as-paper-2
+- Dedicated AS Paper 2 book with chapters mapped to sections 9–12 and a separate write-in workbook.
+- Public page provides a free Chapter 10 preview; the full book/ebook and workbook are paid.
+- It describes a strong learning pattern: pseudocode written in exam style, algorithms traced/run and explained step-by-step, plus a workbook for writing code, completing trace tables and correcting algorithms.
+- The platform also advertises a pseudocode playground, trace-table tools, flowchart studio, algorithm lab, data-structure playground, marking and testing tools.
+- Use the publicly visible structure and learning goals as benchmarking only. Do not copy its text, code, exercises, diagrams or paid material. No purchase is required for this project.
+
+### PapersDock / Sir Taha Ali
+Public site: https://www.papersdock.com/
+- The public site positions itself as an A-Level Computer Science platform with guided problem-solving, compiled topic notes/past-paper resources, a pseudocode compiler, and exam preparation.
+- It advertises a pseudocode compiler that runs and visualises output in real time and an AI pseudocode logic checker (listed as coming soon).
+- The public page states May/June 2027 batch registration is closed and its course resources are not all openly exposed in the page crawl.
+- Public PapersDock YouTube material exists for Paper 2 pseudocode topics. Use publicly available videos as supplementary teaching examples only, and verify every claim and algorithm against the current syllabus/official guide.
+- No public source repository/open-source licence for the PapersDock compiler was identified during this review. Do not copy proprietary source or implementation.
+
+### Sir Aamir Iqbal — CS with Aamir
+Public site: https://www.cswithaamir.com/
+- The site advertises notes, PowerPoint slides and worksheets organised by syllabus topic, including an AS & A Level 9618 course map.
+- It states AS sections 1–12 correspond to Papers 1 and 2 and offers 9618 study materials. The separate 9618 study/exam guide book is shown as coming soon on the page reviewed; current book sales shown prominently are for O Level/IGCSE.
+- Useful as a teacher-authored supplementary source if individual 9618 topic resources are accessible. Confirm the syllabus year and exact topic before relying on a resource. Do not confuse the site's O Level pseudocode content with 9618 AS requirements.
+
+### Wai Lin Htet — gated 9618 notes
+Public course overview: https://wai-lin-htet.github.io/wailinhtet-academic-site/CS_9618_Alevel_wh.html
+- The site describes section-by-section AS/A Level notes, worked examples and exam tips. Section 1 is public; sections 2–20 require Google sign-in and teacher approval.
+- The public Section 9 overview includes binary search in the AS algorithm list, even though the 2027–2029 syllabus places binary search in A Level section 19.1 rather than the explicit AS section 10.2 array algorithms. This is a useful concrete warning that even well-presented notes need syllabus-version and section-scope auditing.
+- Respect the sign-in/teacher approval; do not attempt to bypass gated material. Use only public content unless the user has legitimate access and supplies it.
+
+### Save My Exams — Paper 2 exam guide
+Public guide: https://www.savemyexams.com/a-level/computer-science/cie/19/revision-notes/21-exam-skills/paper-guides/paper-2-problem-solving-and-programming/
+- Guide updated 16 October 2026 and covers Paper 2 overview, the exam insert, question types, pseudocode technique, trace tables and test data.
+- It correctly highlights the need to use Cambridge pseudocode and the provided insert, and distinguishes Paper 2 from Paper 4 programming languages.
+- Its reported 60% AO3 / 40% AO2 split matches the official 2027–2029 syllabus component table.
+- Use it as a secondary exam-technique resource, not as a substitute for the official syllabus or guide.
+
+### ZNotes
+- The Cambridge-endorsed-resource ecosystem and teacher-resource pages point to concise ZNotes AS revision booklets, but the public references reviewed warn that some ZNotes Computer Science notes were written for earlier syllabus versions and may have different section numbering.
+- Treat ZNotes as a concise supplementary revision source only after mapping each relevant point to 2027–2029 syllabus sections 9–12.
+
+### Resource-quality policy
+1. Official Cambridge syllabus and pseudocode guide remain authoritative.
+2. Cambridge-endorsed coursebooks are the strongest supplementary conceptual references.
+3. Examiner reports and question papers reveal answer demands and common mistakes, but older-paper content must be re-mapped.
+4. Teacher-authored resources (Sir Aamir, PapersDock, Wai Lin Htet) are useful for explanations and examples, but verify scope, year, and technical correctness.
+5. Commercial platforms/books may be inspected through public previews; do not purchase, reproduce or bypass restricted material.
+6. The user's own teacher notes and school mock papers have not been found in the searchable Library or prior-context search. No specific Paper 2 handout/mock filename is currently available.
+
+### Additional source links
+- CS with ZAK Paper 2 book: https://cswithzak.com/books/as-paper-2
+- PapersDock: https://www.papersdock.com/
+- CS with Aamir: https://www.cswithaamir.com/
+- Wai Lin Htet 9618 notes: https://wai-lin-htet.github.io/wailinhtet-academic-site/CS_9618_Alevel_wh.html
+- Save My Exams Paper 2 guide: https://www.savemyexams.com/a-level/computer-science/cie/19/revision-notes/21-exam-skills/paper-guides/paper-2-problem-solving-and-programming/
+
+## 10. Current progress checkpoint
 
 - Paper 1 remains frozen at final release-readiness checkpoint Section 52; no deployment or merge has occurred.
 - New Paper 2 branch created: `cs/paper2-notes`, based on `cs/notes-quality-upgrade`.
-- Official 2027–2029 Paper 2 section map established.
+- Official 2027–2029 Paper 2 section map established; confirmed Paper 2 component weighting is 60% AO3, 40% AO2 and 0% AO1.
 - Initial review of three recent Paper 2 variant-21 papers and the June 2025 Paper 2 examiner report completed.
-- Pseudocode Pro public features and stated execution architecture reviewed; source reuse not authorised.
+- Pseudocode Pro, PapersDock, CS with ZAK, Sir Aamir Iqbal, Wai Lin Htet, Save My Exams, ZNotes and Cambridge-endorsed textbook resources reviewed at public-page level; source/material reuse not authorised.
 - No Paper 2 source code or chapter notes have been implemented yet.
 - Next task: continue the research matrix and compare syllabus/pseudocode guide requirements with recent papers and endorsed/teacher resources. Do not start drafting chapter notes until the research coverage is sufficiently broad and the chapter boundaries are signed off.
