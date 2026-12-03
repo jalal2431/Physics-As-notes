@@ -581,6 +581,22 @@ OUTPUT Maximum(12, 19)</code></pre>
 <p>RETURN sends a value back from a function to the point where it was called.</p>
 <p>These are not interchangeable.</p>
 <p>A function that calculates a value should normally RETURN it. If it only OUTPUTs the value, the calling program cannot use that value in a further calculation.</p>
+<h4 id="functions-using-record-data">Functions using record data</h4>
+<p>A function parameter can use a user-defined record type. This is useful when an array element is itself a record: select the required element using its array indices, then pass that record to the function.</p>
+<p>Example:</p>
+<pre><code class="language-text">TYPE BinRecord
+    DECLARE Active : BOOLEAN
+    DECLARE StockLevel : INTEGER
+ENDTYPE
+
+FUNCTION NeedsRestock(Item : BinRecord, Minimum : INTEGER) RETURNS BOOLEAN
+    RETURN Item.Active = TRUE AND Item.StockLevel &lt; Minimum
+ENDFUNCTION</code></pre>
+<p>If <code>Bins</code> is a 2D array of BinRecord, a call can pass one selected record:</p>
+<pre><code class="language-text">IF NeedsRestock(Bins[Row, Column], 5) THEN
+    OUTPUT &quot;Restock required&quot;
+ENDIF</code></pre>
+<p>The array indices select the record; the function parameter receives that record and can use its fields with dot notation. The function returns a BOOLEAN value that is used in the IF condition.</p>
 <h3 id="106-function-interface">10.6 Function interface</h3>
 <p>A function interface includes:</p>
 <ul><li>function name;</li><li>parameters and their data types;</li><li>return data type.</li></ul>
@@ -1026,6 +1042,22 @@ DECLARE Limit : INTEGER
 Limit ← GetMaximumAttempts()</code></pre>
 </details>
 <hr>
+<h3 id="question-26-function-using-a-record-5">Question 26 — Function using a record [5]</h3>
+<p>A 2D array <code>Bins</code> stores elements of type BinRecord. Each record contains:</p>
+<ul><li>Active : BOOLEAN</li><li>StockLevel : INTEGER</li></ul>
+<p>A function must return TRUE if the selected bin is active and its stock level is below a supplied minimum.</p>
+<p>(a) Write the function header with suitable parameters and return type. [2]   (b) Write the RETURN expression. [1]   (c) Show a call using <code>Bins[2,4]</code> and a minimum of 5 inside an IF condition. [2]</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<pre><code class="language-text">FUNCTION NeedsRestock(Item : BinRecord, Minimum : INTEGER) RETURNS BOOLEAN
+    RETURN Item.Active = TRUE AND Item.StockLevel &lt; Minimum
+ENDFUNCTION
+
+IF NeedsRestock(Bins[2,4], 5) THEN
+    OUTPUT &quot;Restock required&quot;
+ENDIF</code></pre>
+<p>The selected 2D array element is a record, so it can be passed as an argument. The function returns a BOOLEAN value used by the IF condition.</p>
+</details>
 <h2 id="16-quick-revision-sheet">16. Quick revision sheet</h2>
 <h3 id="declarations-and-expressions">Declarations and expressions</h3>
 <ul><li>Variable: named value that can change.</li><li>Constant: named value that does not change.</li><li>Declaration: <code>DECLARE Name : Type</code>.</li><li>Constant: <code>CONSTANT Name = Literal</code>.</li><li>Assignment: <code>←</code>.</li><li>Comparison: <code>=</code>, <code>&lt;&gt;</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>.</li><li>Arithmetic: <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>DIV</code>, <code>MOD</code>.</li><li>Logic: <code>AND</code>, <code>OR</code>, <code>NOT</code>.</li><li>String concatenation: <code>&amp;</code>.</li><li>Use parentheses to make complex expressions clear.</li></ul>
