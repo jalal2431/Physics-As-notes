@@ -109,6 +109,7 @@ The owner’s intended interface is **one command to ChatGPT, the lead coordinat
 
 Current constraints must be stated honestly:
 - The GitHub connection lets ChatGPT read and write authorized repository files and manage supported GitHub records. It does **not** provide a guaranteed remote-control channel into the owner's open Cursor desktop session.
+- Cursor's current official plan information distinguishes limited Free agent/chat usage from Cloud Agents and Automations, which are listed on Premium and above. Therefore, **do not plan on GitHub `@cursor` dispatch, Cloud Agents or Cursor Automations as a free workflow**. The owner's exact account entitlement still needs to be checked in Cursor. Sources: [Cursor pricing](https://cursor.com/pricing) and [Cursor models and pricing documentation](https://cursor.com/docs/models-and-pricing).
 - Cursor remains the local implementation environment. Unless a supported Cursor agent-dispatch integration is explicitly verified, the owner may still need to open Cursor and start/paste the prepared task. A GitHub issue or task file alone does not guarantee Cursor will notice or execute it.
 - Claude Free is an independent manual reviewer; ChatGPT cannot silently launch a Claude session or guarantee its availability.
 - Do not use paid APIs, paid background agents, extra accounts, or paid automation services. Rs 0 remains mandatory.
