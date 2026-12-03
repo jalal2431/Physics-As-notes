@@ -1339,3 +1339,24 @@ A static accessibility pass across the five CS HTML pages found that some button
 - No merge, production deployment/promotion, billing change, quota bypass or metered desktop/browser use occurred.
 
 **Next:** Continue the static and functional CS audit. Keep live-browser visual/accessibility and cloud-sync checks explicitly marked pending until an available, permitted preview can be tested.
+
+
+## 44. Definitions and formulas data integrity audit — 4 December 2026
+
+Performed a further structural audit of the CS dashboard's shared definitions and formulas data after the interactive-tool and accessibility changes.
+
+**Results**
+- Definitions: 159 entries, all with a term, definition and topic grouping; chapter-specific entries also have valid chapter codes. Distribution: Chapter 1 = 23, Chapter 2 = 52, Chapter 3 = 39, Chapter 4 = 45.
+- No duplicate definition terms were found.
+- Formulas: 23 entries, all with chapter code, formula name, expression, use and condition/limitation fields. Distribution: Chapter 1 = 8, Chapter 2 = 6, Chapter 3 = 2, Chapter 4 = 7.
+- No duplicate chapter/formula-name pairs were found.
+- This was a read-only structural audit; no definitions or formulas were changed.
+
+**Current branch state**
+- Latest source head remains `d247fa60b642beb0e132f7271f9b4c08cac5c25f`.
+- Branch comparison remains 110 commits ahead / 0 behind `main`; every changed path is under `cs/`.
+- Production `main` remains `8c084c09bd8a2d575c805c0f8bfde58489512356`.
+- Latest combined status reports the Vercel build-rate-limit/upgrade failure. No preview for the latest source SHA is verified.
+- No merge, production deployment/promotion, billing change, quota bypass or metered desktop/browser use occurred.
+
+**Next:** Continue only with verified CS improvements. Browser visual/responsive, keyboard-only, screen-reader and live cloud-sync checks remain pending until a permitted preview is available.
