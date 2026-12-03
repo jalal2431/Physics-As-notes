@@ -1886,3 +1886,28 @@ The owner confirmed the research → chapter-specific research → notes-writing
 4. Only then draft Chapter 1 and perform the notes-only answerability audit before moving to Chapter 2.
 
 **Resume phrase:** Resume StudyHub Paper 2 from Section 59; finish remaining 2024–2025 Section 9 evidence and identifier-table mark-scheme check before drafting Chapter 1.
+
+
+## 60. Direct decomposition and identifier-table evidence added — 4 December 2026
+
+**Paper 2 research branch:** `cs/paper2-notes`  
+**Research file:** `cs/paper2/RESEARCH.md` (Section 20 added).
+
+### New findings
+- June 2025 Paper 21 Question 1(c) directly assesses decomposition for 3 marks. The mark scheme expects breaking the stock-control problem into sub-problems, relating this to understanding/managing the task in more detail, and leading to modules/procedures/functions; an additional possible point is easier testing/debugging. Without stock-control context the mark scheme caps the answer at 2 marks.
+- June 2025 Paper 21 Question 1(a) provides an exact identifier-table assessment standard: one mark per row for a suitable meaningful variable name and correct data type. The examiner report explains that identifiers must communicate purpose and be neither generic nor needlessly long.
+- June 2024 Paper 22 Question 1(c) provides additional evidence that candidates may be asked what an identifier table records, including variable purpose/explanation or example values.
+- June 2025 Paper 21 Question 2 provides a second direct flowchart question type: diagnose/correct the order and threshold conditions of decision boxes. Together with June 2024 Paper 21 Question 2(a), this supports both flowchart completion and flowchart error-correction practice.
+- Updated the Section 9 evidence matrix; the earlier decomposition evidence gap is now resolved. Standalone stepwise-refinement evidence remains less direct, but it is an explicit syllabus outcome and will be taught and tested with original exercises.
+
+### Status
+- Section 9 targeted research is now substantially complete, pending one additional November-series evidence check and final syllabus/pseudocode-guide cross-audit.
+- No Chapter 1 notes have been drafted; no Paper 2 notes or interpreter code have been built.
+- Paper 1 remains frozen; no merge or production deployment.
+
+### Next
+1. Inspect a November 2024 or November 2025 Paper 2 variant for any direct Section 9 question, especially stepwise refinement/IPO.
+2. Complete the official Section 9 syllabus and pseudocode-guide cross-audit.
+3. Freeze the Chapter 1 research checklist, then draft Chapter 1 and run its notes-only answerability audit.
+
+**Resume phrase:** Resume StudyHub Paper 2 from Section 60; check a November variant for Section 9 evidence and finish the syllabus/pseudocode-guide cross-audit before writing Chapter 1.
