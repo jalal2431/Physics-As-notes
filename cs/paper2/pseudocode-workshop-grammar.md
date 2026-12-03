@@ -125,6 +125,8 @@ comment             ::= "//" { anyCharacterExceptNewline }
 
 newline             ::= lineBreak
 
+lineBreak           ::= "\\n" | "\\r\\n" | "\\r"
+
 lineSeparators      ::= newline { newline }
 ```
 
