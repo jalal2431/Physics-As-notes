@@ -1,0 +1,59 @@
+# Pseudocode Workshop — Grammar Conformance Matrix
+
+**Branch:** `cs/pseudocode-workshop`  
+**Authority:** Cambridge 9618 Pseudocode Guide for 2027–2029  
+**Purpose:** Prevent parser implementation from beginning while grammar productions or diagnostics are untested.
+
+This matrix is a test-planning artefact, not a claim that a parser exists. The 29 passing tests currently exercise the lexer only. The 31 end-to-end vectors are acceptance designs; none has been executed against a parser or interpreter.
+
+## Coverage status
+
+| Grammar family / production | Positive coverage planned | Negative coverage planned | Current evidence / gap |
+|---|---|---|---|
+| Program and top-level items | Empty source; declarations and statements; mixed declarations and routine definitions | Unexpected token at top level; duplicate declaration | Lexer only; parser cases still required |
+| Identifiers and reserved words | Mixed case; underscore; digits after first character; case-insensitive lookup | Leading digit; reserved keyword; accented identifier; duplicate differing only by case | Lexer covers valid identifier and case-insensitive keywords; parser/symbol-table tests missing |
+| Literals | INTEGER, REAL, CHAR, STRING (including empty), BOOLEAN, DATE; negative numeric values | Malformed REAL; empty/multi-character CHAR; unterminated quotes; invalid DATE | Lexer tests cover these except negative value composition at parser level |
+| Constant declaration | One literal of every supported literal family; negative numeric constant | Expression, identifier or another constant on right side | Not covered by current end-to-end vectors |
+| Scalar variable declarations | All six basic types | Unknown or unsupported type; malformed declaration | T031 and lexer token tests; parser negative tests missing |
+| Array type and declaration | 1D and 2D; non-one and zero lower bounds; scalar and record element types | Reversed bounds; non-integer bounds; third dimension; missing OF; invalid element type | T015–T017 cover common valid shapes; parser invalid cases missing |
+| Record type declaration | Multiple fields of mixed types; array of records | Duplicate field; empty/unterminated TYPE; unknown field type | T017 valid case; negative cases missing |
+| Procedure definitions | No parameters; one/multiple parameters; default BYVAL; consecutive BYREF/BYVAL mode | Duplicate routine; invalid parameter mode; malformed header; nested routine if excluded | T011, T012, T014 valid; parser diagnostics missing |
+| Function definitions and RETURN | No-parameter and parameter functions; expression return; early return | BYREF parameter; missing/incorrect return type; RETURN outside function; function without a value | T013 and T026 partial coverage |
+| Procedure/function calls | CALL with zero, one and multiple arguments; function in expression | CALL on function; procedure in expression; wrong arity/type/order | T011–T014 and T026 partial coverage |
+| Assignment and assignable values | Scalar; array element; 2D element; record field; array-of-record field; whole compatible record/array | Assign to constant; wrong type; bad index count/type; unknown field | T015–T017 partial coverage; whole-structure assignment tests missing |
+| INPUT | All six scalar types; array/record field target; correction after invalid input | Invalid numeric, CHAR, BOOLEAN and DATE text; non-assignable target; invalid record-field input | T030/T031 design; retry/atomicity and record INPUT need explicit parser/runtime tests |
+| OUTPUT | One and many values; nested expressions; STRING concatenation | Missing expression; invalid expression; unsupported value | T001, T003, T031 partial coverage |
+| IF / ELSE | With and without ELSE; nested IF; compound Boolean conditions | Missing THEN/ENDIF; non-Boolean condition; duplicate ELSE | T005 and T026 partial; nested and malformed cases missing |
+| CASE | Single/multiple values; ranges; inline first statement; multi-line branch; OTHERWISE | Duplicate/non-final OTHERWISE; incompatible selector/range; malformed label; missing ENDCASE | T006 partial; multi-statement branches and range checks need tests |
+| FOR / NEXT | Inclusive bounds; positive/negative STEP; nested loops; omitted STEP | Zero STEP; non-integer control/step; mismatched NEXT; wrong-direction zero iterations | T007–T009 and T026 partial; nested-loop tests missing |
+| REPEAT / UNTIL | Body executes at least once; nested loops | Missing UNTIL; non-Boolean condition | T010 partial; parser diagnostics missing |
+| WHILE / ENDWHILE | Zero or multiple iterations; nested loops | Missing ENDWHILE; non-Boolean condition | T010 partial; parser diagnostics missing |
+| File statements and EOF | READ/WRITE/APPEND; EOF in expressions; empty file; close | Wrong mode; closed handle; invalid READFILE destination; missing file argument | T020–T022 partial; EOF is not yet separately exercised as a built-in call in a full source vector |
+| Expressions and precedence | Parentheses; unary minus; all arithmetic, relational and Boolean operators; function calls | Chained relational operators; type-incompatible operands; missing operand; division by zero | T001–T005 partial; AND/OR/NOT precedence and malformed expression tests missing |
+| Built-ins | MID, RIGHT, LENGTH, LCASE, UCASE, INT, RAND, EOF | Wrong arity/type; RAND non-positive bound; EOF unknown/closed file | T003/T004 partial; RAND and EOF end-to-end cases missing |
+| Diagnostics and source locations | Lexer/parser/runtime diagnostics with line and column | Missing closing delimiters/block terminators; unexpected tokens | Lexer source-location tests pass; parser/runtime tests not implemented |
+| Runtime limits and isolation | Bounded loops, recursion, arrays, output and virtual files | Limit exceeded; attempts to use non-language runtime capabilities | T028/T029 acceptance designs only; no runtime exists |
+| Debugger and UI | Statement stepping, trace, breakpoints, input pause/resume, reset, keyboard and accessibility | Invalid step state; stale trace; inaccessible controls | T027 acceptance design only; no UI exists |
+
+## Parser implementation gate
+
+Do not start the parser until the following are completed:
+
+1. Every EBNF production has at least one positive parser test and one relevant negative parser test.
+2. CASE branch termination is tested with inline statements, multiple branch statements, nested blocks, ranges and OTHERWISE.
+3. DATE literal recognition is tested against arithmetic slash sequences, including exact `dd/mm/yyyy`-shaped input.
+4. Expression precedence is tested with AST-shape assertions, not merely output-only tests.
+5. Source spans are tested for multiline and nested constructs.
+6. Parser errors recover or stop safely without creating misleading cascaded diagnostics.
+7. All 31 end-to-end vectors are mapped to the relevant parser productions and semantic rules.
+
+## Recommended next test additions
+
+- A dedicated expression table covering each operator and precedence boundary, including `NOT A = B`, `A AND B OR C`, and parenthesised alternatives.
+- A CASE parser suite with multiple statements in each branch and nested IF/CASE.
+- A DATE-versus-division lexer/parser ambiguity suite.
+- Constant declarations for each literal type and rejected expression-valued constants.
+- RAND and EOF built-in signature/type tests.
+- Nested FOR/WHILE/REPEAT loops and matching NEXT identifiers.
+- Whole-array and whole-record assignment compatibility.
+- Typed INPUT retry tests that verify invalid input leaves the target unchanged.
