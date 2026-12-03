@@ -150,6 +150,15 @@ The EBNF is written in terms of source forms, while the parser consumes the lexe
 
 The lexer is responsible for classifying `TRUE` and `FALSE` as `BOOLEAN_LITERAL`, not `KEYWORD`; similarly, literal forms are emitted as their dedicated literal token types. Parser terminal matching must use token type plus value where appropriate. All tokens retain raw spelling and start/end source positions. Comments and ordinary whitespace do not produce tokens.
 
+### Numeric representation boundary
+
+The workshop implementation uses JavaScript binary64 numbers internally, so it must reject values that cannot be represented safely rather than silently rounding source literals:
+- INTEGER literal magnitude must not exceed `Number.MAX_SAFE_INTEGER` (9,007,199,254,740,991). The sign is a separate unary-minus token, so the same magnitude limit applies to negative literals.
+- REAL literals must convert to a finite number and must not underflow to zero when their source contains a non-zero digit.
+- These are implementation safety/determinism limits, not additional Cambridge syntax rules. They must be shown in diagnostics and in the workshop's numeric-limits help.
+- The interpreter must also check INTEGER results after arithmetic and input conversion; a mathematically integral result outside the safe range must produce a runtime diagnostic rather than silently lose precision. REAL arithmetic must reject non-finite results.
+
+
 ## 3. Program structure and declarations
 
 ```ebnf
