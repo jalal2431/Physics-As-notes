@@ -2,7 +2,7 @@ var PseudocodeLexer = (function () {
   "use strict";
 
   var KEYWORDS = new Set([
-    "DECLARE", "CONSTANT", "TYPE", "ENDTYPE", "ARRAY", "FILE",
+    "DECLARE", "CONSTANT", "TYPE", "ENDTYPE", "ARRAY",
     "INTEGER", "REAL", "CHAR", "STRING", "BOOLEAN", "DATE",
     "PROCEDURE", "ENDPROCEDURE", "FUNCTION", "RETURNS", "ENDFUNCTION",
     "BYVAL", "BYREF", "CALL", "RETURN",
