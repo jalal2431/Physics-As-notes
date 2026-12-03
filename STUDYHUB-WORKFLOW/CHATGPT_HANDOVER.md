@@ -1111,3 +1111,30 @@ After Section 34, reviewed the Oct/Nov 2025 Paper 1 variant 11 question-style su
 - Browser visual/responsive/keyboard/screen-reader acceptance remains outstanding.
 
 Next: continue examining other recent Paper 1 variants and test more integrated scenarios, then compare all four chapters against the syllabus objective map and ensure the practice banks collectively test explanation, calculation, interpretation, comparison, justification and diagram-construction skills.
+
+
+## 36. Topology failure analysis and assembly-trace correction — 4 December 2026
+
+Continued the CS Paper 1 answerability review and focused on applied network-design reasoning and instruction tracing. All source changes remain confined to `cs/` on `cs/notes-quality-upgrade`.
+
+**Chapter 2 — Communication**
+- Added a comparison table explaining the likely impact of a single device-link failure versus a shared or central component failure in bus, star, full-mesh and hybrid topologies.
+- The comparison highlights the important distinction between a star's individual cable failures and central-switch failure, a bus backbone break, alternative paths in a mesh, and inter-segment dependencies in a hybrid.
+- Added an original 5-mark applied question: a college has two buildings, each with a star LAN, connected as a hybrid network. Students must explain what continues working and what is interrupted if the inter-switch link fails, then justify the design.
+- Chapter 2 structured practice now contains 12 questions.
+
+**Chapter 4 — Processor Fundamentals**
+- Reviewed the existing assembly-tracing practice and found that one branch example did not explicitly show instruction addresses. The answer depended on the intended address numbering, which could confuse students.
+- Rewrote the question with explicit addresses 00–06 and changed the conditional branch target to address 05. The indicative trace now clearly shows that address 04 (LDM #0) is skipped, OUT at address 05 executes with ACC still equal to 12, and END follows at address 06.
+
+**Verification**
+- All five CS JavaScript files (hub app and four chapter scripts) passed parser compilation.
+- Communication structured bank: 12 questions; Hardware: 15; Processor Fundamentals: 12. The new Communication and corrected Processor questions each have complete prompts, indicative answers and marks metadata.
+- Communication HTML: 69 IDs, all unique; static JavaScript ID references all resolve.
+- Confirmed the topology failure comparison and hybrid-network scenario are present, and the assembly-trace question explicitly labels the branch target and instruction addresses.
+- Latest source commit: `2e0b1fe01606a03d10c5dba99fc72168cdef5035`.
+- Branch comparison: 93 commits ahead / 0 behind `main`; all changed paths are within `cs/`. Production `main` remains `8c084c09bd8a2d575c805c0f8bfde58489512356`.
+- Latest GitHub combined status still reports Vercel failure with the build-rate-limit/upgrade notice. No preview containing the latest source SHA is verified.
+- No merge, production deployment, promotion, billing change, rate-limit bypass or metered desktop/browser use occurred. Browser visual/responsive/keyboard/screen-reader acceptance remains pending.
+
+**Next:** Continue integrated question audits in Chapters 1, 3 and 4; inspect the interactive tools and persistence paths for state/answer correctness; compare coverage against the 2027–2029 syllabus and representative recent Paper 1 styles. Keep all changes on the CS task branch and record a checkpoint after the next substantial test milestone.
