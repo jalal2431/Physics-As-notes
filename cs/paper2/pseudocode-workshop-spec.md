@@ -107,7 +107,7 @@ The intended supported subset covers the pseudocode required across Paper 2 Sect
 - Reading and writing lines as strings, with correct EOF handling and file-mode behaviour.
 
 **Supplied functions and operators**
-- Implement the Cambridge pseudocode functions relevant to the AS Insert, including `MID`, `RIGHT`, `LENGTH`, `LCASE`, `UCASE`, `INT`, `RAND` and `EOF`.
+- Implement the Cambridge pseudocode functions relevant to the AS Insert, including `MID`, `RIGHT`, `LENGTH`, `LCASE`, `UCASE`, `INT`, `RAND` and `EOF`. Keep the catalogue extensible for additional routines supplied in an exam question (for example, `IS_NUM` appears in reviewed exam material); verify each exact signature/behaviour from the relevant Insert rather than guessing.
 - Implement the defined arithmetic, comparison and Boolean operators.
 - The Insert remains authoritative for any function signature supplied in an examination. The workshop should explain signatures and use, not encourage memorising functions that Cambridge supplies.
 
