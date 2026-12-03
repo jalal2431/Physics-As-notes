@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Section 12 — Software Development | StudyHub</title>
+<meta name="description" content="Cambridge 9618 Paper 2 Section 12 notes covering software development life cycles, structure charts, state-transition diagrams, testing, test data and maintenance.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../cs.css">
+<style>
+.paper2-nav{display:flex;gap:.45rem;overflow-x:auto;padding:.55rem 0;scrollbar-width:thin}
+.paper2-nav a{white-space:nowrap;text-decoration:none;color:var(--mut);padding:.42rem .72rem;border:1px solid var(--line);border-radius:999px;font-size:.82rem}
+.paper2-nav a:hover{color:var(--fg);background:var(--card2)}
+.draft-status{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line);background:var(--card2);padding:.35rem .7rem;border-radius:999px;font-size:.78rem;color:var(--mut)}
+#notes-content{max-width:920px;margin:1.2rem auto 4rem}
+#notes-content h2{font-size:clamp(1.4rem,3vw,1.85rem);margin:2.3rem 0 .8rem;padding-top:.4rem;border-top:1px solid var(--line)}
+#notes-content h3{font-size:1.12rem;margin:1.45rem 0 .5rem;color:var(--ac)}
+#notes-content h4{font-size:1rem;margin:1rem 0 .4rem;color:var(--fg)}
+#notes-content p{max-width:82ch;margin:.65rem 0}
+#notes-content ul,#notes-content ol{padding-left:1.55rem;margin:.65rem 0 1rem}
+#notes-content li{margin:.28rem 0}
+#notes-content blockquote{border-left:3px solid var(--ac);background:var(--card);padding:.7rem 1rem;margin:1rem 0;border-radius:0 12px 12px 0}
+#notes-content pre{white-space:pre;overflow:auto;background:#06100b;border:1px solid var(--line);border-radius:12px;padding:1rem;font:.86rem/1.55 'JetBrains Mono',monospace;margin:1rem 0}
+#notes-content code{font-family:'JetBrains Mono',monospace;font-size:.9em}
+#notes-content p code,#notes-content li code,#notes-content td code{background:var(--card2);padding:.1rem .28rem;border-radius:5px}
+#notes-content .table-wrap{overflow-x:auto;margin:1rem 0}
+#notes-content table{width:100%;border-collapse:collapse;font-size:.92rem}
+#notes-content th,#notes-content td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top}
+#notes-content th{background:var(--card2);color:var(--fg)}
+#notes-content details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.75rem 1rem;margin:1rem 0}
+#notes-content summary{cursor:pointer;color:var(--ac);font-weight:600}
+#notes-content details[open] summary{margin-bottom:.75rem}
+#notes-content hr{border:0;border-top:1px solid var(--line);margin:2rem 0}
+#notes-content .mermaid{background:#091810;text-align:center}
+#notes-content .check-item{list-style:none;margin-left:-1rem}
+#notes-content .check-symbol{display:inline-block;color:var(--ac);font:600 1rem JetBrains Mono,monospace;margin-right:.45rem}
+@media(max-width:640px){#notes-content{margin-inline:.15rem}#notes-content pre{font-size:.78rem;padding:.75rem}#notes-content table{font-size:.82rem}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to notes</a>
+<header class="top"><div class="wrap">
+<div class="bar"><a class="brand" href="index.html"><i></i>AS Computer Science · Paper 2</a><a class="btn g" href="index.html">← Paper 2 overview</a><a class="btn g" href="section-11.html">← Section 11</a><span class="tag">9618 · Section 12</span><span class="draft-status">First teaching draft · under audit</span></div>
+<nav class="paper2-nav" aria-label="Section 12 navigation">
+<a href="#1-program-development-life-cycle">Life cycle</a><a href="#2-development-life-cycle-models">Models</a><a href="#3-structure-charts">Structure charts</a><a href="#4-state-transition-diagrams">State diagrams</a><a href="#5-errors-and-debugging">Errors</a><a href="#6-testing-methods">Testing</a><a href="#7-test-strategy-and-test-plan">Strategy/plan</a><a href="#8-test-data">Test data</a><a href="#9-maintenance">Maintenance</a><a href="#12-original-exam-style-practice">Practice</a><a href="#14-syllabus-coverage-checklist">Checklist</a>
+</nav></div></header>
+<main class="wrap" id="main" tabindex="-1">
+<header class="hero"><div><div class="eyebrow">Cambridge International · 9618 · Paper 2</div><h1>Software Development</h1><p>Understand life cycle models, structure charts, state-transition diagrams, debugging, testing methods, test data and software maintenance.</p><p class="sub">Paper 2 · Section 12 · Syllabus 2027–2029</p><div class="row"><span class="tag">12.1 Life cycle</span><span class="tag">12.2 Program design</span><span class="tag">12.3 Testing and maintenance</span></div></div><div class="hero-art"><svg viewBox="0 0 420 220" role="img" aria-label="Software development cycle from analysis through design, coding, testing and maintenance"><g fill="#10251c" stroke="#4ade80" stroke-width="2"><rect x="15" y="24" width="105" height="42" rx="9"/><rect x="155" y="24" width="105" height="42" rx="9"/><rect x="295" y="24" width="105" height="42" rx="9"/><rect x="155" y="145" width="105" height="42" rx="9"/><rect x="15" y="145" width="105" height="42" rx="9"/></g><g stroke="#a3e635" stroke-width="2" fill="none"><path d="M120 45 H155 M260 45 H295 M347 66 V166 H260 M155 166 H120 M67 145 V66"/></g><g fill="#d1fae5" font-family="Inter,sans-serif" font-size="12" text-anchor="middle"><text x="67" y="50">ANALYSIS</text><text x="207" y="50">DESIGN</text><text x="347" y="50">CODING</text><text x="207" y="171">TESTING</text><text x="67" y="171">MAINTENANCE</text></g></svg></div></header>
+<div class="panel" style="padding:1rem"><b>Chapter status:</b> First teaching draft. Content is being checked against the current syllabus, saved mark-scheme evidence and representative question styles.</div>
+<article id="notes-content"><h3 id="paper-2-chapter-4-cambridge-international-as-a-level-computer-science-9618">Paper 2 Chapter 4 · Cambridge International AS &amp; A Level Computer Science 9618</h3>
+<p><strong>Exam target:</strong> May/June 2027   <strong>Syllabus:</strong> 2027–2029 (latest published update: Version 2, December 2025)   <strong>Status:</strong> First teaching draft — awaiting coverage and notes-only answerability audit   <strong>Research source:</strong> <code>cs/paper2/RESEARCH.md</code>, Sections 1–18, 25–26 and 32   <strong>Pseudocode authority:</strong> Cambridge 9618 Pseudocode Guide for Teachers for examinations in 2027–2029.</p>
+<blockquote><p>These are original teaching notes aligned with the current syllabus. Examples and practice questions are newly written and do not reproduce Cambridge examination questions or mark schemes.</p></blockquote>
+<hr>
+<h3 id="what-this-chapter-teaches">What this chapter teaches</h3>
+<p>Section 12 explains how software is planned, designed, tested, improved and maintained.</p>
+<p>By the end of this chapter, you should be able to:</p>
+<ol><li>Explain the purpose of a program development life cycle.</li><li>Describe the Waterfall, Iterative and Rapid Application Development (RAD) models.</li><li>Compare the benefits and drawbacks of each model.</li><li>Identify and explain the analysis, design, coding, testing and maintenance stages.</li><li>Use structure charts to decompose a problem into modules.</li><li>Interpret the relationships and parameters shown on a structure chart.</li><li>Derive procedure/function headers and suitable pseudocode from a structure chart.</li><li>Explain the purpose of state-transition diagrams.</li><li>Identify states, events and transitions in a state-transition diagram.</li><li>Identify and correct syntax, logic and run-time errors.</li><li>Explain and select suitable testing methods.</li><li>Explain the purpose and likely contents of a test strategy and test plan.</li><li>Choose normal, abnormal and extreme/boundary test data.</li><li>Explain corrective, adaptive and perfective maintenance.</li><li>Analyse an existing program and amend it to improve its functionality.</li></ol>
+<hr>
+<h2 id="1-program-development-life-cycle">1. Program development life cycle</h2>
+<h3 id="11-what-is-a-program-development-life-cycle">1.1 What is a program development life cycle?</h3>
+<p>A <strong>program development life cycle</strong> is an organised set of stages used to plan, create, test, release and maintain a software system.</p>
+<p>It provides a structured approach so that:</p>
+<ul><li>the problem is understood before development begins;</li><li>requirements are identified;</li><li>the solution is designed before it is implemented;</li><li>the system is tested against requirements;</li><li>faults can be corrected;</li><li>the system can continue to be improved after release.</li></ul>
+<p>A life cycle helps a development team manage time, people, resources, risks and quality.</p>
+<h3 id="12-the-five-main-stages">1.2 The five main stages</h3>
+<p>The current syllabus names five main stages:</p>
+<ol><li>Analysis</li><li>Design</li><li>Coding</li><li>Testing</li><li>Maintenance</li></ol>
+<pre class="mermaid">flowchart TD
+    A[Analysis] --&gt; B[Design]
+    B --&gt; C[Coding]
+    C --&gt; D[Testing]
+    D --&gt; E[Maintenance]
+    E -. changes or new requirements .-&gt; A</pre>
+<p>The diagram shows the general stages. A Waterfall model normally follows them in sequence; iterative and RAD approaches may revisit earlier stages during development.</p>
+<h3 id="13-analysis">1.3 Analysis</h3>
+<p>The <strong>analysis stage</strong> identifies the problem and determines what the system must do.</p>
+<p>Typical activities:</p>
+<ul><li>investigate the existing system or problem;</li><li>gather requirements from users and customers;</li><li>interview users and observe how the current system is used;</li><li>identify inputs, processing, outputs and data requirements;</li><li>identify constraints, risks and resources;</li><li>consider whether the proposed system is feasible;</li><li>produce a clear requirements specification.</li></ul>
+<h4 id="feasibility-study">Feasibility study</h4>
+<p>A feasibility study considers whether the proposed system is practical and worthwhile.</p>
+<p>It may consider:</p>
+<ul><li>technical feasibility: are the required hardware, software and skills available?</li><li>economic feasibility: are the costs justified by the expected benefits?</li><li>operational feasibility: will the system work within the organisation and be accepted by users?</li><li>time feasibility: can it be completed within the required timescale?</li></ul>
+<p>A feasibility study is associated with the early investigation/analysis work.</p>
+<h4 id="output-of-analysis">Output of analysis</h4>
+<p>A key output is a requirements specification describing what the system must do and any important constraints.</p>
+<p>The specification should be clear enough to guide design and later testing.</p>
+<h3 id="14-design">1.4 Design</h3>
+<p>The <strong>design stage</strong> plans how the system will meet the requirements.</p>
+<p>Typical activities:</p>
+<ul><li>divide the problem into modules;</li><li>design algorithms;</li><li>choose suitable data structures;</li><li>plan inputs, outputs and interfaces;</li><li>design the user interface;</li><li>produce flowcharts, pseudocode and structure charts;</li><li>design state-transition diagrams where the system changes between states;</li><li>plan how the system will be tested.</li></ul>
+<h4 id="output-of-design">Output of design</h4>
+<p>Design documents may include:</p>
+<ul><li>structure charts;</li><li>flowcharts;</li><li>pseudocode;</li><li>data structures and record layouts;</li><li>user-interface designs;</li><li>state-transition diagrams;</li><li>test designs or a test plan.</li></ul>
+<p>A structure chart is a design artefact, not a coding or testing activity.</p>
+<h3 id="15-coding">1.5 Coding</h3>
+<p>The <strong>coding stage</strong> implements the design using a programming language and development tools.</p>
+<p>Typical activities:</p>
+<ul><li>write source code;</li><li>translate the design into program statements;</li><li>use an IDE and its tools;</li><li>compile or interpret the program;</li><li>correct syntax errors;</li><li>develop individual modules.</li></ul>
+<p>Examples of coding-stage activities:</p>
+<ul><li>writing a procedure;</li><li>using an IDE&#39;s auto-complete feature;</li><li>implementing a loop;</li><li>correcting a missing bracket or keyword.</li></ul>
+<h3 id="16-testing">1.6 Testing</h3>
+<p>The <strong>testing stage</strong> checks whether the program works correctly and meets its requirements.</p>
+<p>Typical activities:</p>
+<ul><li>execute the program using selected test data;</li><li>compare actual results with expected results;</li><li>test normal, abnormal and extreme/boundary values;</li><li>test individual modules and combined modules;</li><li>identify and correct faults;</li><li>repeat tests after changes.</li></ul>
+<p>Testing should be planned rather than based on random inputs.</p>
+<h3 id="17-maintenance">1.7 Maintenance</h3>
+<p>The <strong>maintenance stage</strong> takes place after the system has been released and is in use.</p>
+<p>Typical activities:</p>
+<ul><li>correct faults discovered after release;</li><li>adapt the system to changed hardware, software or operating conditions;</li><li>improve performance or usability;</li><li>add or enhance functionality;</li><li>test and release updated versions.</li></ul>
+<p>Maintenance is an ongoing stage. A system may need changes for years after its initial release.</p>
+<h3 id="18-identifying-the-correct-stage">1.8 Identifying the correct stage</h3>
+<p>The activity in the question determines the stage.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Activity</th><th scope="col">Stage</th><th scope="col">Reason</th></tr></thead><tbody><tr><td>Interview users to find out what the new system must do</td><td>Analysis</td><td>Requirements are being gathered</td></tr><tr><td>Conduct a feasibility study</td><td>Analysis</td><td>The proposed system is being evaluated</td></tr><tr><td>Produce a structure chart</td><td>Design</td><td>The module structure is being planned</td></tr><tr><td>Design a state-transition diagram</td><td>Design</td><td>System behaviour is being modelled</td></tr><tr><td>Write source code</td><td>Coding</td><td>The design is being implemented</td></tr><tr><td>Use IDE auto-complete while writing a procedure</td><td>Coding</td><td>A development tool is being used during implementation</td></tr><tr><td>Execute test data and compare results</td><td>Testing</td><td>The program is being checked</td></tr><tr><td>Adapt software for a new operating system</td><td>Maintenance</td><td>The environment has changed</td></tr><tr><td>Add a new report after release</td><td>Maintenance</td><td>Existing functionality is being enhanced</td></tr></tbody></table></div>
+<h4 id="common-stage-classification-traps">Common stage-classification traps</h4>
+<ul><li>A structure chart is produced during Design, not Coding.</li><li>Gathering customer requirements is Analysis, not Testing.</li><li>IDE auto-complete is a Coding activity.</li><li>Adapting software to work on new hardware or a new operating system is Maintenance.</li><li>Customer testing after alpha and beta testing is Acceptance testing, not another development stage.</li></ul>
+<hr>
+<h2 id="2-development-life-cycle-models">2. Development life cycle models</h2>
+<p>Different projects have different requirements. A life cycle model determines how the development stages are organised and revisited.</p>
+<p>The current syllabus requires:</p>
+<ul><li>Waterfall;</li><li>Iterative;</li><li>Rapid Application Development (RAD).</li></ul>
+<h3 id="21-waterfall-model">2.1 Waterfall model</h3>
+<p>The <strong>Waterfall model</strong> follows a sequence of stages. Each stage is completed before the next stage begins.</p>
+<pre class="mermaid">flowchart TD
+    A[Requirements and analysis] --&gt; B[Design]
+    B --&gt; C[Coding]
+    C --&gt; D[Testing]
+    D --&gt; E[Release and maintenance]</pre>
+<h4 id="main-characteristics">Main characteristics</h4>
+<ul><li>stages are carried out in a defined order;</li><li>outputs from one stage are used by the next;</li><li>documentation is produced at each stage;</li><li>returning to an earlier stage may require formal changes and rework;</li><li>the complete system may not be available until late in the process.</li></ul>
+<h4 id="benefits">Benefits</h4>
+<ul><li>clear stages and deliverables make progress easier to monitor;</li><li>documentation helps communicate requirements and design;</li><li>suitable when requirements are stable and well understood;</li><li>easier to plan costs, resources and deadlines at the beginning;</li><li>each stage has defined outputs that can be reviewed.</li></ul>
+<h4 id="drawbacks">Drawbacks</h4>
+<ul><li>difficult and expensive to make changes after a stage is completed;</li><li>users may not see a working system until late in development;</li><li>misunderstandings in the requirements may only become obvious during testing;</li><li>testing occurs relatively late, so major problems may require substantial rework.</li></ul>
+<h4 id="when-is-waterfall-suitable">When is Waterfall suitable?</h4>
+<p>It may be suitable when:</p>
+<ul><li>requirements are clear and unlikely to change;</li><li>the project is well understood;</li><li>formal documentation and stage approval are important;</li><li>the team can plan the work in advance.</li></ul>
+<p>Do not simply write “Waterfall is good for simple projects”. Explain the relevant requirement stability, documentation or planning need.</p>
+<h3 id="22-iterative-model">2.2 Iterative model</h3>
+<p>The <strong>Iterative model</strong> develops the system through repeated cycles. Each cycle produces a version that can be reviewed, tested and improved.</p>
+<pre class="mermaid">flowchart TD
+    A[Plan and analyse] --&gt; B[Design]
+    B --&gt; C[Develop]
+    C --&gt; D[Test and review]
+    D --&gt; E{More improvement needed?}
+    E -- Yes --&gt; A
+    E -- No --&gt; F[Final release]</pre>
+<h4 id="main-characteristics">Main characteristics</h4>
+<ul><li>development occurs in repeated cycles;</li><li>an early version is produced and evaluated;</li><li>feedback is used to improve later versions;</li><li>requirements and design can be refined;</li><li>testing and evaluation happen throughout development.</li></ul>
+<h4 id="benefits">Benefits</h4>
+<ul><li>users can provide feedback before the whole system is complete;</li><li>problems can be identified earlier;</li><li>changing requirements can be accommodated more easily than in a strict Waterfall approach;</li><li>a working version may be available earlier;</li><li>the system can be improved gradually.</li></ul>
+<h4 id="drawbacks">Drawbacks</h4>
+<ul><li>repeated cycles may increase development time or cost;</li><li>repeated changes can make the project harder to manage;</li><li>requirements may continue expanding, causing scope creep;</li><li>documentation or overall design may become inconsistent if changes are not controlled;</li><li>the final completion date may be harder to predict.</li></ul>
+<h4 id="when-is-iterative-suitable">When is Iterative suitable?</h4>
+<p>It may be suitable when:</p>
+<ul><li>requirements are likely to change;</li><li>user feedback is important;</li><li>the system can be developed in useful parts;</li><li>the team wants to evaluate and refine working versions.</li></ul>
+<h3 id="23-rapid-application-development-rad">2.3 Rapid Application Development (RAD)</h3>
+<p><strong>Rapid Application Development (RAD)</strong> focuses on producing working versions quickly, using prototypes, frequent user involvement, time-limited development cycles and reusable components.</p>
+<p>RAD is related to iterative development, but it places particular emphasis on rapid prototyping and speed.</p>
+<h4 id="main-characteristics">Main characteristics</h4>
+<ul><li>prototypes are produced quickly;</li><li>users are closely involved and provide frequent feedback;</li><li>development is organised into short, time-limited cycles;</li><li>reusable components and development tools may speed up implementation;</li><li>the design can be refined as users evaluate prototypes.</li></ul>
+<h4 id="benefits">Benefits</h4>
+<ul><li>working prototypes can be produced quickly;</li><li>users can see and evaluate the system early;</li><li>feedback can reveal misunderstandings before full implementation;</li><li>reusable components may reduce development time;</li><li>changes can be incorporated during development.</li></ul>
+<h4 id="drawbacks">Drawbacks</h4>
+<ul><li>requires regular access to users who can provide feedback;</li><li>depends on skilled developers and suitable tools;</li><li>repeated prototype changes may create integration or documentation problems;</li><li>may be unsuitable where requirements are highly complex, safety-critical or difficult to prototype;</li><li>speed may be prioritised at the expense of careful long-term design if the process is poorly managed.</li></ul>
+<h4 id="when-is-rad-suitable">When is RAD suitable?</h4>
+<p>It may be suitable when:</p>
+<ul><li>a working prototype is valuable;</li><li>users can participate frequently;</li><li>the project needs a quick result;</li><li>parts of the system can be built using reusable components;</li><li>requirements can be refined through feedback.</li></ul>
+<h3 id="24-compare-the-three-models">2.4 Compare the three models</h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">Feature</th><th scope="col">Waterfall</th><th scope="col">Iterative</th><th scope="col">RAD</th></tr></thead><tbody><tr><td>Development pattern</td><td>Sequential stages</td><td>Repeated cycles</td><td>Rapid, time-limited prototype cycles</td></tr><tr><td>User feedback</td><td>Often concentrated early and at review points</td><td>Used to refine each version</td><td>Frequent and central to prototyping</td></tr><tr><td>Changing requirements</td><td>Difficult after a stage is complete</td><td>More flexible</td><td>Designed to accommodate feedback and change quickly</td></tr><tr><td>Working versions</td><td>Often later</td><td>Produced and improved over cycles</td><td>Prototypes produced quickly</td></tr><tr><td>Main strength</td><td>Structure, planning and documentation</td><td>Gradual refinement and adaptability</td><td>Speed and early user evaluation</td></tr><tr><td>Main weakness</td><td>Late changes can be expensive</td><td>Repeated cycles can increase time and complexity</td><td>Requires user availability and skilled rapid development</td></tr></tbody></table></div>
+<h3 id="25-choosing-a-life-cycle-model">2.5 Choosing a life cycle model</h3>
+<p>A suitable model depends on the project.</p>
+<p>Consider:</p>
+<ul><li>how stable the requirements are;</li><li>how complex the system is;</li><li>how much user involvement is available;</li><li>how quickly a working version is needed;</li><li>the team&#39;s skills and size;</li><li>the budget and timescale;</li><li>how much documentation and formal approval are required;</li><li>how risky or critical the system is.</li></ul>
+<h4 id="how-to-justify-a-model-in-an-exam">How to justify a model in an exam</h4>
+<p>Use this structure:</p>
+<ol><li>Identify a fact from the scenario.</li><li>Link it to a characteristic of the model.</li><li>Explain why that characteristic helps or creates a problem.</li></ol>
+<p>Example:</p>
+<blockquote><p>An iterative model is suitable because the customer expects requirements to change after seeing early versions. The system can be developed in cycles, and feedback from each version can be used to improve the next one.</p></blockquote>
+<p>A weak answer would be:</p>
+<blockquote><p>Iterative is good because it is flexible.</p></blockquote>
+<p>The stronger answer connects flexibility to the actual scenario.</p>
+<hr>
+<h2 id="3-structure-charts">3. Structure charts</h2>
+<h3 id="31-what-is-a-structure-chart">3.1 What is a structure chart?</h3>
+<p>A <strong>structure chart</strong> is a diagram that shows how a problem is divided into modules and how those modules relate to one another.</p>
+<p>It shows:</p>
+<ul><li>the overall module hierarchy;</li><li>which modules call or depend on other modules;</li><li>how a large task is decomposed into smaller tasks;</li><li>parameters or data passed between modules;</li><li>repetition where a module is called repeatedly, if shown by the chart&#39;s notation.</li></ul>
+<p>A structure chart is a design tool. It is not a flowchart.</p>
+<h3 id="32-structure-chart-versus-flowchart">3.2 Structure chart versus flowchart</h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">Structure chart</th><th scope="col">Flowchart</th></tr></thead><tbody><tr><td>Shows module hierarchy and relationships</td><td>Shows the sequence and control flow of an algorithm</td></tr><tr><td>Decomposes a system into sub-tasks</td><td>Shows steps, decisions, loops and inputs/outputs</td></tr><tr><td>Shows module interfaces and parameters</td><td>Shows how the algorithm executes</td></tr><tr><td>A box represents a module</td><td>A symbol represents an algorithm action or decision</td></tr></tbody></table></div>
+<p>Do not draw a flowchart when the question asks for a structure chart.</p>
+<h3 id="33-reading-a-simple-structure-chart">3.3 Reading a simple structure chart</h3>
+<p>A simple hierarchy may look like this:</p>
+<pre><code class="language-text">                 Main
+              /        \
+        GetInput       Process
+                         |
+                      ProduceReport</code></pre>
+<ul><li>Main is the top-level module.</li><li>GetInput and Process are modules called by Main.</li><li>ProduceReport is a submodule called by Process.</li><li>The chart communicates the organisation of the program, not the detailed statements inside each module.</li></ul>
+<h3 id="34-decomposing-a-problem-into-modules">3.4 Decomposing a problem into modules</h3>
+<p>Suppose a library program must:</p>
+<ul><li>read loan details;</li><li>check whether a book is available;</li><li>update the loan record;</li><li>produce a report.</li></ul>
+<p>A possible structure is:</p>
+<pre class="mermaid">flowchart TD
+    A[LibrarySystem] --&gt; B[ReadLoanDetails]
+    A --&gt; C[CheckAvailability]
+    A --&gt; D[UpdateLoan]
+    A --&gt; E[ProduceReport]</pre>
+<p>This diagram is a simplified module hierarchy. In an examination structure chart, use the required chart notation and show the module relationships and parameters.</p>
+<h4 id="good-module-decomposition">Good module decomposition</h4>
+<p>Each module should have a clear responsibility.</p>
+<p>Examples:</p>
+<ul><li>ReadLoanDetails obtains the required input.</li><li>CheckAvailability determines whether the book can be loaned.</li><li>UpdateLoan changes the stored data.</li><li>ProduceReport creates the required output.</li></ul>
+<p>Avoid modules with vague names such as DoEverything.</p>
+<h3 id="35-parameters-shown-on-a-structure-chart">3.5 Parameters shown on a structure chart</h3>
+<p>A parameter is data passed to a module so that it can perform its task.</p>
+<p>A structure chart may show:</p>
+<ul><li>the module name;</li><li>the names of parameters passed to it;</li><li>the direction in which data is passed;</li><li>whether a module returns a value or updates data, where indicated by the chart&#39;s notation.</li></ul>
+<p>When reading a chart:</p>
+<ol><li>Identify the calling module.</li><li>Identify the called module.</li><li>Read the parameter labels exactly.</li><li>Follow the arrow or notation to determine the direction of the data.</li><li>Use the parameter names and data types when writing the module header.</li></ol>
+<p>Do not invent parameters that are not required by the module&#39;s task or shown by the question.</p>
+<h3 id="36-curved-arrow-repetition">3.6 Curved arrow — repetition</h3>
+<p>In the structure-chart notation used in recent Paper 2 questions, a curved arrow indicates repetition.</p>
+<p>It means the calling module repeatedly invokes the named modules in the order shown.</p>
+<p>For example, if a module must repeatedly:</p>
+<ol><li>read an item;</li><li>validate it;</li><li>store it;</li></ol>
+<p>the chart may show the relevant repeated module calls using the curved-arrow notation.</p>
+<p><strong>Exam technique:</strong> if asked what the curved arrow means, state that the calling module repeatedly calls the indicated module(s) in the shown order. Do not describe it as a data-flow arrow or as a decision branch.</p>
+<h3 id="37-deriving-procedure-and-function-headers-from-a-structure-chart">3.7 Deriving procedure and function headers from a structure chart</h3>
+<p>A module may correspond to a procedure or function.</p>
+<p>Example module requirements:</p>
+<ul><li>module name: CalculateTotal;</li><li>input parameters: Quantity (INTEGER), UnitPrice (REAL);</li><li>returned value: REAL.</li></ul>
+<p>A suitable function header is:</p>
+<pre><code class="language-text">FUNCTION CalculateTotal(Quantity : INTEGER, UnitPrice : REAL) RETURNS REAL</code></pre>
+<p>If the module performs an action and does not return a value, a procedure header is suitable:</p>
+<pre><code class="language-text">PROCEDURE DisplayTotal(Total : REAL)</code></pre>
+<p>If a parameter must be changed by the module, use BYREF where required by the design.</p>
+<p>The header should match:</p>
+<ul><li>module name;</li><li>parameter names;</li><li>parameter data types;</li><li>parameter passing method where specified;</li><li>return type for a function.</li></ul>
+<h3 id="38-deriving-pseudocode-from-a-structure-chart">3.8 Deriving pseudocode from a structure chart</h3>
+<p>A useful method:</p>
+<ol><li>Start with the top-level module.</li><li>Identify the modules it calls.</li><li>Define each module using the correct procedure or function header.</li><li>Use the structure-chart parameters as the module parameters.</li><li>Write the main algorithm so that it calls the modules in the shown order.</li><li>If the chart shows repetition, represent the repeated calls using an appropriate loop.</li><li>Use a function call in an expression if a module returns a value.</li></ol>
+<p>The structure chart does not normally provide every algorithm statement. You may need to design the internal logic from the scenario.</p>
+<hr>
+<h2 id="4-state-transition-diagrams">4. State-transition diagrams</h2>
+<h3 id="41-what-is-a-state-transition-diagram">4.1 What is a state-transition diagram?</h3>
+<p>A <strong>state-transition diagram</strong> documents how a system changes from one state to another when an event occurs.</p>
+<p>It shows:</p>
+<ul><li>the possible states of a system;</li><li>the events that cause transitions;</li><li>the direction of each transition.</li></ul>
+<p>A state-transition diagram is useful when a system behaves differently depending on its current state.</p>
+<h3 id="42-state-versus-event">4.2 State versus event</h3>
+<p>This distinction is important.</p>
+<ul><li>A <strong>state</strong> describes the current condition or mode of the system.</li><li>An <strong>event</strong> is something that happens and may cause the system to change state.</li><li>A <strong>transition</strong> is the change from one state to another.</li></ul>
+<p>Example: a library loan item.</p>
+<p>Possible states:</p>
+<ul><li>Available</li><li>OnLoan</li><li>Overdue</li></ul>
+<p>Possible events:</p>
+<ul><li>Book borrowed</li><li>Due date reached</li><li>Book returned</li></ul>
+<p>&quot;OnLoan&quot; is a state. &quot;Book returned&quot; is an event.</p>
+<p>Do not label an event as a state.</p>
+<h3 id="43-example-state-transition-diagram">4.3 Example state-transition diagram</h3>
+<pre class="mermaid">stateDiagram-v2
+    [*] --&gt; Available
+    Available --&gt; OnLoan: Book borrowed
+    OnLoan --&gt; Available: Book returned on time
+    OnLoan --&gt; Overdue: Due date reached
+    Overdue --&gt; Available: Book returned</pre>
+<p>The arrows show the direction of the transition. The label on each arrow identifies the event that causes the change.</p>
+<h3 id="44-reading-a-state-transition-diagram">4.4 Reading a state-transition diagram</h3>
+<p>To interpret a diagram:</p>
+<ol><li>Identify all states.</li><li>Identify each event written on a transition arrow.</li><li>Follow the arrow direction.</li><li>State the new state after the event.</li><li>Check that every required transition is represented.</li></ol>
+<p>A question may ask you to identify states and events from a scenario, complete a diagram or explain what happens after a particular event.</p>
+<h3 id="45-constructing-a-state-transition-diagram">4.5 Constructing a state-transition diagram</h3>
+<p>A systematic approach:</p>
+<ol><li>Read the scenario and identify the different conditions the system can be in.</li><li>Name each state using a noun or condition, not an action.</li><li>Identify the events that cause a change.</li><li>Draw an arrow from the current state to the new state.</li><li>Label the arrow with the event.</li><li>Check that the diagram includes all required transitions and does not contain unrelated states or events.</li></ol>
+<h4 id="common-state-transition-mistakes">Common state-transition mistakes</h4>
+<ul><li>Naming an action as a state.</li><li>Naming a state as an event.</li><li>Reversing the direction of an arrow.</li><li>Omitting a required transition.</li><li>Adding states that are not relevant to the scenario.</li><li>Repeating an event as if it were a separate state.</li><li>Drawing a flowchart instead of a state-transition diagram.</li></ul>
+<hr>
+<h2 id="5-errors-and-debugging">5. Errors and debugging</h2>
+<h3 id="51-what-is-an-error">5.1 What is an error?</h3>
+<p>An error is a fault in a program that may cause it to fail, behave incorrectly or produce an unintended result.</p>
+<p>The syllabus requires three main error types:</p>
+<ul><li>syntax errors;</li><li>logic errors;</li><li>run-time errors.</li></ul>
+<h3 id="52-syntax-errors">5.2 Syntax errors</h3>
+<p>A <strong>syntax error</strong> occurs when a statement does not follow the rules of the programming language or pseudocode notation.</p>
+<p>Examples:</p>
+<ul><li>misspelling a keyword;</li><li>missing ENDIF;</li><li>using an incorrect function name;</li><li>missing brackets or quotation marks;</li><li>using an invalid declaration.</li></ul>
+<p>A syntax error may be detected by a compiler, interpreter or syntax checker before the program can execute correctly.</p>
+<h3 id="53-logic-errors">5.3 Logic errors</h3>
+<p>A <strong>logic error</strong> occurs when the program runs but does not produce the intended result.</p>
+<p>Examples:</p>
+<ul><li>using <code>&gt;</code> instead of <code>&gt;=</code> for a boundary condition;</li><li>calculating an average using the wrong divisor;</li><li>using the wrong Boolean operator;</li><li>updating a counter in the wrong branch;</li><li>stopping a loop too early or too late.</li></ul>
+<p>Logic errors can be difficult to find because the program may run without reporting an error.</p>
+<h3 id="54-run-time-errors">5.4 Run-time errors</h3>
+<p>A <strong>run-time error</strong> occurs while the program is executing.</p>
+<p>Examples:</p>
+<ul><li>attempting to divide by zero;</li><li>accessing an array index outside its bounds;</li><li>attempting to read a file that is not available;</li><li>using an invalid operation on a value;</li><li>attempting an operation that the system cannot complete.</li></ul>
+<p>A run-time error may cause the program to stop or fail during execution.</p>
+<h3 id="55-compare-the-three-error-types">5.5 Compare the three error types</h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">Error type</th><th scope="col">What happens?</th><th scope="col">Example</th></tr></thead><tbody><tr><td>Syntax</td><td>Statement breaks language rules</td><td>Missing ENDIF</td></tr><tr><td>Logic</td><td>Program runs but gives the wrong result</td><td>Incorrect comparison operator</td></tr><tr><td>Run-time</td><td>Error occurs while executing</td><td>Array index outside its bounds</td></tr></tbody></table></div>
+<h3 id="56-a-systematic-debugging-process">5.6 A systematic debugging process</h3>
+<p>Debugging is the process of locating, identifying and correcting faults.</p>
+<p>A systematic approach:</p>
+<ol><li>Reproduce the problem using the same input or situation.</li><li>Identify the part of the program where the unexpected result occurs.</li><li>Trace the relevant variables and conditions.</li><li>Decide whether the fault is syntax, logic or run-time.</li><li>Correct the underlying cause.</li><li>Run the original test again.</li><li>Run additional tests to check that the correction has not caused another problem.</li></ol>
+<p>Do not change random statements without first identifying the cause.</p>
+<h3 id="57-dry-run-and-walkthrough">5.7 Dry run and walkthrough</h3>
+<p>Both methods involve examining an algorithm carefully, but their emphasis differs.</p>
+<h4 id="dry-run">Dry run</h4>
+<p>A <strong>dry run</strong> manually executes the algorithm using selected test data.</p>
+<ul><li>follow each statement in order;</li><li>update variable values;</li><li>record changes in a trace table;</li><li>check the final output against the expected result.</li></ul>
+<p>A dry run is useful for tracing loops, conditions, counters, totals and array operations.</p>
+<h4 id="walkthrough">Walkthrough</h4>
+<p>A <strong>walkthrough</strong> is a systematic manual review of an algorithm or program, often carried out by the developer and other reviewers.</p>
+<ul><li>follow the logic step by step;</li><li>ask what each statement is intended to do;</li><li>identify possible faults or missing cases;</li><li>discuss whether the algorithm meets the requirements.</li></ul>
+<p>A dry run focuses on manually tracing execution with data. A walkthrough focuses on reviewing the logic and design step by step.</p>
+<hr>
+<h2 id="6-testing-methods">6. Testing methods</h2>
+<h3 id="61-why-is-testing-needed">6.1 Why is testing needed?</h3>
+<p>Testing is used to expose faults and check whether a system meets its requirements.</p>
+<p>Testing can:</p>
+<ul><li>identify incorrect outputs;</li><li>expose missing or incorrect logic;</li><li>check how modules interact;</li><li>check whether the system works with valid and invalid data;</li><li>provide evidence that requirements have been met.</li></ul>
+<p>Testing cannot prove that a program has no faults, but systematic testing can reduce the risk of faults remaining.</p>
+<h3 id="62-white-box-testing">6.2 White-box testing</h3>
+<p><strong>White-box testing</strong> examines the internal structure or logic of the program.</p>
+<p>The tester has knowledge of the code or design.</p>
+<p>It may check:</p>
+<ul><li>individual statements;</li><li>branches and conditions;</li><li>loop behaviour;</li><li>different paths through the program;</li><li>whether important parts of the code have been executed.</li></ul>
+<p>Example: testing both the TRUE and FALSE branches of an IF statement.</p>
+<h3 id="63-black-box-testing">6.3 Black-box testing</h3>
+<p><strong>Black-box testing</strong> checks the program using its inputs and outputs without examining the internal code.</p>
+<p>The tester uses the requirements or specification to decide:</p>
+<ul><li>what input to supply;</li><li>what output is expected;</li><li>whether the actual output is correct.</li></ul>
+<p>Example: entering a valid membership number and checking that the program returns the correct membership status.</p>
+<h3 id="64-white-box-versus-black-box-testing">6.4 White-box versus black-box testing</h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">White-box</th><th scope="col">Black-box</th></tr></thead><tbody><tr><td>Tests internal logic and structure</td><td>Tests behaviour against requirements</td></tr><tr><td>Tester knows the code/design</td><td>Tester does not need to know the internal code</td></tr><tr><td>May check branches, loops and paths</td><td>Checks inputs and expected outputs</td></tr><tr><td>Example: execute both branches of an IF</td><td>Example: test valid and invalid user inputs</td></tr></tbody></table></div>
+<h3 id="65-integration-testing">6.5 Integration testing</h3>
+<p><strong>Integration testing</strong> tests whether two or more modules work correctly when combined.</p>
+<p>It checks:</p>
+<ul><li>whether modules communicate correctly;</li><li>whether data is passed correctly;</li><li>whether the output from one module is suitable for the next;</li><li>whether the combined system behaves as expected.</li></ul>
+<p>A module may work correctly on its own but fail when combined with another module because of an incorrect interface or parameter.</p>
+<h3 id="66-stub">6.6 Stub</h3>
+<p>A <strong>stub</strong> is a simple dummy module used temporarily in place of a module that is unfinished, unavailable or not working.</p>
+<p>A stub may:</p>
+<ul><li>return a fixed expected value;</li><li>output a message showing that it has been called;</li><li>provide a predictable response so that the rest of the system can be tested.</li></ul>
+<p>Example:</p>
+<p>A program has modules A, B and C. Module B is not ready. A stub for B can return a suitable test value so that A and C can be tested with the expected interaction.</p>
+<p>A stub is not the finished implementation. It is a temporary replacement used to allow testing to continue.</p>
+<h3 id="67-alpha-testing">6.7 Alpha testing</h3>
+<p><strong>Alpha testing</strong> is testing carried out internally, usually at the developer&#39;s site, before the software is released more widely.</p>
+<p>It may be carried out by:</p>
+<ul><li>developers;</li><li>internal testers;</li><li>selected users working with the development team.</li></ul>
+<p>Its purpose is to identify faults before the software is provided to external beta testers or customers.</p>
+<h3 id="68-beta-testing">6.8 Beta testing</h3>
+<p><strong>Beta testing</strong> is testing by selected external users in a real or realistic environment before final release.</p>
+<p>It helps identify:</p>
+<ul><li>faults that were not found during internal testing;</li><li>usability problems;</li><li>issues caused by different users or environments;</li><li>unexpected ways the system is used.</li></ul>
+<p>Feedback from beta testers can be used to make final changes.</p>
+<h3 id="69-acceptance-testing">6.9 Acceptance testing</h3>
+<p><strong>Acceptance testing</strong> is testing carried out by the customer or intended user to decide whether the system meets the agreed requirements and is acceptable.</p>
+<p>It is used to determine whether the system is ready to be accepted.</p>
+<h4 id="alpha-beta-and-acceptance-testing">Alpha, beta and acceptance testing</h4>
+<div class="table-wrap"><table><thead><tr><th scope="col">Method</th><th scope="col">Who?</th><th scope="col">Where / when?</th><th scope="col">Main purpose</th></tr></thead><tbody><tr><td>Alpha</td><td>Developer/internal testers or selected internal users</td><td>In-house, before external release</td><td>Find faults internally</td></tr><tr><td>Beta</td><td>Selected external users</td><td>Real or realistic user environment, before final release</td><td>Gather real-user feedback and expose remaining faults</td></tr><tr><td>Acceptance</td><td>Customer or intended user</td><td>After the system is sufficiently complete for acceptance</td><td>Decide whether requirements are met and the system can be accepted</td></tr></tbody></table></div>
+<p>Do not confuse acceptance testing with beta testing. Beta testing gathers external user feedback; acceptance testing is the customer&#39;s decision about whether the system meets its requirements.</p>
+<hr>
+<h2 id="7-test-strategy-and-test-plan">7. Test strategy and test plan</h2>
+<h3 id="71-test-strategy">7.1 Test strategy</h3>
+<p>A <strong>test strategy</strong> describes the overall approach to testing a system.</p>
+<p>It is high-level and explains how testing will be organised.</p>
+<p>A strategy may include:</p>
+<ul><li>scope and objectives of testing;</li><li>which testing methods or levels will be used;</li><li>which modules or features will be tested;</li><li>responsibilities and roles;</li><li>resources and test environment;</li><li>schedule or order of testing;</li><li>risks and priorities;</li><li>criteria for starting or completing a testing stage.</li></ul>
+<p>The exact contents depend on the project.</p>
+<h3 id="72-test-plan">7.2 Test plan</h3>
+<p>A <strong>test plan</strong> describes the specific tests that will be carried out.</p>
+<p>It may include:</p>
+<ul><li>test case or test identifier;</li><li>requirement or feature being tested;</li><li>test data/input;</li><li>expected result;</li><li>actual result;</li><li>pass/fail outcome;</li><li>tester or date;</li><li>notes about faults found and retesting.</li></ul>
+<p>A test plan makes the tests repeatable and allows actual results to be compared with expected results.</p>
+<h3 id="73-strategy-versus-plan">7.3 Strategy versus plan</h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">Test strategy</th><th scope="col">Test plan</th></tr></thead><tbody><tr><td>Overall approach</td><td>Specific test cases</td></tr><tr><td>High-level</td><td>Detailed</td></tr><tr><td>Explains what areas and methods will be tested and how testing is organised</td><td>Records test data, expected results, actual results and pass/fail outcomes</td></tr><tr><td>May identify roles, resources, environment and priorities</td><td>May identify test IDs, inputs, outputs, tester and date</td></tr></tbody></table></div>
+<h4 id="example">Example</h4>
+<p>A strategy might state:</p>
+<blockquote><p>The system will use black-box testing for user requirements, white-box testing for important branches, and integration testing for the payment and order modules.</p></blockquote>
+<p>A test plan might contain:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Test ID</th><th scope="col">Input</th><th scope="col">Expected result</th><th scope="col">Actual result</th><th scope="col">Pass/fail</th></tr></thead><tbody><tr><td>T01</td><td>Valid order quantity 3</td><td>Order accepted</td><td>Order accepted</td><td>Pass</td></tr><tr><td>T02</td><td>Quantity 0</td><td>Error message</td><td>Error message</td><td>Pass</td></tr><tr><td>T03</td><td>Quantity 101 when maximum is 100</td><td>Error message</td><td>Order accepted</td><td>Fail</td></tr></tbody></table></div>
+<p>The strategy describes the overall approach. The plan records the actual tests and their results.</p>
+<hr>
+<h2 id="8-test-data">8. Test data</h2>
+<h3 id="81-why-is-test-data-important">8.1 Why is test data important?</h3>
+<p>Test data is the input supplied to a program during testing.</p>
+<p>Good test data should check whether the program:</p>
+<ul><li>accepts valid input;</li><li>rejects invalid input;</li><li>handles boundary values correctly;</li><li>produces the expected output.</li></ul>
+<p>A test should be chosen for a reason. Random values may fail to test the important conditions.</p>
+<p>The current syllabus names:</p>
+<ul><li>normal data;</li><li>abnormal data;</li><li>extreme/boundary data.</li></ul>
+<h3 id="82-normal-test-data">8.2 Normal test data</h3>
+<p><strong>Normal data</strong> is valid input that the program is expected to accept.</p>
+<p>Example: a program accepts an age from 1 to 120.</p>
+<p>Normal test data could be:</p>
+<ul><li>25;</li><li>42;</li><li>67.</li></ul>
+<p>These values are valid and within the permitted range.</p>
+<h3 id="83-abnormal-test-data">8.3 Abnormal test data</h3>
+<p><strong>Abnormal data</strong> is invalid input that the program should reject or handle safely.</p>
+<p>Examples:</p>
+<ul><li>a value outside the allowed range;</li><li>the wrong data type;</li><li>an invalid format;</li><li>a missing value;</li><li>a value that violates a validation rule.</li></ul>
+<p>For the age range 1 to 120:</p>
+<ul><li>0 is abnormal;</li><li>121 is abnormal;</li><li>a text value such as &quot;hello&quot; is abnormal if an INTEGER is required.</li></ul>
+<h3 id="84-extremeboundary-test-data">8.4 Extreme/boundary test data</h3>
+<p><strong>Extreme or boundary data</strong> tests values at or very close to the limits of an allowed range.</p>
+<p>For a valid age range of 1 to 120:</p>
+<ul><li>1 is the lower boundary;</li><li>120 is the upper boundary;</li><li>0 is just below the lower boundary;</li><li>121 is just above the upper boundary.</li></ul>
+<p>Boundary testing checks whether the program handles the exact limits correctly.</p>
+<h3 id="85-example-test-data-table">8.5 Example test-data table</h3>
+<p>Suppose a program accepts an INTEGER score from 0 to 100 inclusive.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Test type</th><th scope="col">Test data</th><th scope="col">Expected result</th><th scope="col">Reason</th></tr></thead><tbody><tr><td>Normal</td><td>55</td><td>Accepted</td><td>Valid value inside the range</td></tr><tr><td>Normal</td><td>83</td><td>Accepted</td><td>Another valid value</td></tr><tr><td>Boundary</td><td>0</td><td>Accepted</td><td>Exact lower limit</td></tr><tr><td>Boundary</td><td>100</td><td>Accepted</td><td>Exact upper limit</td></tr><tr><td>Abnormal</td><td>-1</td><td>Rejected</td><td>Below the permitted range</td></tr><tr><td>Abnormal</td><td>101</td><td>Rejected</td><td>Above the permitted range</td></tr><tr><td>Abnormal</td><td>&quot;ABC&quot;</td><td>Rejected</td><td>Wrong data type</td></tr></tbody></table></div>
+<p>A test plan should state the expected result, not only the input.</p>
+<h3 id="86-isolating-one-validation-rule">8.6 Isolating one validation rule</h3>
+<p>If a question asks for invalid test data for a particular rule, the test should fail that rule while satisfying the other rules.</p>
+<p>Example: a password must:</p>
+<ul><li>contain 8 to 12 characters;</li><li>begin with an uppercase letter;</li><li>contain at least one digit.</li></ul>
+<p>To test the length rule:</p>
+<ul><li>use a password that begins with an uppercase letter;</li><li>include a digit;</li><li>make the length invalid.</li></ul>
+<p>Do not also make the first character lowercase. That would violate two rules and make it unclear which validation rule the test is checking.</p>
+<h4 id="exam-technique">Exam technique</h4>
+<p>For every test-data example:</p>
+<ol><li>identify the exact rule being tested;</li><li>choose input that tests that rule;</li><li>make sure other rules are satisfied unless the question asks otherwise;</li><li>state the expected result;</li><li>explain why the input is normal, abnormal or boundary data.</li></ol>
+<hr>
+<h2 id="9-maintenance">9. Maintenance</h2>
+<h3 id="91-why-is-maintenance-needed">9.1 Why is maintenance needed?</h3>
+<p>After a system is released, it may need changes because:</p>
+<ul><li>faults are discovered;</li><li>hardware or software environments change;</li><li>user requirements change;</li><li>new features are requested;</li><li>performance or usability can be improved.</li></ul>
+<p>Maintenance keeps a system useful and reliable after its initial release.</p>
+<p>The current syllabus names three types:</p>
+<ul><li>corrective;</li><li>adaptive;</li><li>perfective.</li></ul>
+<h3 id="92-corrective-maintenance">9.2 Corrective maintenance</h3>
+<p><strong>Corrective maintenance</strong> fixes faults or errors found in an existing system.</p>
+<p>Examples:</p>
+<ul><li>correct an incorrect calculation;</li><li>fix a program crash;</li><li>correct a report that displays the wrong value;</li><li>fix a validation condition that accepts invalid data.</li></ul>
+<p>The purpose is to correct a problem.</p>
+<h3 id="93-adaptive-maintenance">9.3 Adaptive maintenance</h3>
+<p><strong>Adaptive maintenance</strong> changes a system so that it continues to work in a changed environment.</p>
+<p>Examples:</p>
+<ul><li>adapt software to a new operating system;</li><li>change the system to work with new hardware;</li><li>update the software after a change in an external service or interface;</li><li>adapt to changed legal or organisational requirements.</li></ul>
+<p>The purpose is to keep the system working when its environment changes.</p>
+<h3 id="94-perfective-maintenance">9.4 Perfective maintenance</h3>
+<p><strong>Perfective maintenance</strong> improves or enhances an existing system.</p>
+<p>Examples:</p>
+<ul><li>add a new report or search feature;</li><li>improve performance;</li><li>make the interface easier to use;</li><li>enhance an existing feature;</li><li>improve the way information is displayed.</li></ul>
+<p>The purpose is to improve the system, rather than simply correct a fault or adapt to a changed environment.</p>
+<h3 id="95-compare-the-maintenance-types">9.5 Compare the maintenance types</h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">Type</th><th scope="col">Main purpose</th><th scope="col">Example</th></tr></thead><tbody><tr><td>Corrective</td><td>Fix a fault</td><td>Correct a calculation that produces the wrong total</td></tr><tr><td>Adaptive</td><td>Work in a changed environment</td><td>Update software to support a new operating system</td></tr><tr><td>Perfective</td><td>Improve or enhance the system</td><td>Add a new reporting feature or improve performance</td></tr></tbody></table></div>
+<h4 id="how-to-classify-maintenance-in-an-exam">How to classify maintenance in an exam</h4>
+<p>Ask what caused the change:</p>
+<ul><li>Is a fault being fixed? Corrective.</li><li>Has the environment changed? Adaptive.</li><li>Is the system being improved or given additional functionality? Perfective.</li></ul>
+<p>Do not classify every new feature as adaptive. A new feature requested to improve the system is usually perfective unless it is specifically required to adapt to an environmental change.</p>
+<hr>
+<h2 id="10-analysing-and-amending-an-existing-program">10. Analysing and amending an existing program</h2>
+<p>The syllabus requires you to analyse an existing program and make amendments to enhance its functionality.</p>
+<p>This means you may be given an existing algorithm or pseudocode and asked to understand it, change it or add a feature.</p>
+<h3 id="101-a-safe-method-for-amending-a-program">10.1 A safe method for amending a program</h3>
+<ol><li>Read the requirement carefully.</li><li>Identify what the existing program currently does.</li><li>Identify the variables, data structures and modules involved.</li><li>Trace the relevant part of the program.</li><li>Identify where the new behaviour should be added.</li><li>Make the smallest suitable change.</li><li>Check that existing functionality is preserved.</li><li>Test the changed feature with normal, abnormal and boundary data as appropriate.</li><li>Re-test related features to check that the change has not introduced another fault.</li></ol>
+<h3 id="102-example-add-a-discount-feature">10.2 Example: add a discount feature</h3>
+<p>Existing program:</p>
+<pre><code class="language-text">Total ← Quantity * UnitPrice
+OUTPUT Total</code></pre>
+<p>New requirement:</p>
+<ul><li>if the customer is a member, apply a 10% discount;</li><li>otherwise, charge the original total.</li></ul>
+<p>Amended pseudocode:</p>
+<pre><code class="language-text">Total ← Quantity * UnitPrice
+
+IF IsMember = TRUE THEN
+    Total ← Total * 0.9
+ENDIF
+
+OUTPUT Total</code></pre>
+<p>The amendment:</p>
+<ul><li>keeps the original calculation;</li><li>adds a selection condition;</li><li>changes the total only for members;</li><li>preserves the output statement.</li></ul>
+<p>Testing should include both members and non-members, as well as values that exercise any relevant boundaries.</p>
+<h3 id="103-regression-testing">10.3 Regression testing</h3>
+<p>After a change, re-test related parts of the program to check that previously working functionality still works.</p>
+<p>This is commonly called <strong>regression testing</strong>.</p>
+<p>Even if the new feature works, the change may have affected another part of the system.</p>
+<hr>
+<h2 id="11-common-mistakes-and-exam-technique">11. Common mistakes and exam technique</h2>
+<h3 id="111-life-cycle-models-and-stages">11.1 Life cycle models and stages</h3>
+<ul><li>Do not describe Waterfall as a series of repeated prototypes; that is more closely associated with Iterative/RAD.</li><li>Do not claim Waterfall is flexible when requirements change.</li><li>Do not confuse the analysis stage with design.</li><li>Producing a structure chart is a design activity.</li><li>Using an IDE while writing code is a coding activity.</li><li>Adapting software to new hardware or an operating system is maintenance.</li><li>Customer acceptance testing is not the same as beta testing.</li><li>When comparing models, connect each advantage or disadvantage to the scenario.</li></ul>
+<h3 id="112-structure-charts">11.2 Structure charts</h3>
+<ul><li>Do not confuse a structure chart with a flowchart.</li><li>Use meaningful module names.</li><li>Include parameters and data types where required.</li><li>Match procedure/function headers to the chart.</li><li>Interpret the curved arrow as repetition where that notation is shown.</li><li>Do not invent parameters or modules not supported by the chart or scenario.</li></ul>
+<h3 id="113-state-transition-diagrams">11.3 State-transition diagrams</h3>
+<ul><li>A state is a system condition; an event triggers a transition.</li><li>Label transitions with events.</li><li>Follow the arrow direction.</li><li>Include all required transitions.</li><li>Do not add irrelevant states or events.</li></ul>
+<h3 id="114-testing">11.4 Testing</h3>
+<ul><li>A dry run manually traces an algorithm using test data.</li><li>A walkthrough is a structured review of the logic.</li><li>White-box testing examines internal logic; black-box testing checks input/output against requirements.</li><li>Integration testing checks modules working together.</li><li>A stub is a dummy replacement module, not the finished module.</li><li>Alpha testing is internal; beta testing uses selected external users; acceptance testing is the customer&#39;s decision.</li><li>A test strategy is high-level; a test plan contains specific tests and results.</li><li>Do not only name a testing method; explain what it checks and why it is suitable for the scenario.</li><li>Test data must be chosen to test the required rule.</li><li>When testing one validation rule, avoid violating several other rules at the same time.</li></ul>
+<h3 id="115-maintenance">11.5 Maintenance</h3>
+<ul><li>Corrective = fix a fault.</li><li>Adaptive = respond to a changed environment.</li><li>Perfective = improve or enhance the system.</li><li>Explain the reason for the change, not just the category name.</li></ul>
+<hr>
+<h2 id="12-original-exam-style-practice">12. Original exam-style practice</h2>
+<p>These questions are original practice for Section 12. They are not copied from Cambridge examination papers. Suggested marks are practice guidance.</p>
+<h3 id="question-1-purpose-of-a-life-cycle-3">Question 1 — Purpose of a life cycle [3]</h3>
+<p>State three reasons why a program development life cycle is used.</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<p>Any three:</p>
+<ul><li>organises development into stages;</li><li>helps identify requirements before design and coding;</li><li>provides a plan for time, resources and responsibilities;</li><li>supports quality through testing and review;</li><li>helps manage risks and changes;</li><li>provides documentation and clear deliverables.</li></ul>
+</details>
+<h3 id="question-2-identify-the-stage-5">Question 2 — Identify the stage [5]</h3>
+<p>For each activity, identify the most suitable life cycle stage.</p>
+<p>(a) Interview users to identify their requirements. [1]   (b) Produce a structure chart. [1]   (c) Use an IDE to write a procedure. [1]   (d) Run test data and compare actual with expected output. [1]   (e) Adapt the system for a new operating system. [1]</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<p>(a) Analysis.   (b) Design.   (c) Coding.   (d) Testing.   (e) Maintenance.</p>
+</details>
+<h3 id="question-3-feasibility-study-4">Question 3 — Feasibility study [4]</h3>
+<p>Explain two factors that may be considered during a feasibility study.</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<p>Any two explained factors, for example:</p>
+<ul><li>Technical feasibility: whether suitable hardware, software and skills are available.</li><li>Economic feasibility: whether the expected benefits justify the development and running costs.</li><li>Operational feasibility: whether the system can work within the organisation and be accepted by users.</li><li>Time feasibility: whether it can be completed within the required timescale.</li></ul>
+</details>
+<h3 id="question-4-waterfall-model-4">Question 4 — Waterfall model [4]</h3>
+<p>State two benefits and two drawbacks of the Waterfall model.</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<p>Benefits:</p>
+<ul><li>clearly defined stages make progress easier to monitor;</li><li>documentation and stage outputs help with planning and communication;</li><li>suitable when requirements are stable.</li></ul>
+<p>Drawbacks:</p>
+<ul><li>changes after a stage is completed can be difficult and expensive;</li><li>users may not see a working system until late;</li><li>testing occurs relatively late, so faults may require substantial rework.</li></ul>
+</details>
+<h3 id="question-5-choose-a-life-cycle-model-4">Question 5 — Choose a life cycle model [4]</h3>
+<p>A customer is unsure exactly what features are required and wants to review working versions before deciding what to add.</p>
+<p>Choose a suitable life cycle model and justify your answer.</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<p>An Iterative model or RAD may be suitable.</p>
+<ul><li>Iterative development produces versions that can be reviewed and improved.</li><li>User feedback can be used to refine requirements and later versions.</li></ul>
+<p>For RAD:</p>
+<ul><li>rapid prototypes allow the customer to evaluate features quickly;</li><li>frequent user involvement helps refine requirements.</li></ul>
+<p>A full answer should connect the model&#39;s characteristics to the customer&#39;s uncertainty and desire to review working versions.</p>
+</details>
+<h3 id="question-6-compare-iterative-and-rad-4">Question 6 — Compare Iterative and RAD [4]</h3>
+<p>Give two differences between Iterative development and RAD.</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<ul><li>Iterative development uses repeated cycles to refine a system; RAD places particular emphasis on rapid prototypes and time-limited development.</li><li>RAD normally involves very frequent user feedback and rapid delivery; iterative development may use feedback at the end of each development cycle.</li><li>RAD often makes deliberate use of reusable components and rapid-development tools.</li></ul>
+</details>
+<h3 id="question-7-structure-chart-purpose-3">Question 7 — Structure chart purpose [3]</h3>
+<p>Explain the purpose of a structure chart and give two types of information it can show.</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<p>A structure chart shows how a problem is decomposed into modules and how the modules relate.</p>
+<p>It can show:</p>
+<ul><li>module hierarchy;</li><li>which modules call other modules;</li><li>parameters or data passed between modules;</li><li>repeated module calls where the notation indicates repetition.</li></ul>
+</details>
+<h3 id="question-8-curved-arrow-2">Question 8 — Curved arrow [2]</h3>
+<p>A structure chart contains a curved arrow next to a sequence of module calls.</p>
+<p>Explain what the curved arrow indicates.</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<p>It indicates repetition: the calling module repeatedly invokes the named modules in the order shown.</p>
+</details>
+<h3 id="question-9-module-header-4">Question 9 — Module header [4]</h3>
+<p>A structure chart specifies a module called CalculateFine. It receives:</p>
+<ul><li>DaysLate : INTEGER</li><li>DailyRate : REAL</li></ul>
+<p>It returns a REAL value.</p>
+<p>Write a suitable function header.</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<pre><code class="language-text">FUNCTION CalculateFine(DaysLate : INTEGER, DailyRate : REAL) RETURNS REAL</code></pre>
+<p>The header includes the correct module name, parameter names and types, and return type.</p>
+</details>
+<h3 id="question-10-state-versus-event-4">Question 10 — State versus event [4]</h3>
+<p>A security system has the following labels:</p>
+<ul><li>Armed</li><li>Disarmed</li><li>Alarm activated</li><li>Correct code entered</li></ul>
+<p>Identify the two states and the two events.</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<p>States:</p>
+<ul><li>Armed</li><li>Disarmed</li></ul>
+<p>Events:</p>
+<ul><li>Alarm activated</li><li>Correct code entered</li></ul>
+<p>A state describes the system&#39;s condition; an event is something that happens and may cause a transition.</p>
+</details>
+<h3 id="question-11-state-transition-diagram-4">Question 11 — State-transition diagram [4]</h3>
+<p>A door system can be Locked or Unlocked.</p>
+<ul><li>Entering the correct code changes Locked to Unlocked.</li><li>Pressing the lock button changes Unlocked to Locked.</li></ul>
+<p>State the two transitions, including their events.</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<ul><li>Locked → Unlocked, event: correct code entered.</li><li>Unlocked → Locked, event: lock button pressed.</li></ul>
+<p>The arrow direction must match the change of state.</p>
+</details>
+<h3 id="question-12-error-types-6">Question 12 — Error types [6]</h3>
+<p>Identify the error type in each situation and explain your answer.</p>
+<p>(a) An IF statement is missing ENDIF. [2]   (b) A program calculates an average using the number of subjects plus one. [2]   (c) A program attempts to access an array element outside its declared bounds. [2]</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<p>(a) Syntax error — the statement does not follow the pseudocode/programming language rules.   (b) Logic error — the program runs but calculates the wrong result.   (c) Run-time error — an invalid array access occurs during execution.</p>
+</details>
+<h3 id="question-13-dry-run-4">Question 13 — Dry run [4]</h3>
+<p>Explain how a dry run can help identify a logic error.</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<ul><li>The algorithm is manually followed using selected test data.</li><li>Variable values are recorded as each statement executes.</li><li>The final result is compared with the expected result.</li><li>The trace can reveal where a variable or condition produces an incorrect value.</li></ul>
+</details>
+<h3 id="question-14-white-box-and-black-box-testing-4">Question 14 — White-box and black-box testing [4]</h3>
+<p>Explain the difference between white-box and black-box testing.</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<ul><li>White-box testing examines the internal code or logic, such as branches, loops and execution paths.</li><li>Black-box testing checks inputs and outputs against the specification without needing to inspect the internal code.</li></ul>
+</details>
+<h3 id="question-15-integration-testing-and-stubs-4">Question 15 — Integration testing and stubs [4]</h3>
+<p>A system contains three modules. The second module is not yet complete, but the other modules need to be tested together.</p>
+<p>(a) Name the testing method used to test modules working together. [1]   (b) Explain how a stub can help. [3]</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<p>(a) Integration testing.</p>
+<p>(b)</p>
+<ul><li>A stub is a simple dummy module used in place of the unfinished module.</li><li>It can return a fixed expected value or output a message when called.</li><li>This allows the other modules and their interactions to be tested before the real module is complete.</li></ul>
+</details>
+<h3 id="question-16-alpha-beta-and-acceptance-testing-6">Question 16 — Alpha, beta and acceptance testing [6]</h3>
+<p>For each method, state who normally performs it and its main purpose: (a) Alpha testing. [2]   (b) Beta testing. [2]   (c) Acceptance testing. [2]</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<p>(a) Alpha — internal testing, usually by developers or selected in-house testers, to find faults before external release.</p>
+<p>(b) Beta — selected external users test the system in a real or realistic environment and provide feedback.</p>
+<p>(c) Acceptance — the customer or intended user tests the system against requirements and decides whether it is acceptable.</p>
+</details>
+<h3 id="question-17-test-strategy-versus-test-plan-4">Question 17 — Test strategy versus test plan [4]</h3>
+<p>Explain the difference between a test strategy and a test plan.</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<ul><li>A test strategy is the high-level overall approach to testing, including scope, methods, responsibilities and resources.</li><li>A test plan contains specific test cases, data, expected results, actual results and pass/fail outcomes.</li></ul>
+</details>
+<h3 id="question-18-test-data-types-6">Question 18 — Test data types [6]</h3>
+<p>A program accepts an INTEGER mark from 0 to 100 inclusive.</p>
+<p>Give: (a) one normal test value; [1]   (b) one lower-boundary value; [1]   (c) one upper-boundary value; [1]   (d) one abnormal value below the range; [1]   (e) one abnormal value above the range; [1]   (f) one abnormal value of the wrong data type. [1]</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<p>(a) 55.   (b) 0.   (c) 100.   (d) -1.   (e) 101.   (f) &quot;ABC&quot;.</p>
+</details>
+<h3 id="question-19-isolate-a-validation-rule-4">Question 19 — Isolate a validation rule [4]</h3>
+<p>A password must:</p>
+<ul><li>contain 8 to 12 characters;</li><li>begin with an uppercase letter;</li><li>contain at least one digit.</li></ul>
+<p>Give one test input that tests the length rule only by failing that rule while satisfying the other two. Explain why it is suitable.</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<p>Example: <code>A123456</code>.</p>
+<ul><li>It contains 7 characters, so it fails the length rule.</li><li>It begins with an uppercase A.</li><li>It contains digits.</li><li>Therefore, only the length rule is violated.</li></ul>
+</details>
+<h3 id="question-20-maintenance-types-6">Question 20 — Maintenance types [6]</h3>
+<p>Identify the maintenance type and explain each example.</p>
+<p>(a) Fix a calculation that produces an incorrect total. [2]   (b) Modify a program to work with a new operating system. [2]   (c) Add a new report requested by users. [2]</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<p>(a) Corrective — a fault is being fixed.   (b) Adaptive — the software is being changed to work in a changed environment.   (c) Perfective — the system is being enhanced with additional functionality.</p>
+</details>
+<h3 id="question-21-amend-an-existing-program-5">Question 21 — Amend an existing program [5]</h3>
+<p>An existing program calculates the total cost:</p>
+<pre><code class="language-text">Total ← Quantity * UnitPrice
+OUTPUT Total</code></pre>
+<p>A new requirement states that members receive a 10% discount.</p>
+<p>Amend the pseudocode so that the discount is applied only when IsMember is TRUE.</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<pre><code class="language-text">Total ← Quantity * UnitPrice
+
+IF IsMember = TRUE THEN
+    Total ← Total * 0.9
+ENDIF
+
+OUTPUT Total</code></pre>
+<p>The original calculation is retained, the discount is applied only for members, and the final total is output.</p>
+</details>
+<h3 id="question-22-choose-the-testing-method-4">Question 22 — Choose the testing method [4]</h3>
+<p>Choose a suitable testing method for each situation and give a reason.</p>
+<p>(a) Check whether every branch of an IF statement has been executed. [1]   (b) Check whether the program gives the correct output for a supplied input without inspecting its code. [1]   (c) Check whether two completed modules exchange data correctly. [1]   (d) Manually record the value of each variable while following pseudocode. [1]</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<p>(a) White-box testing — it examines internal branches.   (b) Black-box testing — it checks input/output against requirements.   (c) Integration testing — it checks modules working together.   (d) Dry run — it manually traces statements and variable values.</p>
+</details>
+<h3 id="question-23-maintenance-classification-4">Question 23 — Maintenance classification [4]</h3>
+<p>A company makes three changes to its system:</p>
+<ul><li>fixes a fault that caused incorrect invoices;</li><li>changes the software to work with a new database platform;</li><li>improves the search feature so users can filter results.</li></ul>
+<p>Identify the type of maintenance for each change and explain why.</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<ul><li>Corrective — fixes the incorrect invoice fault.</li><li>Adaptive — changes the software to work with a new database environment.</li><li>Perfective — improves an existing feature.</li></ul>
+</details>
+<h3 id="question-24-structure-chart-to-pseudocode-5">Question 24 — Structure chart to pseudocode [5]</h3>
+<p>A structure chart shows a Main module calling:</p>
+<ul><li>ReadValues;</li><li>CalculateAverage;</li><li>DisplayAverage.</li></ul>
+<p>CalculateAverage receives Total (REAL) and Count (INTEGER), and returns a REAL value.</p>
+<p>(a) Write a suitable function header for CalculateAverage. [2]   (b) Write a suitable call in Main that stores the returned value in Average. [1]   (c) State why CalculateAverage should be a function rather than a procedure. [2]</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<p>(a)</p>
+<pre><code class="language-text">FUNCTION CalculateAverage(Total : REAL, Count : INTEGER) RETURNS REAL</code></pre>
+<p>(b)</p>
+<pre><code class="language-text">Average ← CalculateAverage(Total, Count)</code></pre>
+<p>(c) It calculates and returns a value that is used by Main. A function is suitable because the result is needed in an assignment.</p>
+</details>
+<h3 id="question-25-testing-after-a-change-4">Question 25 — Testing after a change [4]</h3>
+<p>A developer corrects a logic error in a program.</p>
+<p>Explain why the original test should be repeated and why additional tests may also be needed.</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<ul><li>Repeat the original test to check that the identified fault has been corrected.</li><li>Use additional tests to check other valid and invalid cases.</li><li>Check boundary values where relevant.</li><li>Re-test related functionality to ensure the change has not introduced another fault (regression testing).</li></ul>
+</details>
+<hr>
+<h3 id="question-26-dry-run-and-walkthrough-4">Question 26 — Dry run and walkthrough [4]</h3>
+<p>Explain one difference between a dry run and a walkthrough.</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<ul><li>A dry run manually executes the algorithm using test data and records variable values to check the result.</li><li>A walkthrough is a systematic review of the algorithm or program, often with other reviewers, to examine the logic and identify possible faults.</li></ul>
+</details>
+<h3 id="question-27-construct-a-structure-chart-4">Question 27 — Construct a structure chart [4]</h3>
+<p>A program must:</p>
+<ul><li>read an order;</li><li>validate the order;</li><li>calculate the final cost;</li><li>display the result.</li></ul>
+<p>The calculation module must use a separate module called ApplyDiscount.</p>
+<p>Suggest a suitable module hierarchy using a structure chart-style tree.</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<pre><code class="language-text">Main
+├── ReadOrder
+├── ValidateOrder
+├── CalculateFinalCost
+│   └── ApplyDiscount
+└── DisplayResult</code></pre>
+<p>Marking points:</p>
+<ul><li>Main is the top-level module;</li><li>the four main tasks are represented as separate modules;</li><li>ApplyDiscount is shown as a submodule of CalculateFinalCost;</li><li>the hierarchy is clear and the module relationships are correct.</li></ul>
+</details>
+<h3 id="question-28-construct-a-state-transition-diagram-4">Question 28 — Construct a state-transition diagram [4]</h3>
+<p>A door-control system has two states: Locked and Unlocked.</p>
+<ul><li>Entering the correct code changes the system from Locked to Unlocked.</li><li>Pressing the lock button changes the system from Unlocked to Locked.</li></ul>
+<p>Draw or describe the state-transition diagram.</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<pre class="mermaid">stateDiagram-v2
+    [*] --&gt; Locked
+    Locked --&gt; Unlocked: Correct code entered
+    Unlocked --&gt; Locked: Lock button pressed</pre>
+<p>Marking points:</p>
+<ul><li>both states are included;</li><li>the transition from Locked to Unlocked is correct;</li><li>the transition from Unlocked to Locked is correct;</li><li>each arrow is labelled with the correct event.</li></ul>
+</details>
+<h3 id="question-29-test-strategy-and-test-plan-contents-4">Question 29 — Test strategy and test plan contents [4]</h3>
+<p>State two items that may be included in a test strategy and two items that may be included in a test plan.</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<p>Test strategy, any two:</p>
+<ul><li>overall scope or objectives;</li><li>testing methods or levels;</li><li>roles and responsibilities;</li><li>resources or test environment;</li><li>schedule or priorities.</li></ul>
+<p>Test plan, any two:</p>
+<ul><li>test data/input;</li><li>expected result;</li><li>actual result;</li><li>pass/fail outcome;</li><li>test identifier or tester/date.</li></ul>
+</details>
+<h2 id="13-quick-revision-sheet">13. Quick revision sheet</h2>
+<h3 id="life-cycle-stages">Life cycle stages</h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">Stage</th><th scope="col">Main purpose</th></tr></thead><tbody><tr><td>Analysis</td><td>Understand the problem and gather requirements</td></tr><tr><td>Design</td><td>Plan modules, algorithms, data and interfaces</td></tr><tr><td>Coding</td><td>Implement the design</td></tr><tr><td>Testing</td><td>Check the system against requirements</td></tr><tr><td>Maintenance</td><td>Correct, adapt and improve after release</td></tr></tbody></table></div>
+<h3 id="life-cycle-models">Life cycle models</h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">Model</th><th scope="col">Main idea</th></tr></thead><tbody><tr><td>Waterfall</td><td>Sequential stages</td></tr><tr><td>Iterative</td><td>Repeated cycles that refine the system</td></tr><tr><td>RAD</td><td>Rapid prototypes, short cycles and frequent user feedback</td></tr></tbody></table></div>
+<h3 id="design-diagrams">Design diagrams</h3>
+<ul><li>Structure chart: module hierarchy, relationships and parameters.</li><li>Curved arrow in the relevant structure-chart notation: repetition of module calls.</li><li>State-transition diagram: states, events and transitions.</li><li>State = system condition.</li><li>Event = trigger that causes a transition.</li></ul>
+<h3 id="errors">Errors</h3>
+<ul><li>Syntax: breaks language rules.</li><li>Logic: runs but gives the wrong result.</li><li>Run-time: fault occurs during execution.</li></ul>
+<h3 id="testing">Testing</h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">Method</th><th scope="col">Key idea</th></tr></thead><tbody><tr><td>Dry run</td><td>Manually trace values</td></tr><tr><td>Walkthrough</td><td>Systematic review of logic</td></tr><tr><td>White-box</td><td>Test internal logic/paths</td></tr><tr><td>Black-box</td><td>Test inputs and outputs</td></tr><tr><td>Integration</td><td>Test combined modules</td></tr><tr><td>Alpha</td><td>Internal testing</td></tr><tr><td>Beta</td><td>External user testing</td></tr><tr><td>Acceptance</td><td>Customer decides whether requirements are met</td></tr><tr><td>Stub</td><td>Dummy replacement module</td></tr></tbody></table></div>
+<h3 id="test-data">Test data</h3>
+<ul><li>Normal: valid typical input.</li><li>Abnormal: invalid input.</li><li>Extreme/boundary: values at or close to the limits.</li><li>Always state expected results.</li><li>When testing one rule, isolate that rule.</li></ul>
+<h3 id="maintenance">Maintenance</h3>
+<ul><li>Corrective: fix faults.</li><li>Adaptive: respond to a changed environment.</li><li>Perfective: improve or enhance the system.</li></ul>
+<hr>
+<h2 id="14-syllabus-coverage-checklist">14. Syllabus coverage checklist</h2>
+<p>Mark an objective complete only when you can explain it and answer a new question without looking at the notes.</p>
+<h4 id="121-program-development-life-cycle">12.1 Program development life cycle</h4>
+<ul><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Explain the purpose of a program development life cycle.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Describe the Waterfall model.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Describe the Iterative model.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Describe RAD.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Compare the benefits and drawbacks of each model.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Choose a suitable model for a scenario and justify the choice.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Explain the Analysis stage.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Explain the Design stage.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Explain the Coding stage.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Explain the Testing stage.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Explain the Maintenance stage.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Identify the stage associated with a given activity.</li></ul>
+<h4 id="122-program-design">12.2 Program design</h4>
+<ul><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Explain the purpose of a structure chart.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Decompose a problem into modules.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Interpret module hierarchy and relationships.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Interpret parameters passed between modules.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Explain the curved-arrow repetition notation.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Write suitable procedure/function headers from a structure chart.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Derive pseudocode calls from a structure chart.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Explain the purpose of a state-transition diagram.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Distinguish states from events.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Interpret and construct state transitions.</li></ul>
+<h4 id="123-program-testing-and-maintenance">12.3 Program testing and maintenance</h4>
+<ul><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Identify syntax errors.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Identify logic errors.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Identify run-time errors.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Locate and correct errors.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Explain dry runs.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Explain walkthroughs.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Explain white-box testing.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Explain black-box testing.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Explain integration testing.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Explain alpha testing.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Explain beta testing.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Explain acceptance testing.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Explain the purpose of a stub.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Explain the purpose and contents of a test strategy.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Explain the purpose and contents of a test plan.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Choose normal test data.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Choose abnormal test data.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Choose extreme/boundary test data.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Isolate a validation rule when selecting invalid test data.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Explain corrective maintenance.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Explain adaptive maintenance.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Explain perfective maintenance.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Analyse an existing program and amend it to enhance functionality.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Explain why related tests should be repeated after a change.</li></ul>
+<p><strong>Mastery test:</strong> You should be able to classify lifecycle activities, compare models using scenario-specific reasons, interpret structure charts and state transitions, select testing methods and test data, and explain or implement suitable program amendments.</p>
+<hr>
+<h3 id="scope-and-research-notes">Scope and research notes</h3>
+<ul><li>Section 12.1 requires the purpose of a development life cycle; Waterfall, Iterative and RAD; their principles, benefits and drawbacks; and the Analysis, Design, Coding, Testing and Maintenance stages.</li><li>Section 12.2 requires structure charts, module decomposition, parameters, deriving pseudocode and state-transition diagrams.</li><li>Section 12.3 requires error identification/correction, the named testing methods, test strategy/test plan, normal/abnormal/extreme test data, maintenance types and program amendments.</li><li>The distinction between test strategy and test plan is taught from the syllabus requirement and standard testing practice; the saved recent-paper sample did not contain a complete direct test-strategy/test-plan question.</li><li>The 2025 Paper 22 mark scheme&#39;s curved-arrow structure-chart notation indicates repeated module calls in the order shown.</li><li>Detailed past-paper evidence and examiner-report limitations are preserved in <code>cs/paper2/RESEARCH.md</code>, Sections 25–26.</li></ul></article>
+</main>
+<footer class="wrap"><span>StudyHub · Independent student project · Not affiliated with Cambridge International.</span><span><a href="section-12-notes.md">Text version</a> · <a href="../index.html">All subjects</a></span></footer>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script>
+<script>if(window.mermaid){mermaid.initialize({startOnLoad:true,theme:'dark',securityLevel:'strict'});}</script>
+</body></html>
