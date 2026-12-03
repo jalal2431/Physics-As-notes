@@ -2297,42 +2297,41 @@ Resume StudyHub Paper 2 at Section 65: the global Sections 9–12 research gate 
 **Resume phrase:** Resume StudyHub Paper 2 from Section 72: run the global four-chapter syllabus, syntax and notes-only answerability audit before designing the pseudocode workshop.
 
 
-## 73. Global four-chapter Paper 2 notes audit — 4 December 2026
+## 73. Global four-chapter Paper 2 notes audit complete — 4 December 2026
 
-**Research update commit:** `1108e7cb2d2598237557ccb39b502dda093ee8ef`  
-**Paper 2 overview blob:** `600a4a437e5729981b3de8d06da224aa6b88d5f3`
+**Research file:** `cs/paper2/RESEARCH.md` Section 34  
+**Research blob:** `113f32ec7dbdb17c86d7781d2b670b099aad0fbe` (before this Section 34 append; refresh after commit)  
+**Paper 2 branch:** `cs/paper2-notes`
 
 ### Current chapter inventory
 
-| Chapter | Markdown blob | HTML blob | Questions | Checklist |
+| Chapter | Latest Markdown blob | Latest HTML blob | Questions | Checklist |
 |---|---|---|---:|---:|
-| Section 9 | `ff52e74be24b601ce79fc7ac303af7a21032b5d2` | `faabb5d112fb9e1641547458fea410a7be15e9e0` | 15 | 21 |
-| Section 10 | `f278ef8125f10524bd5b2a0de626d653c7453fc9` | `0b18f51d20d9cd58f95ac4a214ecbe7bec40324d` | 30 | 51 |
+| Section 9 | `e71ea25e74b2c2001137ba662236d5801054029a` | `f76e5a9e09749f412c14328d463f6fd85c442e61` | 15 | 21 |
+| Section 10 | `7fe52cb7742d269d25e849343ebe38f5df11a5b7` | `2a42934593859bc64f56f101d31747fb71c203a8` | 30 | 51 |
 | Section 11 | `ebd90fc07948dfb48c8b856936afd0f1a0f01d52` | `6f87a35d65effd7645d47a3899a3f6612dd5472c` | 26 | 34 |
 | Section 12 | `c9742e063483ba23554255855b80ebe9f88f0e99` | `9274432fec06ec65e86658fa452bdfefd2018626` | 31 | 47 |
 
-**Total:** 102 original practice questions and 153 checklist items.
+**Combined:** 102 original practice questions and 153 checklist items.
 
-### Cross-chapter result
-- All four current syllabus sections 9–12 have a first complete teaching draft.
-- Internal syllabus coverage and notes-only answerability reviews passed.
-- Scope boundaries and pseudocode conventions were cross-checked for consistency.
-- The Paper 2 overview links all four chapter pages.
-- Static checks passed for balanced code fences/details, unique heading IDs, valid in-page navigation, responsive styles and text-source fallbacks.
-- The Paper 2 branch is 90 commits ahead / 0 behind its base branch at this checkpoint.
-- No production main changes, no Paper 1 modifications, no Vercel preview or deployment.
+### Global audit completed
+- All four current Paper 2 syllabus sections have complete teaching drafts.
+- Chapter-level syllabus coverage and notes-only answerability reviews passed internally.
+- Cross-chapter scope boundaries and Cambridge pseudocode conventions were checked.
+- Fourteen grouped variable declarations in Section 10 were split into individual declarations to match the official pseudocode guide. No grouped variable declarations remain in the four Markdown chapters.
+- Section 11 standalone examples now initialise values before use; intentionally incorrect examples are labelled clearly.
+- Section 12 includes fault-prevention/exposure guidance, corrected error examples, test strategy/plan rationale, structure-chart parameter flow and a complete modular pseudocode practice question.
+- Static checks: 224 balanced Markdown code blocks; 102 balanced expandable answer sections; 14 Mermaid diagrams; all four HTML pages have one H1, unique IDs, valid in-page navigation and balanced code/details structures.
+- Paper 2 overview links all four chapters.
+- The Paper 2 branch is 98 commits ahead / 0 behind `cs/notes-quality-upgrade`; compare results list only the ten `cs/paper2/` paths.
+- Paper 1 and production files remain untouched. No Vercel preview or deployment was initiated.
 
-### Important limitations
-- This is internal QA, not an external teacher review or timed student trial.
-- Live browser visual/keyboard/accessibility acceptance remains outstanding.
-- The chapters are first teaching drafts and still need a final editorial proofread.
-- No pseudocode workshop has been built yet.
+### Remaining limitations
+- Internal QA only; external teacher review and timed student trial remain outstanding.
+- Live browser visual, keyboard and accessibility acceptance remains outstanding.
+- No pseudocode workshop has been implemented.
 
-### Next work
-1. Final editorial proofread all four chapters and correct any issue found.
-2. Re-run the four-chapter static and answerability checks.
-3. Design the Cambridge AS pseudocode workshop around the exact 2027–2029 subset, including safe local execution, trace/debug support and syllabus-relevant examples.
-4. Do not copy proprietary Pseudocode Pro code or bypass access controls.
-5. Keep the tool and notes isolated from production until the user explicitly approves any integration/deployment.
+### Next work — pseudocode workshop design
+Design the specification before coding: exact Cambridge 2027–2029 syntax subset, safe bounded local execution, input/output, step-through execution, trace tables, error messages, syllabus-relevant examples/snippets and acceptance tests. Keep implementation isolated from production and do not merge or deploy without explicit approval.
 
-**Resume phrase:** Resume StudyHub Paper 2 from Section 73: final-proofread Sections 9–12, then design the Cambridge AS pseudocode workshop using the saved syllabus and past-paper research.
+**Resume phrase:** Resume StudyHub Paper 2 from Section 73: design the Cambridge AS pseudocode workshop specification using the saved official-guide and past-paper research; do not begin implementation until the specification and acceptance tests are complete.
