@@ -1911,3 +1911,27 @@ The owner confirmed the research → chapter-specific research → notes-writing
 3. Freeze the Chapter 1 research checklist, then draft Chapter 1 and run its notes-only answerability audit.
 
 **Resume phrase:** Resume StudyHub Paper 2 from Section 60; check a November variant for Section 9 evidence and finish the syllabus/pseudocode-guide cross-audit before writing Chapter 1.
+
+
+## 61. November 2025 flowchart cross-check completed — 4 December 2026
+
+**Paper 2 research branch:** `cs/paper2-notes`  
+**Research file:** `cs/paper2/RESEARCH.md` (Section 21 added).
+
+### Findings
+- October/November 2025 Paper 21 Question 2 is a five-mark flowchart completion task. Its mark scheme awards marks for index/count initialisation, a complete 30-element traversal, the empty-string test, conditional count increment, and both outputs in the correct places.
+- October/November 2025 Paper 22 Question 2 is a five-mark flowchart completion task involving sequential real-number input, a sentinel value, a 20-element array capacity limit, not storing the sentinel, and updating the index. The mark scheme separates initialisation, input loop, sentinel termination, full-array termination, and assignment/index update.
+- These add two more direct flowchart assessment anchors and reinforce the importance of exact loop bounds, termination conditions, initialisation and output placement.
+- November 2025 Paper 21 Question 7 includes state-transition diagrams and structure charts; these are explicitly classified outside Chapter 1 (Sections 12.2 and 12.1 respectively), avoiding syllabus drift.
+
+### Current status
+- Section 9 research is substantially complete. Remaining work is a final official syllabus/pseudocode-guide scope cross-audit and a check of November 2024 for any distinct evidence; do not continue broad searches without a specific gap.
+- No Chapter 1 student notes have been drafted. No Paper 2 pseudocode interpreter code has been built.
+- Paper 1 remains frozen; no merge or production release.
+
+### Next
+1. Finish the official Section 9 syllabus and pseudocode-guide cross-audit.
+2. Check November 2024 only for any distinct Section 9 evidence.
+3. Freeze the research checklist, then draft Chapter 1 and run the notes-only answerability audit.
+
+**Resume phrase:** Resume StudyHub Paper 2 from Section 61; finish the official Section 9/pseudocode-guide cross-audit and November 2024 gap check before drafting Chapter 1.
