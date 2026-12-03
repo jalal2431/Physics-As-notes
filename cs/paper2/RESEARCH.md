@@ -1905,3 +1905,33 @@ Workshop specification and grammar drafts are now saved on the separate `cs/pseu
 
 ### Next engineering gate
 Before implementing the parser, finish the grammar/semantics audit against the official 2027–2029 guide and the four completed chapter notes. In particular, resolve and document expression precedence, negative DIV/MOD, DATE/CHAR input, OUTPUT formatting and debugger step granularity. Then build a parser with source-located diagnostics and test it against every grammar production before beginning an interpreter. Preserve the isolated workshop branch and keep the 31 end-to-end vectors as the eventual acceptance gate.
+
+
+## 37. Pseudocode parser conformance plan — 4 December 2026
+
+**Workshop branch:** `cs/pseudocode-workshop`  
+**Latest workshop commit at checkpoint:** `55c7d93805d7efe53be00f950232453b791904ca`
+
+### New parser test artefact
+- Added `cs/paper2/pseudocode-workshop-parser-test-plan.md` with concrete parser/semantic acceptance cases:
+  - EX01–EX20: expression AST shape, precedence, associativity, calls, chained comparisons and malformed expressions.
+  - DT01–DT10: exact DATE literals versus slash-division sequences and malformed date-prefix cases.
+  - SG01–SG12: literal-only constants, negative numeric constants and unary minus in expressions.
+  - CS01–CS15: inline/multiline CASE bodies, nested constructs, OTHERWISE, ranges and malformed labels.
+  - NB01–NB10: nested block boundaries, matching terminators and invalid closing keywords.
+  - Source-span, newline, delimiter and parser-recovery assertions.
+- Expanded `pseudocode-workshop-grammar-coverage.md` to link these cases to the grammar coverage gate.
+
+### Grammar corrections
+- Corrected a mismatch between the grammar's signed numeric literal description and actual lexer tokenisation. The lexer emits a minus operator followed by an unsigned INTEGER/REAL token. The grammar now has a separate `constantNumericLiteral` / `constantLiteral` production for negative literal-only constants; ordinary expressions continue to use unary minus.
+- Resolved the formerly ambiguous empty CASE branch rule: this workshop grammar now requires each CASE/OTHERWISE branch to contain at least one statement. The first statement may be inline after the label or on the following line. The parser test plan explicitly covers this decision.
+- CASE branch bodies continue until the next same-level label, OTHERWISE or ENDCASE; nested blocks must be parsed before determining the outer branch boundary.
+
+### Verification and limits
+- Re-fetched the current lexer and lexer test source and executed them together in an isolated JavaScript runtime: **29/29 tests passed**.
+- Manually probed negative-constant tokenisation, exact DATE recognition, unspaced and spaced slash division, and a line break between an array closing bracket and its OF clause. The observed tokens match the documented lexer contract.
+- These parser cases are specifications only. No parser, AST builder, semantic analyser, interpreter, UI or debugger exists yet. No parser test or end-to-end vector is claimed as passing.
+- No production, Paper 1, database, authentication or deployment changes were made.
+
+### Next gate
+Audit the remaining grammar/lexer edge cases and reconcile the test plan with every EBNF production. Then implement parser tests and a source-located parser; do not start interpreter or UI work until parser conformance passes.
