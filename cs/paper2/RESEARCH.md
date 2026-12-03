@@ -1953,4 +1953,13 @@ The parser test plan now includes multiple top-level statements, multi-statement
 
 **Lexer re-test:** 29/29 tests passed again. No parser tests or end-to-end vectors have run because the parser/interpreter do not exist.
 
-Latest workshop branch head: `b28bb2fd23a696ee7bc588faea0926e72f49d2e5`.
+Latest workshop branch head: `8eff32d05c214fb9a2b0a94c718164b6ad440c77`.
+
+
+### 37.2 Blank-line policy and complete lexical productions
+
+The remaining blank-line policy is now explicit: one-or-more NEWLINE tokens separate top-level items, record fields, branch statements and block statements. Blank lines and comment-only lines are accepted between these items. The grammar now defines physical LF, CRLF and CR line endings through a `lineBreak` production and a `lineSeparators` rule.
+
+A final lightweight EBNF reference scan reports **69 productions and zero unresolved lower-case references**, after accounting for documented semantic aliases and lexical character classes. This is a static documentation check only. The lexer still passes 29/29; no parser execution is claimed.
+
+Latest workshop branch head: `8eff32d05c214fb9a2b0a94c718164b6ad440c77`.
