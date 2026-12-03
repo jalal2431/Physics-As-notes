@@ -584,7 +584,7 @@ WRITEFILE &quot;Report.txt&quot;, &quot;Daily report complete&quot;
 CLOSEFILE &quot;Report.txt&quot;</code></pre>
 <p>The general form is:</p>
 <pre><code class="language-text">WRITEFILE FileIdentifier, Data</code></pre>
-<p>The data may be a STRING or an expression that produces the required output value.</p>
+<p>The file is a text file, so the value must be written in the required text form. Use a STRING or an expression that produces the required text; if a numeric value must be formatted as text, follow the conversion method supplied in the question or examination Insert.</p>
 <h3 id="69-appending-to-an-existing-file">6.9 Appending to an existing file</h3>
 <p>Suppose a program must add a new student ID to the end of a file without deleting the previous IDs.</p>
 <pre><code class="language-text">OPENFILE &quot;Students.txt&quot; FOR APPEND
