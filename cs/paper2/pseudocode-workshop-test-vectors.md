@@ -297,6 +297,12 @@ Infinite loops, runaway recursion, oversized arrays, excessive output and oversi
 
 Student pseudocode cannot access the network, DOM, cookies, Supabase, browser account data, arbitrary local files or JavaScript globals. Attempts to use JavaScript syntax result only in pseudocode parser errors.
 
+### T030 — Whole-record INPUT
+
+Use a record with a STRING Name field and INTEGER Score field. Execute INPUT Student and supply Amina and 82 in the corresponding field prompts.
+
+Expected result: Student.Name is Amina and Student.Score is 82; the runtime validates each field's type and resumes only when all required fields are valid.
+
 ## Acceptance gate
 
 All valid vectors must pass; invalid vectors must fail with useful source-located diagnostics. Output and virtual-file contents must match exactly. Debugger, safety, responsive layout, keyboard operation and accessibility checks must pass before the workshop is considered ready.
