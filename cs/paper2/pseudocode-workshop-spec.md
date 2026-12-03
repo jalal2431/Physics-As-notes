@@ -1,0 +1,468 @@
+# StudyHub Cambridge AS Pseudocode Workshop — Product and Technical Specification
+
+**Project:** StudyHub · Cambridge International AS & A Level Computer Science 9618  
+**Target:** AS Paper 2, syllabus 2027–2029  
+**Design branch:** `cs/pseudocode-workshop`  
+**Status:** Specification draft — no interpreter or UI implementation has been started  
+**Research authority:** `cs/paper2/RESEARCH.md`, especially Sections 1–18, 25–26 and 33–34  
+**Official syntax authority:** [Cambridge 9618 Pseudocode Guide for Teachers (2027–2029)](https://www.cambridgeinternational.org/Images/721401-2027-2029-pseudocode-guide.pdf)  
+**Official syllabus:** [Cambridge 9618 syllabus (2027–2029)](https://www.cambridgeinternational.org/Images/721397-2027-2029-syllabus.pdf)  
+**Feature reference only:** [Pseudocode Pro](https://www.pseudocode.pro/)
+
+---
+
+## 1. Product goal
+
+Build a lightweight, responsive, easy-to-use browser workshop in which a student can write Cambridge 9618 AS pseudocode, execute it, inspect the result and understand mistakes.
+
+The workshop should be more interactive than static notes but remain focused on the exact AS Paper 2 syllabus. Quality, correctness, responsiveness and clear learning feedback take priority over feature count.
+
+The workshop is a learning environment, not a general-purpose programming IDE and not a copy of Pseudocode Pro.
+
+### Core outcomes
+
+A student should be able to:
+
+1. Write pseudocode using the Cambridge 2027–2029 conventions.
+2. Run a complete algorithm and see its output.
+3. Respond to `INPUT` statements while the program is running.
+4. Step through execution and inspect variable values.
+5. See syntax and run-time errors with useful line/column locations.
+6. Set breakpoints and inspect a trace table.
+7. Insert, adapt and learn from reusable syllabus-relevant algorithm patterns.
+8. Practise procedures, functions, arrays, records, searching, sorting and text-file algorithms.
+9. Run supplied test cases and compare actual output with expected output.
+10. Work on a desktop or phone without the interface becoming slow or difficult to use.
+
+## 2. Non-negotiable project constraints
+
+- Use Cambridge's official 2027–2029 pseudocode guide as the syntax authority.
+- Target AS Paper 2 only. Clearly label any future A2 feature as out of scope rather than silently adding it.
+- Do not copy Pseudocode Pro source code, proprietary assets, private implementation details or paid content. Use only its public feature descriptions as product inspiration.
+- Do not use `eval()`, `Function()`, dynamic JavaScript execution, or execute user text as JavaScript.
+- Parse pseudocode into an internal representation and interpret that representation using our own bounded runtime.
+- Run locally in the browser. No AI API, paid API, subscription, trial, metered service or external execution service.
+- Do not add Supabase tables, change authentication, alter RLS, or sync student source code to the cloud.
+- Keep the workshop on `cs/pseudocode-workshop`, separate from the frozen Paper 1 code and the completed notes branch.
+- Do not change production `main`, merge branches, promote or deploy without explicit owner approval.
+- Do not modify Mathematics or Physics content.
+- No implementation begins until the grammar, runtime semantics, UI states and acceptance tests in this specification have been reviewed internally.
+
+## 3. Syllabus boundary
+
+### 3.1 Supported AS constructs
+
+The intended supported subset covers the pseudocode required across Paper 2 Sections 9–12 and the relevant Section 10/11 data and programming objectives.
+
+**Fundamentals**
+- Identifiers, comments (`//`), declarations and constants.
+- `INTEGER`, `REAL`, `CHAR`, `STRING`, `BOOLEAN`, `DATE`.
+- Assignment using `←`.
+- Arithmetic, relational and Boolean expressions.
+- `DIV`, `MOD`, string concatenation using `&`.
+- `INPUT` and `OUTPUT`.
+- Parentheses and Cambridge operator precedence.
+
+**Selection**
+- `IF ... THEN ... ENDIF`.
+- `IF ... THEN ... ELSE ... ENDIF`.
+- Nested IF statements.
+- `CASE OF ... ENDCASE`.
+- Value ranges and a final `OTHERWISE` branch.
+
+**Iteration**
+- Inclusive `FOR ... TO ... NEXT`.
+- `STEP`, including negative increments.
+- `REPEAT ... UNTIL` (body executes at least once).
+- `WHILE ... ENDWHILE` (condition checked before the body).
+
+**Structured programming**
+- Procedures and procedure calls using `CALL`.
+- Functions, return types and `RETURN`.
+- Parameters and arguments.
+- `BYVAL` and `BYREF`; BYVAL is the default.
+- Consecutive parameters may share a BYVAL/BYREF marker, matching the guide.
+- BYREF parameters in procedures; do not allow BYREF function parameters.
+- Local variables, parameter scope and call stack.
+
+**Data structures**
+- Fixed-length, homogeneous 1D and 2D arrays with explicit lower/upper bounds.
+- Array indexing and bounds checking.
+- User-defined record types and field access using dot notation.
+- Arrays of records, including 2D arrays where appropriate.
+
+**Text files**
+- A virtual, in-memory file system.
+- `OPENFILE` in `READ`, `WRITE` or `APPEND` mode.
+- `READFILE`, `WRITEFILE`, `EOF` and `CLOSEFILE`.
+- Reading and writing lines as strings.
+- Correct EOF handling and file-mode behaviour.
+
+**Supplied functions and operators**
+- Implement the Cambridge pseudocode functions relevant to the AS Insert, including `MID`, `RIGHT`, `LENGTH`, `LCASE`, `UCASE`, `INT`, `RAND` and `EOF`.
+- Implement the defined arithmetic, comparison and Boolean operators.
+- The Insert remains authoritative for any function signature supplied in an examination. The workshop should explain signatures and use, not encourage memorising functions that Cambridge supplies.
+
+### 3.2 Explicit exclusions
+
+Do not teach or implement these as AS Paper 2 requirements:
+
+- Object-oriented programming, classes, inheritance, constructors and object methods.
+- Random-file handling.
+- A2 binary search or other A2-only algorithms.
+- Required pseudocode implementations of stacks, queues or linked lists. The current syllabus requires conceptual ADT understanding and array implementation knowledge, not writing their implementation pseudocode.
+- Translation of Cambridge pseudocode into JavaScript, Python or another language.
+- General-purpose operating-system, filesystem or network access.
+
+The workshop may later provide conceptual visualisations for ADTs, but those are not interpreter syntax features and must not be confused with AS pseudocode requirements.
+
+## 4. Learning experience and interface
+
+### 4.1 Main workspace
+
+Desktop layout:
+- **Editor pane:** large pseudocode editor with line numbers and lightweight syntax highlighting.
+- **Execution pane:** output, input prompts and run status.
+- **Inspector pane/tabs:** variables, arrays/records, trace table and call stack.
+- **Snippet/library panel:** reusable algorithm patterns and short explanations.
+- **Reference panel:** searchable Cambridge syntax guide and operator/function reference.
+
+Mobile layout:
+- Stack the editor and execution panels.
+- Use clear tabs for Output, Variables, Trace, Call Stack and Files.
+- Keep Run, Step, Pause and Reset controls visible without horizontal scrolling.
+- Preserve readable code and touch-sized controls.
+
+### 4.2 Editor
+
+- Use a lightweight editor approach that does not require a large framework or a slow external code editor dependency.
+- Preserve a real, keyboard-accessible text input as the editing surface.
+- Provide line numbers, syntax highlighting, matching block hints and clear error underlining/markers.
+- Keep indentation and tabs predictable.
+- Provide basic undo/redo and select-all/copy/paste behaviour through normal browser editing.
+- Do not auto-correct valid Cambridge syntax into another language.
+- Optional autocomplete should be limited to Cambridge keywords and known identifiers; it must never silently rewrite program logic.
+
+### 4.3 Execution controls
+
+Required controls:
+- **Run:** execute until completion, input request, breakpoint, error or execution limit.
+- **Step:** execute the next statement/step.
+- **Pause:** stop a running program at the next safe interpreter boundary.
+- **Continue:** resume after a pause or breakpoint.
+- **Reset:** clear runtime state and return to the start.
+- **Clear output:** clear only the output panel, not the source.
+- **Test:** run the selected test cases and report pass/fail.
+
+When a program reaches `INPUT`, pause execution and display a typed input prompt. Resume only after a valid input has been supplied or the student cancels/resets.
+
+### 4.4 Inspector
+
+**Variables**
+- Show name, declared type, current value and scope.
+- Expand arrays and records.
+- Clearly distinguish an uninitialised value from zero, FALSE or an empty string.
+
+**Trace table**
+- Record line/statement, step number and selected variable values.
+- Allow the student to choose which variables to watch.
+- Support stepping through loops and nested conditions.
+- Keep the trace bounded and allow clearing/resetting it.
+
+**Call stack**
+- Show active procedure/function calls and parameters.
+- Make BYVAL copies and BYREF references observable in a way that helps explain the difference.
+
+**Virtual files**
+- Show the in-memory files available to the current run.
+- Show file contents and the current open mode/pointer where useful.
+- Do not read or write arbitrary files on the student's device.
+
+## 5. Execution and interpreter architecture
+
+### 5.1 Pipeline
+
+Use a conventional, testable pipeline:
+
+1. **Lexer:** convert source text into tokens with line and column positions.
+2. **Parser:** validate Cambridge syntax and produce an abstract syntax tree (AST).
+3. **Static checks:** check declarations, duplicate identifiers, known types, parameter counts and obvious type mismatches where possible.
+4. **Interpreter:** evaluate the AST using explicit environments, typed values and a call stack.
+5. **Execution controller:** handle Run, Step, Pause, Continue, breakpoints, input requests and execution budgets.
+6. **UI adapter:** display output, errors, variable snapshots, trace rows and call-stack changes.
+
+Do not transpile the student's source into JavaScript and do not evaluate source text as JavaScript.
+
+### 5.2 Source locations and diagnostics
+
+Every token and AST node should retain its source line and column.
+
+Diagnostics should include:
+- category: syntax, type/semantic, input or run-time;
+- concise explanation in student-friendly language;
+- exact line and column where possible;
+- the relevant source line;
+- a specific correction hint without silently changing the source.
+
+Examples:
+- missing `ENDIF`;
+- unknown identifier;
+- incorrect number/type/order of parameters;
+- function used as a procedure or procedure used as a value;
+- array index outside declared bounds;
+- division by zero;
+- file operation attempted in the wrong mode;
+- attempt to use a function parameter as BYREF.
+
+### 5.3 Runtime semantics
+
+The interpreter must follow Cambridge behaviour, including:
+- `/` produces a REAL result; `DIV` produces an integer quotient; `MOD` produces the remainder.
+- FOR bounds are inclusive; STEP may be negative.
+- REPEAT executes at least once and tests its condition after the body.
+- WHILE tests its condition before each body execution.
+- CASE checks branches in order; OTHERWISE is last and runs only when no earlier branch applies.
+- A function returns a single value; `RETURN` exits immediately.
+- A procedure is called with `CALL`; a function is used as part of an expression and is not called with `CALL`.
+- BYVAL is the default; BYREF allows a procedure to change the caller's variable.
+- Arrays enforce their declared lower and upper bounds.
+- Records enforce declared field names and field types.
+- Text files use virtual handles and the specified file modes.
+
+### 5.4 Safe, bounded execution
+
+The interpreter must never be able to freeze the StudyHub page indefinitely or access the host environment.
+
+Proposed initial limits (final values to be chosen through performance tests):
+- maximum executed statement steps per run;
+- maximum loop/recursion depth;
+- maximum array cell count and record count;
+- maximum output lines/characters;
+- maximum virtual-file size;
+- maximum trace rows.
+
+When a limit is reached, stop cleanly and explain which limit was reached. The student can reset and correct the algorithm.
+
+Use a Web Worker for execution if it proves reliable on the target browsers; otherwise use cooperative, time-sliced execution with strict step budgets. The editor and controls must remain responsive while a program runs.
+
+No access to:
+- network requests;
+- browser cookies or account sessions;
+- Supabase;
+- arbitrary local files;
+- DOM APIs from interpreted pseudocode;
+- browser storage from interpreted pseudocode;
+- timers/workers/processes created by interpreted pseudocode.
+
+The interpreter may use browser-local storage only through the trusted StudyHub UI for saving the student's editor draft and preferences, never through student pseudocode.
+
+## 6. Reusable algorithm and snippet library
+
+Snippets must be original, syllabus-relevant, editable and accompanied by a short explanation of:
+- what the algorithm does;
+- what variables and data structures it needs;
+- how its key logic works;
+- common mistakes;
+- which syllabus area it practises.
+
+### Initial snippet groups
+
+**Programming foundations**
+- declarations and constants;
+- input/output;
+- validation with REPEAT and WHILE;
+- count-controlled loops;
+- totals, averages and counters;
+- maximum/minimum tracking;
+- procedures and functions;
+- BYVAL and BYREF examples.
+
+**Arrays**
+- 1D traversal;
+- 2D nested traversal;
+- count/filter/total;
+- linear search (found/not found);
+- array initialisation and bounds.
+
+**Sorting**
+- bubble sort ascending;
+- bubble sort descending;
+- bubble sort with early-exit optimisation;
+- trace of adjacent comparisons and swaps.
+
+**Records**
+- declare a record type;
+- create and access record fields;
+- search/process an array of records;
+- 2D array of records where useful.
+
+**Files**
+- read a text file to EOF;
+- search a text file;
+- write a report;
+- append records/lines;
+- parse a delimited line into fields.
+
+No binary-search snippet should be presented as an AS requirement.
+
+## 7. Practice and teacher-style feedback
+
+Feedback should be deterministic and explainable. It must not claim to be an AI teacher or to award official Cambridge marks.
+
+Each built-in task can include:
+- prompt and learning objective;
+- starter pseudocode or a blank editor;
+- input/test cases;
+- expected output;
+- visible marking points or a simple rubric;
+- hints that reveal progressively more detail;
+- a run/trace path;
+- explanation of common mistakes.
+
+The checker should compare observable behaviour and required structural properties where appropriate. It must not mark a program correct merely because it produces one expected output for one test case.
+
+Use multiple test cases, including normal, abnormal and boundary values where relevant. For algorithms, include empty/single-element cases only when those cases are valid under the declared array bounds and task assumptions.
+
+## 8. Persistence and privacy
+
+- Save the current editor draft and local preferences in browser-local storage.
+- Provide explicit export/import of source text as a plain text file.
+- Keep virtual test files inside the current workspace and reset them with the run.
+- Do not sync source code to Supabase or add a new database table.
+- Do not store passwords, personal information or account data in the workshop.
+- Do not add sharing/public publishing in the first release.
+
+## 9. Proposed file layout
+
+Keep the workshop isolated under `cs/paper2/` and use plain static files because the current StudyHub repository has no build step.
+
+Proposed files (names may be adjusted after the grammar design):
+- `pseudocode-workshop.html` — accessible workspace shell.
+- `pseudocode-workshop.css` — editor/workspace responsive styles, reusing `../cs.css` tokens where sensible.
+- `pseudocode-editor.js` — editor, panels and UI state.
+- `pseudocode-lexer.js` — tokenisation and source locations.
+- `pseudocode-parser.js` — grammar and AST construction.
+- `pseudocode-runtime.js` — typed values, environments, expression evaluation and statement execution.
+- `pseudocode-worker.js` — optional worker wrapper for bounded execution.
+- `pseudocode-snippets.js` — original snippet catalogue.
+- `pseudocode-tests.js` — automated lexer/parser/runtime regression tests.
+
+No changes to `cs/app.js`, `cs/sync.js`, `config.js`, Supabase or Paper 1 are required for the standalone workshop.
+
+## 10. Build phases
+
+### Phase A — grammar and semantics
+- Translate the relevant official guide rules into a compact grammar.
+- Define token types, AST nodes, type rules, scopes, parameter semantics and source-location handling.
+- Create lexer/parser tests before implementing the UI.
+
+### Phase B — core interpreter
+- Implement expressions, declarations, assignment, input/output, IF/CASE and loops.
+- Implement statement stepping, run limits and error reporting.
+- Verify the core using small original programs.
+
+### Phase C — structured programming and data
+- Add procedures, functions, parameters, BYVAL/BYREF and call-stack inspection.
+- Add 1D/2D arrays, records and type/bounds checking.
+- Add the relevant built-in functions.
+
+### Phase D — files and algorithms
+- Add the virtual text-file system.
+- Add original algorithm snippets and their tests.
+- Add test-case runner and deterministic feedback.
+
+### Phase E — editor and debugger experience
+- Complete the responsive editor, output/input panel, variable inspector, trace table and breakpoints.
+- Add local draft persistence, import/export and syntax reference.
+- Run accessibility and performance checks.
+
+### Phase F — acceptance and integration
+- Complete the full acceptance suite.
+- Test on desktop and mobile browsers.
+- Only after approval, link the workshop from the Paper 2 overview. Keep production deployment separate and require explicit approval.
+
+## 11. Acceptance test matrix
+
+### 11.1 Language and parser tests
+
+- Valid declarations for each supported data type.
+- Constants and assignment.
+- Arithmetic, relational and Boolean precedence, including parentheses.
+- String concatenation and supplied string/numeric functions.
+- IF, nested IF, CASE, ranges and OTHERWISE.
+- FOR inclusive bounds, STEP positive/negative and nested loops.
+- REPEAT executes once before testing.
+- WHILE may execute zero times.
+- Procedures with and without parameters.
+- Functions with and without parameters and correct return types.
+- BYVAL default, BYREF mutation and invalid BYREF function parameter rejection.
+- 1D/2D arrays with non-1 lower bounds and bounds errors.
+- Record declarations, field access and arrays of records.
+- Text file READ/WRITE/APPEND, EOF, READFILE, WRITEFILE and CLOSEFILE.
+
+### 11.2 End-to-end algorithm tests
+
+1. **Procedure total task:** a `PROCEDURE Total()` declares its variables, initialises a total, repeats a fixed number of times, reads input, accumulates values, outputs the total and is invoked with `CALL Total()`.
+2. **Bubble sort ascending:** known unsorted input produces ascending output; trace shows comparisons and swaps.
+3. **Bubble sort descending:** comparison direction is changed correctly and output is descending.
+4. **Bubble sort early exit:** already sorted input stops after a no-swap pass.
+5. **Linear search found:** stops at the first matching element and reports its index.
+6. **Linear search not found:** reaches the valid upper bound without accessing outside the array.
+7. **2D array traversal:** visits each element exactly once in row/column order.
+8. **Record processing:** accesses the correct fields and processes an array of records.
+9. **Procedure BYREF:** a procedure changes the caller's variable.
+10. **Procedure BYVAL:** a procedure changes only its local copy.
+11. **Function return:** a function's returned value is captured in an expression/assignment without `CALL`.
+12. **Text-file search:** reads lines to EOF, stops on a match, handles an empty file and closes the file.
+13. **Validation loop:** REPEAT and WHILE produce their distinct expected behaviours.
+
+### 11.3 Debugger and safety tests
+
+- Step executes one statement and updates the trace.
+- Breakpoints pause before the selected line executes.
+- Continue resumes from the pause.
+- Reset restores initial state.
+- INPUT pauses and resumes with the entered value.
+- Runtime errors include source locations.
+- Infinite loops stop at the execution budget.
+- Excessive recursion stops at the recursion limit.
+- Oversized arrays and output stop with clear diagnostics.
+- Student source cannot execute JavaScript, access the network, read host files or access StudyHub account data.
+- UI remains responsive during a long bounded run.
+
+### 11.4 Responsive and accessibility tests
+
+- Desktop layout at 1280px and 1440px.
+- Tablet layout around 768px.
+- Narrow mobile layout around 320–390px.
+- Keyboard-only operation for editor controls, tabs, dialogs and execution controls.
+- Visible focus, accessible labels and live status announcements.
+- Code remains readable without horizontal page overflow.
+- Output, errors and trace tables remain usable on mobile.
+
+## 12. Open design decisions to resolve before implementation
+
+1. Exact supported DATE literal/input semantics, based on the guide and exam expectations.
+2. Whether the first editor uses a lightweight textarea/highlight overlay or a small maintained editor library; prefer the lowest-lag accessible option.
+3. Exact run/trace/recursion/array/file limits after performance tests.
+4. Whether the Web Worker approach works consistently in local development and Vercel static hosting; retain a bounded fallback if needed.
+5. How to display a test report when a task has multiple expected outputs or structural marking points.
+6. Whether a small built-in task set should be included in the first release or introduced after the interpreter is stable.
+
+No open decision permits use of `eval`, cloud execution, paid services or changes to the production database.
+
+---
+
+## 13. Definition of done
+
+The workshop is ready for owner review when:
+- the supported grammar and semantics match the official Cambridge guide;
+- all acceptance tests pass;
+- the interpreter is bounded and cannot execute arbitrary JavaScript;
+- output, input, stepping, trace, variables, breakpoints and errors work reliably;
+- the algorithm snippet library covers the useful AS patterns without A2 scope leakage;
+- the interface is responsive, accessible and demonstrably low-lag;
+- source and progress remain local-only;
+- all work is isolated from Paper 1 and production.
+
+**Current state:** specification only. No interpreter, editor, worker, database change, production integration or deployment has been made.
