@@ -186,7 +186,7 @@ var PseudocodeLexer = (function () {
       }
 
       if (isDigit(ch)) {
-        var numberMatch = rest.match(/^\\d+\\.\\d+/);
+        var numberMatch = rest.match(/^\d+\.\d+/);
         if (numberMatch) {
           var realRaw = numberMatch[0];
           var realValue = Number(realRaw);
@@ -200,7 +200,7 @@ var PseudocodeLexer = (function () {
           add("REAL_LITERAL", realValue, realRaw, startLine, startColumn);
           continue;
         }
-        var integerMatch = rest.match(/^\\d+/);
+        var integerMatch = rest.match(/^\d+/);
         var integerRaw = integerMatch[0];
         var integerValue = Number(integerRaw);
         if (!Number.isSafeInteger(integerValue)) {
