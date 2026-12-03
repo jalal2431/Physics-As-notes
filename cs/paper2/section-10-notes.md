@@ -2408,6 +2408,100 @@ State the new values for:
 
 </details>
 
+
+## Question 25 — Search a text file [6]
+
+A text file `MemberIDs.txt` contains one member ID on each line. Write pseudocode to search for a TargetID. The algorithm must stop when the ID is found or when the end of the file is reached. It must output whether the ID was found and close the file.
+
+<details>
+<summary>Suggested answer and marking guidance</summary>
+
+```text
+DECLARE LineOfText, TargetID : STRING
+DECLARE Found : BOOLEAN
+
+INPUT TargetID
+Found ← FALSE
+
+OPENFILE "MemberIDs.txt" FOR READ
+
+WHILE NOT EOF("MemberIDs.txt") AND Found = FALSE
+    READFILE "MemberIDs.txt", LineOfText
+    IF LineOfText = TargetID THEN
+        Found ← TRUE
+    ENDIF
+ENDWHILE
+
+CLOSEFILE "MemberIDs.txt"
+
+IF Found = TRUE THEN
+    OUTPUT "ID found"
+ELSE
+    OUTPUT "ID not found"
+ENDIF
+```
+
+Marking points:
+- suitable STRING and BOOLEAN declarations;
+- input TargetID and initialise Found;
+- open the correct file in READ mode;
+- EOF-controlled loop and READFILE inside the loop;
+- compare the line with TargetID and stop after a match;
+- close the file and output the correct result.
+
+</details>
+
+## Question 26 — Bubble sort efficiency [3]
+
+An improved bubble sort uses a Boolean variable Swapped. It is set to FALSE at the start of each pass and set to TRUE whenever two values are swapped.
+
+Explain how this can reduce the amount of processing. [3]
+
+<details>
+<summary>Suggested answer and marking guidance</summary>
+
+- If any swap occurs, Swapped becomes TRUE, showing that at least one pair was out of order.
+- If Swapped remains FALSE for a complete pass, no adjacent pair needed swapping, so the array is already sorted.
+- The algorithm can stop without performing the remaining passes, reducing unnecessary comparisons.
+
+</details>
+
+## Question 27 — Two-dimensional array of records [4]
+
+A school stores a result record for each of 4 students in each of 3 subjects. Each record contains Mark (INTEGER) and Grade (CHAR).
+
+(a) Define the record type. [2]  
+(b) Declare a suitable 2D array. [1]  
+(c) Write a statement to store grade 'A' for student 2, subject 3. [1]
+
+<details>
+<summary>Suggested answer and marking guidance</summary>
+
+(a)
+
+```text
+TYPE ResultRecord
+    DECLARE Mark : INTEGER
+    DECLARE Grade : CHAR
+ENDTYPE
+```
+
+(b)
+
+```text
+DECLARE Results : ARRAY[1:4,1:3] OF ResultRecord
+```
+
+(c)
+
+```text
+Results[2,3].Grade ← 'A'
+```
+
+The two indices select the student and subject. Dot notation selects the Grade field inside that record.
+
+</details>
+
 # 14. Quick revision sheet
 
 ## Data types
