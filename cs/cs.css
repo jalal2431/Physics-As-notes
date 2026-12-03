@@ -95,3 +95,18 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 #fde-current{margin:.65rem 0;padding:.65rem .8rem;border-left:4px solid #38bdf8;border-radius:8px;background:#0b1b27;color:#dbeafe}
 #fe-count{font-variant-numeric:tabular-nums}
 @media(max-width:520px){.fde-visual{padding:.4rem}.fde-visual svg{min-width:760px}}
+
+
+/* Phase 2: chapter cheat-sheet cards */
+.cheat-card{padding:0;overflow:hidden}
+.cheat-card>summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem;cursor:pointer;list-style:none}
+.cheat-card>summary::-webkit-details-marker{display:none}
+.cheat-card>summary:after{content:'+';font-size:1.25rem;color:var(--mut);flex:0 0 auto}
+.cheat-card[open]>summary:after{content:'−'}
+.cheat-card[open]>summary{border-bottom:1px solid var(--line)}
+.cheat-content{padding:1rem}
+.cheat-content h3{margin:1rem 0 .4rem;font-size:1rem}
+.cheat-content h3:first-child{margin-top:0}
+.cheat-content ul,.cheat-content ol{padding-left:1.25rem;margin:.4rem 0 .8rem}
+.cheat-content li{margin:.25rem 0}
+.cheat-content .note{margin:.8rem 0}
