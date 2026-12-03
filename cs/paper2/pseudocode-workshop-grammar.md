@@ -158,13 +158,11 @@ arrayElementType    ::= scalarType | identifier
 
 bound               ::= integerExpression
 
-recordTypeDeclaration
-                    ::= "TYPE" identifier newline recordFieldDeclaration
+recordTypeDeclaration ::= "TYPE" identifier newline recordFieldDeclaration
                         { newline recordFieldDeclaration }
                         newline "ENDTYPE"
 
-recordFieldDeclaration
-                    ::= "DECLARE" identifier ":" typeReference
+recordFieldDeclaration ::= "DECLARE" identifier ":" typeReference
 ```
 
 Rules:
