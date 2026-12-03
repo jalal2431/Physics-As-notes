@@ -2053,3 +2053,27 @@ Resume the overall Paper 2 audit: formally close the global Sections 9–12 syll
 
 ### Resume phrase
 Resume StudyHub Paper 2 at Section 65: the global Sections 9–12 research gate is closed; begin Chapter 1 notes using the saved Section 9 research, then run the notes-only answerability audit before Chapter 2.
+
+
+## 66. Section 9 first complete notes draft saved — quality audit is next — 4 December 2026
+
+**Notes:** `cs/paper2/section-9-notes.md`  
+**Notes blob SHA:** `57f58fcad583519f57f78d57a72b5c03c1a8c119`  
+**Research update commit:** `5293121b6dd32c0fe67c5c14f59e313646c38af8`
+
+### Work completed
+- Created a substantial original Section 9 teaching draft from the preserved research. It covers all listed Section 9 syllabus areas, from abstraction/decomposition through algorithms, identifiers, IPO, constructs, representations, translations, stepwise refinement and logic.
+- Added a full worked scenario, worked conversion among structured English/pseudocode/flowchart, three flowchart diagrams, trace checking, exam technique, common errors, a revision sheet and a syllabus checklist.
+- Added 13 original exam-style questions with suggested answers and marking guidance.
+- Ran first-pass automated checks: all key syllabus terms present, 13 questions found, 21 checklist items, three Mermaid diagrams, balanced Markdown code fences and no obsolete syllabus-version claim.
+- Corrected flowchart process labels to use assignment arrows.
+
+### Status and next work
+- This is the first complete teaching draft, not a final approved chapter.
+- Next: conduct a rigorous notes-only answerability audit against each Section 9 objective and representative theory, abstraction, decomposition, identifier-table, IPO, structured-English, flowchart, pseudocode, translation, stepwise-refinement and Boolean-logic question forms.
+- Fix any missing explanation, misleading example, syntax issue or inadequate practice question before moving on.
+- Then create and test the StudyHub Paper 2 page/navigation for this chapter, keeping Paper 1 untouched.
+- Do not begin Section 10 notes until Section 9 passes its content and answerability audit.
+- Pseudocode workshop remains deferred until all four chapters are complete.
+
+**Resume phrase:** Resume StudyHub Paper 2 from Section 66; independently audit Section 9 notes for syllabus completeness and notes-only answerability, improve them, then integrate the Paper 2 page before Chapter 10.
