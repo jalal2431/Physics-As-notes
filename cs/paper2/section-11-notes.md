@@ -603,7 +603,7 @@ Do not write `CALL LENGTH(Name)`. CALL is used to call procedures, not functions
 
 # 7. Selection
 
-Selection allows an algorithm to choose which statements to execute based on a condition.
+Selection allows an algorithm to choose which statements to execute based on a condition. The condition must evaluate to a BOOLEAN value.
 
 The syllabus requires IF statements, including nested IF, and CASE statements.
 
@@ -839,7 +839,7 @@ REPEAT
 UNTIL Condition
 ```
 
-The loop repeats until the condition becomes TRUE.
+The loop repeats until the condition becomes TRUE. The condition must evaluate to a BOOLEAN value.
 
 Example: request a password until it is correct.
 
@@ -880,7 +880,7 @@ WHILE Condition
 ENDWHILE
 ```
 
-The loop continues while the condition is TRUE. It stops when the condition becomes FALSE.
+The loop continues while the condition is TRUE. It stops when the condition becomes FALSE. The condition must evaluate to a BOOLEAN value.
 
 Example: count while the value is positive.
 
