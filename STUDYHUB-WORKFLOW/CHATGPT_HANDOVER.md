@@ -1858,3 +1858,31 @@ The owner confirmed the research → chapter-specific research → notes-writing
 **Next:** Continue Chapter 1 Section 9 research, complete the question-to-mark-scheme evidence map and flowchart conventions, then draft Chapter 1 only after the research is complete. Perform the notes-only answerability audit before moving to Chapter 2.
 
 **Resume phrase:** Resume StudyHub Paper 2 from Section 58; finish Chapter 1 Section 9 research before writing its notes.
+
+
+## 59. Section 9 question-to-assessment map and flowchart evidence — 4 December 2026
+
+**Paper 2 research branch:** `cs/paper2-notes`  
+**Research file:** `cs/paper2/RESEARCH.md`  
+**Research update:** Section 19 added; it maps every Section 9 syllabus skill to representative question forms, examiner observations and expected answer qualities.
+
+### Work completed
+- Reviewed the Cambridge May/June 2024 Paper 21 question paper and official mark scheme. Question 2(a) is a direct five-mark flowchart-completion task. The mark scheme separately credits initialisation, input counting, comparison/conditional update, a correctly tested completion condition with labelled branches, and either output or looping back.
+- Verified the basic flowchart symbols and their functions against the Cambridge-endorsed *Cambridge IGCSE and O Level Computer Science* second edition, Section 7.2, while treating the current 9618 paper and Cambridge mark scheme as the assessment authority.
+- Inspected the May/June 2026 Paper 2 examiner report for variants 21 and 22. Added evidence for count-controlled iteration and STEP tracing; Boolean logic using exact Cambridge syntax and correct brackets; converting scenarios into ordered algorithm steps; abstraction and task-relevant data; identifier tables/design artefacts; structured-English coherence and precision.
+- Added a per-skill map covering abstraction, abstract models, decomposition, algorithm definition, identifiers/identifier tables, IPO, sequence/selection/iteration, structured English, representation translation, stepwise refinement and logic statements.
+- Explicitly distinguished direct assessment evidence from integrated evidence. Standalone recent-paper evidence for decomposition and stepwise refinement remains less direct; they remain mandatory syllabus objectives and will be taught and assessed with original scenarios rather than falsely presented as frequent recent standalone questions.
+
+### Current status
+- Overall Paper 2 research: expanded, not declared complete.
+- Chapter 1 Section 9 research: substantial progress; not yet complete.
+- No Paper 2 notes have been drafted and no pseudocode interpreter code has been built.
+- Paper 1 remains frozen at Section 52; no merge, production deployment or promotion.
+
+### Next work
+1. Inspect remaining 2024–2025 variants for direct/integrated Section 9 evidence, especially decomposition, refinement, IPO and structured-English/flowchart tasks.
+2. Verify June 2025 identifier-table question and mark expectations.
+3. Complete the Section 9 syllabus/pseudocode-guide coverage cross-check and freeze the research checklist.
+4. Only then draft Chapter 1 and perform the notes-only answerability audit before moving to Chapter 2.
+
+**Resume phrase:** Resume StudyHub Paper 2 from Section 59; finish remaining 2024–2025 Section 9 evidence and identifier-table mark-scheme check before drafting Chapter 1.
