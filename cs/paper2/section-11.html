@@ -1,0 +1,1039 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Section 11 — Programming | StudyHub</title>
+<meta name="description" content="Cambridge 9618 Paper 2 Section 11 notes covering declarations, expressions, input/output, selection, iteration, procedures, functions and parameter passing.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../cs.css">
+<style>
+.paper2-nav{display:flex;gap:.45rem;overflow-x:auto;padding:.55rem 0;scrollbar-width:thin}
+.paper2-nav a{white-space:nowrap;text-decoration:none;color:var(--mut);padding:.42rem .72rem;border:1px solid var(--line);border-radius:999px;font-size:.82rem}
+.paper2-nav a:hover{color:var(--fg);background:var(--card2)}
+.draft-status{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line);background:var(--card2);padding:.35rem .7rem;border-radius:999px;font-size:.78rem;color:var(--mut)}
+#notes-content{max-width:920px;margin:1.2rem auto 4rem}
+#notes-content h2{font-size:clamp(1.4rem,3vw,1.85rem);margin:2.3rem 0 .8rem;padding-top:.4rem;border-top:1px solid var(--line)}
+#notes-content h3{font-size:1.12rem;margin:1.45rem 0 .5rem;color:var(--ac)}
+#notes-content h4{font-size:1rem;margin:1rem 0 .4rem;color:var(--fg)}
+#notes-content p{max-width:82ch;margin:.65rem 0}
+#notes-content ul,#notes-content ol{padding-left:1.55rem;margin:.65rem 0 1rem}
+#notes-content li{margin:.28rem 0}
+#notes-content blockquote{border-left:3px solid var(--ac);background:var(--card);padding:.7rem 1rem;margin:1rem 0;border-radius:0 12px 12px 0}
+#notes-content pre{white-space:pre;overflow:auto;background:#06100b;border:1px solid var(--line);border-radius:12px;padding:1rem;font:.86rem/1.55 'JetBrains Mono',monospace;margin:1rem 0}
+#notes-content code{font-family:'JetBrains Mono',monospace;font-size:.9em}
+#notes-content p code,#notes-content li code,#notes-content td code{background:var(--card2);padding:.1rem .28rem;border-radius:5px}
+#notes-content .table-wrap{overflow-x:auto;margin:1rem 0}
+#notes-content table{width:100%;border-collapse:collapse;font-size:.92rem}
+#notes-content th,#notes-content td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top}
+#notes-content th{background:var(--card2);color:var(--fg)}
+#notes-content details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.75rem 1rem;margin:1rem 0}
+#notes-content summary{cursor:pointer;color:var(--ac);font-weight:600}
+#notes-content details[open] summary{margin-bottom:.75rem}
+#notes-content hr{border:0;border-top:1px solid var(--line);margin:2rem 0}
+#notes-content .mermaid{background:#091810;text-align:center}
+#notes-content .check-item{list-style:none;margin-left:-1rem}
+#notes-content .check-symbol{display:inline-block;color:var(--ac);font:600 1rem JetBrains Mono,monospace;margin-right:.45rem}
+@media(max-width:640px){#notes-content{margin-inline:.15rem}#notes-content pre{font-size:.78rem;padding:.75rem}#notes-content table{font-size:.82rem}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to notes</a>
+<header class="top"><div class="wrap">
+<div class="bar"><a class="brand" href="index.html"><i></i>AS Computer Science · Paper 2</a><a class="btn g" href="index.html">← Paper 2 overview</a><a class="btn g" href="section-10.html">← Section 10</a><span class="tag">9618 · Section 11</span><span class="draft-status">First teaching draft · under audit</span></div>
+<nav class="paper2-nav" aria-label="Section 11 navigation">
+<a href="#1-variables-and-declarations">Variables</a><a href="#2-constants">Constants</a><a href="#3-assignment-statements">Assignment</a><a href="#4-expressions-and-operators">Expressions</a><a href="#5-input-and-output">I/O</a><a href="#6-built-in-and-library-functions">Functions in Insert</a><a href="#7-selection">Selection</a><a href="#8-iteration">Loops</a><a href="#9-procedures">Procedures</a><a href="#10-functions">Functions</a><a href="#11-passing-parameters-byval-and-byref">BYVAL/BYREF</a><a href="#15-original-exam-style-practice">Practice</a><a href="#17-syllabus-coverage-checklist">Checklist</a>
+</nav></div></header>
+<main class="wrap" id="main" tabindex="-1">
+<header class="hero"><div><div class="eyebrow">Cambridge International · 9618 · Paper 2</div><h1>Programming</h1><p>Master Cambridge pseudocode: declarations, constants, expressions, input/output, selection, loops, procedures, functions and parameter passing.</p><p class="sub">Paper 2 · Section 11 · Syllabus 2027–2029</p><div class="row"><span class="tag">11.1 Programming basics</span><span class="tag">11.2 Programming constructs</span><span class="tag">11.3 Structured programming</span></div></div><div class="hero-art"><svg viewBox="0 0 420 220" role="img" aria-label="Programming flow from input through condition and loop to output"><g fill="#10251c" stroke="#4ade80" stroke-width="2"><rect x="20" y="20" width="95" height="38" rx="18"/><path d="M67 58 V83"/><path d="M67 83 L112 105 L67 127 L22 105 Z"/><rect x="145" y="85" width="110" height="40" rx="7"/><rect x="300" y="85" width="95" height="40" rx="18"/></g><g stroke="#a3e635" stroke-width="2" fill="none"><path d="M112 105 H145 M255 105 H300 M200 125 V155 H67 V127"/></g><g fill="#d1fae5" font-family="Inter,sans-serif" font-size="12" text-anchor="middle"><text x="67" y="44">INPUT</text><text x="67" y="109">Condition?</text><text x="200" y="109">PROCESS</text><text x="347" y="109">OUTPUT</text></g></svg></div></header>
+<div class="panel" style="padding:1rem"><b>Chapter status:</b> First teaching draft. Content is being checked against the current syllabus, official pseudocode syntax and representative question styles.</div>
+<article id="notes-content"><h2 id="section-11-programming">Section 11 — Programming</h2>
+<h3 id="paper-2-chapter-3-cambridge-international-as-a-level-computer-science-9618">Paper 2 Chapter 3 · Cambridge International AS &amp; A Level Computer Science 9618</h3>
+<p><strong>Exam target:</strong> May/June 2027   <strong>Syllabus:</strong> 2027–2029 (latest published update: Version 2, December 2025)   <strong>Status:</strong> First teaching draft — awaiting coverage and notes-only answerability audit   <strong>Research source:</strong> <code>cs/paper2/RESEARCH.md</code>, Sections 1–18, 25–26 and 31   <strong>Pseudocode authority:</strong> Cambridge 9618 Pseudocode Guide for Teachers for examinations in 2027–2029.</p>
+<blockquote><p>These are original teaching notes. They explain Cambridge pseudocode conventions and use original examples and practice. They do not reproduce Cambridge examination questions or mark schemes.</p></blockquote>
+<hr>
+<h3 id="what-this-chapter-teaches">What this chapter teaches</h3>
+<p>Section 11 develops the programming knowledge and skills needed to turn an algorithm into accurate, structured pseudocode.</p>
+<p>By the end of this chapter, you should be able to:</p>
+<ol><li>Declare variables and constants.</li><li>Use assignment statements.</li><li>Construct and evaluate expressions.</li><li>Use input and output statements.</li><li>Read and use functions supplied in the examination Insert.</li><li>Use selection with IF, ELSE, nested IF and CASE.</li><li>Use iteration with FOR, REPEAT and WHILE.</li><li>Choose and justify an appropriate loop.</li><li>Define and call procedures.</li><li>Define and use functions that return a value.</li><li>Explain subroutine interfaces, parameters, arguments and return values.</li><li>Use BYVAL and BYREF correctly.</li><li>Write clear, efficient pseudocode that follows the requirements exactly.</li></ol>
+<p><strong>Relationship with the other chapters</strong></p>
+<ul><li>Section 9 taught how to analyse a problem and design an algorithm.</li><li>Section 10 taught the data types and structures that algorithms use.</li><li>Section 11 teaches the full pseudocode syntax and structured programming techniques.</li><li>Section 12 teaches software-development methods, program design, testing and maintenance.</li></ul>
+<hr>
+<h2 id="1-variables-and-declarations">1. Variables and declarations</h2>
+<h3 id="11-what-is-a-variable">1.1 What is a variable?</h3>
+<p>A <strong>variable</strong> is a named storage location whose value can change while a program is running.</p>
+<p>Examples:</p>
+<ul><li><code>Score</code> stores a student&#39;s current score.</li><li><code>Total</code> stores a running total.</li><li><code>Attempts</code> stores how many attempts have been made.</li><li><code>IsValid</code> stores a TRUE/FALSE result.</li></ul>
+<p>A variable has:</p>
+<ul><li>an identifier (name);</li><li>a data type;</li><li>a current value.</li></ul>
+<p>The name should describe the variable&#39;s purpose, and the data type must be suitable for the values it stores.</p>
+<h3 id="12-declaring-variables">1.2 Declaring variables</h3>
+<p>It is good practice to declare variables explicitly in Cambridge pseudocode.</p>
+<p>General form:</p>
+<pre><code class="language-text">DECLARE Identifier : DataType</code></pre>
+<p>Examples:</p>
+<pre><code class="language-text">DECLARE Counter : INTEGER
+DECLARE TotalToPay : REAL
+DECLARE GameOver : BOOLEAN
+DECLARE StudentName : STRING</code></pre>
+<p>A declaration tells the reader:</p>
+<ul><li>the identifier being used;</li><li>the data type of the variable.</li></ul>
+<h4 id="declaring-several-variables">Declaring several variables</h4>
+<p>Variables of the same data type may be declared together.</p>
+<pre><code class="language-text">DECLARE Row, Column, Index : INTEGER
+DECLARE FirstName, LastName : STRING</code></pre>
+<p>If variables have different data types, declare them separately.</p>
+<h4 id="choosing-the-correct-type">Choosing the correct type</h4>
+<p>Use the Section 10 data-type rules:</p>
+<ul><li>INTEGER for whole-number counts and indices;</li><li>REAL for values that may contain decimals;</li><li>CHAR for one character;</li><li>STRING for text;</li><li>BOOLEAN for TRUE/FALSE values;</li><li>DATE for calendar dates.</li></ul>
+<p>Do not choose a data type merely because the value looks numeric. An ID code containing leading zeros or letters may need to be STRING.</p>
+<h3 id="13-initialising-variables">1.3 Initialising variables</h3>
+<p><strong>Initialisation</strong> means giving a variable its starting value before it is used.</p>
+<p>Examples:</p>
+<pre><code class="language-text">Counter ← 0
+Total ← 0.0
+Found ← FALSE
+StudentName ← &quot;&quot;</code></pre>
+<p>Initialise:</p>
+<ul><li>counters to zero;</li><li>totals to zero;</li><li>Boolean flags to the appropriate starting state;</li><li>loop-control variables before a WHILE loop;</li><li>any variable whose previous value must not affect the current calculation.</li></ul>
+<h4 id="why-is-initialisation-important">Why is initialisation important?</h4>
+<p>If a variable is used before it receives a known value, the algorithm may use an undefined or unintended value.</p>
+<p>Example:</p>
+<pre><code class="language-text">Total ← Total + Price</code></pre>
+<p>This is only meaningful if Total has already been initialised or assigned a valid value.</p>
+<p>Correct:</p>
+<pre><code class="language-text">Total ← 0
+Total ← Total + Price</code></pre>
+<hr>
+<h2 id="2-constants">2. Constants</h2>
+<h3 id="21-what-is-a-constant">2.1 What is a constant?</h3>
+<p>A <strong>constant</strong> is a named value that does not change while the program runs.</p>
+<p>Constants are useful when:</p>
+<ul><li>a value is used several times;</li><li>a value has a meaningful name;</li><li>the value may need to be changed in one place;</li><li>using a name makes the pseudocode easier to understand.</li></ul>
+<p>Example:</p>
+<pre><code class="language-text">CONSTANT HourlyRate = 6.50
+CONSTANT MaximumAttempts = 3
+CONSTANT SchoolName = &quot;North Campus&quot;</code></pre>
+<h3 id="22-declaring-constants">2.2 Declaring constants</h3>
+<p>General form:</p>
+<pre><code class="language-text">CONSTANT Identifier = LiteralValue</code></pre>
+<p>Constants are normally declared near the beginning of the pseudocode.</p>
+<p><strong>Important Cambridge rule:</strong> the value assigned to a constant must be a literal value. Do not use a variable, another constant or an expression as the value in the constant declaration.</p>
+<p>Correct:</p>
+<pre><code class="language-text">CONSTANT VATRate = 0.20
+CONSTANT MaximumItems = 50</code></pre>
+<p>Not suitable as a constant declaration:</p>
+<pre><code class="language-text">CONSTANT FinalPrice = Price * 1.20</code></pre>
+<p>FinalPrice depends on a variable and an expression, so it should be calculated using an assignment statement instead.</p>
+<h3 id="23-variable-versus-constant">2.3 Variable versus constant</h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">Variable</th><th scope="col">Constant</th></tr></thead><tbody><tr><td>Value can change</td><td>Value does not change</td></tr><tr><td>Declared using DECLARE</td><td>Declared using CONSTANT</td></tr><tr><td>Useful for counters, totals and changing data</td><td>Useful for fixed rates, limits and fixed text</td></tr><tr><td>Example: <code>Total ← Total + Price</code></td><td>Example: <code>CONSTANT MaxAttempts = 3</code></td></tr></tbody></table></div>
+<hr>
+<h2 id="3-assignment-statements">3. Assignment statements</h2>
+<h3 id="31-assignment-operator">3.1 Assignment operator</h3>
+<p>Cambridge pseudocode uses the left arrow:</p>
+<pre><code class="language-text">Identifier ← Expression</code></pre>
+<p>The expression on the right is evaluated, and its value is stored in the variable on the left. The value must have a data type compatible with the variable.</p>
+<p>Example:</p>
+<pre><code class="language-text">Counter ← 0
+Counter ← Counter + 1
+TotalToPay ← NumberOfHours * HourlyRate</code></pre>
+<p>The arrow means <strong>assign the value</strong>, not “is equal to” in a mathematical equation.</p>
+<h4 id="assignment-versus-comparison">Assignment versus comparison</h4>
+<p>These are different:</p>
+<ul><li><code>Score ← 50</code> assigns 50 to Score.</li><li><code>Score = 50</code> tests whether Score is equal to 50.</li></ul>
+<p>Use the arrow for assignment and the equals sign in a condition.</p>
+<h3 id="32-updating-a-variable">3.2 Updating a variable</h3>
+<p>A variable can be updated using its existing value.</p>
+<p>Examples:</p>
+<pre><code class="language-text">Counter ← Counter + 1
+Total ← Total + Price
+Attempts ← Attempts - 1</code></pre>
+<p>For <code>Counter ← Counter + 1</code>:</p>
+<ol><li>Read the current value of Counter.</li><li>Add 1.</li><li>Store the result back in Counter.</li></ol>
+<p>This is commonly used for counters and running totals.</p>
+<h3 id="33-assigning-to-data-structure-elements">3.3 Assigning to data-structure elements</h3>
+<p>The left side of an assignment can refer to an individual element of a data structure.</p>
+<p>Examples:</p>
+<pre><code class="language-text">Marks[3] ← 72
+Student.YearGroup ← 12
+Results[2,3].Grade ← &#39;A&#39;</code></pre>
+<p>The value must have a data type compatible with the element or field being assigned.</p>
+<hr>
+<h2 id="4-expressions-and-operators">4. Expressions and operators</h2>
+<p>An <strong>expression</strong> combines values, variables, operators and sometimes function calls to produce a result.</p>
+<p>Examples:</p>
+<pre><code class="language-text">Total + Price
+NumberOfHours * HourlyRate
+Mark &gt;= PassMark
+LENGTH(Name) + 2</code></pre>
+<p>The result must be suitable for the variable or operation where it is used.</p>
+<h3 id="41-arithmetic-operators">4.1 Arithmetic operators</h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">Operator</th><th scope="col">Meaning</th><th scope="col">Example</th></tr></thead><tbody><tr><td><code>+</code></td><td>Addition</td><td><code>Total ← A + B</code></td></tr><tr><td><code>-</code></td><td>Subtraction</td><td><code>Difference ← A - B</code></td></tr><tr><td><code>*</code></td><td>Multiplication</td><td><code>Area ← Length * Width</code></td></tr><tr><td><code>/</code></td><td>Division</td><td><code>Average ← Total / Count</code></td></tr><tr><td><code>DIV</code></td><td>Integer division: quotient without the fractional part</td><td><code>17 DIV 5</code> gives 3</td></tr><tr><td><code>MOD</code></td><td>Remainder after integer division</td><td><code>17 MOD 5</code> gives 2</td></tr></tbody></table></div>
+<h4 id="division-versus-div">Division versus DIV</h4>
+<p>This distinction is important.</p>
+<p>Suppose A = 17 and B = 5.</p>
+<ul><li><code>A / B</code> produces 3.4, a REAL result.</li><li><code>A DIV B</code> produces 3, the integer quotient.</li><li><code>A MOD B</code> produces 2, the remainder.</li></ul>
+<p>The result of <code>/</code> should be treated as REAL, even if both operands are INTEGER.</p>
+<h4 id="common-uses-of-div-and-mod">Common uses of DIV and MOD</h4>
+<p>To check whether a number is even:</p>
+<pre><code class="language-text">IF Number MOD 2 = 0 THEN
+    OUTPUT &quot;Even&quot;
+ELSE
+    OUTPUT &quot;Odd&quot;
+ENDIF</code></pre>
+<p>To extract the number of full groups of 5:</p>
+<pre><code class="language-text">Groups ← Number DIV 5</code></pre>
+<p>To find how many items remain after forming full groups of 5:</p>
+<pre><code class="language-text">Remainder ← Number MOD 5</code></pre>
+<h3 id="42-operator-precedence">4.2 Operator precedence</h3>
+<p>Multiplication and division have higher precedence than addition and subtraction.</p>
+<p>For example:</p>
+<pre><code class="language-text">Result ← 4 + 3 * 2</code></pre>
+<p>The multiplication occurs first, so Result becomes 10.</p>
+<p>Use parentheses to make the intended order explicit:</p>
+<pre><code class="language-text">Result ← (4 + 3) * 2</code></pre>
+<p>This produces 14.</p>
+<p>In a complex expression, parentheses reduce ambiguity and make the pseudocode easier to read.</p>
+<h3 id="43-relational-operators">4.3 Relational operators</h3>
+<p>Relational operators compare two values. The result is always BOOLEAN: TRUE or FALSE.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Operator</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>&gt;</code></td><td>Greater than</td></tr><tr><td><code>&lt;</code></td><td>Less than</td></tr><tr><td><code>&gt;=</code></td><td>Greater than or equal to</td></tr><tr><td><code>&lt;=</code></td><td>Less than or equal to</td></tr><tr><td><code>=</code></td><td>Equal to</td></tr><tr><td><code>&lt;&gt;</code></td><td>Not equal to</td></tr></tbody></table></div>
+<p>Examples:</p>
+<pre><code class="language-text">Mark &gt;= 50
+Age &lt; 18
+Status &lt;&gt; &quot;Closed&quot;</code></pre>
+<p>Do not confuse assignment <code>←</code> with comparison <code>=</code>.</p>
+<h3 id="44-logic-operators">4.4 Logic operators</h3>
+<p>The three logic operators are:</p>
+<ul><li>AND</li><li>OR</li><li>NOT</li></ul>
+<p>They operate on BOOLEAN values and produce BOOLEAN results.</p>
+<p>Examples:</p>
+<pre><code class="language-text">IsRegistered = TRUE AND HasPaid = TRUE
+Age &gt;= 14 AND Age &lt;= 17
+NOT IsClosed</code></pre>
+<p>Use parentheses to make complex conditions clear.</p>
+<p>Example:</p>
+<pre><code class="language-text">IsRegistered = TRUE AND
+(HasStudentCard = TRUE OR HasPermission = TRUE)</code></pre>
+<p>The brackets group the two alternative permission conditions.</p>
+<h3 id="45-string-concatenation">4.5 String concatenation</h3>
+<p>The <code>&amp;</code> operator joins strings.</p>
+<p>Example:</p>
+<pre><code class="language-text">FullName ← FirstName &amp; &quot; &quot; &amp; LastName</code></pre>
+<p>If FirstName is &quot;Amina&quot; and LastName is &quot;Khan&quot;, FullName becomes &quot;Amina Khan&quot;.</p>
+<p>The operator joins strings; it does not perform arithmetic addition.</p>
+<h3 id="46-type-compatibility-in-expressions">4.6 Type compatibility in expressions</h3>
+<p>The values and operators used in an expression must be compatible.</p>
+<p>Examples:</p>
+<ul><li>Adding two INTEGER values produces an INTEGER result.</li><li>Dividing using <code>/</code> produces a REAL result.</li><li>Comparing two values produces a BOOLEAN result.</li><li>Concatenating strings produces a STRING result.</li></ul>
+<p>If the result is stored in a variable, the variable must be of a suitable type.</p>
+<hr>
+<h2 id="5-input-and-output">5. Input and output</h2>
+<h3 id="51-input">5.1 INPUT</h3>
+<p>Use INPUT to obtain a value and store it in a variable.</p>
+<p>General form:</p>
+<pre><code class="language-text">INPUT Identifier</code></pre>
+<p>Example:</p>
+<pre><code class="language-text">DECLARE StudentName : STRING
+DECLARE Mark : INTEGER
+
+INPUT StudentName
+INPUT Mark</code></pre>
+<p>The identifier must refer to a variable. It may also refer to an individual element of a data structure, such as an array element or record field.</p>
+<h3 id="52-output">5.2 OUTPUT</h3>
+<p>Use OUTPUT to display one or more values.</p>
+<p>General form:</p>
+<pre><code class="language-text">OUTPUT Value</code></pre>
+<p>Several values can be output in one statement, separated by commas.</p>
+<p>Examples:</p>
+<pre><code class="language-text">OUTPUT Score
+OUTPUT &quot;You have &quot;, Lives, &quot; lives left&quot;
+OUTPUT Student.FirstName, &quot; &quot;, Student.LastName</code></pre>
+<h4 id="input-and-output-are-not-interchangeable">INPUT and OUTPUT are not interchangeable</h4>
+<ul><li>INPUT obtains data from the user or input source.</li><li>OUTPUT displays data.</li></ul>
+<p>A common error is to output a value when the question requires the user to enter it, or to input a value that should be calculated.</p>
+<h3 id="53-prompting-the-user">5.3 Prompting the user</h3>
+<p>A program may display a prompt before input.</p>
+<pre><code class="language-text">OUTPUT &quot;Enter your mark&quot;
+INPUT Mark</code></pre>
+<p>The output explains what the user should enter; the input stores the supplied value.</p>
+<hr>
+<h2 id="6-built-in-and-library-functions">6. Built-in and library functions</h2>
+<h3 id="61-what-is-a-built-in-function">6.1 What is a built-in function?</h3>
+<p>A <strong>function</strong> is a named operation that produces a value.</p>
+<p>A built-in or library function is already provided by the pseudocode environment or programming system. It can be used without writing its internal implementation.</p>
+<p>The examination Insert provides the pseudocode functions used in a question and their signatures. You are expected to understand how to read and use them, not memorise every function signature.</p>
+<h3 id="62-read-the-function-signature">6.2 Read the function signature</h3>
+<p>A function signature tells you:</p>
+<ul><li>the function name;</li><li>the parameters it expects;</li><li>the data type of each parameter;</li><li>the data type of the returned value.</li></ul>
+<p>For example, a string-length function accepts a STRING and returns an INTEGER.</p>
+<p>If a function expects a STRING, do not pass an INTEGER unless the question explicitly provides a conversion.</p>
+<h4 id="common-pseudocode-functions">Common pseudocode functions</h4>
+<p>The official guide includes examples such as:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Function</th><th scope="col">Purpose</th></tr></thead><tbody><tr><td><code>LENGTH(StringValue)</code></td><td>Returns the number of characters in a string</td></tr><tr><td><code>MID(StringValue, Start, Count)</code></td><td>Extracts a specified number of characters from a string</td></tr><tr><td><code>RIGHT(StringValue, Count)</code></td><td>Extracts characters from the right-hand end of a string</td></tr><tr><td><code>LCASE(Character)</code></td><td>Returns the lower-case equivalent of a CHAR</td></tr><tr><td><code>UCASE(Character)</code></td><td>Returns the upper-case equivalent of a CHAR</td></tr><tr><td><code>INT(RealValue)</code></td><td>Returns the integer part of a REAL value</td></tr><tr><td><code>RAND(Maximum)</code></td><td>Returns a random REAL value from 0 up to, but not including, the supplied maximum</td></tr></tbody></table></div>
+<p>The examination Insert is authoritative. It may provide additional functions or a different signature for a question.</p>
+<h3 id="63-using-string-functions">6.3 Using string functions</h3>
+<p>Example: find the length of a name.</p>
+<pre><code class="language-text">DECLARE Name : STRING
+DECLARE NameLength : INTEGER
+
+INPUT Name
+NameLength ← LENGTH(Name)
+OUTPUT NameLength</code></pre>
+<p>Example: extract part of a code.</p>
+<p>Suppose Code = &quot;AB12345&quot; and the task needs three characters starting at position 3.</p>
+<pre><code class="language-text">Part ← MID(Code, 3, 3)</code></pre>
+<p>The result is &quot;123&quot;.</p>
+<p>Example: extract the last two characters.</p>
+<pre><code class="language-text">Suffix ← RIGHT(Code, 2)</code></pre>
+<p>The exact function signature and position rules must be checked in the Insert.</p>
+<h3 id="64-using-numeric-functions">6.4 Using numeric functions</h3>
+<p>Example: obtain the integer part of a REAL value.</p>
+<pre><code class="language-text">WholePart ← INT(Price)</code></pre>
+<p>The function returns the integer part, not a rounded value.</p>
+<p>Do not assume a function rounds unless the Insert says so.</p>
+<h3 id="65-function-calls-inside-expressions">6.5 Function calls inside expressions</h3>
+<p>A function returns a value, so it can be used in:</p>
+<ul><li>an assignment;</li><li>an output statement;</li><li>a calculation;</li><li>a condition.</li></ul>
+<p>Examples:</p>
+<pre><code class="language-text">NameLength ← LENGTH(Name)
+OUTPUT RIGHT(Code, 2)
+IF LENGTH(Password) &gt;= 8 THEN
+    OUTPUT &quot;Length accepted&quot;
+ENDIF</code></pre>
+<p>Do not write <code>CALL LENGTH(Name)</code>. CALL is used to call procedures, not functions.</p>
+<hr>
+<h2 id="7-selection">7. Selection</h2>
+<p>Selection allows an algorithm to choose which statements to execute based on a condition.</p>
+<p>The syllabus requires IF statements, including nested IF, and CASE statements.</p>
+<h3 id="71-if-without-else">7.1 IF without ELSE</h3>
+<p>Use IF when an action is only needed if a condition is TRUE.</p>
+<pre><code class="language-text">IF StockLevel = 0 THEN
+    OUTPUT &quot;Out of stock&quot;
+ENDIF</code></pre>
+<p>If the condition is FALSE, the statements inside the IF are skipped.</p>
+<h3 id="72-if-with-else">7.2 IF with ELSE</h3>
+<p>Use IF/ELSE when one action is needed if the condition is TRUE and another if it is FALSE.</p>
+<pre><code class="language-text">IF Mark &gt;= 50 THEN
+    OUTPUT &quot;Pass&quot;
+ELSE
+    OUTPUT &quot;Not yet passed&quot;
+ENDIF</code></pre>
+<p>Only one branch is executed.</p>
+<p>The flowchart view makes the two possible branches clear:</p>
+<pre class="mermaid">flowchart TD
+    A([Start]) --&gt; B{Condition?}
+    B -- Yes --&gt; C[Execute TRUE branch]
+    B -- No --&gt; D[Execute FALSE branch]
+    C --&gt; E([Continue])
+    D --&gt; E</pre>
+<h3 id="73-nested-if-statements">7.3 Nested IF statements</h3>
+<p>A <strong>nested IF</strong> is an IF statement inside another IF statement.</p>
+<p>Example: classify a mark.</p>
+<pre><code class="language-text">IF Mark &gt;= 50 THEN
+    IF Mark &gt;= 80 THEN
+        OUTPUT &quot;High pass&quot;
+    ELSE
+        OUTPUT &quot;Pass&quot;
+    ENDIF
+ELSE
+    OUTPUT &quot;Not yet passed&quot;
+ENDIF</code></pre>
+<p>The inner decision is only considered if the outer condition is TRUE.</p>
+<h4 id="trace-nested-if-carefully">Trace nested IF carefully</h4>
+<p>If Mark = 85:</p>
+<ol><li>Check Mark &gt;= 50: TRUE.</li><li>Enter the outer TRUE branch.</li><li>Check Mark &gt;= 80: TRUE.</li><li>Output &quot;High pass&quot;.</li></ol>
+<p>If Mark = 65:</p>
+<ol><li>Check Mark &gt;= 50: TRUE.</li><li>Check Mark &gt;= 80: FALSE.</li><li>Output &quot;Pass&quot;.</li></ol>
+<p>If Mark = 40:</p>
+<ol><li>Check Mark &gt;= 50: FALSE.</li><li>Skip the inner IF.</li><li>Output &quot;Not yet passed&quot;.</li></ol>
+<h3 id="74-case-statements">7.4 CASE statements</h3>
+<p>A <strong>CASE</strong> statement selects one branch based on the value of an identifier.</p>
+<p>It is useful when a variable can have several distinct values and each value requires a different action.</p>
+<p>General structure:</p>
+<pre><code class="language-text">CASE OF Identifier
+    Value1 : Statement(s)
+    Value2 : Statement(s)
+    Value3 : Statement(s)
+    OTHERWISE : Statement(s)
+ENDCASE</code></pre>
+<p>The OTHERWISE branch is optional, but if included it must be the last branch.</p>
+<p>Example:</p>
+<pre><code class="language-text">INPUT Choice
+
+CASE OF Choice
+    &quot;A&quot; : OUTPUT &quot;Add&quot;
+    &quot;E&quot; : OUTPUT &quot;Edit&quot;
+    &quot;D&quot; : OUTPUT &quot;Delete&quot;
+    OTHERWISE : OUTPUT &quot;Invalid choice&quot;
+ENDCASE</code></pre>
+<p>Only the first matching case is executed. After the matching branch, control continues after ENDCASE.</p>
+<h4 id="case-ranges">CASE ranges</h4>
+<p>A CASE value may be a range.</p>
+<p>Example:</p>
+<pre><code class="language-text">CASE OF Mark
+    0 TO 39 : OUTPUT &quot;Below pass&quot;
+    40 TO 59 : OUTPUT &quot;Pass&quot;
+    60 TO 79 : OUTPUT &quot;Merit&quot;
+    80 TO 100 : OUTPUT &quot;Distinction&quot;
+    OTHERWISE : OUTPUT &quot;Invalid mark&quot;
+ENDCASE</code></pre>
+<p>The range endpoints are included. The ranges should not overlap unintentionally, and the OTHERWISE branch handles values not covered by the listed cases. CASE clauses are checked in sequence; once a matching case is found, the CASE statement is complete and control continues after ENDCASE.</p>
+<h3 id="75-if-versus-case">7.5 IF versus CASE</h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">IF</th><th scope="col">CASE</th></tr></thead><tbody><tr><td>Suitable for Boolean conditions and complex comparisons</td><td>Suitable when one identifier is compared with several distinct values or ranges</td></tr><tr><td>Can combine conditions using AND/OR/NOT</td><td>Selects a matching case</td></tr><tr><td>Can have nested IF statements</td><td>Can include an OTHERWISE branch</td></tr><tr><td>Example: <code>Age &gt;= 18 AND HasPermission</code></td><td>Example: menu choice A, B or C</td></tr></tbody></table></div>
+<p>Choose the structure that expresses the problem most clearly.</p>
+<hr>
+<h2 id="8-iteration">8. Iteration</h2>
+<p>Iteration means repeating one or more statements.</p>
+<p>The syllabus requires three loop structures:</p>
+<ul><li>FOR — count-controlled loop;</li><li>REPEAT — post-condition loop;</li><li>WHILE — pre-condition loop.</li></ul>
+<h3 id="81-for-loop">8.1 FOR loop</h3>
+<p>A FOR loop is used when the number of repetitions is known or can be expressed using a counter.</p>
+<p>General form:</p>
+<pre><code class="language-text">FOR Index ← StartValue TO EndValue
+    Statement(s)
+NEXT Index</code></pre>
+<p>Example: output the numbers 1 to 5.</p>
+<pre><code class="language-text">FOR Number ← 1 TO 5
+    OUTPUT Number
+NEXT Number</code></pre>
+<h4 id="for-loop-rules">FOR loop rules</h4>
+<ul><li>The loop variable must be INTEGER.</li><li>The start and end values must evaluate to integers.</li><li>Both the start and end values are included.</li><li>If start = end, the loop executes once.</li><li>If start &gt; end, the loop does not execute.</li><li>The loop variable changes automatically; do not manually update it inside the loop unless the question explicitly requires a different design.</li></ul>
+<h4 id="step">STEP</h4>
+<p>STEP changes the increment between loop values.</p>
+<p>Count in steps of 2:</p>
+<pre><code class="language-text">FOR Number ← 2 TO 10 STEP 2
+    OUTPUT Number
+NEXT Number</code></pre>
+<p>Count backwards:</p>
+<pre><code class="language-text">FOR Number ← 10 TO 1 STEP -1
+    OUTPUT Number
+NEXT Number</code></pre>
+<p>The increment must be an integer expression. A negative STEP can be used for a descending sequence. The loop stops when the next increment would pass the end value.</p>
+<h4 id="nested-for-loops">Nested FOR loops</h4>
+<p>A FOR loop can be placed inside another FOR loop.</p>
+<p>Example: output a 3 by 4 grid of positions.</p>
+<pre><code class="language-text">DECLARE Row, Column : INTEGER
+
+FOR Row ← 1 TO 3
+    FOR Column ← 1 TO 4
+        OUTPUT Row, Column
+    NEXT Column
+NEXT Row</code></pre>
+<p>The inner loop completes all four columns before the outer loop moves to the next row.</p>
+<p>Always use the correct loop variable after NEXT, especially with nested loops.</p>
+<h3 id="82-repeat-loop">8.2 REPEAT loop</h3>
+<p>A REPEAT loop is a post-condition loop. The condition is checked after the loop body has executed.</p>
+<p>General form:</p>
+<pre><code class="language-text">REPEAT
+    Statement(s)
+UNTIL Condition</code></pre>
+<p>The loop repeats until the condition becomes TRUE.</p>
+<p>Example: request a password until it is correct.</p>
+<pre><code class="language-text">REPEAT
+    INPUT Password
+UNTIL Password = &quot;ORBIT&quot;</code></pre>
+<p>The body executes at least once because the condition is tested after the input.</p>
+<pre class="mermaid">flowchart TD
+    A([Start]) --&gt; B[Execute loop body]
+    B --&gt; C{Condition TRUE?}
+    C -- No --&gt; B
+    C -- Yes --&gt; D([Continue after loop])</pre>
+<h4 id="when-is-repeat-suitable">When is REPEAT suitable?</h4>
+<p>Use REPEAT when the statements must happen at least once before the condition can be checked.</p>
+<p>Examples:</p>
+<ul><li>ask for input at least once;</li><li>display a menu and then check whether the user wants to exit;</li><li>request a value and repeat until it is valid.</li></ul>
+<h3 id="83-while-loop">8.3 WHILE loop</h3>
+<p>A WHILE loop is a pre-condition loop. The condition is tested before the body executes.</p>
+<p>General form:</p>
+<pre><code class="language-text">WHILE Condition
+    Statement(s)
+ENDWHILE</code></pre>
+<p>The loop continues while the condition is TRUE. It stops when the condition becomes FALSE.</p>
+<p>Example: count while the value is positive.</p>
+<pre><code class="language-text">WHILE Number &gt; 0
+    OUTPUT Number
+    Number ← Number - 1
+ENDWHILE</code></pre>
+<p>The body may execute zero times if the condition is FALSE on the first test.</p>
+<pre class="mermaid">flowchart TD
+    A([Start]) --&gt; B{Condition TRUE?}
+    B -- Yes --&gt; C[Execute loop body]
+    C --&gt; B
+    B -- No --&gt; D([Continue after loop])</pre>
+<h4 id="when-is-while-suitable">When is WHILE suitable?</h4>
+<p>Use WHILE when:</p>
+<ul><li>the number of repetitions is not known in advance;</li><li>the condition should be checked before each repetition;</li><li>it is possible that the loop body should not execute at all.</li></ul>
+<h3 id="84-choosing-the-correct-loop">8.4 Choosing the correct loop</h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">Requirement</th><th scope="col">Suitable loop</th><th scope="col">Reason</th></tr></thead><tbody><tr><td>Repeat exactly 20 times</td><td>FOR</td><td>Number of repetitions is known</td></tr><tr><td>Process every element in an array with known bounds</td><td>FOR</td><td>Counter follows the array indices</td></tr><tr><td>Ask for input at least once, then repeat until valid</td><td>REPEAT</td><td>Body must execute before the first condition check</td></tr><tr><td>Continue while a file has more lines</td><td>WHILE</td><td>The number of lines may not be known</td></tr><tr><td>Repeat while a user has not entered a sentinel value</td><td>WHILE or REPEAT, depending on when the first input is obtained</td><td>Choose based on whether input must happen before the first test</td></tr><tr><td>Count down from 10 to 1</td><td>FOR with STEP -1</td><td>Known sequence in descending order</td></tr></tbody></table></div>
+<h4 id="while-versus-repeat">WHILE versus REPEAT</h4>
+<div class="table-wrap"><table><thead><tr><th scope="col">WHILE</th><th scope="col">REPEAT</th></tr></thead><tbody><tr><td>Condition tested before body</td><td>Condition tested after body</td></tr><tr><td>Body may execute zero times</td><td>Body executes at least once</td></tr><tr><td>Continues while condition is TRUE</td><td>Continues until condition is TRUE</td></tr><tr><td>Useful when first test may prevent execution</td><td>Useful when an action must happen once before checking</td></tr></tbody></table></div>
+<h4 id="common-loop-errors">Common loop errors</h4>
+<ul><li>Choosing FOR when the number of repetitions is not known and no suitable counter is available.</li><li>Choosing WHILE when input must be obtained before the first test.</li><li>Using REPEAT but reversing the stopping condition.</li><li>Forgetting to update the loop-control variable in WHILE.</li><li>Using an incorrect FOR loop end value.</li><li>Forgetting that FOR includes both start and end values.</li><li>Using a negative STEP with start and end values in the wrong direction.</li><li>Placing the output inside a loop when only the final result is required.</li><li>Initialising a counter or total inside the loop when it should accumulate across repetitions.</li><li>Failing to initialise a counter or total before the loop.</li></ul>
+<hr>
+<h2 id="9-procedures">9. Procedures</h2>
+<h3 id="91-what-is-a-procedure">9.1 What is a procedure?</h3>
+<p>A <strong>procedure</strong> is a named subroutine that performs an action.</p>
+<p>A procedure may:</p>
+<ul><li>display information;</li><li>update data;</li><li>calculate and store a result;</li><li>read or write a file;</li><li>perform a repeated task.</li></ul>
+<p>A procedure does not return a single value to be used as part of an expression. It is called as a complete program statement using CALL.</p>
+<h3 id="92-why-use-procedures">9.2 Why use procedures?</h3>
+<p>Procedures help to:</p>
+<ul><li>divide a large program into smaller modules;</li><li>avoid repeating the same statements;</li><li>make pseudocode easier to read;</li><li>make a module easier to test separately;</li><li>reuse the same operation in different parts of a program;</li><li>make changes easier because the operation is defined in one place.</li></ul>
+<h3 id="93-defining-a-procedure-without-parameters">9.3 Defining a procedure without parameters</h3>
+<pre><code class="language-text">PROCEDURE DisplayWelcome()
+    OUTPUT &quot;Welcome to the system&quot;
+ENDPROCEDURE</code></pre>
+<p>The procedure is called using:</p>
+<pre><code class="language-text">CALL DisplayWelcome()</code></pre>
+<p>The parentheses are part of the procedure call even when there are no parameters.</p>
+<h3 id="94-defining-a-procedure-with-parameters">9.4 Defining a procedure with parameters</h3>
+<p>A procedure can receive data through parameters.</p>
+<pre><code class="language-text">PROCEDURE DisplayStudent(StudentName : STRING, YearGroup : INTEGER)
+    OUTPUT StudentName
+    OUTPUT YearGroup
+ENDPROCEDURE</code></pre>
+<p>Call it using arguments:</p>
+<pre><code class="language-text">CALL DisplayStudent(&quot;Amina&quot;, 12)</code></pre>
+<p>The values passed must match the parameter data types and order.</p>
+<h3 id="95-parameter-versus-argument">9.5 Parameter versus argument</h3>
+<p>These terms are different.</p>
+<ul><li>A <strong>parameter</strong> is the identifier in the procedure or function definition.</li><li>An <strong>argument</strong> is the actual value or variable supplied when the subroutine is called.</li></ul>
+<p>Example:</p>
+<pre><code class="language-text">PROCEDURE DisplayStudent(StudentName : STRING)
+    OUTPUT StudentName
+ENDPROCEDURE
+
+CALL DisplayStudent(&quot;Amina&quot;)</code></pre>
+<ul><li>StudentName is the parameter.</li><li>&quot;Amina&quot; is the argument.</li></ul>
+<h3 id="96-procedure-interface">9.6 Procedure interface</h3>
+<p>The <strong>interface</strong> describes how another part of the program uses the procedure.</p>
+<p>It includes:</p>
+<ul><li>procedure name;</li><li>parameter names;</li><li>parameter data types;</li><li>parameter passing method where specified.</li></ul>
+<p>The implementation is the statements inside the procedure.</p>
+<p>A procedure with a clear interface can be called by other modules without needing to know every detail of its internal implementation.</p>
+<h3 id="97-calling-a-procedure">9.7 Calling a procedure</h3>
+<p>A procedure call uses CALL and must match the definition.</p>
+<p>If the definition is:</p>
+<pre><code class="language-text">PROCEDURE UpdateStock(ProductID : STRING, Quantity : INTEGER)
+    OUTPUT ProductID, Quantity
+ENDPROCEDURE</code></pre>
+<p>A valid call is:</p>
+<pre><code class="language-text">CALL UpdateStock(&quot;P104&quot;, 5)</code></pre>
+<p>The first argument is STRING and the second is INTEGER, matching the parameter order.</p>
+<p>A call with the wrong number of arguments, wrong data types or wrong order is incorrect.</p>
+<hr>
+<h2 id="10-functions">10. Functions</h2>
+<h3 id="101-what-is-a-function">10.1 What is a function?</h3>
+<p>A <strong>function</strong> is a named subroutine that performs an operation and returns one value to the point where it was called.</p>
+<p>A function:</p>
+<ul><li>has a return data type;</li><li>uses RETURN to specify the value;</li><li>is used as part of an expression or assignment;</li><li>is not called using CALL.</li></ul>
+<h3 id="102-defining-a-function">10.2 Defining a function</h3>
+<p>General form:</p>
+<pre><code class="language-text">FUNCTION FunctionName(Parameter : DataType) RETURNS ReturnType
+    Statement(s)
+    RETURN Value
+ENDFUNCTION</code></pre>
+<p>Example: return the larger of two INTEGER values.</p>
+<pre><code class="language-text">FUNCTION Maximum(Number1 : INTEGER, Number2 : INTEGER) RETURNS INTEGER
+    IF Number1 &gt; Number2 THEN
+        RETURN Number1
+    ELSE
+        RETURN Number2
+    ENDIF
+ENDFUNCTION</code></pre>
+<p>When a RETURN statement is reached, the function immediately returns that value to the caller and stops executing. A function may have different RETURN statements in different branches, as in the Maximum example, but only the branch that is executed supplies the returned value.</p>
+<h3 id="103-function-without-parameters">10.3 Function without parameters</h3>
+<p>A function may also have no parameters. It still returns one value.</p>
+<pre><code class="language-text">FUNCTION GetDefaultAttempts() RETURNS INTEGER
+    RETURN 3
+ENDFUNCTION
+
+DECLARE AttemptLimit : INTEGER
+AttemptLimit ← GetDefaultAttempts()</code></pre>
+<p>The empty parentheses show that no arguments are supplied. The function still has a return data type and uses RETURN to send its value back.</p>
+<h3 id="104-using-a-function">10.4 Using a function</h3>
+<p>A function call produces a value, so it can be used in an expression.</p>
+<pre><code class="language-text">Largest ← Maximum(12, 19)
+OUTPUT Maximum(12, 19)</code></pre>
+<p>Do not write:</p>
+<pre><code class="language-text">CALL Maximum(12, 19)</code></pre>
+<p>CALL is for procedures. A function returns a value that replaces the function call in the expression.</p>
+<h3 id="105-procedure-versus-function">10.5 Procedure versus function</h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">Procedure</th><th scope="col">Function</th></tr></thead><tbody><tr><td>Performs an action</td><td>Calculates or obtains a value</td></tr><tr><td>Does not return a single value for an expression</td><td>Returns one value</td></tr><tr><td>Called using CALL</td><td>Used in an expression, assignment or output</td></tr><tr><td>May update data through parameters</td><td>Returns a value using RETURN</td></tr><tr><td>Example: display a report</td><td>Example: calculate a total or maximum</td></tr></tbody></table></div>
+<h4 id="common-exam-mistake-output-versus-return">Common exam mistake: OUTPUT versus RETURN</h4>
+<p>OUTPUT displays a value to the user.</p>
+<p>RETURN sends a value back from a function to the point where it was called.</p>
+<p>These are not interchangeable.</p>
+<p>A function that calculates a value should normally RETURN it. If it only OUTPUTs the value, the calling program cannot use that value in a further calculation.</p>
+<h3 id="106-function-interface">10.6 Function interface</h3>
+<p>A function interface includes:</p>
+<ul><li>function name;</li><li>parameters and their data types;</li><li>return data type.</li></ul>
+<p>Example:</p>
+<pre><code class="language-text">FUNCTION CalculateArea(Length : REAL, Width : REAL) RETURNS REAL</code></pre>
+<p>From the interface, you can identify:</p>
+<ul><li>function name: CalculateArea;</li><li>parameters: Length and Width;</li><li>parameter types: REAL and REAL;</li><li>return type: REAL.</li></ul>
+<p>The body contains the implementation.</p>
+<hr>
+<h2 id="11-passing-parameters-byval-and-byref">11. Passing parameters — BYVAL and BYREF</h2>
+<h3 id="111-what-is-parameter-passing">11.1 What is parameter passing?</h3>
+<p>When a procedure or function is called, arguments are supplied to its parameters.</p>
+<p>The way the parameter receives the argument affects whether changes made inside the subroutine can change the original variable in the calling code.</p>
+<p>Cambridge pseudocode supports:</p>
+<ul><li>BYVAL — pass by value;</li><li>BYREF — pass by reference.</li></ul>
+<p>If no method is specified, BYVAL is assumed.</p>
+<h3 id="112-byval-pass-by-value">11.2 BYVAL — pass by value</h3>
+<p>With BYVAL, the parameter receives a copy of the argument&#39;s value.</p>
+<p>Changing the parameter inside the procedure does not change the original variable in the calling code.</p>
+<p>Example:</p>
+<pre><code class="language-text">PROCEDURE AddOne(BYVAL Number : INTEGER)
+    Number ← Number + 1
+    OUTPUT Number
+ENDPROCEDURE
+
+DECLARE Score : INTEGER
+Score ← 10
+
+CALL AddOne(Score)
+OUTPUT Score</code></pre>
+<p>Inside the procedure, Number becomes 11 and is output. The original Score remains 10.</p>
+<p>The procedure works with a copy of the value.</p>
+<h3 id="113-byref-pass-by-reference">11.3 BYREF — pass by reference</h3>
+<p>With BYREF, the parameter refers to the original variable supplied as the argument.</p>
+<p>Changes made to the parameter can therefore change the original variable in the calling code.</p>
+<p>Example:</p>
+<pre><code class="language-text">PROCEDURE AddOne(BYREF Number : INTEGER)
+    Number ← Number + 1
+ENDPROCEDURE
+
+DECLARE Score : INTEGER
+Score ← 10
+
+CALL AddOne(Score)
+OUTPUT Score</code></pre>
+<p>After the call, Score becomes 11 because Number refers to the original variable.</p>
+<h3 id="114-byval-versus-byref">11.4 BYVAL versus BYREF</h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">BYVAL</th><th scope="col">BYREF</th></tr></thead><tbody><tr><td>Parameter receives a copy of the value</td><td>Parameter refers to the original variable</td></tr><tr><td>Changes to the parameter do not change the caller&#39;s variable</td><td>Changes to the parameter can change the caller&#39;s variable</td></tr><tr><td>Default method if not specified</td><td>Must be specified when required</td></tr><tr><td>Useful when the subroutine only needs to use a value</td><td>Useful when the subroutine must update the caller&#39;s variable</td></tr></tbody></table></div>
+<h4 id="important-rules">Important rules</h4>
+<ul><li>If the parameter passing method is not specified, assume BYVAL.</li><li>BYVAL or BYREF is written in the subroutine definition.</li><li>If several consecutive parameters use the same passing method, the keyword may be written once for that group, as in the Swap example.</li><li>The argument supplied must be compatible with the parameter&#39;s type.</li><li>The order of arguments must match the order of parameters.</li><li>Parameters should not be passed BYREF to a function.</li></ul>
+<h3 id="115-swap-procedure-using-byref">11.5 Swap procedure using BYREF</h3>
+<p>A common use of BYREF is a procedure that swaps two variables.</p>
+<pre><code class="language-text">PROCEDURE Swap(BYREF First : INTEGER, Second : INTEGER)
+    DECLARE Temp : INTEGER
+    Temp ← First
+    First ← Second
+    Second ← Temp
+ENDPROCEDURE</code></pre>
+<p>Because both parameters are BYREF, the procedure changes the original variables supplied in the call.</p>
+<p>Example:</p>
+<pre><code class="language-text">DECLARE A, B : INTEGER
+A ← 4
+B ← 9
+
+CALL Swap(A, B)
+
+OUTPUT A
+OUTPUT B</code></pre>
+<p>After the call:</p>
+<ul><li>A is 9.</li><li>B is 4.</li></ul>
+<p>If the parameters were BYVAL, only the local copies would be swapped and the original A and B would remain unchanged.</p>
+<h3 id="116-multiple-parameters">11.6 Multiple parameters</h3>
+<p>The method can be specified for parameters in the definition.</p>
+<p>Example:</p>
+<pre><code class="language-text">PROCEDURE UpdateOrder(BYVAL OrderID : STRING, BYREF Quantity : INTEGER)
+    Quantity ← Quantity + 1
+    OUTPUT OrderID
+ENDPROCEDURE</code></pre>
+<ul><li>OrderID is passed by value.</li><li>Quantity is passed by reference.</li><li>The procedure can change the caller&#39;s Quantity variable but not the original OrderID variable through the BYVAL parameter.</li></ul>
+<hr>
+<h2 id="12-writing-efficient-pseudocode">12. Writing efficient pseudocode</h2>
+<p>Efficient pseudocode is clear, correct, structured and avoids unnecessary work.</p>
+<p>It should:</p>
+<ul><li>use meaningful identifiers;</li><li>declare variables with suitable data types;</li><li>initialise values before use;</li><li>use the correct selection and iteration structure;</li><li>avoid repeating identical statements unnecessarily;</li><li>use procedures and functions when a task is reusable or logically separate;</li><li>pass only the data needed by a subroutine;</li><li>use the correct parameter-passing method;</li><li>use built-in functions supplied in the Insert where appropriate;</li><li>avoid unnecessary calculations and repeated processing;</li><li>follow the exact requirements and output format in the question.</li></ul>
+<h4 id="example-repeated-code-versus-a-procedure">Example: repeated code versus a procedure</h4>
+<p>Suppose a program must display the same student details in three different places.</p>
+<p>Repeating the same output statements three times makes the program longer and harder to maintain.</p>
+<p>A procedure can be defined once and called whenever the details need to be displayed.</p>
+<p>This reduces duplication and makes changes easier.</p>
+<h4 id="example-use-a-function-for-a-value">Example: use a function for a value</h4>
+<p>If a program needs to calculate a student&#39;s average in several places, a function can return the average. Each part of the program can use the returned value rather than repeating the calculation.</p>
+<h4 id="efficient-does-not-mean-unnecessarily-short">Efficient does not mean unnecessarily short</h4>
+<p>Pseudocode should be concise but still clear. Avoid compressing several unrelated actions into one confusing statement.</p>
+<p>A well-structured solution is easier to trace, test and mark.</p>
+<hr>
+<h2 id="13-integrated-worked-example">13. Integrated worked example</h2>
+<h3 id="problem-calculate-a-delivery-charge">Problem: calculate a delivery charge</h3>
+<p>A delivery service calculates a charge based on parcel weight.</p>
+<ul><li>Every parcel has a base charge of 5.00.</li><li>Each kilogram adds 1.50.</li><li>A parcel weighing more than 10 kg receives an additional 4.00 surcharge.</li><li>The program must input the parcel weight and output the final charge.</li></ul>
+<h4 id="step-1-declare-variables-and-a-constant">Step 1 — Declare variables and a constant</h4>
+<pre><code class="language-text">DECLARE Weight : REAL
+DECLARE DeliveryCharge : REAL
+CONSTANT BaseCharge = 5.00
+CONSTANT ChargePerKg = 1.50
+CONSTANT HeavyParcelSurcharge = 4.00</code></pre>
+<h4 id="step-2-input">Step 2 — Input</h4>
+<pre><code class="language-text">OUTPUT &quot;Enter parcel weight in kg&quot;
+INPUT Weight</code></pre>
+<h4 id="step-3-calculate-the-basic-charge">Step 3 — Calculate the basic charge</h4>
+<pre><code class="language-text">DeliveryCharge ← BaseCharge + (Weight * ChargePerKg)</code></pre>
+<h4 id="step-4-apply-selection">Step 4 — Apply selection</h4>
+<pre><code class="language-text">IF Weight &gt; 10 THEN
+    DeliveryCharge ← DeliveryCharge + HeavyParcelSurcharge
+ENDIF</code></pre>
+<h4 id="step-5-output">Step 5 — Output</h4>
+<pre><code class="language-text">OUTPUT &quot;Delivery charge: &quot;, DeliveryCharge</code></pre>
+<h4 id="complete-pseudocode">Complete pseudocode</h4>
+<pre><code class="language-text">DECLARE Weight : REAL
+DECLARE DeliveryCharge : REAL
+
+CONSTANT BaseCharge = 5.00
+CONSTANT ChargePerKg = 1.50
+CONSTANT HeavyParcelSurcharge = 4.00
+
+OUTPUT &quot;Enter parcel weight in kg&quot;
+INPUT Weight
+
+DeliveryCharge ← BaseCharge + (Weight * ChargePerKg)
+
+IF Weight &gt; 10 THEN
+    DeliveryCharge ← DeliveryCharge + HeavyParcelSurcharge
+ENDIF
+
+OUTPUT &quot;Delivery charge: &quot;, DeliveryCharge</code></pre>
+<p>This example combines declarations, constants, input, assignment, arithmetic expressions, selection and output.</p>
+<h3 id="add-a-function-to-the-design">Add a function to the design</h3>
+<p>Suppose the charge calculation is needed in several parts of the program. It can be placed in a function.</p>
+<pre><code class="language-text">FUNCTION CalculateDeliveryCharge(Weight : REAL, BaseCharge : REAL, ChargePerKg : REAL, HeavyParcelSurcharge : REAL) RETURNS REAL
+    DECLARE Charge : REAL
+
+    Charge ← BaseCharge + (Weight * ChargePerKg)
+
+    IF Weight &gt; 10 THEN
+        Charge ← Charge + HeavyParcelSurcharge
+    ENDIF
+
+    RETURN Charge
+ENDFUNCTION</code></pre>
+<p>The main program can use the returned value:</p>
+<pre><code class="language-text">DeliveryCharge ← CalculateDeliveryCharge(Weight, BaseCharge, ChargePerKg, HeavyParcelSurcharge)
+OUTPUT DeliveryCharge</code></pre>
+<p>The function returns the result; the main program decides what to do with it.</p>
+<hr>
+<h2 id="14-common-mistakes-and-how-to-avoid-them">14. Common mistakes and how to avoid them</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Mistake</th><th scope="col">Why it is wrong</th><th scope="col">Correct approach</th></tr></thead><tbody><tr><td>Using <code>=</code> for assignment</td><td>It is a comparison operator</td><td>Use <code>←</code> for assignment</td></tr><tr><td>Using <code>←</code> in a condition</td><td>It changes a value instead of comparing</td><td>Use <code>=</code>, <code>&lt;&gt;</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code></td></tr><tr><td>Using an uninitialised counter</td><td>The result may depend on an unknown starting value</td><td>Initialise before the loop</td></tr><tr><td>Declaring the wrong data type</td><td>The variable may not represent the required values</td><td>Choose type from the data&#39;s meaning</td></tr><tr><td>Using an expression as a CONSTANT value</td><td>Cambridge constants use literal values</td><td>Calculate with a variable assignment</td></tr><tr><td>Using <code>/</code> when integer division is required</td><td>Division returns REAL</td><td>Use DIV for the integer quotient</td></tr><tr><td>Using DIV when a decimal result is needed</td><td>Fractional part is discarded</td><td>Use <code>/</code> and a REAL result</td></tr><tr><td>Confusing DIV and MOD</td><td>One gives quotient, the other remainder</td><td>Check what the question asks for</td></tr><tr><td>Forgetting parentheses</td><td>The expression may be evaluated in an unintended order</td><td>Group complex expressions explicitly</td></tr><tr><td>Using CALL for a function</td><td>Functions return values and are used in expressions</td><td>Use the function call directly</td></tr><tr><td>Using OUTPUT instead of RETURN</td><td>OUTPUT displays; RETURN sends a value back from a function</td><td>Use RETURN in the function</td></tr><tr><td>Using RETURN in a procedure</td><td>Procedures do not return a value</td><td>Use OUTPUT or update parameters as required</td></tr><tr><td>Passing arguments in the wrong order</td><td>Values may be assigned to the wrong parameters</td><td>Match order and data types</td></tr><tr><td>Assuming BYREF by default</td><td>BYVAL is the default</td><td>Specify BYREF when the original variable must change</td></tr><tr><td>Using BYREF in a function</td><td>The pseudocode guide says parameters should not be BYREF in functions</td><td>Use BYVAL for function parameters</td></tr><tr><td>Using REPEAT when the body must not execute at all</td><td>REPEAT always executes at least once</td><td>Use WHILE if zero executions are possible</td></tr><tr><td>Using WHILE when an action must happen at least once</td><td>WHILE may execute zero times</td><td>Use REPEAT</td></tr><tr><td>Incorrect FOR bounds</td><td>The loop may skip or repeat too many times</td><td>Remember start and end are inclusive</td></tr><tr><td>Putting OTHERWISE before another CASE branch</td><td>OTHERWISE must be last</td><td>Place it at the end</td></tr><tr><td>Forgetting to initialise a flag before a loop</td><td>The loop may start or stop incorrectly</td><td>Set the flag before the loop</td></tr><tr><td>Duplicating long blocks of code</td><td>Changes must be made in several places</td><td>Consider a procedure or function</td></tr></tbody></table></div>
+<hr>
+<h2 id="15-original-exam-style-practice">15. Original exam-style practice</h2>
+<p>These questions are original practice for Section 11. They are not copied from Cambridge examination papers. Suggested marks are practice guidance.</p>
+<h3 id="question-1-variable-declarations-4">Question 1 — Variable declarations [4]</h3>
+<p>Write declarations for:</p>
+<ul><li>a student&#39;s name;</li><li>the number of attempts;</li><li>the average score;</li><li>whether the student has passed.</li></ul>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<pre><code class="language-text">DECLARE StudentName : STRING
+DECLARE Attempts : INTEGER
+DECLARE AverageScore : REAL
+DECLARE HasPassed : BOOLEAN</code></pre>
+<p>Use a data type suitable for each value.</p>
+</details>
+<h3 id="question-2-constants-3">Question 2 — Constants [3]</h3>
+<p>A program uses a fixed service charge of 2.50 and a maximum of 5 attempts.</p>
+<p>(a) Write two suitable constant declarations. [2]   (b) Explain one benefit of using constants. [1]</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<pre><code class="language-text">CONSTANT ServiceCharge = 2.50
+CONSTANT MaximumAttempts = 5</code></pre>
+<p>A constant gives a meaningful name to a fixed value and makes the program easier to update because the value is defined in one place.</p>
+</details>
+<h3 id="question-3-assignment-and-comparison-4">Question 3 — Assignment and comparison [4]</h3>
+<p>For each statement, state whether it is an assignment or a comparison.</p>
+<p>(a) <code>Count ← 0</code>   (b) <code>Count = 0</code>   (c) <code>Total ← Total + Price</code>   (d) <code>Age &gt;= 18</code></p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<p>(a) Assignment.   (b) Comparison.   (c) Assignment.   (d) Comparison.</p>
+</details>
+<h3 id="question-4-div-and-mod-4">Question 4 — DIV and MOD [4]</h3>
+<p>Let A = 23 and B = 6.</p>
+<p>State the result of: (a) <code>A / B</code>   (b) <code>A DIV B</code>   (c) <code>A MOD B</code>   (d) Explain the difference between DIV and MOD.</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<p>(a) 3.8333… (REAL result).   (b) 3.   (c) 5.   (d) DIV returns the integer quotient; MOD returns the remainder.</p>
+</details>
+<h3 id="question-5-expression-evaluation-3">Question 5 — Expression evaluation [3]</h3>
+<p>Evaluate:</p>
+<pre><code class="language-text">Result ← 5 + 3 * 4</code></pre>
+<p>Then evaluate:</p>
+<pre><code class="language-text">Result ← (5 + 3) * 4</code></pre>
+<p>Explain why the results differ.</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<ul><li>First expression: 5 + 12 = 17.</li><li>Second expression: 8 * 4 = 32.</li><li>Multiplication has higher precedence than addition, but brackets force the addition to happen first.</li></ul>
+</details>
+<h3 id="question-6-input-and-output-4">Question 6 — Input and output [4]</h3>
+<p>Write pseudocode to input a student&#39;s name and mark, then output a message containing both values.</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<pre><code class="language-text">DECLARE StudentName : STRING
+DECLARE Mark : INTEGER
+
+INPUT StudentName
+INPUT Mark
+
+OUTPUT &quot;Student: &quot;, StudentName
+OUTPUT &quot;Mark: &quot;, Mark</code></pre>
+</details>
+<h3 id="question-7-built-in-functions-4">Question 7 — Built-in functions [4]</h3>
+<p>A variable Code contains the STRING &quot;AB12345&quot;.</p>
+<p>(a) Write an expression to find the length of Code. [1]   (b) Write an expression to extract three characters starting at position 3. [1]   (c) Write an expression to extract the final two characters. [1]   (d) State where you should check the exact function signatures in an examination. [1]</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<p>(a) <code>LENGTH(Code)</code>   (b) <code>MID(Code, 3, 3)</code>   (c) <code>RIGHT(Code, 2)</code>   (d) The examination Insert.</p>
+</details>
+<h3 id="question-8-ifelse-4">Question 8 — IF/ELSE [4]</h3>
+<p>Write pseudocode to input a temperature. If it is greater than 30, output &quot;Hot&quot;; otherwise output &quot;Not hot&quot;.</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<pre><code class="language-text">DECLARE Temperature : REAL
+
+INPUT Temperature
+
+IF Temperature &gt; 30 THEN
+    OUTPUT &quot;Hot&quot;
+ELSE
+    OUTPUT &quot;Not hot&quot;
+ENDIF</code></pre>
+</details>
+<h3 id="question-9-nested-if-5">Question 9 — Nested IF [5]</h3>
+<p>Write pseudocode to classify a score:</p>
+<ul><li>80 or above: &quot;Distinction&quot;;</li><li>50 to 79: &quot;Pass&quot;;</li><li>below 50: &quot;Not yet passed&quot;.</li></ul>
+<p>Use nested IF statements.</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<pre><code class="language-text">DECLARE Score : INTEGER
+
+INPUT Score
+
+IF Score &gt;= 50 THEN
+    IF Score &gt;= 80 THEN
+        OUTPUT &quot;Distinction&quot;
+    ELSE
+        OUTPUT &quot;Pass&quot;
+    ENDIF
+ELSE
+    OUTPUT &quot;Not yet passed&quot;
+ENDIF</code></pre>
+<p>Check the boundary values 49, 50, 79 and 80.</p>
+</details>
+<h3 id="question-10-case-5">Question 10 — CASE [5]</h3>
+<p>Write pseudocode that inputs a menu choice:</p>
+<ul><li>&quot;A&quot; outputs &quot;Add&quot;;</li><li>&quot;E&quot; outputs &quot;Edit&quot;;</li><li>&quot;D&quot; outputs &quot;Delete&quot;;</li><li>any other value outputs &quot;Invalid choice&quot;.</li></ul>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<pre><code class="language-text">DECLARE Choice : CHAR
+
+INPUT Choice
+
+CASE OF Choice
+    &#39;A&#39; : OUTPUT &quot;Add&quot;
+    &#39;E&#39; : OUTPUT &quot;Edit&quot;
+    &#39;D&#39; : OUTPUT &quot;Delete&quot;
+    OTHERWISE : OUTPUT &quot;Invalid choice&quot;
+ENDCASE</code></pre>
+<p>The OTHERWISE branch must be last.</p>
+</details>
+<h3 id="question-11-case-ranges-4">Question 11 — CASE ranges [4]</h3>
+<p>A program classifies a mark:</p>
+<ul><li>0–39: &quot;Below pass&quot;;</li><li>40–59: &quot;Pass&quot;;</li><li>60–79: &quot;Merit&quot;;</li><li>80–100: &quot;Distinction&quot;.</li></ul>
+<p>Write a CASE statement.</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<pre><code class="language-text">CASE OF Mark
+    0 TO 39 : OUTPUT &quot;Below pass&quot;
+    40 TO 59 : OUTPUT &quot;Pass&quot;
+    60 TO 79 : OUTPUT &quot;Merit&quot;
+    80 TO 100 : OUTPUT &quot;Distinction&quot;
+    OTHERWISE : OUTPUT &quot;Invalid mark&quot;
+ENDCASE</code></pre>
+<p>The ranges should not overlap and OTHERWISE must be last.</p>
+</details>
+<h3 id="question-12-for-loop-4">Question 12 — FOR loop [4]</h3>
+<p>Write pseudocode to output the even numbers from 2 to 20 inclusive.</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<pre><code class="language-text">DECLARE Number : INTEGER
+
+FOR Number ← 2 TO 20 STEP 2
+    OUTPUT Number
+NEXT Number</code></pre>
+<p>The STEP value is 2 and both endpoints are included.</p>
+</details>
+<h3 id="question-13-repeat-versus-while-4">Question 13 — REPEAT versus WHILE [4]</h3>
+<p>Explain two differences between REPEAT and WHILE loops.</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<ul><li>REPEAT checks its condition after the body; WHILE checks its condition before the body.</li><li>REPEAT executes at least once; WHILE may execute zero times if its initial condition is FALSE.</li></ul>
+</details>
+<h3 id="question-14-choose-a-loop-4">Question 14 — Choose a loop [4]</h3>
+<p>For each situation, choose FOR, REPEAT or WHILE and justify your choice.</p>
+<p>(a) Process exactly 30 array elements. [1]   (b) Ask the user for a password at least once and repeat until it is correct. [1]   (c) Read a file until there are no more lines. [1]   (d) Count backwards from 10 to 1. [1]</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<p>(a) FOR — the number of elements is known.   (b) REPEAT — the input must happen at least once before checking.   (c) WHILE — continue while EOF is FALSE.   (d) FOR with STEP -1 — the sequence is known and descending.</p>
+</details>
+<h3 id="question-15-loop-trace-5">Question 15 — Loop trace [5]</h3>
+<p>Trace the following pseudocode and state the final value of Total.</p>
+<pre><code class="language-text">Total ← 0
+
+FOR Index ← 1 TO 4
+    Total ← Total + Index
+NEXT Index</code></pre>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<div class="table-wrap"><table><thead><tr><th scope="col">Index</th><th scope="col">Total after addition</th></tr></thead><tbody><tr><td>1</td><td>1</td></tr><tr><td>2</td><td>3</td></tr><tr><td>3</td><td>6</td></tr><tr><td>4</td><td>10</td></tr></tbody></table></div>
+<p>Final Total = 10.</p>
+</details>
+<h3 id="question-16-procedure-definition-and-call-5">Question 16 — Procedure definition and call [5]</h3>
+<p>Define a procedure called DisplayTotal with one INTEGER parameter. The procedure must output the parameter. Then show a valid call with the value 250.</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<pre><code class="language-text">PROCEDURE DisplayTotal(Total : INTEGER)
+    OUTPUT Total
+ENDPROCEDURE
+
+CALL DisplayTotal(250)</code></pre>
+</details>
+<h3 id="question-17-parameter-versus-argument-3">Question 17 — Parameter versus argument [3]</h3>
+<p>In the following code, identify the parameter and the argument.</p>
+<pre><code class="language-text">PROCEDURE DisplayName(Name : STRING)
+    OUTPUT Name
+ENDPROCEDURE
+
+CALL DisplayName(&quot;Amina&quot;)</code></pre>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<ul><li>Parameter: Name.</li><li>Argument: &quot;Amina&quot;.</li></ul>
+</details>
+<h3 id="question-18-function-definition-and-use-5">Question 18 — Function definition and use [5]</h3>
+<p>Write a function called DoubleValue that accepts an INTEGER and returns twice its value. Show how the main program stores the returned value in Result.</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<pre><code class="language-text">FUNCTION DoubleValue(Number : INTEGER) RETURNS INTEGER
+    RETURN Number * 2
+ENDFUNCTION
+
+DECLARE Result : INTEGER
+Result ← DoubleValue(12)</code></pre>
+<p>The function returns a value and is used directly in an assignment. Do not use CALL.</p>
+</details>
+<h3 id="question-19-procedure-or-function-4">Question 19 — Procedure or function? [4]</h3>
+<p>A program needs: (a) a module that displays a report;   (b) a module that calculates and returns an average.</p>
+<p>For each, state whether a procedure or function is more suitable and explain why.</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<p>(a) Procedure — it performs an action by displaying the report and does not need to return a value.   (b) Function — it calculates an average and returns a value that can be used in an expression or assignment.</p>
+</details>
+<h3 id="question-20-byval-4">Question 20 — BYVAL [4]</h3>
+<p>A procedure receives a parameter Number using BYVAL. The original variable Score is 10. The procedure increases Number by 1 and returns to the main program.</p>
+<p>State: (a) the value of Number inside the procedure after the update;   (b) the value of Score after the call;   (c) explain why Score does not change.</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<p>(a) 11.   (b) 10.   (c) BYVAL passes a copy of the value, so changing the local parameter does not change the original variable.</p>
+</details>
+<h3 id="question-21-byref-4">Question 21 — BYREF [4]</h3>
+<p>Repeat Question 20, but the parameter is BYREF.</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<p>(a) Number becomes 11.   (b) Score becomes 11.   (c) BYREF allows the parameter to refer to the original variable, so the assignment changes the caller&#39;s variable.</p>
+</details>
+<h3 id="question-22-swap-using-byref-5">Question 22 — Swap using BYREF [5]</h3>
+<p>Write a procedure called SwapValues that swaps two INTEGER variables using BYREF parameters.</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<pre><code class="language-text">PROCEDURE SwapValues(BYREF First : INTEGER, Second : INTEGER)
+    DECLARE Temp : INTEGER
+    Temp ← First
+    First ← Second
+    Second ← Temp
+ENDPROCEDURE</code></pre>
+<p>Both parameters are BYREF, so the original arguments are changed.</p>
+</details>
+<h3 id="question-23-function-versus-output-4">Question 23 — Function versus OUTPUT [4]</h3>
+<p>A function is intended to return the total cost of an order. A student writes:</p>
+<pre><code class="language-text">FUNCTION CalculateCost(Price : REAL, Quantity : INTEGER) RETURNS REAL
+    OUTPUT Price * Quantity
+ENDFUNCTION</code></pre>
+<p>Explain the error and correct the function.</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<p>The function should return the calculated value, not only display it. OUTPUT sends a value to the user; RETURN sends the value back to the calling expression.</p>
+<p>Correct:</p>
+<pre><code class="language-text">FUNCTION CalculateCost(Price : REAL, Quantity : INTEGER) RETURNS REAL
+    RETURN Price * Quantity
+ENDFUNCTION</code></pre>
+</details>
+<h3 id="question-24-integrated-programming-question-8">Question 24 — Integrated programming question [8]</h3>
+<p>A program processes 5 product prices. It must:</p>
+<ul><li>input each price;</li><li>calculate the total;</li><li>count how many prices are greater than 100;</li><li>output the total and count.</li></ul>
+<p>Write pseudocode with suitable declarations and initialisation.</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<pre><code class="language-text">DECLARE Prices : ARRAY[1:5] OF REAL
+DECLARE Index, HighPriceCount : INTEGER
+DECLARE Total : REAL
+
+Total ← 0
+HighPriceCount ← 0
+
+FOR Index ← 1 TO 5
+    INPUT Prices[Index]
+    Total ← Total + Prices[Index]
+
+    IF Prices[Index] &gt; 100 THEN
+        HighPriceCount ← HighPriceCount + 1
+    ENDIF
+NEXT Index
+
+OUTPUT Total
+OUTPUT HighPriceCount</code></pre>
+<p>Marking points:</p>
+<ul><li>declarations and suitable types;</li><li>initialise total and count;</li><li>input five values;</li><li>loop through the correct bounds;</li><li>add each price;</li><li>test the correct condition;</li><li>increment the count when true;</li><li>output both final results.</li></ul>
+</details>
+<h3 id="question-25-function-without-parameters-3">Question 25 — Function without parameters [3]</h3>
+<p>Define a function called GetMaximumAttempts that takes no parameters and returns the INTEGER value 4. Write a statement that stores the returned value in Limit.</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<pre><code class="language-text">FUNCTION GetMaximumAttempts() RETURNS INTEGER
+    RETURN 4
+ENDFUNCTION
+
+DECLARE Limit : INTEGER
+Limit ← GetMaximumAttempts()</code></pre>
+</details>
+<hr>
+<h2 id="16-quick-revision-sheet">16. Quick revision sheet</h2>
+<h3 id="declarations-and-expressions">Declarations and expressions</h3>
+<ul><li>Variable: named value that can change.</li><li>Constant: named value that does not change.</li><li>Declaration: <code>DECLARE Name : Type</code>.</li><li>Constant: <code>CONSTANT Name = Literal</code>.</li><li>Assignment: <code>←</code>.</li><li>Comparison: <code>=</code>, <code>&lt;&gt;</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>.</li><li>Arithmetic: <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>DIV</code>, <code>MOD</code>.</li><li>Logic: <code>AND</code>, <code>OR</code>, <code>NOT</code>.</li><li>String concatenation: <code>&amp;</code>.</li><li>Use parentheses to make complex expressions clear.</li></ul>
+<h3 id="selection">Selection</h3>
+<ul><li>IF: one or more actions based on a condition.</li><li>IF/ELSE: choose between two branches.</li><li>Nested IF: one decision inside another.</li><li>CASE: select a branch based on an identifier&#39;s value.</li><li>OTHERWISE must be the final CASE branch.</li></ul>
+<h3 id="iteration">Iteration</h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">Loop</th><th scope="col">Condition checked</th><th scope="col">Minimum executions</th></tr></thead><tbody><tr><td>FOR</td><td>Counter-controlled</td><td>Zero or more</td></tr><tr><td>WHILE</td><td>Before the body</td><td>Zero</td></tr><tr><td>REPEAT</td><td>After the body</td><td>One</td></tr></tbody></table></div>
+<ul><li>FOR includes both start and end values.</li><li>STEP changes the increment and can be negative.</li><li>WHILE continues while condition is TRUE.</li><li>REPEAT continues until condition is TRUE.</li></ul>
+<h3 id="subroutines">Subroutines</h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">Procedure</th><th scope="col">Function</th></tr></thead><tbody><tr><td>Performs an action</td><td>Returns one value</td></tr><tr><td>Called using CALL</td><td>Used in an expression</td></tr><tr><td>Does not return a value</td><td>Uses RETURN</td></tr><tr><td>May use BYVAL/BYREF parameters</td><td>Parameters should not be BYREF</td></tr></tbody></table></div>
+<ul><li>Parameter = identifier in subroutine definition.</li><li>Argument = value supplied in the call.</li><li>BYVAL = copy; original variable unchanged by local parameter updates.</li><li>BYREF = reference; original variable can be changed.</li><li>If unspecified, BYVAL is assumed.</li></ul>
+<hr>
+<h2 id="17-syllabus-coverage-checklist">17. Syllabus coverage checklist</h2>
+<p>Mark each item complete only when you can explain it and answer a new question without looking at the notes.</p>
+<h4 id="111-programming-basics">11.1 Programming basics</h4>
+<ul><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Declare variables with suitable data types.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Declare constants using literal values.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Use assignment statements with <code>←</code>.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Construct and evaluate arithmetic expressions.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Use DIV and MOD correctly.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Use comparison operators.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Use AND, OR and NOT.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Use parentheses in complex expressions.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Use INPUT and OUTPUT.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Read and use built-in/library functions from the examination Insert.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Use string concatenation where required.</li></ul>
+<h4 id="112-programming-constructs">11.2 Programming constructs</h4>
+<ul><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Use IF without ELSE.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Use IF/ELSE.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Use nested IF statements.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Use CASE statements.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Use OTHERWISE as the final CASE branch.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Use FOR loops.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Use STEP, including negative STEP.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Use REPEAT loops.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Use WHILE loops.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Choose and justify an appropriate loop structure.</li></ul>
+<h4 id="113-structured-programming">11.3 Structured programming</h4>
+<ul><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Explain why procedures and functions are used.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Define procedures with and without parameters.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Call procedures using CALL.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Define functions with and without parameters.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Use RETURN to return a value.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Use function calls in expressions.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Distinguish OUTPUT from RETURN.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Distinguish parameters from arguments.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Explain a subroutine interface.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Explain BYVAL.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Explain BYREF.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Trace the effect of BYVAL and BYREF.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Write efficient, clear and structured pseudocode.</li></ul>
+<p><strong>Mastery test:</strong> You should be able to translate a problem into accurate pseudocode using declarations, expressions, input/output, selection, iteration and suitable subroutines. You must also be able to trace the effect of parameter passing and explain why a procedure or function is appropriate.</p>
+<hr>
+<h3 id="scope-and-research-notes">Scope and research notes</h3>
+<ul><li>The current 2027–2029 syllabus requires declarations, constants, assignment, expressions, input/output, supplied library routines, selection, iteration, procedures/functions and parameter passing.</li><li>The official Cambridge pseudocode guide is the syntax authority. The examination Insert provides functions and operators required by individual questions.</li><li>The current guide states that parameters default to BYVAL if no passing method is specified and that parameters should not be passed BYREF to functions.</li><li>Object-oriented programming is A Level Section 20 content, not part of this AS Section 11 chapter.</li><li>Software lifecycle, structure charts, state-transition diagrams, testing and maintenance belong to Section 12.</li><li>Detailed question patterns, mark-scheme observations and examiner-report findings are preserved in <code>cs/paper2/RESEARCH.md</code>, Sections 25–26.</li></ul></article>
+</main>
+<footer class="wrap"><span>StudyHub · Independent student project · Not affiliated with Cambridge International.</span><span><a href="section-11-notes.md">Text version</a> · <a href="../index.html">All subjects</a></span></footer>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script>
+<script>if(window.mermaid){mermaid.initialize({startOnLoad:true,theme:'dark',securityLevel:'strict'});}</script>
+</body></html>
