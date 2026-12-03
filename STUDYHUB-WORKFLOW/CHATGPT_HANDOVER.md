@@ -215,3 +215,92 @@ Existing explanations, all eight tools, the sound waveform visualiser and the or
 - Chapter 2–4 work and Phase 2 master tabs/cheat sheets.
 
 **Next exact action:** Ask the owner to open the preview and check the Chapter 1 visuals/interactions on their device. Resolve any reported issue, then complete Chapter 1 acceptance before starting Chapter 2. Do not merge or deploy to production without explicit approval.
+
+
+## 12. Chapter 1 syllabus and functional QA completed; Chapter 2 audit started
+
+**Current CS task branch:** `cs/notes-quality-upgrade`  
+**Latest task-branch commit:** `e7935090871ccadd43008a13942c4eaf95b112f8`  
+**Baseline main:** `8c084c09bd8a2d575c805c0f8bfde58489512356`  
+**Branch comparison:** 13 commits ahead, 0 behind. The complete diff from main contains only these four CS files:
+- `cs/chapter.js`
+- `cs/communication.html`
+- `cs/cs.css`
+- `cs/information-representation.html`
+
+### Chapter 1 — Information representation: syllabus coverage confirmed
+
+Compared against the official Cambridge International AS & A Level Computer Science 9618 syllabus for examinations 2027–2029, including the official Version 2 update published December 2025. The official subject-content checklist in sections 1.1–1.3 is covered:
+- 1.1 Data representation: binary magnitudes; decimal/binary prefixes (kibi/kilo, mebi/mega, gibi/giga, tebi/tera); binary, denary and hexadecimal; BCD; one’s and two’s complement; conversions; positive/negative binary addition and subtraction; overflow; practical uses of BCD and hexadecimal; ASCII, extended ASCII and Unicode.
+- 1.2 Multimedia: bitmap encoding, pixels, file headers, image and screen resolution, colour depth/bit depth, bitmap file-size calculations and effects on quality/size; vector drawing objects, properties and drawing lists; choosing bitmap/vector for a task; analogue-to-digital sound, sampling, sampling rate, sampling resolution and effects on accuracy/file size.
+- 1.3 Compression: need/examples; lossy versus lossless and justified choice; text, bitmap, vector and sound compression, including RLE.
+
+The page has 17 mapped learning objectives, 15 original MCQs and 5 structured questions. No Cambridge past-paper text was copied into the notes.
+
+### Chapter 1 — implementation and fixes
+
+- Place-value breakdown, BCD nibble groups, three-stage two’s-complement visual, signed arithmetic visual, bitmap-size calculation flow, responsive bitmap/vector diagrams, and RLE encode/decode view.
+- Added an addition/subtraction selector; subtraction explicitly shows the two’s-complement conversion of the subtrahend and the fixed-width result.
+- Fixed tool-use progress persistence: `markTool` now writes to local storage and refreshes the progress display.
+- Explicitly names sampled sound values as digital data.
+- Corrected the syllabus reference from the erroneous “Version 3” label and linked the official Version 2 update.
+
+### Chapter 1 — tests actually run
+
+- Complete `cs/chapter.js` syntax compilation with `new Function`: passed.
+- HTML IDs: no duplicates; all JavaScript element references exist.
+- Executed the actual `setupTools` function from the repository source in a V8 harness with stub DOM/localStorage elements. Passed checks for:
+  - binary/denary/hex conversion and invalid-input rejection;
+  - BCD digit encoding;
+  - ASCII and a non-ASCII Unicode character’s UTF-8 bytes;
+  - two’s-complement output and its three visual stages;
+  - positive and negative signed overflow;
+  - subtraction `3 − 5 = −2`, including four visual steps;
+  - bitmap and sound size calculations;
+  - RLE round-trip and a no-repeated-runs example;
+  - bitmap/vector recommendation;
+  - saved tool-use progress.
+- Representative results included 8-bit `−5 → 11111011`, 4-bit `7 + 3` overflow, 4-bit `3 − 5 → 1110` without overflow, 800×600×24-bit bitmap = 1,440,000 bytes, and 22,050 Hz × 16-bit × 10 s × stereo = 882,000 bytes.
+- Full browser visual/mobile/keyboard/screen-reader QA has **not** been completed.
+
+### Preview/deployment status
+
+- The latest verified READY Vercel preview deployment is `dpl_DApm9Di1Fxrci1eHZgF1koF3XeUM`, built from commit `4edf89f5345d6d268a9e4863fcaedfb06c85ce63`. It predates the latest HTML citation/markup edits and must not be treated as the current branch preview.
+- A manual preview deployment request for the latest commit was rejected by Vercel with HTTP 402: the free daily API-deployment limit (more than 100 deployments) has been reached; retry is available after one day.
+- No billing/plan change or quota bypass was attempted. Do not try another deployment today. Do not use the older preview as proof of the newest markup.
+
+### Chapter 2 — Communication: audit and first corrections
+
+Compared the existing `cs/communication.html` and `cs/communication.js` against official Cambridge 9618 section 2.1. All 15 mapped learning objectives are represented:
+- networking-device purposes/benefits; LAN/WAN;
+- client-server and peer-to-peer roles, advantages/disadvantages and subnetwork models; thin/thick clients;
+- bus/star/mesh/hybrid topologies, packet paths and topology justification;
+- public/private cloud and trade-offs;
+- wired/wireless and copper, fibre-optic, radio/Wi-Fi, microwave and satellite media;
+- LAN hardware (switch, server, NIC, WNIC, WAP, cables, bridge, repeater) and router;
+- Ethernet and CSMA/CD collision detection/back-off/retransmission;
+- real-time/on-demand streaming and bit-rate/broadband implications;
+- internet versus WWW and internet access infrastructure (modem, PSTN, dedicated lines, cellular network);
+- IPv4/IPv6, subnetting, IP/interface association, public/private and static/dynamic IPs, URL and DNS.
+- Added explicit wording about the purpose/benefits of NICs, switches and routers; clarified that IP addresses identify network interfaces; included the syllabus term “Domain Name Service”; corrected “Dedicated lines” terminology.
+
+Chapter 2 currently has 15 mapped objectives, 15 MCQs, 7 structured questions and 11 interactive labs. Its JavaScript syntax compiles, all referenced HTML IDs exist, and there are no duplicate HTML IDs.
+
+### Chapter 2 — interactive test run
+
+Executed the actual `setupLabs` function from repository source in a V8 harness with stub DOM/localStorage elements. Exercised:
+- 4 network-scenario choices;
+- 4 client/model choices;
+- 4 topology choices and generated diagrams;
+- 3 cloud scenarios;
+- 5 transmission-media choices;
+- 7 hardware-device choices;
+- stream-size/download-time calculator with normal, slow-connection and invalid inputs;
+- subnet calculator for /24, /8, /31, /32 and invalid IPv4 input;
+- public/private IPv4 classifier;
+- DNS and CSMA/CD step-through controls, including completion and reset.
+- The tool-progress store recorded 11 distinct Chapter 2 lab interactions.
+
+### Next action
+
+Continue Chapter 2’s detailed accuracy/quality review, make targeted improvements only where they add learning value, then re-run its tests and checkpoint. Keep the work on `cs/notes-quality-upgrade`. Do not merge, deploy production, alter main, or touch Mathematics content. Chapter 3 then Chapter 4 follow the user's chapter-by-chapter order. Phase 2 definitions/formulas/cheat sheets remains after the chapter content review.
