@@ -1360,3 +1360,32 @@ Performed a further structural audit of the CS dashboard's shared definitions an
 - No merge, production deployment/promotion, billing change, quota bypass or metered desktop/browser use occurred.
 
 **Next:** Continue only with verified CS improvements. Browser visual/responsive, keyboard-only, screen-reader and live cloud-sync checks remain pending until a permitted preview is available.
+
+
+## 45. Bitmap/sound calculator output precision and wording — 4 December 2026
+
+Continued the Chapter 1 calculator audit by executing the actual sound and bitmap calculation functions from the current task branch in an isolated DOM-like harness. The calculations were correct, but small-value presentation and singular/plural wording needed refinement.
+
+**Corrections — Chapter 1 (cs/chapter.js)**
+- Sound and bitmap KiB displays now use three decimal places for values below 1 KiB, so a one-byte result appears as approximately 0.001 KiB rather than 0.00 KiB.
+- The bitmap calculation flow now uses singular “bit” for a one-bit colour depth and singular “byte” for a one-byte result.
+- No calculation formulas, chapter notes, question banks, progress keys or other subject files were changed.
+
+**Verification**
+- Actual extracted sound-calculator function passed:
+  - 22,050 samples/second × 10 seconds = 220,500 samples per channel.
+  - 16-bit stereo = 7,056,000 bits = 882,000 bytes = 861.33 KiB.
+  - One 1-bit sample = 1 byte after storage-byte rounding = 0.001 KiB display.
+  - Fractional sampling rate is rejected with a clear validation message.
+- Actual extracted bitmap-calculator function passed:
+  - 800 × 600 × 24 = 11,520,000 bits = 1,440,000 bytes = 1406.25 KiB.
+  - 3 pixels × 1 bit = 3 bits, stored as 1 byte, displayed as 0.001 KiB; the visual flow correctly says “1 bit” and “1 byte”.
+- All five CS JavaScript files passed parser compilation using new Function.
+- All five CS HTML pages passed duplicate-ID checks: hub 56, Chapter 1 74, Chapter 2 69, Chapter 3 73, Chapter 4 86; no duplicates.
+- GitHub compare: 111 commits ahead / 0 behind main; all changed paths remain under cs/.
+- Latest source commit: d8f7a407f58fd17bf9a64d21b9c53fcebf72de8c.
+- Production main remains 8c084c09bd8a2d575c805c0f8bfde58489512356.
+- No preview of this source SHA has been verified. Vercel build-rate-limit/upgrade failure and live browser visual/responsive, keyboard-only, screen-reader and cloud-sync acceptance remain outstanding.
+- No merge, production deployment/promotion, billing change, quota bypass, Maths/Physics edit or metered desktop/browser use occurred.
+
+**Next:** Continue the Chapter 2–4 interactive-lab and question-bank consistency review, then run the full consolidated CS regression. Keep all changes on cs/notes-quality-upgrade.
