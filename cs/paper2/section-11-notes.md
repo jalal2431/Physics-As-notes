@@ -1421,7 +1421,7 @@ This example combines declarations, constants, input, assignment, arithmetic exp
 Suppose the charge calculation is needed in several parts of the program. It can be placed in a function.
 
 ```text
-FUNCTION CalculateDeliveryCharge(Weight : REAL) RETURNS REAL
+FUNCTION CalculateDeliveryCharge(Weight : REAL, BaseCharge : REAL, ChargePerKg : REAL, HeavyParcelSurcharge : REAL) RETURNS REAL
     DECLARE Charge : REAL
 
     Charge ← BaseCharge + (Weight * ChargePerKg)
@@ -1437,7 +1437,7 @@ ENDFUNCTION
 The main program can use the returned value:
 
 ```text
-DeliveryCharge ← CalculateDeliveryCharge(Weight)
+DeliveryCharge ← CalculateDeliveryCharge(Weight, BaseCharge, ChargePerKg, HeavyParcelSurcharge)
 OUTPUT DeliveryCharge
 ```
 
