@@ -1389,3 +1389,29 @@ Continued the Chapter 1 calculator audit by executing the actual sound and bitma
 - No merge, production deployment/promotion, billing change, quota bypass, Maths/Physics edit or metered desktop/browser use occurred.
 
 **Next:** Continue the Chapter 2–4 interactive-lab and question-bank consistency review, then run the full consolidated CS regression. Keep all changes on cs/notes-quality-upgrade.
+
+
+## 46. Interrupt-order exercise reset and feedback — 4 December 2026
+
+Continued the Chapter 4 interaction review. The interrupt-order exercise disabled its Check button after the four correct stages and told the learner to reload the page to try again, but there was no in-place reset control.
+
+**Corrections — Chapter 4**
+- Added a Reset sequence button beside Check stage.
+- Reset returns the sequence index to the first stage, re-enables Check stage, clears the selected option and provides a clear reset message.
+- Updated the completion feedback to direct the learner to the new Reset sequence control.
+- Added aria-live=polite to the exercise feedback paragraph so status changes can be announced by assistive technology.
+
+**Verification**
+- Executed the actual interrupt-order event-handler code in an isolated DOM-like harness.
+- All four correct stages passed in order: check pending interrupt/priority, save current register state, execute the ISR, restore state and resume.
+- Completion correctly disabled Check stage and displayed the updated completion instruction.
+- Reset correctly re-enabled Check stage, cleared the selection and restored the initial sequence state.
+- All five CS JavaScript files passed parser compilation using new Function.
+- All five CS HTML pages passed duplicate-ID checks: hub 56, Chapter 1 74, Chapter 2 69, Chapter 3 73, Chapter 4 87; no duplicates.
+- GitHub compare: 114 commits ahead / 0 behind main; changed paths remain confined to cs/.
+- Latest source commit: 38dd245bda7442d97f701c84ef37a7797bc25820.
+- Production main remains 8c084c09bd8a2d575c805c0f8bfde58489512356.
+- No preview for this source SHA has been verified. Real-browser keyboard/screen-reader acceptance, responsive visual QA and cloud-sync acceptance remain outstanding.
+- No merge, production deployment/promotion, billing change, quota bypass, Maths/Physics edit or metered desktop/browser use occurred.
+
+**Next:** Continue the Chapter 2–4 lab and exam-answerability review; run the consolidated CS regression and update the handover after the next meaningful milestone.
