@@ -26,8 +26,9 @@
 
 ## Pseudocode workshop status
 
-- Work is isolated on `cs/pseudocode-workshop`; latest branch head at this checkpoint: `3e2b4094eca6390fb3f5dc23e6abca50b0da929a`.
+- Work is isolated on `cs/pseudocode-workshop`; latest branch head at this checkpoint: `99f8a8b2261388cca25a52b424c727fc9a464eb3`.
 - Product specification, formal grammar and 31 end-to-end acceptance vectors are saved under `cs/paper2/pseudocode-workshop-*.md`.
+- A production-by-production positive/negative parser test matrix is saved at `cs/paper2/pseudocode-workshop-grammar-coverage.md`; it identifies remaining parser/runtime gaps and defines the parser implementation gate.
 - A standalone lexer prototype exists at `cs/paper2/pseudocode-lexer.js`; regression suite: `cs/paper2/pseudocode-lexer-tests.js`.
 - The saved source and tests were executed together in an isolated JavaScript runtime: **29/29 tests passed**.
 - Lexer supports keywords/operators, identifiers, numeric/CHAR/STRING/DATE literals, comments, source positions, line continuations inside parentheses and square brackets, valid calendar dates, and exactly one Unicode code point in CHAR literals.
