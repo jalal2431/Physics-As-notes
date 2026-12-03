@@ -874,3 +874,103 @@ The targeted Section 9 research is now complete to the agreed standard:
 
 ### Next research task
 Resume the overall Paper 2 audit (not Chapter 1 notes drafting): formally close the global Section 9–12 syllabus-to-question/mark-scheme matrix, then verify any remaining examiner-report coverage and the source inventory. Once that gate is closed, begin Chapter 1 notes using the completed Section 9 research.
+
+## 23. Sections 10–12 targeted assessment research — May/June 2026 and October/November 2025 evidence
+
+This is a cross-chapter research entry. It records assessment patterns and syllabus boundaries; it is not a student-notes draft. Papers from 2026 are useful recent assessment evidence, but must be checked against the exact 2027–2029 syllabus before importing any requirement.
+
+### Section 10 — Data Types and Structures
+
+#### 10.1 Data types and records
+
+**Recent question forms**
+- May/June 2026 Paper 21 Q2(a)(i) asks candidates to identify BOOLEAN for status variables. The linked mark scheme gives the single expected type.
+- May/June 2026 Paper 22 Q1(a)(i) asks candidates to declare a password variable; the rest of the question uses STRING and CHAR processing. This supports choosing types from the nature and allowed values of the data, not from variable names alone.
+- May/June 2026 Paper 23 Q8(b)(i) asks candidates to define a record structure BinData. The published mark scheme awards marks for correct field names and field types; it explicitly shows Size: STRING, Active: BOOLEAN, StockCode: STRING, StockLevel: INTEGER. Q8(b)(ii) then accesses fields within a 2D array of records using dot notation.
+- October/November 2025 Paper 22 Q1(b) asks candidates to identify data types from sample values, including REAL, STRING and DATE. Q8 uses an array of loan records with STRING and BOOLEAN fields.
+
+**Teaching implications**
+- Teach all six syllabus types (INTEGER, REAL, CHAR, STRING, BOOLEAN, DATE) by meaning, valid examples and selection in a problem.
+- Explicitly contrast CHAR (one character) and STRING (sequence of characters); distinguish INTEGER and REAL; teach BOOLEAN as TRUE/FALSE and DATE as a date value.
+- Records group related fields that may have different types. Teach TYPE/ENDTYPE definition, record declaration/use, field read/write and dot notation, including arrays of records.
+- Use scenario-led record design: choose a field name and correct type from the meaning/range/format of the stored item.
+- Do not confuse a record with an array: an array stores a fixed collection of same-typed elements; a record groups named fields that can have different types.
+
+#### 10.2 Arrays
+
+**Recent question forms**
+- October/November 2025 Paper 22 Q3: declare and initialise a 1D BOOLEAN array, then use nested FOR loops to populate valid quiz totals. The mark scheme distinguishes array declaration/bounds, correct initialisation, nested iteration, and correct index calculation/assignment.
+- October/November 2025 Paper 22 Q8: process a global array of 7000 records; count loans matching a StudentID and locate an unused record. The mark scheme credits a correct loop over all 7000 entries (or valid early exit where specified), indexed dot notation, the correct unused-record test, updates to the record fields and correct Boolean return behaviour.
+- May/June 2025 Paper 22 Q1: identify an array's number of dimensions, total elements and declaration; Q2 uses a 1D array to store 100 integers and outputs them in reverse order; Q7 searches a sorted 2D array of customer IDs/loyalty points and processes the data to produce a report.
+- May/June 2026 Paper 22 Q6: declare a 5×5 2D CHAR array and write nested-loop pseudocode to populate and output it. The mark scheme accepts bounds [1:5, 1:5] or [0:4, 0:4], awards separate marks for correct bounds and declaration, then assesses index generation, nested loops, correct MID extraction and output of each row.
+- May/June 2026 Paper 21 Q9: declare and process a 3×15 2D array representing room availability; the mark scheme separates variable declarations, input, a 15-iteration loop, array test, count/update and final output outside the loop.
+- May/June 2026 Paper 23 Q8: declare and process a 3×120 2D array of records (three levels, 120 bins each), including nested loops, field access, Boolean tests, reports and test data. The mark scheme separately credits outer and inner loop bounds, correct 2D array syntax/field access, output and count.
+
+**Teaching implications**
+- Teach index/subscript, lower bound, upper bound, dimension, element, fixed length, homogeneous element type, and explicit declaration bounds.
+- Students need to calculate total elements correctly from bounds, not confuse the upper bound with the number of elements (e.g. [0:4] has five elements).
+- Teach 1D vs 2D choice from the relationship between data items; 2D row/column interpretation; nested traversal; row/column indices; and careful loop bounds.
+- Include array initialisation, reading/writing, tracing, searching, counting, filtering, totals/averages where they are natural algorithm practice.
+- Bubble sort and linear search are the named AS algorithms. Binary search is not Section 10.2; it belongs to A-level Section 19.1. Do not make it a Chapter 2 learning objective.
+- Include records inside arrays because recent questions combine these structures.
+
+#### 10.2 Bubble sort and linear search
+
+- May/June 2026 Paper 22 Q5 directly compares two bubble-sort algorithms and asks how to reverse the sort order. The mark scheme expects changing the comparison operator in the selection condition (e.g. greater-than to less-than), not changing the array traversal or swap operation. This is a useful reminder that sort direction is controlled by the comparison.
+- May/June 2025 Paper 22 Q7 asks for an efficient search of a sorted 2D loyalty array and a report. Because the array is sorted and the search should stop once found and deal efficiently with absence, this may look like binary search; however, check the exact syllabus version and paper scope before teaching the technique as an AS requirement. For the 2027–2029 syllabus, Section 10.2 explicitly names linear search, while binary search is an A-level objective. Treat this as a historical/variant assessment pattern and do not silently add binary search to AS core.
+- Teach bubble sort with pass-by-pass tracing, adjacent comparison, conditional swap, correct loop limits, and ascending/descending comparison changes.
+- Teach linear search with sequential inspection, found/not-found handling, correct bounds and early stopping when the target is found. Avoid assuming the array is sorted unless the question states so.
+
+#### 10.3 Files
+
+**Recent question forms**
+- October/November 2025 Paper 22 Q2 asks candidates to convert a file containing three separate lines per member into one line per member using a separator, and explain why the separator is suitable. The follow-up asks how to adapt the design when later fields may themselves contain the separator, requiring an unambiguous encoding/escaping or length-based design.
+- May/June 2026 Paper 22 Q3 is a text-file search task over a large file; the 2026 Paper 23 Q5 uses a text file containing data packets and a search procedure. The published 2026 Paper 23 mark scheme awards marks for opening the file in READ mode, reading each line, extracting the required fields using supplied string functions, comparing the correct parts, outputting found/not-found messages, stopping on success or EOF, and closing the file.
+- The official guide's text-file syntax and exam Insert are the syntax authorities; notes should cover READ, WRITE, APPEND, READFILE, EOF and CLOSEFILE as relevant to text files.
+
+**Teaching implications**
+- Explain why persistent files are needed: data must remain available after program execution ends and can be reused/updated.
+- Teach text-file workflows as a complete lifecycle: open in the correct mode, read/write line(s), test EOF appropriately, process data, close the file.
+- Distinguish file contents from in-memory variables; a line read from a file is typically a STRING that may need parsing.
+- Teach separators/delimiters, when they are safe, and why delimiter collisions make a naïve format ambiguous. Use original examples; do not reproduce copyrighted question wording.
+- Teach file-search loops with correct EOF handling and the distinction between stopping at first match vs reading all records.
+
+#### 10.4 Abstract Data Types (ADT)
+
+**Recent question forms**
+- May/June 2026 Paper 21 Q7 asks for a suitable real-world application of a queue and justification, then tests circular-queue representation using a 1D array and front/rear pointers. The paper includes state updates after enqueue/dequeue operations and an initialisation procedure.
+- May/June 2026 Paper 22 Q4 uses browser history back/forward stacks. The mark scheme accepts queue or linked list for an ADT-identification subpart and expects relevant features: for a queue, front/rear pointers, insertion at rear and removal at front/FIFO; for a linked list, nodes with data and next pointer, a start pointer, null pointer at the final node and pointer updates for insertion/deletion.
+- May/June 2026 Paper 23 Q6 directly assesses linked-list representation using data and pointer arrays plus a start pointer; null pointer meaning; deletion and insertion, including special cases. The question explicitly instructs candidates not to write pseudocode for the insertion description.
+- The 2027–2029 syllabus explicitly states that candidates are not required to write pseudocode for stack, queue and linked-list structures, but must be able to add, edit and delete data and describe array implementations. The notes must honour this current syllabus wording. Teach conceptual operations, traces, pointer/index updates and array representation; do not set full ADT implementation pseudocode as a required learning outcome.
+
+**Important version/scope warning**
+- Recent 2026 papers are valuable for question styles, but the 2027–2029 syllabus wording is authoritative. Some older papers ask for more explicit implementation detail than the current syllabus requires. Do not over-teach old requirements as mandatory. For example, teach how array-backed queue/linked-list states change and how pointers are updated; do not require students to write full enqueue/dequeue or linked-list insertion/deletion pseudocode when the current syllabus excludes pseudocode for these structures.
+- A candidate may still need ordinary array pseudocode in a question about data stored in arrays; distinguish that from writing the implementation algorithms for the ADT itself.
+
+### Section 11 and 12 evidence surfaced while reviewing integrated questions
+
+- May/June 2026 Paper 22 Q1 is a substantial integrated scenario: password validation using STRING/CHAR, loops, Boolean flags, supplied string functions and boundary conditions; it then moves into state-transition diagrams, testing and development lifecycle. This supports teaching validation loops and exact condition construction in Section 11, with state-transition diagrams/testing/lifecycle in Section 12.
+- May/June 2026 Paper 22 Q5 bubble-sort comparison is integrated with a Swap procedure; teach the sorting algorithm in Section 10, but teach procedure structure/parameter handling in Section 11.3.
+- May/June 2026 Paper 23 Q5 text-file search uses a procedure and supplied string functions. The file-handling concept is Section 10.3; the procedure header/parameter/return conventions belong to Section 11.3.
+- May/June 2026 Paper 23 Q8 combines 2D arrays of records with a function that searches across levels and returns a result; array/record design is Section 10, function syntax and modular code are Section 11.
+- October/November 2025 Paper 22 Q7 asks candidates to identify lifecycle stages from activities and distinguish the customer testing stage after alpha/beta; Paper 22 Q8 is a large record-array and subroutine scenario. These show how Cambridge combines lifecycle vocabulary, data structures and programming in one paper.
+
+### Evidence-to-syllabus matrix status
+
+| Syllabus area | Direct evidence currently recorded | Current research status |
+|---|---|---|
+| Section 9 | June 2024–June 2026 and Nov 2024–Nov 2025 samples; abstraction, decomposition, identifiers, flowcharts, structured English, constructs and logic | Targeted research complete |
+| Section 10.1 | Data type identification and record definition/field access in 2025–2026 variants | Substantial; more examiner-report mapping pending |
+| Section 10.2 | 1D/2D declarations, bounds, traversal, nested loops, bubble sort, search, arrays of records across 2025–2026 | Substantial; bubble sort/linear search mark-point audit pending |
+| Section 10.3 | File conversion, delimiter design, text-file search, EOF and close-file behaviour across 2025–2026 | Substantial; exact examiner-report error patterns pending |
+| Section 10.4 | Queue, stack and linked-list use/features/array representation in 2026 variants | Substantial; current 2027–2029 pseudocode exclusion explicitly captured |
+| Section 11 | Validation, constructs, loop justification, subroutines and supplied functions integrated in 2025–2026 variants | Not yet fully audited |
+| Section 12 | Lifecycle, structure charts, state-transition diagrams, testing and maintenance integrated in 2025–2026 variants | Not yet fully audited |
+
+### Sources added/checked
+- Cambridge May/June 2026 Paper 21 question paper and mark scheme: https://dynamicpapers.com/paper/2026/11/9618%20Computer%20Science%20June%202026%20Question%20Paper%20%2021/ and https://dynamicpapers.com/paper/2026/11/9618%20Computer%20Science%20June%202026%20Mark%20Scheme%20%2021/
+- Cambridge May/June 2026 Paper 22 question paper and mark scheme: https://dynamicpapers.com/paper/2026/11/9618%20Computer%20Science%20June%202026%20Question%20Paper%20%2022/ and https://dynamicpapers.com/paper/2026/11/9618%20Computer%20Science%20June%202026%20Mark%20Scheme%20%2022/
+- Cambridge May/June 2026 Paper 23 question paper and mark scheme: https://dynamicpapers.com/paper/2026/11/9618%20Computer%20Science%20June%202026%20Question%20Paper%20%2023/ and https://dynamicpapers.com/paper/2026/11/9618%20Computer%20Science%20June%202026%20Mark%20Scheme%20%2023/
+- Cambridge October/November 2025 Paper 22 question paper and mark scheme: https://dynamicpapers.com/paper/2015/09/9618_w25_qp_22/ and https://dynamicpapers.com/paper/2015/09/9618_w25_ms_22/
+- Cambridge May/June 2025 Paper 22 question paper: https://dynamicpapers.com/paper/2015/09/9618_s25_qp_22/
+- Official Cambridge 2027–2029 syllabus Sections 10–12: https://www.cambridgeinternational.org/Images/721397-2027-2029-syllabus.pdf
