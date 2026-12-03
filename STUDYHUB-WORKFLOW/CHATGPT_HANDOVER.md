@@ -1532,3 +1532,29 @@ A static accessibility review of dynamic feedback elements across Chapters 2–4
 - No merge, production deployment/promotion, billing change, quota bypass, Maths/Physics edit or metered desktop/browser use occurred.
 
 **Next:** Continue the final CS question-bank, formula/definition, navigation and interactive-lab regression. Keep all work on cs/notes-quality-upgrade and do not promote to production without explicit owner approval.
+
+
+## 51. CS content-bank and navigation regression — 4 December 2026
+
+Performed a consolidated structural regression of the four CS chapter banks and the CS dashboard's master definitions, formulas and navigation after the recent interactive-lab fixes.
+
+**Content-bank results**
+- Definitions: 159 total; Chapter 1 = 23, Chapter 2 = 52, Chapter 3 = 39, Chapter 4 = 45. Every entry has a term, definition and grouping; chapter codes are valid; no duplicate terms.
+- Formulas: 23 total; Chapter 1 = 8, Chapter 2 = 6, Chapter 3 = 2, Chapter 4 = 7. Every object has chapter, name, expression, symbols, use and conditions; no duplicate chapter/name pairs.
+- Chapter MCQs: 15, 20, 25 and 20 respectively (80 total). Every question has a prompt, four options, valid answer index and explanation. The Chapter 1 bank uses objects; the other chapter banks use tuple records, and both shapes passed their respective checks.
+- Structured questions: 13, 12, 16 and 13 respectively (54 total). All four chapter banks have valid prompts, answer/marking guidance and marks metadata; both object and tuple record shapes passed.
+
+**Navigation and HTML structure**
+- Dashboard has 12 registered views, including the Cheatsheets view; all navigation links resolve to a registered view or the main skip-link target.
+- All five CS HTML pages have unique IDs and no duplicate IDs.
+- Existing chapter cheat sheets are presented in the dashboard's dedicated Cheatsheets view; do not incorrectly expect a separate #cheat anchor in every chapter page.
+
+**Verification boundaries and branch state**
+- Structural data checks used the actual current JavaScript array declarations and validated both record formats.
+- This was not a live browser test. Responsive layout, keyboard-only use, screen-reader acceptance and cloud sync remain pending.
+- Latest source commit remains cdd19925b84c4f606a2a3a8e0ee6199e4dce637e.
+- Branch comparison: 117 commits ahead / 0 behind main; changed paths remain confined to cs/.
+- Production main remains 8c084c09bd8a2d575c805c0f8bfde58489512356.
+- No merge, production deployment/promotion, billing change, quota bypass, Maths/Physics edit or metered desktop/browser use occurred.
+
+**Next:** Finish a final pass over the remaining interactive state transitions and exam-answerability coverage, then record the consolidated completion state. Keep all work on cs/notes-quality-upgrade.
