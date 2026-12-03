@@ -1,0 +1,263 @@
+var PseudocodeLexer = (function () {
+  "use strict";
+
+  var KEYWORDS = new Set([
+    "DECLARE", "CONSTANT", "TYPE", "ENDTYPE", "ARRAY",
+    "INTEGER", "REAL", "CHAR", "STRING", "BOOLEAN", "DATE",
+    "PROCEDURE", "ENDPROCEDURE", "FUNCTION", "RETURNS", "ENDFUNCTION",
+    "BYVAL", "BYREF", "CALL", "RETURN",
+    "INPUT", "OUTPUT",
+    "IF", "THEN", "ELSE", "ENDIF",
+    "CASE", "OF", "OTHERWISE", "ENDCASE",
+    "FOR", "TO", "STEP", "NEXT",
+    "REPEAT", "UNTIL", "WHILE", "ENDWHILE",
+    "OPENFILE", "READ", "WRITE", "APPEND", "READFILE", "WRITEFILE", "CLOSEFILE"
+  ]);
+
+  var WORD_OPERATORS = new Set(["DIV", "MOD", "AND", "OR", "NOT"]);
+
+  function isDigit(ch) {
+    return ch >= "0" && ch <= "9";
+  }
+
+  function isLetter(ch) {
+    return (ch >= "A" && ch <= "Z") || (ch >= "a" && ch <= "z");
+  }
+
+  function isIdentifierPart(ch) {
+    return isLetter(ch) || isDigit(ch) || ch === "_";
+  }
+
+  function isLeapYear(year) {
+    return year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
+  }
+
+  function isValidDate(raw) {
+    var parts = raw.split("/");
+    var day = Number(parts[0]);
+    var month = Number(parts[1]);
+    var year = Number(parts[2]);
+    if (month < 1 || month > 12 || day < 1) return false;
+    var monthDays = [31, isLeapYear(year) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    return day <= monthDays[month - 1];
+  }
+
+  function makeError(message, line, column) {
+    var error = new Error(message + " (line " + line + ", column " + column + ")");
+    error.name = "PseudocodeLexError";
+    error.kind = "syntax";
+    error.line = line;
+    error.column = column;
+    return error;
+  }
+
+  function lex(sourceText) {
+    var source = String(sourceText == null ? "" : sourceText);
+    var tokens = [];
+    var index = 0;
+    var line = 1;
+    var column = 1;
+
+    function current(offset) {
+      return source.charAt(index + (offset || 0));
+    }
+
+    function advance() {
+      var ch = current();
+      index += 1;
+      if (ch === "\n") {
+        line += 1;
+        column = 1;
+      } else {
+        column += 1;
+      }
+      return ch;
+    }
+
+    function add(type, value, raw, startLine, startColumn) {
+      tokens.push({
+        type: type,
+        value: value,
+        raw: raw,
+        line: startLine,
+        column: startColumn,
+        endLine: line,
+        endColumn: column
+      });
+    }
+
+    function fail(message, atLine, atColumn) {
+      throw makeError(message, atLine == null ? line : atLine, atColumn == null ? column : atColumn);
+    }
+
+    while (index < source.length) {
+      var ch = current();
+
+      if (ch === " " || ch === "\t" || ch === "\f") {
+        advance();
+        continue;
+      }
+
+      if (ch === "\r" || ch === "\n") {
+        var nlLine = line;
+        var nlColumn = column;
+        if (ch === "\r") {
+          index += 1;
+          if (current() === "\n") index += 1;
+          line += 1;
+          column = 1;
+        } else {
+          advance();
+        }
+        add("NEWLINE", "\n", "\n", nlLine, nlColumn);
+        continue;
+      }
+
+      if (ch === "/" && current(1) === "/") {
+        while (index < source.length && current() !== "\n" && current() !== "\r") {
+          advance();
+        }
+        continue;
+      }
+
+      var startLine = line;
+      var startColumn = column;
+      var rest = source.slice(index);
+
+      // DATE literals take priority over slash operators when the exact
+      // dd/mm/yyyy form is present.
+      var dateMatch = rest.match(/^\d{2}\/\d{2}\/\d{4}(?![A-Za-z0-9_])/);
+      if (dateMatch) {
+        var dateRaw = dateMatch[0];
+        if (!isValidDate(dateRaw)) {
+          fail("Invalid calendar DATE literal '" + dateRaw + "'", startLine, startColumn);
+        }
+        for (var d = 0; d < dateRaw.length; d += 1) advance();
+        add("DATE_LITERAL", dateRaw, dateRaw, startLine, startColumn);
+        continue;
+      }
+
+      if (ch === '"') {
+        var stringRaw = advance();
+        var stringValue = "";
+        var closedString = false;
+        while (index < source.length) {
+          var stringChar = current();
+          if (stringChar === "\n" || stringChar === "\r") {
+            fail("STRING literal cannot cross a line break", startLine, startColumn);
+          }
+          if (stringChar === '"') {
+            stringRaw += advance();
+            closedString = true;
+            break;
+          }
+          stringValue += advance();
+          stringRaw += stringChar;
+        }
+        if (!closedString) fail("Unterminated STRING literal", startLine, startColumn);
+        add("STRING_LITERAL", stringValue, stringRaw, startLine, startColumn);
+        continue;
+      }
+
+      if (ch === "'") {
+        var charRaw = advance();
+        var charValue = "";
+        var closedChar = false;
+        while (index < source.length) {
+          var charChar = current();
+          if (charChar === "\n" || charChar === "\r") {
+            fail("CHAR literal cannot cross a line break", startLine, startColumn);
+          }
+          if (charChar === "'") {
+            charRaw += advance();
+            closedChar = true;
+            break;
+          }
+          charValue += advance();
+          charRaw += charChar;
+        }
+        if (!closedChar) fail("Unterminated CHAR literal", startLine, startColumn);
+        if (charValue.length !== 1) fail("CHAR literal must contain exactly one character", startLine, startColumn);
+        add("CHAR_LITERAL", charValue, charRaw, startLine, startColumn);
+        continue;
+      }
+
+      if (isDigit(ch)) {
+        var numberMatch = rest.match(/^\d+\.\d+/);
+        if (numberMatch) {
+          var realRaw = numberMatch[0];
+          for (var r = 0; r < realRaw.length; r += 1) advance();
+          add("REAL_LITERAL", Number(realRaw), realRaw, startLine, startColumn);
+          continue;
+        }
+        var integerMatch = rest.match(/^\d+/);
+        var integerRaw = integerMatch[0];
+        for (var n = 0; n < integerRaw.length; n += 1) advance();
+        if (current() === ".") {
+          fail("REAL literal must have at least one digit after the decimal point", startLine, startColumn);
+        }
+        add("INTEGER_LITERAL", Number(integerRaw), integerRaw, startLine, startColumn);
+        continue;
+      }
+
+      if (isLetter(ch)) {
+        var identifierMatch = rest.match(/^[A-Za-z][A-Za-z0-9_]*/);
+        var identifierRaw = identifierMatch[0];
+        for (var a = 0; a < identifierRaw.length; a += 1) advance();
+        var upper = identifierRaw.toUpperCase();
+        if (upper === "TRUE" || upper === "FALSE") {
+          add("BOOLEAN_LITERAL", upper === "TRUE", identifierRaw, startLine, startColumn);
+        } else if (WORD_OPERATORS.has(upper)) {
+          add("OPERATOR", upper, identifierRaw, startLine, startColumn);
+        } else if (KEYWORDS.has(upper)) {
+          add("KEYWORD", upper, identifierRaw, startLine, startColumn);
+        } else {
+          add("IDENTIFIER", identifierRaw, identifierRaw, startLine, startColumn);
+        }
+        continue;
+      }
+
+      var twoChar = source.slice(index, index + 2);
+      if (twoChar === ">=" || twoChar === "<=" || twoChar === "<>") {
+        advance();
+        advance();
+        add("OPERATOR", twoChar, twoChar, startLine, startColumn);
+        continue;
+      }
+
+      if (ch === "←" || ch === "+" || ch === "-" || ch === "*" || ch === "/" ||
+          ch === "&" || ch === "=" || ch === "<" || ch === ">" ) {
+        advance();
+        add("OPERATOR", ch, ch, startLine, startColumn);
+        continue;
+      }
+
+      if (ch === ":" || ch === "," || ch === "." || ch === "[" || ch === "]" ||
+          ch === "(" || ch === ")") {
+        advance();
+        add("PUNCTUATION", ch, ch, startLine, startColumn);
+        continue;
+      }
+
+      fail("Unexpected character '" + ch + "'", startLine, startColumn);
+    }
+
+    tokens.push({
+      type: "EOF",
+      value: null,
+      raw: "",
+      line: line,
+      column: column,
+      endLine: line,
+      endColumn: column
+    });
+
+    return tokens;
+  }
+
+  return {
+    lex: lex,
+    keywords: Array.from(KEYWORDS).sort(),
+    operators: Array.from(WORD_OPERATORS).sort()
+  };
+}());
