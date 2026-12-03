@@ -1088,3 +1088,26 @@ Continued the exam-readiness audit using question/topic summaries for the May/Ju
 - Real-browser visual/responsive/keyboard/screen-reader acceptance remains pending.
 
 **Next:** Continue past-paper comparison across additional sessions and variants; check notes for answerability on applied scenarios and questions requiring comparisons, calculations, justifications or diagram construction. Improve any remaining gaps with original examples and diagrams, run functional/regression tests, and preserve the CS-only branch boundary.
+
+## 35. Final additions from Oct/Nov 2025 variant 11 audit — 4 December 2026
+
+After Section 34, reviewed the Oct/Nov 2025 Paper 1 variant 11 question-style summary. Additional areas checked included base conversion/BCD/signed binary, logic expression to circuit, bitwise AND, ACC/CIR roles, public/static IP definitions and IPv4 validity, monitoring versus control, and 3D printing/buffers.
+
+**Further additions**
+- Chapter 1 — Information Representation: added original structured practice defining a pixel and distinguishing image resolution from screen resolution; choosing vector graphics for a resizable logo and describing drawing objects/properties/drawing lists; converting a supplied Unicode code point to denary and binary. Chapter 1 structured bank is now 12 questions.
+- Chapter 2 — Communication: added original structured practice explaining public and static IPv4 addresses and rejecting invalid dotted-decimal notation such as 256.0.0.A. Chapter 2 structured bank is now 11 questions.
+- The previous Chapter 3 wearable-monitor flow diagram/question and Chapter 4 addressing-mode identification practice remain in place.
+
+**Latest verification**
+- Latest source commit: `8f6fc321d201c89e9326d1c6315f07e8b5973a9b`.
+- All five CS JavaScript files passed parser compilation.
+- Structured banks: Ch1 12, Ch2 11, Ch3 15, Ch4 12; every question has a prompt, answer/marking guidance and marks metadata.
+- Formula sheet 23 entries; definitions 159; no duplicate formula chapter/name pairs.
+- HTML IDs: hub 56, Ch1 74, Ch2 69, Ch3 73, Ch4 86; all unique.
+- Static JS-to-HTML reference audit remains clear.
+- Actual extracted IPv4 subnet calculator function tested: valid 192.168.4.37/24 returned the correct subnet mask/network/broadcast/host range; invalid 256.0.0.1, 256.0.0.A and malformed three-octet input were rejected with the intended validation message.
+- Branch comparison: 90 ahead / 0 behind main; changed files remain limited to cs/. Production main remains `8c084c09bd8a2d575c805c0f8bfde58489512356`.
+- Vercel build-rate-limit check remains failed; latest source is not verified as deployed. No rate-limit bypass, billing change, metered desktop, merge or production promotion.
+- Browser visual/responsive/keyboard/screen-reader acceptance remains outstanding.
+
+Next: continue examining other recent Paper 1 variants and test more integrated scenarios, then compare all four chapters against the syllabus objective map and ensure the practice banks collectively test explanation, calculation, interpretation, comparison, justification and diagram-construction skills.
