@@ -9,7 +9,7 @@ This document converts the official pseudocode conventions into an implementatio
 
 ---
 
-**Parser test planning:** see `pseudocode-workshop-grammar-coverage.md` for the production-by-production positive/negative test matrix and parser implementation gate.
+**Parser test planning:** see `pseudocode-workshop-grammar-coverage.md` for the production-by-production positive/negative test matrix and `pseudocode-workshop-parser-test-plan.md` for concrete AST, CASE, DATE/division, signed-constant, nesting and source-span cases.
 
 ## 1. Lexer requirements
 
@@ -126,7 +126,8 @@ Numeric tokens are unsigned. A negative numeric constant is represented by a sep
 ## 3. Program structure and declarations
 
 ```ebnf
-program             ::= { topLevelItem }
+program             ::= { newline } [ topLevelItem { newline topLevelItem } ]
+                        { newline }
 
 topLevelItem        ::= constantDeclaration
                       | recordTypeDeclaration
@@ -155,9 +156,9 @@ arrayElementType    ::= scalarType | identifier
 bound               ::= integerExpression
 
 recordTypeDeclaration
-                    ::= "TYPE" identifier newline
-                        { recordFieldDeclaration }
-                        "ENDTYPE"
+                    ::= "TYPE" identifier newline recordFieldDeclaration
+                        { newline recordFieldDeclaration }
+                        newline "ENDTYPE"
 
 recordFieldDeclaration
                     ::= "DECLARE" identifier ":" typeReference
@@ -177,11 +178,11 @@ Rules:
 
 ```ebnf
 procedureDefinition ::= "PROCEDURE" identifier "(" [ parameterList ] ")"
-                        newline { statement } "ENDPROCEDURE"
+                        newline [ statementSequence newline ] "ENDPROCEDURE"
 
 functionDefinition  ::= "FUNCTION" identifier "(" [ parameterList ] ")"
                         "RETURNS" typeReference
-                        newline { statement } "ENDFUNCTION"
+                        newline [ statementSequence newline ] "ENDFUNCTION"
 
 parameterList       ::= parameter { "," parameter }
 
@@ -218,6 +219,8 @@ Scope:
 ## 5. Statements
 
 ```ebnf
+statementSequence  ::= statement { newline statement }
+
 statement           ::= constantDeclaration
                       | variableDeclaration
                       | assignmentStatement
@@ -239,14 +242,14 @@ inputStatement     ::= "INPUT" assignable
 outputStatement    ::= "OUTPUT" expression { "," expression }
 
 ifStatement        ::= "IF" booleanExpression "THEN" newline
-                        { statement }
-                        [ "ELSE" newline { statement } ]
-                        "ENDIF"
+                        statementSequence
+                        [ newline "ELSE" newline statementSequence ]
+                        newline "ENDIF"
 
 caseStatement      ::= "CASE" "OF" identifier newline
-                        { caseBranch }
-                        [ otherwiseBranch ]
-                        "ENDCASE"
+                        caseBranch { newline caseBranch }
+                        [ newline otherwiseBranch ]
+                        newline "ENDCASE"
 
 caseBranch         ::= caseValue ":" ( statement | newline statement )
                         { newline statement }
@@ -260,15 +263,15 @@ otherwiseBranch    ::= "OTHERWISE" ":" ( statement | newline statement )
 forStatement       ::= "FOR" identifier "←" integerExpression
                         "TO" integerExpression
                         [ "STEP" integerExpression ]
-                        newline { statement }
-                        "NEXT" identifier
+                        newline statementSequence
+                        newline "NEXT" identifier
 
-repeatStatement    ::= "REPEAT" newline { statement }
-                        "UNTIL" booleanExpression
+repeatStatement    ::= "REPEAT" newline statementSequence
+                        newline "UNTIL" booleanExpression
 
 whileStatement     ::= "WHILE" booleanExpression newline
-                        { statement }
-                        "ENDWHILE"
+                        statementSequence
+                        newline "ENDWHILE"
 
 fileStatement      ::= openFileStatement
                       | readFileStatement
@@ -288,7 +291,7 @@ closeFileStatement ::= "CLOSEFILE" fileIdentifier
 Additional grammar notes:
 - A CASE range must use compatible ordered values and includes both endpoints; validate the selector and range types.
 - CASE branches are tested in source order; only the first matching branch runs. OTHERWISE, if present, is the final CASE branch.
-- CASE branch bodies must contain at least one statement. The first statement may appear on the same line as the label or on the following line; subsequent statements continue on following lines. Empty branches are rejected by this workshop grammar. The parser must stop a branch body when it reaches the next case label, OTHERWISE or ENDCASE at the CASE nesting level; nested IF/CASE/loop constructs are parsed as complete statements before checking for the next branch. Indentation is preserved for display but is not the only way to determine branch boundaries.
+- CASE branch bodies must contain at least one statement. The first statement may appear on the same line as the label or on the following line; subsequent statements continue on following lines. Empty branches are rejected by this workshop grammar. The general `statementSequence` rule requires one or more statements separated by NEWLINE tokens; block terminators are preceded by a NEWLINE token. The parser must stop a branch body when it reaches the next case label, OTHERWISE or ENDCASE at the CASE nesting level; nested IF/CASE/loop constructs are parsed as complete statements before checking for the next branch. Indentation is preserved for display but is not the only way to determine branch boundaries.
 - The identifier after NEXT must match the FOR control variable.
 - FOR control variables and STEP values are INTEGER; STEP must not be zero.
 - With a positive STEP, a starting value greater than the ending value skips the body; with a negative STEP, a starting value less than the ending value skips the body. The loop stops when the next increment would pass the ending value.
