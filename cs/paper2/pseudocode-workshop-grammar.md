@@ -164,7 +164,8 @@ Rules:
 - An array is fixed length and homogeneous. A 2D array has two declared index ranges.
 - Record field names are unique within the record type.
 - A constant's value must be one literal. Do not accept expressions, variables or another constant as the right-hand side.
-- A declared record type can be used as a variable type or as the element type of an array.
+- A declared record type can be used as a variable type, record field type or array element type.
+- In this AS subset, an identifier used as a type must name a declared record type. Reject enumerated, pointer, set, class/object and other A2-only types.
 
 ## 4. Procedures and functions
 
@@ -458,3 +459,22 @@ The test suite must include valid and invalid examples for every grammar family.
 6. Set safe execution budgets from measured performance, not guesses.
 
 **Implementation gate:** do not write the lexer/parser/runtime until the grammar, semantics and test cases have been checked against the official guide and the chapter notes.
+
+## 12. Official guide cross-reference
+
+| Official guide section | Covered by this grammar | Boundary |
+|---|---|---|
+| 1 — Exam pseudocode presentation | 1.1–1.4 | Keywords, identifiers, comments, indentation and line locations |
+| 2 — Variables, constants and data types | 1, 2.1, 3, 6, 8 | AS scalar types and literal-only constants |
+| 3 — Arrays | 3, 6, 8.2 | Fixed-length 1D/2D arrays, explicit bounds and array access |
+| 4 — User-defined types | 3, 6, 8.2 | Record types and field access only; exclude A2 enumerated/pointer/set types |
+| 5 — Common operations | 5–8 | INPUT/OUTPUT, arithmetic, relational/Boolean operators, strings and numeric functions |
+| 6 — Selection | 5 | IF, nested IF, CASE, ranges and OTHERWISE |
+| 7 — Iteration | 5, 8.3 | FOR/STEP/NEXT, REPEAT/UNTIL and WHILE/ENDWHILE |
+| 8 — Procedures and functions | 4 | CALL, RETURN, parameters, BYVAL and BYREF |
+| 9.1 — Text-file handling | 5, 7, 8.4 | READ/WRITE/APPEND, READFILE, WRITEFILE, EOF and CLOSEFILE |
+| 9.2 — Random-file handling | Excluded | A2 scope, not AS Paper 2 |
+| 10 — Object-oriented programming | Excluded | A2 scope, not AS Paper 2 |
+
+The syllabus boundary is checked against the 2027–2029 9618 syllabus, not older versions. The current AS notes explicitly state that candidates are not required to write ADT implementation pseudocode.
+
