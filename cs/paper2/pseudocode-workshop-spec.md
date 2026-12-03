@@ -164,6 +164,8 @@ Required controls:
 
 When a program reaches `INPUT`, pause execution and display a typed input prompt. Resume only after a valid input has been supplied or the student cancels/resets.
 
+**Step granularity:** one step executes the next source statement or control-flow event. IF/CASE conditions, FOR initialisation, NEXT increment/check, WHILE condition checks and REPEAT UNTIL checks are visible steps. A CALL enters a procedure/function; provide Step Into as the default and consider Step Over/Step Out if they can be implemented without making the interface confusing. Breakpoints pause before the selected source line executes. A trace row is recorded after each completed step, with watched variable values. INPUT pauses at the statement until a value is supplied.
+
 ### 4.4 Inspector
 
 **Variables**
