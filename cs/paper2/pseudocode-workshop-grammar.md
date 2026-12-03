@@ -2,7 +2,7 @@
 
 **Parent specification:** `pseudocode-workshop-spec.md`  
 **Authority:** Cambridge 9618 Pseudocode Guide for Teachers, 2027–2029  
-**Status:** Design draft — lexer prototype and 37-case lexer regression suite exist; parser and interpreter are not yet implemented. Original concrete test vectors are in `pseudocode-workshop-test-vectors.md`.  
+**Status:** Design draft — lexer prototype and 42-case lexer regression suite exist; parser and interpreter are not yet implemented. Original concrete test vectors are in `pseudocode-workshop-test-vectors.md`.  
 **Target:** Paper 2 AS subset, Sections 9–12
 
 This document converts the official pseudocode conventions into an implementation-oriented grammar. It is a design aid, not a replacement for the Cambridge guide. Any syntax not explicitly required by the AS syllabus is excluded unless a later documented decision adds it.
