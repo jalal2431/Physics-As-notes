@@ -910,3 +910,18 @@ Browser visual, responsive, keyboard and screen-reader acceptance remains unveri
 - The earlier helper cases also passed: HTTP and HTTPS accepted; JavaScript, data, protocol-relative, incomplete, malformed and empty values rejected.
 - No further source changes were made during this scan. Task branch remains 51 commits ahead / 0 behind `main`; main remains `8c084c09bd8a2d575c805c0f8bfde58489512356`.
 - Preview build for the latest source commit is still blocked by the Vercel build-rate-limit notice. The prior READY preview is not evidence that this latest change is deployed. No billing or access-control change, bypass, merge or production promotion was attempted.
+
+
+## 29. Hub quiz-engine interaction regression — 4 December 2026
+
+Executed the actual hub quiz functions (`startQuiz`, `answerQuestion`, `finishQuiz`) and the current 15-question Chapter 1 bank in an isolated JavaScript harness with mock DOM and local storage:
+
+- Full-bank mode started with all 15 Chapter 1 questions and completed with a correct 15/15 score recorded in quiz history and aggregate quiz totals.
+- Empty missed-question mode did not start an empty quiz and displayed the intended guidance message.
+- Incorrect-answer flow added the question to the missed list; missed-only mode then produced a one-question retry pool containing exactly that question.
+- Answering the retry correctly removed it from the missed list. Both quiz attempts were recorded in history.
+- The earlier Chapter 1/other-chapter hub gating remains intentional: only Chapter 1 is enabled in the central quiz selector; the other chapters direct students to their own chapter practice pages.
+
+No source files were changed in this test pass. Latest task-branch source commit remains `88ec5c20695fa35f9df17353e759bdf1ca7e003e`; branch comparison is 51 ahead / 0 behind `main`. The combined GitHub check still reports the Vercel build-rate-limit/upgrade failure; no preview containing the latest source commit has been verified. Production main remains `8c084c09bd8a2d575c805c0f8bfde58489512356`.
+
+No Maths/Physics, database, auth, billing, production or access-control changes were made. No merge, promotion, metered browser resource or rate-limit bypass was attempted.
