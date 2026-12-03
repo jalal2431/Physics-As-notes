@@ -130,6 +130,12 @@ var PseudocodeLexerTests = (function () {
       ]);
     });
 
+    test("single Unicode code point CHAR literal", function () {
+      return tokens("A ← '😀'", [
+        "IDENTIFIER:A", "OPERATOR:←", "CHAR_LITERAL:😀", "EOF:null"
+      ]);
+    });
+
     test("DIV MOD AND OR NOT tokens", function () {
       return tokens("A DIV B MOD C AND D OR NOT E", [
         "IDENTIFIER:A", "OPERATOR:DIV", "IDENTIFIER:B", "OPERATOR:MOD",
