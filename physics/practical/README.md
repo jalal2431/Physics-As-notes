@@ -1,6 +1,6 @@
 # Cambridge AS Physics 9702 Paper 3 Practical Lab
 
-**Status:** Phases 0–2 are merged into main. Phase 3 is in development; Labs 003–015, including force equilibrium, moments, tube flow, LDR response, torsional oscillations, spring combinations, a simple pendulum, EMF/internal resistance, the filament-lamp I–V characteristic, stability/toppling, specific heat capacity, Young modulus and converging-lens focal length are original virtual investigations. A searchable, selected 2024–2026 Paper 3 context catalogue is also in development. Live preview/browser QA and release verification remain pending.  
+**Status:** Phases 0–3 are merged into main. All 15 original guided labs and the selected 2024–2026 Paper 3 context catalogue are available on the production site; the owner has completed a basic live-site smoke check. Broader browser, mobile, accessibility and regression QA remain outstanding. Phase 4 Open Laboratory Build 01 is active on the dedicated `physics/p4-open-laboratory` branch; it is not merged or deployed.  
 **Target syllabus:** Cambridge International AS & A Level Physics 9702, 2025–2027.  
 **Target exam window:** May/June 2027.
 
@@ -83,8 +83,8 @@ All virtual experiments are simulated. Physical apparatus guidance is educationa
 | 0 | Research consolidation, architecture, repository/data boundaries, acceptance criteria | Complete |
 | 1 | Standalone Practical Lab shell, Physics choice flow, complete Skills Academy | Merged into main; deployment QA pending |
 | 2 | Guided Paper 3 virtual labs and assessment workflow | Two original guided labs implemented with structured written evaluation, local persistence and CSV/JSON exports; automated checks pass; live preview/browser QA pending |
-| 3 | Past Paper Labs catalogue and additional experiment models | In progress — Labs 003–009 and searchable context catalogue |
-| 4 | Open Laboratory and apparatus interactions | Planned |
+| 3 | Past Paper Labs catalogue and additional experiment models | 15 original guided labs merged into main; user smoke-check confirmed; broader browser/accessibility QA remains outstanding |
+| 4 | Open Laboratory and apparatus interactions | Active on `physics/p4-open-laboratory`; Build 01 workbench implemented, QA outstanding |
 | 5 | Lab Notebook, progress and optional cloud persistence | Planned |
 
 See [CONTENT_MAP.md](CONTENT_MAP.md), [ARCHITECTURE.md](ARCHITECTURE.md), [ROADMAP.md](ROADMAP.md), and [PHASE3_QA.md](PHASE3_QA.md) for the latest validation record and outstanding release gates.
