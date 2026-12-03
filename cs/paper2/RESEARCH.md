@@ -238,12 +238,74 @@ Public guide: https://www.savemyexams.com/a-level/computer-science/cie/19/revisi
 - Wai Lin Htet 9618 notes: https://wai-lin-htet.github.io/wailinhtet-academic-site/CS_9618_Alevel_wh.html
 - Save My Exams Paper 2 guide: https://www.savemyexams.com/a-level/computer-science/cie/19/revision-notes/21-exam-skills/paper-guides/paper-2-problem-solving-and-programming/
 
-## 10. Current progress checkpoint
+
+
+## 10. Official pseudocode guide — Paper 2 syntax and scope audit
+
+The 2027–2029 Cambridge pseudocode guide has now been checked across its Paper 2-relevant sections. It is the syntax source of truth for the future notes and, later, the pseudocode tool.
+
+### Core notation and declarations
+- Data types explicitly used in AS section 10.1: INTEGER, REAL, CHAR, STRING, BOOLEAN, DATE, ARRAY and FILE.
+- Identifiers are mixed case, start with a letter, use letters/digits/underscore, and are case-insensitive. Avoid keywords as identifiers; choose meaningful names.
+- Explicit variable declaration is good practice: `DECLARE Identifier : TYPE`.
+- Constants use `CONSTANT Identifier = literal`; the value must be a literal, not an expression/variable/another constant.
+- Assignment uses the left-arrow operator `←`, not equals.
+- CHAR literals use single quotes; STRING literals use double quotes; BOOLEAN values are TRUE/FALSE.
+- REAL values are represented with at least one digit on each side of the decimal point.
+
+### Arrays and records
+- Arrays are fixed-length, homogeneous collections; use square-bracket indexing.
+- State lower and upper bounds explicitly; Cambridge generally uses a lower bound of 1, but never assume an index base if the question gives another one.
+- 1D declaration: `DECLARE Name : ARRAY[lower:upper] OF TYPE`.
+- 2D declaration: `DECLARE Name : ARRAY[lower1:upper1,lower2:upper2] OF TYPE`.
+- Do not assign to a whole range of array elements using an invented slice syntax; use a loop to process each element.
+- Record fields are declared inside `TYPE ... ENDTYPE`; access fields with dot notation. Arrays of records are valid and are relevant to Paper 2.
+
+### Expressions and selection
+- Use Cambridge arithmetic and logical operators, including /, DIV, MOD, AND, OR, NOT and relational comparisons.
+- String concatenation uses `&`; OUTPUT can list several values separated by commas.
+- IF structures end with ENDIF; CASE structures end with ENDCASE and may include OTHERWISE as the final branch.
+- Keep the difference between assignment (`←`) and comparison (`=`) explicit.
+
+### Iteration
+- FOR is count-controlled, with integer control variable, inclusive start/end values and NEXT identifier. STEP can be positive or negative.
+- REPEAT ... UNTIL is post-condition: body executes at least once; the loop terminates when the condition becomes TRUE.
+- WHILE ... ENDWHILE is pre-condition: the condition is tested before each iteration; the body may execute zero times.
+- Notes should teach the selection of a loop from the problem's stopping/counting requirements, not merely show three syntaxes.
+
+### Procedures and functions
+- Procedures use PROCEDURE ... ENDPROCEDURE and are called with CALL.
+- Functions use FUNCTION ... RETURNS TYPE ... ENDFUNCTION; RETURN immediately exits and supplies the value.
+- Function calls are used inside expressions; do not prefix a function call with CALL.
+- Parameters follow their declared order and type. BYVAL/BYREF can be specified for procedures; if unspecified, BYVAL is assumed. Parameters should not be passed by reference to a function.
+- Teach module interfaces, parameters vs arguments, local scope, decomposition and choosing procedure vs function.
+
+### Text-file handling
+- Paper 2 text-file operations use OPENFILE FOR READ/WRITE/APPEND, READFILE, WRITEFILE, EOF and CLOSEFILE.
+- READFILE reads the next line into a STRING variable.
+- EOF returns TRUE when there are no more lines (including an empty file opened for READ).
+- WRITE replaces/creates the file; APPEND adds after existing content.
+- Open one mode at a time and close files when finished.
+- Do not teach random/direct file access as Paper 2 core; this belongs to A Level file organisation/access.
+
+### Whole-guide features that are not automatically Paper 2 core
+The guide covers the whole 9618 qualification, not just AS Paper 2. Its sections on enumerated/pointer/set/class-object types, random-file handling, OOP and advanced structures must be filtered against the AS syllabus. The 2027–2029 AS section 10.1 specifically requires ordinary data types and record structures; do not import every data type shown in the full guide. AS 10.4 explicitly does not require candidates to write pseudocode for stack, queue or linked-list structures.
+
+### Insert and function-name discipline
+The exam insert is supplied. The notes should train the student to consult it for exact built-in functions/operators, parameter order and return types. Do not teach candidates to invent language-specific methods or assume that names shown in an older pseudocode guide are identical to names printed in a particular exam insert. The syllabus states that string manipulation functions will always be provided.
+
+### Additional scope correction from resource review
+The 2027–2029 syllabus Section 9.1 explicitly lists **abstraction and decomposition**. It does not list pattern recognition as a Paper 2 learning objective. Some external resources bundle pattern recognition into computational thinking; keep it out of the required Paper 2 core unless Cambridge adds it in a later syllabus update. Likewise, external AS summaries that list binary search under Section 9 must be corrected: the explicit AS Section 10.2 algorithms are bubble sort and linear search, while binary search is A Level section 19.1.
+
+### Implications for the future pseudocode workshop
+The interpreter must not silently accept Python, Java, JavaScript or generic pseudocode syntax as if it were Cambridge syntax. It should use a versioned Cambridge AS 9618 subset, display syntax-specific feedback, and keep any A2-only syntax out of the AS mode. The exam insert's supplied built-ins should be a configurable/reference layer, not an assumption that every possible function must be hard-coded into the first release.
+
+## 11. Current progress checkpoint
 
 - Paper 1 remains frozen at final release-readiness checkpoint Section 52; no deployment or merge has occurred.
 - New Paper 2 branch created: `cs/paper2-notes`, based on `cs/notes-quality-upgrade`.
 - Official 2027–2029 Paper 2 section map established; confirmed Paper 2 component weighting is 60% AO3, 40% AO2 and 0% AO1.
-- Initial review of three recent Paper 2 variant-21 papers and the June 2025 Paper 2 examiner report completed.
+- Initial review of three recent Paper 2 variant-21 papers and the June 2025 Paper 2 examiner report completed; official pseudocode guide audited for declarations, arrays, records, operators, selection, loops, modules and text files.
 - Pseudocode Pro, PapersDock, CS with ZAK, Sir Aamir Iqbal, Wai Lin Htet, Save My Exams, ZNotes and Cambridge-endorsed textbook resources reviewed at public-page level; source/material reuse not authorised.
 - No Paper 2 source code or chapter notes have been implemented yet.
 - Next task: continue the research matrix and compare syllabus/pseudocode guide requirements with recent papers and endorsed/teacher resources. Do not start drafting chapter notes until the research coverage is sufficiently broad and the chapter boundaries are signed off.
