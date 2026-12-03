@@ -520,3 +520,51 @@ Chapter 3 is based on Cambridge International 9618, 2027–2029, AS sections 3.1
 - No browser visual/mobile/accessibility QA completed; preview quota limitation from Section 15/16 remains.
 
 **Status remains:** Chapter 3 audit and targeted improvements are underway, not yet signed off. Continue the detailed content review, run final regression checks, then checkpoint Chapter 3 completion before starting Chapter 4. Do not edit Mathematics or Physics; do not merge or deploy.
+
+
+## 18. Chapter 3 Hardware — source review and validation complete
+
+**Status date:** 3 December 2026  
+**Task branch:** `cs/notes-quality-upgrade`  
+**Latest task-branch commit:** `b91566d3acdda3dc326db29fbf963fc86b0b6b7c`  
+**Baseline main:** `8c084c09bd8a2d575c805c0f8bfde58489512356`  
+**Branch comparison:** 31 commits ahead, 0 behind. The only paths differing from main remain:
+- `cs/chapter.js`
+- `cs/communication.html`
+- `cs/communication.js`
+- `cs/cs.css`
+- `cs/hardware.html`
+- `cs/hardware.js`
+- `cs/information-representation.html`
+
+### Final Chapter 3 teaching/accuracy correction
+
+- Separated the NOT truth table from the two-input gate tables. NOT now has its own two-row table; AND, OR, NAND, NOR and XOR share a separate four-row table. This avoids suggesting that NOT has a second input.
+- Added explicit wording showing how a problem statement (“both sensors must be active”) maps to an AND expression and its truth table.
+- Verified the NOT table values `0→1`, `1→0` and all four rows of each two-input gate table.
+
+### Chapter 3 final source status
+
+- **13** precise mapped objectives, with separate items for constructing a circuit, constructing a truth table, and constructing a logic expression.
+- **25** original MCQs and **13** original structured questions.
+- **8** existing interactive labs; the laser-printer stepper now also renders a six-stage visual.
+- New material includes removable-storage examples, RAM/ROM examples in laptop and embedded systems, the laser-printer stage visual, a closed-loop feedback diagram, a worked truth-table-to-XOR-expression/circuit example, and an eight-row truth table for `Q = (A AND B) OR C`.
+- Named-device notes cover all syllabus devices: laser printer, 3D printer, microphone, speakers, magnetic HDD, solid-state flash memory, optical disc reader/writer, touchscreen and VR headset.
+- Monitoring/control notes include the required temperature, pressure, infra-red and sound sensors, actuators, and feedback.
+
+### Final checks performed
+
+- Complete `hardware.js` syntax compilation: passed.
+- 61 HTML IDs; no duplicate IDs, missing static JavaScript references or broken in-page anchors.
+- 10 SVGs; all have accessible role/name attributes.
+- 13 objectives and codes; 25 MCQs with valid answer indices and explanations; 13 structured questions with indicative answers and mark values.
+- NOT truth table and all five two-input gate truth tables checked against expected outputs.
+- Three-input circuit truth table has all eight input combinations and correct intermediate/output values.
+- Actual page boot/lab code exercised in isolated V8 harness: 13 objectives rendered; quiz counter rendered “Question 1 of 25”; 13 structured questions rendered; all six gate functions passed all input combinations; XOR table check, laser stepper, buffer simulation and progress persistence passed.
+- No real-browser visual/mobile/keyboard/screen-reader QA completed because no current preview deployment was available. The previous Vercel free daily quota rejection remains a hard stop; do not bypass or change billing.
+
+### Chapter 3 sign-off and next step
+
+**Chapter 3 source review and available static/functional validation are complete.** Browser-based visual/mobile/accessibility acceptance remains pending until a fresh preview is available under the existing free plan. No merge, production deployment or main-branch change occurred.
+
+**Next exact action:** Begin the Chapter 4 Processor Fundamentals audit on `cs/notes-quality-upgrade`, preserving the existing content and improving it against AS syllabus sections 4.1–4.3. The requested highly visual, colour-coded annotated Fetch–Decode–Execute cycle is a key target. Do not touch Mathematics or Physics. Phase 2 definitions/formulas/cheat sheets remains after Chapter 4 is complete.
