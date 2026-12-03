@@ -4,7 +4,7 @@
 **Exam target:** May/June 2027, Administrative Zone 4  
 **Syllabus authority:** 2027–2029 syllabus, latest update version 2 (December 2025; rechecked 4 December 2026)  
 **Project branch:** `cs/paper2-notes`  
-**Status:** Overall Paper 2 research gate closed; Sections 9–12 chapter drafts complete and internally audited; global cross-chapter audit pending; pseudocode workshop deferred.
+**Status:** Overall Paper 2 research gate closed; Sections 9–12 chapter drafts and global internal audit complete; pseudocode workshop design is the next phase.
 
 ## 1. Project boundary and phases
 
@@ -1706,7 +1706,7 @@ Section 11 editorial corrections include one-variable-per-declaration syntax con
 
 ### 33.6 Next step
 
-Run a global cross-chapter audit of Sections 9–12. Check scope boundaries, contradictions, duplicated or missing explanations, consistent Cambridge pseudocode syntax, and whether the four chapters together prepare students for the full Paper 2 question mix. Only after this audit should the pseudocode workshop be designed.
+The global cross-chapter audit is complete. The next phase is to design the Cambridge AS pseudocode workshop specification, using the official 2027–2029 guide and the question patterns already researched. Do not begin implementation until the workshop requirements, supported syntax subset, execution-safety model, trace/debug experience and acceptance tests are documented.
 
 
 ## 34. Global four-chapter Paper 2 notes audit — 4 December 2026
@@ -1785,3 +1785,49 @@ The internal pass does not replace:
 - a verified preview deployment.
 
 The next task is a final editorial proofread of all four chapters, followed by the design and implementation plan for the Cambridge AS pseudocode workshop. The workshop must implement only the 2027–2029 AS subset and must not copy proprietary code or bypass any paid/access-controlled service.
+
+## 34. Global four-chapter Paper 2 notes audit complete — 4 December 2026
+
+### 34.1 Current chapter inventory
+
+| Chapter | Latest Markdown blob | Latest HTML blob | Original questions | Checklist items |
+|---|---|---|---:|---:|
+| Section 9 — Algorithm Design and Problem-solving | `e71ea25e74b2c2001137ba662236d5801054029a` | `f76e5a9e09749f412c14328d463f6fd85c442e61` | 15 | 21 |
+| Section 10 — Data Types and Structures | `7fe52cb7742d269d25e849343ebe38f5df11a5b7` | `2a42934593859bc64f56f101d31747fb71c203a8` | 30 | 51 |
+| Section 11 — Programming | `ebd90fc07948dfb48c8b856936afd0f1a0f01d52` | `6f87a35d65effd7645d47a3899a3f6612dd5472c` | 26 | 34 |
+| Section 12 — Software Development | `c9742e063483ba23554255855b80ebe9f88f0e99` | `9274432fec06ec65e86658fa452bdfefd2018626` | 31 | 47 |
+
+**Combined:** 102 original practice questions, 153 syllabus checklist items, 224 balanced Markdown code blocks, 102 expandable answer sections and 14 Mermaid diagrams.
+
+### 34.2 Cross-chapter scope and consistency checks
+
+- Sections 9–12 map to all four current Paper 2 syllabus sections.
+- Section 9 covers abstraction, decomposition, algorithms, IPO, representations, stepwise refinement and logic; detailed procedures/functions remain in Section 11, arrays/search/sort in Section 10, and state-transition diagrams in Section 12.
+- Section 10 covers the current AS data types, records, arrays, bubble sort, linear search, text files and ADTs. Binary search/insertion sort and random-file handling are not presented as AS requirements. ADT implementation pseudocode is explicitly not required by the current syllabus.
+- Section 11 covers declarations, constants, assignment, expressions, I/O, Insert-provided functions, selection, iteration, procedures/functions and BYVAL/BYREF. OOP remains A Level scope.
+- Section 12 covers life cycles, structure charts, state-transition diagrams, fault prevention/exposure, error correction, testing, test strategy/plan, test data, maintenance and program amendments.
+- Cross-chapter pseudocode audit found grouped variable declarations in Section 10. Fourteen occurrences were changed to separate declaration statements, matching the official guide's `DECLARE identifier : data type` form. No grouped variable declarations remain in the four Markdown chapters.
+- Section 11 standalone WHILE/selection examples now initialise values through input before using them. Its deliberately invalid constant declaration and deliberately incorrect function examples are clearly labelled as incorrect examples, not recommended syntax.
+- Section 12's modular example uses BYREF consistently with the official guide's rule that one BYREF marker can apply to consecutive parameters passed by the same method.
+
+### 34.3 Static page and source checks
+
+- All four Markdown files have balanced code fences and answer details.
+- All four HTML pages have one H1, unique IDs, valid in-page navigation, balanced details/summary and pre/code blocks, and valid code-language class markup.
+- The Paper 2 overview links all four chapters; Section 11 links forward to Section 12.
+- Static HTML counts: Section 9 = 28 pre blocks / 4 Mermaid diagrams; Section 10 = 71 / 0; Section 11 = 100 / 3; Section 12 = 25 / 7.
+- The Section 12 page has 31 questions, 47 checklist items, 13 tables and 7 Mermaid diagrams.
+- The Paper 2 branch compares 98 commits ahead and 0 behind `cs/notes-quality-upgrade`; the compare lists only the ten `cs/paper2/` files. No Paper 1 or production files were changed.
+
+### 34.4 Internal quality decision and limitations
+
+- All four chapter-level syllabus coverage and notes-only answerability reviews passed internally.
+- The global scope, syntax and cross-chapter consistency audit passed after the Section 10 declaration corrections.
+- This is not an external teacher review or timed student trial.
+- Live browser visual/keyboard/accessibility acceptance remains outstanding.
+- No Vercel preview or production deployment was initiated.
+- The pseudocode workshop has not been built.
+
+### 34.5 Next phase
+
+Design the Cambridge AS pseudocode workshop specification before implementation. Define the exact 2027–2029 supported syntax subset, a safe bounded local execution model, input/output behaviour, step-through and trace-table requirements, error reporting, syllabus-relevant examples/snippets and acceptance tests. Keep implementation and production integration separate; do not deploy or merge without explicit owner approval.
