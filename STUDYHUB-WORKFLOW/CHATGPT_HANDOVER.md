@@ -1605,3 +1605,53 @@ The requested final audit of the four AS Computer Science chapters and the CS da
 - Production release: NOT APPROVED / NOT PERFORMED. Preserve the branch and request explicit approval before any merge or production action.
 
 **Resume phrase:** Resume StudyHub from the final CS release-readiness checkpoint (Section 52). If continuing, first resolve the Vercel preview limitation and complete the outstanding real-browser, accessibility and cloud-sync acceptance checks; otherwise leave this CS branch frozen and move to the next requested project.
+
+
+## 53. Paper 1 release paused; Paper 2 research started — 4 December 2026
+
+The owner explicitly paused Paper 1 deployment/release work because the Vercel build/deployment limitation is still unresolved and said the release can be revisited after the limit resets. Paper 1 is not abandoned: retain its completed code branch and Section 52 release-readiness checkpoint. Do not merge, promote or deploy without explicit owner approval. Its remaining work is the Vercel preview/build availability plus live browser visual/responsive, keyboard, screen-reader and cross-device cloud-sync acceptance.
+
+The active workstream has shifted to **Cambridge International AS & A Level Computer Science 9618 Paper 2**, for the user's May/June 2027 examination. Use the latest 2027–2029 syllabus (version 3, October 2026 update) and the official 2027–2029 pseudocode guide.
+
+**New source branch:** `cs/paper2-notes`  
+**Branch base:** `cs/notes-quality-upgrade` (preserves the existing CS Paper 1 source work; no production merge)  
+**Initial Paper 2 research commit:** `67c2d64c564f23d73d1bf06cc566c9a8060cfb18`  
+**Research file:** `cs/paper2/RESEARCH.md`  
+**Latest handover checkpoint:** Section 53.
+
+### Owner's requested sequence
+1. Phase 1: research Paper 2 thoroughly, then produce complete chapter-wise notes for all four Paper 2 syllabus sections, one chapter at a time.
+2. Phase 2 (only after notes are complete): design and build an original interactive Cambridge pseudocode environment inspired by the learning goals of Pseudocode Pro. It should be more responsive/interactive/easy to use, with execution and output, and reusable syllabus-relevant code patterns. Do not begin the interpreter during Phase 1.
+3. Quality is the priority. Do not add diagrams, annotations, cheat sheets, calculators, animations or other widgets unless they genuinely improve understanding or exam preparation.
+4. Keep the existing StudyHub visual/content quality standards. Do not change Mathematics or Physics files.
+
+### Verified Paper 2 scope
+Paper 2 = Fundamental Problem-solving and Programming Skills, 2 hours, 75 marks, written pseudocode paper, assessing sections 9–12:
+- Chapter 1: Section 9, Algorithm Design and Problem-solving.
+- Chapter 2: Section 10, Data Types and Structures.
+- Chapter 3: Section 11, Programming.
+- Chapter 4: Section 12, Software Development.
+
+Important scope controls:
+- The 2027–2029 syllabus explicitly says candidates are not required to write pseudocode for stack, queue and linked-list structures in AS 10.4; teach the conceptual ADT operations and array implementation understanding required by the syllabus, not A2-level implementation algorithms.
+- Section 10.2 explicitly names bubble sort and linear search. Binary search and insertion sort belong to A Level section 19.1, not the Paper 2 AS array algorithm list.
+- The full pseudocode guide includes random-file and OOP material for the whole qualification; do not incorrectly include A2-only sections in Paper 2 core notes. Paper 2 section 10.3 requires text-file handling.
+- The latest syllabus update v3 (October 2026) states the only v3 change is a web-link update; v2 clarified paper entry and calculator information.
+
+### Research completed so far (initial pass, not final research completion)
+- Official syllabus sections 9–12 and the 2027–2029 pseudocode guide identified and mapped.
+- Opened recent earlier-syllabus Paper 2 materials: June 2026 9618/21 variant 1 QP/MS; November 2025 9618/21 variant 1 QP/MS; June 2025 9618/21 variant 1 QP/MS.
+- Reviewed June 2025 Principal Examiner Report for Paper 2 variants 21/22/23.
+- Early examiner-report lessons: candidates often code before designing; weak decomposition/module/loop/selection decisions; syntax and terminator omissions; missing declarations/initialisation; OUTPUT vs RETURN confusion; incorrect array/file syntax; poor data type/identifier selection; failure to apply answers to the scenario; imprecise testing/maintenance terminology.
+- Earlier papers are legacy evidence, not a definitive 2027 scope list. Every older-paper topic must be checked against the current 2027–2029 syllabus before inclusion.
+- Pseudocode Pro home/editor pages reviewed. Its public pages advertise syntax highlighting, error locations, execution modes, trace tables, code saving/sharing, snippets/templates and other features; its FAQ says it tokenises, parses and transpiles pseudocode to JavaScript for in-browser execution. No public source repository/open-source licence was identified in the reviewed pages. Treat it as a product reference, not source code to copy.
+- Library search for Paper 2 teacher notes/school mock papers did not find a relevant uploaded resource. If the owner later uploads teacher notes or school papers, inspect them as supplementary sources; Cambridge syllabus remains authoritative.
+
+### Next actions
+1. Continue Phase 1 research: sample Paper 2 variants 21/22/23 across recent sessions, compare mark schemes and examiner reports, and build a topic/task/skill-combination evidence matrix.
+2. Inspect the Cambridge pseudocode guide in detail for Paper 2 syntax: declarations, assignment, operators, arrays, records, constructs, procedures/functions/parameters and text-file handling.
+3. Compare endorsed coursebooks and reputable public teaching resources, tagging any older-syllabus material.
+4. Reconfirm the complete 2027–2029 syllabus coverage and then draft the four notes chapters in order.
+5. Update `cs/paper2/RESEARCH.md` and this handover at substantial milestones.
+
+**Current status:** Paper 1 frozen; Paper 2 research in progress; no Paper 2 chapter notes or interpreter code implemented. Resume phrase: **Resume StudyHub Paper 2 from Section 53 and continue Phase 1 research before drafting the four chapter notes.**
