@@ -1876,32 +1876,6 @@ Test plan, any two:
 
 </details>
 
-## Question 31 — Exposing and avoiding faults [5]
-
-A team is developing a program that accepts a mark, calculates an average and stores results in an array.
-
-Suggest two practices that could help prevent faults during development and two methods that could help expose faults before release. Explain one of your suggestions. [5]
-
-<details>
-<summary>Suggested answer and marking guidance</summary>
-
-Suitable prevention practices include:
-- check requirements and design the algorithm before coding;
-- initialise variables and use suitable data types;
-- validate input and check array bounds;
-- use clear modules and meaningful identifiers.
-
-Suitable fault-exposure methods include:
-- dry run/trace table;
-- walkthrough or code review;
-- white-box testing of branches and loops;
-- black-box testing with normal, abnormal and boundary data;
-- integration testing of connected modules.
-
-Award credit for relevant suggestions and an explanation linked to how the practice prevents or exposes a fault.
-
-</details>
-
 ## Question 30 — Derive pseudocode from a structure chart [8]
 
 A structure chart shows that `Main` calls three modules in this order:
@@ -1946,6 +1920,32 @@ Marking points:
 - procedure called with `CALL`;
 - function used in an assignment without `CALL`;
 - modules called in the chart's order.
+
+</details>
+
+## Question 31 — Exposing and avoiding faults [5]
+
+A team is developing a program that accepts a mark, calculates an average and stores results in an array.
+
+Suggest two practices that could help prevent faults during development and two methods that could help expose faults before release. Explain one of your suggestions. [5]
+
+<details>
+<summary>Suggested answer and marking guidance</summary>
+
+Suitable prevention practices include:
+- check requirements and design the algorithm before coding;
+- initialise variables and use suitable data types;
+- validate input and check array bounds;
+- use clear modules and meaningful identifiers.
+
+Suitable fault-exposure methods include:
+- dry run/trace table;
+- walkthrough or code review;
+- white-box testing of branches and loops;
+- black-box testing with normal, abnormal and boundary data;
+- integration testing of connected modules.
+
+Award credit for relevant suggestions and an explanation linked to how the practice prevents or exposes a fault.
 
 </details>
 
