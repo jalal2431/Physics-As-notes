@@ -1530,7 +1530,7 @@ If the order of arrival must be preserved, a queue is usually appropriate.
 - **Delete:** dequeue the item at the front.
 - **Edit:** update the data stored at the required queue position while keeping Front, Rear and the relative order of the items unchanged. In an array-based representation, the relevant occupied position can be updated without moving the item to a different place.
 
-The defining FIFO order must be preserved: editing an item does not make it jump to the front or rear.
+The defining FIFO order must be preserved: editing an item does not make it jump to the front or rear. In a conceptual queue interface, only the front and rear operations are normally exposed; the array-based representation makes the stored position visible for a direct data update when the task requires an edit.
 
 ## 9.4 Implementing a queue using an array
 
