@@ -1183,7 +1183,7 @@ The general form is:
 WRITEFILE FileIdentifier, Data
 ```
 
-The data may be a STRING or an expression that produces the required output value.
+The file is a text file, so the value must be written in the required text form. Use a STRING or an expression that produces the required text; if a numeric value must be formatted as text, follow the conversion method supplied in the question or examination Insert.
 
 ## 6.9 Appending to an existing file
 
