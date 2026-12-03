@@ -1876,7 +1876,7 @@ Workshop specification and grammar drafts are now saved on the separate `cs/pseu
 ## 36. Pseudocode workshop lexer prototype and regression audit — 4 December 2026
 
 **Implementation branch:** `cs/pseudocode-workshop`  
-**Latest branch head at checkpoint:** `3e2b4094eca6390fb3f5dc23e6abca50b0da929a`  
+**Latest branch head at checkpoint:** `99f8a8b2261388cca25a52b424c727fc9a464eb3`  
 **Separation:** No merge/rebase into `cs/paper2-notes`, `main`, Paper 1 or production.
 
 ### Implemented files
@@ -1885,12 +1885,17 @@ Workshop specification and grammar drafts are now saved on the separate `cs/pseu
 - `cs/paper2/pseudocode-workshop-grammar.md` — updated to identify the lexer as implemented while parser/interpreter remain outstanding. Blob: `523f8207244482e9b4f7494629c32805da0e06fd`.
 - `cs/paper2/pseudocode-workshop-test-vectors.md` — 31 end-to-end acceptance vectors remain design criteria; the lexer has a separate unit suite. Blob: `a6fecd8f04776b3d4e163286dbd264a55948ffe0`.
 - `cs/paper2/pseudocode-workshop-spec.md` — current implementation status corrected. Blob: `ad54d36a3d3880d0a71b0b2511aa8726ea52f081`.
+- `cs/paper2/pseudocode-workshop-grammar-coverage.md` — production-by-production parser positive/negative coverage matrix and implementation gate. Blob: `7d1eba1924ee5b06499d830612701901a03a6eab`.
 
 ### Lexer regression results
 - Executed the actual saved lexer and test files together in an isolated JavaScript runtime.
 - **29/29 regression tests passed.**
 - The audit rejected an earlier incorrect assumption that FILE was a primitive type keyword. The official guide lists six basic types (INTEGER, REAL, CHAR, STRING, BOOLEAN, DATE) and specifies text-file identifiers as a filename string literal or STRING variable; FILE is therefore not reserved by the lexer. Year `0000` is rejected as an invalid calendar date.
 - Additional manual probes passed for array declarations using `OF`, ordinary identifier `FILE`, invalid dates, spaced division and unspaced DATE literals. The lexer suppresses statement-separator tokens inside parentheses and square brackets while tracking source positions; CHAR validation counts Unicode code points.
+
+### Grammar and runtime decisions recorded
+- Logical operator precedence, negative DIV/MOD convention, typed INPUT validation, deterministic OUTPUT/WRITEFILE formatting and debugger stepping are documented as workshop conventions where the Cambridge guide is silent.
+- CASE branch continuation, nested block boundaries and parser test coverage are documented; the coverage matrix lists outstanding positive and negative parser cases. Parser implementation is intentionally gated until those tests are specified.
 
 ### What is not implemented
 - No parser, AST builder, semantic analyser, interpreter, execution worker, editor UI, debugger or deployment exists yet.
