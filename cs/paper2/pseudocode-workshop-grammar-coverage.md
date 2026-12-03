@@ -13,7 +13,7 @@ This matrix is a test-planning artefact, not a claim that a parser exists. The 2
 | Program and top-level items | Empty source; declarations and statements; mixed declarations and routine definitions | Unexpected token at top level; duplicate declaration | Lexer only; parser cases still required |
 | Identifiers and reserved words | Mixed case; underscore; digits after first character; case-insensitive lookup | Leading digit; reserved keyword; accented identifier; duplicate differing only by case | Lexer covers valid identifier and case-insensitive keywords; parser/symbol-table tests missing |
 | Literals | INTEGER, REAL, CHAR, STRING (including empty), BOOLEAN, DATE; negative numeric values | Malformed REAL; empty/multi-character CHAR; unterminated quotes; invalid DATE | Lexer tests cover these except negative value composition at parser level |
-| Constant declaration | One literal of every supported literal family; negative numeric constant | Expression, identifier or another constant on right side | Not covered by current end-to-end vectors |
+| Constant declaration | One literal of every supported literal family; negative INTEGER/REAL constant parsed from minus + number tokens | Expression, identifier or another constant on right side; repeated sign | Concrete cases SG01–SG12 in parser test plan; not executed because parser does not exist |
 | Scalar variable declarations | All six basic types | Unknown or unsupported type; malformed declaration | T031 and lexer token tests; parser negative tests missing |
 | Array type and declaration | 1D and 2D; non-one and zero lower bounds; scalar and record element types | Reversed bounds; non-integer bounds; third dimension; missing OF; invalid element type | T015–T017 cover common valid shapes; parser invalid cases missing |
 | Record type declaration | Multiple fields of mixed types; array of records | Duplicate field; empty/unterminated TYPE; unknown field type | T017 valid case; negative cases missing |
@@ -24,18 +24,18 @@ This matrix is a test-planning artefact, not a claim that a parser exists. The 2
 | INPUT | All six scalar types; array/record field target; correction after invalid input | Invalid numeric, CHAR, BOOLEAN and DATE text; non-assignable target; invalid record-field input | T030/T031 design; retry/atomicity and record INPUT need explicit parser/runtime tests |
 | OUTPUT | One and many values; nested expressions; STRING concatenation | Missing expression; invalid expression; unsupported value | T001, T003, T031 partial coverage |
 | IF / ELSE | With and without ELSE; nested IF; compound Boolean conditions | Missing THEN/ENDIF; non-Boolean condition; duplicate ELSE | T005 and T026 partial; nested and malformed cases missing |
-| CASE | Single/multiple values; ranges; inline first statement; multi-line branch; OTHERWISE | Duplicate/non-final OTHERWISE; incompatible selector/range; malformed label; missing ENDCASE | T006 partial; multi-statement branches and range checks need tests |
+| CASE | Single/multiple values; ranges; inline or next-line first statement; multi-line branch; nested constructs; OTHERWISE | Empty branch; duplicate/non-final OTHERWISE; incompatible selector/range; malformed label; missing ENDCASE | T006 partial; CS01–CS15 in parser test plan; not executed |
 | FOR / NEXT | Inclusive bounds; positive/negative STEP; nested loops; omitted STEP | Zero STEP; non-integer control/step; mismatched NEXT; wrong-direction zero iterations | T007–T009 and T026 partial; nested-loop tests missing |
 | REPEAT / UNTIL | Body executes at least once; nested loops | Missing UNTIL; non-Boolean condition | T010 partial; parser diagnostics missing |
 | WHILE / ENDWHILE | Zero or multiple iterations; nested loops | Missing ENDWHILE; non-Boolean condition | T010 partial; parser diagnostics missing |
 | File statements and EOF | READ/WRITE/APPEND; EOF in expressions; empty file; close | Wrong mode; closed handle; invalid READFILE destination; missing file argument | T020–T022 partial; EOF is not yet separately exercised as a built-in call in a full source vector |
-| Expressions and precedence | Parentheses; unary minus; all arithmetic, relational and Boolean operators; function calls | Chained relational operators; type-incompatible operands; missing operand; division by zero | T001–T005 partial; AND/OR/NOT precedence and malformed expression tests missing |
+| Expressions and precedence | Parentheses; unary minus; all arithmetic, relational and Boolean operators; function calls; AST shape and associativity | Chained relational operators; type-incompatible operands; missing operand; division by zero | EX01–EX20 in parser test plan; DATE/division cases DT01–DT10; not executed |
 | Built-ins | MID, RIGHT, LENGTH, LCASE, UCASE, INT, RAND, EOF | Wrong arity/type; RAND non-positive bound; EOF unknown/closed file | T003/T004 partial; RAND and EOF end-to-end cases missing |
 | Diagnostics and source locations | Lexer/parser/runtime diagnostics with line and column | Missing closing delimiters/block terminators; unexpected tokens | Lexer source-location tests pass; parser/runtime tests not implemented |
 | Runtime limits and isolation | Bounded loops, recursion, arrays, output and virtual files | Limit exceeded; attempts to use non-language runtime capabilities | T028/T029 acceptance designs only; no runtime exists |
 | Debugger and UI | Statement stepping, trace, breakpoints, input pause/resume, reset, keyboard and accessibility | Invalid step state; stale trace; inaccessible controls | T027 acceptance design only; no UI exists |
 
-## Parser implementation gate
+## Detailed parser test plan\n\nConcrete expression AST, DATE-versus-division, signed-constant, CASE-boundary, nested-block and source-span cases are specified in `pseudocode-workshop-parser-test-plan.md`. These remain planned tests until a parser exists.\n\n## Parser implementation gate
 
 Do not start the parser until the following are completed:
 
