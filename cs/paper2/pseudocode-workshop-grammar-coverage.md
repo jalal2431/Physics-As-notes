@@ -4,7 +4,7 @@
 **Authority:** Cambridge 9618 Pseudocode Guide for 2027–2029  
 **Purpose:** Prevent parser implementation from beginning while grammar productions or diagnostics are untested.
 
-This matrix is a test-planning artefact, not a claim that a parser exists. The 37 passing tests currently exercise the lexer only. The 31 end-to-end vectors are acceptance designs; none has been executed against a parser or interpreter.
+This matrix is a test-planning artefact, not a claim that a parser exists. The 42 passing tests currently exercise the lexer only. The 31 end-to-end vectors are acceptance designs; none has been executed against a parser or interpreter.
 
 ## Coverage status
 
