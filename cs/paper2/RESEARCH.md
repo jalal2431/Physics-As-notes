@@ -1876,25 +1876,25 @@ Workshop specification and grammar drafts are now saved on the separate `cs/pseu
 ## 36. Pseudocode workshop lexer prototype and regression audit — 4 December 2026
 
 **Implementation branch:** `cs/pseudocode-workshop`  
-**Latest branch head at checkpoint:** `f297872e965b0c1519be28277404a7f0c4bb81bc`  
+**Latest branch head at checkpoint:** `357606f36ad7ef8a6143521b3d0175b6b800066a`  
 **Separation:** No merge/rebase into `cs/paper2-notes`, `main`, Paper 1 or production.
 
 ### Implemented files
-- `cs/paper2/pseudocode-lexer.js` — standalone lexer prototype. Blob: `2546e766d63a881d4e8c20cdf854941dea226a8b`.
-- `cs/paper2/pseudocode-lexer-tests.js` — repeatable lexer regression suite. Blob: `e7c4ec4bfa11ae7c64a1b2e19e7ca133cbb4b8b7`.
-- `cs/paper2/pseudocode-workshop-grammar.md` — updated to identify the lexer as implemented while parser/interpreter remain outstanding. Blob: `95897e8092e60591437a016d62d7b77c226ce8af`.
-- `cs/paper2/pseudocode-workshop-test-vectors.md` — 31 end-to-end acceptance vectors remain design criteria; the lexer has a separate unit suite. Blob: `1ad5b8641584d5100009d4588c6896420ba187f9`.
-- `cs/paper2/pseudocode-workshop-spec.md` — current implementation status corrected. Blob: `2221e093b778add6ffbf6cf42a85699bbd6d4616`.
+- `cs/paper2/pseudocode-lexer.js` — standalone lexer prototype. Blob: `9ad8130048a9af8d4f3f7e898a008bdd12886556`.
+- `cs/paper2/pseudocode-lexer-tests.js` — repeatable lexer regression suite. Blob: `0e29437460846631e92507edf897a4327885ecc7`.
+- `cs/paper2/pseudocode-workshop-grammar.md` — updated to identify the lexer as implemented while parser/interpreter remain outstanding. Blob: `93e0bf73b6d076f9a8ea434384df9a1ec5817d3a`.
+- `cs/paper2/pseudocode-workshop-test-vectors.md` — 31 end-to-end acceptance vectors remain design criteria; the lexer has a separate unit suite. Blob: `84c0f8686be1167e346e5911cf2efcf511109234`.
+- `cs/paper2/pseudocode-workshop-spec.md` — current implementation status corrected. Blob: `ff1727885c26446405f290e1cd083d62f5735c08`.
 
 ### Lexer regression results
 - Executed the actual saved lexer and test files together in an isolated JavaScript runtime.
-- **25/25 regression tests passed.**
-- Corrected two issues discovered during audit: `FILE` is now tokenised as a type keyword, and year `0000` is rejected as an invalid calendar date.
-- Additional manual probes passed for array declarations using `OF`, FILE declarations, invalid dates, spaced division and unspaced DATE literals.
+- **28/28 regression tests passed.**
+- Corrected two issues discovered during audit: `FILE` is now reserved/tokenised for syllabus coverage, and year `0000` is rejected as an invalid calendar date. The grammar now documents that the official guide specifies text-file identifiers as a filename string literal or STRING variable and does not establish a `DECLARE : FILE` form, so the workshop does not invent one.
+- Additional manual probes passed for array declarations using `OF`, FILE token recognition, invalid dates, spaced division and unspaced DATE literals. The lexer now suppresses statement-separator tokens inside parentheses and square brackets while still tracking source line positions.
 
 ### What is not implemented
 - No parser, AST builder, semantic analyser, interpreter, execution worker, editor UI, debugger or deployment exists yet.
-- The 31 end-to-end vectors have not been executed; they are acceptance criteria for later phases.
+- The 31 end-to-end vectors have not been executed; they are acceptance criteria for later phases. Three added lexer regressions verify wrapped array declarations, wrapped procedure/function headers and accurate error positions across suppressed continuation newlines.
 - GitHub Actions has no test run for this commit; the 25-case result above is a direct isolated-runtime execution, not a CI claim.
 - No production files, Paper 1 files, Supabase schema, authentication or deployment configuration were changed.
 
