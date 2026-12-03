@@ -751,3 +751,59 @@ Together, June 2024 Paper 21 Q2(a) and June 2025 Paper 21 Q2 provide two complem
 - Inspect at least one additional November 2024 or November 2025 variant for Section 9 evidence, especially whether any direct stepwise-refinement or IPO question appears.
 - Complete a final audit of each Section 9 bullet against the official 2027–2029 syllabus and Paper 2-relevant parts of the official pseudocode guide.
 - Freeze the Chapter 1 research checklist only after that audit; then draft notes and run the notes-only answerability test.
+
+
+## 21. November 2025 variant cross-check — flowcharts and syllabus boundaries
+
+### Direct Section 9 evidence: October/November 2025 Paper 21 Question 2
+
+Paper 21 Question 2 asks candidates to complete a flowchart for an algorithm that outputs every non-blank element in a 1D string array and the final number of elements output (5 marks). The published mark scheme awards one mark each for:
+1. initialising the variables used for the array index and count;
+2. looping through exactly the 30 array elements;
+3. testing whether the current element is empty/non-empty;
+4. incrementing the count when appropriate inside the loop;
+5. producing both required outputs under the correct conditions.
+
+This is direct Section 9 evidence for representing an algorithm as a flowchart, IPO, sequence, selection and iteration. It also demonstrates that a correct diagram must show the full algorithm: initialisation before the loop, a bounded traversal, a condition for each element, a count update only when the condition is met, and both requested outputs in the correct position. Teach students to read the problem statement and convert each requirement into a distinct flowchart action/decision, rather than guessing a diagram from the symbols.
+
+### Direct Section 9 evidence: October/November 2025 Paper 22 Question 2
+
+Paper 22 Question 2 asks candidates to complete a flowchart for an algorithm that:
+- inputs real values one at a time;
+- stores each accepted value in consecutive positions of a 1D array, beginning at index 1;
+- stops when the sentinel value 99.9 is entered or when all 20 array positions have been assigned;
+- does not store the sentinel value.
+
+The published mark scheme awards five distinct points:
+1. initialise the array index;
+2. input a number in a loop;
+3. test the termination value 99.9 and end correctly;
+4. test whether the array is full / enforce at most 20 iterations and end correctly;
+5. assign the accepted number to the current array element and increment the index.
+
+This is particularly useful for teaching combined loop-termination logic: two independent stopping conditions must both be represented, and the sentinel value must not be stored. It provides a strong original-practice template for flowchart-to-pseudocode translation and loop design. Do not present the sentinel-value pattern as a separate named Section 9 syllabus bullet; use it as a context for practising the listed constructs and representation skills.
+
+### Explicit scope boundary in November 2025 Paper 21 Question 7
+
+Question 7 describes a state-transition diagram and a structure chart. These are useful evidence for later Paper 2 material, but they are not reasons to expand Chapter 1:
+- the state-transition diagram is Section 12.2 and belongs in Chapter 4;
+- the structure chart and its module interfaces/parameters are Section 12.1 and Section 11.3 territory, to be handled in their relevant later chapters.
+The Section 9 notes may explain decomposition's relationship to modules, but should not teach state-transition diagrams or full structure-chart/module-header syntax.
+
+### Updated judgement after November-series check
+
+- Flowchart assessment is not confined to one series: June 2024 Paper 21 Q2(a), May/June 2025 Paper 21 Q2, October/November 2025 Paper 21 Q2 and October/November 2025 Paper 22 Q2 provide direct completion/correction or construction evidence.
+- The 2025 November variants reinforce the need to represent exact loop bounds, loop conditions, sentinel handling, initialisation, selective updates and output placement.
+- The November 2025 Paper 21 state-transition and structure-chart questions have been explicitly classified outside Chapter 1 to avoid syllabus drift.
+- No standalone stepwise-refinement question has been confirmed in this sample. It remains an explicit syllabus outcome and must be taught directly with a high-level-to-implementable worked example and original practice.
+
+### Sources added/checked
+- Cambridge October/November 2025 Paper 21 question paper (public mirror): https://dynamicpapers.com/paper/2015/09/9618_w25_qp_21/
+- Cambridge October/November 2025 Paper 21 mark scheme (public mirror of published mark scheme): https://dynamicpapers.com/paper/2015/09/9618_w25_ms_21/
+- Cambridge October/November 2025 Paper 22 question paper (public mirror): https://dynamicpapers.com/paper/2015/09/9618_w25_qp_22/
+- Cambridge October/November 2025 Paper 22 mark scheme (public mirror of published mark scheme): https://dynamicpapers.com/paper/2015/09/9618_w25_ms_22/
+
+### Remaining before Chapter 1 drafting
+- Complete the final official syllabus-to-notes-plan and pseudocode-guide scope cross-audit.
+- Check whether a published November 2024 variant adds any distinct Section 9 evidence; if not, record the sample as sufficient and stop broadening research without a clear gap.
+- Freeze the Section 9 research checklist; only then begin student-facing Chapter 1 notes.
