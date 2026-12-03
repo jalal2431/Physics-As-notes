@@ -143,14 +143,15 @@ Add these statement-boundary assertions to the source-span suite:
 - FOR, REPEAT and WHILE bodies each support multiple statements and stop only at their matching terminator.
 - A record containing multiple field declarations parses all fields and stops before ENDTYPE.
 - An array declaration with `]` followed by a physical newline and `OF INTEGER` remains one declaration; the newline is consumed by the array-type continuation, not treated as a top-level separator.
-- Blank lines between top-level items are accepted; blank lines inside a statement sequence are either consistently ignored or consistently rejected. Choose and document one policy before parser implementation.
+- Blank lines and comment-only lines between top-level items, record fields, branch statements and block statements are accepted as one-or-more NEWLINE separators. The parser must not require indentation to distinguish a blank line from a statement boundary.
 
 - Verify the AST span for a declaration and expression on a single line.
 - Verify the AST span for an array declaration whose `OF` appears on the next line.
 - Verify function/procedure headers wrapped inside parentheses do not create statement boundaries.
 - Verify a syntax error after a suppressed newline reports the physical source line and column, not a logical token-line count.
 - Verify CRLF and LF files produce equivalent ASTs and equivalent logical source locations.
-- Verify comments before, after and between statements do not change AST structure.
+- Verify comments before, after and between statements do not change AST structure; comment-only lines behave like blank NEWLINE separators.
+- Verify one, two and several consecutive blank lines between top-level items and inside each block type are accepted without creating empty AST statements.
 - Verify unmatched opening parentheses/brackets are diagnosed at a useful location.
 - Verify mismatched closing delimiters are rejected; the parser must not accept a `]` that closes a `(` or vice versa.
 - Verify one malformed statement followed by a valid statement either recovers at a safe newline/block boundary or stops with one primary diagnostic. It must never fabricate executable AST nodes from the damaged region.
