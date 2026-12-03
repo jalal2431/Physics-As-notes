@@ -32,7 +32,8 @@ function setupLabs(){
  const nodes='<g fill="#10251a" stroke="#a3e635" stroke-width="2"><circle cx="80" cy="28" r="18"/><circle cx="440" cy="28" r="18"/><circle cx="80" cy="122" r="18"/><circle cx="440" cy="122" r="18"/></g><g fill="#fff" text-anchor="middle" font-size="12"><text x="80" y="32">A</text><text x="440" y="32">B</text><text x="80" y="126">C</text><text x="440" y="126">D</text></g>';
  const [mx,my]=markers[topoStep];
  const marker='<circle cx="'+mx+'" cy="'+my+'" r="10" fill="#fbbf24" stroke="#fff" stroke-width="2"><title>Current packet or frame stage</title></circle>';
- $('topo-svg').innerHTML='<svg viewBox="0 0 520 150" role="img" aria-label="'+v+' topology; current stage '+(topoStep+1)+' of '+topoSteps.length+'">'+lines+nodes+marker+'</svg>';
+ const routePoints=markers.map(p=>p[0]+','+p[1]).join(' '),route='<polyline points="'+routePoints+'" fill="none" stroke="#fbbf24" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 5" opacity=".9"/>';
+ $('topo-svg').innerHTML='<svg viewBox="0 0 520 150" role="img" aria-label="'+v+' topology; highlighted route from Host A to Host '+d+'; current stage '+(topoStep+1)+' of '+topoSteps.length+'">'+lines+route+nodes+marker+'</svg>';
  $('topo-step-count').textContent='Step '+(topoStep+1)+' of '+topoSteps.length;
  $('topo-prev').disabled=topoStep===0;$('topo-next').disabled=topoStep===topoSteps.length-1;
  out('topo-step-out','<span>'+topoSteps[topoStep]+'</span>');
