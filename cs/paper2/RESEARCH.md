@@ -4,7 +4,7 @@
 **Exam target:** May/June 2027, Administrative Zone 4  
 **Syllabus authority:** 2027–2029 syllabus, latest update version 2 (December 2025; rechecked 4 December 2026)  
 **Project branch:** `cs/paper2-notes`  
-**Status:** Overall Paper 2 research gate closed; Sections 9–12 chapter drafts and global internal audit complete; pseudocode workshop design is the next phase.
+**Status:** Overall Paper 2 research gate closed; Sections 9–12 chapter drafts and global internal audit complete; pseudocode workshop specification/grammar drafts underway; implementation not started.
 
 ## 1. Project boundary and phases
 
@@ -1830,4 +1830,43 @@ The next task is a final editorial proofread of all four chapters, followed by t
 
 ### 34.5 Next phase
 
-Design the Cambridge AS pseudocode workshop specification before implementation. Define the exact 2027–2029 supported syntax subset, a safe bounded local execution model, input/output behaviour, step-through and trace-table requirements, error reporting, syllabus-relevant examples/snippets and acceptance tests. Keep implementation and production integration separate; do not deploy or merge without explicit owner approval.
+Workshop specification and grammar drafts are now saved on the separate `cs/pseudocode-workshop` branch. Next, validate the grammar and runtime semantics against the official 2027–2029 guide and all four chapter notes; resolve the remaining operator-precedence, negative DIV/MOD, date input and execution-step decisions. Do not implement the lexer/parser/runtime until those design checks and acceptance tests are complete.
+
+## 35. Pseudocode workshop design phase started — 4 December 2026
+
+**Separate branch:** `cs/pseudocode-workshop` (created from `cs/paper2-notes`)  
+**Branch comparison:** 7 commits ahead / 0 behind `cs/paper2-notes` at this checkpoint; only two workshop design documents are added.
+
+### Design documents
+- `cs/paper2/pseudocode-workshop-spec.md` — product goals, AS syllabus boundary, interface, execution architecture, bounded runtime, privacy, snippet library, deterministic learning feedback, phases and acceptance matrix. Latest blob: `7fc1cc29a78ae812f5cd3d1ab329d189804cd597`.
+- `cs/paper2/pseudocode-workshop-grammar.md` — lexer rules, EBNF-style syntax, procedure/function semantics, statements, expressions, built-ins, types, files, errors and conformance tests. Latest blob: `7dc72f6c1dbb6d9e6f4df5fdd8ea5ccfea7bafe9`.
+
+### User requirements carried into the design
+- Browser-based execution and visible output.
+- Interactive, responsive, low-lag editor and execution experience.
+- Step-through, trace table, variable inspection, breakpoints and useful error locations.
+- Reusable Cambridge AS algorithms/snippets, including bubble-sort variants.
+- Procedure practice, declarations, loops, INPUT/OUTPUT, accumulators and teacher-style correctness feedback.
+- Cambridge 9618 2027–2029 syntax as the authority.
+
+### Safety, scope and architecture decisions
+- Use an AST interpreter; never execute student text with `eval`, `Function` or as JavaScript.
+- Bound execution, recursion, arrays, output, trace rows and virtual file size.
+- Use a virtual in-memory text-file system; no arbitrary host-file access.
+- Local-only editor draft persistence; no Supabase schema, auth, RLS or source-code cloud sync.
+- No paid APIs, external execution services or AI grading.
+- Explicitly exclude A2 OOP, random files, binary search and ADT implementation pseudocode as AS requirements.
+- Pseudocode Pro is a public feature reference only; no proprietary code/assets or access-control bypass.
+
+### Current status
+- Specification and grammar drafts exist; no lexer, parser, interpreter, editor or worker implementation has been created.
+- The branch is separate from the notes branch and production.
+- No Paper 1, main, Supabase or deployment changes.
+
+### Next work
+1. Review grammar against the official guide and representative Section 10/11/12 examples.
+2. Resolve remaining semantic decisions: negative DIV/MOD, NOT/operator precedence, DATE input, output formatting and statement-step granularity.
+3. Refine the grammar and acceptance suite.
+4. Only then begin the lexer/parser, with tests before UI work.
+
+**Resume phrase:** Resume StudyHub from Section 74 on `cs/pseudocode-workshop`: validate the grammar and runtime semantics against Cambridge 9618 2027–2029 before writing any interpreter code.
