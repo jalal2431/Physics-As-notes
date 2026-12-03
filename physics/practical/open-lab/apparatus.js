@@ -100,7 +100,7 @@
       requiredConnections:[{from:"stand",fromPort:"boss",to:"boss",toPort:"stand",label:"Mount boss on stand"},{from:"boss",fromPort:"pendulum",to:"pendulum-string",toPort:"top",label:"Suspend pendulum string from boss"},{from:"pendulum-string",fromPort:"bottom",to:"pendulum-bob",toPort:"string",label:"Attach bob to string"},{from:"stand",fromPort:"rule",to:"rule",toPort:"stand",label:"Align metre rule for length measurement"}],
       variables:["pendulum length","period"],
       modelNotes:"Ideal small-angle pendulum model with g = 9.81 m s⁻². Length varies from 0.30 m to 0.70 m in 0.05 m steps. The stopwatch times ten oscillations and resolves total time to 0.01 s; the period is calculated by dividing by ten. Small bounded deterministic offsets represent timing scatter. Assumptions: point bob, light inextensible string, small angular displacement and negligible damping.",
-      output:"Plot T² against length; use the least-squares gradient and its uncertainty summary to estimate g. The live graph displays the measured points, fitted line, gradient and intercept; this remains a model-assisted analysis rather than a replacement for a student's own graph evaluation."
+      output:"Plot T² against length; use the least-squares gradient to estimate g. The live graph displays the measured points, fitted line, gradient and intercept; this remains a model-assisted analysis rather than a replacement for a student's own graph evaluation."
     },
     circuit: {
       id:"circuit", title:"Current and potential difference", family:"Electricity",
