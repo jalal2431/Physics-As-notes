@@ -42,6 +42,11 @@ OUTPUT Whole, "|", Remainder
 
 Expected: -2|-1. DIV truncates toward zero; MOD = A - (A DIV B) * B.
 
+Additional sign checks required for this convention:
+- 7 DIV -3 = -2 and 7 MOD -3 = 1.
+- -7 DIV -3 = 2 and -7 MOD -3 = -1.
+- 7 DIV 3 = 2 and 7 MOD 3 = 1.
+
 ### T003 — String functions
 
 ~~~text
