@@ -2498,6 +2498,33 @@ The two indices select the student and subject. Dot notation selects the Grade f
 
 </details>
 
+
+## Question 28 — Linked-list deletion [3]
+
+A linked list is stored using Data and Next arrays. Start = 2.
+
+| Index | Data | Next |
+|---:|---|---:|
+| 1 | C | 0 |
+| 2 | A | 4 |
+| 3 | — | — |
+| 4 | B | 1 |
+
+The node containing B must be deleted.
+
+(a) State the new value of Next[2]. [1]  
+(b) State what happens to the node at index 4. [1]  
+(c) State the new linked-list order. [1]
+
+<details>
+<summary>Suggested answer and marking guidance</summary>
+
+(a) Next[2] becomes 1, so A links directly to C.  
+(b) Index 4 is no longer part of the list and can be marked as free for reuse.  
+(c) Start → A → C → NULL.
+
+</details>
+
 # 14. Quick revision sheet
 
 ## Data types
