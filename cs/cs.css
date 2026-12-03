@@ -40,8 +40,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .bcd-group>b{font-size:.72rem;color:var(--mut)}
 .bit-row{display:flex;gap:.2rem;flex-wrap:wrap}
 .bit-cell{display:inline-grid;place-items:center;min-width:1.55rem;height:1.75rem;padding:0 .2rem;border:1px solid var(--line);border-radius:6px;font:700 .9rem 'JetBrains Mono',monospace;color:var(--fg);background:var(--card2)}
-.bit-cell.bit-one{background:#164e36;border-color:#4ade80;color:#f0fdf4}
-.bit-cell.bit-zero{background:#172b3b;border-color:#38bdf8;color:#e0f2fe}
+.bit-cell.bit-1{background:#164e36;border-color:#4ade80;color:#f0fdf4}
+.bit-cell.bit-0{background:#172b3b;border-color:#38bdf8;color:#e0f2fe}
 .bit-cell.flipped{box-shadow:inset 0 0 0 2px #fbbf24}
 .bit-cell.result{box-shadow:inset 0 0 0 1px #a3e635;border-color:#a3e635}
 .bit-step{display:grid;grid-template-columns:minmax(145px,1fr) auto;align-items:center;gap:.65rem;padding:.42rem 0;border-bottom:1px solid var(--line)}
