@@ -1511,3 +1511,24 @@ Continued the Chapter 2 and Chapter 3 interactive-lab audit. The Chapter 2 mesh 
 - No merge, production deployment/promotion, billing change, quota bypass, Maths/Physics edit or metered desktop/browser use occurred.
 
 **Next:** Continue reviewing the remaining Chapter 2 and Chapter 3 interactions for state/feedback consistency, then perform the final structured-question, definitions/formulas and navigation regression. Keep all work on cs/notes-quality-upgrade.
+
+
+## 50. Processor interactive feedback live regions — 4 December 2026
+
+A static accessibility review of dynamic feedback elements across Chapters 2–4 found six Chapter 4 outputs that changed after learner actions but lacked polite live announcements.
+
+**Correction — Chapter 4 (cs/processor-fundamentals.html)**
+- Added aria-live=polite to the bus-transfer result, Fetch–Execute explanation and step counter, addressing-mode explanation, assembly-trace feedback and device-control feedback.
+- Existing content and interaction logic were not changed.
+
+**Verification**
+- Re-fetched the updated HTML and confirmed all six targeted elements have aria-live=polite.
+- Processor JavaScript parser compilation passed.
+- Chapter 4 HTML has 87 IDs with no duplicates.
+- GitHub compare: 117 commits ahead / 0 behind main; changed paths remain confined to cs/.
+- Latest source commit: cdd19925b84c4f606a2a3a8e0ee6199e4dce637e.
+- Production main remains 8c084c09bd8a2d575c805c0f8bfde58489512356.
+- This was a static markup check, not a live screen-reader test. Browser visual/responsive, keyboard-only, screen-reader and cloud-sync acceptance remain pending; no preview for the latest source SHA is verified.
+- No merge, production deployment/promotion, billing change, quota bypass, Maths/Physics edit or metered desktop/browser use occurred.
+
+**Next:** Continue the final CS question-bank, formula/definition, navigation and interactive-lab regression. Keep all work on cs/notes-quality-upgrade and do not promote to production without explicit owner approval.
