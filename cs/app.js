@@ -193,7 +193,7 @@ const QB=[
 {id:'ir-q15',q:'A stereo sound file uses the same sampling settings as a mono file. What happens to raw data size?',o:['It halves','It stays the same','It doubles','It quadruples'],a:2,e:'Stereo has two channels, so it stores two sets of samples per time interval.'}
 ];
 let routeFirst=true,quizRun=null,acctTab='in',amsg=null,importResolve=null,busy=false;
-const VIEWS=['home','syllabus','formulas','definitions','practice','worksheets','papers','revise','progress','help','account'];
+const VIEWS=['home','syllabus','formulas','definitions','practice','worksheets','papers','revise','cheatsheets','progress','help','account'];
 function go(v){location.hash=v;}
 function route(){let h=(location.hash||'#home').slice(1);if(!VIEWS.includes(h))h='home';VIEWS.forEach(v=>$('v-'+v).classList.toggle('on',v===h));document.querySelectorAll('nav.tabs a').forEach(a=>{const on=a.getAttribute('href')==='#'+h;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});render(h);window.scrollTo(0,0);routeFirst=false;}
 window.addEventListener('hashchange',route);
