@@ -1538,7 +1538,7 @@ Section 11 research is preserved in RESEARCH.md Section 25 and global audit Sect
 **Markdown source:** `cs/paper2/section-11-notes.md`  
 **Markdown blob:** `ebd90fc07948dfb48c8b856936afd0f1a0f01d52`  
 **Rendered page:** `cs/paper2/section-11.html`  
-**HTML blob:** `eecdfc2ecb4c41feac1c52a39286a1668860ec08`
+**HTML blob:** `6f87a35d65effd7645d47a3899a3f6612dd5472c`
 
 ### 32.1 Syllabus-to-notes coverage matrix
 
@@ -1617,7 +1617,7 @@ Perform the final editorial pass on Section 11, then begin Section 12 notes usin
 ## 33. Section 12 first complete teaching draft and internal coverage audit — 4 December 2026
 
 **Markdown source:** `cs/paper2/section-12-notes.md`  
-**Markdown blob:** `0a5c0b3423b4b99a9fc50521a7f93ca3a99349b4`  
+**Markdown blob:** `c9742e063483ba23554255855b80ebe9f88f0e99`  
 **Rendered page:** `cs/paper2/section-12.html`  
 **HTML blob:** `9274432fec06ec65e86658fa452bdfefd2018626`
 
@@ -1688,3 +1688,81 @@ The draft was checked against the saved Section 12 assessment map and mark-schem
 ### 33.5 Next step
 
 Perform a final editorial proofread of Section 12 and then a cross-chapter audit of Sections 9–12. Check for scope gaps, contradictions, duplicated explanations, pseudocode syntax consistency and whether the four chapters together prepare students for the complete Paper 2 question mix. Only after that audit should the pseudocode workshop be designed.
+
+
+## 34. Global four-chapter Paper 2 notes audit — 4 December 2026
+
+### 34.1 Chapter inventory
+
+| Chapter | Markdown source | Rendered page | Practice questions | Syllabus checklist | Internal status |
+|---|---|---|---:|---:|---|
+| Section 9 — Algorithm design and problem-solving | `section-9-notes.md` | `section-9.html` | 15 | 21 | Coverage and answerability review passed |
+| Section 10 — Data types and structures | `section-10-notes.md` | `section-10.html` | 30 | 51 | Coverage and answerability review passed |
+| Section 11 — Programming | `section-11-notes.md` | `section-11.html` | 26 | 34 | Coverage and answerability review passed |
+| Section 12 — Software development | `section-12-notes.md` | `section-12.html` | 31 | 47 | Coverage and answerability review passed |
+
+**Total:** 102 original practice questions and 153 syllabus checklist items across the four chapters.
+
+Latest content references:
+- Section 9 Markdown blob: `ff52e74be24b601ce79fc7ac303af7a21032b5d2`; HTML blob: `faabb5d112fb9e1641547458fea410a7be15e9e0`.
+- Section 10 Markdown blob: `f278ef8125f10524bd5b2a0de626d653c7453fc9`; HTML blob: `0b18f51d20d9cd58f95ac4a214ecbe7bec40324d`.
+- Section 11 Markdown blob: `ebd90fc07948dfb48c8b856936afd0f1a0f01d52`; HTML blob: `6f87a35d65effd7645d47a3899a3f6612dd5472c`.
+- Section 12 Markdown blob: `c9742e063483ba23554255855b80ebe9f88f0e99`; HTML blob: `9274432fec06ec65e86658fa452bdfefd2018626`.
+- Paper 2 overview blob: `600a4a437e5729981b3de8d06da224aa6b88d5f3`.
+
+### 34.2 Cross-chapter syllabus and scope audit
+
+The four chapters collectively cover Sections 9–12 of the 2027–2029 syllabus:
+
+- Section 9: abstraction, decomposition, algorithms, identifiers, IPO, sequence/selection/iteration, structured English, flowcharts, pseudocode, translation, stepwise refinement and logic statements.
+- Section 10: data types, records, arrays, bubble sort, linear search, text files, stack, queue and linked list.
+- Section 11: declarations, constants, assignment, expressions, input/output, Insert-provided functions, IF/CASE, FOR/REPEAT/WHILE, procedures, functions, parameters, BYVAL/BYREF and efficient pseudocode.
+- Section 12: development life cycle, Waterfall/Iterative/RAD, structure charts, state-transition diagrams, errors, debugging, testing methods, test strategy/plan, test data and maintenance.
+
+Boundary and consistency checks:
+- State-transition diagrams are taught in Section 12, not Section 9.
+- Bubble sort and linear search are Section 10 AS requirements.
+- Binary search and insertion sort are not taught as Section 10 AS requirements.
+- Stack/queue/linked-list behaviour and array implementation are taught, but ADT implementation pseudocode is not treated as required AS content.
+- Random-file handling and OOP are kept outside these AS chapter requirements.
+- The exam Insert remains the authority for built-in function signatures.
+- Functions return values and are not called using CALL; procedures use CALL.
+- BYVAL is the default parameter method; BYREF is used where a procedure must update the caller's variable; functions do not use BYREF parameters.
+- FOR endpoints are inclusive; REPEAT tests after its body; WHILE tests before its body.
+- Division using / produces a REAL result; DIV and MOD are distinguished.
+- Chapter boundaries are consistent: Section 9 introduces algorithm design, Section 10 structures/data, Section 11 programming syntax/subroutines, and Section 12 development/testing/maintenance.
+
+### 34.3 Cross-chapter answerability result
+
+The internal review checked that:
+- each syllabus objective has a teaching location;
+- each representative question family in the saved research has a worked explanation, example or original practice question;
+- students can move from problem analysis in Section 9 through data structures in Section 10 to executable pseudocode in Section 11 and testing/maintenance in Section 12;
+- repeated concepts use consistent terminology and pseudocode conventions;
+- original practice is used rather than copied Cambridge question or mark-scheme text.
+
+**Internal result:** the four first teaching drafts pass the current internal syllabus coverage and notes-only answerability review.
+
+### 34.4 Static page and repository QA
+
+Latest cross-chapter check:
+- All four Markdown files have balanced code fences and balanced details/summary answer sections.
+- All four rendered pages have one H1, unique heading IDs, no broken in-page navigation targets, responsive styles and text-source fallbacks.
+- All four pages are linked from `cs/paper2/index.html`.
+- Section 9: 15 details; 4 Mermaid diagrams.
+- Section 10: 30 details; text/ASCII diagrams and tables.
+- Section 11: 26 details; 3 Mermaid diagrams.
+- Section 12: 31 details; 7 Mermaid diagrams.
+- The Paper 2 branch is 90 commits ahead and 0 behind `cs/notes-quality-upgrade` at the time of this audit. Changed paths are confined to `cs/paper2/` and its research/index files.
+- No merge to the Paper 1 branch or production main.
+- No Vercel preview or production deployment was initiated.
+
+### 34.5 Remaining quality gates
+
+The internal pass does not replace:
+- an external teacher review;
+- a timed student attempt using notes alone;
+- live browser visual, responsive, keyboard and accessibility acceptance;
+- a verified preview deployment.
+
+The next task is a final editorial proofread of all four chapters, followed by the design and implementation plan for the Cambridge AS pseudocode workshop. The workshop must implement only the 2027–2029 AS subset and must not copy proprietary code or bypass any paid/access-controlled service.
