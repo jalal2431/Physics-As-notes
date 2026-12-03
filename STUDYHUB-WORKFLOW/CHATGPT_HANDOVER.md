@@ -21,7 +21,7 @@ No Cursor-agent workflow, AlphaCode, orchestration, agent dispatch or assumed ag
 
 ## 2. Latest documentation transition
 
-The following changes were made on branch ai-team/operating-handbook:
+The following changes were made on branch ai-team/operating-handbook and then fetched again to verify their saved contents:
 
 | Commit | Change |
 |---|---|
@@ -29,7 +29,7 @@ The following changes were made on branch ai-team/operating-handbook:
 | 5c8621e22b044ec9d387fc905bcf6bd498a5a49e | Created STUDYHUB-WORKFLOW/README.md with the new independent workflow and checkpoint policy. |
 | 443370ea555812bf869d1bf928101493cb17f9fb | Created STUDYHUB-WORKFLOW/CLAUDE_GUIDE.md. |
 
-These are documentation commits on the coordination branch. They have **not** been merged into main and do not change the live website.
+These are documentation commits on the coordination branch. Their saved files were re-fetched successfully. The branch comparison reports 28 commits ahead of main and 0 behind; its complete difference from main is limited to the 13 documentation paths under STUDYHUB-AI/ and STUDYHUB-WORKFLOW/. They have **not** been merged into main and do not change the live website.
 
 The older documents were preserved; they were not deleted. The archive README warns that old roles, Cursor/AlphaCode instructions, delegation rules and old recovery phrase are no longer active.
 
@@ -79,7 +79,7 @@ The last known local commit was 55e533a4137098ce747651f9d9bdd1deded549f0 ("Add p
 - Documentation changes are committed on the coordination branch.
 
 **Not yet completed:**
-- Fetch and verify the new files from GitHub after the writes.
+- Reconcile the local clone with the verified remote documentation branch without losing local-only work.
 - Inspect local clone vs remote branch without altering local work.
 - Locate and preserve Claude's unpublished Chapter 4 work.
 - Establish the next StudyHub application task from the owner's priority.
@@ -87,12 +87,11 @@ The last known local commit was 55e533a4137098ce747651f9d9bdd1deded549f0 ("Add p
 
 ## 7. Exact next actions
 
-1. Fetch STUDYHUB-WORKFLOW/README.md, CLAUDE_GUIDE.md and this handover from ai-team/operating-handbook; verify their saved contents and latest commit.
-2. Inspect the local clone carefully with read-only Git commands first. Do not pull/reset/rebase/clean yet.
-3. Locate Claude's unpublished Chapter 4 work and establish its exact state. Preserve it.
-4. Once its state is known, agree with the owner whether ChatGPT or Claude should continue/review it. Avoid simultaneous edits to the same paths.
-5. For the next substantive application task, use a dedicated task branch, scoped paths, tests and a clear acceptance checklist.
-6. Update this handover after each meaningful research/implementation/testing milestone, recording exact evidence and next action.
+1. Inspect the local clone carefully with read-only Git commands first. Do not pull/reset/rebase/clean yet.
+2. Locate Claude's unpublished Chapter 4 work and establish its exact state. Preserve it.
+3. Once its state is known, agree with the owner whether ChatGPT or Claude should continue/review it. Avoid simultaneous edits to the same paths.
+4. For the next substantive application task, use a dedicated task branch, scoped paths, tests and a clear acceptance checklist.
+5. Update this handover after each meaningful research/implementation/testing milestone, recording exact evidence and next action.
 
 ## 8. Permanent safety and approval boundaries
 
