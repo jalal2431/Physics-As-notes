@@ -1935,3 +1935,22 @@ Before implementing the parser, finish the grammar/semantics audit against the o
 
 ### Next gate
 Audit the remaining grammar/lexer edge cases and reconcile the test plan with every EBNF production. Then implement parser tests and a source-located parser; do not start interpreter or UI work until parser conformance passes.
+
+
+### 37.1 Grammar statement-boundary audit — 4 December 2026
+
+A second formal-grammar pass found that the draft needed explicit NEWLINE separators between top-level items and between statements inside multi-line blocks. The grammar now defines:
+- NEWLINE-separated top-level program items;
+- a one-or-more `statementSequence` production for IF, CASE, FOR, REPEAT and WHILE bodies;
+- explicit newline boundaries before block terminators;
+- record fields separated by newlines;
+- non-empty record declarations and non-empty CASE branches;
+- the wrapped array closing-bracket / OF continuation as a type-level continuation.
+
+The parser test plan now includes multiple top-level statements, multi-statement routine/control-flow bodies, blank-line policy and the wrapped array declaration case. EBNF production formatting was normalised so every production can be mechanically checked.
+
+**Static grammar check:** 5 EBNF blocks, 67 defined productions, and zero unresolved lower-case production references after accounting for the documented semantic aliases and lexical character classes. This is a documentation consistency check, not parser execution.
+
+**Lexer re-test:** 29/29 tests passed again. No parser tests or end-to-end vectors have run because the parser/interpreter do not exist.
+
+Latest workshop branch head: `b28bb2fd23a696ee7bc588faea0926e72f49d2e5`.
