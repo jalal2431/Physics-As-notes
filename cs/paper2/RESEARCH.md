@@ -1835,11 +1835,12 @@ Workshop specification and grammar drafts are now saved on the separate `cs/pseu
 ## 35. Pseudocode workshop design phase started — 4 December 2026
 
 **Separate branch:** `cs/pseudocode-workshop` (created from `cs/paper2-notes`)  
-**Branch comparison:** 7 commits ahead / 0 behind `cs/paper2-notes` at this checkpoint; only two workshop design documents are added.
+**Branch comparison:** 24 commits ahead / 1 behind `cs/paper2-notes`; three workshop design documents are added. All four Section 9–12 Markdown note blobs match exactly between the branches. The one-behind difference is in the research document, not chapter notes; no merge/rebase was performed.
 
 ### Design documents
-- `cs/paper2/pseudocode-workshop-spec.md` — product goals, AS syllabus boundary, interface, execution architecture, bounded runtime, privacy, snippet library, deterministic learning feedback, phases and acceptance matrix. Latest blob: `7fc1cc29a78ae812f5cd3d1ab329d189804cd597`.
-- `cs/paper2/pseudocode-workshop-grammar.md` — lexer rules, EBNF-style syntax, procedure/function semantics, statements, expressions, built-ins, types, files, errors and conformance tests. Latest blob: `7dc72f6c1dbb6d9e6f4df5fdd8ea5ccfea7bafe9`.
+- `cs/paper2/pseudocode-workshop-spec.md` — product goals, AS syllabus boundary, interface, execution architecture, bounded runtime, privacy, snippet library, deterministic learning feedback, phases and acceptance matrix. Latest blob: `94a15f9512c8eb92c0dce733f7dd4a6c5f5a63ee`.
+- `cs/paper2/pseudocode-workshop-grammar.md` — lexer rules, EBNF-style syntax, procedure/function semantics, statements, expressions, built-ins, types, files, errors and guide crosswalk. Latest blob: `d40391ea2f52cbbb546177b78cc57aa9d50e3c9c`.
+- `cs/paper2/pseudocode-workshop-test-vectors.md` — 29 original regression/acceptance vectors for arithmetic, strings, control flow, BYVAL/BYREF, procedures/functions, arrays/records, sorting/searching, text files, DATE, diagnostics, debugger and safety. Latest blob: `d8a55be3e59991484e81d5bd0b72caa1b732172c`.
 
 ### User requirements carried into the design
 - Browser-based execution and visible output.
@@ -1859,7 +1860,7 @@ Workshop specification and grammar drafts are now saved on the separate `cs/pseu
 - Pseudocode Pro is a public feature reference only; no proprietary code/assets or access-control bypass.
 
 ### Current status
-- Specification and grammar drafts exist; no lexer, parser, interpreter, editor or worker implementation has been created.
+- Product specification, formal grammar and 29 concrete test vectors exist; no lexer, parser, interpreter, editor or worker implementation has been created.
 - The branch is separate from the notes branch and production.
 - No Paper 1, main, Supabase or deployment changes.
 
