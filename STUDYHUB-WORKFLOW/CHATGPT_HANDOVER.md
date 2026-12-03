@@ -2,118 +2,136 @@
 
 **Last updated:** 3 December 2026  
 **Owner:** StudyHub project owner  
-**Current workflow:** Independent ChatGPT + Claude work  
+**Workflow:** Independent ChatGPT + Claude work  
 **Repository:** jalal2431/StudyHub  
 **Canonical instructions:** STUDYHUB-WORKFLOW/README.md  
 **Recovery phrase:** "Resume StudyHub from the latest ChatGPT checkpoint."
 
-> This file is the single current checkpoint. Update it after every meaningful completed stage and before planned context switches. Verify live GitHub before acting.
+> This is the single current checkpoint. Update it after meaningful milestones and before planned context switches. Verify live GitHub before acting.
 
-## 1. Current owner decision
+## 1. Permanent working rules
 
-The owner has retired the previous AI-team orchestration plan. The only assistants in the current working model are:
+- ChatGPT is an active independent researcher, developer, debugger, tester and contributor.
+- Claude is an independent assistant assigned work directly by the owner.
+- The owner assigns tasks, resolves overlaps and approves consequential actions.
+- No Cursor-agent workflow, AlphaCode, orchestration, automatic delegation or assumed agent-to-agent communication.
+- Rs 0 budget: no paid APIs, subscriptions, trials, metered calls, credits or payment-dependent automation.
+- No direct edits to `main`; no merge, production deployment, rollback, destructive Git operation, billing/domain change or Supabase schema/auth/RLS/data change without separate explicit owner approval.
+- Never overwrite another assistant's or the owner's work. Report only actions and tests actually completed.
 
-- ChatGPT — active independent researcher, developer, debugger, tester and contributor.
-- Claude — independent assistant assigned work directly by the owner; may research, implement or review.
-- Owner — decides priorities, assigns separate work and retains approval authority.
+## 2. Active task: Computer Science notes quality upgrade
 
-No Cursor-agent workflow, AlphaCode, orchestration, agent dispatch or assumed agent-to-agent communication. Old AI-team files are preserved under STUDYHUB-AI/ and prominently marked as archived. The new active instructions are under STUDYHUB-WORKFLOW/.
+The owner wants the existing AS Level Computer Science Paper 1 notes improved, not discarded or rebuilt.
 
-## 2. Latest documentation transition
+**Required order:**
+1. Chapter 1 — Information representation.
+2. Chapter 2 — Communication.
+3. Chapter 3 — Hardware.
+4. Chapter 4 — Processor fundamentals.
 
-The following changes were made on branch ai-team/operating-handbook and then fetched again to verify their saved contents:
+Quality is the priority. Preserve useful content and existing working features. Improve explanations, worked examples, meaningful interactions, visual teaching aids and annotated diagrams. Add colour-coded diagrams where they genuinely clarify difficult processes. The Fetch–Decode–Execute visual in Chapter 4 is an example of the desired approach, but the agreed sequence starts with Chapter 1.
 
-| Commit | Change |
-|---|---|
-| 5250a449ece0394549e1fd2e16d7d4e080e6402c | Added a prominent archive warning to STUDYHUB-AI/README.md. |
-| 5c8621e22b044ec9d387fc905bcf6bd498a5a49e | Created STUDYHUB-WORKFLOW/README.md with the new independent workflow and checkpoint policy. |
-| 443370ea555812bf869d1bf928101493cb17f9fb | Created STUDYHUB-WORKFLOW/CLAUDE_GUIDE.md. |
+**Phase 1:** Review, improve and validate each chapter in order. Finish one before beginning the next.
 
-These are documentation commits on the coordination branch. Their saved files were re-fetched successfully. The branch comparison reports 28 commits ahead of main and 0 behind; its complete difference from main is limited to the 13 documentation paths under STUDYHUB-AI/ and STUDYHUB-WORKFLOW/. They have **not** been merged into main and do not change the live website.
+**Phase 2:** Expand the CS master Definitions and Formulas tabs to cover all four chapters, add chapter-specific cheat sheets, repair filters/navigation, then run the broader test and QA pass.
 
-The older documents were preserved; they were not deleted. The archive README warns that old roles, Cursor/AlphaCode instructions, delegation rules and old recovery phrase are no longer active.
+**Mathematics and Physics:** Reference only. Do not edit either subject. Claude's Mathematics Chapter 4 work is outside this task and must not be disturbed.
 
-## 3. Repository and production state
+## 3. Repository baseline and task branch
 
-- Repository: jalal2431/StudyHub (private).
-- Production branch: main.
-- Last known main commit: 8c084c09bd8a2d575c805c0f8bfde58489512356 (Phase 4 Open Laboratory merge).
+- Repository: `jalal2431/StudyHub` (private).
+- Default/production branch: `main`.
+- Baseline main commit at task start: `8c084c09bd8a2d575c805c0f8bfde58489512356`.
 - Production URL: https://studyhub001.vercel.app/
-- Phase 3 Physics Practical Lab contains 15 guided investigations.
-- Phase 4 Open Laboratory is merged into main. Its automated QA report recorded 92/92 deterministic module checks plus fake-DOM checks, but real browser/mobile/touch/accessibility/download/visual/regression acceptance remains incomplete.
-- Do not modify, extend, roll back or redeploy Phase 4 without a separately scoped owner-approved task.
-- No open PRs were returned by the last GitHub open-PR search during this handover recovery. Recheck before any code work.
-- No application code was changed by the documentation transition recorded above.
+- Task branch created from `main`: `cs/notes-quality-upgrade`.
+- No Computer Science application files have been changed yet.
+- No open pull requests were returned by the open-PR search at task start.
+- Workflow documentation remains on `ai-team/operating-handbook`, not merged into `main`.
+- Do not modify homepage, shared subject switcher, Maths/Physics files, Supabase schema/auth/RLS/data or production configuration in this task.
 
-## 4. Unresolved work that must be preserved
+## 4. Initial audit of the existing CS pages
 
-The owner reports that Claude has done some Chapter 4 work that has not been published. The exact task, subject, branch, commit, files and local-vs-remote status have **not yet been established in this checkpoint**.
+| Chapter | Page | Syllabus objectives | Tracked interactive tools | Structural visual count |
+|---|---|---:|---:|---|
+| 1. Information representation | `cs/information-representation.html` | 17 | 8 | 3 inline SVGs, 5 tables |
+| 2. Communication | `cs/communication.html` | 15 | 11 | 4 inline SVGs, 3 figures, 6 tables |
+| 3. Hardware | `cs/hardware.html` | 12 | 8 | 8 inline SVGs, 8 tables |
+| 4. Processor fundamentals | `cs/processor-fundamentals.html` | 17 | 9 tracked in dashboard | 1 inline SVG, 12 tables |
 
-Do not assume it is the already-merged CS Chapter 4 work, and do not overwrite, discard, reset or publish anything until the owner supplies or we locate the actual unpublished work. First inspect the relevant Claude conversation/local folder/branch and record:
-- Subject and exact Chapter 4 task.
-- Branch and base commit.
-- Changed files and diff.
-- Whether changes are local, committed, pushed or in a PR.
-- Tests actually run and remaining gaps.
+Counts are structural observations, not a judgement of teaching quality. Tool quantity alone does not measure whether an activity teaches effectively.
 
-The previously discussed Claude guide work for the old AI-team setup is a separate documentation task and must not be mistaken for Chapter 4 implementation.
+### Concrete issues found
 
-## 5. Local clone caution
+- `cs/index.html` currently has only **6 master formulas** and **23 definitions**, all for Chapter 1.
+- Master Formula and Definition filters currently expose only Information Representation.
+- Hub-level MCQ practice enables Chapter 1 only; Chapters 2–4 are disabled there and point students to chapter practice.
+- The CS chapter pages inspected do not show the chapter-specific one-page cheat sheets and exam-trap sections present in the Mathematics Functions and Physics reference chapters. The CS Revise cards link to `#cheat` and `#traps`; verify and repair these destinations in the approved phase.
+- Chapter 4 already explains Fetch, Decode and Execute separately and has a fetch-cycle step-through. Cambridge's official term is **Fetch-Execute (F-E) cycle**; a student-friendly Fetch–Decode–Execute diagram should be presented as an explanation of the stages within the official F-E cycle, not as a replacement syllabus term.
+- Existing CS source guidance says interactive tools belong beside the explanation or worked example they support.
+- Existing CS practice questions are original StudyHub questions. Do not reproduce Cambridge question wording, mark schemes or diagrams.
 
-The owner previously reported the local clone at:
-C:\Users\user\Downloads\StudyHub-AI-Workspace\StudyHub
+### Reference notes inspected
 
-The last known local commit was 55e533a4137098ce747651f9d9bdd1deded549f0 ("Add permanent Cursor governance rule"). At that time, a Claude guide and related edits were also reported as local/uncommitted. These local-only changes were not verified as present in the GitHub branch during this handover.
+- Mathematics Functions: 8 interactive tools, 5 inline SVGs, 11 sections, worked chains, exam traps, structured practice and a cheat sheet.
+- Physics: five chapters with 22 tracked tools total (2, 3, 4, 6 and 7 per chapter). Individual chapter pages include worked examples, examiner traps, structured practice, one-page cheat sheets and richer SVG/figure-based visual explanations.
+- Use these as quality references, not templates to copy. CS needs its own visual language for abstract systems, data flows, logic, hardware and algorithms.
 
-**Do not blindly pull, reset, clean, rebase, delete or overwrite the local clone.** Before syncing it with the updated remote branch, inspect local status, local commits, uncommitted diffs and remote branch state. Preserve local-only work first. The Cursor governance rule is historical/retired, not active guidance; do not delete it until local state is reconciled.
+### Official syllabus research
 
-## 6. Current task status
+- The current authority is Cambridge International 9618 for exams in 2027–2029, **Version 3, published October 2026**. Version 3's listed change is an updated weblink; Version 2 clarified assessment routes and calculator use.
+- Paper 1 covers syllabus sections 1–8 and assesses knowledge, understanding and application through short and longer written answers.
+- Use official past papers, specimen materials and mark schemes to understand assessment demands, but check topics against the current syllabus because Cambridge warns selected past papers may not reflect current syllabus content.
+- Secondary teaching resources are supplementary and never override the official syllabus.
+- Do not copy protected questions, mark schemes or diagrams. Write original StudyHub examples and practice.
 
-**Active task:** Transition to the independent ChatGPT + Claude workflow and recover the unpublished Chapter 4 work.
+## 5. Chapter-by-chapter quality workflow
+
+For each chapter:
+1. Map every note section and learning objective against the current official syllabus.
+2. Check factual accuracy, terminology, depth, examples and missing/unnecessary material.
+3. Review the learning flow: explanation → visual/example → interaction → feedback → exam application.
+4. Identify where a diagram, labelled schematic, sequence, comparison, flowchart, animation-like state change or interactive model would genuinely clarify the topic.
+5. Preserve useful existing content and tools; make the smallest coherent improvements.
+6. Check exam readiness: precise definitions, explain/describe/compare/justify tasks, misconceptions, worked examples and original structured practice.
+7. Consider keyboard access, screen-reader labels, contrast, mobile layout and reduced-motion preferences.
+8. Run available checks, inspect the actual diff and clearly report untested areas.
+9. Update this checkpoint at the milestone before beginning the next chapter.
+
+## 6. Phase 2 checklist
+
+- Expand the master Formula tab for all four chapters, with symbols, units/meaning, conditions and common mistakes where useful.
+- Expand the master Definition tab for all four chapters, with precise syllabus-aligned wording and chapter filters.
+- Add concise chapter-specific cheat sheets for all four chapters.
+- Repair chapter filters, search, bookmark/revision navigation and Revise links.
+- Verify there are no broken anchors or empty chapter filters.
+- Run CS regression tests and a separate browser/device QA checklist where possible.
+
+## 7. Validation and reporting
+
+At each milestone record exact branch and commit SHAs, files inspected/changed, syllabus mapping, research sources, features added and why, tests actually run/results, accessibility/mobile checks, untested areas, risks and next action.
+
+A syntax check is not browser QA. A successful build is not visual/accessibility acceptance. Do not merge or deploy without explicit owner approval.
+
+## 8. Latest progress and next action
+
+**Status:** Initial repository audit and research in progress; no application code changed.
 
 **Completed:**
-- Owner decision recorded.
-- Old AI-team handbook visibly marked as archived.
-- New workflow README created.
-- New Claude independent-work guide created.
-- Documentation changes are committed on the coordination branch.
+- Verified repository default branch and baseline main commit `8c084c09bd8a2d575c805c0f8bfde58489512356`.
+- Created `cs/notes-quality-upgrade` from `main`.
+- Inspected the four CS chapter pages, CS dashboard/app data and CS build README.
+- Inspected Mathematics Functions and the five Physics chapter pages as design references.
+- Identified the master Formula/Definition coverage gap and chapter revision-sheet navigation gap.
+- Checked the current Cambridge 9618 Version 3 syllabus and Paper 1 scope.
 
-**Not yet completed:**
-- Reconcile the local clone with the verified remote documentation branch without losing local-only work.
-- Inspect local clone vs remote branch without altering local work.
-- Locate and preserve Claude's unpublished Chapter 4 work.
-- Establish the next StudyHub application task from the owner's priority.
-- No app code has been implemented or published as part of this workflow transition.
+**Not completed:** Detailed Chapter 1 audit, design plan, implementation and tests; Chapters 2–4; Phase 2; full regression/browser/mobile/accessibility QA. No code has been merged or deployed.
 
-## 7. Exact next actions
+**Exact next action:** Finish the detailed Chapter 1 audit on `cs/notes-quality-upgrade`, then improve Chapter 1 only. Do not begin Chapter 2 until Chapter 1 has been reviewed, implemented and validated.
 
-1. Inspect the local clone carefully with read-only Git commands first. Do not pull/reset/rebase/clean yet.
-2. Locate Claude's unpublished Chapter 4 work and establish its exact state. Preserve it.
-3. Once its state is known, agree with the owner whether ChatGPT or Claude should continue/review it. Avoid simultaneous edits to the same paths.
-4. For the next substantive application task, use a dedicated task branch, scoped paths, tests and a clear acceptance checklist.
-5. Update this handover after each meaningful research/implementation/testing milestone, recording exact evidence and next action.
+## 9. Recovery protocol
 
-## 8. Permanent safety and approval boundaries
+The owner can start a new ChatGPT conversation and say:
 
-- Rs 0 budget. No paid plans, APIs, trials, metered calls, credits, or payment-dependent automation.
-- Never expose secrets or credentials.
-- No direct edits to main.
-- No merge, production deployment, rollback, domain/billing change, destructive Git operation, Supabase schema/auth/RLS/data change, or scope expansion without explicit owner approval.
-- Keep existing app features and progress safe; make the smallest coherent change.
-- Distinguish local work, commits, PRs, merged code and deployed code.
-- Report only tests actually run. Browser/device QA must be labelled separately from static/unit tests.
+**"Resume StudyHub from the latest ChatGPT checkpoint."**
 
-## 9. Checkpoint update template
-
-For each meaningful milestone, update this file with:
-- Date/time and task.
-- Owner request/approval.
-- Branch and start/end commit SHAs.
-- Files inspected/changed.
-- Work completed and decisions.
-- Exact commands/tests and results.
-- Untested areas/risks.
-- Local-only work.
-- Blockers and exact next action.
-
-Do not create a new handover file for every chat. Keep this one current and concise; Git history preserves previous checkpoints.
+The new session must read this file and `STUDYHUB-WORKFLOW/README.md`, verify live branches/commits and newer changes, inspect the named task files, and resume from the exact next action without asking the owner to repeat recorded information.
