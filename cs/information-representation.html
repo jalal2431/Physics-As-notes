@@ -218,7 +218,7 @@
 </tbody></table></div>
 <h3>Run-length encoding (RLE)</h3>
 <p>RLE is a simple <b>lossless</b> method that replaces a run of repeated values with a count and the repeated value. It works well when long runs occur, but can make data larger when values rarely repeat.</p>
-<div class="ex"><b>Worked example — text string</b><div class="eq">AAAAABBBCCDDDD → 5A 3B 2C 4D</div><p>The decompressor expands each pair back into the exact number of repeated characters. A real file format must define how counts and symbols are delimited or encoded; the example is a teaching notation.</p></div>
+<div class="ex"><b>Worked example — text string</b><div class="eq">AAAAABBBCCDDDD → 5 × A | 3 × B | 2 × C | 4 × D</div><p>The decompressor expands each pair back into the exact number of repeated characters. A real file format must define how counts and symbols are delimited or encoded; the example is a teaching notation.</p></div>
 <div class="note warn"><b>RLE is not guaranteed to reduce size.</b> A string such as ABCDE has no repeated runs. Storing a count for every character could require more space than the original. Always compare the representation before claiming compression occurred.</div>
 <div class="lab" id="rle-lab"><h3>8 · RLE encode and decode</h3><p class="small">Enter text to group repeated characters into runs. The tool shows the encoded groups and then reconstructs the original text to demonstrate lossless decoding.</p><label>Input text<input id="rle-in" value="AAAAABBBCCDDDD"></label><div id="rle-out" class="readout" aria-live="polite"></div></div>
 <div class="row"><button class="btn g bm" data-bm="ir:compression" data-label="Compression and RLE">☆ Bookmark this section</button></div>
