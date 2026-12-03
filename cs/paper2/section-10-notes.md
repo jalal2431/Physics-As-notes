@@ -393,7 +393,8 @@ Results[2,3].IsAbsent ← FALSE
 A nested loop can process every record and its fields:
 
 ```text
-DECLARE Student, Subject : INTEGER
+DECLARE Student : INTEGER
+DECLARE Subject : INTEGER
 
 FOR Student ← 1 TO 6
     FOR Subject ← 1 TO 3
@@ -571,7 +572,8 @@ The loop visits indices 1, 2, 3, 4 and 5. Cambridge FOR loops include both the s
 ### Calculate a total
 
 ```text
-DECLARE Total, Index : INTEGER
+DECLARE Total : INTEGER
+DECLARE Index : INTEGER
 
 Total ← 0
 
@@ -587,7 +589,8 @@ The total must be initialised before the loop. Each element is added exactly onc
 ### Count elements meeting a condition
 
 ```text
-DECLARE PassCount, Index : INTEGER
+DECLARE PassCount : INTEGER
+DECLARE Index : INTEGER
 
 PassCount ← 0
 
@@ -648,7 +651,8 @@ This accesses row 2, column 4.
 Use nested loops: one loop for the rows and another for the columns.
 
 ```text
-DECLARE Row, Column : INTEGER
+DECLARE Row : INTEGER
+DECLARE Column : INTEGER
 
 FOR Row ← 1 TO 5
     FOR Column ← 1 TO 8
@@ -665,7 +669,8 @@ A program may calculate a total for each row.
 
 ```text
 DECLARE Sales : ARRAY[1:5,1:8] OF REAL
-DECLARE Row, Column : INTEGER
+DECLARE Row : INTEGER
+DECLARE Column : INTEGER
 DECLARE RowTotal : REAL
 
 FOR Row ← 1 TO 5
@@ -685,7 +690,8 @@ To calculate totals for each column, reverse the loop roles:
 
 ```text
 DECLARE Sales : ARRAY[1:5,1:8] OF REAL
-DECLARE Row, Column : INTEGER
+DECLARE Row : INTEGER
+DECLARE Column : INTEGER
 DECLARE ColumnTotal : REAL
 
 FOR Column ← 1 TO 8
@@ -786,7 +792,9 @@ Assume an array Data contains N INTEGER elements, indexed from 1 to N.
 
 ```text
 DECLARE Data : ARRAY[1:5] OF INTEGER
-DECLARE Pass, Index, Temp : INTEGER
+DECLARE Pass : INTEGER
+DECLARE Index : INTEGER
+DECLARE Temp : INTEGER
 CONSTANT N = 5
 
 FOR Pass ← 1 TO N - 1
@@ -874,7 +882,9 @@ Example of the optimisation:
 ```text
 DECLARE Data : ARRAY[1:5] OF INTEGER
 DECLARE Swapped : BOOLEAN
-DECLARE Pass, Index, Temp : INTEGER
+DECLARE Pass : INTEGER
+DECLARE Index : INTEGER
+DECLARE Temp : INTEGER
 CONSTANT N = 5
 
 Swapped ← TRUE
@@ -950,7 +960,8 @@ The target is at index 4.
 
 ```text
 DECLARE Data : ARRAY[1:5] OF INTEGER
-DECLARE Target, Index : INTEGER
+DECLARE Target : INTEGER
+DECLARE Index : INTEGER
 DECLARE Found : BOOLEAN
 
 INPUT Target
@@ -1981,7 +1992,8 @@ DECLARE Marks : ARRAY[1:6,1:3] OF INTEGER
 (c)
 
 ```text
-DECLARE Student, Subject : INTEGER
+DECLARE Student : INTEGER
+DECLARE Subject : INTEGER
 
 FOR Student ← 1 TO 6
     FOR Subject ← 1 TO 3
@@ -2063,7 +2075,9 @@ Write pseudocode to sort an array of 8 INTEGER values into ascending order using
 
 ```text
 DECLARE Data : ARRAY[1:8] OF INTEGER
-DECLARE Pass, Index, Temp : INTEGER
+DECLARE Pass : INTEGER
+DECLARE Index : INTEGER
+DECLARE Temp : INTEGER
 
 FOR Pass ← 1 TO 7
     FOR Index ← 1 TO 8 - Pass
@@ -2119,7 +2133,8 @@ An array Data stores 10 INTEGER values. Write pseudocode to search for Target. T
 
 ```text
 DECLARE Data : ARRAY[1:10] OF INTEGER
-DECLARE Target, Index : INTEGER
+DECLARE Target : INTEGER
+DECLARE Index : INTEGER
 DECLARE Found : BOOLEAN
 
 INPUT Target
@@ -2413,7 +2428,8 @@ A text file `MemberIDs.txt` contains one member ID on each line. Write pseudocod
 <summary>Suggested answer and marking guidance</summary>
 
 ```text
-DECLARE LineOfText, TargetID : STRING
+DECLARE LineOfText : STRING
+DECLARE TargetID : STRING
 DECLARE Found : BOOLEAN
 
 INPUT TargetID
@@ -2540,7 +2556,8 @@ All variables must be declared. [7]
 
 ```text
 DECLARE Temperatures : ARRAY[1:10] OF REAL
-DECLARE Index, HotCount : INTEGER
+DECLARE Index : INTEGER
+DECLARE HotCount : INTEGER
 DECLARE Total : REAL
 
 Total ← 0
