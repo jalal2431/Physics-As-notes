@@ -408,8 +408,9 @@ Every error should retain the source line and column where it can be determined.
 The test suite must include valid and invalid examples for every grammar family.
 
 ### Valid examples
-- One declaration per variable and literal-only constants.
-- INTEGER/REAL/CHAR/STRING/BOOLEAN/DATE variables.
+- One declaration per variable and literal-only constants, including negative numeric literals.
+- INTEGER/REAL/CHAR/STRING/BOOLEAN/DATE variables and valid DATE literals.
+- CASE branches with the first statement on the same line as the colon.
 - 1D and 2D arrays with lower bounds other than 1.
 - Record type and array-of-record declarations.
 - Nested IF and CASE with OTHERWISE last.
@@ -428,7 +429,9 @@ The test suite must include valid and invalid examples for every grammar family.
 - REAL literal without a digit on one side of the decimal point.
 - Missing ENDIF/ENDCASE/ENDWHILE/ENDPROCEDURE/ENDFUNCTION.
 - NEXT identifier does not match FOR identifier.
+- FOR uses STEP zero.
 - OTHERWISE is not the final CASE branch.
+- Invalid calendar date literal.
 - BYREF in a function.
 - Function called with CALL.
 - Procedure used as an expression.
