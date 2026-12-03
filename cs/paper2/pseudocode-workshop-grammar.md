@@ -124,6 +124,8 @@ digit               ::= "0" | ... | "9"
 comment             ::= "//" { anyCharacterExceptNewline }
 
 newline             ::= lineBreak
+
+lineSeparators      ::= newline { newline }
 ```
 
 Numeric tokens are unsigned. A negative numeric constant is represented by a separate `constantNumericLiteral` production that consumes an optional minus token followed by an INTEGER or REAL token; the lexer does not emit a signed-number token. In ordinary expressions, a leading minus is parsed by `unaryExpression`. This keeps negative constants distinct from arbitrary unary expressions and enforces the literal-only constant rule. The lexer should recognise a strict `dd/mm/yyyy` token as DATE before treating its slashes as division operators; the parser then validates the actual calendar date. The first release does not need non-Cambridge escape sequences inside CHAR or STRING literals.
@@ -131,7 +133,7 @@ Numeric tokens are unsigned. A negative numeric constant is represented by a sep
 ## 3. Program structure and declarations
 
 ```ebnf
-program             ::= { newline } [ topLevelItem { newline topLevelItem } ]
+program             ::= { newline } [ topLevelItem { lineSeparators topLevelItem } ]
                         { newline }
 
 topLevelItem        ::= recordTypeDeclaration
@@ -152,15 +154,15 @@ scalarType          ::= "INTEGER" | "REAL" | "CHAR" | "STRING"
 
 arrayType           ::= "ARRAY" "[" bound ":" bound
                         [ "," bound ":" bound ] "]"
-                        [ newline ] "OF" arrayElementType
+                        [ lineSeparators ] "OF" arrayElementType
 
 arrayElementType    ::= scalarType | identifier
 
 bound               ::= integerExpression
 
-recordTypeDeclaration ::= "TYPE" identifier newline recordFieldDeclaration
-                        { newline recordFieldDeclaration }
-                        newline "ENDTYPE"
+recordTypeDeclaration ::= "TYPE" identifier lineSeparators recordFieldDeclaration
+                        { lineSeparators recordFieldDeclaration }
+                        lineSeparators "ENDTYPE"
 
 recordFieldDeclaration ::= "DECLARE" identifier ":" typeReference
 ```
@@ -179,11 +181,11 @@ Rules:
 
 ```ebnf
 procedureDefinition ::= "PROCEDURE" identifier "(" [ parameterList ] ")"
-                        newline [ statementSequence newline ] "ENDPROCEDURE"
+                        lineSeparators [ statementSequence lineSeparators ] "ENDPROCEDURE"
 
 functionDefinition  ::= "FUNCTION" identifier "(" [ parameterList ] ")"
                         "RETURNS" typeReference
-                        newline [ statementSequence newline ] "ENDFUNCTION"
+                        lineSeparators [ statementSequence lineSeparators ] "ENDFUNCTION"
 
 parameterList       ::= parameter { "," parameter }
 
@@ -220,7 +222,7 @@ Scope:
 ## 5. Statements
 
 ```ebnf
-statementSequence  ::= statement { newline statement }
+statementSequence  ::= statement { lineSeparators statement }
 
 statement           ::= constantDeclaration
                       | variableDeclaration
@@ -242,37 +244,37 @@ inputStatement     ::= "INPUT" assignable
 
 outputStatement    ::= "OUTPUT" expression { "," expression }
 
-ifStatement        ::= "IF" booleanExpression "THEN" newline
+ifStatement        ::= "IF" booleanExpression "THEN" lineSeparators
                         statementSequence
-                        [ newline "ELSE" newline statementSequence ]
-                        newline "ENDIF"
+                        [ lineSeparators "ELSE" lineSeparators statementSequence ]
+                        lineSeparators "ENDIF"
 
-caseStatement      ::= "CASE" "OF" identifier newline
-                        caseBranch { newline caseBranch }
-                        [ newline otherwiseBranch ]
-                        newline "ENDCASE"
+caseStatement      ::= "CASE" "OF" identifier lineSeparators
+                        caseBranch { lineSeparators caseBranch }
+                        [ lineSeparators otherwiseBranch ]
+                        lineSeparators "ENDCASE"
 
-caseBranch         ::= caseValue ":" ( statement | newline statement )
-                        { newline statement }
+caseBranch         ::= caseValue ":" ( statement | lineSeparators statement )
+                        { lineSeparators statement }
 
 caseValue          ::= constantLiteral
                       | constantLiteral "TO" constantLiteral
 
-otherwiseBranch    ::= "OTHERWISE" ":" ( statement | newline statement )
-                        { newline statement }
+otherwiseBranch    ::= "OTHERWISE" ":" ( statement | lineSeparators statement )
+                        { lineSeparators statement }
 
 forStatement       ::= "FOR" identifier "←" integerExpression
                         "TO" integerExpression
                         [ "STEP" integerExpression ]
-                        newline statementSequence
-                        newline "NEXT" identifier
+                        lineSeparators statementSequence
+                        lineSeparators "NEXT" identifier
 
-repeatStatement    ::= "REPEAT" newline statementSequence
-                        newline "UNTIL" booleanExpression
+repeatStatement    ::= "REPEAT" lineSeparators statementSequence
+                        lineSeparators "UNTIL" booleanExpression
 
-whileStatement     ::= "WHILE" booleanExpression newline
+whileStatement     ::= "WHILE" booleanExpression lineSeparators
                         statementSequence
-                        newline "ENDWHILE"
+                        lineSeparators "ENDWHILE"
 
 fileStatement      ::= openFileStatement
                       | readFileStatement
@@ -292,7 +294,7 @@ closeFileStatement ::= "CLOSEFILE" fileIdentifier
 Additional grammar notes:
 - A CASE range must use compatible ordered values and includes both endpoints; validate the selector and range types.
 - CASE branches are tested in source order; only the first matching branch runs. OTHERWISE, if present, is the final CASE branch.
-- CASE branch bodies must contain at least one statement. The first statement may appear on the same line as the label or on the following line; subsequent statements continue on following lines. Empty branches are rejected by this workshop grammar. The general `statementSequence` rule requires one or more statements separated by NEWLINE tokens; block terminators are preceded by a NEWLINE token. The parser must stop a branch body when it reaches the next case label, OTHERWISE or ENDCASE at the CASE nesting level; nested IF/CASE/loop constructs are parsed as complete statements before checking for the next branch. Indentation is preserved for display but is not the only way to determine branch boundaries.
+- CASE branch bodies must contain at least one statement. The first statement may appear on the same line as the label or on the following line; subsequent statements continue on following lines. Empty branches are rejected by this workshop grammar. The general `statementSequence` rule requires one or more statements separated by one or more NEWLINE tokens. Blank lines and comment-only lines are accepted between top-level items, record fields, branch statements and block statements. Block terminators are preceded by one or more NEWLINE tokens. The parser must stop a branch body when it reaches the next case label, OTHERWISE or ENDCASE at the CASE nesting level; nested IF/CASE/loop constructs are parsed as complete statements before checking for the next branch. Indentation is preserved for display but is not the only way to determine branch boundaries.
 - The identifier after NEXT must match the FOR control variable.
 - FOR control variables and STEP values are INTEGER; STEP must not be zero.
 - With a positive STEP, a starting value greater than the ending value skips the body; with a negative STEP, a starting value less than the ending value skips the body. The loop stops when the next increment would pass the ending value.
