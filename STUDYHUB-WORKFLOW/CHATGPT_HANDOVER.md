@@ -966,3 +966,19 @@ The user approved a sequential visual-learning upgrade across all four CS chapte
 - Browser-only visual/responsive/keyboard/screen-reader acceptance remains unverified. No metered desktop, rate-limit bypass, billing change, merge, production deployment or promotion was attempted.
 
 **Next work:** Continue the four-chapter visual pass. Add or improve meaningful annotated diagrams where the current notes remain text-heavy; enhance interactive controls only when they teach a distinct syllabus concept; then audit each topic against the official Cambridge 9618 syllabus and relevant past-paper question styles. Check that students can answer representative questions from the notes, identify gaps, and improve notes with worked examples and diagrams. Preserve all existing working content and keep the scope restricted to the CS task branch.
+
+## 31. Bitmap resolution and colour-depth visualiser — 4 December 2026
+
+Further extended the Chapter 1 bitmap calculator:
+- Added a scaled pixel-grid preview to the existing live bitmap file-size calculator.
+- The preview grid grows as image pixel count increases (within a safe display limit), preserves a representative aspect ratio for ordinary dimensions, and quantises a sample grayscale pattern to the selected colour depth.
+- The visual labels explicitly state that this is a scaled teaching illustration, not a rendering of every pixel in the user's full-size image.
+- Actual extracted updateBitmap() code was executed in an isolated harness:
+  - 800 × 600 at 1 bit produced 480,000 pixels, 480,000 bits, 60,000 bytes, a 8 × 6 preview and two possible shades.
+  - 1600 × 1200 at 24 bits produced 1,920,000 pixels, 46,080,000 bits, 5,760,000 bytes, a 15 × 11 preview and 16,777,216 possible shades.
+- All four CS chapter scripts passed parser compilation after the change. Static HTML ID audit found no duplicate IDs (hub 56; Ch1 67; Ch2 67; Ch3 71; Ch4 86), and static JS-to-HTML reference audit found no unresolved references.
+- Latest source commit: e4f4a373e1567f7a8df902a9e0d80fdb3677de4b. Branch comparison: 62 ahead / 0 behind main; all changed paths remain within cs/. Main SHA remains 8c084c09bd8a2d575c805c0f8bfde58489512356.
+- Vercel status remains failed with the build-rate-limit/upgrade notice; no deployment containing this latest source is verified. No billing change, metered desktop, rate-limit bypass, merge or production promotion occurred.
+- Browser visual, responsive, keyboard and screen-reader acceptance remains pending.
+
+Next: continue visual/interaction improvements across the remaining topics in all four chapters, then perform a Cambridge syllabus and past-paper coverage audit to ensure the notes enable students to answer representative questions.
