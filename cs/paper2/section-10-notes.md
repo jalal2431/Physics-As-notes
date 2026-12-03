@@ -357,6 +357,8 @@ Loan[1].OnLoan ← TRUE
 A loop can process every record:
 
 ```text
+DECLARE Index : INTEGER
+
 FOR Index ← 1 TO 100
     OUTPUT Loan[Index].StudentID
     OUTPUT Loan[Index].BookID
@@ -391,6 +393,8 @@ Results[2,3].IsAbsent ← FALSE
 A nested loop can process every record and its fields:
 
 ```text
+DECLARE Student, Subject : INTEGER
+
 FOR Student ← 1 TO 6
     FOR Subject ← 1 TO 3
         OUTPUT Results[Student, Subject].Mark
@@ -531,6 +535,8 @@ Every element that will be used should have an appropriate value assigned before
 Use a loop to initialise each element:
 
 ```text
+DECLARE Index : INTEGER
+
 FOR Index ← 1 TO 30
     Marks[Index] ← 0
 NEXT Index
@@ -567,6 +573,8 @@ The loop visits indices 1, 2, 3, 4 and 5.
 ### Calculate a total
 
 ```text
+DECLARE Total, Index : INTEGER
+
 Total ← 0
 
 FOR Index ← 1 TO 5
@@ -581,6 +589,8 @@ The total must be initialised before the loop. Each element is added exactly onc
 ### Count elements meeting a condition
 
 ```text
+DECLARE PassCount, Index : INTEGER
+
 PassCount ← 0
 
 FOR Index ← 1 TO 5
@@ -640,6 +650,8 @@ This accesses row 2, column 4.
 Use nested loops: one loop for the rows and another for the columns.
 
 ```text
+DECLARE Row, Column : INTEGER
+
 FOR Row ← 1 TO 5
     FOR Column ← 1 TO 8
         OUTPUT Seats[Row, Column]
@@ -654,6 +666,10 @@ The inner loop processes all columns in one row. The outer loop then moves to th
 A program may calculate a total for each row.
 
 ```text
+DECLARE Sales : ARRAY[1:5,1:8] OF REAL
+DECLARE Row, Column : INTEGER
+DECLARE RowTotal : REAL
+
 FOR Row ← 1 TO 5
     RowTotal ← 0
     FOR Column ← 1 TO 8
@@ -670,6 +686,10 @@ Notice that RowTotal is reset to zero at the start of each row. If it were initi
 To calculate totals for each column, reverse the loop roles:
 
 ```text
+DECLARE Sales : ARRAY[1:5,1:8] OF REAL
+DECLARE Row, Column : INTEGER
+DECLARE ColumnTotal : REAL
+
 FOR Column ← 1 TO 8
     ColumnTotal ← 0
     FOR Row ← 1 TO 5
@@ -856,6 +876,7 @@ An optimisation uses a Boolean flag to detect whether any swaps occurred during 
 Example of the optimisation:
 
 ```text
+DECLARE Data : ARRAY[1:5] OF INTEGER
 DECLARE Swapped : BOOLEAN
 DECLARE Pass, Index, Temp : INTEGER
 CONSTANT N = 5
@@ -936,6 +957,7 @@ DECLARE Data : ARRAY[1:5] OF INTEGER
 DECLARE Target, Index : INTEGER
 DECLARE Found : BOOLEAN
 
+INPUT Target
 Found ← FALSE
 Index ← 1
 
@@ -1951,6 +1973,8 @@ DECLARE Marks : ARRAY[1:6,1:3] OF INTEGER
 (c)
 
 ```text
+DECLARE Student, Subject : INTEGER
+
 FOR Student ← 1 TO 6
     FOR Subject ← 1 TO 3
         OUTPUT Marks[Student, Subject]
