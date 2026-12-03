@@ -1189,6 +1189,7 @@ Even if the new feature works, the change may have affected another part of the 
 - A stub is a dummy replacement module, not the finished module.
 - Alpha testing is internal; beta testing uses selected external users; acceptance testing is the customer's decision.
 - A test strategy is high-level; a test plan contains specific tests and results.
+- Do not only name a testing method; explain what it checks and why it is suitable for the scenario.
 - Test data must be chosen to test the required rule.
 - When testing one validation rule, avoid violating several other rules at the same time.
 
@@ -1719,6 +1720,56 @@ Marking points:
 - the four main tasks are represented as separate modules;
 - ApplyDiscount is shown as a submodule of CalculateFinalCost;
 - the hierarchy is clear and the module relationships are correct.
+
+</details>
+
+
+## Question 28 — Construct a state-transition diagram [4]
+
+A door-control system has two states: Locked and Unlocked.
+- Entering the correct code changes the system from Locked to Unlocked.
+- Pressing the lock button changes the system from Unlocked to Locked.
+
+Draw or describe the state-transition diagram.
+
+<details>
+<summary>Suggested answer and marking guidance</summary>
+
+```mermaid
+stateDiagram-v2
+    [*] --> Locked
+    Locked --> Unlocked: Correct code entered
+    Unlocked --> Locked: Lock button pressed
+```
+
+Marking points:
+- both states are included;
+- the transition from Locked to Unlocked is correct;
+- the transition from Unlocked to Locked is correct;
+- each arrow is labelled with the correct event.
+
+</details>
+
+## Question 29 — Test strategy and test plan contents [4]
+
+State two items that may be included in a test strategy and two items that may be included in a test plan.
+
+<details>
+<summary>Suggested answer and marking guidance</summary>
+
+Test strategy, any two:
+- overall scope or objectives;
+- testing methods or levels;
+- roles and responsibilities;
+- resources or test environment;
+- schedule or priorities.
+
+Test plan, any two:
+- test data/input;
+- expected result;
+- actual result;
+- pass/fail outcome;
+- test identifier or tester/date.
 
 </details>
 
