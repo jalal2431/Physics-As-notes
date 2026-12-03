@@ -858,3 +858,23 @@ Cambridge International 9618, 2027–2029, AS Processor Fundamentals:
 **Updated preview URL:** https://studyhub-gs7wtpzhv-jalal2431.vercel.app
 
 **Scope:** No Maths/Physics changes, merge, production deployment, billing change, SSO/access-control change or metered resource use.
+
+
+## 26. Question-bank and objective-map regression pass — 4 December 2026
+
+After the Communication listener fix, additional source-level regression checks were run against the current task branch:
+
+- JavaScript parser checks passed for all five CS scripts.
+- Question-bank integrity:
+  - Chapter 1: 15 MCQs and 5 structured questions.
+  - Chapter 2: 20 MCQs and 8 structured questions.
+  - Chapter 3: 25 MCQs and 13 structured questions.
+  - Chapter 4: 20 MCQs and 11 structured questions.
+- All 80 MCQ answer indices were checked against their option counts; no invalid answer indices were found.
+- All 37 structured-question entries contain their expected marks/marking metadata.
+- All four chapter objective maps have matching objective and syllabus-code counts: 17, 15, 13 and 17 respectively. No duplicate syllabus codes were found.
+- The Communication progress-map listener fix was also behaviorally checked in an isolated mock-DOM harness: repeated rebuilds kept one event listener, and each status change caused exactly one storage write and one progress refresh.
+- No source files were changed during this additional test pass. The latest task-branch commit remains `fd807648f400cabb351a51b859cb51a4a90341bf`; the current preview deployment remains READY.
+- Browser-only visual, responsive, keyboard and screen-reader acceptance remains unverified for the reasons recorded in Section 23.
+
+No Maths/Physics, production, billing, SSO or access-control changes were made. No merge or promotion occurred.
