@@ -128,6 +128,28 @@ lineSeparators      ::= newline { newline }
 
 Numeric tokens are unsigned. A negative numeric constant is represented by a separate `constantNumericLiteral` production that consumes an optional minus token followed by an INTEGER or REAL token; the lexer does not emit a signed-number token. In ordinary expressions, a leading minus is parsed by `unaryExpression`. This keeps negative constants distinct from arbitrary unary expressions and enforces the literal-only constant rule. The lexer should recognise a strict `dd/mm/yyyy` token as DATE before treating its slashes as division operators; the parser then validates the actual calendar date. The first release does not need non-Cambridge escape sequences inside CHAR or STRING literals.
 
+## 2.2 Lexer-to-parser token contract
+
+The EBNF is written in terms of source forms, while the parser consumes the lexer's token objects. The implementation must preserve this mapping; do not make the parser re-lex token text or infer token classes from display strings.
+
+| Grammar item / source form | Lexer token type | Token value |
+|---|---|---|
+| `identifier` | `IDENTIFIER` | Original source spelling |
+| `integerLiteral` | `INTEGER_LITERAL` | JavaScript Number representing the integer |
+| `realLiteral` | `REAL_LITERAL` | JavaScript Number representing the decimal |
+| `charLiteral` | `CHAR_LITERAL` | One Unicode code point as a string |
+| `stringLiteral` | `STRING_LITERAL` | String contents without surrounding quotes |
+| `booleanLiteral` | `BOOLEAN_LITERAL` | Boolean `true` or `false` |
+| `dateLiteral` | `DATE_LITERAL` | Original `dd/mm/yyyy` source string |
+| Physical line ending | `NEWLINE` | Normalised line-feed marker |
+| Word operators `DIV`, `MOD`, `AND`, `OR`, `NOT` | `OPERATOR` | Uppercase operator name |
+| Symbol operators such as `←`, `+`, `<=` | `OPERATOR` | Operator spelling |
+| Delimiters and separators | `PUNCTUATION` | Punctuation spelling |
+| Reserved words | `KEYWORD` | Uppercase keyword name |
+| End of source | `EOF` | `null` |
+
+The lexer is responsible for classifying `TRUE` and `FALSE` as `BOOLEAN_LITERAL`, not `KEYWORD`; similarly, literal forms are emitted as their dedicated literal token types. Parser terminal matching must use token type plus value where appropriate. All tokens retain raw spelling and start/end source positions. Comments and ordinary whitespace do not produce tokens.
+
 ## 3. Program structure and declarations
 
 ```ebnf
