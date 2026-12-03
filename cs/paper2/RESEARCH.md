@@ -300,12 +300,67 @@ The 2027–2029 syllabus Section 9.1 explicitly lists **abstraction and decompos
 ### Implications for the future pseudocode workshop
 The interpreter must not silently accept Python, Java, JavaScript or generic pseudocode syntax as if it were Cambridge syntax. It should use a versioned Cambridge AS 9618 subset, display syntax-specific feedback, and keep any A2-only syntax out of the AS mode. The exam insert's supplied built-ins should be a configurable/reference layer, not an assumption that every possible function must be hard-coded into the first release.
 
-## 11. Current progress checkpoint
+
+
+## 12. Broader examiner-report sampling — 2024 sessions
+
+Expanded the evidence base beyond the June 2025 report.
+
+### May/June 2024 examiner report
+Reviewed Paper 2 variant 21 and variant 22 commentary in the published report.
+Recurring findings:
+- Questions are scenario-driven: candidates must analyse the requirement before designing the solution and identify structures such as iteration.
+- Use the prescribed Cambridge pseudocode and the supplied Insert; do not import language-specific functions.
+- Correct technical vocabulary and precision matter.
+- Candidates confuse OUTPUT with RETURN, omit function terminators, fail to initialise variables, and misuse function results.
+- Parameters should be passed through the module header/interface; avoid replacing them with extra prompts/INPUT statements inside the subroutine.
+- String processing requires careful loop bounds, especially when extracting multiple characters near the end of a string.
+- Text-file handling errors include incorrect modes, missing file names in CLOSEFILE, incorrect EOF use and missing file-name quotation marks.
+- In array/record contexts, initialise all required elements and choose the appropriate structure rather than defaulting to a 2D array or file.
+- Some earlier-syllabus questions tested linked-list implementation in pseudocode. This is legacy evidence only: the 2027–2029 AS syllabus explicitly does not require pseudocode for stack, queue or linked-list structures.
+
+### October/November 2024 examiner report
+Reviewed Paper 2 variant 21 and variant 22 commentary.
+Recurring findings:
+- Read the exact condition and implement it precisely; small changes such as equality vs greater-than-or-equal can change the algorithm.
+- Correctly use functions and capture their return values rather than calling a function and testing an unrelated flag.
+- Use exact function syntax and close brackets; string functions and output formatting are common sources of small but consequential errors.
+- File handling must use the correct mode, include literal filenames where required, close files, and only test EOF on a file opened for reading.
+- The scenario and question wording determine which design elements are required; do not continue giving information from an earlier subpart when the later subpart has moved to a different design stage.
+- Answers should be precise, specific, technically accurate and clearly structured.
+
+### Combined evidence across 2024–2026
+Across the reports reviewed, the same skill families recur:
+1. Requirement analysis before coding.
+2. Choosing the right variables, data types, constants, modules and parameters.
+3. Translating scenario/structured English/flowchart into sequence, selection and iteration.
+4. Tracing values and identifying off-by-one / boundary / loop termination errors.
+5. Writing procedures/functions with correct headers, arguments, RETURN and end markers.
+6. Processing strings and arrays with correct indices and function signatures.
+7. Processing text files with correct mode, READFILE/WRITEFILE/EOF/CLOSEFILE sequence.
+8. Applying technical terminology to the exact scenario.
+9. Selecting suitable test data and distinguishing error types / testing methods / maintenance types.
+
+These are repeated examiner observations, not a guarantee of the distribution or wording of the 2027 examination.
+
+### Legacy-content filter strengthened
+Recent older papers include questions on stack/queue/linked-list pseudocode and binary search. Those questions can still train tracing and general reasoning, but must not be represented as required 2027–2029 AS pseudocode content where the syllabus has narrowed the expectation. The new notes should clearly label:
+- **Core 2027–2029 AS** — explicitly required by Sections 9–12.
+- **Transferable practice** — useful problem-solving patterns from older papers that remain valid but are not separately specified as a syllabus algorithm.
+- **A2 / out of Paper 2 scope** — e.g. binary search, insertion sort, random-file access, and pseudocode implementation of ADTs beyond the AS requirement.
+
+### Additional report links
+- May/June 2024 Principal Examiner Report: https://dynamicpapers.com/paper/2015/09/9618_s24_er/
+- October/November 2024 Principal Examiner Report: https://dynamicpapers.com/paper/2015/09/9618_w24_er/
+- November 2024 Paper 2 public paper index: https://www.papersdaddy.com/cambridge/a-level/computer-science-for-first-examination-in-2021-9618/2024-oct-nov
+- June 2024 Paper 2 public paper index: https://www.papersdaddy.com/cambridge/a-level/computer-science-for-first-examination-in-2021-9618/2024-may-june
+
+## 13. Current progress checkpoint
 
 - Paper 1 remains frozen at final release-readiness checkpoint Section 52; no deployment or merge has occurred.
 - New Paper 2 branch created: `cs/paper2-notes`, based on `cs/notes-quality-upgrade`.
 - Official 2027–2029 Paper 2 section map established; confirmed Paper 2 component weighting is 60% AO3, 40% AO2 and 0% AO1.
-- Initial review of three recent Paper 2 variant-21 papers and the June 2025 Paper 2 examiner report completed; official pseudocode guide audited for declarations, arrays, records, operators, selection, loops, modules and text files.
+- Reviewed Paper 2 variant-21 papers from June 2026, November 2025 and June 2025; reviewed June 2025 variants 21/22/23 and June/November 2024 Paper 2 examiner-report commentary (variants 21/22). Official pseudocode guide audited for declarations, arrays, records, operators, selection, loops, modules and text files.
 - Pseudocode Pro, PapersDock, CS with ZAK, Sir Aamir Iqbal, Wai Lin Htet, Save My Exams, ZNotes and Cambridge-endorsed textbook resources reviewed at public-page level; source/material reuse not authorised.
 - No Paper 2 source code or chapter notes have been implemented yet.
 - Next task: continue the research matrix and compare syllabus/pseudocode guide requirements with recent papers and endorsed/teacher resources. Do not start drafting chapter notes until the research coverage is sufficiently broad and the chapter boundaries are signed off.
