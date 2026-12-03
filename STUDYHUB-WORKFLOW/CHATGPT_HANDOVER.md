@@ -2335,3 +2335,30 @@ Resume StudyHub Paper 2 at Section 65: the global Sections 9–12 research gate 
 Design the specification before coding: exact Cambridge 2027–2029 syntax subset, safe bounded local execution, input/output, step-through execution, trace tables, error messages, syllabus-relevant examples/snippets and acceptance tests. Keep implementation isolated from production and do not merge or deploy without explicit approval.
 
 **Resume phrase:** Resume StudyHub Paper 2 from Section 73: design the Cambridge AS pseudocode workshop specification using the saved official-guide and past-paper research; do not begin implementation until the specification and acceptance tests are complete.
+
+## 74. Cambridge AS pseudocode workshop specification and grammar drafted — 4 December 2026
+
+**Branch:** `cs/pseudocode-workshop`  
+**Base:** `cs/paper2-notes`  
+**Branch comparison:** 7 commits ahead / 0 behind; only two design documents added.  
+**Specification:** `cs/paper2/pseudocode-workshop-spec.md` — blob `7fc1cc29a78ae812f5cd3d1ab329d189804cd597`.  
+**Grammar:** `cs/paper2/pseudocode-workshop-grammar.md` — blob `7dc72f6c1dbb6d9e6f4df5fdd8ea5ccfea7bafe9`.
+
+### Design captured
+- Cambridge AS 2027–2029 syntax subset and explicit A2 exclusions.
+- Browser editor, execution/output, typed input, step-through, breakpoints, variables, trace table and call stack.
+- AST interpreter, not JavaScript evaluation.
+- Bounded execution, local-only storage, virtual text files and deterministic feedback.
+- Reusable algorithms including bubble-sort variants, linear search, arrays, records, procedures/functions and file processing.
+- Acceptance matrix for grammar, end-to-end algorithms, debugger, safety, responsiveness and accessibility.
+
+### Current state
+- Specification and EBNF-style grammar are drafts awaiting a final syntax/semantics audit.
+- No interpreter, parser, editor, worker or execution engine has been implemented.
+- No Supabase/schema/auth changes, no production integration, no merge or deployment.
+- The workshop branch remains separate from `cs/paper2-notes` and Paper 1.
+
+### Next work
+Validate the grammar and semantics against the official guide and the four completed notes chapters. Resolve negative DIV/MOD, NOT/operator precedence, DATE input, output formatting and statement-step granularity. Complete acceptance tests before implementation.
+
+**Resume phrase:** Resume StudyHub from Section 74: audit the Cambridge AS pseudocode grammar and semantics on `cs/pseudocode-workshop`; do not begin interpreter implementation until the design and tests are complete.
