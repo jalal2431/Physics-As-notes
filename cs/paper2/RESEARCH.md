@@ -1393,3 +1393,39 @@ Static checks on the generated page:
 - Remaining Section 9 work: careful editorial proofreading and any corrections found; browser-level visual acceptance is still outstanding.
 - Do not start Section 10 notes until Section 9 is accepted after the remaining editorial pass.
 - Keep Paper 1 frozen; no production merge, deployment or promotion.
+
+
+## 29. Section 9 editorial pass completed; Section 10 notes may begin — 4 December 2026
+
+### Final editorial corrections
+- Reviewed all pseudocode text blocks and all four flowchart diagrams.
+- Corrected the last flowchart initialisation labels to use the Cambridge assignment operator `←`, not the equality symbol.
+- Re-synchronised the rendered HTML page after the Markdown source correction.
+- Removed the duplicate rendered page title; retained one page-level H1 and a logical section heading hierarchy.
+- Replaced disabled unlabeled checklist inputs with accessible static checklist markers.
+- Added a direct text-source fallback link.
+
+### Final Section 9 status
+- Full teaching draft: complete.
+- Syllabus coverage matrix: passed internally.
+- Notes-only answerability audit against the saved representative Section 9 question families: passed internally.
+- 15 original practice questions and suggested solutions: present.
+- Four flowchart diagrams: present; assignment and decision notation checked.
+- Markdown and rendered HTML are synchronised at this checkpoint:
+  - Markdown blob: `ff52e74be24b601ce79fc7ac303af7a21032b5d2`
+  - HTML blob: `faabb5d112fb9e1641547458fea410a7be15e9e0`
+- Page static checks: one H1, unique heading IDs, no broken in-page navigation targets, balanced 15 details/summary blocks, 30 tables, 28 preformatted blocks, four Mermaid diagrams, responsive CSS and skip link.
+- No live browser visual/keyboard acceptance or Mermaid CDN runtime test; no preview or deployment.
+- Paper 1 remains unchanged. Paper 2 files are isolated under `cs/paper2/`.
+
+### Research basis for Section 10 drafting
+- Section 10 source map and examiner-report findings: RESEARCH.md Sections 23–24 and 26.
+- Official Cambridge 2027–2029 pseudocode guide re-opened and checked for:
+  - array declarations and indexing (guide Sections 3.1–3.2);
+  - record type declaration and dot notation (Sections 4.1–4.2);
+  - text-file OPENFILE / READFILE / EOF / WRITEFILE / CLOSEFILE syntax (Section 9.1).
+- Exact official syntax is to be used in Chapter 2 notes. Do not copy the guide's example passages; create original examples.
+- Keep the 2027–2029 scope boundary visible: no binary-search or insertion-sort AS requirement; no requirement to write ADT implementation pseudocode.
+
+### Next work
+Begin Section 10 student notes using the preserved Section 10 research and the official guide syntax. Draft the chapter fully, then run the same syllabus coverage and notes-only answerability audit before moving to Section 11. Keep the Markdown source and rendered page synchronised. Do not start the pseudocode workshop.
