@@ -79,9 +79,12 @@ DECLARE StudentName : STRING</code></pre>
 <p>A declaration tells the reader:</p>
 <ul><li>the identifier being used;</li><li>the data type of the variable.</li></ul>
 <h4 id="declaring-several-variables">Declaring several variables</h4>
-<p>Variables of the same data type may be declared together.</p>
-<pre><code class="language-text">DECLARE Row, Column, Index : INTEGER
-DECLARE FirstName, LastName : STRING</code></pre>
+<p>Use a separate declaration statement for each variable, following the Cambridge guide&#39;s declaration format.</p>
+<pre><code class="language-text">DECLARE Row : INTEGER
+DECLARE Column : INTEGER
+DECLARE Index : INTEGER
+DECLARE FirstName : STRING
+DECLARE LastName : STRING</code></pre>
 <p>If variables have different data types, declare them separately.</p>
 <h4 id="choosing-the-correct-type">Choosing the correct type</h4>
 <p>Use the Section 10 data-type rules:</p>
@@ -176,7 +179,10 @@ LENGTH(Name) + 2</code></pre>
 <p>The result of <code>/</code> should be treated as REAL, even if both operands are INTEGER.</p>
 <h4 id="common-uses-of-div-and-mod">Common uses of DIV and MOD</h4>
 <p>To check whether a number is even:</p>
-<pre><code class="language-text">IF Number MOD 2 = 0 THEN
+<pre><code class="language-text">DECLARE Number : INTEGER
+INPUT Number
+
+IF Number MOD 2 = 0 THEN
     OUTPUT &quot;Even&quot;
 ELSE
     OUTPUT &quot;Odd&quot;
@@ -309,6 +315,8 @@ ENDIF</code></pre>
 <p>Use IF when an action is only needed if a condition is TRUE.</p>
 <pre><code class="language-text">DECLARE StockLevel : INTEGER
 
+INPUT StockLevel
+
 IF StockLevel = 0 THEN
     OUTPUT &quot;Out of stock&quot;
 ENDIF</code></pre>
@@ -316,6 +324,8 @@ ENDIF</code></pre>
 <h3 id="72-if-with-else">7.2 IF with ELSE</h3>
 <p>Use IF/ELSE when one action is needed if the condition is TRUE and another if it is FALSE.</p>
 <pre><code class="language-text">DECLARE Mark : INTEGER
+
+INPUT Mark
 
 IF Mark &gt;= 50 THEN
     OUTPUT &quot;Pass&quot;
@@ -380,6 +390,9 @@ ENDCASE</code></pre>
 <p>Example:</p>
 <pre><code class="language-text">DECLARE Mark : INTEGER
 
+DECLARE Mark : INTEGER
+INPUT Mark
+
 CASE OF Mark
     0 TO 39 : OUTPUT &quot;Below pass&quot;
     40 TO 59 : OUTPUT &quot;Pass&quot;
@@ -424,7 +437,8 @@ NEXT Number</code></pre>
 <h4 id="nested-for-loops">Nested FOR loops</h4>
 <p>A FOR loop can be placed inside another FOR loop.</p>
 <p>Example: output a 3 by 4 grid of positions.</p>
-<pre><code class="language-text">DECLARE Row, Column : INTEGER
+<pre><code class="language-text">DECLARE Row : INTEGER
+DECLARE Column : INTEGER
 
 FOR Row ← 1 TO 3
     FOR Column ← 1 TO 4
@@ -465,6 +479,8 @@ ENDWHILE</code></pre>
 <p>The loop continues while the condition is TRUE. It stops when the condition becomes FALSE. The condition must evaluate to a BOOLEAN value.</p>
 <p>Example: count while the value is positive.</p>
 <pre><code class="language-text">DECLARE Number : INTEGER
+
+INPUT Number
 
 WHILE Number &gt; 0
     OUTPUT Number
@@ -657,7 +673,8 @@ OUTPUT Score</code></pre>
 ENDPROCEDURE</code></pre>
 <p>Because both parameters are BYREF, the procedure changes the original variables supplied in the call.</p>
 <p>Example:</p>
-<pre><code class="language-text">DECLARE A, B : INTEGER
+<pre><code class="language-text">DECLARE A : INTEGER
+DECLARE B : INTEGER
 A ← 4
 B ← 9
 
@@ -912,7 +929,8 @@ NEXT Number</code></pre>
 </details>
 <h3 id="question-15-loop-trace-5">Question 15 — Loop trace [5]</h3>
 <p>Trace the following pseudocode and state the final value of Total.</p>
-<pre><code class="language-text">DECLARE Total, Index : INTEGER
+<pre><code class="language-text">DECLARE Total : INTEGER
+DECLARE Index : INTEGER
 
 Total ← 0
 
@@ -1010,7 +1028,8 @@ ENDFUNCTION</code></pre>
 <details>
 <summary>Suggested answer and marking guidance</summary>
 <pre><code class="language-text">DECLARE Prices : ARRAY[1:5] OF REAL
-DECLARE Index, HighPriceCount : INTEGER
+DECLARE Index : INTEGER
+DECLARE HighPriceCount : INTEGER
 DECLARE Total : REAL
 
 Total ← 0
