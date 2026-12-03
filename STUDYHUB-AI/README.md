@@ -316,9 +316,10 @@ Passing one category does not imply another passed. A READY Vercel deployment pr
 ### Completed in this session
 
 - Wrote the updated handbook to `STUDYHUB-AI/README.md` on `ai-team/operating-handbook`.
-- Re-fetched the saved file and verified its contents (349 lines; current blob SHA `82229b963baff853e4efaa8bacec3f2c6cddaeed`).
-- Compared the handbook branch with `main`: it is exactly one commit ahead, zero behind, and the only changed path is this handbook.
-- Handbook commit: `79526cfea6a253aca266fb3a63d5b2b948f64e2f`.
+- Re-fetched the saved file after the initial write and verified the handbook content. A second checkpoint commit records the handover status.
+- Initial handbook content commit: `79526cfea6a253aca266fb3a63d5b2b948f64e2f`.
+- Handover checkpoint commit: `08490395c524dea8a57549def886544476136a88`.
+- The final branch comparison and saved-file verification are recorded after this update.
 
 ### Still pending
 
