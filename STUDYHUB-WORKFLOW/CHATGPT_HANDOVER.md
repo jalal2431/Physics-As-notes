@@ -1205,3 +1205,38 @@ During the deeper Processor Fundamentals audit, found a sequencing issue in the 
 - Combined status still reports Vercel build-rate-limit/upgrade failure; latest source is not verified in a preview. No merge, production deployment/promotion, billing change or quota bypass occurred.
 
 **Next:** Continue reviewing Processor Fundamentals for other ordering/definition ambiguities, then extend isolated tests to quiz history, missed-question retries, local backup import/export, objective progress and bookmark persistence. Browser visual/accessibility acceptance remains pending.
+
+
+## 39. Local progress, quiz-history and backup persistence tests — 4 December 2026
+
+Continued the isolated interaction/persistence audit using controlled in-memory browser/storage mocks. No user data, production data or real browser storage was touched.
+
+**Chapter progress and bookmarks**
+- Executed the actual Chapter 1 progress/bookmark helper functions in an isolated harness.
+- Marking an objective done and another in progress persisted to the correct chapter key.
+- Marking the same section read twice did not create a duplicate.
+- Marking the same interactive tool used twice did not create a duplicate.
+- Bookmark add/remove correctly changed the stored list and button aria-pressed/text state.
+- Progress display correctly reported 1/17 objectives complete, 1 section read and 1 tool used.
+
+**Dashboard quiz / retry history**
+- Executed the actual dashboard quiz answer and completion functions with a mocked question and DOM.
+- Wrong answer: score remained 0, the question ID was added to the missed list, correct/wrong answer styles were applied, answer buttons were disabled, feedback appeared and Next became enabled.
+- A second answer attempt on the same question was ignored.
+- Completion wrote quiz totals, attempt count, best score, last score and a history entry containing the missed question ID.
+- Retrying a previously missed question correctly removed it from the retry list; the attempt count increased to 2 and best score became 100%.
+
+**Backup export/import**
+- Executed the actual export/import functions against mocked localStorage.
+- Export produced the expected format identifier studyhub-cs-backup, version 1, and all 13 supported CS progress keys.
+- Declining the replacement confirmation preserved existing data.
+- Confirming restored the backup, scheduled the normal page refresh, and restored progress/bookmarks.
+- Invalid JSON produced an error message and did not mutate stored data.
+
+**Known test boundaries**
+- These were isolated functional tests of actual application functions with mocked DOM/storage, not a real browser session.
+- Cross-device Supabase synchronization, visual/responsive behavior, keyboard-only use and screen-reader acceptance remain unverified in a live browser.
+- Latest source remains 09941beaf05dde5f2b0131279923be101f0109ba; branch comparison is 98 ahead / 0 behind main. The only changed paths remain within cs/. Production main remains 8c084c09bd8a2d575c805c0f8bfde58489512356.
+- Vercel status remains build-rate-limit/upgrade failure; no current preview is verified. No merge, deployment, promotion, billing change or quota bypass occurred.
+
+**Next:** Continue targeted review of the chapter interactive labs and question banks for consistency, then consolidate a complete regression report. Do not claim live-browser or cloud-sync acceptance without executing those environments.
