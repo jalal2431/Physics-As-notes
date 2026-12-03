@@ -1991,3 +1991,27 @@ The saved lexer and test suite were re-fetched from the branch and executed toge
 - The 31 end-to-end vectors remain acceptance designs and have not been run.
 - No production files, Paper 1 files, database, authentication or deployment settings were changed.
 - Next: continue the official-guide-to-grammar audit and turn the parser conformance plan into automated tests as the parser is implemented. Do not claim parser coverage until the parser exists.
+
+
+## 39. Numeric token safety and lexer/parser token contract — 4 December 2026
+
+**Workshop branch head:** `96b0aa1795cdc4abec8e5e1815f581991c2bbc66`
+
+### Token contract
+Added a lexer-to-parser mapping table to the grammar, defining the token types and values for identifiers, all six literal families, operators, punctuation, keywords, NEWLINE and EOF. In particular, TRUE/FALSE are BOOLEAN_LITERAL tokens, not KEYWORD tokens. The grammar's `newline` production consumes the lexer's normalised NEWLINE token.
+
+### Numeric range protection
+The lexer previously converted numeric source text directly to JavaScript Number values without checking precision or range. It now:
+- accepts INTEGER literals only when they are safe integers (absolute value at most 9,007,199,254,740,991);
+- rejects REAL literal overflow to Infinity;
+- rejects REAL literal underflow to zero when the source contains a non-zero digit.
+
+The grammar and product specification document these as workshop implementation limits, not Cambridge syntax rules. The interpreter must later apply corresponding checks to INTEGER arithmetic/input conversion and finite REAL arithmetic.
+
+Added tests for TRUE/FALSE token classes, the maximum safe INTEGER, the first unsafe INTEGER, REAL overflow and REAL underflow. The complete saved lexer suite was re-fetched and executed: **42/42 passed**.
+
+### Static grammar verification
+A fresh EBNF scan reports **68 productions and zero unresolved lower-case references**, after accounting for documented semantic aliases and lexical character classes. This is a static consistency check, not parser execution.
+
+### Remaining status
+No parser, AST builder, semantic analyser, interpreter, execution worker, editor UI or debugger exists yet. The 31 end-to-end vectors remain unexecuted acceptance designs. No production/Paper 1/database/authentication/deployment changes were made.
