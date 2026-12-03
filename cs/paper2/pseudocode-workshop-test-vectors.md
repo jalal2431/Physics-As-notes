@@ -312,7 +312,7 @@ Expected result: Student.Name is Amina and Student.Score is 82; the runtime vali
 
 All valid vectors must pass; invalid vectors must fail with useful source-located diagnostics. Output and virtual-file contents must match exactly. Debugger, safety, responsive layout, keyboard operation and accessibility checks must pass before the workshop is considered ready.
 
-**Implementation gate:** these 31 vectors remain acceptance criteria for the future parser, interpreter and UI. The separate lexer prototype is implemented and its 28-case regression suite currently passes; this does not imply that parsing or execution is available.
+**Implementation gate:** these 31 vectors remain acceptance criteria for the future parser, interpreter and UI. The separate lexer prototype is implemented and its 29-case regression suite currently passes; this does not imply that parsing or execution is available.
 
 ### T031 — Typed scalar INPUT
 
