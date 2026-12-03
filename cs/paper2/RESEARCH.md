@@ -4,7 +4,7 @@
 **Exam target:** May/June 2027, Administrative Zone 4  
 **Syllabus authority:** 2027–2029 syllabus, latest update version 3 (October 2026; rechecked 4 December 2026)  
 **Project branch:** `cs/paper2-notes`  
-**Status:** Overall Paper 2 research gate closed; Sections 9–12 chapter drafts and global internal audit complete; pseudocode workshop design is documented and a separate branch now contains a tested lexer prototype (25/25 regression tests passing); parser/interpreter/UI remain unimplemented.
+**Status:** Overall Paper 2 research gate closed; Sections 9–12 chapter drafts and global internal audit complete; pseudocode workshop design is documented and a separate branch now contains a tested lexer prototype (28/28 regression tests passing); parser/interpreter/UI remain unimplemented.
 
 ## 1. Project boundary and phases
 
