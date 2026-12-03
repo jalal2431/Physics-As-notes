@@ -1313,3 +1313,83 @@ The evidence base is deliberately recorded with its limits:
 - No pseudocode workshop/interpreter work until all four chapters are complete and audited.
 
 **Resume phrase:** Resume StudyHub Paper 2 at Section 27: audit the saved Section 9 teaching draft for completeness and notes-only answerability, fix issues, then prepare its StudyHub page before moving to Section 10.
+
+
+## 28. Section 9 notes-only answerability audit and first StudyHub page QA — 4 December 2026
+
+### 28.1 Syllabus-to-notes coverage matrix
+
+The Section 9 draft was checked against every objective in the current syllabus and against the question forms documented in Sections 17–22.
+
+| Current syllabus objective / skill | Notes coverage | Original practice / evidence | Internal verdict |
+|---|---|---|---|
+| Explain abstraction | Section 1.1 | Q1 and Q11; recent abstraction scenario evidence in Section 22 | Covered |
+| Explain need, benefits and purpose of abstraction | Section 1.1 | Q1 and Q11; answer pattern links details to the task | Covered |
+| Produce an abstract model containing essential details | Section 1.1 and worked design | Q1; worked school event model | Covered |
+| Describe and use decomposition | Section 1.2 | Q2; June 2025/21 direct decomposition evidence in Section 20 | Covered |
+| Break a problem into sub-problems leading to modules | Section 1.2 | Q2; school event and sports-centre examples | Covered |
+| Define an algorithm as a sequence of defined steps | Section 2.1 | Q3 | Covered |
+| Choose suitable identifier names | Section 2.2 | Q4 | Covered |
+| Represent identifiers in an identifier table | Section 2.3 | Q4; June 2025/21 identifier-table evidence in Section 20 | Covered |
+| Write an algorithm containing input, process and output | Section 2.4 and complete worked design | Q3 and worked event-eligibility design | Covered |
+| Use sequence, selection and iteration | Section 3.1–3.3 | Q5, Q6, Q13 | Covered |
+| Document an algorithm using structured English | Section 4.1 | Q6; sentinel-controlled count example | Covered |
+| Document an algorithm using a flowchart | Section 4.2 | Q7 and multiple complete diagrams | Covered |
+| Document an algorithm using pseudocode | Section 4.3 | Q5 and Q8 | Covered |
+| Write pseudocode from structured English | Section 4.4 | Q8 and complete three-representation example | Covered |
+| Write pseudocode from a flowchart | Section 4.4 | Q14 | Covered |
+| Draw a flowchart from structured English | Section 4.4 | Complete three-representation example | Covered |
+| Draw a flowchart from pseudocode | Section 4.4 | Q13 | Covered |
+| Use stepwise refinement to make an algorithm sufficiently detailed to program | Section 5 | Q9; progressive three-level worked example | Covered |
+| Use logic statements to define parts of an algorithm | Section 6 | Q10, Q12 and Q15 | Covered |
+
+### 28.2 Question-form answerability audit
+
+The draft was then checked against the representative Section 9 question forms recorded in the research:
+
+- **Abstraction in a scenario:** the notes teach retaining and excluding fields with task-specific reasons; Q1 and Q11 practise it.
+- **Decomposition in a scenario:** the notes require naming actual sub-problems and explaining why separate parts help; Q2 practises this.
+- **Identifier table:** the notes explain names, types and purpose; Q4 requires a completed table.
+- **IPO:** the notes separate input, processing and output; Q3 and the full worked design apply it.
+- **Structured English:** the notes teach ordered, precise English steps; Q6 uses a sentinel-controlled algorithm and explicitly prohibits pseudocode.
+- **Flowchart completion/drawing:** the notes cover symbols, labelled branches, loop structure, initialisation, updates and outputs; Q7 and Q13 practise flowchart reasoning/drawing.
+- **Flowchart error correction:** the notes explain branch and boundary errors; Q15 practises a wrong comparison and reversed branch.
+- **Pseudocode writing:** the notes show sequence, selection and iteration; Q5 and Q8 practise writing it.
+- **Representation translation:** the notes give a complete equivalent structured-English, flowchart and pseudocode solution; Q8, Q13 and Q14 test both translation directions.
+- **Stepwise refinement:** the notes show progressive refinement to implementable detail; Q9 tests the definition and process.
+- **Boolean logic and boundaries:** the notes teach AND, OR, NOT, brackets and inclusive/exclusive comparisons; Q10, Q12 and Q15 practise these.
+- **Algorithm design as a whole:** the worked school-event scenario combines abstraction, decomposition, IPO, identifiers, logic, constructs, pseudocode and a sample trace.
+
+**Internal result:** every current Section 9 syllabus bullet has a teaching location, and every representative question family in the saved research has an explanation or practice task. The notes-only answerability audit passes this first internal review.
+
+**Limitations:** this is an internal review against the saved syllabus and sampled evidence, not an external teacher review or a live timed student trial. Continue proofreading for clarity, correctness and unnecessary repetition. Do not describe the chapter as externally validated.
+
+### 28.3 StudyHub page created and static QA
+
+- Created `cs/paper2/index.html` as a separate Paper 2 overview.
+- Created `cs/paper2/section-9.html` as the rendered Section 9 notes page.
+- Kept the Markdown source `cs/paper2/section-9-notes.md` as the authoritative editable content source.
+- The page uses the existing CS stylesheet plus chapter-specific responsive styles; Mermaid diagrams render through a pinned CDN library with readable source fallback if the library does not load.
+- Improved heading hierarchy to one page-level H1 followed by section H2/H3/H4 headings.
+- Added a skip link, labelled navigation, responsive table wrappers, semantic table headers, native expandable answer sections and non-interactive accessible checklist markers.
+
+Static checks on the generated page:
+- One page-level H1; heading IDs are unique.
+- All nine in-page navigation links resolve to an existing heading ID.
+- 15 details/summary answer sections are balanced.
+- 30 tables are balanced.
+- 28 preformatted code/diagram blocks are balanced, including four Mermaid diagrams.
+- Responsive CSS and a skip link are present.
+- The Paper 2 overview links to the Section 9 page.
+
+**Not yet verified:** a live browser render, keyboard interaction in a real browser, and Mermaid rendering with the CDN loaded. No Vercel preview or production deployment was initiated. The main Paper 1 dashboard has intentionally not been modified; the new Paper 2 pages remain in their own folder until all four chapters are complete and ready for integration.
+
+### 28.4 Current status and next step
+
+- Section 9 first teaching draft: complete.
+- Section 9 syllabus coverage audit: passed internally.
+- Section 9 notes-only answerability audit: passed internally against the sampled question families.
+- Section 9 standalone StudyHub page and Paper 2 overview: created; static structural checks passed.
+- Remaining Section 9 work: careful editorial proofreading and any corrections found; browser-level visual acceptance is still outstanding.
+- Do not start Section 10 notes until Section 9 is accepted after the remaining editorial pass.
+- Keep Paper 1 frozen; no production merge, deployment or promotion.
