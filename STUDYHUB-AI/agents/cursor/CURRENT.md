@@ -23,4 +23,4 @@
 - Do not commit or push unless the task packet explicitly authorizes it.
 
 ## Next action
-After the owner pulls the latest `ai-team/operating-handbook` branch, verify the local branch and working tree, then help configure project rules and inspect available local test commands. Do not begin application development yet.
+After the owner pulls the latest `ai-team/operating-handbook` branch, verify the local branch and working tree, then help configure project rules and inspect available local test commands. For each future coding task, expect the owner to start the local Cursor Agent manually and provide the scoped task packet. Do not begin application development yet.
