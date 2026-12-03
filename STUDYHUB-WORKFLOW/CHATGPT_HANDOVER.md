@@ -1,0 +1,49 @@
+# StudyHub — ChatGPT Handover
+
+**Last updated:** 4 December 2026  
+**Repository:** `jalal2431/StudyHub`  
+**Primary Paper 2 branch:** `cs/paper2-notes`  
+**Pseudocode workshop branch:** `cs/pseudocode-workshop`
+
+## User's standing requirements
+
+- Quality takes priority over speed. Produce complete, independently useful Cambridge 9618 notes.
+- Continue work independently; do not ask the user to inspect every intermediate step.
+- Verify source changes and run available tests before claiming success.
+- Compare notes against the exact 2027–2029 syllabus, official pseudocode guide, representative past papers, mark schemes and examiner reports.
+- Save durable checkpoints in GitHub so work can resume after a conversation ends.
+- Keep Paper 1, Paper 2 and the workshop isolated; do not merge, deploy or change production without explicit approval.
+
+## Paper 2 notes status
+
+- Target: Cambridge International AS & A Level Computer Science 9618, May/June 2027, Zone 4.
+- Paper 2 chapters map to syllabus Sections 9–12.
+- Four chapter Markdown drafts and matching HTML pages exist under `cs/paper2/`.
+- The overall Paper 2 research gate and internal four-chapter syllabus/syntax/consistency audit are recorded in `cs/paper2/RESEARCH.md`.
+- Official 2027–2029 syllabus update version 3 (October 2026) and official pseudocode guide are the controlling sources.
+- Internal audits passed; external teacher review, timed student trial and live browser/accessibility acceptance remain outstanding.
+- Paper 1 remains frozen and not production-released; do not promote it without owner approval.
+
+## Pseudocode workshop status
+
+- Work is isolated on `cs/pseudocode-workshop`; latest branch head at this checkpoint: `357606f36ad7ef8a6143521b3d0175b6b800066a`.
+- Product specification, formal grammar and 31 end-to-end acceptance vectors are saved under `cs/paper2/pseudocode-workshop-*.md`.
+- A standalone lexer prototype exists at `cs/paper2/pseudocode-lexer.js`.
+- Its regression suite is `cs/paper2/pseudocode-lexer-tests.js`; the actual saved source was executed in an isolated JavaScript runtime and all **28/28** tests passed.
+- Lexer supports Cambridge-style keywords/operators, identifiers, numeric/CHAR/STRING/DATE literals, comments, source positions, and suppresses statement-separator tokens inside parentheses and square brackets while preserving line/column tracking.
+- The lexer audit added FILE token recognition because FILE is named in the syllabus, and rejects year 0000 as an invalid calendar date.
+- The grammar explicitly avoids inventing a `DECLARE identifier : FILE` form: the official pseudocode guide describes text-file identifiers as a filename string literal or a STRING variable.
+- **Not implemented:** parser, AST builder, semantic analyser, interpreter, execution worker, editor UI, debugger or deployment. The 31 end-to-end vectors have not yet been executed. No CI run is claimed.
+
+## Next actions
+
+1. Continue the grammar and runtime-semantics audit against the official 2027–2029 pseudocode guide and the four completed chapter notes.
+2. Resolve/document the remaining decisions: logical operator precedence, negative DIV/MOD convention, DATE/CHAR input validation, deterministic OUTPUT/WRITEFILE formatting and debugger step granularity.
+3. Add lexer regression cases for any remaining lexical forms found during the audit.
+4. Only after the grammar gate is closed, implement a source-located recursive-descent parser and AST. Do not execute student code with `eval`, `Function` or JavaScript.
+5. Run parser tests against every grammar production and invalid example before implementing the bounded interpreter.
+6. Keep execution local and sandboxed, with virtual in-memory text files and explicit limits. Do not add cloud execution, paid APIs, source-code sync, database changes or production deployment.
+
+## Resume phrase
+
+**Resume StudyHub from this handover. Continue the Cambridge 9618 Paper 2 quality-first workflow, verify the repository state, and finish the pseudocode workshop grammar/semantics audit before implementing the parser.**
