@@ -355,12 +355,154 @@ Recent older papers include questions on stack/queue/linked-list pseudocode and 
 - November 2024 Paper 2 public paper index: https://www.papersdaddy.com/cambridge/a-level/computer-science-for-first-examination-in-2021-9618/2024-oct-nov
 - June 2024 Paper 2 public paper index: https://www.papersdaddy.com/cambridge/a-level/computer-science-for-first-examination-in-2021-9618/2024-may-june
 
-## 13. Current progress checkpoint
+
+
+## 14. Second-pass official syllabus and pseudocode guide audit — 4 December 2026
+
+The official Cambridge documents have been opened and checked directly, not just linked as future references.
+
+### Official assessment structure — verified wording
+Paper 2 is a compulsory AS written paper assessing Sections 9–12. The syllabus says candidates answer a number of short and longer questions, testing programming knowledge and skills. Candidates are **not required to write programming code**; instead, they use pseudocode. The examination provides an Insert containing the pseudocode built-in functions and operators. This is a crucial distinction for the notes and later tool: the tool is a Cambridge pseudocode learning/execution environment, not a Python/Java IDE, and students must learn to use the exam Insert.
+
+Paper 2 component weighting is:
+- AO1: 0%
+- AO2: 40%
+- AO3: 60%
+
+Do not confuse this component-specific weighting with the weighting of assessment objectives across the whole AS qualification (AO1 30%, AO2 40%, AO3 30%). Both tables appear in the syllabus.
+
+### Full Paper 2 syllabus checklist — confirmed from the official subject-content pages
+
+**Section 9 — Algorithm Design and Problem-solving**
+- 9.1 Abstraction: need, benefits, purpose and producing an abstract model by retaining essential details only.
+- 9.1 Decomposition: breaking a problem into sub-problems leading to program modules (procedures/functions).
+- 9.2 Algorithm definition: a solution expressed as a sequence of defined steps.
+- Suitable identifiers and identifier tables.
+- Input, process and output.
+- Sequence, selection and iteration.
+- Documenting an algorithm with structured English, flowcharts or pseudocode.
+- Translate structured English ↔ pseudocode and flowchart ↔ pseudocode.
+- Stepwise refinement until a task is sufficiently detailed to be programmed.
+- Logic statements to define parts of an algorithm.
+
+**Section 10 — Data Types and Structures**
+- 10.1 Select/use INTEGER, REAL, CHAR, STRING, BOOLEAN, DATE; pseudocode types also include ARRAY and FILE.
+- 10.1 Explain why records group different data types under one identifier; define, read and save record data in pseudocode.
+- 10.2 Array terminology: index, upper bound, lower bound.
+- 10.2 Choose 1D vs 2D array for a task; write and process both.
+- 10.2 Bubble sort and linear search.
+- 10.3 Why files are needed; pseudocode for text files containing one or more lines.
+- 10.4 Understand ADTs as data plus operations; recognise stack, queue and linked list; explain their features and justify use; use them to store data and add/edit/delete items; describe array implementations.
+- 10.4 Explicit note: candidates are not required to write pseudocode for stack, queue and linked-list structures. This does not mean the ADT concepts or operations are excluded.
+
+**Section 11 — Programming**
+- 11.1 Convert a given program flowchart or structured-English design into pseudocode.
+- 11.1 Declare/initialise constants and variables; assignment; arithmetic/logical expressions; keyboard input and console output.
+- 11.1 Use built-in functions/library routines. Functions not in the pseudocode guide will be supplied; string manipulation functions will always be supplied.
+- 11.2 IF with ELSE and nested IF; CASE.
+- 11.2 Count-controlled, post-condition and pre-condition loops; justify why one loop is more suitable than another.
+- 11.3 Define/use procedures and functions; explain when to use each; use parameters passed by value or reference; use correct terminology (header, interface, parameter, argument, return value); write efficient pseudocode.
+
+**Section 12 — Software Development**
+- 12.1 Purpose of a program development lifecycle; why different lifecycles suit different programs; waterfall, iterative, RAD; principles, benefits and drawbacks; analysis, design, coding, testing, maintenance stages.
+- 12.2 Structure charts: purpose, decomposition into subtasks, parameters passed between modules, construct a chart, derive pseudocode from it.
+- 12.2 State-transition diagrams: purpose in documenting an algorithm.
+- 12.3 Expose/avoid faults; locate, identify and correct syntax, logic and run-time errors.
+- 12.3 Testing methods: dry run, walkthrough, white-box, black-box, integration, alpha, beta, acceptance, stub.
+- 12.3 Need/contents of test strategy and test plan; choose normal, abnormal and extreme/boundary data.
+- 12.3 Continuing maintenance and differences between perfective, adaptive and corrective maintenance.
+- 12.3 Analyse an existing program and amend it to enhance functionality.
+
+### Official pseudocode guide — full structure audited
+The official guide is version 1, September 2024, explicitly for 2027–2029 examinations. Its contents cover:
+1. Exam pseudocode presentation (font, indentation, case, line numbering, comments).
+2. Variables, constants and data types (data types, literals, identifiers, declarations, constants, assignment).
+3. Arrays (declarations and use).
+4. User-defined data types (enumerated, pointer, records, sets, classes/objects and ADT definitions).
+5. Common operations (input/output, arithmetic, relational, logic, string and numeric functions).
+6. Selection (IF, CASE).
+7. Iteration (FOR, REPEAT, WHILE).
+8. Procedures/functions and BYVAL/BYREF.
+9. File handling (text files and random files).
+10. Object-oriented programming (methods/properties, constructors/inheritance).
+
+The guide is whole-qualification guidance, not a standalone AS scope list. Use the syllabus to decide which guide sections apply to Paper 2:
+- Direct AS relevance: Sections 1–3; record syntax from Section 4; relevant operations from Section 5; Sections 6–8; text-file subsection 9.1.
+- Whole-guide/A2 content requiring exclusion from Paper 2 core unless specifically requested by a syllabus bullet: enumerated and pointer types, set/class/object and advanced ADT definitions in Section 4; random-file subsection 9.2; OOP Section 10.
+- Important nuance: Section 4's record syntax is required for AS even though the same section also contains A2-only data types. Filter at sub-section level rather than excluding all of Section 4.
+
+### Pseudocode guide details newly checked
+- Exam presentation: monospaced font, consistent indentation (usually three spaces), uppercase keywords, mixed-case identifiers, and comments prefixed by //.
+- Identifier syntax: starts with a letter; uses letters, digits and underscore; avoid reserved keywords; use meaningful names.
+- Literal conventions: CHAR uses single quotes; STRING uses double quotes; BOOLEAN is TRUE/FALSE; REAL literals have a digit either side of the decimal point; DATE format should be explicitly understood.
+- Array syntax uses square brackets and explicitly stated lower/upper bounds; arrays are fixed-length and homogeneous.
+- Input/output: INPUT identifier; OUTPUT values, including comma-separated output items.
+- Arithmetic: +, -, *, /, DIV and MOD; division produces REAL. Relational operators: >, <, >=, <=, =, <>. Logical operators: AND, OR, NOT. Use parentheses for clarity in complex expressions.
+- The guide provides some string/numeric functions, but the examination Insert controls which supplied built-ins/operators are available in a particular paper. Candidates are expected to use the provided definitions/signatures, not invent calls.
+- CASE may use OTHERWISE as the final branch and ranges; clauses are tested in sequence, and only the first matching branch runs.
+- FOR is inclusive from start to end; if start > end it does not run; STEP may be positive or negative; NEXT repeats the control identifier as good practice.
+- REPEAT is post-condition and runs at least once; it terminates when the condition becomes TRUE.
+- WHILE is pre-condition and may run zero times; it terminates when the condition becomes FALSE.
+- Functions return a single value; RETURN immediately exits the function; function calls are expressions and must not be prefixed by CALL. Procedures are called with CALL. Parameters are BYVAL by default; BYREF is available for procedures; parameters should not be passed by reference to functions.
+- Text files: READ/WRITE/APPEND; WRITE replaces existing content; READFILE reads the next line into STRING; EOF indicates no more lines (also true for an empty read-opened file); WRITEFILE writes data; CLOSEFILE closes the file.
+
+### Important correction/precision note: exam Insert
+The Cambridge syllabus says candidates receive an Insert with built-in functions and operators. The pseudocode guide states that string manipulation functions will always be provided in examinations. Therefore our notes should teach the *problem-solving use* of string functions and how to read a supplied signature, but should not turn memorising every function name into a learning objective. In the future tool, built-in functions should be defined in a replaceable Cambridge Insert library and the UI should distinguish guide syntax from Insert-provided functions.
+
+## 15. Broader recent-paper sample — 2026 variants 22/23 and 2025 variants 22/23
+
+### May/June 2026, Paper 22
+Reviewed the published question-by-question analysis and mark-scheme commentary for 9618/22:
+- 75 marks, six compulsory questions, 2 hours, no calculator, exam Insert supplied.
+- A 27-mark integrated house-alarm question combined pseudocode password validation, state-transition diagrams, test data, lifecycle stages and testing methods.
+- Other question areas included abstraction and identifier/process analysis, searching a large text file described in steps, stack/ADT use, bubble sort and a Swap procedure, and a 2D-array grid-cipher algorithm.
+- Examiner/mark-scheme detail: validation flags need appropriate BOOLEAN types and initial values; scan string characters with a supplied MID function; use precise logical conditions; test data should isolate one rule at a time; lifecycle stages need exact names; state-transition events must be new/valid; a bare word such as “decomposition” or “module” may not earn a design-output mark without a concrete design artefact.
+
+### May/June 2026, Paper 23
+Reviewed the question paper text and selected question sections:
+- Initial questions tested REPEAT-loop identification/iteration count, data types, assignment and Boolean logic in a robot-vacuum scenario.
+- Other sections included string/file search using a procedure, an ADT/linked-list scenario, algorithm tracing and factor identification, 2D arrays, record structures and a report-producing procedure.
+- This demonstrates a mixture of short conceptual/theory parts, trace-table work, structured algorithm completion and longer pseudocode design. The paper also illustrates that a scenario may combine records, arrays, loops, functions/procedures and output formatting.
+- The 2026 paper's linked-list implementation is prior-syllabus evidence. For the 2027–2029 notes, teach the ADT concepts/operations and array-implementation understanding explicitly required, but do not make writing linked-list implementation pseudocode a required AS learning outcome.
+
+### October/November 2025, Paper 22
+Reviewed the paper's published topic/mark breakdown and question outline:
+- Data Types and Structures: 46 marks; Programming: 18; Algorithm Design and Problem-solving: 6; Software Development: 5.
+- Questions included classifying examples as selection/iteration/subroutines, arrays, records/data structures, and a range of programming and algorithm tasks.
+- This is a single variant distribution, not a stable chapter weighting. Do not predict future mark shares from one paper.
+
+### October/November 2025, Paper 23
+Reviewed the full question-paper text and selected sections:
+- Library-routine benefits; reasons for using subroutines; interpreting function header terms; evaluating expressions involving LENGTH, MONTH, NUM_TO_STR, MID and STR_TO_NUM.
+- Text-file writing from an array; stack implementation using an array and pointer; extracting values from a delimited string into an array; array processing and trace reasoning; record-based library loan data.
+- The paper is valuable for seeing the variety of pseudocode completion and explanation formats, but ADT implementation questions are legacy content relative to the current explicit AS wording and must be treated carefully.
+- The exam Insert supplies exact built-in function names and signatures; teach students to use that Insert rather than memorise function lists from notes.
+
+### Cross-paper design implications
+- A single large scenario can combine algorithm writing, state-transition diagrams, test data and lifecycle/testing theory.
+- Notes must support both short direct questions (identify, state, describe, explain) and multi-mark algorithm construction/completion.
+- Teach precise test-data design: each test should target a specific rule, and expected behaviour/reason must be stated.
+- Include trace tables and variable-state reasoning as a skill, not as a decorative widget.
+- Teach arrays/records/files together through realistic data-processing scenarios; make the data model explicit before code.
+- Explain the distinction between the purpose of a procedure and a function, their interfaces/parameters, and how return values are used.
+- Use the current Insert and exact question wording to decide function syntax.
+- Include diagrams only when they teach a real syllabus skill: flowcharts, structure charts, state-transition diagrams, array layouts, record layouts, and test lifecycle diagrams have clear justification.
+- Do not treat 2025/2026 chapter mark distributions as predictions; variants differ substantially.
+
+### New source links
+- May/June 2026 Paper 22 analysis: https://www.aibuddy.sg/blog/a-level-past-papers/cambridge-a-level-computer-science-9618-paper-22-may-june-2026/
+- May/June 2026 Paper 23 question paper: https://dynamicpapers.com/paper/2026/11/9618%20Computer%20Science%20June%202026%20Question%20Paper%20%2023/
+- October/November 2025 Paper 22 overview: https://prepwithtee.com/yearly/a-level/computer-science-9618/2025/9618-22-oct-nov
+- October/November 2025 Paper 23 question paper: https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w25_qp_23.pdf
+- Cambridge official 2027–2029 syllabus: https://www.cambridgeinternational.org/Images/721397-2027-2029-syllabus.pdf
+- Cambridge official 2027–2029 pseudocode guide: https://www.cambridgeinternational.org/Images/721401-2027-2029-pseudocode-guide.pdf
+
+## 16. Current progress checkpoint
 
 - Paper 1 remains frozen at final release-readiness checkpoint Section 52; no deployment or merge has occurred.
 - New Paper 2 branch created: `cs/paper2-notes`, based on `cs/notes-quality-upgrade`.
 - Official 2027–2029 Paper 2 section map established; confirmed Paper 2 component weighting is 60% AO3, 40% AO2 and 0% AO1.
-- Reviewed Paper 2 variant-21 papers from June 2026, November 2025 and June 2025; reviewed June 2025 variants 21/22/23 and June/November 2024 Paper 2 examiner-report commentary (variants 21/22). Official pseudocode guide audited for declarations, arrays, records, operators, selection, loops, modules and text files.
+- Reviewed June 2026 variants 21/22/23; November 2025 variants 21/22/23; June 2025 variant 21 and June/November 2024 examiner-report commentary (variants 21/22/23 where available). The 2027–2029 syllabus has been rechecked line-by-line for sections 9–12, and the official pseudocode guide's full structure and Paper 2-relevant syntax have been audited.
 - Pseudocode Pro, PapersDock, CS with ZAK, Sir Aamir Iqbal, Wai Lin Htet, Save My Exams, ZNotes and Cambridge-endorsed textbook resources reviewed at public-page level; source/material reuse not authorised.
 - No Paper 2 source code or chapter notes have been implemented yet.
-- Next task: continue the research matrix and compare syllabus/pseudocode guide requirements with recent papers and endorsed/teacher resources. Do not start drafting chapter notes until the research coverage is sufficiently broad and the chapter boundaries are signed off.
+- Next task: continue the full research matrix and theory-question coverage audit, then do chapter-specific research in order. Do not draft chapter notes until the overall research baseline is sufficiently broad and the chapter-specific evidence is ready.
