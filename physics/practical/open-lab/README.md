@@ -70,7 +70,11 @@ The catalogue currently contains 29 virtual apparatus items. It includes the app
 
 - `apparatus.js`: apparatus catalogue and investigation definitions.
 - `models.js`: pure deterministic physics functions and model self-checks.
-- `open-lab.js`: UI rendering, apparatus selection, state, measurement collection and export.
+- `connections.js`: typed ports, compatibility and required-relationship inspection.
+- `topology.js`: constrained mechanical support and electrical network validation.
+- `geometry.js`: apparatus-specific visual port anchors.
+- `placement.js`: normalized positions, snapping and overlap-aware placement.
+- `open-lab.js`: UI rendering, state, measurement collection, session recovery and export.
 - `open-lab.css`: scoped responsive styles.
 
 Model code is separate from presentation. The UI does not invent readings independently: displayed meter values and recorded values are derived from the same model functions.
