@@ -4,7 +4,7 @@
 **Exam target:** May/June 2027, Administrative Zone 4  
 **Syllabus authority:** 2027–2029 syllabus, latest update version 2 (December 2025; rechecked 4 December 2026)  
 **Project branch:** `cs/paper2-notes`  
-**Status:** Research phase in progress. No Paper 2 note chapters or pseudocode interpreter have been implemented yet.
+**Status:** Overall Paper 2 research gate closed; Sections 9–12 chapter drafts complete and internally audited; global cross-chapter audit pending; pseudocode workshop deferred.
 
 ## 1. Project boundary and phases
 
@@ -1656,6 +1656,7 @@ The draft was checked against the saved Section 12 assessment map and mark-schem
 - Structure-chart explanations cover module hierarchy, parameter flow, curved-arrow repetition, headers and deriving pseudocode. Original practice includes a complete modular pseudocode solution with BYREF input parameters, a returning function and a display procedure.
 - State-transition diagrams distinguish states from events, label transitions and include construction practice.
 - Syntax, logic and run-time errors are distinguished with corrections.
+- Fault-prevention and fault-exposure practices are explicitly taught and practised.
 - Dry run, walkthrough, white-box, black-box, integration, alpha, beta, acceptance and stub are explained and practised.
 - Test strategy versus test plan, expected/actual results, pass/fail, normal/abnormal/extreme-boundary data and single-rule isolation are covered.
 - Corrective, adaptive and perfective maintenance are distinguished with scenario-based examples.
@@ -1685,9 +1686,27 @@ The draft was checked against the saved Section 12 assessment map and mark-schem
 
 **Not yet verified:** live browser visual/keyboard acceptance and actual deployment rendering. No Vercel preview or production deployment was initiated. Main CS/Paper 1 dashboard remains untouched.
 
-### 33.5 Next step
+### 33.5 Editorial corrections and current source state
 
-Perform a final editorial proofread of Section 12 and then a cross-chapter audit of Sections 9–12. Check for scope gaps, contradictions, duplicated explanations, pseudocode syntax consistency and whether the four chapters together prepare students for the complete Paper 2 question mix. Only after that audit should the pseudocode workshop be designed.
+The Section 12 editorial pass added and clarified the following:
+- explicit ways to prevent and expose faults, with original practice;
+- worked corrections for syntax, logic and run-time errors;
+- a clearer purpose for both the test strategy and test plan;
+- a concrete explanation of parameter data flow and returned values on structure charts;
+- an original RAD feedback-cycle diagram;
+- a full modular pseudocode question derived from a structure chart.
+
+Latest source blobs:
+- Section 12 Markdown: `c9742e063483ba23554255855b80ebe9f88f0e99`.
+- Section 12 HTML: `9274432fec06ec65e86658fa452bdfefd2018626`.
+- Section 11 Markdown after editorial corrections: `ebd90fc07948dfb48c8b856936afd0f1a0f01d52`.
+- Section 11 HTML after synchronisation: `6f87a35d65effd7645d47a3899a3f6612dd5472c`.
+
+Section 11 editorial corrections include one-variable-per-declaration syntax consistent with the official guide, and explicit input initialisation in standalone WHILE/selection examples. Its Markdown and rendered HTML are synchronised.
+
+### 33.6 Next step
+
+Run a global cross-chapter audit of Sections 9–12. Check scope boundaries, contradictions, duplicated or missing explanations, consistent Cambridge pseudocode syntax, and whether the four chapters together prepare students for the full Paper 2 question mix. Only after this audit should the pseudocode workshop be designed.
 
 
 ## 34. Global four-chapter Paper 2 notes audit — 4 December 2026
