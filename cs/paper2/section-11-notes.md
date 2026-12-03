@@ -3,7 +3,7 @@
 
 **Exam target:** May/June 2027  
 **Syllabus:** 2027–2029 (latest published update: Version 2, December 2025)  
-**Status:** First teaching draft — awaiting coverage and notes-only answerability audit  
+**Status:** Editorial pass complete; internal syllabus coverage and notes-only answerability checks passed; external review pending  
 **Research source:** `cs/paper2/RESEARCH.md`, Sections 1–18, 25–26 and 31  
 **Pseudocode authority:** Cambridge 9618 Pseudocode Guide for Teachers for examinations in 2027–2029.
 
@@ -84,11 +84,14 @@ A declaration tells the reader:
 
 ### Declaring several variables
 
-Variables of the same data type may be declared together.
+Use a separate declaration statement for each variable, following the Cambridge guide's declaration format.
 
 ```text
-DECLARE Row, Column, Index : INTEGER
-DECLARE FirstName, LastName : STRING
+DECLARE Row : INTEGER
+DECLARE Column : INTEGER
+DECLARE Index : INTEGER
+DECLARE FirstName : STRING
+DECLARE LastName : STRING
 ```
 
 If variables have different data types, declare them separately.
@@ -313,6 +316,9 @@ The result of `/` should be treated as REAL, even if both operands are INTEGER.
 To check whether a number is even:
 
 ```text
+DECLARE Number : INTEGER
+INPUT Number
+
 IF Number MOD 2 = 0 THEN
     OUTPUT "Even"
 ELSE
@@ -614,6 +620,8 @@ Use IF when an action is only needed if a condition is TRUE.
 ```text
 DECLARE StockLevel : INTEGER
 
+INPUT StockLevel
+
 IF StockLevel = 0 THEN
     OUTPUT "Out of stock"
 ENDIF
@@ -627,6 +635,8 @@ Use IF/ELSE when one action is needed if the condition is TRUE and another if it
 
 ```text
 DECLARE Mark : INTEGER
+
+INPUT Mark
 
 IF Mark >= 50 THEN
     OUTPUT "Pass"
@@ -656,6 +666,8 @@ Example: classify a mark.
 
 ```text
 DECLARE Mark : INTEGER
+
+INPUT Mark
 
 IF Mark >= 50 THEN
     IF Mark >= 80 THEN
@@ -732,6 +744,9 @@ Example:
 
 ```text
 DECLARE Mark : INTEGER
+
+DECLARE Mark : INTEGER
+INPUT Mark
 
 CASE OF Mark
     0 TO 39 : OUTPUT "Below pass"
@@ -826,7 +841,8 @@ A FOR loop can be placed inside another FOR loop.
 Example: output a 3 by 4 grid of positions.
 
 ```text
-DECLARE Row, Column : INTEGER
+DECLARE Row : INTEGER
+DECLARE Column : INTEGER
 
 FOR Row ← 1 TO 3
     FOR Column ← 1 TO 4
@@ -900,6 +916,8 @@ Example: count while the value is positive.
 
 ```text
 DECLARE Number : INTEGER
+
+INPUT Number
 
 WHILE Number > 0
     OUTPUT Number
@@ -1313,7 +1331,8 @@ Because both parameters are BYREF, the procedure changes the original variables 
 Example:
 
 ```text
-DECLARE A, B : INTEGER
+DECLARE A : INTEGER
+DECLARE B : INTEGER
 A ← 4
 B ← 9
 
@@ -1827,7 +1846,8 @@ For each situation, choose FOR, REPEAT or WHILE and justify your choice.
 Trace the following pseudocode and state the final value of Total.
 
 ```text
-DECLARE Total, Index : INTEGER
+DECLARE Total : INTEGER
+DECLARE Index : INTEGER
 
 Total ← 0
 
@@ -2017,7 +2037,8 @@ Write pseudocode with suitable declarations and initialisation.
 
 ```text
 DECLARE Prices : ARRAY[1:5] OF REAL
-DECLARE Index, HighPriceCount : INTEGER
+DECLARE Index : INTEGER
+DECLARE HighPriceCount : INTEGER
 DECLARE Total : REAL
 
 Total ← 0
