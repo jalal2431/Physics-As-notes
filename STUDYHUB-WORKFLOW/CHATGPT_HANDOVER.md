@@ -2108,3 +2108,32 @@ Resume StudyHub Paper 2 at Section 65: the global Sections 9–12 research gate 
 4. Do not begin the pseudocode workshop until all four chapters are complete and audited.
 
 **Resume phrase:** Resume StudyHub Paper 2 from Section 67: final-proofread Section 9 and keep its Markdown/HTML pages synchronised; then begin Section 10 only after Section 9 is accepted.
+
+
+## 68. Section 9 final editorial pass complete; begin Section 10 notes — 4 December 2026
+
+**Latest Section 9 Markdown blob:** `ff52e74be24b601ce79fc7ac303af7a21032b5d2`  
+**Latest Section 9 HTML blob:** `faabb5d112fb9e1641547458fea410a7be15e9e0`  
+**Research update commit:** `f6695d3eb84ec5b43fd6c0960b778100d7e7e594`
+
+### Section 9 final status
+- Editorially reviewed all pseudocode text blocks and four flowchart diagrams.
+- Fixed final flowchart assignment labels to use `←`.
+- Kept Markdown and rendered HTML synchronised.
+- Removed duplicate title; page now has one H1, unique headings, working in-page navigation, accessible static checklist markers, skip link, text-source fallback and responsive tables.
+- Internal syllabus coverage and notes-only answerability audits passed for the sampled Section 9 question families.
+- 15 original questions and solutions; four diagrams.
+- Static page checks passed: balanced HTML structures, tables and code blocks; 15 expandable answer sections; four Mermaid blocks; no broken navigation targets.
+- No live browser/keyboard acceptance or Mermaid CDN runtime test. No Vercel preview or production deployment.
+- Paper 1 remains untouched.
+
+### Next work — Section 10
+- Begin Section 10 notes from the preserved RESEARCH.md Sections 23–24, 26 and 29, and the official Cambridge pseudocode guide.
+- The official guide has been re-opened for exact array, record and text-file syntax.
+- Cover all current syllabus objectives: data types, records, 1D/2D arrays, bubble sort, linear search, text files, and ADTs with array implementations.
+- Preserve current 2027–2029 boundaries: binary search/insertion sort are not AS requirements; candidates are not required to write pseudocode for stack, queue or linked-list structures.
+- Use original worked examples and exam-style practice. Do not reproduce copyrighted questions or mark-scheme text.
+- Complete the notes-only answerability audit before moving to Section 11.
+- Do not start the pseudocode workshop until all four chapters are complete and audited.
+
+**Resume phrase:** Resume StudyHub Paper 2 from Section 68: start Section 10 notes using saved research and the official pseudocode guide; complete and audit the chapter before Section 11.
