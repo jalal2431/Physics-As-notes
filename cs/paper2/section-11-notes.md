@@ -633,6 +633,17 @@ ENDIF
 
 Only one branch is executed.
 
+The flowchart view makes the two possible branches clear:
+
+```mermaid
+flowchart TD
+    A([Start]) --> B{Condition?}
+    B -- Yes --> C[Execute TRUE branch]
+    B -- No --> D[Execute FALSE branch]
+    C --> E([Continue])
+    D --> E
+```
+
 ## 7.3 Nested IF statements
 
 A **nested IF** is an IF statement inside another IF statement.
@@ -840,6 +851,14 @@ UNTIL Password = "ORBIT"
 
 The body executes at least once because the condition is tested after the input.
 
+```mermaid
+flowchart TD
+    A([Start]) --> B[Execute loop body]
+    B --> C{Condition TRUE?}
+    C -- No --> B
+    C -- Yes --> D([Continue after loop])
+```
+
 ### When is REPEAT suitable?
 
 Use REPEAT when the statements must happen at least once before the condition can be checked.
@@ -873,6 +892,14 @@ ENDWHILE
 ```
 
 The body may execute zero times if the condition is FALSE on the first test.
+
+```mermaid
+flowchart TD
+    A([Start]) --> B{Condition TRUE?}
+    B -- Yes --> C[Execute loop body]
+    C --> B
+    B -- No --> D([Continue after loop])
+```
 
 ### When is WHILE suitable?
 
