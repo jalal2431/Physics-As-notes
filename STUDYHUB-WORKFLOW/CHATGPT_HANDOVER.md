@@ -1175,3 +1175,33 @@ Continued the applied-question audit across Chapters 1, 3 and 4. Added three ori
 - No merge, production deployment/promotion, billing change, quota bypass or metered desktop/browser use occurred. Browser visual/responsive/keyboard/screen-reader acceptance remains pending.
 
 **Next:** Inspect and test the actual interaction/persistence paths (progress map, bookmarks, chapter tools, quiz history, backup export/import) with isolated harnesses. Continue auditing for any ambiguous technical wording or question-answer mismatches. Preserve the CS-only branch boundary.
+
+
+## 38. Fetch-cycle sequence accuracy correction — 4 December 2026
+
+During the deeper Processor Fundamentals audit, found a sequencing issue in the Fetch–Execute (F–E) cycle teaching material. The earlier visual and interactive stepper placed the memory read into MDR before incrementing the PC. The teaching sequence has now been corrected consistently to:
+
+1. MAR ← [PC]
+2. PC ← [PC] + 1
+3. MDR ← [[MAR]]
+4. CIR ← [MDR]
+
+**Files updated**
+- Chapter 4 SVG diagram: PC increment now appears before the memory read/MDR transfer.
+- Register-transfer notation table: rows now use the same sequence.
+- Interactive stepper: step 2 increments PC to 121 while MAR retains 120; step 3 reads the instruction at address 120 into MDR; step 4 copies MDR into CIR. Decode and execute remain unchanged.
+
+**Verification**
+- JavaScript parser compilation passed for the updated processor script.
+- Extracted the actual stepper data and verified all four fetch actions and the register values at each step:
+  - After step 1: PC=120, MAR=120.
+  - After step 2: PC=121, MAR=120.
+  - After step 3: PC=121, MAR=120, MDR=LDM #25.
+  - After step 4: PC=121, MAR=120, MDR=LDM #25, CIR=LDM #25.
+- SVG label order and RTN table order both match the stepper.
+- This correction aligns the teaching sequence with the 9618 syllabus requirement to describe the F–E cycle and use register-transfer notation (official 2027–2029 syllabus, section 4.1, page 19: https://www.cambridgeinternational.org/Images/721397-2027-2029-syllabus.pdf).
+- Latest source commit: 09941beaf05dde5f2b0131279923be101f0109ba.
+- Branch comparison: 98 commits ahead / 0 behind main; changed paths remain confined to cs/. Production main remains 8c084c09bd8a2d575c805c0f8bfde58489512356.
+- Combined status still reports Vercel build-rate-limit/upgrade failure; latest source is not verified in a preview. No merge, production deployment/promotion, billing change or quota bypass occurred.
+
+**Next:** Continue reviewing Processor Fundamentals for other ordering/definition ambiguities, then extend isolated tests to quiz history, missed-question retries, local backup import/export, objective progress and bookmark persistence. Browser visual/accessibility acceptance remains pending.
