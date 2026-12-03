@@ -465,9 +465,7 @@ Examples:
 
 For a one-dimensional array:
 
-[
-\text{Number of elements} = \text{Upper bound} - \text{Lower bound} + 1
-]
+`Number of elements = upper bound - lower bound + 1`
 
 Examples:
 
@@ -865,9 +863,7 @@ A basic bubble sort uses nested loops and may perform many comparisons.
 
 For N elements, the maximum number of adjacent comparisons in the basic version is:
 
-[
-(N-1)+(N-2)+cdots+1 = \frac{N(N-1)}{2}
-]
+`Maximum comparisons = N(N - 1) / 2`
 
 This grows rapidly as N increases.
 
