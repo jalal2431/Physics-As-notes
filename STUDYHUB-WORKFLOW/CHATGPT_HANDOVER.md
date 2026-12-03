@@ -339,3 +339,38 @@ At this checkpoint, branch `cs/notes-quality-upgrade` is 16 commits ahead and 0 
 - `cs/information-representation.html`
 
 The latest Vercel preview is still older than the latest branch commit. The daily free deployment limit blocked a new preview build; do not attempt another build or change billing today. No merge, production deployment or `main` modification has occurred.
+
+
+## 14. Chapter 2 exam-practice expansion and syllabus-reference verification
+
+**Latest task-branch commit:** `74a3aee465b090789c5932d55117240e5e730342`  
+**Baseline main:** `8c084c09bd8a2d575c805c0f8bfde58489512356`  
+**Branch comparison:** 19 commits ahead, 0 behind. Only the following paths differ from main:
+- `cs/chapter.js`
+- `cs/communication.html`
+- `cs/communication.js`
+- `cs/cs.css`
+- `cs/information-representation.html`
+
+### Chapter 2 practice improvements
+
+- Expanded original multiple-choice practice from 15 to 20 questions, adding IPv4 format, CIDR prefix meaning, dynamic IP assignment, modem function and URL path identification.
+- Expanded structured practice from 7 to 8 questions with an original IPv4/private-address/subnet-mask/network-ID/interface-addressing problem.
+- Verified all 20 MCQ answer indices point to an existing option and every question has an explanation; all 8 structured entries have question text, answer guidance and a mark value.
+- Chapter 2 now has 15 learning objectives, 20 MCQs, 8 structured questions and 11 interactive labs.
+
+### Official syllabus source verification
+
+The source links in both Chapter 1 and Chapter 2 now distinguish the original 2027–2029 syllabus PDF (September 2024) from the official Version 2 update (December 2025). The update clarifies paper routes and calculator wording; the relevant subject-content sections 1.1–1.3 and 2.1 remain the basis for these notes.
+
+### Latest static validation
+
+- Chapter 1 and Chapter 2 JavaScript syntax compilation: passed.
+- Chapter 1: 0 missing JavaScript element references; 0 duplicate HTML IDs.
+- Chapter 2: 0 missing JavaScript element references; 0 duplicate HTML IDs.
+- Chapter 2 stepper controls and CSS are present; topology route tests passed for star, bus, mesh and hybrid (both Host C and Host D destinations).
+- Latest interactive tests are recorded above. No production deployment or merge occurred.
+
+### Remaining Chapter 2 work
+
+Continue the careful content/accuracy review and targeted polish. Re-run the complete checks after the final Chapter 2 changes. Do not attempt another Vercel deployment today: the free daily API deployment quota has been reached. Do not bypass it or change billing. Browser-based visual/mobile/accessibility QA remains pending until a fresh preview can be obtained without changing the user's plan.
