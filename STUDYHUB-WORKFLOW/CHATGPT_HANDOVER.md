@@ -135,3 +135,35 @@ The owner can start a new ChatGPT conversation and say:
 **"Resume StudyHub from the latest ChatGPT checkpoint."**
 
 The new session must read this file and `STUDYHUB-WORKFLOW/README.md`, verify live branches/commits and newer changes, inspect the named task files, and resume from the exact next action without asking the owner to repeat recorded information.
+
+
+## 10. Chapter 1 detailed review — completed, implementation next
+
+**Page:** `cs/information-representation.html`  
+**Script:** `cs/chapter.js`  
+**Styles:** `cs/cs.css`  
+**Starting file SHAs:** HTML `1e0409c6b1f065fc39125c422b272f1811a54f27`; JS `becdfe0bcabf623e2bd3b4ff9901ec368f502bc5`; CSS `87e5f1ce04e5ec8530fb43b9381fde99f496f798`.
+
+### Strengths to preserve
+- The page maps 17 StudyHub objectives to the current syllabus sections 1.1–1.3 and explicitly clarifies that the fine-grained objective numbers are StudyHub labels.
+- Explanations are generally accurate and detailed, including decimal/binary prefixes, number conversion, BCD, one's/two's complement, overflow, ASCII/extended ASCII/Unicode, bitmap and vector graphics, sampling, compression and RLE.
+- Worked examples cover conversions, BCD, signed arithmetic, overflow, bitmap size and sound size.
+- The page has 8 existing tools, 15 original MCQs and 5 original structured questions.
+- The sound tool already has an interactive waveform/sample-point visualiser; preserve it unless testing reveals a problem.
+- The page's source section identifies Cambridge Version 3 as the syllabus authority and supplementary technical references.
+
+### Chapter 1 issues and improvements approved by the task scope
+1. The base converter outputs converted values but not a visible place-value breakdown. Add a clear positional-weight breakdown for the selected base.
+2. The signed-integer explorer gives textual values but does not visually teach the inversion and +1 stages. Add colour-coded bit rows for magnitude, inverted bits and final two's-complement result.
+3. BCD output is currently plain text. Render each decimal digit and its 4-bit nibble as separate aligned visual groups.
+4. The bitmap calculator is mostly a numeric output. Add a concise visual data-size flow showing width × height → pixel count → bits per pixel → total bits/bytes.
+5. The bitmap/vector section has a one-select recommendation tool but no strong visual comparison. Add an annotated, accessible diagram showing a bitmap pixel grid versus vector objects/properties/drawing list.
+6. The RLE tool is labelled “encoder and decoder” but currently only encodes. It also compares the length of a delimiter-heavy teaching string, which can misleadingly suggest RLE is ineffective. Add a clear encode/decode round trip and explain that real storage depends on the chosen representation; remove the misleading length comparison.
+7. Tool labels are out of sequence (for example, the two's-complement tool is numbered before the character tool). Renumber them in reading order.
+8. No CS chapter currently has a `#cheat` or `#traps` anchor. The hub's Revise links therefore point to missing destinations for all four chapters. Add a useful Chapter 1 exam-traps section in Phase 1; add chapter cheat sheets and repair all chapter destinations in Phase 2 as requested.
+
+**Do not remove existing notes or tools.** Keep the sound visualiser. Keep original StudyHub practice questions; do not copy Cambridge questions, mark schemes or diagrams.
+
+**Implementation plan:** Make the above Chapter 1 improvements only on `cs/notes-quality-upgrade`. Then inspect the diff and run the available checks. Do not begin Chapter 2 until Chapter 1 has passed its review and validation.
+
+**Current status:** Detailed Chapter 1 audit complete. Implementation has not yet begun.
