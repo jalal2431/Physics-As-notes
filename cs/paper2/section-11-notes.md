@@ -1069,6 +1069,8 @@ FUNCTION Maximum(Number1 : INTEGER, Number2 : INTEGER) RETURNS INTEGER
 ENDFUNCTION
 ```
 
+When a RETURN statement is reached, the function immediately returns that value to the caller and stops executing. A function may have different RETURN statements in different branches, as in the Maximum example, but only the branch that is executed supplies the returned value.
+
 ## 10.3 Function without parameters
 
 A function may also have no parameters. It still returns one value.
