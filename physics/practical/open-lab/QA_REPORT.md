@@ -127,7 +127,7 @@ These tests exercise event handlers and placement helpers, but do not replace to
 6. Expanded the workbench to 12 unique default positions and increased stage height to accommodate larger setups.
 7. Made repeat-reading variation independent for each experiment.
 8. Added appropriate least-squares graph analysis for Hooke's law and the pendulum.
-9. Added branch-current sum, force horizontal residual and ideal moments balance columns to the results/export views.
+9. Added branch-current sum, force horizontal and vertical equilibrium residuals, and ideal moments balance columns to the results/export views.
 10. Added local-save failure feedback and legacy-session migration.
 11. Improved focus outlines, table header semantics, experiment pressed states, workbench group semantics and live-region scope.
 12. Updated the visible Open Laboratory build label to Build 04.
