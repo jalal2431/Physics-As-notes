@@ -66,6 +66,15 @@ The grammar below uses EBNF-style notation:
 
 This is the proposed AS grammar subset. The parser may be implemented as recursive descent or another deterministic parser, provided it produces equivalent source-located syntax trees.
 
+
+The following semantic aliases are used by the grammar:
+
+- `literal` is an INTEGER, REAL, CHAR, STRING, BOOLEAN or DATE literal.
+- `integerExpression` is an expression whose evaluated type is INTEGER.
+- `booleanExpression` is an expression whose evaluated type is BOOLEAN.
+- `fileIdentifier` is a STRING literal or a variable declared as STRING.
+- `functionCall` is an identifier followed by parentheses and zero or more arguments; semantic checking confirms that it names a function, not a procedure.
+
 ## 3. Program structure and declarations
 
 ```ebnf
@@ -91,7 +100,9 @@ scalarType          ::= "INTEGER" | "REAL" | "CHAR" | "STRING"
 
 arrayType           ::= "ARRAY" "[" bound ":" bound
                         [ "," bound ":" bound ] "]"
-                        "OF" typeReference
+                        "OF" arrayElementType
+
+arrayElementType    ::= scalarType | identifier
 
 bound               ::= integerExpression
 
@@ -128,9 +139,11 @@ parameter           ::= [ "BYVAL" | "BYREF" ] identifier ":" typeReference
 
 procedureCall       ::= "CALL" identifier "(" [ argumentList ] ")"
 
+functionCall        ::= identifier "(" [ argumentList ] ")"
+
 argumentList        ::= expression { "," expression }
 
-returnStatement    ::= "RETURN" expression
+returnStatement     ::= "RETURN" expression
 ```
 
 Parameter passing semantics:
@@ -238,12 +251,13 @@ assignable          ::= identifier
                       | identifier "." identifier
 
 primaryExpression  ::= literal
-                      | identifier
                       | functionCall
                       | assignable
                       | "(" expression ")"
 
-unaryExpression    ::= [ "-" | "NOT" ] primaryExpression
+unaryExpression    ::= "-" unaryExpression
+                      | "NOT" unaryExpression
+                      | primaryExpression
 
 multiplicative     ::= unaryExpression
                         { ( "*" | "/" | "DIV" | "MOD" )
