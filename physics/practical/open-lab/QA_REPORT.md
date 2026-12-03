@@ -52,7 +52,7 @@ All seven JavaScript modules passed fresh syntax parsing:
 - `placement.js`
 - `open-lab.js`
 
-All **91** deterministic module self-checks passed (including follow-up assertions for force-equilibrium residual reporting and duplicate-connection rejection):
+All **92** deterministic module self-checks passed (including follow-up assertions for force-equilibrium residual reporting, duplicate-connection rejection and non-finite placement rotation recovery):
 
 | Module | Checks passed |
 |---|---:|
@@ -60,8 +60,8 @@ All **91** deterministic module self-checks passed (including follow-up assertio
 | Typed connections | 11 / 11 |
 | Topology validators | 19 / 19 |
 | Port geometry | 7 / 7 |
-| Workbench placement | 6 / 6 |
-| **Total** | **91 / 91** |
+| Workbench placement | 7 / 7 |
+| **Total** | **92 / 92** |
 
 Coverage includes model equations, repeat determinism/variation, instrument resolution, current conservation, force equilibrium, moments balance, pendulum relationship, invalid topology, missing branches/supports, open switches, invalid ports, duplicate-connection rejection, placement bounds, quarter-turn rotation and overlap avoidance.
 
@@ -155,7 +155,7 @@ All implementation work remains on `physics/p4-open-laboratory`. No merge to `ma
 
 ## 9. Follow-up patch after this QA pass — regression rerun required
 
-The follow-up force-equilibrium patch now records and displays both vertical and horizontal residuals, adds the vertical residual to CSV, and derives it for older saved force-balance rows from the existing vertical resultant and the documented 1.20 N load. The current branch passes 91/91 module self-checks, including the new force-residual and duplicate-connection checks. Targeted fake-DOM regression verifies force-balance setup, measurement capture, residual calculation, table rendering, seven-column CSV export, legacy-session migration and JSON export. The refreshed seven-investigation smoke suite also passes after the force-residual and moments-table updates. These are application-logic checks, not real-browser acceptance.
+The follow-up force-equilibrium patch now records and displays both vertical and horizontal residuals, adds the vertical residual to CSV, and derives it for older saved force-balance rows from the existing vertical resultant and the documented 1.20 N load. The current branch passes 92/92 module self-checks, including the new force-residual and duplicate-connection checks. Targeted fake-DOM regression verifies force-balance setup, measurement capture, residual calculation, table rendering, seven-column CSV export, legacy-session migration and JSON export. The refreshed seven-investigation smoke suite also passes after the force-residual and moments-table updates. These are application-logic checks, not real-browser acceptance.
 
 ## 10. Refreshed seven-investigation integration smoke suite
 
