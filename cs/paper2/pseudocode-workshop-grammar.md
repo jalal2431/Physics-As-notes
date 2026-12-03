@@ -1,0 +1,390 @@
+# Cambridge AS Pseudocode Workshop — Grammar and Runtime Semantics
+
+**Parent specification:** `pseudocode-workshop-spec.md`  
+**Authority:** Cambridge 9618 Pseudocode Guide for Teachers, 2027–2029  
+**Status:** Design draft — grammar only; no parser or interpreter code exists  
+**Target:** Paper 2 AS subset, Sections 9–12
+
+This document converts the official pseudocode conventions into an implementation-oriented grammar. It is a design aid, not a replacement for the Cambridge guide. Any syntax not explicitly required by the AS syllabus is excluded unless a later documented decision adds it.
+
+---
+
+## 1. Lexer requirements
+
+### 1.1 Token categories
+
+- Keywords: case-insensitive during parsing, displayed in uppercase in examples.
+- Identifiers: ASCII letters, digits and underscores; first character must be a letter.
+- Integer and REAL numeric literals.
+- CHAR literals delimited by single quotes.
+- STRING literals delimited by double quotes; the empty string is valid.
+- DATE literals in `dd/mm/yyyy` form, subject to calendar validation.
+- Operators and punctuation.
+- Newline/statement-boundary tokens.
+- Comments beginning with `//` and continuing to the end of the line.
+
+### 1.2 Identifier rules
+
+- Treat identifiers as case-insensitive for lookup and duplicate detection.
+- Preserve the source spelling for display in diagnostics and the variable inspector.
+- Reject reserved keywords as identifiers.
+- Reject identifiers beginning with a digit or containing spaces, punctuation other than underscore, or accented characters.
+- Names that differ only by case refer to the same identifier.
+
+### 1.3 Literal rules
+
+| Type | Lexical form | Semantic rule |
+|---|---|---|
+| INTEGER | Denary integer, e.g. `0`, `27`, `-4` | Whole-number value |
+| REAL | Digits on both sides of decimal point, e.g. `0.0`, `4.75`, `-3.2` | Fractional numeric value |
+| CHAR | One character in single quotes, e.g. `'A'` | Exactly one character |
+| STRING | Double-quoted text, e.g. `"Hello"`, `""` | Zero or more characters |
+| BOOLEAN | `TRUE` or `FALSE` | Logical value |
+| DATE | `dd/mm/yyyy`, e.g. `04/12/2026` | Must be a valid calendar date |
+
+The exam question may state a date format explicitly. The runtime must follow that format and retain DATE as a distinct type rather than treating it as arbitrary text.
+
+### 1.4 Newlines and comments
+
+- Newlines separate statements except where a statement is syntactically continued, such as a wrapped declaration or function header.
+- Indentation is not required to determine block structure; closing keywords do that. Indentation should still be preserved and encouraged for readability.
+- A comment is ignored by the interpreter but retained in the editor.
+- Line and column positions must be retained for every token.
+
+---
+
+## 2. Grammar notation
+
+The grammar below uses EBNF-style notation:
+
+- `::=` means “is defined as”.
+- `|` means “or”.
+- `[ ... ]` means optional.
+- `{ ... }` means zero or more repetitions.
+- Quoted symbols are literal tokens.
+- `identifier`, `expression`, `statement` and `literal` are named grammar rules.
+
+This is the proposed AS grammar subset. The parser may be implemented as recursive descent or another deterministic parser, provided it produces equivalent source-located syntax trees.
+
+## 3. Program structure and declarations
+
+```ebnf
+program             ::= { topLevelItem }
+
+topLevelItem        ::= constantDeclaration
+                      | recordTypeDeclaration
+                      | variableDeclaration
+                      | procedureDefinition
+                      | functionDefinition
+                      | statement
+
+constantDeclaration ::= "CONSTANT" identifier "=" literal
+
+variableDeclaration ::= "DECLARE" identifier ":" typeReference
+
+typeReference       ::= scalarType
+                      | arrayType
+                      | identifier
+
+scalarType          ::= "INTEGER" | "REAL" | "CHAR" | "STRING"
+                      | "BOOLEAN" | "DATE"
+
+arrayType           ::= "ARRAY" "[" bound ":" bound
+                        [ "," bound ":" bound ] "]"
+                        "OF" typeReference
+
+bound               ::= integerExpression
+
+recordTypeDeclaration
+                    ::= "TYPE" identifier newline
+                        { recordFieldDeclaration }
+                        "ENDTYPE"
+
+recordFieldDeclaration
+                    ::= "DECLARE" identifier ":" typeReference
+```
+
+Rules:
+- One identifier per `DECLARE` statement.
+- Array bounds must evaluate to integers; lower and upper bounds are inclusive.
+- An array is fixed length and homogeneous. A 2D array has two declared index ranges.
+- Record field names are unique within the record type.
+- A constant's value must be one literal. Do not accept expressions, variables or another constant as the right-hand side.
+- A declared record type can be used as a variable type or as the element type of an array.
+
+## 4. Procedures and functions
+
+```ebnf
+procedureDefinition ::= "PROCEDURE" identifier "(" [ parameterList ] ")"
+                        newline { statement } "ENDPROCEDURE"
+
+functionDefinition  ::= "FUNCTION" identifier "(" [ parameterList ] ")"
+                        "RETURNS" typeReference
+                        newline { statement } "ENDFUNCTION"
+
+parameterList       ::= parameter { "," parameter }
+
+parameter           ::= [ "BYVAL" | "BYREF" ] identifier ":" typeReference
+
+procedureCall       ::= "CALL" identifier "(" [ argumentList ] ")"
+
+argumentList        ::= expression { "," expression }
+
+returnStatement    ::= "RETURN" expression
+```
+
+Parameter passing semantics:
+- Default mode is BYVAL.
+- A BYVAL parameter receives a value copy.
+- A BYREF parameter refers to the caller's variable and allows a procedure to modify it.
+- If a BYVAL/BYREF marker is written before a parameter, that passing mode continues to following parameters until another marker is supplied. This matches the official guide's consecutive-parameter convention.
+- BYREF is valid for procedure parameters only; reject BYREF in a function definition.
+- A BYREF argument must be an assignable variable, array element or record field, not a calculated expression.
+- A procedure call is a complete statement and uses `CALL`.
+- A function call is an expression and must not use `CALL`.
+- A function returns one value. Executing `RETURN` exits that function immediately.
+- A RETURN statement outside a function is invalid.
+- A function that finishes without returning a value must produce a clear runtime/semantic diagnostic.
+
+Scope:
+- Parameters and declarations inside a procedure/function are local to that call.
+- Top-level declarations are global to the program.
+- A local identifier may shadow a global identifier only if this behaviour is implemented consistently and the inspector clearly displays scope. Prefer warning on shadowing.
+- Nested procedure/function definitions are not part of the initial AS grammar.
+
+## 5. Statements
+
+```ebnf
+statement           ::= variableDeclaration
+                      | assignmentStatement
+                      | inputStatement
+                      | outputStatement
+                      | ifStatement
+                      | caseStatement
+                      | forStatement
+                      | repeatStatement
+                      | whileStatement
+                      | procedureCall
+                      | returnStatement
+                      | fileStatement
+
+assignmentStatement ::= assignable "←" expression
+
+inputStatement     ::= "INPUT" assignable
+
+outputStatement    ::= "OUTPUT" expression { "," expression }
+
+ifStatement        ::= "IF" booleanExpression "THEN" newline
+                        { statement }
+                        [ "ELSE" newline { statement } ]
+                        "ENDIF"
+
+caseStatement      ::= "CASE" "OF" identifier newline
+                        { caseBranch }
+                        [ otherwiseBranch ]
+                        "ENDCASE"
+
+caseBranch         ::= caseValue ":" newline { statement }
+
+caseValue          ::= literal
+                      | literal "TO" literal
+
+otherwiseBranch    ::= "OTHERWISE" ":" newline { statement }
+
+forStatement       ::= "FOR" identifier "←" integerExpression
+                        "TO" integerExpression
+                        [ "STEP" integerExpression ]
+                        newline { statement }
+                        "NEXT" identifier
+
+repeatStatement    ::= "REPEAT" newline { statement }
+                        "UNTIL" booleanExpression
+
+whileStatement     ::= "WHILE" booleanExpression newline
+                        { statement }
+                        "ENDWHILE"
+
+fileStatement      ::= openFileStatement
+                      | readFileStatement
+                      | writeFileStatement
+                      | closeFileStatement
+
+openFileStatement  ::= "OPENFILE" fileIdentifier "FOR"
+                        ( "READ" | "WRITE" | "APPEND" )
+
+readFileStatement  ::= "READFILE" fileIdentifier "," assignable
+
+writeFileStatement ::= "WRITEFILE" fileIdentifier "," expression
+
+closeFileStatement ::= "CLOSEFILE" fileIdentifier
+```
+
+Additional grammar notes:
+- A CASE range must use compatible ordered values; validate the selector and range types.
+- OTHERWISE, if present, is the final CASE branch.
+- The identifier after NEXT must match the FOR control variable.
+- FOR control variables and STEP values are INTEGER.
+- INPUT targets must be assignable.
+- OUTPUT accepts multiple comma-separated values in one statement.
+- File identifiers are a string literal or a STRING variable.
+- READFILE's destination must be STRING.
+
+## 6. Assignable values and expressions
+
+```ebnf
+assignable          ::= identifier
+                      | identifier "[" integerExpression
+                        [ "," integerExpression ] "]"
+                      | identifier "." identifier
+
+primaryExpression  ::= literal
+                      | identifier
+                      | functionCall
+                      | assignable
+                      | "(" expression ")"
+
+unaryExpression    ::= [ "-" | "NOT" ] primaryExpression
+
+multiplicative     ::= unaryExpression
+                        { ( "*" | "/" | "DIV" | "MOD" )
+                          unaryExpression }
+
+additive           ::= multiplicative
+                        { ( "+" | "-" | "&" ) multiplicative }
+
+relational         ::= additive
+                        [ ( "=" | "<>" | "<" | ">" | "<=" | ">=" )
+                          additive ]
+
+andExpression      ::= relational { "AND" relational }
+
+orExpression       ::= andExpression { "OR" andExpression }
+
+expression         ::= orExpression
+```
+
+This precedence is the proposed parser baseline:
+1. Parentheses, identifiers, array/record access and function calls.
+2. Unary minus and NOT.
+3. Multiplication, division, DIV and MOD.
+4. Addition, subtraction and string concatenation.
+5. Relational comparisons.
+6. AND.
+7. OR.
+
+Use parentheses in teaching examples whenever a compound expression could be misread. If a future Cambridge guide version clarifies precedence differently, update this grammar and its tests before implementation.
+
+## 7. Built-in functions
+
+Implement the functions with their Cambridge signatures and type behaviour:
+
+| Function | Input | Return | Required behaviour |
+|---|---|---|---|
+| `MID(s, start, length)` | STRING, INTEGER, INTEGER | STRING | Return the requested substring starting at one-based position |
+| `RIGHT(s, count)` | STRING, INTEGER | STRING | Return the rightmost requested characters |
+| `LENGTH(s)` | STRING | INTEGER | Return character count |
+| `LCASE(c)` | CHAR | CHAR | Lowercase equivalent; otherwise unchanged |
+| `UCASE(c)` | CHAR | CHAR | Uppercase equivalent; otherwise unchanged |
+| `INT(x)` | REAL | INTEGER | Return integer part, not rounded value |
+| `RAND(x)` | INTEGER | REAL | Return a value from zero inclusive to x exclusive |
+| `EOF(file)` | virtual file identifier | BOOLEAN | TRUE when no lines remain, including an empty file |
+
+The Insert is authoritative for functions supplied in a particular examination. The workshop should display signatures and usage guidance, not make students memorise them.
+
+## 8. Type and runtime rules
+
+### 8.1 Values and assignment
+
+- Keep INTEGER, REAL, CHAR, STRING, BOOLEAN and DATE distinct.
+- Require assignment values to match the declared type unless the official conventions explicitly permit a conversion.
+- Do not silently convert a STRING to a number or a REAL to an INTEGER.
+- Division using `/` produces REAL, including when both operands are INTEGER.
+- DIV returns an integer quotient; MOD returns the remainder.
+- Reject division by zero and invalid type combinations with a source-located diagnostic.
+- Identifiers are case-insensitive.
+- Constants cannot be assigned after declaration.
+
+### 8.2 Arrays and records
+
+- Arrays are fixed-size and use their declared lower and upper bounds.
+- An array index must evaluate to INTEGER and remain inside the declared range.
+- All elements have the declared element type.
+- A 2D array requires exactly two indices.
+- Record field access must refer to a declared field and use the correct field type.
+- Whole-array/whole-record assignment is allowed only when source and destination types/shapes match, consistent with the guide.
+
+### 8.3 Control flow
+
+- IF executes one branch.
+- CASE checks branches in sequence; after the first matching branch, the CASE ends.
+- FOR includes both bounds where the step reaches the end; a negative step is valid.
+- REPEAT executes its body at least once; TRUE ends the loop.
+- WHILE tests before executing the body and may execute zero times.
+- A loop's execution count contributes to the run-step budget.
+
+### 8.4 Text files
+
+Use only virtual in-memory files:
+- READ opens an existing virtual file for sequential reading.
+- WRITE creates or replaces the virtual file contents.
+- APPEND writes after existing contents.
+- Only one mode is active per open handle.
+- READFILE reads the next complete line into a STRING.
+- EOF is TRUE when the next read would have no line, including an empty file.
+- WRITEFILE writes the supplied value using a documented deterministic text representation.
+- CLOSEFILE releases the open handle.
+- Reject reads from a file not open in READ mode, writes to a file not open in WRITE/APPEND mode, and use of a closed handle.
+
+## 9. Error categories
+
+- **Syntax:** the source does not follow the grammar.
+- **Semantic/type:** declarations, identifiers, data types, parameter modes or return usage are inconsistent.
+- **Input:** a supplied value cannot be represented by the target type.
+- **Run-time:** division by zero, out-of-bounds access, invalid file operation, missing return value, or execution limit exceeded.
+
+Every error should retain the source line and column where it can be determined.
+
+## 10. Grammar conformance tests
+
+The test suite must include valid and invalid examples for every grammar family.
+
+### Valid examples
+- One declaration per variable and literal-only constants.
+- INTEGER/REAL/CHAR/STRING/BOOLEAN/DATE variables.
+- 1D and 2D arrays with lower bounds other than 1.
+- Record type and array-of-record declarations.
+- Nested IF and CASE with OTHERWISE last.
+- FOR with positive and negative STEP.
+- REPEAT and WHILE.
+- Procedures with default BYVAL and consecutive BYREF parameters.
+- Functions with and without parameters.
+- Function calls inside expressions.
+- READ/WRITE/APPEND virtual text-file workflows.
+
+### Invalid examples
+- Grouped variable declarations.
+- Expression or variable used as a constant value.
+- Identifier begins with a digit or is a reserved keyword.
+- Unterminated string/CHAR literal or CHAR with more than one character.
+- REAL literal without a digit on one side of the decimal point.
+- Missing ENDIF/ENDCASE/ENDWHILE/ENDPROCEDURE/ENDFUNCTION.
+- NEXT identifier does not match FOR identifier.
+- OTHERWISE is not the final CASE branch.
+- BYREF in a function.
+- Function called with CALL.
+- Procedure used as an expression.
+- RETURN outside a function.
+- READFILE destination is not STRING.
+- Wrong number/type/order of arguments.
+- Array access has wrong number of indices or an invalid index type.
+
+## 11. Decisions still requiring implementation tests
+
+1. Validate exact handling of negative DIV/MOD values against Cambridge expectations before freezing runtime semantics.
+2. Confirm the chosen precedence for NOT in compound expressions; encourage parentheses and add tests.
+3. Confirm the browser input UX for DATE and CHAR values.
+4. Choose deterministic output formatting for multiple OUTPUT values and WRITEFILE values.
+5. Test the chosen statement-step granularity for FOR/NEXT, CASE and procedure calls.
+6. Set safe execution budgets from measured performance, not guesses.
+
+**Implementation gate:** do not write the lexer/parser/runtime until the grammar, semantics and test cases have been checked against the official guide and the chapter notes.
