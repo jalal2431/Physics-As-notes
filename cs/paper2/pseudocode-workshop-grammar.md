@@ -120,9 +120,8 @@ digit               ::= "0" | ... | "9"
 
 comment             ::= "//" { anyCharacterExceptNewline }
 
-newline             ::= lineBreak
+newline             ::= NEWLINE
 
-lineBreak           ::= "\\n" | "\\r\\n" | "\\r"
 
 lineSeparators      ::= newline { newline }
 ```
