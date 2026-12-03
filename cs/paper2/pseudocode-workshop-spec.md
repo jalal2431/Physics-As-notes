@@ -229,6 +229,7 @@ Examples:
 The interpreter must follow Cambridge behaviour, including the following deterministic workshop conventions where the guide leaves display or edge-case behaviour unspecified:
 - `/` produces a REAL result, even when both operands are INTEGER; `DIV` produces the integer quotient; `MOD` produces the remainder. For negative operands, use truncation toward zero for DIV and `MOD = a - (a DIV b) * b`; this deterministic convention must be covered by tests.
 - Relational operators are `>`, `<`, `>=`, `<=`, `=` and `<>`; their result is BOOLEAN. The logical operators are AND, OR and NOT.
+- Numeric implementation boundary: INTEGER values and every INTEGER arithmetic result must remain within JavaScript's exact safe-integer range (±9,007,199,254,740,991); otherwise stop with a source-located numeric-range diagnostic. REAL literals must be finite and must not underflow to zero; REAL arithmetic must reject non-finite results. These are documented workshop implementation limits, not Cambridge syntax requirements.
 - `&` concatenates strings. `MID` uses a one-based start position; `RIGHT` returns the rightmost requested characters; `LENGTH` returns the number of characters.
 - `LCASE` and `UCASE` operate on CHAR and leave a character unchanged when it is not in the relevant alphabetic case.
 - `INT` returns the integer part of a REAL value by truncating toward zero; it does not round. `RAND(x)` requires a positive INTEGER and returns a REAL in the range zero inclusive to x exclusive; tests use a seeded generator.
