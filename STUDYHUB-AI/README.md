@@ -1,6 +1,6 @@
 # StudyHub AI Development Team — Operating Handbook
 
-**Version:** 2.0  
+**Version:** 2.1  
 **Last updated:** 3 December 2026  
 **Repository:** `jalal2431/StudyHub` (private)  
 **Website:** https://studyhub001.vercel.app/  
@@ -71,6 +71,53 @@ This is a **coordinated, semi-manual AI team**, not an unlimited autonomous swar
 
 The team must be resilient to usage limits, context-window exhaustion, disconnected sessions and tool availability changes.
 
+### Persistent agent workspaces and task records
+
+The handbook remains the single source of truth. Supporting records live beside it and must never contradict it.
+
+```text
+STUDYHUB-AI/
+  README.md
+  agents/
+    chatgpt/
+      WORKLOG.md
+      CURRENT.md
+    cursor/
+      WORKLOG.md
+      CURRENT.md
+    claude/
+      WORKLOG.md
+      CURRENT.md
+  tasks/
+    README.md
+    TASK-001/
+      README.md
+```
+
+- Each agent has **one continuous WORKLOG.md** across all StudyHub projects. Add dated entries tagged with project and Task ID; do not create a separate log for every project or conversation.
+- Each agent has **one CURRENT.md** describing only its latest verified position, active assignment, branch/commit, local-vs-remote status, blockers and exact next action. Replace this file as the position changes.
+- Each task gets one folder and one README.md containing its assignment, owner approval, scope, base SHA, allowed/forbidden paths, acceptance criteria, test evidence, decisions and handover.
+- The central handbook governs roles, safety, project state and operating rules. Agent records and task records are supporting evidence, not competing sources of truth.
+- Only the assigned implementation agent edits its assigned code paths. Reviewers record findings in the task record or PR; they do not silently modify the implementation branch.
+- Never claim an agent performed work unless its log, task record, GitHub commit/PR or owner-provided evidence supports that claim.
+- If an agent cannot write to GitHub directly, prepare a clearly labelled proposed update; do not claim it was saved.
+- Before editing, every agent checks the live branch/commit and task record. Distinguish remote commits from uncommitted local work.
+
+### Automation boundaries and context recovery
+
+The owner’s intended interface is **one command to ChatGPT, the lead coordinator**. ChatGPT should prepare and track assignments, inspect GitHub, create/update task records, review diffs and prepare exact instructions for the assigned worker.
+
+Current constraints must be stated honestly:
+- The GitHub connection lets ChatGPT read and write authorized repository files and manage supported GitHub records. It does **not** provide a guaranteed remote-control channel into the owner's open Cursor desktop session.
+- Cursor remains the local implementation environment. Unless a supported Cursor agent-dispatch integration is explicitly verified, the owner may still need to open Cursor and start/paste the prepared task. A GitHub issue or task file alone does not guarantee Cursor will notice or execute it.
+- Claude Free is an independent manual reviewer; ChatGPT cannot silently launch a Claude session or guarantee its availability.
+- Do not use paid APIs, paid background agents, extra accounts, or paid automation services. Rs 0 remains mandatory.
+- A context window reaching its limit is not an event that ChatGPT can reliably detect or intercept. No system should claim it can automatically open a replacement chat or transfer hidden conversation state.
+- Resilience comes from checkpointing verified work to GitHub: update the relevant agent CURRENT.md, append a concise WORKLOG.md entry, update the task record, and refresh this handbook's Current session handover at meaningful milestones and before a planned tool/context switch.
+- To resume, the owner can start a new ChatGPT chat and say: **"Resume StudyHub AI team from the canonical GitHub handover."** The new session must fetch the handbook, the active task record and the relevant agent CURRENT.md from GitHub, then verify live repository state before acting. It must not rely on this conversation's memory alone.
+
+Automation may be expanded only after a specific zero-cost, supported integration is verified and approved. Never enable GitHub Actions, paid API access, billing, or third-party automation as a shortcut.
+
 ## 5. Conversation-limit and handover protocol
 
 Conversation context limits are an expected operational constraint, not an exceptional failure. A task must never depend on one chat remembering everything.
@@ -95,12 +142,12 @@ Update the single handbook's **Current session handover** section at the end of 
 
 ### New-session recovery procedure
 
-1. Read this handbook fully.
-2. Check live GitHub branches, current commit, open PRs and the task branch diff.
-3. Check Vercel deployment history only when relevant; distinguish preview from production.
-4. Read the current task packet and relevant source files.
-5. Compare live state with the last handover. If they differ, reconcile and update the handbook before editing.
-6. Do not ask the owner to repeat information already present here or in the repository.
+1. Read this handbook.
+2. Read the relevant agent's CURRENT.md and the active task's README.md; consult WORKLOG.md for history only when needed.
+3. Check live GitHub branches, current commit, open PRs and task-branch diff.
+4. Check Vercel deployment history only when relevant; distinguish preview from production.
+5. Compare live state with the last handover. If they differ, reconcile and update the records before editing.
+6. Do not ask the owner to repeat information already present in the repository.
 7. Do not continue from an assumption about uncommitted local files. Ask the owner to preserve/share them if they are not in GitHub.
 
 **Do not create a new handover report for every context window.** Replace the current handover block in this file. Git commit history preserves previous handbook versions. Keep the handbook readable and concise; task-level detail belongs in the relevant PR description and commit messages, not a pile of parallel reports.
@@ -287,52 +334,57 @@ Passing one category does not imply another passed. A READY Vercel deployment pr
 |---|---|---|
 | 0 | Establish one persistent handbook, project boundaries, roles, zero-cost policy and handover protocol | **Complete in this file** |
 | 1 | Verify Windows tools and local environment | **Mostly complete; versions captured** |
-| 2 | Open Cursor, confirm account/free plan and complete initial sign-in | **Next owner action** |
-| 3 | Configure safe local repository access and project rules | Pending |
-| 4 | Inventory current project/test commands and capture local baseline | Pending |
-| 5 | Define task-packet, independent-review and PR conventions in day-to-day use | Pending |
-| 6 | Inspect GitHub billing controls and Vercel usage constraints before enabling automation | Pending owner verification |
-| 7 | Consider minimal CI only if truly zero-cost safeguards are confirmed | Deferred |
-| 8 | Receive final Past Paper Interactive Simulations plan and approve its research phase | Waiting for owner handover |
-| 9 | Execute the approved simulation project through the AI team | Not started |
+| 2 | Open Cursor, confirm account/free plan and complete initial sign-in | **Cursor opened and signed in; free-plan status still needs verification** |
+| 3 | Configure safe local repository access and project rules | **Repository opened; operating-handbook branch checked out; local tree was clean at last check** |
+| 4 | Create persistent per-agent workspaces and task records | **Approved; being established in this branch** |
+| 5 | Inventory current project/test commands and capture local baseline | Pending |
+| 6 | Define task-packet, independent-review and PR conventions in day-to-day use | Pending |
+| 7 | Inspect GitHub billing controls and Vercel usage constraints before enabling automation | Pending owner verification |
+| 8 | Consider minimal CI only if truly zero-cost safeguards are confirmed | Deferred |
+| 9 | Receive final Past Paper Interactive Simulations plan and approve its research phase | Waiting for owner handover |
+| 10 | Execute the approved simulation project through the AI team | Not started |
 
 ## 12. Current session handover — replace this block at each checkpoint
 
 **Last updated:** 3 December 2026  
 **Coordinator:** ChatGPT  
-**Task:** Establish the StudyHub AI development team and reconcile the single persistent handbook.
+**Task:** TASK-001 — Establish the StudyHub AI development team and persistent handover system.
+
+### Verified starting point for this session
+
+- Handbook branch: `ai-team/operating-handbook`.
+- Handbook file was fetched directly from GitHub immediately before this revision; prior blob SHA: `c61bcc684a81c83fe7a9836df251b717c8c84897`.
+- User confirmed the proposed per-agent workspace and task-record structure and approved proceeding.
+- User's local Cursor clone is at `C:\Users\user\Downloads\StudyHub-AI-Workspace\StudyHub`.
+- The owner previously verified local branch `ai-team/operating-handbook`, tracking its remote, at commit `8d46dcd`; working tree was clean at that check.
+- Cursor is installed and the repository was opened. Cursor's exact free-plan entitlement has **not** been independently verified.
+- No Cursor or Claude code implementation task is currently running.
 
 ### Completed in this session
 
-- Read the uploaded historical master handover and the owner's newer project-direction report/prompt.
-- Read the existing `STUDYHUB-AI/README.md` handbook on `ai-team/phase-0-foundation`.
-- Verified live `main` at `8c084c09bd8a2d575c805c0f8bfde58489512356`.
-- Verified Phase 4 merge into main and a READY Vercel production deployment record for the merge commit.
-- Read the Phase 4 QA report on main: 92/92 deterministic module checks and fake-DOM coverage; real-browser/mobile/accessibility/release acceptance still outstanding.
-- Confirmed no open PRs were returned by the GitHub open-PR query.
-- Created `ai-team/operating-handbook` from current `main` so the updated handbook is not based on the old branch that is 247 commits behind main.
-- This file is the same canonical handbook path, updated in place as the team's sole operating document; no extra handover report is intended.
-
-### Completed in this session
-
-- Wrote the updated handbook to `STUDYHUB-AI/README.md` on `ai-team/operating-handbook`.
-- Re-fetched the saved file after the initial write and verified the handbook content. A second checkpoint commit records the handover status.
-- Initial handbook content commit: `79526cfea6a253aca266fb3a63d5b2b948f64e2f`.
-- Handover checkpoint commit: `08490395c524dea8a57549def886544476136a88`.
-- The final branch comparison and saved-file verification are recorded after this update.
+- Reconfirmed the canonical handbook from the live GitHub branch.
+- Owner approved one continuous WORKLOG.md and one replaceable CURRENT.md per agent, plus task-specific records.
+- Added explicit automation boundaries: GitHub repository coordination is available, but direct control of the local Cursor GUI and silent Claude session dispatch are not established.
+- Added a context-recovery procedure that uses GitHub records rather than relying on a full chat transcript.
+- Created the per-agent and task-record structure in this branch; exact commit SHAs are recorded in the GitHub history and agent/task records after the writes complete.
 
 ### Still pending
 
-- Continue local Cursor setup with the owner.
+- Owner to confirm Cursor account is on a free plan without trial/payment prompts.
+- Configure and verify Cursor project rules and local workspace after pulling the latest handbook-branch commits.
+- Confirm whether Cursor offers a supported, free GitHub task/agent dispatch route in this account; do not assume it does.
+- Establish the first real implementation task packet and independent review cycle.
+- Verify GitHub billing safeguards before considering Actions or any scheduled automation.
 
-### Next owner action
+### Next action
 
-Open Cursor from the Windows Start menu and tell ChatGPT whether it opens and whether you are signed in. Confirm that the account shows the free plan only. Do not open or edit StudyHub code yet.
+Continue TASK-001: review the newly created records on GitHub, then have the owner pull the latest `ai-team/operating-handbook` branch in the local Cursor clone before local configuration. Do not start simulation research or modify application code.
 
 ### Active task boundaries
 
-- Allowed now: AI-team setup, handbook updates, safe local tooling configuration.
-- Not allowed now: Phase 4 feature development, new simulation research/implementation before final plan approval, Physics code edits, Maths/CS edits, homepage edits, Supabase changes, merges, production deployment or rollback.
+- Allowed: AI-team operating documentation, per-agent logs/current status, task records, safe Cursor/GitHub setup.
+- Not allowed: Phase 4 feature work, new simulation research/implementation before the final plan and explicit start approval, Physics/Maths/CS application edits, homepage edits, Supabase changes, merges, production deployment or rollback.
+- No paid plans, trials, APIs, usage or automation. Rs 0 hard limit.
 
 ---
 
