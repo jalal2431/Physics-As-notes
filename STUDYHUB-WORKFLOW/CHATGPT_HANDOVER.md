@@ -2323,7 +2323,7 @@ Resume StudyHub Paper 2 at Section 65: the global Sections 9–12 research gate 
 - Section 12 includes fault-prevention/exposure guidance, corrected error examples, test strategy/plan rationale, structure-chart parameter flow and a complete modular pseudocode practice question.
 - Static checks: 224 balanced Markdown code blocks; 102 balanced expandable answer sections; 14 Mermaid diagrams; all four HTML pages have one H1, unique IDs, valid in-page navigation and balanced code/details structures.
 - Paper 2 overview links all four chapters.
-- The Paper 2 branch is 98 commits ahead / 0 behind `cs/notes-quality-upgrade`; compare results list only the ten `cs/paper2/` paths.
+- The Paper 2 branch is 102 commits ahead / 0 behind `cs/notes-quality-upgrade`; compare results list only the ten `cs/paper2/` paths.
 - Paper 1 and production files remain untouched. No Vercel preview or deployment was initiated.
 
 ### Remaining limitations
@@ -2340,7 +2340,7 @@ Design the specification before coding: exact Cambridge 2027–2029 syntax subse
 
 **Branch:** `cs/pseudocode-workshop`  
 **Base:** `cs/paper2-notes`  
-**Branch comparison:** 27 commits ahead / 2 behind `cs/paper2-notes`; only three design documents added. All four Section 9–12 Markdown note blobs match exactly across the branches. The one-behind difference is the research document update; no merge/rebase was performed.  
+**Branch comparison:** 27 commits ahead / 3 behind `cs/paper2-notes`; only three design documents added. All four Section 9–12 Markdown note blobs match exactly across the branches. The one-behind difference is the research document update; no merge/rebase was performed.  
 **Specification:** `cs/paper2/pseudocode-workshop-spec.md` — blob `1bca4f3475eb82e99d2ff699504062e32f7738ba`.  
 **Grammar:** `cs/paper2/pseudocode-workshop-grammar.md` — blob `d40391ea2f52cbbb546177b78cc57aa9d50e3c9c`.  
 **Test vectors:** `cs/paper2/pseudocode-workshop-test-vectors.md` — blob `33fd1dc47bea3d09e703c90cea5451e790bb44c6` (31 original regression/acceptance vectors).
