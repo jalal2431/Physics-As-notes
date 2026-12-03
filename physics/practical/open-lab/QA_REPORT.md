@@ -52,18 +52,18 @@ All seven JavaScript modules passed fresh syntax parsing:
 - `placement.js`
 - `open-lab.js`
 
-All **90** deterministic module self-checks passed (including two follow-up assertions for force-equilibrium residual reporting):
+All **91** deterministic module self-checks passed (including follow-up assertions for force-equilibrium residual reporting and duplicate-connection rejection):
 
 | Module | Checks passed |
 |---|---:|
 | Physics models | 48 / 48 |
-| Typed connections | 10 / 10 |
+| Typed connections | 11 / 11 |
 | Topology validators | 19 / 19 |
 | Port geometry | 7 / 7 |
 | Workbench placement | 6 / 6 |
-| **Total** | **90 / 90** |
+| **Total** | **91 / 91** |
 
-Coverage includes model equations, repeat determinism/variation, instrument resolution, current conservation, force equilibrium, moments balance, pendulum relationship, invalid topology, missing branches/supports, open switches, invalid ports, placement bounds, quarter-turn rotation and overlap avoidance.
+Coverage includes model equations, repeat determinism/variation, instrument resolution, current conservation, force equilibrium, moments balance, pendulum relationship, invalid topology, missing branches/supports, open switches, invalid ports, duplicate-connection rejection, placement bounds, quarter-turn rotation and overlap avoidance.
 
 Additional numerical edge checks reject NaN, infinity and invalid repeat indices; zero-emf electrical cases also cannot produce negative quantised meter readings. Documented lower/upper control boundaries are accepted. Circuit models obey the topology's open/closed-loop state, and modelled current/voltage values stay within the stated meter ranges for the supported setups.
 
@@ -155,7 +155,7 @@ All implementation work remains on `physics/p4-open-laboratory`. No merge to `ma
 
 ## 9. Follow-up patch after this QA pass — regression rerun required
 
-A subsequent source review found that the force-equilibrium model already calculated a vertical residual, but the interface, stored reading and CSV omitted it. The follow-up patch now records and displays both vertical and horizontal residuals, adds the vertical residual to CSV, and derives it for older saved force-balance rows from the existing vertical resultant and the documented 1.20 N load. Static source inspection confirms the new results-table and CSV row fields are aligned. **The fake-DOM integration suite has not yet been rerun after this follow-up patch**, so the earlier full seven-investigation fake-DOM integration results must not be interpreted as covering this latest UI/schema change. The module self-checks have since been rerun against the current branch and pass **90/90**. A targeted fake-DOM regression now passes for force-balance setup, measurement capture, vertical-residual calculation, table rendering, seven-column CSV export, legacy-session migration and JSON export. The refreshed seven-investigation fake-DOM integration smoke suite now passes after the force-residual and moments-table updates. This is application-logic coverage, not real-browser acceptance.
+A subsequent source review found that the force-equilibrium model already calculated a vertical residual, but the interface, stored reading and CSV omitted it. The follow-up patch now records and displays both vertical and horizontal residuals, adds the vertical residual to CSV, and derives it for older saved force-balance rows from the existing vertical resultant and the documented 1.20 N load. Static source inspection confirms the new results-table and CSV row fields are aligned. **The fake-DOM integration suite has not yet been rerun after this follow-up patch**, so the earlier full seven-investigation fake-DOM integration results must not be interpreted as covering this latest UI/schema change. The module self-checks have since been rerun against the current branch and pass **91/91**. A targeted fake-DOM regression now passes for force-balance setup, measurement capture, vertical-residual calculation, table rendering, seven-column CSV export, legacy-session migration and JSON export. The refreshed seven-investigation fake-DOM integration smoke suite now passes after the force-residual and moments-table updates. This is application-logic coverage, not real-browser acceptance.
 
 
 ## 10. Refreshed seven-investigation integration smoke suite
