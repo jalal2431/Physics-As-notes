@@ -180,7 +180,7 @@ var PseudocodeLexer = (function () {
           charRaw += charChar;
         }
         if (!closedChar) fail("Unterminated CHAR literal", startLine, startColumn);
-        if (charValue.length !== 1) fail("CHAR literal must contain exactly one character", startLine, startColumn);
+        if (Array.from(charValue).length !== 1) fail("CHAR literal must contain exactly one character", startLine, startColumn);
         add("CHAR_LITERAL", charValue, charRaw, startLine, startColumn);
         continue;
       }
