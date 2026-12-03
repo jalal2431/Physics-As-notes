@@ -98,10 +98,11 @@ The intended supported subset covers the pseudocode required across Paper 2 Sect
 
 **Text files**
 - A virtual, in-memory file system.
-- `OPENFILE` in `READ`, `WRITE` or `APPEND` mode.
-- `READFILE`, `WRITEFILE`, `EOF` and `CLOSEFILE`.
-- Reading and writing lines as strings.
-- Correct EOF handling and file-mode behaviour.
+- `OPENFILE` in `READ`, `WRITE` or `APPEND` mode; a file is open in one mode at a time.
+- `READFILE` reads the next line into a STRING variable.
+- `WRITEFILE` writes data to the open file; WRITE creates/replaces the file contents, while APPEND adds after existing content.
+- `EOF(fileIdentifier)` returns TRUE when no more lines remain, including an empty file; `CLOSEFILE` closes the handle.
+- Reading and writing lines as strings, with correct EOF handling and file-mode behaviour.
 
 **Supplied functions and operators**
 - Implement the Cambridge pseudocode functions relevant to the AS Insert, including `MID`, `RIGHT`, `LENGTH`, `LCASE`, `UCASE`, `INT`, `RAND` and `EOF`.
@@ -222,11 +223,15 @@ Examples:
 ### 5.3 Runtime semantics
 
 The interpreter must follow Cambridge behaviour, including:
-- `/` produces a REAL result; `DIV` produces an integer quotient; `MOD` produces the remainder.
-- FOR bounds are inclusive; STEP may be negative.
-- REPEAT executes at least once and tests its condition after the body.
-- WHILE tests its condition before each body execution.
-- CASE checks branches in order; OTHERWISE is last and runs only when no earlier branch applies.
+- `/` produces a REAL result, even when both operands are INTEGER; `DIV` produces the integer quotient; `MOD` produces the remainder.
+- Relational operators are `>`, `<`, `>=`, `<=`, `=` and `<>`; their result is BOOLEAN. The logical operators are AND, OR and NOT.
+- `&` concatenates strings. `MID` uses a one-based start position; `RIGHT` returns the rightmost requested characters; `LENGTH` returns the number of characters.
+- `LCASE` and `UCASE` operate on CHAR and leave a character unchanged when it is not in the relevant alphabetic case.
+- `INT` returns the integer part of a REAL value; it does not round. `RAND(x)` returns a REAL in the range zero inclusive to x exclusive.
+- FOR bounds are inclusive; the control variable is INTEGER; STEP may be negative; if the starting value is greater than the ending value, the body is skipped.
+- REPEAT executes at least once and tests its condition after the body; TRUE terminates the loop.
+- WHILE tests its condition before each body execution; if initially FALSE, the body is skipped.
+- CASE checks branches in sequence; the first matching branch executes; OTHERWISE must be last and runs only when no earlier branch applies.
 - A function returns a single value; `RETURN` exits immediately.
 - A procedure is called with `CALL`; a function is used as part of an expression and is not called with `CALL`.
 - BYVAL is the default; BYREF allows a procedure to change the caller's variable.
