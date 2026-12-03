@@ -1004,3 +1004,48 @@ Next: continue visual/interaction improvements across the remaining topics in al
 - Browser visual/responsive/keyboard/screen-reader acceptance remains pending.
 
 Next: continue adding carefully chosen diagrams and controllable demonstrations across the chapters, then perform the syllabus and past-paper answerability audit.
+
+## 33. Cambridge paper-style audit and targeted exam-readiness upgrades — 4 December 2026
+
+This milestone follows the user's instruction to improve all four AS CS chapters using diagrams, variable-controlled demonstrations and exam-question answerability. Work remains on cs/notes-quality-upgrade only.
+
+**Sources and audit scope**
+- Checked the Cambridge International 9618 syllabus for 2027–2029 and the December 2025 Version 2 update. The update clarifies examination routes and calculator wording; no changes were made to the relevant AS content topics 1.1–4.3.
+- Reviewed question/topic summaries for 9618/13 May/June 2026 and Oct/Nov 2025 as representative Paper 1 question styles. The third-party index was used to identify topic coverage and question formats; the Cambridge syllabus remains authoritative. No Cambridge question text or mark-scheme wording was copied into StudyHub.
+- May/June 2026 variant 13 included Information Representation questions on sound sampling resolution stated in bytes and matching denary values to binary/hexadecimal/BCD; Hardware questions on logic-circuit truth tables and PROM/EPROM/EEPROM plus microphone operation; and Processor Fundamentals addressing-mode identification.
+- Oct/Nov 2025 variant 13 included a Communication question asking candidates to state advantages of wireless networking compared with wired networking. This was used as a practice-style gap check.
+
+**Chapter 1 — Information Representation**
+- Added an explicit unit-conversion note: 2 bytes per sample = 16 bits per sample; distinguishes sampling resolution (bits/sample) from sampling rate (samples/second).
+- Added a static annotated multimedia timeline diagram showing bitmap animation frames displayed sequentially while a separate sampled sound track plays alongside them.
+- Added a controllable minimum-bit-width explorer for unsigned maxima and signed two's-complement ranges. It calculates the smallest valid width, representable range and number of possible bit patterns; it checks invalid ranges and safe integer input.
+- Added original structured practice for minimum unsigned/signed bit widths, sound resolution given in bytes, and matching ordinary binary/hexadecimal/BCD representations.
+- Added two formula-sheet entries: minimum unsigned bit width and minimum signed bit width. Updated the Chapter 1 cheat sheet with the minimum-width method and bytes-to-bits sampling-resolution conversion.
+- Chapter 1 structured question bank now has 8 questions.
+
+**Chapter 2 — Communication**
+- Added original structured practice asking for three advantages of wireless networking over wired networking, based on the Oct/Nov 2025 question style.
+- Earlier mesh-link failure control remains in place: students can mark the direct mesh route unavailable and watch an alternate route through intermediate hosts.
+
+**Chapter 3 — Hardware**
+- Added original structured practice comparing PROM, EPROM and EEPROM erasing/reprogramming methods, complementing the existing memory comparison notes/table and memory selector.
+- Earlier live logic-gate diagram and variable-controlled producer–buffer–consumer simulation remain in place.
+
+**Chapter 4 — Processor Fundamentals**
+- Added original structured practice identifying immediate, direct, indirect, indexed and relative addressing from operand descriptions, complementing the existing addressing-mode table/explorer.
+- Earlier CPU–memory bus read/write stepper and annotated Fetch–Execute cycle remain in place.
+
+**Regression checks at latest source commit**
+- Latest source commit: `8107996f79a2cac027c9aeb72171b9150acec1fa`.
+- All five CS JavaScript files (hub app plus four chapter scripts) passed parser compilation.
+- Structured question banks: Chapter 1 = 8, Chapter 2 = 9, Chapter 3 = 14, Chapter 4 = 12. Every entry has a prompt, answer/marking guidance and marks metadata.
+- Master formula sheet = 23 entries, including the two minimum-bit-width formulas; no duplicate chapter/name pairs. Master definitions = 159.
+- Minimum-bit-width function tested for unsigned 37, unsigned zero, signed -20..27, signed -10..-1, signed +5..+27, one-bit signed range and reversed invalid range; all expected outputs passed.
+- Static IDs: hub 56, Chapter 1 74, Chapter 2 69, Chapter 3 72, Chapter 4 86; no duplicate IDs.
+- Static JavaScript-to-HTML reference audit found no unresolved static references in the four chapter scripts.
+- Exam-style coverage presence checked for sampling-resolution bytes, animation/audio timeline, minimum-bit-width practice, wireless advantages, ROM-type comparison and addressing-mode identification.
+- Branch comparison: 84 commits ahead / 0 behind main. All changed paths are within cs/. Production main remains `8c084c09bd8a2d575c805c0f8bfde58489512356`.
+- GitHub Vercel check still reports the build-rate-limit/upgrade notice. No preview containing this latest source is verified. No rate-limit bypass, metered desktop, billing change, merge, production deployment or promotion occurred.
+- Real-browser visual/responsive/keyboard/screen-reader acceptance remains pending.
+
+**Next work:** Continue comparing other recent Paper 1 variants and sessions to the four chapters; identify gaps in application-style questions and answerability; improve notes with original worked examples/diagrams where needed; test all interactive tools and regression paths; keep the scope restricted to the CS branch. Do not claim deployment until a READY preview built from the latest source SHA is verified.
