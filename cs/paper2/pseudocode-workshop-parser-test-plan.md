@@ -174,6 +174,8 @@ These are not parser grammar tests, but the parser/semantic acceptance suite mus
 11. CASE selector/label/range compatibility and duplicate labels.
 12. File identifier STRING requirement and READFILE STRING destination.
 13. Built-in arity and argument types, especially RAND and EOF.
+14. INTEGER arithmetic and input conversion at the safe-integer boundary; overflow must stop with a source-located diagnostic rather than round.
+15. REAL arithmetic overflow must stop with a numeric-range diagnostic; finite REAL values must remain usable.
 
 ## 9. Implementation gate
 
