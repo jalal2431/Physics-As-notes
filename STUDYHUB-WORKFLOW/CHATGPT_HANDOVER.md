@@ -2340,12 +2340,15 @@ Design the specification before coding: exact Cambridge 2027–2029 syntax subse
 
 **Branch:** `cs/pseudocode-workshop`  
 **Base:** `cs/paper2-notes`  
-**Branch comparison:** 7 commits ahead / 0 behind; only two design documents added.  
-**Specification:** `cs/paper2/pseudocode-workshop-spec.md` — blob `7fc1cc29a78ae812f5cd3d1ab329d189804cd597`.  
-**Grammar:** `cs/paper2/pseudocode-workshop-grammar.md` — blob `7dc72f6c1dbb6d9e6f4df5fdd8ea5ccfea7bafe9`.
+**Branch comparison:** 24 commits ahead / 1 behind `cs/paper2-notes`; only three design documents added. All four Section 9–12 Markdown note blobs match exactly across the branches. The one-behind difference is the research document update; no merge/rebase was performed.  
+**Specification:** `cs/paper2/pseudocode-workshop-spec.md` — blob `94a15f9512c8eb92c0dce733f7dd4a6c5f5a63ee`.  
+**Grammar:** `cs/paper2/pseudocode-workshop-grammar.md` — blob `d40391ea2f52cbbb546177b78cc57aa9d50e3c9c`.  
+**Test vectors:** `cs/paper2/pseudocode-workshop-test-vectors.md` — blob `d8a55be3e59991484e81d5bd0b72caa1b732172c` (29 original regression/acceptance vectors).
 
 ### Design captured
 - Cambridge AS 2027–2029 syntax subset and explicit A2 exclusions.
+- A formal EBNF-style grammar and official guide crosswalk.
+- Concrete test vectors covering arithmetic, strings, selection/loops, procedures/functions, BYVAL/BYREF, arrays/records, bubble sort, linear search, files, DATE, diagnostics, debugger and execution safety.
 - Browser editor, execution/output, typed input, step-through, breakpoints, variables, trace table and call stack.
 - AST interpreter, not JavaScript evaluation.
 - Bounded execution, local-only storage, virtual text files and deterministic feedback.
