@@ -18,6 +18,7 @@
 #notes-content h1{font-size:clamp(1.9rem,4vw,2.8rem);margin:1.3rem 0 .7rem}
 #notes-content h2{font-size:clamp(1.4rem,3vw,1.85rem);margin:2.3rem 0 .8rem;padding-top:.4rem;border-top:1px solid var(--line)}
 #notes-content h3{font-size:1.12rem;margin:1.45rem 0 .5rem;color:var(--ac)}
+#notes-content h4{font-size:1rem;margin:1rem 0 .4rem;color:var(--fg)}
 #notes-content p{max-width:82ch;margin:.65rem 0}
 #notes-content ul,#notes-content ol{padding-left:1.55rem;margin:.65rem 0 1rem}
 #notes-content li{margin:.28rem 0}
@@ -35,7 +36,7 @@
 #notes-content hr{border:0;border-top:1px solid var(--line);margin:2rem 0}
 #notes-content .mermaid{background:#091810;text-align:center}
 #notes-content .check-item{list-style:none;margin-left:-1rem}
-#notes-content .check-item input{accent-color:var(--ac);margin-right:.45rem}
+#notes-content .check-symbol{display:inline-block;color:var(--ac);font:600 1rem JetBrains Mono,monospace;margin-right:.45rem}
 @media(max-width:640px){#notes-content{margin-inline:.15rem}#notes-content pre{font-size:.78rem;padding:.75rem}#notes-content table{font-size:.82rem}}
 </style>
 </head>
@@ -50,30 +51,30 @@
 <main class="wrap" id="main" tabindex="-1">
 <header class="hero"><div><div class="eyebrow">Cambridge International · 9618 · Paper 2</div><h1>Algorithm Design and Problem-solving</h1><p>Section 9 teaches you how to understand a problem, identify the information that matters, design an algorithm and express it clearly using structured English, flowcharts and pseudocode.</p><p class="sub">Paper 2 · Section 9 · Syllabus 2027–2029</p><div class="row"><span class="tag">9.1 Computational thinking</span><span class="tag">9.2 Algorithms</span><span class="tag">15 original practice questions</span></div></div><div class="hero-art"><svg viewBox="0 0 420 220" role="img" aria-label="Algorithm flowchart with input, decision and output stages"><g fill="none" stroke="#4ade80" stroke-width="2"><rect x="145" y="15" width="130" height="38" rx="18"/><path d="M210 53 V76 M210 114 V136 M210 174 V195"/><path d="M210 76 L250 95 L210 114 L170 95 Z"/><rect x="150" y="136" width="120" height="38" rx="5"/><path d="M250 95 H340 V155 H270"/><path d="M335 150 L340 155 L335 160"/></g><g fill="#d1fae5" font-family="Inter,sans-serif" font-size="12" text-anchor="middle"><text x="210" y="39">START</text><text x="210" y="99">Condition?</text><text x="210" y="159">PROCESS</text><text x="340" y="88">YES</text></g></svg></div></header>
 <div class="panel" style="padding:1rem"><b>Chapter status:</b> First teaching draft. Content is being checked against the syllabus and representative question styles before final approval.</div>
-<article id="notes-content"><h1 id="section-9-algorithm-design-and-problem-solving">Section 9 — Algorithm Design and Problem-solving</h1>
-<h2 id="paper-2-chapter-1-cambridge-international-as-a-level-computer-science-9618">Paper 2 Chapter 1 · Cambridge International AS &amp; A Level Computer Science 9618</h2>
+<article id="notes-content"><h2 id="section-9-algorithm-design-and-problem-solving">Section 9 — Algorithm Design and Problem-solving</h2>
+<h3 id="paper-2-chapter-1-cambridge-international-as-a-level-computer-science-9618">Paper 2 Chapter 1 · Cambridge International AS &amp; A Level Computer Science 9618</h3>
 <p><strong>Exam target:</strong> May/June 2027 · Syllabus: 2027–2029 (latest published update: Version 2, December 2025)   <strong>Status:</strong> First complete teaching draft — awaiting internal coverage and answerability audit   <strong>Research source:</strong> <code>cs/paper2/RESEARCH.md</code>, Sections 1–22 and 26</p>
 <blockquote><p>These are original teaching notes aligned to the current Cambridge syllabus. They explain the ideas from first principles and use original examples and practice. They do not reproduce Cambridge examination questions or mark schemes.</p></blockquote>
 <hr>
-<h2 id="what-this-chapter-teaches">What this chapter teaches</h2>
+<h3 id="what-this-chapter-teaches">What this chapter teaches</h3>
 <p>By the end of this chapter, you should be able to:</p>
 <ol><li>Explain abstraction, why it is useful, and how to produce an abstract model containing only essential details.</li><li>Decompose a problem into meaningful sub-problems that can become program modules.</li><li>Explain what an algorithm is and express a solution as an ordered sequence of defined steps.</li><li>choose meaningful identifiers and document them in an identifier table.</li><li>identify inputs, processing and outputs in a problem and design.</li><li>use sequence, selection and iteration in an algorithm.</li><li>document an algorithm using structured English, a flowchart or pseudocode.</li><li>translate between structured English, flowcharts and pseudocode without changing the algorithm&#39;s logic.</li><li>use stepwise refinement to develop a high-level solution into steps detailed enough to program.</li><li>write and interpret Boolean logic statements that define decisions in an algorithm.</li></ol>
 <p><strong>How this chapter fits with the rest of Paper 2</strong></p>
 <ul><li>This chapter is about understanding a problem and designing its algorithm.</li><li>Chapter 2 (Section 10) develops data types, records, arrays, files and abstract data types.</li><li>Chapter 3 (Section 11) develops the full Cambridge pseudocode syntax, programming constructs, procedures and functions.</li><li>Chapter 4 (Section 12) develops software-development methods, structure charts, state-transition diagrams, testing and maintenance.</li></ul>
 <p>You will meet simple pseudocode in this chapter because Section 9 requires it. Detailed data-structure, file and subroutine syntax is taught in the relevant later chapters.</p>
 <hr>
-<h1 id="1-computational-thinking">1. Computational thinking</h1>
+<h2 id="1-computational-thinking">1. Computational thinking</h2>
 <p>Computational thinking is a structured way of analysing a problem and designing a solution that a computer can carry out. It involves identifying what matters, dividing a large task into manageable parts and describing a solution as clear steps.</p>
 <p>Section 9.1 explicitly requires two skills:</p>
 <ul><li><strong>Abstraction</strong></li><li><strong>Decomposition</strong></li></ul>
 <p>These skills are related, but they solve different problems.</p>
-<div class="table-wrap"><table><thead><tr><th>Skill</th><th>Main question</th><th>What it does</th></tr></thead><tbody><tr><td>Abstraction</td><td>What information matters for this task?</td><td>Keeps essential details and ignores irrelevant detail</td></tr><tr><td>Decomposition</td><td>How can the task be divided into manageable parts?</td><td>Breaks a large problem into smaller sub-problems</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th scope="col">Skill</th><th scope="col">Main question</th><th scope="col">What it does</th></tr></thead><tbody><tr><td>Abstraction</td><td>What information matters for this task?</td><td>Keeps essential details and ignores irrelevant detail</td></tr><tr><td>Decomposition</td><td>How can the task be divided into manageable parts?</td><td>Breaks a large problem into smaller sub-problems</td></tr></tbody></table></div>
 <p>Do not use the two terms as if they mean the same thing.</p>
-<h2 id="11-abstraction">1.1 Abstraction</h2>
+<h3 id="11-abstraction">1.1 Abstraction</h3>
 <p><strong>Abstraction</strong> is the process of simplifying a problem or system by removing or ignoring details that are not relevant to the task, while keeping the details that are essential.</p>
 <p>An abstract model is a simplified representation of a real system. It contains the information needed for the particular purpose for which the model is being made.</p>
 <p>Abstraction does not mean deleting information randomly. A detail is only irrelevant relative to a specific task. The same detail may be important for a different task.</p>
-<h3 id="example-planning-rooms-for-a-school-event">Example: planning rooms for a school event</h3>
+<h4 id="example-planning-rooms-for-a-school-event">Example: planning rooms for a school event</h4>
 <p>A school is developing a program to allocate registered students to rooms for an event. The program needs to know which students are registered, their year groups and the room capacity.</p>
 <p>The original registration system may contain:</p>
 <ul><li>student name</li><li>student ID</li><li>date of birth</li><li>home address</li><li>parent or guardian telephone number</li><li>year group</li><li>registration status</li><li>selected event</li><li>dietary requirements</li><li>payment reference</li></ul>
@@ -84,16 +85,16 @@
 <ul><li>home address</li><li>parent telephone number</li><li>dietary requirements</li><li>payment reference</li></ul>
 <p>Those details do not affect this particular room-allocation task.</p>
 <p><strong>Important:</strong> if the task later changes to produce a catering list, dietary requirements become relevant. Abstraction depends on the purpose of the model.</p>
-<h3 id="how-to-produce-an-abstract-model">How to produce an abstract model</h3>
+<h4 id="how-to-produce-an-abstract-model">How to produce an abstract model</h4>
 <p>Use this sequence:</p>
 <ol><li>Identify the exact task the system must perform.</li><li>List the information and features present in the real system.</li><li>Decide which details affect the task&#39;s inputs, decisions or outputs.</li><li>Keep those essential details.</li><li>Ignore details that do not affect the task.</li><li>Check that the simplified model still contains enough information to produce the required result.</li></ol>
-<h3 id="why-abstraction-is-useful">Why abstraction is useful</h3>
+<h4 id="why-abstraction-is-useful">Why abstraction is useful</h4>
 <p>Abstraction can:</p>
 <ul><li>reduce the amount of information that must be considered;</li><li>make a complex problem easier to understand;</li><li>make a model simpler to design and communicate;</li><li>help a programmer focus on the information needed for the task;</li><li>reduce unnecessary processing and data handling;</li><li>make the solution easier to maintain when irrelevant details are kept separate.</li></ul>
 <p>Do not claim that abstraction automatically makes a program faster or more secure. Explain the actual effect in the scenario. For example, keeping only the fields needed for room allocation makes the allocation model simpler; it does not automatically improve every aspect of the whole school&#39;s information system.</p>
-<h3 id="abstract-model-versus-real-system">Abstract model versus real system</h3>
-<div class="table-wrap"><table><thead><tr><th>Real system</th><th>Abstract model for room allocation</th></tr></thead><tbody><tr><td>May store many personal and administrative details</td><td>Stores only fields needed for allocation</td></tr><tr><td>Contains information for several different purposes</td><td>Represents one specific purpose</td></tr><tr><td>Can be large and complicated</td><td>Is simpler and easier to work with</td></tr><tr><td>Includes irrelevant details for this task</td><td>Excludes details that do not affect this task</td></tr></tbody></table></div>
-<h3 id="writing-an-exam-answer-about-abstraction">Writing an exam answer about abstraction</h3>
+<h4 id="abstract-model-versus-real-system">Abstract model versus real system</h4>
+<div class="table-wrap"><table><thead><tr><th scope="col">Real system</th><th scope="col">Abstract model for room allocation</th></tr></thead><tbody><tr><td>May store many personal and administrative details</td><td>Stores only fields needed for allocation</td></tr><tr><td>Contains information for several different purposes</td><td>Represents one specific purpose</td></tr><tr><td>Can be large and complicated</td><td>Is simpler and easier to work with</td></tr><tr><td>Includes irrelevant details for this task</td><td>Excludes details that do not affect this task</td></tr></tbody></table></div>
+<h4 id="writing-an-exam-answer-about-abstraction">Writing an exam answer about abstraction</h4>
 <p>A weak answer is:</p>
 <blockquote><p>Abstraction makes the system simpler.</p></blockquote>
 <p>This is too general. It does not explain what is removed or why.</p>
@@ -103,86 +104,86 @@
 <p>A useful answer pattern is:</p>
 <ul><li><strong>Keep:</strong> name the relevant detail and explain how the system uses it.</li><li><strong>Ignore:</strong> name an irrelevant detail and explain why it does not affect the task.</li></ul>
 <p>Do not simply write a list of data fields unless the question asks you to identify them.</p>
-<h2 id="12-decomposition">1.2 Decomposition</h2>
+<h3 id="12-decomposition">1.2 Decomposition</h3>
 <p><strong>Decomposition</strong> is the process of breaking a large problem into smaller, more manageable sub-problems.</p>
 <p>Each sub-problem can be considered, designed and tested separately. The sub-problems may then be combined to form the complete solution.</p>
 <p>A sub-problem may later be implemented as a program module, such as a procedure or function. The detailed syntax of procedures and functions is covered in Chapter 3.</p>
-<h3 id="example-school-event-registration-system">Example: school event registration system</h3>
+<h4 id="example-school-event-registration-system">Example: school event registration system</h4>
 <p>A complete event-registration system may need to:</p>
 <ol><li>collect student registration details;</li><li>check whether each registration is valid;</li><li>determine which students are eligible;</li><li>allocate eligible students to rooms;</li><li>calculate how many places remain;</li><li>produce a final attendance list.</li></ol>
 <p>This is easier to design as smaller tasks than as one enormous algorithm.</p>
-<div class="table-wrap"><table><thead><tr><th>Sub-problem</th><th>Responsibility</th><th>Possible result</th></tr></thead><tbody><tr><td>Collect registration</td><td>Obtain the required student information</td><td>Registration data</td></tr><tr><td>Validate registration</td><td>Check required fields and allowed values</td><td>Valid/invalid status</td></tr><tr><td>Check eligibility</td><td>Decide whether the student can attend</td><td>Eligible/not eligible</td></tr><tr><td>Allocate room</td><td>Assign an eligible student to a suitable room</td><td>Room assignment</td></tr><tr><td>Update capacity</td><td>Record that a place has been used</td><td>Remaining capacity</td></tr><tr><td>Produce report</td><td>Display or save the final allocation</td><td>Room lists and totals</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th scope="col">Sub-problem</th><th scope="col">Responsibility</th><th scope="col">Possible result</th></tr></thead><tbody><tr><td>Collect registration</td><td>Obtain the required student information</td><td>Registration data</td></tr><tr><td>Validate registration</td><td>Check required fields and allowed values</td><td>Valid/invalid status</td></tr><tr><td>Check eligibility</td><td>Decide whether the student can attend</td><td>Eligible/not eligible</td></tr><tr><td>Allocate room</td><td>Assign an eligible student to a suitable room</td><td>Room assignment</td></tr><tr><td>Update capacity</td><td>Record that a place has been used</td><td>Remaining capacity</td></tr><tr><td>Produce report</td><td>Display or save the final allocation</td><td>Room lists and totals</td></tr></tbody></table></div>
 <p>The sub-problems are related, but each has a clear responsibility.</p>
-<h3 id="why-decomposition-is-useful">Why decomposition is useful</h3>
+<h4 id="why-decomposition-is-useful">Why decomposition is useful</h4>
 <p>Decomposition can:</p>
 <ul><li>make a large problem easier to understand;</li><li>reduce the complexity of each individual task;</li><li>allow different modules to be designed or developed separately;</li><li>make testing and debugging easier because a smaller part can be checked independently;</li><li>make the solution easier to maintain or modify;</li><li>help identify which information must pass between parts of the solution.</li></ul>
-<h3 id="decomposition-must-be-specific">Decomposition must be specific</h3>
+<h4 id="decomposition-must-be-specific">Decomposition must be specific</h4>
 <p>A weak answer is:</p>
 <blockquote><p>Break the program into smaller parts.</p></blockquote>
 <p>This only repeats the definition.</p>
 <p>A stronger answer names actual sub-problems in the scenario:</p>
 <blockquote><p>Separate the system into registration collection, eligibility checking, room allocation and report generation. Each part has a clear task, so it can be designed and tested separately before the complete system is combined.</p></blockquote>
-<h3 id="abstraction-and-decomposition-together">Abstraction and decomposition together</h3>
+<h4 id="abstraction-and-decomposition-together">Abstraction and decomposition together</h4>
 <p>A useful design process often uses both skills:</p>
 <ol><li><strong>Abstraction:</strong> decide which information is relevant to the event-registration task.</li><li><strong>Decomposition:</strong> divide the registration system into collection, validation, eligibility, allocation and reporting.</li></ol>
 <p>Abstraction decides what to focus on. Decomposition decides how to organise the work.</p>
-<h3 id="quick-comparison">Quick comparison</h3>
-<div class="table-wrap"><table><thead><tr><th>If the question asks…</th><th>Think about…</th></tr></thead><tbody><tr><td>Which details should be kept or ignored?</td><td>Abstraction</td></tr><tr><td>Why is a detail irrelevant?</td><td>Abstraction, linked to the task</td></tr><tr><td>How can the problem be split up?</td><td>Decomposition</td></tr><tr><td>What smaller tasks or modules are needed?</td><td>Decomposition</td></tr><tr><td>Why is each part easier to test?</td><td>Benefit of decomposition</td></tr></tbody></table></div>
+<h4 id="quick-comparison">Quick comparison</h4>
+<div class="table-wrap"><table><thead><tr><th scope="col">If the question asks…</th><th scope="col">Think about…</th></tr></thead><tbody><tr><td>Which details should be kept or ignored?</td><td>Abstraction</td></tr><tr><td>Why is a detail irrelevant?</td><td>Abstraction, linked to the task</td></tr><tr><td>How can the problem be split up?</td><td>Decomposition</td></tr><tr><td>What smaller tasks or modules are needed?</td><td>Decomposition</td></tr><tr><td>Why is each part easier to test?</td><td>Benefit of decomposition</td></tr></tbody></table></div>
 <hr>
-<h1 id="2-algorithms">2. Algorithms</h1>
-<h2 id="21-what-is-an-algorithm">2.1 What is an algorithm?</h2>
+<h2 id="2-algorithms">2. Algorithms</h2>
+<h3 id="21-what-is-an-algorithm">2.1 What is an algorithm?</h3>
 <p>An <strong>algorithm</strong> is a solution to a problem expressed as a sequence of defined steps.</p>
 <p>A good algorithm:</p>
 <ul><li>has a clear purpose;</li><li>contains steps in a logical order;</li><li>specifies the actions and decisions that are needed;</li><li>handles repetition and stopping conditions where required;</li><li>is precise enough that the intended result is clear;</li><li>produces the required output for the valid inputs described by the problem.</li></ul>
 <p>An algorithm is not the same thing as a programming language or a particular program. The same algorithm can be represented using structured English, a flowchart or pseudocode, and later implemented in a programming language.</p>
-<h3 id="example-calculate-the-average-of-three-marks">Example: calculate the average of three marks</h3>
+<h4 id="example-calculate-the-average-of-three-marks">Example: calculate the average of three marks</h4>
 <p>The problem is to accept three marks and output their average.</p>
 <p>A high-level algorithm is:</p>
 <ol><li>Obtain the three marks.</li><li>Add the three marks.</li><li>Divide the total by three.</li><li>Display the average.</li></ol>
 <p>The steps are ordered and each action is defined.</p>
 <p>A vague description such as “work out the average” is not a complete algorithm. It does not state what values are used or what processing is performed.</p>
-<h2 id="22-identifiers">2.2 Identifiers</h2>
+<h3 id="22-identifiers">2.2 Identifiers</h3>
 <p>An <strong>identifier</strong> is a name used to identify a program item, such as a variable or constant.</p>
 <p>A suitable identifier should:</p>
 <ul><li>describe the purpose of the item;</li><li>be meaningful in the context of the problem;</li><li>be clear enough for another programmer to understand;</li><li>avoid unnecessary length;</li><li>follow the naming rules of the pseudocode or programming language being used.</li></ul>
 <p>Examples:</p>
-<div class="table-wrap"><table><thead><tr><th>Weak identifier</th><th>Better identifier</th><th>Why the second is better</th></tr></thead><tbody><tr><td><code>x</code></td><td><code>StudentCount</code></td><td>Communicates what is being counted</td></tr><tr><td><code>a</code></td><td><code>TotalMarks</code></td><td>Communicates what the total represents</td></tr><tr><td><code>temp1</code></td><td><code>RoomCapacity</code></td><td>Gives the variable a meaningful purpose</td></tr><tr><td><code>thing</code></td><td><code>RegistrationStatus</code></td><td>Identifies the information stored</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th scope="col">Weak identifier</th><th scope="col">Better identifier</th><th scope="col">Why the second is better</th></tr></thead><tbody><tr><td><code>x</code></td><td><code>StudentCount</code></td><td>Communicates what is being counted</td></tr><tr><td><code>a</code></td><td><code>TotalMarks</code></td><td>Communicates what the total represents</td></tr><tr><td><code>temp1</code></td><td><code>RoomCapacity</code></td><td>Gives the variable a meaningful purpose</td></tr><tr><td><code>thing</code></td><td><code>RegistrationStatus</code></td><td>Identifies the information stored</td></tr></tbody></table></div>
 <p>Short identifiers are not automatically wrong. A name such as <code>i</code> is commonly used as a loop index when its purpose is obvious. The important point is that identifiers should be meaningful and unambiguous.</p>
 <p>Do not use names that are so long that they become difficult to read, and do not use a vague name when a clear one is available.</p>
-<h2 id="23-identifier-tables">2.3 Identifier tables</h2>
+<h3 id="23-identifier-tables">2.3 Identifier tables</h3>
 <p>An <strong>identifier table</strong> documents the identifiers used by an algorithm.</p>
 <p>Depending on the question, a table may contain:</p>
 <ul><li>identifier name;</li><li>data type;</li><li>purpose or description;</li><li>example value or initial value.</li></ul>
 <p>Always follow the column headings provided in the question. Do not add unnecessary columns if the question gives a specific format.</p>
-<h3 id="example-identifier-table">Example identifier table</h3>
+<h4 id="example-identifier-table">Example identifier table</h4>
 <p>For an algorithm that counts how many students are registered:</p>
-<div class="table-wrap"><table><thead><tr><th>Identifier</th><th>Data type</th><th>Purpose</th></tr></thead><tbody><tr><td><code>StudentID</code></td><td>STRING</td><td>Stores the ID of the student currently being processed</td></tr><tr><td><code>RegistrationStatus</code></td><td>BOOLEAN</td><td>Records whether the current student is registered</td></tr><tr><td><code>StudentCount</code></td><td>INTEGER</td><td>Stores the number of registered students found</td></tr><tr><td><code>Index</code></td><td>INTEGER</td><td>Identifies the current student record being processed</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th scope="col">Identifier</th><th scope="col">Data type</th><th scope="col">Purpose</th></tr></thead><tbody><tr><td><code>StudentID</code></td><td>STRING</td><td>Stores the ID of the student currently being processed</td></tr><tr><td><code>RegistrationStatus</code></td><td>BOOLEAN</td><td>Records whether the current student is registered</td></tr><tr><td><code>StudentCount</code></td><td>INTEGER</td><td>Stores the number of registered students found</td></tr><tr><td><code>Index</code></td><td>INTEGER</td><td>Identifies the current student record being processed</td></tr></tbody></table></div>
 <p>The data types shown are introductory examples. Chapter 2 explains the complete Section 10 data-type requirements.</p>
-<h3 id="how-to-complete-an-identifier-table-accurately">How to complete an identifier table accurately</h3>
+<h4 id="how-to-complete-an-identifier-table-accurately">How to complete an identifier table accurately</h4>
 <ol><li>Identify every value that must be stored or updated.</li><li>Give each value a suitable identifier.</li><li>Choose a data type that matches the information.</li><li>Write a purpose that explains how the algorithm uses the identifier.</li><li>Check that the identifier is used consistently in the algorithm.</li></ol>
-<h3 id="common-identifier-table-mistakes">Common identifier-table mistakes</h3>
+<h4 id="common-identifier-table-mistakes">Common identifier-table mistakes</h4>
 <ul><li>Using a vague name such as <code>Data</code> when the purpose is known.</li><li>Giving a type that cannot represent the required values.</li><li>Describing a variable&#39;s type instead of its purpose.</li><li>Giving the same identifier two different meanings.</li><li>Omitting an identifier that is used in the algorithm.</li><li>Writing a purpose that merely repeats the identifier name.</li></ul>
 <p>If a question asks for a meaningful identifier and a data type, both must be suitable. A good name with an incorrect type is not a complete answer.</p>
-<h2 id="24-input-process-and-output-ipo">2.4 Input, Process and Output (IPO)</h2>
+<h3 id="24-input-process-and-output-ipo">2.4 Input, Process and Output (IPO)</h3>
 <p>Most algorithms can be planned using three categories:</p>
 <ul><li><strong>Input:</strong> information supplied to the algorithm.</li><li><strong>Process:</strong> calculations, decisions or other operations performed on the input or stored data.</li><li><strong>Output:</strong> information produced by the algorithm.</li></ul>
 <p>This is called the <strong>Input–Process–Output (IPO) model</strong>.</p>
-<h3 id="example-calculate-a-students-average">Example: calculate a student&#39;s average</h3>
-<div class="table-wrap"><table><thead><tr><th>Input</th><th>Process</th><th>Output</th></tr></thead><tbody><tr><td>First mark</td><td>Add the three marks</td><td>Average</td></tr><tr><td>Second mark</td><td>Divide the total by 3</td><td>Displayed average</td></tr><tr><td>Third mark</td><td>Store or calculate the result</td><td></td></tr></tbody></table></div>
+<h4 id="example-calculate-a-students-average">Example: calculate a student&#39;s average</h4>
+<div class="table-wrap"><table><thead><tr><th scope="col">Input</th><th scope="col">Process</th><th scope="col">Output</th></tr></thead><tbody><tr><td>First mark</td><td>Add the three marks</td><td>Average</td></tr><tr><td>Second mark</td><td>Divide the total by 3</td><td>Displayed average</td></tr><tr><td>Third mark</td><td>Store or calculate the result</td><td></td></tr></tbody></table></div>
 <p>The process is not necessarily a single calculation. It may include several steps, decisions, validation checks and repeated operations.</p>
-<h3 id="example-event-room-allocation">Example: event room allocation</h3>
-<div class="table-wrap"><table><thead><tr><th>Input</th><th>Process</th><th>Output</th></tr></thead><tbody><tr><td>Student ID</td><td>Check registration status</td><td>Students allocated to rooms</td></tr><tr><td>Year group</td><td>Group eligible students</td><td>Remaining room capacity</td></tr><tr><td>Room capacity</td><td>Check whether a place is available</td><td>Allocation report</td></tr></tbody></table></div>
-<h3 id="why-use-an-ipo-table">Why use an IPO table?</h3>
+<h4 id="example-event-room-allocation">Example: event room allocation</h4>
+<div class="table-wrap"><table><thead><tr><th scope="col">Input</th><th scope="col">Process</th><th scope="col">Output</th></tr></thead><tbody><tr><td>Student ID</td><td>Check registration status</td><td>Students allocated to rooms</td></tr><tr><td>Year group</td><td>Group eligible students</td><td>Remaining room capacity</td></tr><tr><td>Room capacity</td><td>Check whether a place is available</td><td>Allocation report</td></tr></tbody></table></div>
+<h4 id="why-use-an-ipo-table">Why use an IPO table?</h4>
 <p>An IPO table helps you:</p>
 <ul><li>identify information the algorithm needs;</li><li>avoid forgetting an input;</li><li>distinguish input data from calculated results;</li><li>identify what the algorithm must output;</li><li>plan the processing before writing pseudocode.</li></ul>
-<h3 id="important-distinction">Important distinction</h3>
+<h4 id="important-distinction">Important distinction</h4>
 <p>A value can be an input to one module and an output from another module. IPO describes the boundary of the particular algorithm or module being considered. Always be clear about which part of the system the question is asking you to analyse.</p>
 <hr>
-<h1 id="3-the-three-basic-algorithm-constructs">3. The three basic algorithm constructs</h1>
+<h2 id="3-the-three-basic-algorithm-constructs">3. The three basic algorithm constructs</h2>
 <p>The syllabus requires algorithms to use three basic constructs:</p>
 <ol><li>Sequence</li><li>Selection</li><li>Iteration (repetition)</li></ol>
 <p>Almost every introductory algorithm can be designed by combining these three constructs.</p>
-<h2 id="31-sequence">3.1 Sequence</h2>
+<h3 id="31-sequence">3.1 Sequence</h3>
 <p><strong>Sequence</strong> means instructions are carried out one after another, in the order in which they appear.</p>
 <p>Example:</p>
 <ol><li>Input the first number.</li><li>Input the second number.</li><li>Add the two numbers.</li><li>Output the total.</li></ol>
@@ -193,7 +194,7 @@ INPUT SecondNumber
 Total ← FirstNumber + SecondNumber
 OUTPUT Total</code></pre>
 <p>Each statement is performed in order. There is no decision or repetition in this example.</p>
-<h2 id="32-selection">3.2 Selection</h2>
+<h3 id="32-selection">3.2 Selection</h3>
 <p><strong>Selection</strong> allows an algorithm to choose which action to perform based on a condition.</p>
 <p>A condition is an expression that can be evaluated as TRUE or FALSE.</p>
 <p>Example: decide whether a student has passed.</p>
@@ -205,13 +206,13 @@ ELSE
 ENDIF</code></pre>
 <ul><li>If the condition is TRUE, the first branch is performed.</li><li>If the condition is FALSE, the ELSE branch is performed.</li><li>The algorithm continues after the selection structure.</li></ul>
 <p>The example uses a simple IF/ELSE structure. Chapter 3 explains the complete syntax, nested selection and CASE.</p>
-<h3 id="selection-without-an-else-branch">Selection without an ELSE branch</h3>
+<h4 id="selection-without-an-else-branch">Selection without an ELSE branch</h4>
 <p>Sometimes an action is only required when a condition is true.</p>
 <pre><code class="language-text">IF StockLevel = 0 THEN
     OUTPUT &quot;Out of stock&quot;
 ENDIF</code></pre>
 <p>If the condition is false, the algorithm skips the statements inside the IF and continues.</p>
-<h3 id="nested-selection">Nested selection</h3>
+<h4 id="nested-selection">Nested selection</h4>
 <p>A selection structure can be placed inside another selection structure. This is called <strong>nested selection</strong>.</p>
 <p>Example:</p>
 <pre><code class="language-text">IF Mark &gt;= 50 THEN
@@ -224,7 +225,7 @@ ELSE
     OUTPUT &quot;Not yet passed&quot;
 ENDIF</code></pre>
 <p>The inner decision is only considered when the outer condition is true.</p>
-<h2 id="33-iteration-repetition">3.3 Iteration (repetition)</h2>
+<h3 id="33-iteration-repetition">3.3 Iteration (repetition)</h3>
 <p><strong>Iteration</strong> means repeating one or more instructions.</p>
 <p>Iteration is useful when:</p>
 <ul><li>a task must be performed for several items;</li><li>input is required repeatedly;</li><li>a condition must be checked until it becomes true or false;</li><li>an algorithm must process every item in a collection.</li></ul>
@@ -239,10 +240,10 @@ NEXT Number</code></pre>
 UNTIL Password = &quot;ORBIT&quot;</code></pre>
 <p>This loop performs its body before checking the stopping condition, so the input is requested at least once.</p>
 <p>The full syntax and detailed comparison of count-controlled, pre-condition and post-condition loops are covered in Chapter 3. For Section 9, focus on recognising why repetition is needed and preserving the correct loop condition and order of steps.</p>
-<h3 id="choosing-the-correct-construct">Choosing the correct construct</h3>
-<div class="table-wrap"><table><thead><tr><th>Requirement</th><th>Construct</th></tr></thead><tbody><tr><td>Perform steps in a fixed order</td><td>Sequence</td></tr><tr><td>Choose between actions based on a condition</td><td>Selection</td></tr><tr><td>Repeat an action or group of actions</td><td>Iteration</td></tr></tbody></table></div>
+<h4 id="choosing-the-correct-construct">Choosing the correct construct</h4>
+<div class="table-wrap"><table><thead><tr><th scope="col">Requirement</th><th scope="col">Construct</th></tr></thead><tbody><tr><td>Perform steps in a fixed order</td><td>Sequence</td></tr><tr><td>Choose between actions based on a condition</td><td>Selection</td></tr><tr><td>Repeat an action or group of actions</td><td>Iteration</td></tr></tbody></table></div>
 <p>A single algorithm can use all three.</p>
-<h3 id="combined-example">Combined example</h3>
+<h4 id="combined-example">Combined example</h4>
 <p>Task: input five test marks, count how many are at least 50, and output the count.</p>
 <ul><li><strong>Sequence:</strong> initialise the counter before processing.</li><li><strong>Iteration:</strong> repeat input and checking five times.</li><li><strong>Selection:</strong> increase the counter only when the mark is at least 50.</li><li><strong>Sequence:</strong> output the final count after the loop.</li></ul>
 <pre><code class="language-text">PassCount ← 0
@@ -257,33 +258,33 @@ NEXT Index
 OUTPUT PassCount</code></pre>
 <p>Notice that the output is after the loop. If it were placed inside the loop, the algorithm would output an intermediate count repeatedly instead of only the final count.</p>
 <hr>
-<h1 id="4-documenting-algorithms">4. Documenting algorithms</h1>
+<h2 id="4-documenting-algorithms">4. Documenting algorithms</h2>
 <p>The syllabus requires you to document simple algorithms using:</p>
 <ul><li>structured English;</li><li>flowcharts;</li><li>pseudocode.</li></ul>
 <p>You must also be able to translate between them.</p>
 <p>The three forms describe the same underlying logic. The presentation changes, but the algorithm must not.</p>
-<h2 id="41-structured-english">4.1 Structured English</h2>
+<h3 id="41-structured-english">4.1 Structured English</h3>
 <p><strong>Structured English</strong> is a way of describing an algorithm using clear, ordered English statements and a structured layout.</p>
 <p>It uses precise actions and control words to show sequence, selection and repetition, but it is not written using the full formal syntax of a programming language.</p>
 <p>Example task: input three numbers and output the largest.</p>
 <p>Structured English:</p>
 <ol><li>Set the largest value to the first number.</li><li>Input the second number.</li><li>If the second number is greater than the largest value, replace the largest value with the second number.</li><li>Input the third number.</li><li>If the third number is greater than the largest value, replace the largest value with the third number.</li><li>Output the largest value.</li></ol>
 <p>This is structured because the steps are ordered and each decision is explicit.</p>
-<h3 id="writing-good-structured-english">Writing good structured English</h3>
+<h4 id="writing-good-structured-english">Writing good structured English</h4>
 <p>Use:</p>
 <ul><li>one clear action per step;</li><li>meaningful names for values;</li><li>explicit conditions;</li><li>clear instructions about what happens when a condition is true or false;</li><li>clear loop start and stop conditions;</li><li>a logical order.</li></ul>
 <p>Avoid:</p>
 <ul><li>vague statements such as “process the data”;</li><li>copying the question without explaining the operations;</li><li>missing initialisation;</li><li>forgetting to update a value inside a loop;</li><li>unclear words such as “it”, “this” or “the result” when several values are involved.</li></ul>
-<h3 id="structured-english-is-not-pseudocode">Structured English is not pseudocode</h3>
+<h4 id="structured-english-is-not-pseudocode">Structured English is not pseudocode</h4>
 <p>Structured English can describe an algorithm without using exact pseudocode syntax. If the question says “do not use pseudocode”, write numbered English steps and avoid formal code statements.</p>
 <p>If the question asks for pseudocode, use the Cambridge pseudocode conventions taught in Chapter 3.</p>
-<h2 id="42-flowcharts">4.2 Flowcharts</h2>
+<h3 id="42-flowcharts">4.2 Flowcharts</h3>
 <p>A <strong>flowchart</strong> is a diagram that represents an algorithm using standard symbols connected by arrows.</p>
 <p>The symbols show the type of action being performed. The arrows show the direction in which the algorithm proceeds.</p>
-<h3 id="common-flowchart-symbols">Common flowchart symbols</h3>
-<div class="table-wrap"><table><thead><tr><th>Symbol</th><th>Shape</th><th>Purpose</th></tr></thead><tbody><tr><td>Terminator</td><td>Oval / rounded terminal</td><td>Start or end of the algorithm</td></tr><tr><td>Process</td><td>Rectangle</td><td>An operation, calculation or assignment</td></tr><tr><td>Input/output</td><td>Parallelogram</td><td>Data input or output</td></tr><tr><td>Decision</td><td>Diamond</td><td>Tests a condition and branches according to the result</td></tr><tr><td>Flow line</td><td>Arrow</td><td>Shows the direction of control</td></tr></tbody></table></div>
+<h4 id="common-flowchart-symbols">Common flowchart symbols</h4>
+<div class="table-wrap"><table><thead><tr><th scope="col">Symbol</th><th scope="col">Shape</th><th scope="col">Purpose</th></tr></thead><tbody><tr><td>Terminator</td><td>Oval / rounded terminal</td><td>Start or end of the algorithm</td></tr><tr><td>Process</td><td>Rectangle</td><td>An operation, calculation or assignment</td></tr><tr><td>Input/output</td><td>Parallelogram</td><td>Data input or output</td></tr><tr><td>Decision</td><td>Diamond</td><td>Tests a condition and branches according to the result</td></tr><tr><td>Flow line</td><td>Arrow</td><td>Shows the direction of control</td></tr></tbody></table></div>
 <p>A decision normally has two outgoing branches, labelled to show the possible results, such as <strong>Yes/No</strong> or <strong>True/False</strong>.</p>
-<h3 id="simple-flowchart-example-pass-or-not-yet-passed">Simple flowchart example: pass or not yet passed</h3>
+<h4 id="simple-flowchart-example-pass-or-not-yet-passed">Simple flowchart example: pass or not yet passed</h4>
 <pre class="mermaid">flowchart TD
     A([Start]) --&gt; B[/Input Mark/]
     B --&gt; C{Mark &gt;= 50?}
@@ -291,22 +292,22 @@ OUTPUT PassCount</code></pre>
     C --&gt;|No| E[/Output &quot;Not yet passed&quot;/]
     D --&gt; F([End])
     E --&gt; F</pre>
-<h3 id="flowchart-rules">Flowchart rules</h3>
+<h4 id="flowchart-rules">Flowchart rules</h4>
 <ol><li>Use the correct symbol for each operation.</li><li>Connect symbols using arrows.</li><li>Make the direction of flow clear.</li><li>Label decision branches.</li><li>Ensure every branch leads to the correct next step.</li><li>Make loops return to the correct point in the algorithm.</li><li>Include a clear start and end where appropriate.</li><li>Do not leave a branch unconnected or create an accidental infinite loop.</li></ol>
-<h3 id="flowchart-decisions">Flowchart decisions</h3>
+<h4 id="flowchart-decisions">Flowchart decisions</h4>
 <p>A decision symbol contains a condition, not an action.</p>
 <p>Correct decision:</p>
 <blockquote><p>Is Mark &gt;= 50?</p></blockquote>
 <p>The two outgoing arrows can be labelled Yes and No.</p>
 <p>An action such as “add 1 to PassCount” belongs in a process rectangle, not inside a decision diamond.</p>
-<h3 id="flowchart-loops">Flowchart loops</h3>
+<h4 id="flowchart-loops">Flowchart loops</h4>
 <p>A loop is shown by an arrow that returns to an earlier part of the flowchart.</p>
 <p>For a count-controlled loop, the flowchart must show:</p>
 <ul><li>initialisation of the loop counter;</li><li>the test that controls whether another repetition occurs;</li><li>the repeated action;</li><li>the counter update;</li><li>the correct exit path.</li></ul>
 <p>For a sentinel-controlled loop, the flowchart must show the sentinel test and must not accidentally store the sentinel as ordinary data if the task says it is only a stopping value.</p>
-<h3 id="common-flowchart-mistakes">Common flowchart mistakes</h3>
+<h4 id="common-flowchart-mistakes">Common flowchart mistakes</h4>
 <ul><li>Missing the initialisation step.</li><li>Using the wrong comparison operator.</li><li>Reversing the Yes and No branches.</li><li>Forgetting to increment or update a counter.</li><li>Checking the stopping condition at the wrong point.</li><li>Repeating the input step without processing the input.</li><li>Storing a sentinel value when it should only terminate the input.</li><li>Ending the flowchart before all required outputs are produced.</li><li>Drawing a loop arrow to the wrong symbol.</li></ul>
-<h2 id="43-pseudocode">4.3 Pseudocode</h2>
+<h3 id="43-pseudocode">4.3 Pseudocode</h3>
 <p><strong>Pseudocode</strong> is a structured, language-independent way of describing an algorithm using conventions that resemble programming statements.</p>
 <p>It is not a specific programming language. Its purpose is to communicate the algorithm clearly without requiring the candidate to write Java, Python or another programming language.</p>
 <p>Example:</p>
@@ -317,18 +318,18 @@ ELSE
     OUTPUT &quot;Not yet passed&quot;
 ENDIF</code></pre>
 <p>Pseudocode makes the sequence, conditions and repeated operations precise.</p>
-<h3 id="basic-pseudocode-conventions">Basic pseudocode conventions</h3>
+<h4 id="basic-pseudocode-conventions">Basic pseudocode conventions</h4>
 <p>For this chapter, recognise these common forms:</p>
-<div class="table-wrap"><table><thead><tr><th>Purpose</th><th>Example</th></tr></thead><tbody><tr><td>Input</td><td><code>INPUT Mark</code></td></tr><tr><td>Output</td><td><code>OUTPUT Mark</code></td></tr><tr><td>Assignment</td><td><code>Total ← FirstNumber + SecondNumber</code></td></tr><tr><td>Selection</td><td><code>IF Condition THEN ... ELSE ... ENDIF</code></td></tr><tr><td>Count-controlled repetition</td><td><code>FOR Index ← 1 TO 5 ... NEXT Index</code></td></tr><tr><td>Pre-condition repetition</td><td><code>WHILE Condition ... ENDWHILE</code></td></tr><tr><td>Post-condition repetition</td><td><code>REPEAT ... UNTIL Condition</code></td></tr><tr><td>Comment</td><td><code>// Explain the purpose of this step</code></td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th scope="col">Purpose</th><th scope="col">Example</th></tr></thead><tbody><tr><td>Input</td><td><code>INPUT Mark</code></td></tr><tr><td>Output</td><td><code>OUTPUT Mark</code></td></tr><tr><td>Assignment</td><td><code>Total ← FirstNumber + SecondNumber</code></td></tr><tr><td>Selection</td><td><code>IF Condition THEN ... ELSE ... ENDIF</code></td></tr><tr><td>Count-controlled repetition</td><td><code>FOR Index ← 1 TO 5 ... NEXT Index</code></td></tr><tr><td>Pre-condition repetition</td><td><code>WHILE Condition ... ENDWHILE</code></td></tr><tr><td>Post-condition repetition</td><td><code>REPEAT ... UNTIL Condition</code></td></tr><tr><td>Comment</td><td><code>// Explain the purpose of this step</code></td></tr></tbody></table></div>
 <p>The official Cambridge pseudocode guide and examination Insert control exact syntax and available built-in functions. Detailed syntax, declarations, types, operators, procedures and functions are taught in Chapter 3.</p>
-<h3 id="pseudocode-quality-checklist">Pseudocode quality checklist</h3>
+<h4 id="pseudocode-quality-checklist">Pseudocode quality checklist</h4>
 <ul><li>Are all required inputs obtained?</li><li>Are values initialised before they are used?</li><li>Are calculations and conditions correct?</li><li>Are all branches accounted for?</li><li>Does every loop have a valid stopping condition?</li><li>Are values updated inside the correct part of the loop?</li><li>Are outputs produced at the correct time?</li><li>Are identifier names meaningful and consistent?</li></ul>
-<h2 id="44-translating-between-representations">4.4 Translating between representations</h2>
+<h3 id="44-translating-between-representations">4.4 Translating between representations</h3>
 <p>The same algorithm can be represented in different forms.</p>
 <p>When translating, preserve:</p>
 <ul><li>the order of operations;</li><li>the conditions being tested;</li><li>which action happens on each branch;</li><li>the number of repetitions;</li><li>the loop&#39;s starting point and stopping condition;</li><li>the values updated and the point at which they are updated;</li><li>the outputs and when they occur.</li></ul>
 <p>Do not change the algorithm simply because the representation changes.</p>
-<h3 id="translation-example-count-positive-values">Translation example: count positive values</h3>
+<h4 id="translation-example-count-positive-values">Translation example: count positive values</h4>
 <p>Task: input four integers and output how many are positive.</p>
 <p><strong>Structured English</strong></p>
 <ol><li>Set PositiveCount to zero.</li><li>Repeat four times:</li></ol>
@@ -348,10 +349,10 @@ OUTPUT PositiveCount</code></pre>
 <p><strong>Flowchart logic</strong></p>
 <ul><li>Start.</li><li>Set PositiveCount to zero.</li><li>Set Index to one.</li><li>Test whether Index is within the four required repetitions.</li><li>If yes, input Number.</li><li>Test whether Number is greater than zero.</li><li>If yes, increment PositiveCount.</li><li>Increment Index.</li><li>Return to the loop test.</li><li>If no more repetitions remain, output PositiveCount.</li><li>End.</li></ul>
 <p>All three descriptions perform the same task.</p>
-<h3 id="how-to-check-a-translation">How to check a translation</h3>
+<h4 id="how-to-check-a-translation">How to check a translation</h4>
 <p>Use a small set of sample inputs and mentally follow both representations.</p>
 <p>For example, inputs 4, -2, 0 and 7 should produce a count of 2. If the flowchart produces 3 or the pseudocode produces 1, at least one representation does not preserve the intended logic.</p>
-<h3 id="complete-conversion-example-structured-english-flowchart-pseudocode">Complete conversion example: structured English ↔ flowchart ↔ pseudocode</h3>
+<h4 id="complete-conversion-example-structured-english-flowchart-pseudocode">Complete conversion example: structured English ↔ flowchart ↔ pseudocode</h4>
 <p>Task: input exactly five integers and output how many are positive.</p>
 <p><strong>Structured English</strong></p>
 <ol><li>Set PositiveCount to zero.</li><li>Repeat five times:</li></ol>
@@ -385,17 +386,17 @@ OUTPUT PositiveCount</code></pre>
 <ul><li>The first structured-English step becomes the initialisation process.</li><li>“Repeat five times” becomes a loop counter and a decision that checks whether the counter is still within the required range.</li><li>“Input Number” becomes an input/output symbol and an <code>INPUT</code> statement.</li><li>“If Number is greater than zero” becomes a decision diamond and an <code>IF</code> statement.</li><li>The increment occurs only on the Yes/True branch.</li><li>The loop counter is updated on both paths, so the algorithm cannot get stuck when a number is zero or negative.</li><li>When five values have been processed, the algorithm outputs the count and ends.</li></ul>
 <p><strong>Trace check</strong></p>
 <p>For inputs 4, -2, 0, 7 and 1, the counter changes as follows:</p>
-<div class="table-wrap"><table><thead><tr><th>Input</th><th>Is it positive?</th><th>PositiveCount after processing</th></tr></thead><tbody><tr><td>4</td><td>Yes</td><td>1</td></tr><tr><td>-2</td><td>No</td><td>1</td></tr><tr><td>0</td><td>No</td><td>1</td></tr><tr><td>7</td><td>Yes</td><td>2</td></tr><tr><td>1</td><td>Yes</td><td>3</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th scope="col">Input</th><th scope="col">Is it positive?</th><th scope="col">PositiveCount after processing</th></tr></thead><tbody><tr><td>4</td><td>Yes</td><td>1</td></tr><tr><td>-2</td><td>No</td><td>1</td></tr><tr><td>0</td><td>No</td><td>1</td></tr><tr><td>7</td><td>Yes</td><td>2</td></tr><tr><td>1</td><td>Yes</td><td>3</td></tr></tbody></table></div>
 <p>The expected output is 3. The structured English, flowchart and pseudocode must all produce this same result.</p>
 <hr>
-<h1 id="5-stepwise-refinement">5. Stepwise refinement</h1>
+<h2 id="5-stepwise-refinement">5. Stepwise refinement</h2>
 <p><strong>Stepwise refinement</strong> is the process of developing an algorithm by gradually increasing its level of detail until each step is clear enough to be programmed.</p>
 <p>You start with a high-level description of the task. You then break each broad step into smaller, more precise steps. You continue refining until the algorithm is sufficiently detailed for implementation.</p>
 <p>The key idea is <strong>progressively increasing detail</strong>.</p>
-<h3 id="why-use-stepwise-refinement">Why use stepwise refinement?</h3>
+<h4 id="why-use-stepwise-refinement">Why use stepwise refinement?</h4>
 <p>It can:</p>
 <ul><li>make a complex task easier to design;</li><li>reveal missing operations or decisions;</li><li>help identify the inputs and outputs of each stage;</li><li>make the algorithm easier to review;</li><li>expose problems before coding begins;</li><li>produce steps that can be translated into program statements.</li></ul>
-<h3 id="example-produce-a-list-of-students-who-passed">Example: produce a list of students who passed</h3>
+<h4 id="example-produce-a-list-of-students-who-passed">Example: produce a list of students who passed</h4>
 <p><strong>Level 1 — high-level algorithm</strong></p>
 <ol><li>Obtain student marks.</li><li>Identify students who passed.</li><li>Produce a list of students who passed.</li></ol>
 <p>These steps are understandable, but they are not detailed enough to program.</p>
@@ -407,52 +408,52 @@ OUTPUT PositiveCount</code></pre>
 <ul><li style="margin-left:1.6500000000000001rem">Obtain the current student&#39;s ID and mark.</li><li style="margin-left:1.6500000000000001rem">If the mark is at least 50, increase PassCount and store the ID in the next available pass-list position.</li><li style="margin-left:1.6500000000000001rem">Move to the next student.</li></ul>
 <ol><li>Output the IDs stored in the pass list.</li></ol>
 <p>The algorithm now identifies the initialisation, repeated processing, decision, update and output.</p>
-<h3 id="recognising-when-refinement-is-complete">Recognising when refinement is complete</h3>
+<h4 id="recognising-when-refinement-is-complete">Recognising when refinement is complete</h4>
 <p>A step is sufficiently refined when the operation is unambiguous and can be translated into one or more program statements without the programmer having to invent missing logic.</p>
 <p>For example:</p>
 <ul><li>“Process the students” is too vague.</li><li>“For each student, compare the mark with 50 and store the ID if the mark is at least 50” is much more precise.</li></ul>
-<h3 id="stepwise-refinement-versus-decomposition">Stepwise refinement versus decomposition</h3>
+<h4 id="stepwise-refinement-versus-decomposition">Stepwise refinement versus decomposition</h4>
 <p>These ideas are related but not identical.</p>
-<div class="table-wrap"><table><thead><tr><th>Decomposition</th><th>Stepwise refinement</th></tr></thead><tbody><tr><td>Divides a problem into separate sub-problems</td><td>Adds detail to each step of an algorithm</td></tr><tr><td>Focuses on the organisation of the overall problem</td><td>Focuses on progressively clarifying the solution</td></tr><tr><td>May lead to separate modules</td><td>Leads to implementable algorithm steps</td></tr><tr><td>Example: split a school system into registration, allocation and reporting</td><td>Example: refine “allocate students” into checks, decisions, updates and outputs</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th scope="col">Decomposition</th><th scope="col">Stepwise refinement</th></tr></thead><tbody><tr><td>Divides a problem into separate sub-problems</td><td>Adds detail to each step of an algorithm</td></tr><tr><td>Focuses on the organisation of the overall problem</td><td>Focuses on progressively clarifying the solution</td></tr><tr><td>May lead to separate modules</td><td>Leads to implementable algorithm steps</td></tr><tr><td>Example: split a school system into registration, allocation and reporting</td><td>Example: refine “allocate students” into checks, decisions, updates and outputs</td></tr></tbody></table></div>
 <p>A problem can be decomposed into modules, and each module&#39;s algorithm can then be refined.</p>
-<h3 id="exam-answer-pattern">Exam answer pattern</h3>
+<h4 id="exam-answer-pattern">Exam answer pattern</h4>
 <p>If asked to explain stepwise refinement, include both parts:</p>
 <ol><li>Increase the detail of an algorithm / break the task into smaller steps.</li><li>Continue until the steps are detailed enough to be translated into program code.</li></ol>
 <p>A definition that only says “make the algorithm better” is not precise enough.</p>
 <hr>
-<h1 id="6-logic-statements">6. Logic statements</h1>
+<h2 id="6-logic-statements">6. Logic statements</h2>
 <p>Algorithms use logic statements to make decisions. A logic statement is an expression that evaluates to either <strong>TRUE</strong> or <strong>FALSE</strong>.</p>
 <p>Logic is used in selection and iteration, for example:</p>
 <ul><li>deciding whether a mark is a pass;</li><li>checking whether a value is within an allowed range;</li><li>deciding whether a student is eligible;</li><li>deciding whether a loop should continue.</li></ul>
-<h2 id="61-comparison-operators">6.1 Comparison operators</h2>
+<h3 id="61-comparison-operators">6.1 Comparison operators</h3>
 <p>A comparison tests the relationship between two values.</p>
-<div class="table-wrap"><table><thead><tr><th>Operator</th><th>Meaning</th><th>Example</th></tr></thead><tbody><tr><td><code>=</code></td><td>Equal to</td><td><code>Mark = 50</code></td></tr><tr><td><code>&lt;&gt;</code></td><td>Not equal to</td><td><code>Status &lt;&gt; &quot;Closed&quot;</code></td></tr><tr><td><code>&lt;</code></td><td>Less than</td><td><code>Age &lt; 18</code></td></tr><tr><td><code>&gt;</code></td><td>Greater than</td><td><code>Score &gt; 70</code></td></tr><tr><td><code>&lt;=</code></td><td>Less than or equal to</td><td><code>Capacity &lt;= 30</code></td></tr><tr><td><code>&gt;=</code></td><td>Greater than or equal to</td><td><code>Mark &gt;= 50</code></td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th scope="col">Operator</th><th scope="col">Meaning</th><th scope="col">Example</th></tr></thead><tbody><tr><td><code>=</code></td><td>Equal to</td><td><code>Mark = 50</code></td></tr><tr><td><code>&lt;&gt;</code></td><td>Not equal to</td><td><code>Status &lt;&gt; &quot;Closed&quot;</code></td></tr><tr><td><code>&lt;</code></td><td>Less than</td><td><code>Age &lt; 18</code></td></tr><tr><td><code>&gt;</code></td><td>Greater than</td><td><code>Score &gt; 70</code></td></tr><tr><td><code>&lt;=</code></td><td>Less than or equal to</td><td><code>Capacity &lt;= 30</code></td></tr><tr><td><code>&gt;=</code></td><td>Greater than or equal to</td><td><code>Mark &gt;= 50</code></td></tr></tbody></table></div>
 <p>Check the exact operators in the Cambridge pseudocode guide. Do not replace them with symbols from another programming language.</p>
 <p>Example:</p>
 <p>If Mark is 63, then:</p>
 <ul><li><code>Mark &gt;= 50</code> is TRUE.</li><li><code>Mark = 50</code> is FALSE.</li><li><code>Mark &lt; 50</code> is FALSE.</li></ul>
-<h2 id="62-logical-operators">6.2 Logical operators</h2>
+<h3 id="62-logical-operators">6.2 Logical operators</h3>
 <p>Logical operators combine or change Boolean conditions.</p>
-<div class="table-wrap"><table><thead><tr><th>Operator</th><th>Meaning</th></tr></thead><tbody><tr><td><code>AND</code></td><td>TRUE only when both conditions are TRUE</td></tr><tr><td><code>OR</code></td><td>TRUE when at least one condition is TRUE</td></tr><tr><td><code>NOT</code></td><td>Reverses TRUE to FALSE or FALSE to TRUE</td></tr></tbody></table></div>
-<h3 id="and">AND</h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">Operator</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>AND</code></td><td>TRUE only when both conditions are TRUE</td></tr><tr><td><code>OR</code></td><td>TRUE when at least one condition is TRUE</td></tr><tr><td><code>NOT</code></td><td>Reverses TRUE to FALSE or FALSE to TRUE</td></tr></tbody></table></div>
+<h4 id="and">AND</h4>
 <p>Both conditions must be true.</p>
 <p>Example:</p>
 <pre><code class="language-text">Mark &gt;= 50 AND Attendance &gt;= 80</code></pre>
 <p>A student qualifies only if the mark is at least 50 <strong>and</strong> attendance is at least 80%.</p>
-<div class="table-wrap"><table><thead><tr><th>First condition</th><th>Second condition</th><th>Result of AND</th></tr></thead><tbody><tr><td>TRUE</td><td>TRUE</td><td>TRUE</td></tr><tr><td>TRUE</td><td>FALSE</td><td>FALSE</td></tr><tr><td>FALSE</td><td>TRUE</td><td>FALSE</td></tr><tr><td>FALSE</td><td>FALSE</td><td>FALSE</td></tr></tbody></table></div>
-<h3 id="or">OR</h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">First condition</th><th scope="col">Second condition</th><th scope="col">Result of AND</th></tr></thead><tbody><tr><td>TRUE</td><td>TRUE</td><td>TRUE</td></tr><tr><td>TRUE</td><td>FALSE</td><td>FALSE</td></tr><tr><td>FALSE</td><td>TRUE</td><td>FALSE</td></tr><tr><td>FALSE</td><td>FALSE</td><td>FALSE</td></tr></tbody></table></div>
+<h4 id="or">OR</h4>
 <p>At least one condition must be true.</p>
 <p>Example:</p>
 <pre><code class="language-text">HasStudentCard = TRUE OR HasVisitorPass = TRUE</code></pre>
 <p>Entry is allowed if the person has a student card or a visitor pass (or both).</p>
-<div class="table-wrap"><table><thead><tr><th>First condition</th><th>Second condition</th><th>Result of OR</th></tr></thead><tbody><tr><td>TRUE</td><td>TRUE</td><td>TRUE</td></tr><tr><td>TRUE</td><td>FALSE</td><td>TRUE</td></tr><tr><td>FALSE</td><td>TRUE</td><td>TRUE</td></tr><tr><td>FALSE</td><td>FALSE</td><td>FALSE</td></tr></tbody></table></div>
-<h3 id="not">NOT</h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">First condition</th><th scope="col">Second condition</th><th scope="col">Result of OR</th></tr></thead><tbody><tr><td>TRUE</td><td>TRUE</td><td>TRUE</td></tr><tr><td>TRUE</td><td>FALSE</td><td>TRUE</td></tr><tr><td>FALSE</td><td>TRUE</td><td>TRUE</td></tr><tr><td>FALSE</td><td>FALSE</td><td>FALSE</td></tr></tbody></table></div>
+<h4 id="not">NOT</h4>
 <p>NOT reverses the result.</p>
 <p>Example:</p>
 <pre><code class="language-text">NOT IsRegistered</code></pre>
 <p>This condition is TRUE when IsRegistered is FALSE.</p>
-<div class="table-wrap"><table><thead><tr><th>Condition</th><th>Result of NOT</th></tr></thead><tbody><tr><td>TRUE</td><td>FALSE</td></tr><tr><td>FALSE</td><td>TRUE</td></tr></tbody></table></div>
-<h2 id="63-combining-conditions">6.3 Combining conditions</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Condition</th><th scope="col">Result of NOT</th></tr></thead><tbody><tr><td>TRUE</td><td>FALSE</td></tr><tr><td>FALSE</td><td>TRUE</td></tr></tbody></table></div>
+<h3 id="63-combining-conditions">6.3 Combining conditions</h3>
 <p>A problem may require more than one logical operator.</p>
 <p>Example: a student is eligible if their mark is at least 50 and they are either registered or have special permission.</p>
 <pre><code class="language-text">Mark &gt;= 50 AND (IsRegistered = TRUE OR HasPermission = TRUE)</code></pre>
@@ -462,16 +463,16 @@ OUTPUT PositiveCount</code></pre>
 <p>Then:</p>
 <ul><li><code>Mark &gt;= 50</code> is TRUE.</li><li><code>IsRegistered = TRUE</code> is FALSE.</li><li><code>HasPermission = TRUE</code> is TRUE.</li><li>The bracketed OR is TRUE.</li><li>TRUE AND TRUE gives TRUE.</li></ul>
 <p>The student is eligible.</p>
-<h3 id="why-brackets-are-important">Why brackets are important</h3>
+<h4 id="why-brackets-are-important">Why brackets are important</h4>
 <p>Consider:</p>
 <pre><code class="language-text">A = TRUE OR B = TRUE AND C = TRUE</code></pre>
 <p>Without clear grouping, it may be difficult to see which conditions are intended to be evaluated together. Use brackets to make the intended logic explicit, especially when translating a sentence containing AND and OR.</p>
 <p>Do not add brackets randomly. Group the conditions according to the meaning of the problem.</p>
-<h2 id="64-translate-words-into-logic">6.4 Translate words into logic</h2>
-<div class="table-wrap"><table><thead><tr><th>Wording in a question</th><th>Logical meaning</th></tr></thead><tbody><tr><td>Both A and B</td><td><code>A AND B</code></td></tr><tr><td>A as well as B</td><td><code>A AND B</code></td></tr><tr><td>A or B or both</td><td><code>A OR B</code></td></tr><tr><td>Neither A nor B</td><td><code>NOT A AND NOT B</code></td></tr><tr><td>A is not B</td><td><code>A &lt;&gt; B</code></td></tr><tr><td>At least 50</td><td><code>Value &gt;= 50</code></td></tr><tr><td>More than 50</td><td><code>Value &gt; 50</code></td></tr><tr><td>No more than 50</td><td><code>Value &lt;= 50</code></td></tr><tr><td>Between 10 and 20 inclusive</td><td><code>Value &gt;= 10 AND Value &lt;= 20</code></td></tr><tr><td>Outside the range 10 to 20</td><td><code>Value &lt; 10 OR Value &gt; 20</code></td></tr></tbody></table></div>
+<h3 id="64-translate-words-into-logic">6.4 Translate words into logic</h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">Wording in a question</th><th scope="col">Logical meaning</th></tr></thead><tbody><tr><td>Both A and B</td><td><code>A AND B</code></td></tr><tr><td>A as well as B</td><td><code>A AND B</code></td></tr><tr><td>A or B or both</td><td><code>A OR B</code></td></tr><tr><td>Neither A nor B</td><td><code>NOT A AND NOT B</code></td></tr><tr><td>A is not B</td><td><code>A &lt;&gt; B</code></td></tr><tr><td>At least 50</td><td><code>Value &gt;= 50</code></td></tr><tr><td>More than 50</td><td><code>Value &gt; 50</code></td></tr><tr><td>No more than 50</td><td><code>Value &lt;= 50</code></td></tr><tr><td>Between 10 and 20 inclusive</td><td><code>Value &gt;= 10 AND Value &lt;= 20</code></td></tr><tr><td>Outside the range 10 to 20</td><td><code>Value &lt; 10 OR Value &gt; 20</code></td></tr></tbody></table></div>
 <p>Pay particular attention to <strong>inclusive</strong> and <strong>exclusive</strong> boundaries.</p>
 <ul><li>“At least 10” includes 10.</li><li>“More than 10” excludes 10.</li><li>“At most 10” includes 10.</li><li>“Less than 10” excludes 10.</li></ul>
-<h2 id="65-build-a-condition-from-a-scenario">6.5 Build a condition from a scenario</h2>
+<h3 id="65-build-a-condition-from-a-scenario">6.5 Build a condition from a scenario</h3>
 <p>Suppose a room may be allocated only when:</p>
 <ul><li>the student is registered; and</li><li>the room has at least one place remaining.</li></ul>
 <p>A suitable condition is:</p>
@@ -481,39 +482,39 @@ OUTPUT PositiveCount</code></pre>
 <p>A suitable condition is:</p>
 <pre><code class="language-text">PlacesRemaining = 0 OR RoomClosed = TRUE</code></pre>
 <p>The correct logic comes from the exact wording of the scenario. Do not assume that “and” and “or” are interchangeable.</p>
-<h2 id="66-common-logic-mistakes">6.6 Common logic mistakes</h2>
+<h3 id="66-common-logic-mistakes">6.6 Common logic mistakes</h3>
 <ul><li>Using AND when the question says at least one condition may be true.</li><li>Using OR when both conditions must be true.</li><li>Forgetting NOT or reversing its meaning.</li><li>Using <code>&gt;</code> instead of <code>&gt;=</code> when the boundary is included.</li><li>Using <code>&lt;</code> instead of <code>&lt;=</code> when the boundary is included.</li><li>Forgetting brackets around grouped conditions.</li><li>Checking the wrong variable.</li><li>Writing a condition that checks only part of the stated rule.</li><li>Reversing a decision branch when translating a flowchart.</li></ul>
 <p>A useful habit is to test your condition with one example that should be accepted and one that should be rejected.</p>
 <hr>
-<h1 id="7-a-complete-worked-design">7. A complete worked design</h1>
+<h2 id="7-a-complete-worked-design">7. A complete worked design</h2>
 <p>This worked example combines the main skills in Section 9.</p>
-<h2 id="problem-count-students-who-meet-the-entry-conditions">Problem: count students who meet the entry conditions</h2>
+<h3 id="problem-count-students-who-meet-the-entry-conditions">Problem: count students who meet the entry conditions</h3>
 <p>A school event accepts students who are registered and whose year group is between 10 and 12 inclusive. The program processes six students. For each student, it receives:</p>
 <ul><li>a student ID;</li><li>a registration status;</li><li>a year group.</li></ul>
 <p>The program must count the students who meet both conditions and output the final count.</p>
-<h3 id="step-1-understand-the-task">Step 1 — Understand the task</h3>
+<h4 id="step-1-understand-the-task">Step 1 — Understand the task</h4>
 <p>The algorithm must process six students. A student is counted only when:</p>
 <ol><li>the student is registered; and</li><li>the year group is at least 10 and no more than 12.</li></ol>
-<h3 id="step-2-apply-abstraction">Step 2 — Apply abstraction</h3>
+<h4 id="step-2-apply-abstraction">Step 2 — Apply abstraction</h4>
 <p>The system may contain many other student details, but this task only needs:</p>
 <ul><li>student ID, to identify the student being processed;</li><li>registration status, to decide whether the student is registered;</li><li>year group, to check the allowed range.</li></ul>
 <p>Details such as home address and parent telephone number do not affect this counting task and can be excluded from the abstract model.</p>
-<h3 id="step-3-decompose-the-task">Step 3 — Decompose the task</h3>
+<h4 id="step-3-decompose-the-task">Step 3 — Decompose the task</h4>
 <p>The algorithm can be divided into:</p>
 <ol><li>initialise the count;</li><li>obtain the data for each student;</li><li>check the registration and year-group conditions;</li><li>increase the count when both conditions are satisfied;</li><li>output the count.</li></ol>
-<h3 id="step-4-identify-ipo">Step 4 — Identify IPO</h3>
-<div class="table-wrap"><table><thead><tr><th>Input</th><th>Process</th><th>Output</th></tr></thead><tbody><tr><td>Student ID</td><td>Check registration status</td><td>Number of eligible students</td></tr><tr><td>Registration status</td><td>Check year group is 10–12 inclusive</td><td></td></tr><tr><td>Year group</td><td>Increase count if both rules are satisfied</td><td></td></tr></tbody></table></div>
-<h3 id="step-5-identifier-table">Step 5 — Identifier table</h3>
-<div class="table-wrap"><table><thead><tr><th>Identifier</th><th>Type</th><th>Purpose</th></tr></thead><tbody><tr><td><code>StudentID</code></td><td>STRING</td><td>Stores the ID of the student currently being processed</td></tr><tr><td><code>IsRegistered</code></td><td>BOOLEAN</td><td>Stores whether the student is registered</td></tr><tr><td><code>YearGroup</code></td><td>INTEGER</td><td>Stores the student&#39;s year group</td></tr><tr><td><code>EligibleCount</code></td><td>INTEGER</td><td>Counts students who meet both conditions</td></tr><tr><td><code>Index</code></td><td>INTEGER</td><td>Tracks which of the six students is being processed</td></tr></tbody></table></div>
-<h3 id="step-6-logic-statement">Step 6 — Logic statement</h3>
+<h4 id="step-4-identify-ipo">Step 4 — Identify IPO</h4>
+<div class="table-wrap"><table><thead><tr><th scope="col">Input</th><th scope="col">Process</th><th scope="col">Output</th></tr></thead><tbody><tr><td>Student ID</td><td>Check registration status</td><td>Number of eligible students</td></tr><tr><td>Registration status</td><td>Check year group is 10–12 inclusive</td><td></td></tr><tr><td>Year group</td><td>Increase count if both rules are satisfied</td><td></td></tr></tbody></table></div>
+<h4 id="step-5-identifier-table">Step 5 — Identifier table</h4>
+<div class="table-wrap"><table><thead><tr><th scope="col">Identifier</th><th scope="col">Type</th><th scope="col">Purpose</th></tr></thead><tbody><tr><td><code>StudentID</code></td><td>STRING</td><td>Stores the ID of the student currently being processed</td></tr><tr><td><code>IsRegistered</code></td><td>BOOLEAN</td><td>Stores whether the student is registered</td></tr><tr><td><code>YearGroup</code></td><td>INTEGER</td><td>Stores the student&#39;s year group</td></tr><tr><td><code>EligibleCount</code></td><td>INTEGER</td><td>Counts students who meet both conditions</td></tr><tr><td><code>Index</code></td><td>INTEGER</td><td>Tracks which of the six students is being processed</td></tr></tbody></table></div>
+<h4 id="step-6-logic-statement">Step 6 — Logic statement</h4>
 <p>The student is eligible only if both conditions are true:</p>
 <pre><code class="language-text">IsRegistered = TRUE AND (YearGroup &gt;= 10 AND YearGroup &lt;= 12)</code></pre>
 <p>The brackets make the year-group range explicit.</p>
-<h3 id="step-7-structured-english">Step 7 — Structured English</h3>
+<h4 id="step-7-structured-english">Step 7 — Structured English</h4>
 <ol><li>Set EligibleCount to zero.</li><li>Repeat six times:</li></ol>
 <ul><li style="margin-left:1.6500000000000001rem">Input StudentID.</li><li style="margin-left:1.6500000000000001rem">Input IsRegistered.</li><li style="margin-left:1.6500000000000001rem">Input YearGroup.</li><li style="margin-left:1.6500000000000001rem">If IsRegistered is TRUE and YearGroup is at least 10 and no more than 12, increase EligibleCount by one.</li></ul>
 <ol><li>Output EligibleCount.</li></ol>
-<h3 id="step-8-pseudocode">Step 8 — Pseudocode</h3>
+<h4 id="step-8-pseudocode">Step 8 — Pseudocode</h4>
 <pre><code class="language-text">EligibleCount ← 0
 
 FOR Index ← 1 TO 6
@@ -529,24 +530,24 @@ NEXT Index
 
 OUTPUT EligibleCount</code></pre>
 <p>The line break in the condition is only for readability; it is one logical condition.</p>
-<h3 id="step-9-check-the-algorithm">Step 9 — Check the algorithm</h3>
+<h4 id="step-9-check-the-algorithm">Step 9 — Check the algorithm</h4>
 <p>Suppose the six students have these values:</p>
-<div class="table-wrap"><table><thead><tr><th>Student</th><th>Registered?</th><th>Year group</th><th>Counted?</th></tr></thead><tbody><tr><td>A</td><td>TRUE</td><td>10</td><td>Yes</td></tr><tr><td>B</td><td>TRUE</td><td>12</td><td>Yes</td></tr><tr><td>C</td><td>TRUE</td><td>13</td><td>No — outside range</td></tr><tr><td>D</td><td>FALSE</td><td>11</td><td>No — not registered</td></tr><tr><td>E</td><td>TRUE</td><td>9</td><td>No — outside range</td></tr><tr><td>F</td><td>FALSE</td><td>12</td><td>No — not registered</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th scope="col">Student</th><th scope="col">Registered?</th><th scope="col">Year group</th><th scope="col">Counted?</th></tr></thead><tbody><tr><td>A</td><td>TRUE</td><td>10</td><td>Yes</td></tr><tr><td>B</td><td>TRUE</td><td>12</td><td>Yes</td></tr><tr><td>C</td><td>TRUE</td><td>13</td><td>No — outside range</td></tr><tr><td>D</td><td>FALSE</td><td>11</td><td>No — not registered</td></tr><tr><td>E</td><td>TRUE</td><td>9</td><td>No — outside range</td></tr><tr><td>F</td><td>FALSE</td><td>12</td><td>No — not registered</td></tr></tbody></table></div>
 <p>The expected final output is <strong>2</strong>.</p>
 <p>This check confirms that the algorithm:</p>
 <ul><li>processes six students;</li><li>checks both requirements;</li><li>includes years 10 and 12;</li><li>rejects year 9 and year 13;</li><li>does not count an unregistered student;</li><li>outputs the final count after all six students have been processed.</li></ul>
 <hr>
-<h1 id="8-planning-an-algorithm-before-writing-it">8. Planning an algorithm before writing it</h1>
+<h2 id="8-planning-an-algorithm-before-writing-it">8. Planning an algorithm before writing it</h2>
 <p>When you receive a new problem, do not immediately start writing pseudocode. First identify what the problem requires.</p>
 <p>Use this design sequence:</p>
 <ol><li><strong>Understand the task:</strong> what result must be produced?</li><li><strong>Apply abstraction:</strong> which information is essential?</li><li><strong>Decompose:</strong> what sub-problems are involved?</li><li><strong>Identify IPO:</strong> what data enters, what processing happens and what is output?</li><li><strong>Choose identifiers:</strong> what values need to be stored?</li><li><strong>Identify the constructs:</strong> what happens in sequence, what decisions are required and what must repeat?</li><li><strong>Write the logic:</strong> express each decision precisely.</li><li><strong>Choose a representation:</strong> structured English, flowchart or pseudocode as required.</li><li><strong>Refine:</strong> add detail until the steps are unambiguous.</li><li><strong>Check:</strong> trace a normal example and boundary examples to see whether the algorithm produces the required result.</li></ol>
 <p>This is a planning aid, not a rigid rule that every question must be answered in ten separate sections. In a short examination question, use only the steps needed to answer what is asked.</p>
 <hr>
-<h1 id="9-exam-technique">9. Exam technique</h1>
-<h2 id="91-read-the-command-word">9.1 Read the command word</h2>
-<div class="table-wrap"><table><thead><tr><th>Command word</th><th>What you should do</th></tr></thead><tbody><tr><td>Identify / Name</td><td>Give the required term or item</td></tr><tr><td>State</td><td>Give a concise fact</td></tr><tr><td>Describe</td><td>Give relevant characteristics or a sequence of actions</td></tr><tr><td>Explain</td><td>Give a reason or show how/why something happens</td></tr><tr><td>Justify</td><td>Give a reason that supports the choice in the stated scenario</td></tr><tr><td>Write</td><td>Produce the requested algorithm, pseudocode or representation</td></tr><tr><td>Draw</td><td>Produce the requested diagram accurately</td></tr></tbody></table></div>
+<h2 id="9-exam-technique">9. Exam technique</h2>
+<h3 id="91-read-the-command-word">9.1 Read the command word</h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">Command word</th><th scope="col">What you should do</th></tr></thead><tbody><tr><td>Identify / Name</td><td>Give the required term or item</td></tr><tr><td>State</td><td>Give a concise fact</td></tr><tr><td>Describe</td><td>Give relevant characteristics or a sequence of actions</td></tr><tr><td>Explain</td><td>Give a reason or show how/why something happens</td></tr><tr><td>Justify</td><td>Give a reason that supports the choice in the stated scenario</td></tr><tr><td>Write</td><td>Produce the requested algorithm, pseudocode or representation</td></tr><tr><td>Draw</td><td>Produce the requested diagram accurately</td></tr></tbody></table></div>
 <p>A one-word answer may be enough for “identify”, but it will usually be insufficient for “explain”.</p>
-<h2 id="92-use-the-scenario">9.2 Use the scenario</h2>
+<h3 id="92-use-the-scenario">9.2 Use the scenario</h3>
 <p>Avoid answers that could be copied into any question.</p>
 <p>Weak:</p>
 <blockquote><p>Decomposition makes the program easier.</p></blockquote>
@@ -556,27 +557,27 @@ OUTPUT EligibleCount</code></pre>
 <blockquote><p>Abstraction removes unnecessary information.</p></blockquote>
 <p>Better:</p>
 <blockquote><p>The room-allocation model keeps the student&#39;s year group because it determines the room group, but ignores the home address because it does not affect allocation.</p></blockquote>
-<h2 id="93-for-flowcharts">9.3 For flowcharts</h2>
+<h3 id="93-for-flowcharts">9.3 For flowcharts</h3>
 <p>Before drawing:</p>
 <ul><li>list the actions in order;</li><li>identify each decision and its two possible outcomes;</li><li>mark where repetition begins and ends;</li><li>identify initialisation and updates;</li><li>check where each branch rejoins or ends.</li></ul>
 <p>After drawing:</p>
 <ul><li>follow every arrow from Start;</li><li>check both outcomes of every decision;</li><li>confirm every loop can terminate;</li><li>check that every required output is reached.</li></ul>
-<h2 id="94-for-structured-english">9.4 For structured English</h2>
+<h3 id="94-for-structured-english">9.4 For structured English</h3>
 <ul><li>Use numbered steps.</li><li>Use clear verbs: input, initialise, compare, increment, store, output.</li><li>State the exact condition.</li><li>State what happens when the condition is true and, where relevant, false.</li><li>State how repetition ends.</li><li>Do not write vague steps such as “process the data”.</li></ul>
-<h2 id="95-for-pseudocode">9.5 For pseudocode</h2>
+<h3 id="95-for-pseudocode">9.5 For pseudocode</h3>
 <ul><li>Use the required Cambridge pseudocode conventions.</li><li>Use meaningful identifiers consistently.</li><li>Check initialisation, loop bounds and stopping conditions.</li><li>Put each action in the correct branch or loop.</li><li>Do not use Python, Java or C syntax in place of Cambridge pseudocode.</li><li>Use the exam Insert for functions and operators when provided.</li></ul>
-<h2 id="96-for-logic">9.6 For logic</h2>
+<h3 id="96-for-logic">9.6 For logic</h3>
 <p>Translate the wording carefully:</p>
 <ul><li>“both” usually requires AND;</li><li>“at least one” usually requires OR;</li><li>“neither” requires both conditions to be false;</li><li>“inclusive” means the boundary is included;</li><li>“more than” and “less than” exclude the boundary.</li></ul>
 <p>Test the condition using example values.</p>
 <hr>
-<h1 id="10-common-mistakes-and-how-to-avoid-them">10. Common mistakes and how to avoid them</h1>
-<div class="table-wrap"><table><thead><tr><th>Mistake</th><th>Why it loses accuracy</th><th>Better approach</th></tr></thead><tbody><tr><td>Defining abstraction as simply “simplifying”</td><td>Does not explain what is kept or ignored</td><td>Name relevant and irrelevant details and link them to the task</td></tr><tr><td>Defining decomposition without examples</td><td>Does not show how the given problem is divided</td><td>Name the actual sub-problems</td></tr><tr><td>Giving vague algorithm steps</td><td>The solution cannot be implemented unambiguously</td><td>State the action, data and condition precisely</td></tr><tr><td>Using meaningless identifiers</td><td>The purpose of stored values is unclear</td><td>Use names that communicate their role</td></tr><tr><td>Omitting an identifier from the table</td><td>The table does not document all required data</td><td>Compare the table with every variable used</td></tr><tr><td>Confusing input, process and output</td><td>Data and operations are placed in the wrong category</td><td>Identify what enters, what changes and what is produced</td></tr><tr><td>Forgetting initialisation</td><td>A counter or total may start with an undefined value</td><td>Set initial values before processing</td></tr><tr><td>Confusing selection and iteration</td><td>A decision is not the same as repetition</td><td>Ask whether the algorithm chooses or repeats</td></tr><tr><td>Missing a loop update</td><td>The loop may never reach its stopping condition</td><td>Identify the value that changes each iteration</td></tr><tr><td>Reversing flowchart branches</td><td>The wrong action may occur for a condition</td><td>Label branches and trace both outcomes</td></tr><tr><td>Using a decision diamond for an action</td><td>The flowchart symbol no longer represents the correct operation</td><td>Put actions in process rectangles</td></tr><tr><td>Changing logic during translation</td><td>Different representations produce different results</td><td>Check that conditions, order and repetition are preserved</td></tr><tr><td>Stopping refinement too early</td><td>Broad steps still require the programmer to invent details</td><td>Refine until each step can be programmed</td></tr><tr><td>Using AND instead of OR</td><td>The condition becomes too restrictive</td><td>Translate the exact wording into logic</td></tr><tr><td>Ignoring inclusive boundaries</td><td>Values at the boundary are incorrectly accepted/rejected</td><td>Check words such as at least, at most and inclusive</td></tr></tbody></table></div>
+<h2 id="10-common-mistakes-and-how-to-avoid-them">10. Common mistakes and how to avoid them</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Mistake</th><th scope="col">Why it loses accuracy</th><th scope="col">Better approach</th></tr></thead><tbody><tr><td>Defining abstraction as simply “simplifying”</td><td>Does not explain what is kept or ignored</td><td>Name relevant and irrelevant details and link them to the task</td></tr><tr><td>Defining decomposition without examples</td><td>Does not show how the given problem is divided</td><td>Name the actual sub-problems</td></tr><tr><td>Giving vague algorithm steps</td><td>The solution cannot be implemented unambiguously</td><td>State the action, data and condition precisely</td></tr><tr><td>Using meaningless identifiers</td><td>The purpose of stored values is unclear</td><td>Use names that communicate their role</td></tr><tr><td>Omitting an identifier from the table</td><td>The table does not document all required data</td><td>Compare the table with every variable used</td></tr><tr><td>Confusing input, process and output</td><td>Data and operations are placed in the wrong category</td><td>Identify what enters, what changes and what is produced</td></tr><tr><td>Forgetting initialisation</td><td>A counter or total may start with an undefined value</td><td>Set initial values before processing</td></tr><tr><td>Confusing selection and iteration</td><td>A decision is not the same as repetition</td><td>Ask whether the algorithm chooses or repeats</td></tr><tr><td>Missing a loop update</td><td>The loop may never reach its stopping condition</td><td>Identify the value that changes each iteration</td></tr><tr><td>Reversing flowchart branches</td><td>The wrong action may occur for a condition</td><td>Label branches and trace both outcomes</td></tr><tr><td>Using a decision diamond for an action</td><td>The flowchart symbol no longer represents the correct operation</td><td>Put actions in process rectangles</td></tr><tr><td>Changing logic during translation</td><td>Different representations produce different results</td><td>Check that conditions, order and repetition are preserved</td></tr><tr><td>Stopping refinement too early</td><td>Broad steps still require the programmer to invent details</td><td>Refine until each step can be programmed</td></tr><tr><td>Using AND instead of OR</td><td>The condition becomes too restrictive</td><td>Translate the exact wording into logic</td></tr><tr><td>Ignoring inclusive boundaries</td><td>Values at the boundary are incorrectly accepted/rejected</td><td>Check words such as at least, at most and inclusive</td></tr></tbody></table></div>
 <hr>
-<h1 id="11-original-exam-style-practice">11. Original exam-style practice</h1>
+<h2 id="11-original-exam-style-practice">11. Original exam-style practice</h2>
 <p>These questions are original practice written for this chapter. They are not copied from Cambridge examination papers.</p>
 <p>Try each question before opening its solution. The mark allocations are practice guidance, not predictions of the marks or format of a future examination.</p>
-<h2 id="question-1-abstraction-4">Question 1 — Abstraction [4]</h2>
+<h3 id="question-1-abstraction-4">Question 1 — Abstraction [4]</h3>
 <p>A school is designing a program that produces a list of students eligible to use the science laboratory after school. The program needs each student&#39;s year group, laboratory-training status and permission status. The school database also stores home addresses and parent telephone numbers.</p>
 <p>(a) Identify the three details that should be retained in the abstract model. [3]   (b) Explain why the home address can be ignored for this task. [1]</p>
 <details>
@@ -586,7 +587,7 @@ OUTPUT EligibleCount</code></pre>
 <p>(b) The home address does not affect whether the student is eligible to use the laboratory, so it is not needed for this model.</p>
 <p><strong>Check:</strong> Do not include the home address simply because it exists in the database. The task determines which details are relevant.</p>
 </details>
-<h2 id="question-2-decomposition-4">Question 2 — Decomposition [4]</h2>
+<h3 id="question-2-decomposition-4">Question 2 — Decomposition [4]</h3>
 <p>A sports centre needs a program to manage bookings for its courts. The program must accept booking requests, check availability, record confirmed bookings and produce a daily booking list.</p>
 <p>Describe four suitable sub-problems into which the system could be decomposed. [4]</p>
 <details>
@@ -595,7 +596,7 @@ OUTPUT EligibleCount</code></pre>
 <ol><li>Collect the booking request and required customer/court details.</li><li>Check whether the requested court and time are available.</li><li>Confirm or reject the booking.</li><li>Store the confirmed booking details.</li><li>Produce the daily booking list.</li></ol>
 <p>Award yourself credit only for distinct tasks. “Check availability” and “see if the court is free” are the same sub-problem expressed twice.</p>
 </details>
-<h2 id="question-3-algorithm-definition-and-ipo-5">Question 3 — Algorithm definition and IPO [5]</h2>
+<h3 id="question-3-algorithm-definition-and-ipo-5">Question 3 — Algorithm definition and IPO [5]</h3>
 <p>A program accepts the length and width of a rectangular room, calculates its area and displays the result.</p>
 <p>(a) State what is meant by an algorithm. [2]   (b) Identify the inputs, process and output for this task. [3]</p>
 <details>
@@ -605,15 +606,15 @@ OUTPUT EligibleCount</code></pre>
 <ul><li>Input: length and width.</li><li>Process: multiply length by width.</li><li>Output: the calculated area.</li></ul>
 <p>For the definition, include both the idea of a solution and a sequence of defined steps.</p>
 </details>
-<h2 id="question-4-identifier-table-4">Question 4 — Identifier table [4]</h2>
+<h3 id="question-4-identifier-table-4">Question 4 — Identifier table [4]</h3>
 <p>An algorithm reads the marks of students and counts how many marks are at least 50. Complete a suitable identifier table.</p>
-<div class="table-wrap"><table><thead><tr><th>Identifier</th><th>Data type</th><th>Purpose</th></tr></thead><tbody><tr><td><code>Mark</code></td><td>?</td><td>?</td></tr><tr><td><code>PassCount</code></td><td>?</td><td>?</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th scope="col">Identifier</th><th scope="col">Data type</th><th scope="col">Purpose</th></tr></thead><tbody><tr><td><code>Mark</code></td><td>?</td><td>?</td></tr><tr><td><code>PassCount</code></td><td>?</td><td>?</td></tr></tbody></table></div>
 <details>
 <summary>Suggested answer and marking guidance</summary>
-<div class="table-wrap"><table><thead><tr><th>Identifier</th><th>Data type</th><th>Purpose</th></tr></thead><tbody><tr><td><code>Mark</code></td><td>INTEGER</td><td>Stores the mark currently being checked</td></tr><tr><td><code>PassCount</code></td><td>INTEGER</td><td>Counts the number of marks that are at least 50</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th scope="col">Identifier</th><th scope="col">Data type</th><th scope="col">Purpose</th></tr></thead><tbody><tr><td><code>Mark</code></td><td>INTEGER</td><td>Stores the mark currently being checked</td></tr><tr><td><code>PassCount</code></td><td>INTEGER</td><td>Counts the number of marks that are at least 50</td></tr></tbody></table></div>
 <p>The purpose should explain the role of the identifier. A description such as “stores a mark” is more useful than repeating only the name.</p>
 </details>
-<h2 id="question-5-sequence-selection-and-iteration-6">Question 5 — Sequence, selection and iteration [6]</h2>
+<h3 id="question-5-sequence-selection-and-iteration-6">Question 5 — Sequence, selection and iteration [6]</h3>
 <p>An algorithm inputs the temperatures recorded over seven days. It counts how many days had a temperature greater than 30 and outputs the count.</p>
 <p>(a) Identify the construct used to process the seven days. [1]   (b) Identify the construct used to decide whether the temperature should be counted. [1]   (c) Write pseudocode for the algorithm. [4]</p>
 <details>
@@ -633,7 +634,7 @@ NEXT Day
 OUTPUT HotDays</code></pre>
 <p>Check that the counter is initialised before the loop, the condition uses greater than (not greater than or equal to), the counter is updated only when the condition is true, and the final output is after the loop.</p>
 </details>
-<h2 id="question-6-structured-english-5">Question 6 — Structured English [5]</h2>
+<h3 id="question-6-structured-english-5">Question 6 — Structured English [5]</h3>
 <p>A program accepts a sequence of positive and negative integers. The user enters 0 to indicate that there are no more values. The program must count how many positive values were entered and output the count. The zero is a stopping value and must not be counted.</p>
 <p>Describe the algorithm using structured English. Do not use pseudocode. [5]</p>
 <details>
@@ -644,7 +645,7 @@ OUTPUT HotDays</code></pre>
 <p>Key points:</p>
 <ul><li>Initialise the count.</li><li>Use zero as the stopping value.</li><li>Do not count zero.</li><li>Count only values greater than zero.</li><li>Output the final count after repetition ends.</li></ul>
 </details>
-<h2 id="question-7-flowchart-reasoning-5">Question 7 — Flowchart reasoning [5]</h2>
+<h3 id="question-7-flowchart-reasoning-5">Question 7 — Flowchart reasoning [5]</h3>
 <p>A flowchart is required to input exactly eight values and count how many are equal to zero.</p>
 <p>State five important operations or checks that must appear in the flowchart. [5]</p>
 <details>
@@ -653,7 +654,7 @@ OUTPUT HotDays</code></pre>
 <ul><li>Start the algorithm.</li><li>Initialise the counter for zero values to zero.</li><li>Initialise a loop index.</li><li>Input one value during each repetition.</li><li>Test whether the input value equals zero.</li><li>Increment the zero counter only when the value equals zero.</li><li>Update the loop index.</li><li>Repeat exactly eight times.</li><li>Output the final zero count.</li><li>End the algorithm.</li></ul>
 <p>The flowchart must not output the final count after every input unless the task specifically asks for intermediate results.</p>
 </details>
-<h2 id="question-8-translation-5">Question 8 — Translation [5]</h2>
+<h3 id="question-8-translation-5">Question 8 — Translation [5]</h3>
 <p>The following structured-English algorithm is given:</p>
 <ol><li>Set Total to zero.</li><li>Input five numbers.</li><li>Add each number to Total.</li><li>Output Total.</li></ol>
 <p>Write equivalent pseudocode. [5]</p>
@@ -669,14 +670,14 @@ NEXT Index
 OUTPUT Total</code></pre>
 <p>Check that the total is initialised, five inputs are obtained, each value is added, and the total is output after all five values have been processed.</p>
 </details>
-<h2 id="question-9-stepwise-refinement-3">Question 9 — Stepwise refinement [3]</h2>
+<h3 id="question-9-stepwise-refinement-3">Question 9 — Stepwise refinement [3]</h3>
 <p>Explain the process of stepwise refinement. [3]</p>
 <details>
 <summary>Suggested answer and marking guidance</summary>
 <ul><li>Increase the level of detail in an algorithm / break a task into smaller steps.</li><li>Refine each step progressively.</li><li>Continue until the steps are detailed enough to be translated into program statements.</li></ul>
 <p>A response that only says “make the algorithm more detailed” is incomplete unless it explains the gradual process and its endpoint.</p>
 </details>
-<h2 id="question-10-logic-statements-5">Question 10 — Logic statements [5]</h2>
+<h3 id="question-10-logic-statements-5">Question 10 — Logic statements [5]</h3>
 <p>A student may use a computer room if they are registered and either have a valid student card or have special permission.</p>
 <p>(a) Write a Boolean condition for this rule. [2]   (b) Evaluate the condition when the student is registered, has no valid student card, and has special permission. [2]   (c) State one reason why brackets are useful in the condition. [1]</p>
 <details>
@@ -687,14 +688,14 @@ OUTPUT Total</code></pre>
 <p>(b) TRUE. The student is registered, and at least one of the two alternative permission conditions is true.</p>
 <p>(c) Brackets group the two alternative permission conditions so that the OR is evaluated together before it is combined with the registration requirement.</p>
 </details>
-<h2 id="question-11-abstraction-or-decomposition-4">Question 11 — Abstraction or decomposition? [4]</h2>
+<h3 id="question-11-abstraction-or-decomposition-4">Question 11 — Abstraction or decomposition? [4]</h3>
 <p>For each description, state whether it is abstraction or decomposition.</p>
 <p>(a) Ignoring a customer&#39;s favourite colour because it does not affect a delivery-fee calculation.   (b) Dividing an online shop program into order entry, payment processing and delivery tracking.   (c) Keeping a parcel&#39;s weight and destination zone because they affect the delivery fee.   (d) Splitting a report-generation task into collecting data, calculating totals and displaying the report.</p>
 <details>
 <summary>Suggested answer and marking guidance</summary>
 <p>(a) Abstraction.   (b) Decomposition.   (c) Abstraction.   (d) Decomposition.</p>
 </details>
-<h2 id="question-12-boundary-conditions-and-logic-5">Question 12 — Boundary conditions and logic [5]</h2>
+<h3 id="question-12-boundary-conditions-and-logic-5">Question 12 — Boundary conditions and logic [5]</h3>
 <p>A competition accepts an entrant if their age is at least 14 and no more than 17 inclusive.</p>
 <p>(a) Write a Boolean condition for acceptance. [2]   (b) State whether ages 13, 14, 17 and 18 are accepted. [2]   (c) Explain the meaning of “inclusive” in this rule. [1]</p>
 <details>
@@ -702,10 +703,10 @@ OUTPUT Total</code></pre>
 <p>(a)</p>
 <pre><code class="language-text">Age &gt;= 14 AND Age &lt;= 17</code></pre>
 <p>(b)</p>
-<div class="table-wrap"><table><thead><tr><th>Age</th><th>Accepted?</th></tr></thead><tbody><tr><td>13</td><td>No</td></tr><tr><td>14</td><td>Yes</td></tr><tr><td>17</td><td>Yes</td></tr><tr><td>18</td><td>No</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th scope="col">Age</th><th scope="col">Accepted?</th></tr></thead><tbody><tr><td>13</td><td>No</td></tr><tr><td>14</td><td>Yes</td></tr><tr><td>17</td><td>Yes</td></tr><tr><td>18</td><td>No</td></tr></tbody></table></div>
 <p>(c) The boundary values 14 and 17 are included in the permitted range.</p>
 </details>
-<h2 id="question-13-translate-pseudocode-into-a-flowchart-6">Question 13 — Translate pseudocode into a flowchart [6]</h2>
+<h3 id="question-13-translate-pseudocode-into-a-flowchart-6">Question 13 — Translate pseudocode into a flowchart [6]</h3>
 <p>An algorithm must input exactly four numbers, count how many are negative and output the count.</p>
 <p>(a) State the initialisation and the condition used to decide whether to increase the count. [2]   (b) Draw a flowchart for the complete algorithm. [4]</p>
 <details>
@@ -727,7 +728,7 @@ OUTPUT Total</code></pre>
     I --&gt; J([End])</pre>
 <p>The flowchart must show the counter and index initialisation, four repetitions, input, negative-number decision, conditional count update, index update and final output. Both decision branches must lead to the loop update.</p>
 </details>
-<h2 id="question-14-translate-a-flowchart-into-pseudocode-4">Question 14 — Translate a flowchart into pseudocode [4]</h2>
+<h3 id="question-14-translate-a-flowchart-into-pseudocode-4">Question 14 — Translate a flowchart into pseudocode [4]</h3>
 <p>The following flowchart inputs a mark and displays whether it is a pass. Write equivalent pseudocode.</p>
 <pre class="mermaid">flowchart TD
     A([Start]) --&gt; B[/Input Mark/]
@@ -747,7 +748,7 @@ ENDIF</code></pre>
 <p>Check that:</p>
 <ul><li>the input occurs before the decision;</li><li>the condition is unchanged;</li><li>the Yes branch produces &quot;Pass&quot;;</li><li>the No branch produces &quot;Not yet passed&quot;;</li><li>both branches reach the end.</li></ul>
 </details>
-<h2 id="question-15-correct-a-flowchart-decision-3">Question 15 — Correct a flowchart decision [3]</h2>
+<h3 id="question-15-correct-a-flowchart-decision-3">Question 15 — Correct a flowchart decision [3]</h3>
 <p>A flowchart processes five marks and counts how many students achieved a pass mark of 50 or above. The flowchart contains these errors:</p>
 <ul><li>The decision is written as <code>Mark &gt; 50?</code>.</li><li>The counter is increased on the No branch.</li></ul>
 <p>Identify the two errors and state the correction for each. [3]</p>
@@ -757,23 +758,23 @@ ENDIF</code></pre>
 <p>The remaining mark is for clearly linking the corrected branch to the intended result.</p>
 </details>
 <hr>
-<h1 id="12-chapter-1-quick-revision-sheet">12. Chapter 1 quick revision sheet</h1>
-<h2 id="key-definitions">Key definitions</h2>
-<div class="table-wrap"><table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td>Abstraction</td><td>Removing irrelevant detail while keeping the details essential to a particular task</td></tr><tr><td>Abstract model</td><td>A simplified representation containing only the details needed for a purpose</td></tr><tr><td>Decomposition</td><td>Breaking a large problem into smaller, manageable sub-problems</td></tr><tr><td>Algorithm</td><td>A solution expressed as a sequence of defined steps</td></tr><tr><td>Identifier</td><td>A name used to identify a program item</td></tr><tr><td>Identifier table</td><td>A table documenting identifiers and relevant information about them</td></tr><tr><td>IPO</td><td>Input, process and output</td></tr><tr><td>Sequence</td><td>Instructions carried out in order</td></tr><tr><td>Selection</td><td>Choosing an action based on a condition</td></tr><tr><td>Iteration</td><td>Repeating one or more instructions</td></tr><tr><td>Structured English</td><td>An ordered, structured description of an algorithm using clear English</td></tr><tr><td>Flowchart</td><td>A diagram representing an algorithm using standard symbols and arrows</td></tr><tr><td>Pseudocode</td><td>A structured, language-independent description of an algorithm</td></tr><tr><td>Stepwise refinement</td><td>Gradually increasing algorithm detail until it is sufficiently precise to program</td></tr><tr><td>Logic statement</td><td>A Boolean expression that evaluates to TRUE or FALSE</td></tr></tbody></table></div>
-<h2 id="flowchart-symbols">Flowchart symbols</h2>
-<div class="table-wrap"><table><thead><tr><th>Shape</th><th>Meaning</th></tr></thead><tbody><tr><td>Oval / rounded terminal</td><td>Start or end</td></tr><tr><td>Rectangle</td><td>Process</td></tr><tr><td>Parallelogram</td><td>Input or output</td></tr><tr><td>Diamond</td><td>Decision</td></tr><tr><td>Arrow</td><td>Direction of flow</td></tr></tbody></table></div>
-<h2 id="logical-operators">Logical operators</h2>
-<div class="table-wrap"><table><thead><tr><th>Operator</th><th>Meaning</th></tr></thead><tbody><tr><td>AND</td><td>Both conditions must be TRUE</td></tr><tr><td>OR</td><td>At least one condition must be TRUE</td></tr><tr><td>NOT</td><td>Reverses a Boolean result</td></tr></tbody></table></div>
-<h2 id="design-checklist">Design checklist</h2>
+<h2 id="12-chapter-1-quick-revision-sheet">12. Chapter 1 quick revision sheet</h2>
+<h3 id="key-definitions">Key definitions</h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">Term</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td>Abstraction</td><td>Removing irrelevant detail while keeping the details essential to a particular task</td></tr><tr><td>Abstract model</td><td>A simplified representation containing only the details needed for a purpose</td></tr><tr><td>Decomposition</td><td>Breaking a large problem into smaller, manageable sub-problems</td></tr><tr><td>Algorithm</td><td>A solution expressed as a sequence of defined steps</td></tr><tr><td>Identifier</td><td>A name used to identify a program item</td></tr><tr><td>Identifier table</td><td>A table documenting identifiers and relevant information about them</td></tr><tr><td>IPO</td><td>Input, process and output</td></tr><tr><td>Sequence</td><td>Instructions carried out in order</td></tr><tr><td>Selection</td><td>Choosing an action based on a condition</td></tr><tr><td>Iteration</td><td>Repeating one or more instructions</td></tr><tr><td>Structured English</td><td>An ordered, structured description of an algorithm using clear English</td></tr><tr><td>Flowchart</td><td>A diagram representing an algorithm using standard symbols and arrows</td></tr><tr><td>Pseudocode</td><td>A structured, language-independent description of an algorithm</td></tr><tr><td>Stepwise refinement</td><td>Gradually increasing algorithm detail until it is sufficiently precise to program</td></tr><tr><td>Logic statement</td><td>A Boolean expression that evaluates to TRUE or FALSE</td></tr></tbody></table></div>
+<h3 id="flowchart-symbols">Flowchart symbols</h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">Shape</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td>Oval / rounded terminal</td><td>Start or end</td></tr><tr><td>Rectangle</td><td>Process</td></tr><tr><td>Parallelogram</td><td>Input or output</td></tr><tr><td>Diamond</td><td>Decision</td></tr><tr><td>Arrow</td><td>Direction of flow</td></tr></tbody></table></div>
+<h3 id="logical-operators">Logical operators</h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">Operator</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td>AND</td><td>Both conditions must be TRUE</td></tr><tr><td>OR</td><td>At least one condition must be TRUE</td></tr><tr><td>NOT</td><td>Reverses a Boolean result</td></tr></tbody></table></div>
+<h3 id="design-checklist">Design checklist</h3>
 <p>Before you finish an algorithm, check:</p>
 <ul><li>Have I understood the exact task?</li><li>Have I kept only the relevant information in the model?</li><li>Have I divided a large problem into sensible sub-problems?</li><li>Have I identified the inputs, processing and outputs?</li><li>Are my identifiers meaningful and consistent?</li><li>Have I used sequence, selection and iteration where needed?</li><li>Are my conditions exact, including boundary values?</li><li>Does the algorithm repeat the correct number of times?</li><li>Are all counters and totals initialised?</li><li>Do all flowchart branches and loops work correctly?</li><li>Does the translated representation preserve the original logic?</li><li>Is the algorithm detailed enough to be programmed?</li></ul>
 <hr>
-<h1 id="13-syllabus-coverage-checklist">13. Syllabus coverage checklist</h1>
+<h2 id="13-syllabus-coverage-checklist">13. Syllabus coverage checklist</h2>
 <p>Use this checklist to confirm that you can do each current Section 9 objective. Mark an item complete only when you can explain it and answer a new question about it without looking at the notes.</p>
-<ul><li class="check-item"><input type="checkbox" disabled > Explain abstraction.</li><li class="check-item"><input type="checkbox" disabled > Explain the need for, benefits and purpose of abstraction.</li><li class="check-item"><input type="checkbox" disabled > Produce an abstract model containing only essential details.</li><li class="check-item"><input type="checkbox" disabled > Describe and use decomposition.</li><li class="check-item"><input type="checkbox" disabled > Break a problem into sub-problems that can lead to program modules.</li><li class="check-item"><input type="checkbox" disabled > Explain that an algorithm is a sequence of defined steps.</li><li class="check-item"><input type="checkbox" disabled > Choose suitable identifier names.</li><li class="check-item"><input type="checkbox" disabled > Represent identifiers using an identifier table.</li><li class="check-item"><input type="checkbox" disabled > Write an algorithm containing input, process and output.</li><li class="check-item"><input type="checkbox" disabled > Use sequence.</li><li class="check-item"><input type="checkbox" disabled > Use selection.</li><li class="check-item"><input type="checkbox" disabled > Use iteration.</li><li class="check-item"><input type="checkbox" disabled > Document an algorithm using structured English.</li><li class="check-item"><input type="checkbox" disabled > Document an algorithm using a flowchart.</li><li class="check-item"><input type="checkbox" disabled > Document an algorithm using pseudocode.</li><li class="check-item"><input type="checkbox" disabled > Translate structured English into pseudocode.</li><li class="check-item"><input type="checkbox" disabled > Translate a flowchart into pseudocode.</li><li class="check-item"><input type="checkbox" disabled > Draw a flowchart from structured English.</li><li class="check-item"><input type="checkbox" disabled > Draw a flowchart from pseudocode.</li><li class="check-item"><input type="checkbox" disabled > Use stepwise refinement to make an algorithm sufficiently detailed to program.</li><li class="check-item"><input type="checkbox" disabled > Use logic statements to define parts of an algorithm.</li></ul>
+<ul><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Explain abstraction.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Explain the need for, benefits and purpose of abstraction.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Produce an abstract model containing only essential details.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Describe and use decomposition.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Break a problem into sub-problems that can lead to program modules.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Explain that an algorithm is a sequence of defined steps.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Choose suitable identifier names.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Represent identifiers using an identifier table.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Write an algorithm containing input, process and output.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Use sequence.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Use selection.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Use iteration.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Document an algorithm using structured English.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Document an algorithm using a flowchart.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Document an algorithm using pseudocode.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Translate structured English into pseudocode.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Translate a flowchart into pseudocode.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Draw a flowchart from structured English.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Draw a flowchart from pseudocode.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Use stepwise refinement to make an algorithm sufficiently detailed to program.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Use logic statements to define parts of an algorithm.</li></ul>
 <p><strong>Mastery test:</strong> You should be able to take an unfamiliar scenario, identify the relevant data, decompose the task, design the IPO, choose identifiers, write the logic and produce the requested algorithm representation. Knowing the definitions alone is not enough.</p>
 <hr>
-<h2 id="research-and-scope-notes-for-this-chapter">Research and scope notes for this chapter</h2>
+<h3 id="research-and-scope-notes-for-this-chapter">Research and scope notes for this chapter</h3>
 <ul><li>Official syllabus authority: Cambridge International AS &amp; A Level Computer Science 9618, 2027–2029, Sections 9.1 and 9.2.</li><li>Chapter-specific research and evidence map: <code>cs/paper2/RESEARCH.md</code>, Sections 17–22.</li><li>Global Paper 2 research and cross-audit: <code>cs/paper2/RESEARCH.md</code>, Section 26.</li><li>Stepwise refinement is an explicit syllabus objective even though the sampled recent papers provide less standalone evidence than abstraction, decomposition, identifier tables and flowcharts. It is therefore taught and assessed here with original practice.</li><li>State-transition diagrams belong to Section 12.2; bubble sort and linear search belong to Section 10.2; full procedure/function syntax belongs to Section 11.3. They are intentionally not expanded as Chapter 1 learning objectives.</li></ul></article>
 </main>
 <footer class="wrap"><span>StudyHub · Independent student project · Not affiliated with Cambridge International.</span><span><a href="../index.html">All subjects</a></span></footer>
