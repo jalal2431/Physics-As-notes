@@ -290,10 +290,12 @@ Additional grammar notes:
 ## 6. Assignable values and expressions
 
 ```ebnf
-assignable          ::= identifier
-                      | identifier "[" integerExpression
+assignable          ::= identifier { arraySubscript | fieldAccess }
+
+arraySubscript      ::= "[" integerExpression
                         [ "," integerExpression ] "]"
-                      | identifier "." identifier
+
+fieldAccess         ::= "." identifier
 
 primaryExpression  ::= literal
                       | functionCall
@@ -374,7 +376,7 @@ The Insert is authoritative for functions supplied in a particular examination. 
 - An array index must evaluate to INTEGER and remain inside the declared range.
 - All elements have the declared element type.
 - A 2D array requires exactly two indices.
-- Record field access must refer to a declared field and use the correct field type.
+- Record field access must refer to a declared field and use the correct field type. Support chained access such as `Form[Index].YearGroup` and `Results[Row, Column].StockLevel` for arrays of records.
 - Whole-array/whole-record assignment is allowed only when source and destination types/shapes match, consistent with the guide.
 
 ### 8.3 Control flow
@@ -417,7 +419,7 @@ The test suite must include valid and invalid examples for every grammar family.
 - INTEGER/REAL/CHAR/STRING/BOOLEAN/DATE variables and valid DATE literals.
 - CASE branches with the first statement on the same line as the colon.
 - 1D and 2D arrays with lower bounds other than 1.
-- Record type and array-of-record declarations.
+- Record type and array-of-record declarations, including array-element field access.
 - Nested IF and CASE with OTHERWISE last.
 - FOR with positive and negative STEP.
 - REPEAT and WHILE.
