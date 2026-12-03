@@ -280,7 +280,7 @@ Examples:
 Total + Price
 NumberOfHours * HourlyRate
 Mark >= PassMark
-Length(Name) + 2
+LENGTH(Name) + 2
 ```
 
 The result must be suitable for the variable or operation where it is used.
@@ -1069,6 +1069,21 @@ FUNCTION Maximum(Number1 : INTEGER, Number2 : INTEGER) RETURNS INTEGER
 ENDFUNCTION
 ```
 
+## 10.3 Function without parameters
+
+A function may also have no parameters. It still returns one value.
+
+```text
+FUNCTION GetDefaultAttempts() RETURNS INTEGER
+    RETURN 3
+ENDFUNCTION
+
+DECLARE AttemptLimit : INTEGER
+AttemptLimit ← GetDefaultAttempts()
+```
+
+The empty parentheses show that no arguments are supplied. The function still has a return data type and uses RETURN to send its value back.
+
 ## 10.3 Using a function
 
 A function call produces a value, so it can be used in an expression.
@@ -1213,6 +1228,7 @@ A common use of BYREF is a procedure that swaps two variables.
 
 ```text
 PROCEDURE Swap(BYREF First : INTEGER, Second : INTEGER)
+    DECLARE Temp : INTEGER
     Temp ← First
     First ← Second
     Second ← Temp
@@ -1906,6 +1922,25 @@ Correct:
 FUNCTION CalculateCost(Price : REAL, Quantity : INTEGER) RETURNS REAL
     RETURN Price * Quantity
 ENDFUNCTION
+```
+
+</details>
+
+
+## Question 25 — Function without parameters [3]
+
+Define a function called GetMaximumAttempts that takes no parameters and returns the INTEGER value 4. Write a statement that stores the returned value in Limit.
+
+<details>
+<summary>Suggested answer and marking guidance</summary>
+
+```text
+FUNCTION GetMaximumAttempts() RETURNS INTEGER
+    RETURN 4
+ENDFUNCTION
+
+DECLARE Limit : INTEGER
+Limit ← GetMaximumAttempts()
 ```
 
 </details>
