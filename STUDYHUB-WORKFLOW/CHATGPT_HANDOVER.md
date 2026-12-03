@@ -1655,3 +1655,35 @@ Important scope controls:
 5. Update `cs/paper2/RESEARCH.md` and this handover at substantial milestones.
 
 **Current status:** Paper 1 frozen; Paper 2 research in progress; no Paper 2 chapter notes or interpreter code implemented. Resume phrase: **Resume StudyHub Paper 2 from Section 53 and continue Phase 1 research before drafting the four chapter notes.**
+
+
+## 54. Paper 2 research expansion — assessment weighting and resource audit — 4 December 2026
+
+Continued Phase 1 research and updated `cs/paper2/RESEARCH.md`.
+
+**Latest Paper 2 research commit:** `f2e7f2404215408729139c512676a781d45f60c9` on `cs/paper2-notes`.
+
+### Important official assessment finding
+The 2027–2029 syllabus states that Paper 2 is **60% AO3, 40% AO2, and 0% AO1**. AO3 assesses designing/programming/evaluating solutions; AO2 assesses applying knowledge and analysing problems computationally. This is a central content-design principle: notes must teach problem analysis, design, implementation and evaluation—not simply definitions or rote syntax.
+
+### Additional resources reviewed
+- Cambridge endorsed coursebooks: Cambridge University Press *Computer Science for Cambridge International AS & A Level* (2019) and Hachette *Cambridge International AS & A Level Computer Science: Student's Book* (2019); Cambridge lists accompanying teacher-resource support.
+- CS with ZAK: dedicated Paper 2 book covering sections 9–12, free Chapter 10 preview, workbook and a broad collection of advertised learning tools. Full book/workbook are paid; no purchase is required or authorised.
+- PapersDock / Sir Taha Ali: public A-Level platform describes compiled notes, past-paper resources and a pseudocode compiler; public site says the May/June 2027 batch registration is closed. Public YouTube material can supplement research. No public source repository/licence identified.
+- Sir Aamir Iqbal / CS with Aamir: site advertises syllabus-topic-organised notes, slides and worksheets including an AS/A Level 9618 course map; verify individual 9618 resources and syllabus year, and do not confuse O Level materials with AS 9618.
+- Wai Lin Htet: 9618 AS/A Level notes overview, but most sections are gated behind teacher approval. Public Section 9 overview includes binary search in its AS list, which is not an explicit AS 2027–2029 section 10.2 algorithm. This reinforces the need to audit every external resource against the current syllabus. Respect access controls.
+- Save My Exams Paper 2 guide (updated 16 October 2026): useful secondary exam-technique material on the Insert, question types, pseudocode and trace tables; its 60/40 AO3/AO2 split matches Cambridge's official Paper 2 weighting.
+- ZNotes: concise notes can be supplementary, but older CS material may have legacy section numbering/syllabus content and must be checked.
+- User's own teacher handouts/mock papers remain unavailable in the searchable Library and prior context; no specific Paper 2 files were found.
+
+### Research safeguards
+- Official 2027–2029 syllabus version 3 and pseudocode guide remain authoritative.
+- Do not copy copyrighted question text, paid book chapters, proprietary site code, diagrams or teaching material.
+- Do not bypass teacher-gated content or access controls.
+- Treat competitor tools as feature/learning-design references only.
+- No Paper 2 notes or interpreter code have been built. Research remains in progress.
+
+### Next
+Continue reviewing recent Paper 2 variants 21/22/23, mark schemes and examiner reports, then create a structured topic-to-question evidence matrix. Inspect the pseudocode guide section-by-section and complete the syllabus scope audit before drafting Chapter 1. Keep Paper 1 frozen at Section 52 until the owner returns to release work.
+
+**Resume phrase:** Resume StudyHub Paper 2 from Section 54 and continue Phase 1 research before drafting the four chapter notes.
