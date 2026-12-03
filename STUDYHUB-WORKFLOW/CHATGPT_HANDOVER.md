@@ -1961,3 +1961,32 @@ The owner confirmed the research → chapter-specific research → notes-writing
 Resume the overall Paper 2 audit: formally close the global Sections 9–12 syllabus-to-question/mark-scheme matrix, verify remaining examiner-report coverage and source inventory, then begin Chapter 1 notes once that gate is closed.
 
 **Resume phrase:** Resume StudyHub Paper 2 from Section 62; Chapter 1 Section 9 research is complete—finish the overall Sections 9–12 research gate before drafting notes.
+
+
+## 63. Sections 10–12 research expanded with 2026 papers and examiner report — 4 December 2026
+
+**Paper 2 branch:** `cs/paper2-notes`  
+**Research file:** `cs/paper2/RESEARCH.md` (Sections 23–24 added).
+
+### Work completed
+- Reviewed May/June 2026 Paper 2 variants 21, 22 and 23, their published mark schemes, and October/November 2025 Paper 22 evidence.
+- Added a detailed Section 10 evidence map for data types/records, 1D and 2D arrays, arrays of records, bubble sort, search, text-file operations and ADTs.
+- Captured current 2027–2029 syllabus boundaries: binary search is A-level Section 19.1, not AS Section 10.2; full pseudocode implementation of stack/queue/linked-list structures is not required, though conceptual operations and array implementations are.
+- Added examiner-report observations from May/June 2026 Paper 2 variants 21 and 22: exact pseudocode types/functions, CHAR vs STRING, ARRAY declaration syntax, record field access, nested loops, queue pointer tracing, FIFO justification, loop/STEP tracing, function call vs CALL, BYVAL/BYREF explanation, state vs event, test data isolating one validation rule, precise structured English, and using the Insert.
+- Explicitly marked the 2026 papers as recent evidence, not a reason to override the 2027–2029 syllabus. In particular, do not teach binary search or full ADT pseudocode as AS core just because an older/recent paper includes it.
+
+### Current research status
+- Section 9 targeted research: complete.
+- Section 10 targeted research: substantial evidence gathered; remaining examiner-report and syllabus cross-audit still needed.
+- Sections 11–12: initial integrated evidence gathered; full requirement-by-requirement audit still pending.
+- Overall Paper 2 research gate: open.
+- No student-facing Paper 2 notes or pseudocode workshop/interpreter code has been built.
+- Paper 1 remains frozen; no merge, production deployment or promotion.
+
+### Next work
+1. Complete the Section 10 examiner-report and 2027–2029 syllabus cross-audit; create a final question-form/mark-expectation matrix.
+2. Audit Section 11.1–11.3 directly: declarations, assignment, supplied functions, selection/iteration, loop justification, procedures/functions and BYVAL/BYREF.
+3. Audit Section 12.1–12.3: lifecycle models/stages, structure charts, state-transition diagrams, error types, testing methods/data/test plans and maintenance.
+4. Then close the overall research gate only after all Section 9–12 bullets and recent examiner evidence are accounted for.
+
+**Resume phrase:** Resume StudyHub Paper 2 from Section 63; finish the Section 10 examiner-report/syllabus cross-audit, then audit Sections 11 and 12 before drafting any notes.
