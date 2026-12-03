@@ -44,6 +44,13 @@ var PseudocodeLexerTests = (function () {
       ]);
     });
 
+    test("FILE data type keyword", function () {
+      return tokens("DECLARE InputFile : FILE", [
+        "KEYWORD:DECLARE", "IDENTIFIER:InputFile", "PUNCTUATION::",
+        "KEYWORD:FILE", "EOF:null"
+      ]);
+    });
+
     test("assignment and REAL", function () {
       return tokens("A ← 3.5", [
         "IDENTIFIER:A", "OPERATOR:←", "REAL_LITERAL:3.5", "EOF:null"
@@ -160,6 +167,10 @@ var PseudocodeLexerTests = (function () {
 
     test("invalid leap DATE rejected", function () {
       return throws("29/02/2023", "Invalid calendar DATE", 1, 1);
+    });
+
+    test("year zero DATE rejected", function () {
+      return throws("01/01/0000", "Invalid calendar DATE", 1, 1);
     });
 
     test("unexpected character reports its source position", function () {
