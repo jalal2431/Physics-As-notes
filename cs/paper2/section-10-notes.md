@@ -558,7 +558,7 @@ FOR Index ← 1 TO 5
 NEXT Index
 ```
 
-The loop visits indices 1, 2, 3, 4 and 5.
+The loop visits indices 1, 2, 3, 4 and 5. Cambridge FOR loops include both the starting and ending values, so this loop executes five times.
 
 ### Common traversal tasks
 
@@ -1112,7 +1112,7 @@ The file identifier may be:
 | WRITE | Write data to a file | Creates a new file; existing data is lost |
 | APPEND | Add data to the end of a file | Existing data is retained |
 
-A file should be opened in only one mode at a time.
+A file should be opened in only one mode at a time. Do not try to read from a file that is open in WRITE or APPEND mode.
 
 **Exam warning:** WRITE and APPEND are not interchangeable. If the task says to preserve existing contents and add new lines, APPEND is appropriate. WRITE replaces the previous contents.
 
