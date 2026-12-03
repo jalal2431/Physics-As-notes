@@ -974,3 +974,83 @@ This is a cross-chapter research entry. It records assessment patterns and sylla
 - Cambridge October/November 2025 Paper 22 question paper and mark scheme: https://dynamicpapers.com/paper/2015/09/9618_w25_qp_22/ and https://dynamicpapers.com/paper/2015/09/9618_w25_ms_22/
 - Cambridge May/June 2025 Paper 22 question paper: https://dynamicpapers.com/paper/2015/09/9618_s25_qp_22/
 - Official Cambridge 2027–2029 syllabus Sections 10–12: https://www.cambridgeinternational.org/Images/721397-2027-2029-syllabus.pdf
+
+
+## 24. May/June 2026 examiner-report findings — Sections 10–12 and cross-cutting pseudocode
+
+The May/June 2026 Principal Examiner Report for Teachers was reviewed for Paper 2 variants 21 and 22. These are examiner observations, not syllabus additions. Use them to shape explanations, worked examples, error checks and marking rubrics.
+
+### Paper 21 — examiner observations
+
+**General answer quality**
+- Candidates often lacked correct technical terminology. The report stresses using the command word to judge response depth: state/name may need a short phrase, while explain/describe require developed detail.
+- Candidates should use the supplied Insert actively and practise its functions/operators.
+- If a pseudocode solution has become heavily amended and unclear, candidates should rewrite a clean final solution rather than leave multiple competing attempts.
+
+**Iteration, Boolean logic and design**
+- Some candidates called a count-controlled loop merely a FOR loop; teach the construct's purpose as well as its syntax.
+- STEP caused iteration-count errors; include tracing with non-unit increments.
+- Use Cambridge pseudocode AND rather than language-specific alternatives. Parentheses around compound Boolean clauses matter.
+- For scenario algorithms, candidates confused totals with counts, omitted where loops begin/end and the terminating condition, and repeated the scenario wording rather than describing processing. Require a precise step sequence that shows what is processed on each iteration.
+
+**Functions and supplied operations**
+- A function question required an INTEGER quantity parameter, pack/remainder calculations using DIV and MOD, a REAL return value and a correct function call. The report notes that CALL is not used when a function is called as part of an assignment/expression.
+- Candidates should read the supplied Insert rather than invent functions or use incorrect names.
+
+**ADT queue**
+- A suitable application must be followed by the defining FIFO justification: the first item added is the first item removed.
+- Some candidates wrote enqueue/dequeue modules when the question only asked for declaration statements. Read the requested task before writing code.
+- Queue declarations lost accuracy through omission of ARRAY, reversed identifier/type order, and incorrect brackets/ranges.
+- Correct queue traces require both data positions and Front/Rear pointer values.
+- Candidates often did not understand circular behaviour or how wrap-around reuses storage.
+- Initialisation required a loop assigning the empty string to every array element and setting both pointers to initial values.
+
+**Arrays and records**
+- Array declaration syntax must be exact: correct brackets, bounds and data type.
+- For an array of records, use correct field access after the array indices (e.g. indexed element followed by a named field); use nested loops for 2D traversal.
+- In output, convert/concatenate numeric values correctly when building text.
+- The report explicitly notes that binary search is an A2 topic even when a binary-search algorithm is supplied for tracing. Do not promote it to AS 10.2 core.
+
+### Paper 22 — examiner observations
+
+**Data types and string processing**
+- VARCHAR is not a syllabus data type for Paper 2; use the listed pseudocode types such as STRING.
+- Candidates substituted incorrect functions for LENGTH, MID and IS_NUM, used literal values where the length should be calculated, extracted more than one character when one was required, and set Boolean flags incorrectly.
+- Teach function signatures, parameter types, return types and exact supplied function names.
+
+**State-transition diagrams and test data**
+- Candidates confused states with events and gave states unrelated to the scenario.
+- Test-data questions may require each example to break exactly one validation rule. The reason must match the specific rule broken; use the exact character constraints and case stated in the question.
+- A design artefact question accepted examples such as flowchart and identifier table; do not repeat items already supplied in the stem.
+- Testing-method names alone may not earn full marks if the question asks for a description; students need to explain the method correctly and in enough detail.
+
+**Abstraction, structured English and ADTs**
+- Abstraction answers such as “simplify the program” or “make data easier to understand” were too vague; explain filtering out data unnecessary for the specific task.
+- Data items must be distinct and relevant to the scenario.
+- Structured-English solutions need coherent ordering, precise actions and clear algorithm flow; repeating the question is insufficient.
+- Stack traces require accurate state changes.
+- ADT answers should identify the ADT and then describe distinct, technically correct features; two similar statements do not make two distinct features.
+
+**Bubble sort and procedures**
+- When comparing sort efficiency, identify the inner and outer loops and use precise terms such as iterations/comparisons and early termination when already sorted.
+- Explaining a BYVAL/BYREF difference requires saying that BYVAL passes a copy/value so the original argument is not changed by the subroutine, whereas BYREF allows the subroutine to affect the caller's variable. Merely naming the keywords without explaining the effect may be insufficient.
+- When asked to amend a procedure to use BYREF, amend the header/parameter mode as requested; do not replace the procedure with a function or introduce globals when the question forbids them.
+
+**Arrays and nested loops**
+- For a 2D CHAR array, use CHAR rather than STRING and exact dimension bounds.
+- String padding solutions need loops that update/recalculate the length after appending characters; failing to update the condition can create a non-terminating loop.
+- Nested loops must use the correct row/column structure and update the index used to extract each character.
+
+### Teaching and assessment design decisions from the report
+
+1. Include a “common mark-losing errors” box or inline note where it prevents recurring errors: exact ARRAY declaration syntax, CHAR vs STRING, field dot notation, correct pointer tracking, EOF/file closing, function call vs procedure CALL, BYVAL/BYREF effects.
+2. Include deliberate trace activities for FOR STEP, 2D arrays, stack/queue states and pointer-based linked lists.
+3. Model concise but developed explain/describe answers using scenario-specific technical terms.
+4. Build test-data exercises where each invalid example violates only one stated rule and the reason is tied to that rule.
+5. Include efficiency comparisons that name the loop(s), iterations/comparisons and the condition that stops work early.
+6. Ensure notes-only assessment includes pseudocode completion, trace tables, scenario explanations and debugging/correction—not just definitions.
+
+### Sources added/checked
+- Cambridge May/June 2026 Principal Examiner Report for Teachers, Paper 21 and Paper 22 sections: https://dynamicpapers.com/paper/2026/11/9618%20Computer%20Science%20June%202026%20Examiner%20Report/
+- Cambridge May/June 2026 Paper 21 question paper/mark scheme: https://dynamicpapers.com/paper/2026/11/9618%20Computer%20Science%20June%202026%20Question%20Paper%20%2021/ and https://dynamicpapers.com/paper/2026/11/9618%20Computer%20Science%20June%202026%20Mark%20Scheme%20%2021/
+- Cambridge May/June 2026 Paper 22 question paper/mark scheme: https://dynamicpapers.com/paper/2026/11/9618%20Computer%20Science%20June%202026%20Question%20Paper%20%2022/ and https://dynamicpapers.com/paper/2026/11/9618%20Computer%20Science%20June%202026%20Mark%20Scheme%20%2022/
