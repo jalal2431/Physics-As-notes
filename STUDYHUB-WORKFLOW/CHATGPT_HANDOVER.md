@@ -1990,3 +1990,37 @@ Resume the overall Paper 2 audit: formally close the global Sections 9–12 syll
 4. Then close the overall research gate only after all Section 9–12 bullets and recent examiner evidence are accounted for.
 
 **Resume phrase:** Resume StudyHub Paper 2 from Section 63; finish the Section 10 examiner-report/syllabus cross-audit, then audit Sections 11 and 12 before drafting any notes.
+
+
+## 64. Sections 11–12 syllabus-to-assessment map added — 4 December 2026
+
+**Paper 2 branch:** `cs/paper2-notes`  
+**Research file:** `cs/paper2/RESEARCH.md` (Section 25 added).
+
+### Work completed
+- Mapped every current 2027–2029 Section 11 objective to recent Paper 2 question forms:
+  - 11.1 declarations, assignment, I/O, expressions, built-in functions and using the Insert;
+  - 11.2 IF/ELSE/nested IF, CASE, pre-/post-condition and count-controlled loops, loop justification;
+  - 11.3 procedures/functions, headers/interfaces, parameters/arguments, return values, BYVAL/BYREF and efficient pseudocode.
+- Mapped every Section 12 objective:
+  - 12.1 waterfall, iterative and RAD; analysis/design/coding/testing/maintenance;
+  - 12.2 structure charts, module parameters, state-transition diagrams, state vs event;
+  - 12.3 syntax/logic/run-time errors, debugging, testing methods, test strategy/plan, normal/abnormal/boundary data and maintenance types.
+- Added examiner-report-backed teaching implications: exact Insert function use, avoid language-specific syntax, use correct command-word depth, distinguish procedure CALL from function expressions, explain BYVAL/BYREF effects, isolate one validation rule per invalid test example, and distinguish a test strategy from a test plan.
+- Checked the exact official 2027–2029 syllabus text for Sections 10–12. The source now directly supports the scope map.
+
+### Current status
+- Section 9 targeted research: complete.
+- Section 10: substantial paper and examiner-report evidence gathered; final checklist/source gap audit remains.
+- Sections 11–12: full syllabus-to-question-form maps now recorded; final mark-scheme/source cross-audit remains.
+- Overall Paper 2 research gate: open.
+- No student-facing Paper 2 notes or pseudocode workshop/interpreter code has been built.
+- Paper 1 remains frozen; no merge or production deployment.
+
+### Next
+1. Perform a final mark-scheme spot-check for Sections 11–12, especially lifecycle-model comparisons, structure-chart notation/parameter flow, test plan contents and maintenance categories.
+2. Finish the Section 10 checklist and examiner-report/source inventory.
+3. Close the global Sections 9–12 research gate only after all current syllabus bullets have a verified teaching and assessment mapping.
+4. Then begin Chapter 1 notes and run the notes-only answerability audit.
+
+**Resume phrase:** Resume StudyHub Paper 2 from Section 64; spot-check Section 11–12 mark-scheme details and finish Section 10/global research cross-audit before drafting notes.
