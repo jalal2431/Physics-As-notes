@@ -612,6 +612,8 @@ The syllabus requires IF statements, including nested IF, and CASE statements.
 Use IF when an action is only needed if a condition is TRUE.
 
 ```text
+DECLARE StockLevel : INTEGER
+
 IF StockLevel = 0 THEN
     OUTPUT "Out of stock"
 ENDIF
@@ -624,6 +626,8 @@ If the condition is FALSE, the statements inside the IF are skipped.
 Use IF/ELSE when one action is needed if the condition is TRUE and another if it is FALSE.
 
 ```text
+DECLARE Mark : INTEGER
+
 IF Mark >= 50 THEN
     OUTPUT "Pass"
 ELSE
@@ -651,6 +655,8 @@ A **nested IF** is an IF statement inside another IF statement.
 Example: classify a mark.
 
 ```text
+DECLARE Mark : INTEGER
+
 IF Mark >= 50 THEN
     IF Mark >= 80 THEN
         OUTPUT "High pass"
@@ -704,6 +710,8 @@ The OTHERWISE branch is optional, but if included it must be the last branch.
 Example:
 
 ```text
+DECLARE Choice : STRING
+
 INPUT Choice
 
 CASE OF Choice
@@ -723,6 +731,8 @@ A CASE value may be a range.
 Example:
 
 ```text
+DECLARE Mark : INTEGER
+
 CASE OF Mark
     0 TO 39 : OUTPUT "Below pass"
     40 TO 59 : OUTPUT "Pass"
@@ -771,6 +781,8 @@ NEXT Index
 Example: output the numbers 1 to 5.
 
 ```text
+DECLARE Number : INTEGER
+
 FOR Number ← 1 TO 5
     OUTPUT Number
 NEXT Number
@@ -844,6 +856,8 @@ The loop repeats until the condition becomes TRUE. The condition must evaluate t
 Example: request a password until it is correct.
 
 ```text
+DECLARE Password : STRING
+
 REPEAT
     INPUT Password
 UNTIL Password = "ORBIT"
@@ -885,6 +899,8 @@ The loop continues while the condition is TRUE. It stops when the condition beco
 Example: count while the value is positive.
 
 ```text
+DECLARE Number : INTEGER
+
 WHILE Number > 0
     OUTPUT Number
     Number ← Number - 1
@@ -1784,6 +1800,8 @@ For each situation, choose FOR, REPEAT or WHILE and justify your choice.
 Trace the following pseudocode and state the final value of Total.
 
 ```text
+DECLARE Total, Index : INTEGER
+
 Total ← 0
 
 FOR Index ← 1 TO 4
