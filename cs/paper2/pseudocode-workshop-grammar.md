@@ -2,7 +2,7 @@
 
 **Parent specification:** `pseudocode-workshop-spec.md`  
 **Authority:** Cambridge 9618 Pseudocode Guide for Teachers, 2027–2029  
-**Status:** Design draft — lexer prototype and 25-case lexer regression suite exist; parser and interpreter are not yet implemented. Original concrete test vectors are in `pseudocode-workshop-test-vectors.md`.  
+**Status:** Design draft — lexer prototype and 28-case lexer regression suite exist; parser and interpreter are not yet implemented. Original concrete test vectors are in `pseudocode-workshop-test-vectors.md`.  
 **Target:** Paper 2 AS subset, Sections 9–12
 
 This document converts the official pseudocode conventions into an implementation-oriented grammar. It is a design aid, not a replacement for the Cambridge guide. Any syntax not explicitly required by the AS syllabus is excluded unless a later documented decision adds it.
@@ -166,6 +166,7 @@ Rules:
 - A constant's value must be one literal. Do not accept expressions, variables or another constant as the right-hand side.
 - A declared record type can be used as a variable type, record field type or array element type.
 - In this AS subset, an identifier used as a type must name a declared record type. Reject enumerated, pointer, set, class/object and other A2-only types.
+- The syllabus lists FILE among the pseudocode data types, so FILE is reserved by the lexer. However, the 2027–2029 pseudocode guide's text-file section does not define a `DECLARE identifier : FILE` form: it specifies a file identifier as a filename string literal or a STRING variable. To avoid inventing syntax, the current grammar models documented text-file commands through `fileIdentifier` and does not yet permit FILE as a declared variable type. Revisit only if an authoritative Cambridge example establishes a declaration form.
 
 ## 4. Procedures and functions
 
