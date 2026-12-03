@@ -1745,3 +1745,79 @@ No public source repository or open-source licence was identified on the public 
 **Current status:** Paper 1 remains frozen; Paper 2 Phase 1 research continues. No chapter notes or interpreter code have been implemented. Next: complete the broader variant evidence matrix and remaining syllabus coverage audit, then draft Chapter 1.
 
 **Resume phrase:** Resume StudyHub Paper 2 from Section 56 and continue Phase 1 research before drafting the four chapter notes.
+
+
+## 57. Expanded Paper 2 syllabus, official pseudocode guide and multi-variant research — 4 December 2026
+
+**Latest Paper 2 research commit:** `90cc6d7550e067abaa7f6d349738381d1af9dec8` on `cs/paper2-notes`.  
+**Research file:** `cs/paper2/RESEARCH.md` (now Sections 1–16).
+
+The owner reiterated the research-first sequence:
+1. Overall research across the syllabus, official pseudocode guide, assessment, question papers, mark schemes, examiner reports and reputable resources.
+2. Chapter-specific research for each of the four chapters.
+3. Build notes chapter by chapter only after the relevant research is complete.
+4. Validate every chapter against the syllabus and actual question styles, including theory/explanation questions. A student should be able to answer representative questions from the notes, not merely find each syllabus heading mentioned.
+5. Include meaningful diagrams, annotations and interactions only where they improve understanding or practice.
+
+### Official pseudocode guide confirmation
+The Cambridge 2027–2029 Pseudocode Guide for Teachers is now directly reviewed as a core research source. It is Version 1 (September 2024), explicitly for 2027–2029 exams. Full contents:
+1. Exam pseudocode presentation (font, indentation, case, line numbering, comments).
+2. Variables/constants/data types.
+3. Arrays.
+4. User-defined data types.
+5. Common operations.
+6. Selection.
+7. Iteration.
+8. Procedures/functions and BYVAL/BYREF.
+9. File handling (text and random).
+10. OOP.
+
+Paper 2-relevant guide content is filtered at subsection level:
+- Relevant: Sections 1–3, record syntax from Section 4, applicable operations from Section 5, Sections 6–8 and text-file subsection 9.1.
+- Do not import A2-only material into AS Paper 2 core: enumerated/pointer/set/class/object types, random-file handling and OOP. Record syntax is required even though it appears in a section containing A2-only types.
+- Exam insert is supplied. Built-in functions/operators and signatures in the Insert control the exam; string manipulation functions are always provided. Notes should teach their use and interpretation, not rote memorisation of function names.
+- Syntax details checked: declarations/literals/identifiers; array bounds/indexing; INPUT/OUTPUT; arithmetic and relational operators; AND/OR/NOT; CASE/OTHERWISE; inclusive FOR and STEP; post-condition REPEAT; pre-condition WHILE; procedures vs functions; RETURN; BYVAL/BYREF; text-file READ/WRITE/APPEND, READFILE, EOF, WRITEFILE and CLOSEFILE.
+
+### Exact 2027–2029 Paper 2 syllabus audit
+Rechecked all syllabus bullets for Sections 9–12. Full checklist is in `cs/paper2/RESEARCH.md` Section 14. Important refinements:
+- Paper 2 is a written paper; candidates write pseudocode, not programming-language code, and receive an Insert of built-in functions/operators.
+- Paper 2 weighting is AO1 0%, AO2 40%, AO3 60%. Do not confuse this with overall AS weighting (AO1 30%, AO2 40%, AO3 30%).
+- Section 9 includes abstraction and decomposition, identifier tables, IPO, sequence/selection/iteration, structured English, flowcharts, pseudocode, translation among representations, stepwise refinement and logic statements.
+- Section 10 includes appropriate types, records, 1D/2D arrays, bubble sort, linear search, text files and conceptual/operational understanding of stack/queue/linked-list ADTs. Candidates are not required to write pseudocode for these ADT structures.
+- Section 11 includes program design translation, declarations, assignments, expressions, input/output, supplied built-ins, IF/CASE, FOR/REPEAT/WHILE and procedures/functions/parameters.
+- Section 12 includes waterfall/iterative/RAD, lifecycle stages, structure charts, state-transition diagrams, error types, all named testing methods, test plans/strategies, normal/abnormal/extreme-boundary data, maintenance types and amending existing programs.
+
+### Expanded question-paper sample
+Added review of:
+- May/June 2026 variants 21, 22 and 23.
+- October/November 2025 variants 21, 22 and 23.
+- June 2025 variant 21.
+- June/November 2024 Paper 2 examiner-report commentary (21/22/23 where available).
+
+Specific newly inspected material:
+- 2026/22: integrated 27-mark alarm scenario combining pseudocode validation, state-transition diagrams, test data, lifecycle and testing; abstraction; file-search algorithm; ADT scenario; bubble sort/Swap; 2D-array cipher. Mark-scheme commentary highlights precise test-data isolation and naming concrete design artefacts.
+- 2026/23: REPEAT-loop tracing, data types, assignment and Boolean logic; string/text-file search procedure; ADT scenario; algorithm trace; 2D arrays, records and report procedure.
+- 2025/22: one variant had 46 marks on Data Types and Structures, 18 Programming, 6 Algorithm Design and Problem-solving, 5 Software Development. This is one paper's distribution, not a reliable prediction.
+- 2025/23: library-routine and subroutine benefits, function-header terminology, evaluating supplied function calls, array-to-text-file output, stack/array operations, string extraction to array, array trace/processing and records.
+
+Legacy filter: earlier papers may contain pseudocode implementation for stacks/linked lists. Current 2027–2029 AS Section 10.4 explicitly does not require writing pseudocode for stack, queue or linked-list structures; treat such older questions as legacy practice, not mandatory current-syllabus outcomes. Still teach the specified ADT concepts, use, operations and array-implementation understanding.
+
+### Notes validation standard
+Every chapter must have a traceable matrix:
+- each official syllabus bullet → explanatory note section;
+- each bullet → one or more relevant question types/representative past-paper references;
+- theory/explanation coverage → model answer structure and mark-point expectations;
+- algorithm/pseudocode coverage → worked example, trace/debug case and original practice;
+- each external/older paper question tagged current-core, transferable-practice or legacy/out-of-scope.
+
+The final chapter audit must explicitly answer: "Could a student who studied only this chapter's notes answer the representative theory and algorithm questions for this syllabus section?" Any gap must be fixed before moving on.
+
+### Current status and next work
+- Overall research is expanded but not declared complete.
+- Chapter-specific research has not yet started.
+- No Paper 2 notes or interpreter code have been implemented.
+- Continue the overall question/mark-scheme/examiner evidence matrix, especially coverage of theory-style questions across 2024–2026 variants and all syllabus section 12 testing/software-development terms.
+- Then perform Chapter 1 specific research (Section 9), build its coverage/question matrix, and draft only after that is complete.
+- Keep Paper 1 frozen at Section 52; no merge or production release.
+
+**Resume phrase:** Resume StudyHub Paper 2 from Section 57; continue overall research and question-to-syllabus coverage audit, then chapter-specific research before writing notes.
