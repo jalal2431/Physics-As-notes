@@ -67,3 +67,20 @@ Record exact GitHub commit SHAs and fetch the saved files after creation. Local 
 
 ## Change log
 - 2026-12-03: Owner approved the agent workspace/task-record structure. ChatGPT updated the canonical handbook to v2.1 and initialized persistent records.
+
+
+## Initial GitHub record commits
+
+The following file-creation commits were returned by GitHub and the saved files were subsequently re-fetched successfully on `ai-team/operating-handbook`:
+
+- Handbook v2.1: `57c5f80cd435d297cb526da71ddbd2174f910928`
+- ChatGPT CURRENT: `a3887f9797dd402db8356386006d548f362af2ea`
+- ChatGPT WORKLOG: `7f185c58fa1c50100726c2f238826cfad04dbed3`
+- Cursor CURRENT: `73deb99761b35cc4c2d48e88a81d4690b8def020`
+- Cursor WORKLOG: `8dd2411f5acb68445b186349f7745f75d7731798`
+- Claude CURRENT: `2c3275be99d439abf7739ae2869a466198e23b29`
+- Claude WORKLOG: `ef28b03bd0bf449bf529758147927f2c6f9c81cc`
+- Task register: `d85df5bcd588ee57d44e84eff5403a93b783d0c3`
+- TASK-001 record: `274d600fb63880e70974bcdeddac02896a5631d1`
+
+All nine expected paths were fetched again from the branch and returned non-empty content. The handbook then received a follow-up update to correct the Cursor next-step instructions; its commit is `f56e0b0899ebc2786709d777b94d9d5aaad7587d`.
