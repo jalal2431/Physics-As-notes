@@ -634,3 +634,44 @@ Cambridge International 9618, 2027–2029, AS Processor Fundamentals:
 - Do not merge or deploy.
 
 **Next exact action:** Continue the Chapter 4 detailed review on `cs/notes-quality-upgrade`, preserve existing material, make targeted syllabus-aligned improvements, then complete final tests and checkpoint before Phase 2 definitions/formulas/cheat sheets. Mathematics and Physics remain untouched.
+
+
+## 20. Chapter 4 Processor Fundamentals — source review and available validation complete
+
+**Status date:** 3 December 2026  
+**Task branch:** `cs/notes-quality-upgrade`  
+**Latest task-branch commit:** `2b25aac3bfe4902078db277d27eef92876be5be8`  
+**Baseline main:** `8c084c09bd8a2d575c805c0f8bfde58489512356`  
+**Branch comparison:** 40 commits ahead, 0 behind. The only paths differing from main are the nine paths listed in Section 19.
+
+### Final Chapter 4 corrections and content status
+
+- The Fetch–Decode–Execute diagram now distinguishes internal CPU transfers from external bus transfers:
+  - PC → MAR is an internal register transfer.
+  - MAR → memory carries the address on the address bus.
+  - READ is a control-bus signal.
+  - Memory → MDR carries the instruction on the data bus.
+  - PC increments, then MDR → CIR copies the instruction for decoding.
+- The diagram order now matches the seven-step interactive sequence.
+- Execute panel explains that the instruction may involve the ALU, memory or I/O; the example `LDM #25` loads 25 into ACC, while a jump may change PC.
+- The performance structured question now explicitly includes processor type/design as well as clock speed, cores, bus width and cache.
+- Chapter 4 source review covers all 17 mapped objectives across 4.1–4.3.
+- Chapter 4 now has 20 original MCQs, 11 structured questions and 11 interactive learning tools (architecture check, register explorer, bus identification, fetch stepper, interrupt-order exercise, two-pass assembler, addressing explorer, trace practice, shift visualiser, mask workbench and device-control scenario).
+
+### Final validation performed
+
+- `processor-fundamentals.js` syntax compilation: passed.
+- 17 objectives and 17 objective codes; 20 MCQs with valid answer indices/explanations; 11 structured questions with question, answer guidance and marks.
+- 78 HTML IDs; no duplicates, missing static DOM references or broken in-page anchors.
+- HTML section/div opening and closing counts balanced; both SVGs have accessible role/name attributes; SVG element nesting checked and valid.
+- F-E stepper and visual harness: all seven states, Fetch/Decode/Execute stage highlighting, live counter, disabled final Next and Reset all passed.
+- Shift harness: arithmetic-left overflow and non-overflow, arithmetic-right sign extension, cyclic-left rotation passed.
+- Mask harness: test, set, clear and toggle passed.
+- Other interactions: architecture, bus, interrupt ordering, addressing mode, assembly trace, and two-pass assembler Pass 1/Pass 2/reset passed.
+- No real-browser visual/mobile/keyboard/screen-reader QA completed. The Vercel Free daily deployment-limit HTTP 402 remains a hard stop; no bypass, billing change, merge or deployment.
+
+### Chapter 4 sign-off and next phase
+
+**Chapter 4 source review and available static/functional validation are complete.** Browser-based visual/mobile/accessibility acceptance remains pending until a fresh preview is available under the existing free allowance.
+
+**Next phase:** Begin Phase 2. Audit the Computer Science definitions and formulas tabs across all CS chapters, improve their syllabus alignment and usability, then add the CS cheat sheets. Preserve the completed chapter notes. Do not edit Mathematics or Physics. After Phase 2, run comprehensive cross-chapter regression checks. Do not merge or deploy without explicit approval.
