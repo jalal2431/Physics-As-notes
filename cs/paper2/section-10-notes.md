@@ -1500,6 +1500,18 @@ If one item is dequeued, A is removed first. B is now at the front.
 
 The queue is FIFO because the first item added is the first item removed.
 
+
+A queue can be represented visually as:
+
+```text
+Front                         Rear
+  |                             |
+  v                             v
+[A]          [B]               [C]
+```
+
+After a dequeue, A is removed and Front moves to B. A new item D is added at Rear, giving the order B, C, D.
+
 ## 9.3 When is a queue suitable?
 
 A queue is suitable when items should be processed in the order they arrive.
@@ -2321,6 +2333,80 @@ Identify suitable structures for each requirement and justify them.
 </details>
 
 ---
+
+
+## Question 22 — Stack operations [3]
+
+A stack currently contains A at the bottom, then B, then C at the top.
+
+The following operations occur:
+1. Push D.
+2. Pop one item.
+3. Edit the current top item so that it stores X.
+
+State the final contents of the stack from bottom to top. [3]
+
+<details>
+<summary>Suggested answer and marking guidance</summary>
+
+- Push D: A, B, C, D.
+- Pop removes D: A, B, C.
+- Edit the top item C to X: A, B, X.
+
+Final stack from bottom to top: **A, B, X**.
+
+</details>
+
+## Question 23 — Queue operations [3]
+
+A queue contains A, B and C, with A at the front and C at the rear.
+
+The following operations occur:
+1. Dequeue one item.
+2. Enqueue D.
+3. Edit the value B to X without changing the order.
+
+State the final queue from front to rear. [3]
+
+<details>
+<summary>Suggested answer and marking guidance</summary>
+
+- Dequeue removes A: B, C.
+- Enqueue adds D at the rear: B, C, D.
+- Edit B to X without moving its position: X, C, D.
+
+Final queue from front to rear: **X, C, D**.
+
+</details>
+
+## Question 24 — Linked-list insertion [4]
+
+A linked list is stored using Data and Next arrays. Start = 2.
+
+| Index | Data | Next |
+|---:|---|---:|
+| 1 | C | 0 |
+| 2 | A | 4 |
+| 3 | — | — |
+| 4 | B | 1 |
+
+A new value X is stored at unused index 3 and must be inserted between B and C.
+
+State the new values for:
+(a) Data[3] [1]  
+(b) Next[3] [1]  
+(c) Next[4] [1]  
+(d) Draw or state the new linked-list order. [1]
+
+<details>
+<summary>Suggested answer and marking guidance</summary>
+
+(a) Data[3] = X  
+(b) Next[3] = 1, because X must link to C at index 1.  
+(c) Next[4] = 3, because B at index 4 must now link to X at index 3.  
+(d) Start → A → B → X → C → NULL.
+
+</details>
 
 # 14. Quick revision sheet
 
