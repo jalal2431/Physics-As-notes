@@ -2340,10 +2340,10 @@ Design the specification before coding: exact Cambridge 2027–2029 syntax subse
 
 **Branch:** `cs/pseudocode-workshop`  
 **Base:** `cs/paper2-notes`  
-**Branch comparison:** 24 commits ahead / 1 behind `cs/paper2-notes`; only three design documents added. All four Section 9–12 Markdown note blobs match exactly across the branches. The one-behind difference is the research document update; no merge/rebase was performed.  
-**Specification:** `cs/paper2/pseudocode-workshop-spec.md` — blob `94a15f9512c8eb92c0dce733f7dd4a6c5f5a63ee`.  
+**Branch comparison:** 27 commits ahead / 2 behind `cs/paper2-notes`; only three design documents added. All four Section 9–12 Markdown note blobs match exactly across the branches. The one-behind difference is the research document update; no merge/rebase was performed.  
+**Specification:** `cs/paper2/pseudocode-workshop-spec.md` — blob `1bca4f3475eb82e99d2ff699504062e32f7738ba`.  
 **Grammar:** `cs/paper2/pseudocode-workshop-grammar.md` — blob `d40391ea2f52cbbb546177b78cc57aa9d50e3c9c`.  
-**Test vectors:** `cs/paper2/pseudocode-workshop-test-vectors.md` — blob `d8a55be3e59991484e81d5bd0b72caa1b732172c` (29 original regression/acceptance vectors).
+**Test vectors:** `cs/paper2/pseudocode-workshop-test-vectors.md` — blob `33fd1dc47bea3d09e703c90cea5451e790bb44c6` (31 original regression/acceptance vectors).
 
 ### Design captured
 - Cambridge AS 2027–2029 syntax subset and explicit A2 exclusions.
@@ -2356,12 +2356,14 @@ Design the specification before coding: exact Cambridge 2027–2029 syntax subse
 - Acceptance matrix for grammar, end-to-end algorithms, debugger, safety, responsiveness and accessibility.
 
 ### Current state
-- Specification and EBNF-style grammar are drafts awaiting a final syntax/semantics audit.
+- Product specification, EBNF-style grammar and 31 original test vectors are drafted and linked.
+- All four chapter-note blobs match the latest notes branch; the two-behind delta is research metadata only. No merge/rebase was performed.
+- The grammar now supports chained array-of-record field access such as Form[Index].YearGroup, wrapped declarations, CASE statements on the branch-label line and literal-only constants.
 - No interpreter, parser, editor, worker or execution engine has been implemented.
 - No Supabase/schema/auth changes, no production integration, no merge or deployment.
 - The workshop branch remains separate from `cs/paper2-notes` and Paper 1.
 
 ### Next work
-Validate the grammar and semantics against the official guide and the four completed notes chapters. Resolve negative DIV/MOD, NOT/operator precedence, DATE input, output formatting and statement-step granularity. Complete acceptance tests before implementation.
+Continue the syntax audit against the official guide and all four notes chapters. Verify the runtime conventions for negative DIV/MOD, NOT/AND/OR precedence, typed DATE/CHAR input, output formatting and statement-step granularity. Complete the acceptance suite before implementation.
 
 **Resume phrase:** Resume StudyHub from Section 74: audit the Cambridge AS pseudocode grammar and semantics on `cs/pseudocode-workshop`; do not begin interpreter implementation until the design and tests are complete.
