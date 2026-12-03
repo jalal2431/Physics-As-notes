@@ -301,7 +301,6 @@ primaryExpression  ::= literal
                       | "(" expression ")"
 
 unaryExpression    ::= "-" unaryExpression
-                      | "NOT" unaryExpression
                       | primaryExpression
 
 multiplicative     ::= unaryExpression
@@ -315,7 +314,10 @@ relational         ::= additive
                         [ ( "=" | "<>" | "<" | ">" | "<=" | ">=" )
                           additive ]
 
-andExpression      ::= relational { "AND" relational }
+notExpression      ::= "NOT" notExpression
+                      | relational
+
+andExpression      ::= notExpression { "AND" notExpression }
 
 orExpression       ::= andExpression { "OR" andExpression }
 
@@ -324,14 +326,15 @@ expression         ::= orExpression
 
 This precedence is the proposed parser baseline:
 1. Parentheses, identifiers, array/record access and function calls.
-2. Unary minus and NOT.
+2. Unary minus.
 3. Multiplication, division, DIV and MOD.
 4. Addition, subtraction and string concatenation.
 5. Relational comparisons.
-6. AND.
-7. OR.
+6. NOT.
+7. AND.
+8. OR.
 
-Use parentheses in teaching examples whenever a compound expression could be misread. If a future Cambridge guide version clarifies precedence differently, update this grammar and its tests before implementation.
+The guide identifies the operators and recommends parentheses for complex expressions, but does not define every logical precedence relationship. This is the workshop's explicit, conventional parser rule: comparisons bind before NOT, NOT before AND, and AND before OR. Use parentheses in teaching examples whenever a compound expression could be misread.
 
 ## 7. Built-in functions
 
@@ -358,7 +361,9 @@ The Insert is authoritative for functions supplied in a particular examination. 
 - Require assignment values to match the declared type unless the official conventions explicitly permit a conversion.
 - Do not silently convert a STRING to a number or a REAL to an INTEGER.
 - Division using `/` produces REAL, including when both operands are INTEGER.
-- DIV returns an integer quotient; MOD returns the remainder.
+- DIV returns an integer quotient; MOD returns the remainder. For negative operands, use truncation toward zero for DIV and define MOD as `a - (a DIV b) * b`, so the remainder has the dividend's sign. This is a deterministic runtime convention and must be covered by tests; exam examples should prefer non-negative operands unless the question specifies otherwise.
+- INT returns the integer part by truncating toward zero; it does not round.
+- RAND requires a positive integer argument and returns a value from zero inclusive to that argument exclusive; use a seeded generator during tests so results are reproducible.
 - Reject division by zero and invalid type combinations with a source-located diagnostic.
 - Identifiers are case-insensitive.
 - Constants cannot be assigned after declaration.
@@ -390,7 +395,7 @@ Use only virtual in-memory files:
 - Only one mode is active per open handle.
 - READFILE reads the next complete line into a STRING.
 - EOF is TRUE when the next read would have no line, including an empty file.
-- WRITEFILE writes the supplied value using a documented deterministic text representation.
+- Each WRITEFILE call writes one line, using a documented deterministic text representation for the supplied value.
 - CLOSEFILE releases the open handle.
 - Reject reads from a file not open in READ mode, writes to a file not open in WRITE/APPEND mode, and use of a closed handle.
 
@@ -442,10 +447,10 @@ The test suite must include valid and invalid examples for every grammar family.
 
 ## 11. Decisions still requiring implementation tests
 
-1. Validate exact handling of negative DIV/MOD values against Cambridge expectations before freezing runtime semantics.
-2. Confirm the chosen precedence for NOT in compound expressions; encourage parentheses and add tests.
+1. Verify negative DIV/MOD behaviour with the official guide's definition and a documented test set; retain the stated deterministic convention unless evidence requires a change.
+2. Test the chosen conventional precedence for NOT/AND/OR; use parentheses in all teaching examples.
 3. Confirm the browser input UX for DATE and CHAR values.
-4. Choose deterministic output formatting for multiple OUTPUT values and WRITEFILE values.
+4. Confirm deterministic OUTPUT and WRITEFILE formatting with end-to-end tests.
 5. Test the chosen statement-step granularity for FOR/NEXT, CASE and procedure calls.
 6. Set safe execution budgets from measured performance, not guesses.
 
