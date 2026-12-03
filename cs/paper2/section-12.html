@@ -47,8 +47,9 @@
 <main class="wrap" id="main" tabindex="-1">
 <header class="hero"><div><div class="eyebrow">Cambridge International · 9618 · Paper 2</div><h1>Software Development</h1><p>Understand life cycle models, structure charts, state-transition diagrams, debugging, testing methods, test data and software maintenance.</p><p class="sub">Paper 2 · Section 12 · Syllabus 2027–2029</p><div class="row"><span class="tag">12.1 Life cycle</span><span class="tag">12.2 Program design</span><span class="tag">12.3 Testing and maintenance</span></div></div><div class="hero-art"><svg viewBox="0 0 420 220" role="img" aria-label="Software development cycle from analysis through design, coding, testing and maintenance"><g fill="#10251c" stroke="#4ade80" stroke-width="2"><rect x="15" y="24" width="105" height="42" rx="9"/><rect x="155" y="24" width="105" height="42" rx="9"/><rect x="295" y="24" width="105" height="42" rx="9"/><rect x="155" y="145" width="105" height="42" rx="9"/><rect x="15" y="145" width="105" height="42" rx="9"/></g><g stroke="#a3e635" stroke-width="2" fill="none"><path d="M120 45 H155 M260 45 H295 M347 66 V166 H260 M155 166 H120 M67 145 V66"/></g><g fill="#d1fae5" font-family="Inter,sans-serif" font-size="12" text-anchor="middle"><text x="67" y="50">ANALYSIS</text><text x="207" y="50">DESIGN</text><text x="347" y="50">CODING</text><text x="207" y="171">TESTING</text><text x="67" y="171">MAINTENANCE</text></g></svg></div></header>
 <div class="panel" style="padding:1rem"><b>Chapter status:</b> First teaching draft. Content is being checked against the current syllabus, saved mark-scheme evidence and representative question styles.</div>
-<article id="notes-content"><h3 id="paper-2-chapter-4-cambridge-international-as-a-level-computer-science-9618">Paper 2 Chapter 4 · Cambridge International AS &amp; A Level Computer Science 9618</h3>
-<p><strong>Exam target:</strong> May/June 2027   <strong>Syllabus:</strong> 2027–2029 (latest published update: Version 2, December 2025)   <strong>Status:</strong> First teaching draft — awaiting coverage and notes-only answerability audit   <strong>Research source:</strong> <code>cs/paper2/RESEARCH.md</code>, Sections 1–18, 25–26 and 32   <strong>Pseudocode authority:</strong> Cambridge 9618 Pseudocode Guide for Teachers for examinations in 2027–2029.</p>
+<article id="notes-content">
+<h3 id="paper-2-chapter-4-cambridge-international-as-a-level-computer-science-9618">Paper 2 Chapter 4 · Cambridge International AS &amp; A Level Computer Science 9618</h3>
+<p><strong>Exam target:</strong> May/June 2027   <strong>Syllabus:</strong> 2027–2029 (latest published update: Version 2, December 2025)   <strong>Status:</strong> Editorial draft — syllabus coverage and notes-only answerability audit in progress   <strong>Research source:</strong> <code>cs/paper2/RESEARCH.md</code>, Sections 1–18, 25–26 and 32   <strong>Pseudocode authority:</strong> Cambridge 9618 Pseudocode Guide for Teachers for examinations in 2027–2029.</p>
 <blockquote><p>These are original teaching notes aligned with the current syllabus. Examples and practice questions are newly written and do not reproduce Cambridge examination questions or mark schemes.</p></blockquote>
 <hr>
 <h3 id="what-this-chapter-teaches">What this chapter teaches</h3>
@@ -158,6 +159,14 @@
 <p>RAD is related to iterative development, but it places particular emphasis on rapid prototyping and speed.</p>
 <h4 id="main-characteristics-3">Main characteristics</h4>
 <ul><li>prototypes are produced quickly;</li><li>users are closely involved and provide frequent feedback;</li><li>development is organised into short, time-limited cycles;</li><li>reusable components and development tools may speed up implementation;</li><li>the design can be refined as users evaluate prototypes.</li></ul>
+<p>A simplified RAD cycle is:</p>
+<pre class="mermaid">flowchart TD
+    A[Agree key requirements] --&gt; B[Build a rapid prototype]
+    B --&gt; C[User evaluates prototype]
+    C --&gt; D[Refine and develop]
+    D --&gt; B
+    D --&gt; E[Release when requirements are met]</pre>
+<p>The short feedback cycle is central to RAD. The diagram is a simplified learning model; real RAD projects may organise their phases differently.</p>
 <h4 id="benefits-3">Benefits</h4>
 <ul><li>working prototypes can be produced quickly;</li><li>users can see and evaluate the system early;</li><li>feedback can reveal misunderstandings before full implementation;</li><li>reusable components may reduce development time;</li><li>changes can be incorporated during development.</li></ul>
 <h4 id="drawbacks-3">Drawbacks</h4>
@@ -191,7 +200,7 @@
 <p>Do not draw a flowchart when the question asks for a structure chart.</p>
 <h3 id="33-reading-a-simple-structure-chart">3.3 Reading a simple structure chart</h3>
 <p>A simple hierarchy may look like this:</p>
-<pre><code class="language-text">                 Main
+<pre><code class="language-text>                 Main
               /        \
         GetInput       Process
                          |
@@ -218,6 +227,7 @@
 <ul><li>the module name;</li><li>the names of parameters passed to it;</li><li>the direction in which data is passed;</li><li>whether a module returns a value or updates data, where indicated by the chart&#39;s notation.</li></ul>
 <p>When reading a chart:</p>
 <ol><li>Identify the calling module.</li><li>Identify the called module.</li><li>Read the parameter labels exactly.</li><li>Follow the arrow or notation to determine the direction of the data.</li><li>Use the parameter names and data types when writing the module header.</li></ol>
+<p>For example, if <code>Main</code> calls <code>CalculateTotal</code> and passes <code>Quantity : INTEGER</code> and <code>UnitPrice : REAL</code>, those values are inputs to the called module. If the module returns <code>Total : REAL</code>, the calling module receives that result and can assign it to a variable. The chart&#39;s labels and arrow directions—not assumptions about the module name—determine what is passed and returned.</p>
 <p>Do not invent parameters that are not required by the module&#39;s task or shown by the question.</p>
 <h3 id="36-curved-arrow-repetition">3.6 Curved arrow — repetition</h3>
 <p>In the structure-chart notation used in recent Paper 2 questions, a curved arrow indicates repetition.</p>
@@ -231,9 +241,9 @@
 <p>Example module requirements:</p>
 <ul><li>module name: CalculateTotal;</li><li>input parameters: Quantity (INTEGER), UnitPrice (REAL);</li><li>returned value: REAL.</li></ul>
 <p>A suitable function header is:</p>
-<pre><code class="language-text">FUNCTION CalculateTotal(Quantity : INTEGER, UnitPrice : REAL) RETURNS REAL</code></pre>
+<pre><code class="language-text>FUNCTION CalculateTotal(Quantity : INTEGER, UnitPrice : REAL) RETURNS REAL</code></pre>
 <p>If the module performs an action and does not return a value, a procedure header is suitable:</p>
-<pre><code class="language-text">PROCEDURE DisplayTotal(Total : REAL)</code></pre>
+<pre><code class="language-text>PROCEDURE DisplayTotal(Total : REAL)</code></pre>
 <p>If a parameter must be changed by the module, use BYREF where required by the design.</p>
 <p>The header should match:</p>
 <ul><li>module name;</li><li>parameter names;</li><li>parameter data types;</li><li>parameter passing method where specified;</li><li>return type for a function.</li></ul>
@@ -313,6 +323,35 @@
 <p>A <strong>walkthrough</strong> is a systematic manual review of an algorithm or program, often carried out by the developer and other reviewers.</p>
 <ul><li>follow the logic step by step;</li><li>ask what each statement is intended to do;</li><li>identify possible faults or missing cases;</li><li>discuss whether the algorithm meets the requirements.</li></ul>
 <p>A dry run focuses on manually tracing execution with data. A walkthrough focuses on reviewing the logic and design step by step.</p>
+<h3 id="58-locating-and-correcting-errors">5.8 Locating and correcting errors</h3>
+<p>Identifying an error type is only the first step. You must also locate the cause and make a correction that preserves the intended behaviour.</p>
+<h4 id="syntax-error-example">Syntax error example</h4>
+<p>Incorrect:</p>
+<pre><code class="language-text>IF Score &gt;= 50 THEN
+    OUTPUT &quot;Pass&quot;</code></pre>
+<p>The IF statement is not closed. Add the missing <code>ENDIF</code>:</p>
+<pre><code class="language-text>IF Score &gt;= 50 THEN
+    OUTPUT &quot;Pass&quot;
+ENDIF</code></pre>
+<h4 id="logic-error-example">Logic error example</h4>
+<p>A program calculates the average of <code>Count</code> values. The divisor must be the number of values, not one more than that number.</p>
+<p>Incorrect:</p>
+<pre><code class="language-text>Average ← Total / (Count + 1)</code></pre>
+<p>Correct:</p>
+<pre><code class="language-text>Average ← Total / Count</code></pre>
+<p>This assumes <code>Count</code> is greater than zero; the program should validate or handle the zero-count case if it is possible.</p>
+<h4 id="run-time-error-example">Run-time error example</h4>
+<p>An array is declared with indices 1 to 5. A loop that accesses index 0 or 6 goes outside the valid bounds.</p>
+<p>Incorrect:</p>
+<pre><code class="language-text>DECLARE Index : INTEGER
+FOR Index ← 0 TO 5
+    OUTPUT Values[Index]
+NEXT Index</code></pre>
+<p>Correct for this array:</p>
+<pre><code class="language-text>FOR Index ← 1 TO 5
+    OUTPUT Values[Index]
+NEXT Index</code></pre>
+<p>The correction must match the array&#39;s actual declared bounds. Do not blindly change every loop to start at 1; first check the declaration.</p>
 <hr>
 <h2 id="6-testing-methods">6. Testing methods</h2>
 <h3 id="61-why-is-testing-needed">6.1 Why is testing needed?</h3>
@@ -365,12 +404,13 @@
 <h2 id="7-test-strategy-and-test-plan">7. Test strategy and test plan</h2>
 <h3 id="71-test-strategy">7.1 Test strategy</h3>
 <p>A <strong>test strategy</strong> describes the overall approach to testing a system.</p>
-<p>It is high-level and explains how testing will be organised.</p>
+<p>It is high-level and explains how testing will be organised. It helps ensure that important areas are covered, responsibilities and resources are planned, and testing is carried out consistently rather than ad hoc.</p>
 <p>A strategy may include:</p>
 <ul><li>scope and objectives of testing;</li><li>which testing methods or levels will be used;</li><li>which modules or features will be tested;</li><li>responsibilities and roles;</li><li>resources and test environment;</li><li>schedule or order of testing;</li><li>risks and priorities;</li><li>criteria for starting or completing a testing stage.</li></ul>
 <p>The exact contents depend on the project.</p>
 <h3 id="72-test-plan">7.2 Test plan</h3>
 <p>A <strong>test plan</strong> describes the specific tests that will be carried out.</p>
+<p>It helps testers repeat tests, compare actual results with expected results, record faults and provide evidence that requirements have been checked.</p>
 <p>It may include:</p>
 <ul><li>test case or test identifier;</li><li>requirement or feature being tested;</li><li>test data/input;</li><li>expected result;</li><li>actual result;</li><li>pass/fail outcome;</li><li>tester or date;</li><li>notes about faults found and retesting.</li></ul>
 <p>A test plan makes the tests repeatable and allows actual results to be compared with expected results.</p>
@@ -459,12 +499,12 @@
 <ol><li>Read the requirement carefully.</li><li>Identify what the existing program currently does.</li><li>Identify the variables, data structures and modules involved.</li><li>Trace the relevant part of the program.</li><li>Identify where the new behaviour should be added.</li><li>Make the smallest suitable change.</li><li>Check that existing functionality is preserved.</li><li>Test the changed feature with normal, abnormal and boundary data as appropriate.</li><li>Re-test related features to check that the change has not introduced another fault.</li></ol>
 <h3 id="102-example-add-a-discount-feature">10.2 Example: add a discount feature</h3>
 <p>Existing program:</p>
-<pre><code class="language-text">Total ← Quantity * UnitPrice
+<pre><code class="language-text>Total ← Quantity * UnitPrice
 OUTPUT Total</code></pre>
 <p>New requirement:</p>
 <ul><li>if the customer is a member, apply a 10% discount;</li><li>otherwise, charge the original total.</li></ul>
 <p>Amended pseudocode:</p>
-<pre><code class="language-text">Total ← Quantity * UnitPrice
+<pre><code class="language-text>Total ← Quantity * UnitPrice
 
 IF IsMember = TRUE THEN
     Total ← Total * 0.9
@@ -562,7 +602,7 @@ OUTPUT Total</code></pre>
 <p>Write a suitable function header.</p>
 <details>
 <summary>Suggested answer and marking guidance</summary>
-<pre><code class="language-text">FUNCTION CalculateFine(DaysLate : INTEGER, DailyRate : REAL) RETURNS REAL</code></pre>
+<pre><code class="language-text>FUNCTION CalculateFine(DaysLate : INTEGER, DailyRate : REAL) RETURNS REAL</code></pre>
 <p>The header includes the correct module name, parameter names and types, and return type.</p>
 </details>
 <h3 id="question-10-state-versus-event-4">Question 10 — State versus event [4]</h3>
@@ -586,12 +626,12 @@ OUTPUT Total</code></pre>
 <ul><li>Locked → Unlocked, event: correct code entered.</li><li>Unlocked → Locked, event: lock button pressed.</li></ul>
 <p>The arrow direction must match the change of state.</p>
 </details>
-<h3 id="question-12-error-types-6">Question 12 — Error types [6]</h3>
-<p>Identify the error type in each situation and explain your answer.</p>
-<p>(a) An IF statement is missing ENDIF. [2]   (b) A program calculates an average using the number of subjects plus one. [2]   (c) A program attempts to access an array element outside its declared bounds. [2]</p>
+<h3 id="question-12-identify-and-correct-error-types-9">Question 12 — Identify and correct error types [9]</h3>
+<p>For each situation, identify the error type and give a suitable correction.</p>
+<p>(a) An IF statement is missing <code>ENDIF</code>. [3]   (b) A program calculates an average using <code>Total / (Count + 1)</code> when <code>Count</code> is the number of values. [3]   (c) An array is declared with bounds 1 to 5, but a loop accesses indices 0 to 5. [3]</p>
 <details>
 <summary>Suggested answer and marking guidance</summary>
-<p>(a) Syntax error — the statement does not follow the pseudocode/programming language rules.   (b) Logic error — the program runs but calculates the wrong result.   (c) Run-time error — an invalid array access occurs during execution.</p>
+<p>(a) Syntax error — add the missing <code>ENDIF</code> to close the IF statement.   (b) Logic error — change the divisor to <code>Count</code>, after ensuring <code>Count</code> is greater than zero.   (c) Run-time error — change the loop bounds to match the declared array bounds, 1 to 5.</p>
 </details>
 <h3 id="question-13-dry-run-4">Question 13 — Dry run [4]</h3>
 <p>Explain how a dry run can help identify a logic error.</p>
@@ -653,13 +693,13 @@ OUTPUT Total</code></pre>
 </details>
 <h3 id="question-21-amend-an-existing-program-5">Question 21 — Amend an existing program [5]</h3>
 <p>An existing program calculates the total cost:</p>
-<pre><code class="language-text">Total ← Quantity * UnitPrice
+<pre><code class="language-text>Total ← Quantity * UnitPrice
 OUTPUT Total</code></pre>
 <p>A new requirement states that members receive a 10% discount.</p>
 <p>Amend the pseudocode so that the discount is applied only when IsMember is TRUE.</p>
 <details>
 <summary>Suggested answer and marking guidance</summary>
-<pre><code class="language-text">Total ← Quantity * UnitPrice
+<pre><code class="language-text>Total ← Quantity * UnitPrice
 
 IF IsMember = TRUE THEN
     Total ← Total * 0.9
@@ -691,9 +731,9 @@ OUTPUT Total</code></pre>
 <details>
 <summary>Suggested answer and marking guidance</summary>
 <p>(a)</p>
-<pre><code class="language-text">FUNCTION CalculateAverage(Total : REAL, Count : INTEGER) RETURNS REAL</code></pre>
+<pre><code class="language-text>FUNCTION CalculateAverage(Total : REAL, Count : INTEGER) RETURNS REAL</code></pre>
 <p>(b)</p>
-<pre><code class="language-text">Average ← CalculateAverage(Total, Count)</code></pre>
+<pre><code class="language-text>Average ← CalculateAverage(Total, Count)</code></pre>
 <p>(c) It calculates and returns a value that is used by Main. A function is suitable because the result is needed in an assignment.</p>
 </details>
 <h3 id="question-25-testing-after-a-change-4">Question 25 — Testing after a change [4]</h3>
@@ -717,7 +757,7 @@ OUTPUT Total</code></pre>
 <p>Suggest a suitable module hierarchy using a structure chart-style tree.</p>
 <details>
 <summary>Suggested answer and marking guidance</summary>
-<pre><code class="language-text">Main
+<pre><code class="language-text>Main
 ├── ReadOrder
 ├── ValidateOrder
 ├── CalculateFinalCost
@@ -748,6 +788,37 @@ OUTPUT Total</code></pre>
 <p>Test plan, any two:</p>
 <ul><li>test data/input;</li><li>expected result;</li><li>actual result;</li><li>pass/fail outcome;</li><li>test identifier or tester/date.</li></ul>
 </details>
+<h3 id="question-30-derive-pseudocode-from-a-structure-chart-8">Question 30 — Derive pseudocode from a structure chart [8]</h3>
+<p>A structure chart shows that <code>Main</code> calls three modules in this order:</p>
+<ol><li><code>ReadValues</code>, which supplies <code>Quantity : INTEGER</code> and <code>UnitPrice : REAL</code> to the calling module;</li><li><code>CalculateTotal</code>, which receives <code>Quantity : INTEGER</code> and <code>UnitPrice : REAL</code> and returns <code>Total : REAL</code>;</li><li><code>DisplayTotal</code>, which receives <code>Total : REAL</code>.</li></ol>
+<p>Write suitable pseudocode for <code>Main</code> and suitable headers/bodies for the three modules. <code>ReadValues</code> must obtain the two values from the user.</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<pre><code class="language-text>PROCEDURE ReadValues(BYREF Quantity : INTEGER, UnitPrice : REAL)
+    INPUT Quantity
+    INPUT UnitPrice
+ENDPROCEDURE
+
+FUNCTION CalculateTotal(Quantity : INTEGER, UnitPrice : REAL) RETURNS REAL
+    RETURN Quantity * UnitPrice
+ENDFUNCTION
+
+PROCEDURE DisplayTotal(Total : REAL)
+    OUTPUT Total
+ENDPROCEDURE
+
+PROCEDURE Main()
+    DECLARE Quantity : INTEGER
+    DECLARE UnitPrice : REAL
+    DECLARE Total : REAL
+
+    CALL ReadValues(Quantity, UnitPrice)
+    Total ← CalculateTotal(Quantity, UnitPrice)
+    CALL DisplayTotal(Total)
+ENDPROCEDURE</code></pre>
+<p>Marking points:</p>
+<ul><li>correct module headers, parameter names and data types;</li><li>BYREF used for the two values supplied back to <code>Main</code>;</li><li>function returns a REAL value;</li><li>procedure called with <code>CALL</code>;</li><li>function used in an assignment without <code>CALL</code>;</li><li>modules called in the chart&#39;s order.</li></ul>
+</details>
 <h2 id="13-quick-revision-sheet">13. Quick revision sheet</h2>
 <h3 id="life-cycle-stages">Life cycle stages</h3>
 <div class="table-wrap"><table><thead><tr><th scope="col">Stage</th><th scope="col">Main purpose</th></tr></thead><tbody><tr><td>Analysis</td><td>Understand the problem and gather requirements</td></tr><tr><td>Design</td><td>Plan modules, algorithms, data and interfaces</td></tr><tr><td>Coding</td><td>Implement the design</td></tr><tr><td>Testing</td><td>Check the system against requirements</td></tr><tr><td>Maintenance</td><td>Correct, adapt and improve after release</td></tr></tbody></table></div>
@@ -775,7 +846,8 @@ OUTPUT Total</code></pre>
 <p><strong>Mastery test:</strong> You should be able to classify lifecycle activities, compare models using scenario-specific reasons, interpret structure charts and state transitions, select testing methods and test data, and explain or implement suitable program amendments.</p>
 <hr>
 <h3 id="scope-and-research-notes">Scope and research notes</h3>
-<ul><li>Section 12.1 requires the purpose of a development life cycle; Waterfall, Iterative and RAD; their principles, benefits and drawbacks; and the Analysis, Design, Coding, Testing and Maintenance stages.</li><li>Section 12.2 requires structure charts, module decomposition, parameters, deriving pseudocode and state-transition diagrams.</li><li>Section 12.3 requires error identification/correction, the named testing methods, test strategy/test plan, normal/abnormal/extreme test data, maintenance types and program amendments.</li><li>The distinction between test strategy and test plan is taught from the syllabus requirement and standard testing practice; the saved recent-paper sample did not contain a complete direct test-strategy/test-plan question.</li><li>The 2025 Paper 22 mark scheme&#39;s curved-arrow structure-chart notation indicates repeated module calls in the order shown.</li><li>Detailed past-paper evidence and examiner-report limitations are preserved in <code>cs/paper2/RESEARCH.md</code>, Sections 25–26.</li></ul></article>
+<ul><li>Section 12.1 requires the purpose of a development life cycle; Waterfall, Iterative and RAD; their principles, benefits and drawbacks; and the Analysis, Design, Coding, Testing and Maintenance stages.</li><li>Section 12.2 requires structure charts, module decomposition, parameters, deriving pseudocode and state-transition diagrams.</li><li>Section 12.3 requires error identification/correction, the named testing methods, test strategy/test plan, normal/abnormal/extreme test data, maintenance types and program amendments.</li><li>The distinction between test strategy and test plan is taught from the syllabus requirement and standard testing practice; the saved recent-paper sample did not contain a complete direct test-strategy/test-plan question.</li><li>The 2025 Paper 22 mark scheme&#39;s curved-arrow structure-chart notation indicates repeated module calls in the order shown.</li><li>Detailed past-paper evidence and examiner-report limitations are preserved in <code>cs/paper2/RESEARCH.md</code>, Sections 25–26.</li></ul>
+</article>
 </main>
 <footer class="wrap"><span>StudyHub · Independent student project · Not affiliated with Cambridge International.</span><span><a href="section-12-notes.md">Text version</a> · <a href="../index.html">All subjects</a></span></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script>
