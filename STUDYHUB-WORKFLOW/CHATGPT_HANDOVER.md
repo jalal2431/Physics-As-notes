@@ -1415,3 +1415,34 @@ Continued the Chapter 4 interaction review. The interrupt-order exercise disable
 - No merge, production deployment/promotion, billing change, quota bypass, Maths/Physics edit or metered desktop/browser use occurred.
 
 **Next:** Continue the Chapter 2–4 lab and exam-answerability review; run the consolidated CS regression and update the handover after the next meaningful milestone.
+
+
+## 47. Processor shift and bit-mask interaction tests — 4 December 2026
+
+Continued the Chapter 4 interactive-lab audit with direct tests of the actual shift and bit-mask event handlers from the task branch. This was a read-only test milestone; no application files changed.
+
+**Shift visualiser results**
+- Logical left: 10110010 → 01100100.
+- Logical right: 10110010 → 01011001.
+- Arithmetic right: 10110010 → 11011001, preserving the sign bit.
+- Arithmetic left: -78 × 2 = -156; the displayed 8-bit result is 01100100 and signed overflow is correctly reported.
+- Cyclic left: 10110010 → 01100101.
+- Cyclic right: 00110011 → 10011001.
+- Each case passed against the expected bit pattern and explanatory feedback.
+
+**Bit-mask workbench results**
+- Test a set bit: AND mask produced a non-zero result and reported SET.
+- Test a clear bit: AND mask produced zero and reported CLEAR.
+- Set bit: OR mask changed only the selected bit.
+- Clear bit: AND with the inverted mask changed only the selected bit.
+- Toggle bit: XOR changed only the selected bit.
+- Invalid seven-bit input was rejected with a clear validation message.
+- The UI explicitly defines bit position 0 as the rightmost bit; the tests used that convention.
+
+**Verification boundaries**
+- Tests executed the actual event-handler code with mocked DOM elements; no live-browser interaction was performed.
+- No source changes were made after source commit 38dd245bda7442d97f701c84ef37a7797bc25820.
+- Branch comparison at the preceding milestone was 114 commits ahead / 0 behind main, with changed paths confined to cs/.
+- Live visual/responsive, keyboard-only, screen-reader and cloud-sync acceptance remain pending.
+
+**Next:** Continue checking Chapter 2 topology/subnet labs and Chapter 3 buffer/control labs, then run the consolidated CS regression and checkpoint the results.
