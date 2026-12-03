@@ -52,7 +52,7 @@ All seven JavaScript modules passed fresh syntax parsing:
 - `placement.js`
 - `open-lab.js`
 
-All **88** deterministic module self-checks passed:
+All **90** deterministic module self-checks passed (including two follow-up assertions for force-equilibrium residual reporting):
 
 | Module | Checks passed |
 |---|---:|
@@ -61,7 +61,7 @@ All **88** deterministic module self-checks passed:
 | Topology validators | 19 / 19 |
 | Port geometry | 7 / 7 |
 | Workbench placement | 6 / 6 |
-| **Total** | **88 / 88** |
+| **Total** | **90 / 90** |
 
 Coverage includes model equations, repeat determinism/variation, instrument resolution, current conservation, force equilibrium, moments balance, pendulum relationship, invalid topology, missing branches/supports, open switches, invalid ports, placement bounds, quarter-turn rotation and overlap avoidance.
 
@@ -155,4 +155,4 @@ All implementation work remains on `physics/p4-open-laboratory`. No merge to `ma
 
 ## 9. Follow-up patch after this QA pass — regression rerun required
 
-A subsequent source review found that the force-equilibrium model already calculated a vertical residual, but the interface, stored reading and CSV omitted it. The follow-up patch now records and displays both vertical and horizontal residuals, adds the vertical residual to CSV, and derives it for older saved force-balance rows from the existing vertical resultant and the documented 1.20 N load. Static source inspection confirms the new results-table and CSV row fields are aligned. **The fake-DOM integration suite has not yet been rerun after this follow-up patch**, so the earlier 88/88 module checks and integration results must not be interpreted as covering this latest UI/schema change. Re-run the force-balance capture, legacy-session migration, table-column and CSV-column tests before release.
+A subsequent source review found that the force-equilibrium model already calculated a vertical residual, but the interface, stored reading and CSV omitted it. The follow-up patch now records and displays both vertical and horizontal residuals, adds the vertical residual to CSV, and derives it for older saved force-balance rows from the existing vertical resultant and the documented 1.20 N load. Static source inspection confirms the new results-table and CSV row fields are aligned. **The fake-DOM integration suite has not yet been rerun after this follow-up patch**, so the earlier fake-DOM integration results must not be interpreted as covering this latest UI/schema change. The module self-checks have since been rerun against the current branch and pass **90/90**; source-level assertions also confirm the residual is persisted, captured, rendered and included in the CSV schema. The force-balance fake-DOM capture, legacy-session migration, table-column and CSV-column integration tests still need to be rerun before release.
