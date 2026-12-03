@@ -2,9 +2,9 @@
 
 **Qualification:** Cambridge International AS & A Level Computer Science 9618  
 **Exam target:** May/June 2027, Administrative Zone 4  
-**Syllabus authority:** 2027–2029 syllabus, latest update version 2 (December 2025; rechecked 4 December 2026)  
+**Syllabus authority:** 2027–2029 syllabus, latest update version 3 (October 2026; rechecked 4 December 2026)  
 **Project branch:** `cs/paper2-notes`  
-**Status:** Overall Paper 2 research gate closed; Sections 9–12 chapter drafts and global internal audit complete; pseudocode workshop specification/grammar drafts underway; implementation not started.
+**Status:** Overall Paper 2 research gate closed; Sections 9–12 chapter drafts and global internal audit complete; pseudocode workshop design is documented and a separate branch now contains a tested lexer prototype (25/25 regression tests passing); parser/interpreter/UI remain unimplemented.
 
 ## 1. Project boundary and phases
 
@@ -1871,3 +1871,32 @@ Workshop specification and grammar drafts are now saved on the separate `cs/pseu
 4. Only then begin the lexer/parser, with tests before UI work.
 
 **Resume phrase:** Resume StudyHub from Section 74 on `cs/pseudocode-workshop`: validate the grammar and runtime semantics against Cambridge 9618 2027–2029 before writing any interpreter code.
+
+
+## 36. Pseudocode workshop lexer prototype and regression audit — 4 December 2026
+
+**Implementation branch:** `cs/pseudocode-workshop`  
+**Latest branch head at checkpoint:** `f297872e965b0c1519be28277404a7f0c4bb81bc`  
+**Separation:** No merge/rebase into `cs/paper2-notes`, `main`, Paper 1 or production.
+
+### Implemented files
+- `cs/paper2/pseudocode-lexer.js` — standalone lexer prototype. Blob: `2546e766d63a881d4e8c20cdf854941dea226a8b`.
+- `cs/paper2/pseudocode-lexer-tests.js` — repeatable lexer regression suite. Blob: `e7c4ec4bfa11ae7c64a1b2e19e7ca133cbb4b8b7`.
+- `cs/paper2/pseudocode-workshop-grammar.md` — updated to identify the lexer as implemented while parser/interpreter remain outstanding. Blob: `95897e8092e60591437a016d62d7b77c226ce8af`.
+- `cs/paper2/pseudocode-workshop-test-vectors.md` — 31 end-to-end acceptance vectors remain design criteria; the lexer has a separate unit suite. Blob: `1ad5b8641584d5100009d4588c6896420ba187f9`.
+- `cs/paper2/pseudocode-workshop-spec.md` — current implementation status corrected. Blob: `2221e093b778add6ffbf6cf42a85699bbd6d4616`.
+
+### Lexer regression results
+- Executed the actual saved lexer and test files together in an isolated JavaScript runtime.
+- **25/25 regression tests passed.**
+- Corrected two issues discovered during audit: `FILE` is now tokenised as a type keyword, and year `0000` is rejected as an invalid calendar date.
+- Additional manual probes passed for array declarations using `OF`, FILE declarations, invalid dates, spaced division and unspaced DATE literals.
+
+### What is not implemented
+- No parser, AST builder, semantic analyser, interpreter, execution worker, editor UI, debugger or deployment exists yet.
+- The 31 end-to-end vectors have not been executed; they are acceptance criteria for later phases.
+- GitHub Actions has no test run for this commit; the 25-case result above is a direct isolated-runtime execution, not a CI claim.
+- No production files, Paper 1 files, Supabase schema, authentication or deployment configuration were changed.
+
+### Next engineering gate
+Before implementing the parser, finish the grammar/semantics audit against the official 2027–2029 guide and the four completed chapter notes. In particular, resolve and document expression precedence, negative DIV/MOD, DATE/CHAR input, OUTPUT formatting and debugger step granularity. Then build a parser with source-located diagnostics and test it against every grammar production before beginning an interpreter. Preserve the isolated workshop branch and keep the 31 end-to-end vectors as the eventual acceptance gate.
