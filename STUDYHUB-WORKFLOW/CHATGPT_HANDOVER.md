@@ -2077,3 +2077,34 @@ Resume StudyHub Paper 2 at Section 65: the global Sections 9–12 research gate 
 - Pseudocode workshop remains deferred until all four chapters are complete.
 
 **Resume phrase:** Resume StudyHub Paper 2 from Section 66; independently audit Section 9 notes for syllabus completeness and notes-only answerability, improve them, then integrate the Paper 2 page before Chapter 10.
+
+
+## 67. Section 9 content audit passed internally; standalone Paper 2 page created — 4 December 2026
+
+**Research update:** `96ae53ae95b16acc27cdce9a36eab499c3cfbd8e`  
+**Notes source:** `cs/paper2/section-9-notes.md`  
+**Rendered notes page:** `cs/paper2/section-9.html`  
+**Paper 2 overview:** `cs/paper2/index.html`
+
+### Work completed
+- Added a syllabus-to-notes matrix for every Section 9 objective.
+- Ran an internal notes-only answerability audit against the representative question forms preserved in Sections 17–22: abstraction, decomposition, identifier tables, IPO, structured English, flowcharts, pseudocode, translation, stepwise refinement and logic.
+- The internal audit passed: every current syllabus bullet has a teaching location and every sampled question family has an explanation or original practice task.
+- Added two further original practice questions for translating a flowchart into pseudocode and correcting flowchart boundary/branch errors; Section 9 now contains 15 original questions with suggested solutions.
+- Created a separate Paper 2 overview and a rendered Section 9 notes page. Kept the Markdown file as the editable source of truth.
+- Improved page heading hierarchy, navigation anchors, responsive tables, expandable answers, skip link and checklist accessibility.
+- Static QA passed: unique heading IDs, no broken in-page navigation targets, balanced details/summary/table/pre tags, four Mermaid diagrams and responsive CSS.
+
+### Limitations and remaining checks
+- This is an internal review, not external teacher validation or a timed student trial.
+- No live browser visual/keyboard acceptance has been performed; Mermaid's CDN rendering is not browser-verified.
+- No Vercel preview or production deployment was triggered.
+- The Paper 1 dashboard remains untouched. Paper 2 overview/page are separate and not yet linked into the main CS dashboard; integrate the full Paper 2 area after all four chapters are complete and audited.
+
+### Next work
+1. Perform a final editorial proofread of Section 9, fixing any confusing explanation, example or pseudocode issue.
+2. Keep the Markdown source and rendered HTML synchronised after every correction.
+3. Once Section 9 is accepted, begin Section 10 notes using the saved research, then repeat the same coverage and answerability audits.
+4. Do not begin the pseudocode workshop until all four chapters are complete and audited.
+
+**Resume phrase:** Resume StudyHub Paper 2 from Section 67: final-proofread Section 9 and keep its Markdown/HTML pages synchronised; then begin Section 10 only after Section 9 is accepted.
