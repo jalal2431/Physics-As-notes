@@ -166,7 +166,7 @@ Rules:
 - A constant's value must be one literal. Do not accept expressions, variables or another constant as the right-hand side.
 - A declared record type can be used as a variable type, record field type or array element type.
 - In this AS subset, an identifier used as a type must name a declared record type. Reject enumerated, pointer, set, class/object and other A2-only types.
-- The syllabus lists FILE among the pseudocode data types, so FILE is reserved by the lexer. However, the 2027–2029 pseudocode guide's text-file section does not define a `DECLARE identifier : FILE` form: it specifies a file identifier as a filename string literal or a STRING variable. To avoid inventing syntax, the current grammar models documented text-file commands through `fileIdentifier` and does not yet permit FILE as a declared variable type. Revisit only if an authoritative Cambridge example establishes a declaration form.
+- The official 2027–2029 guide identifies six basic data types: INTEGER, REAL, CHAR, STRING, BOOLEAN and DATE. FILE is not a primitive data-type keyword in that list. For text-file operations, the guide specifies a file identifier as a filename string literal or a STRING variable. Therefore FILE must not be reserved as a type keyword; a variable named `FILE` is lexically valid (subject to ordinary identifier rules).
 
 ## 4. Procedures and functions
 
