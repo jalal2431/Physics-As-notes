@@ -1821,3 +1821,40 @@ The final chapter audit must explicitly answer: "Could a student who studied onl
 - Keep Paper 1 frozen at Section 52; no merge or production release.
 
 **Resume phrase:** Resume StudyHub Paper 2 from Section 57; continue overall research and question-to-syllabus coverage audit, then chapter-specific research before writing notes.
+
+
+## 58. Chapter 1 specific research started — Section 9 — 4 December 2026
+
+**Latest Paper 2 research commit:** `61908afe2706e56fe02a7c9d292d44238e803355` on `cs/paper2-notes`.  
+**Research file:** `cs/paper2/RESEARCH.md` (Sections 1–18).
+
+The owner confirmed the research → chapter-specific research → notes-writing sequence, with complete syllabus coverage and an explicit answerability audit against both algorithm and theory questions. The official Cambridge pseudocode guide remains a core reference now and later for the pseudocode workshop.
+
+### Overall research update
+- Re-opened the official Cambridge 2027–2029 syllabus and pseudocode guide directly.
+- Confirmed Paper 2 is written pseudocode, not a requirement to write programming-language code; an exam Insert supplies built-in functions and operators.
+- Reconfirmed component AO weights: AO1 0%, AO2 40%, AO3 60%; distinguish this from whole-AS qualification weights.
+- Audited all syllabus bullets for Sections 9–12 and the full pseudocode-guide contents, filtering A2-only sub-sections.
+- Expanded the paper sample to June 2026 variants 21/22/23 and November 2025 variants 21/22/23, with June 2025 variant 21 and 2024 examiner-report coverage already recorded.
+- Examined 2026/22's integrated alarm scenario (pseudocode validation, state-transition diagram, test data, lifecycle/testing), abstraction, file-search, ADT, bubble sort and 2D array content; 2026/23's loop tracing, Boolean logic, file/string search, array/record and procedure tasks; 2025/22 and 2025/23's topic mixes and question formats.
+- Older ADT implementation questions are now clearly tagged as legacy evidence where they exceed the current 2027–2029 AS requirement.
+
+### Chapter 1 Section 9 research
+- Started a targeted Section 9 evidence review, without drafting the student notes.
+- Exact scope recorded: abstraction, decomposition, algorithm definition, meaningful identifiers/identifier tables, IPO, sequence/selection/iteration, structured English/flowcharts/pseudocode and translation between them, stepwise refinement, logic statements.
+- Boundary controls: state-transition diagrams are Section 12.2; bubble sort and linear search are Section 10.2; full procedure/function syntax belongs in Section 11.3. Avoid mixing these into Chapter 1.
+- Reviewed public Examplicity Section 9 teaching guide, Pastlit 2021–2023 Section 9.1 bank, and Tes Section 9 lesson-resource listing (paid materials not accessed).
+- Findings include context-specific abstraction/decomposition answers, purposeful identifier tables, preserving logic across representation translations, correct flowchart branches/loops, and stepwise refinement to implementable detail.
+- Additional patterns such as totals/averages/max/min/sentinel/validation loops are not separate named Section 9 outcomes; include as transferable examples only when they reinforce syllabus skills.
+- Chapter 1 still needs per-bullet question-to-mark-scheme mapping, more 2024–2026 variant evidence and a reliable flowchart-convention check before drafting.
+
+### Current status
+- Overall research: expanded, not declared complete.
+- Chapter 1: specific research started, not complete.
+- Chapters 2–4: not yet individually researched.
+- No Paper 2 notes or pseudocode interpreter code have been implemented.
+- Paper 1 release remains paused at Section 52; do not merge or deploy without explicit owner approval.
+
+**Next:** Continue Chapter 1 Section 9 research, complete the question-to-mark-scheme evidence map and flowchart conventions, then draft Chapter 1 only after the research is complete. Perform the notes-only answerability audit before moving to Chapter 2.
+
+**Resume phrase:** Resume StudyHub Paper 2 from Section 58; finish Chapter 1 Section 9 research before writing its notes.
