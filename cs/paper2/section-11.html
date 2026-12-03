@@ -307,13 +307,17 @@ ENDIF</code></pre>
 <p>The syllabus requires IF statements, including nested IF, and CASE statements.</p>
 <h3 id="71-if-without-else">7.1 IF without ELSE</h3>
 <p>Use IF when an action is only needed if a condition is TRUE.</p>
-<pre><code class="language-text">IF StockLevel = 0 THEN
+<pre><code class="language-text">DECLARE StockLevel : INTEGER
+
+IF StockLevel = 0 THEN
     OUTPUT &quot;Out of stock&quot;
 ENDIF</code></pre>
 <p>If the condition is FALSE, the statements inside the IF are skipped.</p>
 <h3 id="72-if-with-else">7.2 IF with ELSE</h3>
 <p>Use IF/ELSE when one action is needed if the condition is TRUE and another if it is FALSE.</p>
-<pre><code class="language-text">IF Mark &gt;= 50 THEN
+<pre><code class="language-text">DECLARE Mark : INTEGER
+
+IF Mark &gt;= 50 THEN
     OUTPUT &quot;Pass&quot;
 ELSE
     OUTPUT &quot;Not yet passed&quot;
@@ -329,7 +333,9 @@ ENDIF</code></pre>
 <h3 id="73-nested-if-statements">7.3 Nested IF statements</h3>
 <p>A <strong>nested IF</strong> is an IF statement inside another IF statement.</p>
 <p>Example: classify a mark.</p>
-<pre><code class="language-text">IF Mark &gt;= 50 THEN
+<pre><code class="language-text">DECLARE Mark : INTEGER
+
+IF Mark &gt;= 50 THEN
     IF Mark &gt;= 80 THEN
         OUTPUT &quot;High pass&quot;
     ELSE
@@ -358,7 +364,9 @@ ENDIF</code></pre>
 ENDCASE</code></pre>
 <p>The OTHERWISE branch is optional, but if included it must be the last branch.</p>
 <p>Example:</p>
-<pre><code class="language-text">INPUT Choice
+<pre><code class="language-text">DECLARE Choice : STRING
+
+INPUT Choice
 
 CASE OF Choice
     &quot;A&quot; : OUTPUT &quot;Add&quot;
@@ -370,7 +378,9 @@ ENDCASE</code></pre>
 <h4 id="case-ranges">CASE ranges</h4>
 <p>A CASE value may be a range.</p>
 <p>Example:</p>
-<pre><code class="language-text">CASE OF Mark
+<pre><code class="language-text">DECLARE Mark : INTEGER
+
+CASE OF Mark
     0 TO 39 : OUTPUT &quot;Below pass&quot;
     40 TO 59 : OUTPUT &quot;Pass&quot;
     60 TO 79 : OUTPUT &quot;Merit&quot;
@@ -393,7 +403,9 @@ ENDCASE</code></pre>
     Statement(s)
 NEXT Index</code></pre>
 <p>Example: output the numbers 1 to 5.</p>
-<pre><code class="language-text">FOR Number ← 1 TO 5
+<pre><code class="language-text">DECLARE Number : INTEGER
+
+FOR Number ← 1 TO 5
     OUTPUT Number
 NEXT Number</code></pre>
 <h4 id="for-loop-rules">FOR loop rules</h4>
@@ -429,7 +441,9 @@ NEXT Row</code></pre>
 UNTIL Condition</code></pre>
 <p>The loop repeats until the condition becomes TRUE. The condition must evaluate to a BOOLEAN value.</p>
 <p>Example: request a password until it is correct.</p>
-<pre><code class="language-text">REPEAT
+<pre><code class="language-text">DECLARE Password : STRING
+
+REPEAT
     INPUT Password
 UNTIL Password = &quot;ORBIT&quot;</code></pre>
 <p>The body executes at least once because the condition is tested after the input.</p>
@@ -450,7 +464,9 @@ UNTIL Password = &quot;ORBIT&quot;</code></pre>
 ENDWHILE</code></pre>
 <p>The loop continues while the condition is TRUE. It stops when the condition becomes FALSE. The condition must evaluate to a BOOLEAN value.</p>
 <p>Example: count while the value is positive.</p>
-<pre><code class="language-text">WHILE Number &gt; 0
+<pre><code class="language-text">DECLARE Number : INTEGER
+
+WHILE Number &gt; 0
     OUTPUT Number
     Number ← Number - 1
 ENDWHILE</code></pre>
@@ -880,7 +896,9 @@ NEXT Number</code></pre>
 </details>
 <h3 id="question-15-loop-trace-5">Question 15 — Loop trace [5]</h3>
 <p>Trace the following pseudocode and state the final value of Total.</p>
-<pre><code class="language-text">Total ← 0
+<pre><code class="language-text">DECLARE Total, Index : INTEGER
+
+Total ← 0
 
 FOR Index ← 1 TO 4
     Total ← Total + Index
