@@ -1473,3 +1473,41 @@ Continued the Chapter 2 subnet-calculator audit. The existing host counts were c
 - No merge, production deployment/promotion, billing change, quota bypass, Maths/Physics edit or metered desktop/browser use occurred.
 
 **Next:** Continue testing the Chapter 2 topology and packet journey and Chapter 3 producer-buffer/control labs, then run the consolidated CS regression and checkpoint the results.
+
+
+## 49. Topology route marker fix and buffer-lab regression — 4 December 2026
+
+Continued the Chapter 2 and Chapter 3 interactive-lab audit. The Chapter 2 mesh topology's direct-link-available route had three teaching steps but only two animation-marker positions. Reaching the third step attempted to read an undefined marker and could break the topology visualiser.
+
+**Correction — Chapter 2 (cs/communication.js)**
+- Added a midpoint marker for the direct mesh link so the three route stages map to Host A, the link in transit, and the destination host.
+- Other topology paths were left unchanged.
+
+**Topology tests**
+- Executed the actual topology renderer and navigation handlers in a DOM-like harness.
+- Star A→C: all 3 stages passed.
+- Bus A→D: all 3 stages passed.
+- Mesh A→C and A→D with direct link available: all 3 stages passed for each route; the previously failing final stage now renders.
+- Mesh A→D with direct link failed: all 3 alternate-route stages passed.
+- Mesh A→C with direct link failed: all 4 alternate-route stages passed.
+- Hybrid A→C within one star segment: all 3 stages passed.
+- Hybrid A→D across the inter-switch link: all 5 stages passed.
+- Previous/Next disabled states and final stage text were checked; no route threw an exception.
+
+**Chapter 3 buffer-lab tests**
+- Executed the actual buffer-lab setup, rendering and event handlers with valid UI option values (capacity 12, producer 4 blocks/step, consumer 1 block/step).
+- After three steps: occupancy 9/12, 12 accepted, 3 processed, 0 blocked.
+- Fourth step: 3 accepted, 1 blocked, 1 processed; final occupancy 11/12, totals 15 accepted, 4 processed and 1 blocked.
+- Attempting to reduce capacity below current occupancy was rejected and retained the existing capacity.
+- Reset cleared occupancy and all counters; reducing capacity after reset then succeeded.
+
+**Regression**
+- All five CS JavaScript files passed parser compilation using new Function.
+- All five CS HTML pages passed duplicate-ID checks: hub 56, Chapter 1 74, Chapter 2 69, Chapter 3 73, Chapter 4 87; no duplicates.
+- GitHub compare: 116 commits ahead / 0 behind main; changed paths remain confined to cs/.
+- Latest source commit: 3dc8ed99954e376ccea498a19437c01c70ce2493.
+- Production main remains 8c084c09bd8a2d575c805c0f8bfde58489512356.
+- No preview for this source SHA is verified. Live browser visual/responsive, keyboard-only, screen-reader and cloud-sync acceptance remain pending.
+- No merge, production deployment/promotion, billing change, quota bypass, Maths/Physics edit or metered desktop/browser use occurred.
+
+**Next:** Continue reviewing the remaining Chapter 2 and Chapter 3 interactions for state/feedback consistency, then perform the final structured-question, definitions/formulas and navigation regression. Keep all work on cs/notes-quality-upgrade.
