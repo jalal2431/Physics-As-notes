@@ -1,7 +1,7 @@
 # StudyHub Pseudocode Workshop — Regression Test Vectors
 
 **Branch:** cs/pseudocode-workshop  
-**Status:** Acceptance-test design (31 end-to-end vectors). A separate lexer prototype has 25 passing regression tests; parser, interpreter and UI are not yet implemented.  
+**Status:** Acceptance-test design (31 end-to-end vectors). A separate lexer prototype has 28 passing regression tests; parser, interpreter and UI are not yet implemented.  
 **Authority:** Cambridge 9618 pseudocode guide, 2027–2029.
 
 These are original test cases for the future lexer, parser, interpreter and UI. Expected output follows the workshop display convention: values in one OUTPUT statement are concatenated without automatic separators; each OUTPUT statement creates one line.
@@ -307,7 +307,7 @@ Expected result: Student.Name is Amina and Student.Score is 82; the runtime vali
 
 All valid vectors must pass; invalid vectors must fail with useful source-located diagnostics. Output and virtual-file contents must match exactly. Debugger, safety, responsive layout, keyboard operation and accessibility checks must pass before the workshop is considered ready.
 
-**Implementation gate:** these 31 vectors remain acceptance criteria for the future parser, interpreter and UI. The separate lexer prototype is implemented and its 25-case regression suite currently passes; this does not imply that parsing or execution is available.
+**Implementation gate:** these 31 vectors remain acceptance criteria for the future parser, interpreter and UI. The separate lexer prototype is implemented and its 28-case regression suite currently passes; this does not imply that parsing or execution is available.
 
 ### T031 — Typed scalar INPUT
 
