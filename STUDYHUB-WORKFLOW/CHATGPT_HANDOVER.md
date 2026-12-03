@@ -901,3 +901,12 @@ No Maths/Physics, production, billing, SSO or access-control changes were made. 
 **Previous READY preview:** https://studyhub-gs7wtpzhv-jalal2431.vercel.app (does not include this latest commit).
 
 Browser visual, responsive, keyboard and screen-reader acceptance remains unverified.
+
+
+## 28. Post-fix link-rendering regression audit — 4 December 2026
+
+- Re-scanned all five CS JavaScript files for dynamic `href`, `location.href`, `window.open` and new-tab link generation. The Worksheets resource URL was the user-controlled external-link sink found; it is now guarded by `safeExternalUrl()`. Other identified links are internal chapter/navigation destinations derived from the fixed chapter configuration or fixed route prefixes.
+- Executed the actual `safeExternalUrl()` and `renderWS()` functions in an isolated mock-DOM harness. A valid HTTPS resource generated a link; a stored `javascript:` value generated no anchor and was not inserted into rendered output.
+- The earlier helper cases also passed: HTTP and HTTPS accepted; JavaScript, data, protocol-relative, incomplete, malformed and empty values rejected.
+- No further source changes were made during this scan. Task branch remains 51 commits ahead / 0 behind `main`; main remains `8c084c09bd8a2d575c805c0f8bfde58489512356`.
+- Preview build for the latest source commit is still blocked by the Vercel build-rate-limit notice. The prior READY preview is not evidence that this latest change is deployed. No billing or access-control change, bypass, merge or production promotion was attempted.
