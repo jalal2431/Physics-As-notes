@@ -26,14 +26,14 @@
 
 ## Pseudocode workshop status
 
-- Work is isolated on `cs/pseudocode-workshop`; latest branch head at this checkpoint: `99f8a8b2261388cca25a52b424c727fc9a464eb3`.
+- Work is isolated on `cs/pseudocode-workshop`; latest branch head at this checkpoint: `55c7d93805d7efe53be00f950232453b791904ca`.
 - Product specification, formal grammar and 31 end-to-end acceptance vectors are saved under `cs/paper2/pseudocode-workshop-*.md`.
-- A production-by-production positive/negative parser test matrix is saved at `cs/paper2/pseudocode-workshop-grammar-coverage.md`; it identifies remaining parser/runtime gaps and defines the parser implementation gate.
+- A production-by-production positive/negative parser test matrix is saved at `cs/paper2/pseudocode-workshop-grammar-coverage.md`. A detailed parser conformance plan is saved at `cs/paper2/pseudocode-workshop-parser-test-plan.md`, with expression AST cases EX01–EX20, DATE/division cases DT01–DT10, signed-constant cases SG01–SG12, CASE cases CS01–CS15 and nested-block cases NB01–NB10.
 - A standalone lexer prototype exists at `cs/paper2/pseudocode-lexer.js`; regression suite: `cs/paper2/pseudocode-lexer-tests.js`.
 - The saved source and tests were executed together in an isolated JavaScript runtime: **29/29 tests passed**.
 - Lexer supports keywords/operators, identifiers, numeric/CHAR/STRING/DATE literals, comments, source positions, line continuations inside parentheses and square brackets, valid calendar dates, and exactly one Unicode code point in CHAR literals.
 - Important syllabus correction: the official guide lists six basic types (INTEGER, REAL, CHAR, STRING, BOOLEAN, DATE). FILE is not a primitive type keyword. Text-file identifiers are a filename string literal or a STRING variable. The lexer therefore does not reserve FILE; the regression suite checks that FILE can be an ordinary identifier.
-- Grammar/runtime design now records explicit workshop conventions for logical precedence, negative DIV/MOD, typed INPUT, OUTPUT/WRITEFILE formatting and debugger stepping. These are clearly distinguished from Cambridge requirements.
+- Grammar/runtime design records explicit workshop conventions for logical precedence, negative DIV/MOD, typed INPUT, OUTPUT/WRITEFILE formatting and debugger stepping. These are clearly distinguished from Cambridge requirements. The grammar was corrected so negative constants match the actual minus-token + unsigned-number lexer output, and CASE branches are explicitly non-empty.
 - **Not implemented:** parser, AST builder, semantic analyser, interpreter, execution worker, editor UI, debugger or deployment. The 31 end-to-end vectors have not yet been executed. No CI run is claimed.
 
 ## Next actions
