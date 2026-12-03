@@ -86,8 +86,8 @@ const busFlow={read:[['address',455,55,'CPU places the required memory address o
 let fe=0;const steps=[
 ['120','—','—','—','Initial state: PC holds the address 120.'],
 ['120','120','—','—','Fetch 1: copy the next instruction address from PC to MAR: MAR ← [PC].'],
-['120','120','LDM #25','—','Fetch 2: memory reads the instruction at address 120 into MDR: MDR ← [[MAR]].'],
-['121','120','LDM #25','—','Fetch 3: advance the Program Counter to the next instruction address: PC ← [PC] + 1.'],
+['121','120','—','—','Fetch 2: advance the Program Counter to the next instruction address: PC ← [PC] + 1.'],
+['121','120','LDM #25','—','Fetch 3: memory reads the instruction at address 120 (still held in MAR) into MDR: MDR ← [[MAR]].'],
 ['121','120','LDM #25','LDM #25','Fetch 4: copy the fetched instruction from MDR into CIR: CIR ← [MDR].'],
 ['121','120','LDM #25','LDM #25','Decode: the Control Unit examines CIR, identifies the LDM operation and recognises 25 as an immediate value.'],
 ['121','120','LDM #25','LDM #25','Execute: load the immediate value into the Accumulator: ACC ← 25. The next fetch uses PC = 121.']
