@@ -3,7 +3,7 @@
 
 **Exam target:** May/June 2027  
 **Syllabus:** 2027–2029 (latest published update: Version 2, December 2025)  
-**Status:** First teaching draft — awaiting coverage and notes-only answerability audit  
+**Status:** Internal syllabus coverage and notes-only answerability checks passed; external acceptance pending  
 **Research source:** `cs/paper2/RESEARCH.md`, Sections 1–18, 23–26 and 29  
 **Pseudocode authority:** Cambridge 9618 Pseudocode Guide for Teachers, Version 1, September 2024, for examinations in 2027–2029.
 
