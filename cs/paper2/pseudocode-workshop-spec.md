@@ -19,6 +19,8 @@ The workshop should be more interactive than static notes but remain focused on 
 
 The workshop is a learning environment, not a general-purpose programming IDE and not a copy of Pseudocode Pro.
 
+The formal implementation grammar and semantic notes are maintained separately in [`pseudocode-workshop-grammar.md`](pseudocode-workshop-grammar.md).
+
 ### Core outcomes
 
 A student should be able to:
@@ -366,7 +368,7 @@ No changes to `cs/app.js`, `cs/sync.js`, `config.js`, Supabase or Paper 1 are re
 ## 10. Build phases
 
 ### Phase A — grammar and semantics
-- Translate the relevant official guide rules into a compact grammar.
+- Validate the separate EBNF grammar against the relevant official guide rules and the four completed chapter notes.
 - Define token types, AST nodes, type rules, scopes, parameter semantics and source-location handling.
 - Create lexer/parser tests before implementing the UI.
 
