@@ -1375,7 +1375,6 @@ The top item is C.
 
 If one item is popped, C is removed first. B is now at the top.
 
-<text></text>
 
 ```text
 Top → C
