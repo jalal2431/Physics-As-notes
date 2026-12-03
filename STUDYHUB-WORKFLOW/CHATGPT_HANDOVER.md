@@ -1287,3 +1287,33 @@ Continued the Processor Fundamentals interactive-lab review and found that the b
 - No production, Maths or Physics files were changed. No merge, production deployment/promotion, billing change, quota bypass or metered desktop/browser use occurred.
 
 **Next:** Continue the targeted tool review and perform a consolidated regression across the full CS branch. Browser visual/accessibility and live cloud-sync acceptance remain outstanding.
+
+
+## 42. Bitmap packed-byte calculation and consolidated CS regression — 4 December 2026
+
+Continued the Chapter 1 calculator review and found that the bitmap tool could display fractional bytes for small images whose total pixel bit count was not divisible by eight. Since the calculator explicitly excludes row padding and treats pixel data as a packed bitstream, a final partial byte must still occupy one whole byte.
+
+**Correction — Chapter 1**
+- Bitmap storage bytes are now calculated with a ceiling operation: `ceil(total pixel bits / 8)`.
+- The output explicitly says when the final partial byte has been rounded up.
+- The calculator note now clarifies the packed-bitstream assumption and exclusions: headers, metadata, palettes, row padding and compression.
+- Byte singular/plural wording is correct.
+- The standard worked example remains unchanged: 800 × 600 × 24 = 11,520,000 bits = 1,440,000 bytes = 1,406.25 KiB.
+
+**Targeted tests**
+- Actual bitmap calculator function passed four cases: standard 800×600×24; 3 pixels at 1 bpp (3 bits → 1 byte); 3 pixels at 4 bpp (12 bits → 2 bytes); and byte-aligned 2×4×1 (8 bits → 1 byte).
+- Actual sound calculator function passed standard stereo, fractional-duration whole-sample rounding and fractional-rate rejection cases. The five-case test suite recorded in Section 40 also passed, including unsafe sample-count rejection and byte ceiling.
+- Actual Processor bus-stepper function passed all eight stage checks (four read and four write stages), as recorded in Section 41.
+
+**Consolidated regression**
+- All five CS JavaScript files passed parser compilation.
+- All five CS HTML pages have unique IDs: hub 56, Chapter 1 74, Chapter 2 69, Chapter 3 73, Chapter 4 86; no duplicates.
+- MCQ banks validated structurally: Chapter 1 15, Chapter 2 20, Chapter 3 25, Chapter 4 20 (80 total). Every entry has a prompt, four options, a valid answer index and an explanation.
+- Structured banks validated structurally: Chapter 1 13, Chapter 2 12, Chapter 3 16, Chapter 4 13 (54 total). Every entry has a prompt, answer/marking guidance and marks metadata.
+- Latest source commit: `3d04bea3829622fa0dd09cf025698951775e8b86`.
+- Branch comparison: 105 commits ahead / 0 behind `main`; all changed paths remain confined to `cs/`.
+- Production `main` remains `8c084c09bd8a2d575c805c0f8bfde58489512356`.
+- GitHub combined status still reports Vercel failure with the build-rate-limit/upgrade notice. No preview containing the latest source SHA is verified.
+- No merge, production deployment/promotion, billing change, quota bypass or metered desktop/browser use occurred. Live browser visual/responsive, keyboard-only, screen-reader and cloud-sync acceptance remain outstanding.
+
+**Next:** Continue checking interactive lab explanations against syllabus language and original exam-style tasks. Keep all changes on the CS branch and do not promote to production without explicit approval.
