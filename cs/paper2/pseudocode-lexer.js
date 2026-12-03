@@ -2,7 +2,7 @@ var PseudocodeLexer = (function () {
   "use strict";
 
   var KEYWORDS = new Set([
-    "DECLARE", "CONSTANT", "TYPE", "ENDTYPE", "ARRAY",
+    "DECLARE", "CONSTANT", "TYPE", "ENDTYPE", "ARRAY", "FILE",
     "INTEGER", "REAL", "CHAR", "STRING", "BOOLEAN", "DATE",
     "PROCEDURE", "ENDPROCEDURE", "FUNCTION", "RETURNS", "ENDFUNCTION",
     "BYVAL", "BYREF", "CALL", "RETURN",
@@ -37,7 +37,7 @@ var PseudocodeLexer = (function () {
     var day = Number(parts[0]);
     var month = Number(parts[1]);
     var year = Number(parts[2]);
-    if (month < 1 || month > 12 || day < 1) return false;
+    if (year < 1 || month < 1 || month > 12 || day < 1) return false;
     var monthDays = [31, isLeapYear(year) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
     return day <= monthDays[month - 1];
   }
