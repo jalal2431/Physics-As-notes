@@ -351,7 +351,7 @@ Implement the functions with their Cambridge signatures and type behaviour:
 | `RAND(x)` | INTEGER | REAL | Return a value from zero inclusive to x exclusive |
 | `EOF(file)` | virtual file identifier | BOOLEAN | TRUE when no lines remain, including an empty file |
 
-The Insert is authoritative for functions supplied in a particular examination. The workshop should display signatures and usage guidance, not make students memorise them.
+The Insert is authoritative for functions supplied in a particular examination. The workshop should display signatures and usage guidance, not make students memorise them. Additional Insert-provided routines such as IS_NUM should be registered only after their exact signature and behaviour have been verified from the relevant official Insert; do not infer a signature from the function name.
 
 ## 8. Type and runtime rules
 
