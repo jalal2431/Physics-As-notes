@@ -61,7 +61,6 @@ The current syllabus names five main stages:
 4. Testing
 5. Maintenance
 
-<text></text>
 
 ```mermaid
 flowchart TD
@@ -1677,6 +1676,63 @@ Explain why the original test should be repeated and why additional tests may al
 </details>
 
 ---
+
+
+## Question 26 — Dry run and walkthrough [4]
+
+Explain one difference between a dry run and a walkthrough.
+
+<details>
+<summary>Suggested answer and marking guidance</summary>
+
+- A dry run manually executes the algorithm using test data and records variable values to check the result.
+- A walkthrough is a systematic review of the algorithm or program, often with other reviewers, to examine the logic and identify possible faults.
+
+</details>
+
+## Question 27 — Construct a structure chart [4]
+
+A program must:
+- read an order;
+- validate the order;
+- calculate the final cost;
+- display the result.
+
+The calculation module must use a separate module called ApplyDiscount.
+
+Suggest a suitable module hierarchy using a structure chart-style tree.
+
+<details>
+<summary>Suggested answer and marking guidance</summary>
+
+```text
+                    Main
+              /      |       \
+        ReadOrder  ValidateOrder  CalculateFinalCost
+                                      |
+                                  ApplyDiscount
+              \
+               DisplayResult
+```
+
+A clearer hierarchy may place DisplayResult as another child of Main:
+
+```text
+Main
+├── ReadOrder
+├── ValidateOrder
+├── CalculateFinalCost
+│   └── ApplyDiscount
+└── DisplayResult
+```
+
+Marking points:
+- Main is the top-level module;
+- the four main tasks are represented as separate modules;
+- ApplyDiscount is shown as a submodule of CalculateFinalCost;
+- the hierarchy is clear and the module relationships are correct.
+
+</details>
 
 # 13. Quick revision sheet
 
