@@ -56,7 +56,7 @@ All **90** deterministic module self-checks passed (including two follow-up asse
 
 | Module | Checks passed |
 |---|---:|
-| Physics models | 46 / 46 |
+| Physics models | 48 / 48 |
 | Typed connections | 10 / 10 |
 | Topology validators | 19 / 19 |
 | Port geometry | 7 / 7 |
