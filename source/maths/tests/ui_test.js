@@ -23,7 +23,7 @@ await p.waitForTimeout(300);
 ok(p._errs.length===0,'maths hub js errors '+p._errs);
 ok(await p.locator('#plt-bar').count()===1,'switcher bar on maths hub');
 ok(await p.locator('#cards .card').count()===8,'8 chapter cards');
-ok(await p.locator('#cards .card.soon').count()===6,'6 chapters flagged in progress');
+ok(await p.locator('#cards .card.soon').count()===5,'5 chapters flagged in progress');
 await p.screenshot({path:'/tmp/claude-0/-home-claude/e59da737-e4e4-5e81-be2e-4f82f44b0c69/scratchpad/hub.png',fullPage:true});
 await p.click('nav.tabs a[href="#syllabus"]');await p.waitForTimeout(150);
 await p.evaluate(()=>document.querySelectorAll('#sylbox details').forEach(d=>d.open=true));
@@ -33,9 +33,9 @@ let lo=await p.evaluate(()=>JSON.parse(localStorage.getItem('maths-lo')));
 ok(lo.q&&lo.q[0]==='done','objective status saved to maths-lo');
 ok(await p.evaluate(()=>!Object.keys(localStorage).some(k=>k.startsWith('asp-'))),'no physics keys written by maths');
 await p.click('nav.tabs a[href="#formulas"]');await p.waitForTimeout(150);
-ok(await p.locator('#flist details').count()===14,'14 formulas (6 quadratics + 8 functions)');
+ok(await p.locator('#flist details').count()===23,'23 formulas (6 quadratics + 8 functions + 9 coordinate geometry)');
 ok(await p.locator('#flist .katex').count()>0,'KaTeX rendered in formulas');
-await p.click('nav.tabs a[href="#definitions"]');await p.waitForTimeout(150);ok(await p.locator('#dlist article').count()===17,'17 definitions (7 quadratics + 10 functions)');
+await p.click('nav.tabs a[href="#definitions"]');await p.waitForTimeout(150);ok(await p.locator('#dlist article').count()===27,'27 definitions (7 + 10 + 10)');
 // practice quiz
 await p.click('nav.tabs a[href="#practice"]');await p.waitForTimeout(150);
 await p.selectOption('#qch','q');await p.selectOption('#qn','all');
@@ -45,7 +45,7 @@ for(let i=0;i<12;i++){await p.click('#qopts .qo >> nth=0');await p.click('#qsub'
 ok((await p.textContent('#qrun')).includes('Result:'),'quiz result shown');
 ok(await p.evaluate(()=>JSON.parse(localStorage.getItem('maths-hq')).q.attempts===1),'hub quiz recorded');
 ok(await p.evaluate(()=>JSON.parse(localStorage.getItem('maths-qh')).length===1),'attempt history recorded');
-await p.click('#tabs');ok(await p.locator('#slist .rw').count()===8,'8 structured questions (3 quadratics + 5 functions)');
+await p.click('#tabs');ok(await p.locator('#slist .rw').count()===13,'13 structured questions (3 + 5 + 5)');
 ok(await p.locator('#slist .katex').count()>0,'KaTeX in structured questions');
 // papers form validation + save
 await p.click('nav.tabs a[href="#papers"]');await p.waitForTimeout(150);

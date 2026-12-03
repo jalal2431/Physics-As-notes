@@ -30,7 +30,8 @@ main{padding-top:1.6rem}
 .hero h1{font-size:clamp(1.7rem,5vw,2.6rem)}
 .hero p{color:var(--mut)}
 .lab{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:.8rem}
-.lab svg{width:100%;height:auto;display:block}
+.lab svg:not(.katex svg){width:100%;height:auto;display:block}
+.lab>svg[id]{max-width:560px;margin-left:auto;margin-right:auto}
 .ctl{display:grid;grid-template-columns:auto 1fr auto;gap:.6rem;align-items:center;font-size:.85rem;color:var(--mut);margin-top:.4rem}
 .ctl output{font-family:'JetBrains Mono',monospace;color:var(--fg);min-width:4.2em;text-align:right}
 input[type=range]{accent-color:var(--ac);width:100%}

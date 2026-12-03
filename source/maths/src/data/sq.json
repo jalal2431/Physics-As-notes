@@ -61,6 +61,141 @@
 ]
 },
 {
+"ch": "cg",
+"title": "Perpendicular bisector and a triangle",
+"q": "The points \\(A\\), \\(B\\) and \\(C\\) have coordinates \\(A(-2,1)\\), \\(B(4,5)\\) and \\(C(3,0)\\).",
+"parts": [
+[
+"Find the gradient of \\(AB\\) and the coordinates of the midpoint \\(M\\) of \\(AB\\).",
+3,
+"Gradient \\(=\\dfrac{5-1}{4-(-2)}=\\dfrac23\\) <b>(M1 A1)</b>. \\(M=\\left(\\dfrac{-2+4}{2},\\dfrac{1+5}{2}\\right)=(1,3)\\) <b>(B1)</b>."
+],
+[
+"Find the equation of the perpendicular bisector of \\(AB\\), giving your answer in the form \\(ax+by+c=0\\), where \\(a\\), \\(b\\) and \\(c\\) are integers.",
+4,
+"Perpendicular gradient \\(=-\\dfrac32\\) <b>(B1)</b>. \\(y-3=-\\dfrac32(x-1)\\) <b>(M1)</b>. Multiply by 2: \\(2y-6=-3x+3\\) <b>(M1)</b>. So \\(3x+2y-9=0\\) <b>(A1)</b>."
+],
+[
+"Show that \\(C\\) lies on the perpendicular bisector, and hence state the relationship between \\(CA\\) and \\(CB\\).",
+3,
+"At \\(C(3,0)\\): \\(3(3)+2(0)-9=0\\) <b>(M1 A1)</b>. So \\(C\\) is equally far from \\(A\\) and \\(B\\): \\(CA^2=5^2+1^2=26\\) and \\(CB^2=1^2+5^2=26\\), so \\(CA=CB\\) <b>(B1)</b>."
+],
+[
+"Find the area of triangle \\(ABC\\).",
+2,
+"Using \\(\\dfrac12\\left|x_1(y_2-y_3)+x_2(y_3-y_1)+x_3(y_1-y_2)\\right|\\): \\(\\dfrac12\\left|-2(5)+4(-1)+3(-4)\\right|=\\dfrac12|-26|=13\\) <b>(M1 A1)</b>."
+]
+]
+},
+{
+"ch": "cg",
+"title": "A line meeting a curve",
+"q": "The curve has equation \\(y=x^2-2x+3\\) and the line \\(l\\) has equation \\(y=x+1\\).",
+"parts": [
+[
+"Find the coordinates of the two points where \\(l\\) meets the curve.",
+4,
+"\\(x^2-2x+3=x+1\\) <b>(M1)</b>, so \\(x^2-3x+2=0\\) <b>(A1)</b>, \\((x-1)(x-2)=0\\), \\(x=1,2\\) <b>(M1)</b>. Points \\((1,2)\\) and \\((2,3)\\) <b>(A1)</b>. Both coordinates are needed."
+],
+[
+"Find the length of the chord between these two points.",
+2,
+"\\(\\sqrt{(2-1)^2+(3-2)^2}=\\sqrt2\\) <b>(M1 A1)</b>."
+],
+[
+"The line \\(y=x+k\\) is a tangent to the curve. Find \\(k\\) and the coordinates of the point of contact.",
+4,
+"\\(x^2-3x+(3-k)=0\\) <b>(M1)</b>. Tangent: \\(9-4(3-k)=0\\) <b>(M1)</b>, so \\(4k=3\\) and \\(k=\\dfrac34\\) <b>(A1)</b>. The repeated root is \\(x=\\dfrac32\\), so \\(y=\\dfrac32+\\dfrac34=\\dfrac94\\): point \\(\\left(\\dfrac32,\\dfrac94\\right)\\) <b>(A1)</b>."
+],
+[
+"State the set of values of \\(k\\) for which \\(y=x+k\\) does not meet the curve.",
+1,
+"The discriminant \\(4k-3\\) is negative when \\(k<\\dfrac34\\) <b>(B1)</b>."
+]
+]
+},
+{
+"ch": "cg",
+"title": "Circle, tangent and an area",
+"q": "A circle has equation \\(x^2+y^2-6x+2y-15=0\\). The point \\(A(7,2)\\) lies on the circle.",
+"parts": [
+[
+"Find the coordinates of the centre and the radius of the circle.",
+3,
+"\\((x-3)^2+(y+1)^2=15+9+1=25\\) <b>(M1 A1)</b>. Centre \\((3,-1)\\), radius 5 <b>(A1)</b>."
+],
+[
+"Show that \\(A\\) lies on the circle.",
+1,
+"\\(49+4-42+4-15=0\\) <b>(B1)</b>. (Or \\((7-3)^2+(2+1)^2=16+9=25\\).)"
+],
+[
+"Find the equation of the tangent at \\(A\\), in the form \\(ax+by+c=0\\).",
+3,
+"Gradient of the radius \\(=\\dfrac{2-(-1)}{7-3}=\\dfrac34\\) <b>(B1)</b>. Tangent gradient \\(-\\dfrac43\\) <b>(M1)</b>. \\(y-2=-\\dfrac43(x-7)\\) gives \\(4x+3y-34=0\\) <b>(A1)</b>."
+],
+[
+"The tangent meets the \\(x\\)-axis at \\(P\\) and the \\(y\\)-axis at \\(Q\\). Find the area of triangle \\(OPQ\\), where \\(O\\) is the origin.",
+3,
+"\\(P\\left(\\dfrac{17}{2},0\\right)\\) and \\(Q\\left(0,\\dfrac{34}{3}\\right)\\) <b>(B1 B1)</b>. Area \\(=\\dfrac12\\times\\dfrac{17}{2}\\times\\dfrac{34}{3}=\\dfrac{289}{6}\\approx48.2\\) <b>(A1)</b>."
+]
+]
+},
+{
+"ch": "cg",
+"title": "A line cutting a circle",
+"q": "A circle has equation \\(x^2+y^2-2x-4y-20=0\\). The line \\(l\\) has equation \\(x-2y-2=0\\).",
+"parts": [
+[
+"Find the centre and radius of the circle.",
+2,
+"\\((x-1)^2+(y-2)^2=25\\) <b>(M1)</b>. Centre \\((1,2)\\), radius 5 <b>(A1)</b>."
+],
+[
+"Find the coordinates of the points \\(A\\) and \\(B\\) where \\(l\\) meets the circle.",
+5,
+"\\(x=2y+2\\) <b>(B1)</b>. Substituting: \\((2y+2)^2+y^2-2(2y+2)-4y-20=0\\) <b>(M1)</b>, which simplifies to \\(5y^2-20=0\\) <b>(A1)</b>. So \\(y=\\pm2\\) <b>(M1)</b> and the points are \\((6,2)\\) and \\((-2,-2)\\) <b>(A1)</b>."
+],
+[
+"Find the length of the chord \\(AB\\), in the form \\(p\\sqrt q\\).",
+2,
+"\\(AB=\\sqrt{8^2+4^2}=\\sqrt{80}=4\\sqrt5\\) <b>(M1 A1)</b>."
+],
+[
+"Find the distance from the centre of the circle to \\(l\\), and show that it agrees with the chord length.",
+3,
+"The midpoint of \\(AB\\) is \\((2,0)\\) <b>(B1)</b>. Distance to the centre \\(=\\sqrt{1^2+2^2}=\\sqrt5\\) <b>(M1)</b>. Check: half the chord is \\(2\\sqrt5\\) and \\(\\sqrt{5^2-5}=\\sqrt{20}=2\\sqrt5\\) <b>(A1)</b>. This works because the line from the centre to the midpoint of a chord is perpendicular to the chord."
+]
+]
+},
+{
+"ch": "cg",
+"title": "Tangents from a fixed point on the \\(y\\)-axis",
+"q": "The curve has equation \\(y=x^2-4x+2\\). The line \\(y=mx-2\\) passes through the point \\((0,-2)\\) for every value of \\(m\\).",
+"parts": [
+[
+"Show that the line meets the curve where \\(x^2-(4+m)x+4=0\\).",
+2,
+"\\(x^2-4x+2=mx-2\\) <b>(M1)</b>. Rearrange: \\(x^2-(4+m)x+4=0\\) <b>(A1)</b>."
+],
+[
+"Find the two values of \\(m\\) for which the line is a tangent to the curve.",
+4,
+"Discriminant \\((4+m)^2-16=0\\) <b>(M1)</b>. So \\(4+m=\\pm4\\) <b>(M1)</b>, giving \\(m=0\\) or \\(m=-8\\) <b>(A1 A1)</b>."
+],
+[
+"Find the coordinates of each point of contact.",
+3,
+"For \\(m=0\\) the repeated root is \\(x=2\\) and \\(y=-2\\): \\((2,-2)\\) <b>(M1 A1)</b>. For \\(m=-8\\), \\(x=-2\\) and \\(y=-8(-2)-2=14\\): \\((-2,14)\\) <b>(A1)</b>."
+],
+[
+"State the values of \\(m\\) for which the line meets the curve at two distinct points.",
+2,
+"\\((4+m)^2>16\\) so \\(4+m>4\\) or \\(4+m<-4\\) <b>(M1)</b>: \\(m>0\\) or \\(m<-8\\) <b>(A1)</b>."
+]
+]
+},
+{
 "ch": "fn",
 "title": "Range, inverse and composite in one chain",
 "q": "The function \\(f\\) is given by \\(f(x)=x^2-6x+11\\) for \\(x\\ge k\\), where \\(k\\) is a constant. The function \\(g\\) is given by \\(g(x)=x+3\\) for \\(x\\ge0\\).",

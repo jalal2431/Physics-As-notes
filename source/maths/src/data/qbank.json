@@ -338,5 +338,199 @@
 "w": "The \\(x\\)-coordinate does not change. The \\(y\\)-coordinate is doubled to \\(-8\\) and then 3 is added to give \\(-5\\). The point \\((1,-2)\\) belongs to \\(2(f(x)+3)\\), which is a different curve.",
 "t": "1.2"
 }
+],
+"cg": [
+{
+"stem": "What is the gradient of the line through \\((2,-3)\\) and \\((6,5)\\)?",
+"o": [
+"\\(\\dfrac12\\)",
+"2",
+"-2",
+"8"
+],
+"a": 1,
+"w": "\\(\\dfrac{5-(-3)}{6-2}=\\dfrac84=2\\). Keep the subtraction in the same order on the top and the bottom.",
+"t": "1.3"
+},
+{
+"stem": "What is the midpoint of the line segment joining \\((-4,7)\\) and \\((10,-1)\\)?",
+"o": [
+"\\((3,3)\\)",
+"\\((6,6)\\)",
+"\\((7,4)\\)",
+"\\((3,4)\\)"
+],
+"a": 0,
+"w": "Add and halve each coordinate: \\(\\dfrac{-4+10}{2}=3\\) and \\(\\dfrac{7+(-1)}{2}=3\\).",
+"t": "1.3"
+},
+{
+"stem": "What is the distance between \\((1,-2)\\) and \\((-4,10)\\)?",
+"o": [
+"\\(\\sqrt{119}\\)",
+"7",
+"169",
+"13"
+],
+"a": 3,
+"w": "\\(\\sqrt{(-4-1)^2+(10-(-2))^2}=\\sqrt{25+144}=\\sqrt{169}=13\\). The value 169 is the distance squared.",
+"t": "1.3"
+},
+{
+"stem": "What is the gradient of the line \\(4x-3y+6=0\\)?",
+"o": [
+"\\(-\\dfrac43\\)",
+"4",
+"\\(\\dfrac43\\)",
+"\\(2\\)"
+],
+"a": 2,
+"w": "Rearrange: \\(3y=4x+6\\), so \\(y=\\dfrac43x+2\\). The gradient is the number multiplying \\(x\\) once \\(y\\) is on its own.",
+"t": "1.3"
+},
+{
+"stem": "A line is perpendicular to \\(2x+5y=7\\). What is its gradient?",
+"o": [
+"\\(-\\dfrac52\\)",
+"\\(\\dfrac52\\)",
+"\\(\\dfrac25\\)",
+"\\(-\\dfrac25\\)"
+],
+"a": 1,
+"w": "\\(5y=-2x+7\\), so the gradient is \\(-\\dfrac25\\). Flip it and change the sign: \\(\\dfrac52\\).",
+"t": "1.3"
+},
+{
+"stem": "Which is the equation of the line through \\((1,4)\\) with gradient \\(-2\\)?",
+"o": [
+"\\(2x+y-6=0\\)",
+"\\(2x-y+6=0\\)",
+"\\(x+2y-9=0\\)",
+"\\(2x+y-2=0\\)"
+],
+"a": 0,
+"w": "\\(y-4=-2(x-1)\\) gives \\(y=-2x+6\\), which is \\(2x+y-6=0\\). Check: \\(2+4-6=0\\).",
+"t": "1.3"
+},
+{
+"stem": "Which point lies on the perpendicular bisector of the line segment joining \\((0,0)\\) and \\((4,2)\\)?",
+"o": [
+"\\((3,1)\\)",
+"\\((2,2)\\)",
+"\\((4,0)\\)",
+"\\((1,3)\\)"
+],
+"a": 3,
+"w": "The midpoint is \\((2,1)\\) and the perpendicular gradient is \\(-2\\), so the bisector is \\(2x+y=5\\). Only \\((1,3)\\) satisfies it, and it is equally far (\\(\\sqrt{10}\\)) from both ends.",
+"t": "1.3"
+},
+{
+"stem": "The line \\(y=3x+k\\) is a tangent to the curve \\(y=x^2+1\\). What is \\(k\\)?",
+"o": [
+"\\(\\dfrac54\\)",
+"\\(-\\dfrac94\\)",
+"\\(-\\dfrac54\\)",
+"1"
+],
+"a": 2,
+"w": "\\(x^2+1=3x+k\\) gives \\(x^2-3x+(1-k)=0\\). Tangent means \\(9-4(1-k)=0\\), so \\(4k=-5\\) and \\(k=-\\dfrac54\\).",
+"t": "1.3"
+},
+{
+"stem": "The curve is \\(y=x^2-4x+7\\). For which values of \\(k\\) does the line \\(y=k\\) meet the curve at two distinct points?",
+"o": [
+"\\(k\\ge3\\)",
+"\\(k>3\\)",
+"\\(k<3\\)",
+"\\(k>7\\)"
+],
+"a": 1,
+"w": "\\(x^2-4x+(7-k)=0\\) has discriminant \\(16-4(7-k)=4k-12\\). Two distinct points need \\(4k-12>0\\), so \\(k>3\\). At \\(k=3\\) the line only touches.",
+"t": "1.3"
+},
+{
+"stem": "What are the centre and radius of the circle \\((x-2)^2+(y+5)^2=49\\)?",
+"o": [
+"centre \\((2,-5)\\), radius 7",
+"centre \\((-2,5)\\), radius 7",
+"centre \\((2,-5)\\), radius 49",
+"centre \\((-2,5)\\), radius 49"
+],
+"a": 0,
+"w": "\\((y+5)\\) is \\((y-(-5))\\), so the centre is \\((2,-5)\\). The right-hand side is \\(r^2=49\\), so \\(r=7\\).",
+"t": "1.3"
+},
+{
+"stem": "A circle has centre \\((-1,4)\\) and radius 3. Which is its equation in the form \\(x^2+y^2+px+qy+r=0\\)?",
+"o": [
+"\\(x^2+y^2-2x+8y+8=0\\)",
+"\\(x^2+y^2+2x-8y-8=0\\)",
+"\\(x^2+y^2+2x-8y+26=0\\)",
+"\\(x^2+y^2+2x-8y+8=0\\)"
+],
+"a": 3,
+"w": "\\((x+1)^2+(y-4)^2=9\\) expands to \\(x^2+2x+1+y^2-8y+16=9\\), so \\(x^2+y^2+2x-8y+8=0\\).",
+"t": "1.3"
+},
+{
+"stem": "What is the radius of the circle \\(x^2+y^2-10x+4y+13=0\\)?",
+"o": [
+"\\(\\sqrt{13}\\)",
+"16",
+"4",
+"6"
+],
+"a": 2,
+"w": "Complete the square: \\((x-5)^2+(y+2)^2=25+4-13=16\\). So \\(r^2=16\\) and \\(r=4\\). The number 16 is \\(r^2\\), not \\(r\\).",
+"t": "1.3"
+},
+{
+"stem": "A circle has centre \\((4,1)\\) and touches the \\(y\\)-axis. Which is its equation?",
+"o": [
+"\\((x-4)^2+(y-1)^2=1\\)",
+"\\((x-4)^2+(y-1)^2=16\\)",
+"\\((x-4)^2+(y-1)^2=4\\)",
+"\\((x+4)^2+(y+1)^2=16\\)"
+],
+"a": 1,
+"w": "The distance from the centre to the \\(y\\)-axis is the \\(x\\)-coordinate, 4. So \\(r=4\\) and \\(r^2=16\\).",
+"t": "1.3"
+},
+{
+"stem": "The point \\(P(3,4)\\) lies on the circle \\(x^2+y^2=25\\). What is the gradient of the tangent at \\(P\\)?",
+"o": [
+"\\(-\\dfrac34\\)",
+"\\(\\dfrac34\\)",
+"\\(-\\dfrac43\\)",
+"\\(\\dfrac43\\)"
+],
+"a": 0,
+"w": "The radius to \\(P\\) has gradient \\(\\dfrac43\\). The tangent is perpendicular to the radius, so its gradient is \\(-\\dfrac34\\).",
+"t": "1.3"
+},
+{
+"stem": "A circle has a diameter with end points \\((-2,1)\\) and \\((6,5)\\). Which is its equation?",
+"o": [
+"\\((x-2)^2+(y-3)^2=80\\)",
+"\\((x-2)^2+(y-3)^2=10\\)",
+"\\((x+2)^2+(y+3)^2=20\\)",
+"\\((x-2)^2+(y-3)^2=20\\)"
+],
+"a": 3,
+"w": "The centre is the midpoint \\((2,3)\\). The radius squared is \\((-2-2)^2+(1-3)^2=20\\). The whole diameter has length squared 80, which is not \\(r^2\\).",
+"t": "1.3"
+},
+{
+"stem": "For which values of \\(k\\) is the line \\(y=x+k\\) a tangent to the circle \\(x^2+y^2=8\\)?",
+"o": [
+"\\(k=4\\) only",
+"\\(k=\\pm2\\sqrt2\\)",
+"\\(k=\\pm4\\)",
+"\\(k=\\pm8\\)"
+],
+"a": 2,
+"w": "\\(x^2+(x+k)^2=8\\) gives \\(2x^2+2kx+k^2-8=0\\). Then \\(4k^2-8(k^2-8)=0\\) gives \\(k^2=16\\), so \\(k=\\pm4\\).",
+"t": "1.3"
+}
 ]
 }
