@@ -47,7 +47,7 @@
 <main class="wrap" id="main" tabindex="-1">
 <header class="hero"><div><div class="eyebrow">Cambridge International · 9618 · Paper 2</div><h1>Programming</h1><p>Master Cambridge pseudocode: declarations, constants, expressions, input/output, selection, loops, procedures, functions and parameter passing.</p><p class="sub">Paper 2 · Section 11 · Syllabus 2027–2029</p><div class="row"><span class="tag">11.1 Programming basics</span><span class="tag">11.2 Programming constructs</span><span class="tag">11.3 Structured programming</span></div></div><div class="hero-art"><svg viewBox="0 0 420 220" role="img" aria-label="Programming flow from input through condition and loop to output"><g fill="#10251c" stroke="#4ade80" stroke-width="2"><rect x="20" y="20" width="95" height="38" rx="18"/><path d="M67 58 V83"/><path d="M67 83 L112 105 L67 127 L22 105 Z"/><rect x="145" y="85" width="110" height="40" rx="7"/><rect x="300" y="85" width="95" height="40" rx="18"/></g><g stroke="#a3e635" stroke-width="2" fill="none"><path d="M112 105 H145 M255 105 H300 M200 125 V155 H67 V127"/></g><g fill="#d1fae5" font-family="Inter,sans-serif" font-size="12" text-anchor="middle"><text x="67" y="44">INPUT</text><text x="67" y="109">Condition?</text><text x="200" y="109">PROCESS</text><text x="347" y="109">OUTPUT</text></g></svg></div></header>
 <div class="panel" style="padding:1rem"><b>Chapter status:</b> First teaching draft. Content is being checked against the current syllabus, official pseudocode syntax and representative question styles.</div>
-<article id="notes-content"><h2 id="section-11-programming">Section 11 — Programming</h2>
+<article id="notes-content">
 <h3 id="paper-2-chapter-3-cambridge-international-as-a-level-computer-science-9618">Paper 2 Chapter 3 · Cambridge International AS &amp; A Level Computer Science 9618</h3>
 <p><strong>Exam target:</strong> May/June 2027   <strong>Syllabus:</strong> 2027–2029 (latest published update: Version 2, December 2025)   <strong>Status:</strong> First teaching draft — awaiting coverage and notes-only answerability audit   <strong>Research source:</strong> <code>cs/paper2/RESEARCH.md</code>, Sections 1–18, 25–26 and 31   <strong>Pseudocode authority:</strong> Cambridge 9618 Pseudocode Guide for Teachers for examinations in 2027–2029.</p>
 <blockquote><p>These are original teaching notes. They explain Cambridge pseudocode conventions and use original examples and practice. They do not reproduce Cambridge examination questions or mark schemes.</p></blockquote>
@@ -303,7 +303,7 @@ ENDIF</code></pre>
 <p>Do not write <code>CALL LENGTH(Name)</code>. CALL is used to call procedures, not functions.</p>
 <hr>
 <h2 id="7-selection">7. Selection</h2>
-<p>Selection allows an algorithm to choose which statements to execute based on a condition.</p>
+<p>Selection allows an algorithm to choose which statements to execute based on a condition. The condition must evaluate to a BOOLEAN value.</p>
 <p>The syllabus requires IF statements, including nested IF, and CASE statements.</p>
 <h3 id="71-if-without-else">7.1 IF without ELSE</h3>
 <p>Use IF when an action is only needed if a condition is TRUE.</p>
@@ -427,7 +427,7 @@ NEXT Row</code></pre>
 <pre><code class="language-text">REPEAT
     Statement(s)
 UNTIL Condition</code></pre>
-<p>The loop repeats until the condition becomes TRUE.</p>
+<p>The loop repeats until the condition becomes TRUE. The condition must evaluate to a BOOLEAN value.</p>
 <p>Example: request a password until it is correct.</p>
 <pre><code class="language-text">REPEAT
     INPUT Password
@@ -448,7 +448,7 @@ UNTIL Password = &quot;ORBIT&quot;</code></pre>
 <pre><code class="language-text">WHILE Condition
     Statement(s)
 ENDWHILE</code></pre>
-<p>The loop continues while the condition is TRUE. It stops when the condition becomes FALSE.</p>
+<p>The loop continues while the condition is TRUE. It stops when the condition becomes FALSE. The condition must evaluate to a BOOLEAN value.</p>
 <p>Example: count while the value is positive.</p>
 <pre><code class="language-text">WHILE Number &gt; 0
     OUTPUT Number
@@ -1031,7 +1031,8 @@ Limit ← GetMaximumAttempts()</code></pre>
 <p><strong>Mastery test:</strong> You should be able to translate a problem into accurate pseudocode using declarations, expressions, input/output, selection, iteration and suitable subroutines. You must also be able to trace the effect of parameter passing and explain why a procedure or function is appropriate.</p>
 <hr>
 <h3 id="scope-and-research-notes">Scope and research notes</h3>
-<ul><li>The current 2027–2029 syllabus requires declarations, constants, assignment, expressions, input/output, supplied library routines, selection, iteration, procedures/functions and parameter passing.</li><li>The official Cambridge pseudocode guide is the syntax authority. The examination Insert provides functions and operators required by individual questions.</li><li>The current guide states that parameters default to BYVAL if no passing method is specified and that parameters should not be passed BYREF to functions.</li><li>Object-oriented programming is A Level Section 20 content, not part of this AS Section 11 chapter.</li><li>Software lifecycle, structure charts, state-transition diagrams, testing and maintenance belong to Section 12.</li><li>Detailed question patterns, mark-scheme observations and examiner-report findings are preserved in <code>cs/paper2/RESEARCH.md</code>, Sections 25–26.</li></ul></article>
+<ul><li>The current 2027–2029 syllabus requires declarations, constants, assignment, expressions, input/output, supplied library routines, selection, iteration, procedures/functions and parameter passing.</li><li>The official Cambridge pseudocode guide is the syntax authority. The examination Insert provides functions and operators required by individual questions.</li><li>The current guide states that parameters default to BYVAL if no passing method is specified and that parameters should not be passed BYREF to functions.</li><li>Object-oriented programming is A Level Section 20 content, not part of this AS Section 11 chapter.</li><li>Software lifecycle, structure charts, state-transition diagrams, testing and maintenance belong to Section 12.</li><li>Detailed question patterns, mark-scheme observations and examiner-report findings are preserved in <code>cs/paper2/RESEARCH.md</code>, Sections 25–26.</li></ul>
+</article>
 </main>
 <footer class="wrap"><span>StudyHub · Independent student project · Not affiliated with Cambridge International.</span><span><a href="section-11-notes.md">Text version</a> · <a href="../index.html">All subjects</a></span></footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script>
