@@ -459,9 +459,14 @@ var PseudocodeParser = (function () {
   Parser.prototype.parseProcedureCall = function () {
     var start = this.expectKeyword("CALL");
     var name = this.parseIdentifier();
-    this.expectPunctuation("(");
-    var args = this.parseArgumentList();
-    this.expectPunctuation(")");
+    var args = [];
+    // The guide's CASE example uses "CALL Beep" without parentheses.
+    // Retain the documented parenthesised form too, including zero arguments.
+    if (this.is("PUNCTUATION", "(")) {
+      this.consume();
+      args = this.parseArgumentList();
+      this.expectPunctuation(")");
+    }
     return this.finishNode("ProcedureCall", { name: name.value, arguments: args }, start);
   };
 
