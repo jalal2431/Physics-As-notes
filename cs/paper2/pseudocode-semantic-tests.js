@@ -199,6 +199,19 @@
       return hasCode(analyze("DECLARE N : INTEGER\nOPENFILE \"a.txt\" FOR READ\nREADFILE \"a.txt\", N\nCLOSEFILE \"a.txt\""), "SEM014");
     });
 
+    test("WRITEFILE requires STRING data", function () {
+      return hasCode(analyze("OPENFILE \"a.txt\" FOR WRITE\nWRITEFILE \"a.txt\", 42\nCLOSEFILE \"a.txt\""), "SEM014");
+    });
+
+    test("routine names cannot collide with guide built-in function names", function () {
+      return hasCode(analyze("FUNCTION LENGTH(X : STRING) RETURNS INTEGER\nRETURN 1\nENDFUNCTION"), "SEM010");
+    });
+
+    test("BYREF mode marker continues to following parameters", function () {
+      var source = "PROCEDURE P(BYREF A : INTEGER, B : INTEGER)\nA ← A + B\nENDPROCEDURE\nDECLARE X : INTEGER\nCALL P(X, 2)";
+      return hasCode(analyze(source), "SEM011");
+    });
+
     test("file operations accept a literal filename", function () {
       return noErrors(analyze("DECLARE Line : STRING\nOPENFILE \"a.txt\" FOR READ\nREADFILE \"a.txt\", Line\nCLOSEFILE \"a.txt\""));
     });
