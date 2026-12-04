@@ -9,8 +9,8 @@
 |---|---:|---:|---:|
 | Lexer | 83 | 83/83 passed | 0 |
 | Parser | 128 | 128/128 passed | 0 |
-| Semantic analyser | 185 | 185/185 passed | 0 |
-| **Total** | **396** | **396/396 passed** | **0** |
+| Semantic analyser | 186 | 186/186 passed | 0 |
+| **Total** | **397** | **397/397 passed** | **0** |
 
 The 371/371 result is the last recorded direct execution before the 11 new regression cases were added (and before the later test-label-only cleanup). It is historical evidence, not a pass result for the current 382-case source inventory. The current 11 added cases have not yet been executed. No GitHub Actions run was returned for the latest commits. The Vercel status check on the latest documentation commit reported a build-rate-limit/upgrade failure; it is not a test result.
 
@@ -50,7 +50,7 @@ The 371/371 result is the last recorded direct execution before the 11 new regre
 | SEM30 | Guide core built-in signatures | Positive and negative type/arity cases cover RIGHT, LENGTH, MID, LCASE/UCASE, INT, RAND and EOF | Runtime function behaviour and any further guide-specific edge cases |
 | SEM31 | RAND range | Signature/type check implemented; guide range documented as [0,x) | Random runtime and boundary tests |
 | SEM32 | Task-stated DATE formats | Lexer/parser option implemented; case-insensitive tokens, consistent / - . separators, any dd/mm/yyyy order | More exam-specific format fixtures |
-| SEM33 | CONSTANT literal-only rule | Parser syntax and static symbol typing implemented | Constant use in more bound expressions |
+| SEM33 | CONSTANT literal-only rule | Parser syntax and static symbol typing implemented; INTEGER constants and arithmetic expressions are tested in ARRAY bounds | Additional constant-expression contexts and runtime evaluation |
 | SEM34 | Assignment type compatibility | Static exact-type checking implemented | Full array/record compatibility matrix |
 | SEM35 | FILE declaration wording | Explicit unresolved diagnostic implemented | Cambridge clarification; do not invent syntax |
 | SEM36 | String built-in behaviour | Static signatures implemented | Runtime function behaviour |
@@ -360,3 +360,13 @@ Latest direct CI run: **394/394 passed** (lexer 83/83, parser 128/128, semantic 
 Added two regressions proving that a procedure can call a later-declared procedure and a function can call a later-declared function. This validates the analyser's two-phase routine-signature collection before routine-body analysis. It does not test recursive execution, call-stack behaviour, runtime parameter passing or function evaluation.
 
 Latest direct CI run: **396/396 passed** (lexer 83/83, parser 128/128, semantic 185/185), workflow run `47349632259`, tested source commit `03dd5e9f9ceec06fbeee9053723d5be804048fdc`. All current test definitions have executed successfully.
+
+
+## SEM33 constant expressions in array bounds — 4 December 2026
+
+Added a semantic regression using literal constants for both array bounds and an arithmetic expression in the upper bound:
+`CONSTANT FirstIndex = 1`, `CONSTANT LastIndex = 4`, `ARRAY[FirstIndex:LastIndex + 1] OF INTEGER`.
+
+This validates static constant lookup and integer arithmetic evaluation for ARRAY-bound metadata. It does not extend the constant declaration rule: constants themselves remain literal-only, as required by the guide.
+
+Latest direct CI run: **397/397 passed** (lexer 83/83, parser 128/128, semantic 186/186), workflow run `47349925175`, tested source commit `2879150d12feaee659ea3afbd317181e531b63f0`. All current test definitions have executed successfully.
