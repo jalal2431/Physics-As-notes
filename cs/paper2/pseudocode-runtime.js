@@ -113,15 +113,24 @@ function createRuntime(ast,options){
  function fileHandle(node,e){var n=fileName(node,e),h=handles[key(n)];if(!h)fail('File '+n+' is not open.',node,'RUNTIME_FILE');return h;}
  function callFunction(name,args,e,node){
   var k=key(name),vals=args.map(a=>evaluate(a,e));
+  function arity(expected){if(vals.length!==expected)fail(k+' expects '+expected+' argument'+(expected===1?'':'s')+'.',node,'RUNTIME_FUNCTION_ARGUMENT');}
   switch(k){
-   case'LENGTH':if(typeof vals[0]!=='string')fail('LENGTH requires a STRING.',node);return vals[0].length;
-   case'RIGHT':if(typeof vals[0]!=='string')fail('RIGHT requires a STRING.',node);return vals[0].slice(-Math.max(0,Number(vals[1])||0));
-   case'MID':if(typeof vals[0]!=='string')fail('MID requires a STRING.',node);return vals[0].substr(Math.max(0,Number(vals[1])-1),Math.max(0,Number(vals[2])||0));
-   case'LCASE':return String(vals[0]).toLowerCase();
-   case'UCASE':return String(vals[0]).toUpperCase();
-   case'INT':return Math.trunc(Number(vals[0]));
-   case'RAND':return Math.random();
-   case'EOF':{var h=fileHandle(args[0],e);return h.mode==='READ'&&h.position>=h.lines.length;}
+   case'LENGTH':arity(1);if(typeof vals[0]!=='string')fail('LENGTH requires a STRING.',node,'RUNTIME_FUNCTION_ARGUMENT');return vals[0].length;
+   case'RIGHT':{
+    arity(2);if(typeof vals[0]!=='string')fail('RIGHT requires a STRING as its first argument.',node,'RUNTIME_FUNCTION_ARGUMENT');
+    var rightCount=Number(vals[1]);if(!Number.isInteger(rightCount)||rightCount<0)fail('RIGHT requires a non-negative INTEGER character count.',node,'RUNTIME_FUNCTION_ARGUMENT');
+    return rightCount===0?'':vals[0].slice(-rightCount);
+   }
+   case'MID':{
+    arity(3);if(typeof vals[0]!=='string')fail('MID requires a STRING as its first argument.',node,'RUNTIME_FUNCTION_ARGUMENT');
+    var midStart=Number(vals[1]),midLength=Number(vals[2]);if(!Number.isInteger(midStart)||midStart<1||!Number.isInteger(midLength)||midLength<0)fail('MID requires a positive INTEGER start position and a non-negative INTEGER length.',node,'RUNTIME_FUNCTION_ARGUMENT');
+    return vals[0].slice(midStart-1,midStart-1+midLength);
+   }
+   case'LCASE':arity(1);if(typeof vals[0]!=='string'||vals[0].length!==1)fail('LCASE requires a CHAR.',node,'RUNTIME_FUNCTION_ARGUMENT');return vals[0].toLowerCase();
+   case'UCASE':arity(1);if(typeof vals[0]!=='string'||vals[0].length!==1)fail('UCASE requires a CHAR.',node,'RUNTIME_FUNCTION_ARGUMENT');return vals[0].toUpperCase();
+   case'INT':arity(1);if(typeof vals[0]!=='number'||!Number.isFinite(vals[0]))fail('INT requires a REAL value.',node,'RUNTIME_FUNCTION_ARGUMENT');return Math.trunc(vals[0]);
+   case'RAND':arity(1);if(!Number.isInteger(vals[0])||vals[0]<0)fail('RAND requires a non-negative INTEGER upper bound.',node,'RUNTIME_FUNCTION_ARGUMENT');return Math.random()*vals[0];
+   case'EOF':{arity(1);var h=fileHandle(args[0],e);return h.mode==='READ'&&h.position>=h.lines.length;}
    default:{
     var fn=functions[k];if(!fn)fail('Function '+name+' is not defined or supported by this workshop.',node,'RUNTIME_FUNCTION');
     return invoke(fn,vals,args,e,node,true);
