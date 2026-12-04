@@ -4,7 +4,7 @@
 **Authority:** Cambridge 9618 Pseudocode Guide for 2027–2029  
 **Purpose:** Track parser coverage gaps and prevent premature claims of exhaustive grammar conformance.
 
-This matrix began as a test-planning artefact. The recursive-descent parser has an 81-case direct regression suite; the lexer has 77 passing tests; the static semantic analyser has 95 passing tests. The 68-production PR matrix remains a broader conformance checklist, not a claim that every production has an independent automated positive/negative pair. The 68-production PR matrix remains a broader planned conformance checklist, not a claim that every production has an independent automated positive/negative pair. The 31 original vectors are not all runtime-executed; chapter parser integration is tracked separately.
+This matrix began as a test-planning artefact. The recursive-descent parser has an 81-case direct regression suite; the lexer has 77 passing tests; the static semantic analyser has 97 passing tests. The 68-production PR matrix remains a broader conformance checklist, not a claim that every production has an independent automated positive/negative pair. The 68-production PR matrix remains a broader planned conformance checklist, not a claim that every production has an independent automated positive/negative pair. The 31 original vectors are not all runtime-executed; chapter parser integration is tracked separately.
 
 ## Coverage status
 
@@ -198,8 +198,11 @@ Top-level file lifecycle is now statically checked through sequential flow, bran
 
 ## Current verified status — 4 December 2026
 
-Direct committed-source suites: lexer **77/77**, parser **81/81**, semantic analyser **95/95**. Chapter parser integration: 210 text fences, 167 complete programs, 13 expressions, 3 expression lists and 27 excluded diagrams/data/templates/non-source blocks.
+Direct committed-source suites: lexer **77/77**, parser **81/81**, semantic analyser **97/97**. Chapter parser integration: 210 text fences, 167 complete programs, 13 expressions, 3 expression lists and 27 excluded diagrams/data/templates/non-source blocks.
 
 The semantic analyser now covers top-level and routine/interprocedural file lifecycle, with FILECALL01–FILECALL18 passing. Runtime file contents, WRITE/APPEND persistence, EOF cursor behaviour, interpreter, virtual file system, worker, debugger and UI remain unimplemented.
 
 This matrix is still a backlog and evidence map, not an exhaustive conformance certificate. Retain the per-row qualifications above; do not infer that all planned positives/negatives have passed merely because the direct suite is green.
+
+
+Return-flow regression update: semantic analyser **97/97** passing, including FILECALL19–FILECALL20 for unreachable file operations after all-path IF/CASE returns. This improves static file-flow accuracy but does not add runtime execution coverage.
