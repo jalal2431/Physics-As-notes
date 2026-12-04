@@ -333,3 +333,8 @@ The current grammar has **68 named productions**. Every production must have at 
 
 
 **Gate:** automated parser tests must implement PR01–PR68 positive and negative cases, or document a precise reason why a negative case is not independently meaningful. Lexer-only cases remain in the lexer suite; they do not count as parser passes. Semantic constraints (types, array compatibility, FOR integer rules, file lifecycle) remain separately covered by SEM01–SEM37.
+
+
+### Identifier case convention
+
+The same non-blocking style lint also reports multi-character identifiers that are entirely lowercase or entirely uppercase, using `STYLE_IDENTIFIER_MIXED_CASE`. It accepts PascalCase/camelCase spellings and conventional one-character identifiers such as `i` and `j`. This is a presentation warning only; identifiers remain case-insensitive for symbol resolution, and the linter does not rename or reject them.
