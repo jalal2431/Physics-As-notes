@@ -377,6 +377,25 @@ var PseudocodeLexerTests = (function () {
       return token.type === "KEYWORD" && token.value === "DECLARE" && token.raw === "declare";
     });
 
+    test("style lint warns for lowercase keywords without blocking lexing", function () {
+      var diagnostics = PseudocodeLexer.lintStyle("declare Total : integer");
+      return diagnostics.length === 2 &&
+        diagnostics[0].code === "STYLE_KEYWORD_UPPERCASE" &&
+        diagnostics[0].severity === "warning" &&
+        diagnostics[0].line === 1 && diagnostics[0].column === 1 &&
+        diagnostics[1].column === 17;
+    });
+
+    test("style lint accepts uppercase keywords", function () {
+      return PseudocodeLexer.lintStyle("DECLARE Total : INTEGER").length === 0;
+    });
+
+    test("style lint preserves permissive parsing of mixed keyword case", function () {
+      var tokens = PseudocodeLexer.lex("DeClArE Total : InTeGeR");
+      return tokens[0].type === "KEYWORD" && tokens[3].type === "KEYWORD" &&
+        PseudocodeLexer.lintStyle("DeClArE Total : InTeGeR").length === 2;
+    });
+
     test("mixed-case identifier spelling is preserved", function () {
       var token = PseudocodeLexer.lex("StudentName_2")[0];
       return token.type === "IDENTIFIER" && token.value === "StudentName_2" && token.raw === "StudentName_2";
