@@ -622,3 +622,6 @@ Added Cambridge presentation conventions (keyword/identifier case, identifier ru
 ## Examiner-report precision checkpoint — 4 December 2026
 
 Added guidance for first-record/file-existence scenarios in Section 10 without inventing unavailable file functions. Updated Section 12 state-transition teaching to explain the initial arrow and input/event plus output/action labels where specified by the scenario. This follows the stored 2023–2025 examiner-report trend audit.
+
+
+Updated the Section 12 state-transition practice question so the scenario supplies an initial state and explicit outputs; the suggested diagram now includes the initial arrow and input/output transition labels.
