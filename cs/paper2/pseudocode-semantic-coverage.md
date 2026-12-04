@@ -66,10 +66,10 @@ The 371/371 result is the last recorded direct execution before the 11 new regre
 | SEM46 | Arithmetic operator types | Static type inference implemented | Runtime numeric limits and division by zero |
 | SEM47 | String concatenation | Static STRING-only & check implemented | Runtime concatenation behaviour |
 | SEM48 | Function return completeness | Static IF/CASE path analysis implemented | More complex control-flow analysis |
-| SEM49 | Active Insert function registry | Implemented through analyze options | Load from real exam Insert metadata |
+| SEM49 | Active Insert function registry | Tests cover valid registration, malformed containers/names/required fields, unsupported or empty parameter unions, invalid return types and protection against replacing core functions | Load metadata automatically from the active exam Insert |
 | SEM50 | Historical DATE function signatures | Registered MONTH tests cover valid DATE input, wrong argument type/arity rejection and INTEGER return-type assignment checking | Fixtures for any additional actual paper/Insert signatures |
-| SEM51 | Union parameter types | Implemented and tested with IS_NUM CHAR/STRING | Additional union combinations |
-| SEM52 | Additional string/character functions | Dynamic registry supports them | Exact current Insert signatures per paper |
+| SEM51 | Union parameter types | Positive/negative tests cover CHAR/STRING unions and rejection outside the accepted set | Additional union combinations only if a real Insert requires them |
+| SEM52 | Additional string/character functions | Tests confirm LEFT is not assumed core, is accepted when supplied by the active Insert, and enforces supplied parameter/return types | Load and verify exact current Insert signatures per paper |
 | SEM53 | Unknown historical function absent from active Insert | Implemented and tested | Load-time UX for active Insert |
 
 ## 3. Semantic analyser API and boundaries
@@ -416,3 +416,8 @@ Added three tests for the registered `MONTH(DATE) RETURNS INTEGER` Insert signat
 The dynamic Insert registry is still supplied through analyser options; loading metadata directly from an active exam Insert remains a separate integration task. Add further historical function fixtures only when grounded in an actual paper/Insert.
 
 Latest direct CI run: **405/405 passed** (lexer 83/83, parser 128/128, semantic 194/194), workflow run `47351363821`, tested source commit `611fe6c0f1b1a0c4273a64257b8cb5c29ea3342b`. All six implementation/test blobs match the current branch head and all 405 test names are unique.
+
+
+## SEM49 / SEM51 / SEM52 Insert-registry evidence reconciliation — 4 December 2026
+
+The prior matrix understated existing tests. The suite already covers valid Insert function registration, malformed registry containers and names, missing required fields, invalid return types, unsupported/empty parameter type unions, core-function replacement protection, custom LEFT registration, accepted/rejected union arguments and active Insert return-type checking. The remaining gap is integration: loading the real active paper's Insert metadata automatically and validating the full signature catalogue for each paper.
