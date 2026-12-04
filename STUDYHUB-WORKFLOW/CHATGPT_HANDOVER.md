@@ -1139,3 +1139,14 @@ All configured syllabus section IDs and objective-to-section mappings resolve to
 - Updated workshop semantic coverage matrix, production traceability checkpoint and cumulative workshop research log. PR01–PR68 remains 68 rows, 205 references, 163 unique names, zero unmatched.
 - Live branch comparisons remain Paper 1 150/0, Paper 2 702/0, workshop 819/0, AI handbook 103/0 at the last comparison; refresh before merge planning.
 - Next: continue Paper 1 Chapter 2–4 examiner-style review and remaining dashboard edge checks; pursue active Insert loading only from verified paper-specific sources. No merge/deployment; browser acceptance deferred.
+
+
+## Paper 1 Chapters 2–4 audit and progress-retry fixes — 4 December 2026
+
+- Examiner-style content pass: Communication 20 MCQs / 12 structured questions (50 marks); Hardware 25 MCQs / 16 structured questions (70 marks); Processor Fundamentals 20 MCQs / 13 structured questions (58 marks). All 65 chapter MCQs have four options, valid answer indexes and non-empty explanations; answer keys were spot-reviewed and no incorrect key was found. The 47 structured questions and their mark labels parse consistently.
+- Chapter structure checks: 15/13/17 objectives and syllabus codes align; no duplicate HTML IDs or broken local anchors; all literal JavaScript element references resolve; all buttons have accessible names; input/select controls are labelled (four hardware truth-table selects use explicit aria-labels).
+- Found and fixed two revision-queue defects. Communication chapter quiz answers previously replaced every missed ID in that chapter on each click, losing unanswered old misses if a learner left mid-quiz. It now updates only the question just answered, preserving unattempted misses. The dashboard previously sent Communication/Hardware/Processor retry links to a generic question bank that contains only Chapter 1; those links now open the matching chapter quiz page instead. Chapter 1 retains the generic missed-only retry flow.
+- Manually simulated the communication retry queue across correct, previously-missed and still-wrong answers; unattempted IDs persist and only the answered ID is added/removed.
+- Shared files `app.js`, `communication.js`, `sync.js`, `chapter.js`, `hardware.js`, and `processor-fundamentals.js` are byte-identical across all three active CS branches after synchronization.
+- Workshop CI run `47356941245` passed: Node syntax checks across every `cs/**/*.js` source plus pseudocode regression suites **409/409** (83 lexer, 128 parser, 198 semantic). The workflow now triggers on shared CS JavaScript changes as well as pseudocode files.
+- Last live branch comparison before this checkpoint: Paper 1 150/0, Paper 2 705/0, workshop 824/0, AI handbook 103/0 (ahead/behind). Refresh after this documentation update. No merge, deployment, database mutation or production promotion.
