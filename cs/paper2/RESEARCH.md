@@ -2039,3 +2039,14 @@ The latest source/test inventory remains **405/405 passing** (83 lexer, 128 pars
 ## 2026-12-05 — Section 12 checklist inventory reconciliation
 
 The current `section-12-notes.md` contains **49** checklist entries, not 47. The latest four-chapter inventory and combined total above now use 49 for Section 12 and **155** checklist entries overall (21 + 51 + 34 + 49). The 47-item count in the earlier Section 33.4 audit is retained as a historical snapshot of that earlier file state, not the current count. The rendered Section 12 page status has also been synchronised: internal syllabus coverage and notes-only answerability review passed; external teacher, timed-student, live-browser and accessibility acceptance remain pending.
+
+
+## 2026-12-05 — Subject experience and interactive-tool audit update
+
+- Section 12 test-data explorer now treats empty numeric fields as invalid instead of coercing them to zero. It also writes the fixed result text through `textContent`, rejects reversed ranges, and records use without duplicate markers. Dedicated VM-based behaviour tests cover normal, boundary, abnormal, blank, non-numeric and reversed-range cases.
+- Paper 2 progress totals now use the correct six available tools consistently. The pseudocode workshop records one `pseudocode-workshop` use rather than adding a separate phantom `pseudocode-runtime` tool. Section 10 first/last array navigation controls also record use.
+- Paper 2 attempt logging now distinguishes Paper 1 records from Paper 2 records. The General Paper 2 option is explicitly tagged; section-linked attempts and legacy unassigned 9618/2x component entries are retained, while Paper 1 chapter-tagged entries and 9618/1x entries are excluded. Dynamic classifier tests cover these cases.
+- Pseudocode execution trace rows now support keyboard focus and Enter/Space selection, with a visible focus indicator. This is a source-level accessibility improvement; full screen-reader and assistive-technology testing remains outstanding.
+- Updated Paper 2 progress/research baseline to describe the implemented bounded runtime accurately. Historical entries below and above remain dated snapshots of earlier implementation states, not claims about the current branch.
+- Successful GitHub Actions run **#234** at code head `f23e3442ca3b74131d4c0b39b3bb9056e0df3124`: all workflow steps passed, including the dedicated Section 12 behaviour suite and dashboard regression tests. Lexer/parser/semantic suites remain **414/414** passing assertions.
+- PR #23 remains draft and unpublished. At this checkpoint the branch is 132 commits ahead of `main`, 0 behind, with 29 changed files; root `index.html` remains outside the PR diff. Live browser/mobile/accessibility acceptance, external teacher review, timed student trial, active Insert catalogue integration and true live debugger controls remain release gates.
