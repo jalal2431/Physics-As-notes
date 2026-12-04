@@ -950,3 +950,8 @@ The successful CI run validates lexer/parser/static semantic regression tests on
 ## 2026-12-04 — Active Insert registry coverage reconciliation
 
 The workshop's SEM49/SEM51/SEM52 matrix was updated to reflect existing tests for valid Insert function registration, malformed registry metadata, missing fields, invalid return types, parameter unions, core-function replacement protection, custom LEFT registration, accepted/rejected union arguments and return-type checking. The outstanding integration task is to load the actual active exam Insert metadata automatically and verify the full per-paper signature catalogue. The latest direct CI result remains **405/405 passing** (run `47351363821`); no source/test files changed in this documentation pass.
+
+
+## 2026-12-04 — SEM48 function return-path edge audit (409 tests)
+
+Added four SEM48/SEM24 regressions for REPEAT's guaranteed first iteration and WHILE/FOR zero-iteration possibilities. The first FOR fixture failed because it used `<-` rather than Cambridge `←`; after correction, CI run `47355445294` passed lexer 83/83, parser 128/128 and semantic 198/198 (**409/409**). All 409 names are unique and all six implementation/test blobs match the tested workshop commit and current branch head. The analyser remains a static, bounded path checker rather than a full control-flow engine. Active Insert auto-loading remains outstanding.
