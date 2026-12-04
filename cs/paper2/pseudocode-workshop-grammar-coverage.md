@@ -4,7 +4,7 @@
 **Authority:** Cambridge 9618 Pseudocode Guide for 2027–2029  
 **Purpose:** Track parser coverage gaps and prevent premature claims of exhaustive grammar conformance.
 
-This matrix began as a test-planning artefact. The recursive-descent parser has an 105-case direct regression suite; the lexer has 77 passing tests; the static semantic analyser has 118 passing tests. The 68-production PR matrix remains a broader conformance checklist, not a claim that every production has an independent automated positive/negative pair. The 68-production PR matrix remains a broader planned conformance checklist, not a claim that every production has an independent automated positive/negative pair. The 31 original vectors are not all runtime-executed; chapter parser integration is tracked separately.
+**Current implementation status — 4 December 2026:** lexer **81/81**, parser **123/123**, static semantic analyser **167/167** direct tests pass. Four-chapter integration checked **214 text fences**: 170 complete programs, 13 standalone expressions, 3 expression lists and 28 deliberately excluded schematic/incomplete/non-source blocks. The parser and static analyser are implemented; an interpreter, virtual file system, runtime I/O, execution worker, debugger and user-facing execution UI are not. The 68-production PR matrix remains an evidence map, not proof that every production has an independent positive/negative pair. The 31 end-to-end vectors remain runtime acceptance targets.
 
 ## Coverage status
 
@@ -22,24 +22,24 @@ This matrix began as a test-planning artefact. The recursive-descent parser has 
 | Procedure definitions | No parameters; one/multiple parameters; default BYVAL; consecutive BYREF/BYVAL mode; non-empty body | Empty body; duplicate routine; invalid parameter mode; malformed header; nested routine if excluded | Direct parser tests cover parameter modes, zero-parameter routines and non-empty bodies; semantic tests cover duplicate names and signatures. Remaining malformed-header cases are partial |
 | Function definitions and RETURN | No-parameter and parameter functions; expression return; early return; non-empty body | Empty body; BYREF parameter; missing/incorrect return type; RETURN outside function; function without a value | Parser tests cover function definitions, RETURN and empty-body rejection; semantic tests cover BYREF prohibition, return type and return-path checks. Complex control-flow paths remain partial |
 | Procedure/function calls | CALL with zero, one and multiple arguments; function in expression | Bare function call as statement; CALL on function; procedure in expression; wrong arity/type/order | Parser tests cover zero-argument and argument calls plus function expressions; semantic tests cover routine kind, arity, argument types and BYREF assignability. Full malformed argument matrix remains partial |
-| Assignment and assignable values | Scalar; array element; 2D element; record field; array-of-record field; whole compatible record/array | Assign to constant; wrong type; bad index count/type; unknown field | T015–T017 partial coverage; whole-structure assignment tests missing |
+| Assignment and assignable values | Scalar; array element; 2D element; record field; array-of-record field; whole compatible record/array | Assign to constant; wrong type; bad index count/type; unknown field | Direct parser tests cover scalar and whole-aggregate targets, 2D elements and array-of-record fields; semantic tests cover constant-target rejection and incompatible whole-array assignment. Wider malformed-target combinations remain partial |
 | INPUT | All six scalar types; array/record field target; correction after invalid input | Invalid numeric, CHAR, BOOLEAN and DATE text; non-assignable target; invalid record-field input | T030/T031 design; retry/atomicity and record INPUT need explicit parser/runtime tests |
 | OUTPUT | One and many values; nested expressions; STRING concatenation | Missing expression; invalid expression; unsupported value | T001, T003, T031 partial coverage |
-| IF / ELSE | With and without ELSE; nested IF; compound Boolean conditions | Missing THEN/ENDIF; non-Boolean condition; duplicate ELSE | T005 and T026 partial; nested and malformed cases missing |
+| IF / ELSE | With and without ELSE; nested IF; compound Boolean conditions | Missing THEN/ENDIF; non-Boolean condition; duplicate ELSE | Direct parser tests cover nested IF/ELSE, missing THEN/ENDIF and duplicate ELSE; semantic condition typing is tested. Broader compound-condition combinations remain partial |
 | CASE | Single/multiple values; ranges; inline or next-line first statement; multi-line branch; nested constructs; OTHERWISE | Empty branch; duplicate/non-final OTHERWISE; incompatible selector/range; malformed label; missing ENDCASE | Direct parser tests cover ranges, OTHERWISE, nested IF, empty branch and non-final OTHERWISE; semantic tests cover scalar selector and label compatibility. Full CS01–CS15 matrix remains partial |
 | FOR / NEXT | Inclusive bounds; positive/negative STEP; nested loops; omitted STEP | Zero STEP; non-integer control/step; mismatched NEXT; wrong-direction zero iterations | T007–T009 and T026 partial; nested-loop tests missing |
-| REPEAT / UNTIL | Body executes at least once; nested loops | Missing UNTIL; non-Boolean condition | T010 partial; parser diagnostics missing |
-| WHILE / ENDWHILE | Zero or multiple iterations; nested loops | Missing ENDWHILE; non-Boolean condition | T010 partial; parser diagnostics missing |
+| REPEAT / UNTIL | Body executes at least once; nested loops | Missing UNTIL; non-Boolean condition | Parser directly tests REPEAT/UNTIL syntax and missing UNTIL; static analysis models the mandatory first iteration. Runtime execution remains pending |
+| WHILE / ENDWHILE | Zero or multiple iterations; nested loops | Missing ENDWHILE; non-Boolean condition | Parser directly tests WHILE/ENDWHILE syntax and missing ENDWHILE; pre-condition execution remains pending runtime |
 | File statements and EOF | READ/WRITE/APPEND; EOF in expressions; empty file; close | Wrong mode; closed handle; invalid READFILE destination; missing file argument | Parser tests cover OPENFILE/READFILE/WRITEFILE/CLOSEFILE forms; semantic tests cover mode/lifecycle/EOF and FILECALL01–FILECALL18 routine propagation. Empty-file/cursor behaviour remains runtime backlog |
 | Expressions and precedence | Parentheses; unary minus; all arithmetic, relational and Boolean operators; function calls; AST shape and associativity | Chained relational operators; type-incompatible operands; missing operand; division by zero | Direct parser tests cover precedence, associativity, unary minus, function calls, chained-relational rejection and missing operands; semantic tests cover operator typing. Division-by-zero is runtime backlog |
-| Built-ins | MID, RIGHT, LENGTH, LCASE, UCASE, INT, RAND, EOF | Wrong arity/type; RAND non-positive bound; EOF unknown/closed file | T003/T004 partial; RAND and EOF end-to-end cases missing |
+| Built-ins | MID, RIGHT, LENGTH, LCASE, UCASE, INT, RAND, EOF | Wrong arity/type; RAND non-positive bound; EOF unknown/closed file | Static analyser checks core guide signatures/types and EOF file-state requirements; actual built-in execution and end-to-end vectors await a runtime |
 | Diagnostics and source locations | Lexer/parser/runtime diagnostics with line and column | Missing closing delimiters/block terminators; unexpected tokens | Lexer and parser suites directly test source positions, malformed tokens, missing delimiters and block terminators. Runtime diagnostics remain unimplemented |
 | Runtime limits and isolation | Bounded loops, recursion, arrays, output and virtual files | Limit exceeded; attempts to use non-language runtime capabilities | T028/T029 acceptance designs only; no runtime exists |
 | Debugger and UI | Statement stepping, trace, breakpoints, input pause/resume, reset, keyboard and accessibility | Invalid step state; stale trace; inaccessible controls | T027 acceptance design only; no UI exists |
 
 A dedicated lexer test now checks every keyword and operator in the Paper 2 inventory, verifies guide built-in names remain callable identifiers, and ensures A2-only guide words are not reserved by the AS lexer. This is token-level coverage, not parser or runtime conformance.
 
-Routine definition and call tests RT01–RT12 have been added to the parser test plan. They cover mandatory non-empty routine bodies, typed parameters, parameter-mode continuation, procedure calls, function expressions and empty-body rejection. These are planned tests, not executed tests.
+Routine definition and call tests RT01–RT12 are implemented in the parser suite and represented in PR31–PR38. They cover non-empty routine bodies, typed parameters, parameter-mode continuation, procedure calls, function expressions and empty-body rejection. The latest parser suite passes 123/123; semantic signature/call checks are part of the 167/167 suite.
 
 ## Paper 2 scope reconciliation
 
@@ -49,28 +49,24 @@ The 2027–2029 syllabus defines Paper 2 as Sections 9–12. The interpreter gra
 
 ## Detailed parser test plan
 
-The formal grammar now defines NEWLINE-separated top-level items and statement sequences, accepts one-or-more blank/comment-only NEWLINE separators, requires non-empty IF/CASE/loop bodies, and uses matching terminators as block boundaries. The parser suite must assert these boundaries explicitly.\n\nConcrete expression AST, DATE-versus-division, signed-constant, CASE-boundary, nested-block and source-span cases are specified in `pseudocode-workshop-parser-test-plan.md`. These remain planned tests until a parser exists.\n\n## Parser implementation gate
+The formal grammar defines NEWLINE-separated top-level items and statement sequences, accepts blank/comment-only separators, requires non-empty IF/CASE/loop bodies, and uses matching terminators as block boundaries. These boundaries have direct parser regressions; see PR19, PR31–PR51 and the current 123/123 suite.\n\nConcrete expression AST, DATE-versus-division, signed-constant, CASE-boundary, nested-block and source-span cases are specified in `pseudocode-workshop-parser-test-plan.md`; the parser implementation and direct regressions now exist. Remaining partial production coverage is tracked row-by-row in `pseudocode-workshop-production-traceability.md`.\n\n## Remaining grammar/conformance gates
 
-Do not start the parser until the following are completed:
+The parser is implemented and passes 123/123 direct tests, but the 68-production matrix is not an exhaustive conformance certificate. Remaining work is to:
 
-1. Every EBNF production has at least one positive parser test and one relevant negative parser test.
-2. CASE branch termination is tested with inline statements, multiple branch statements, nested blocks, ranges and OTHERWISE.
-3. DATE literal recognition is tested against arithmetic slash sequences, including exact `dd/mm/yyyy`-shaped input.
-4. Expression precedence is tested with AST-shape assertions, not merely output-only tests.
-5. Source spans are tested for multiline and nested constructs.
-6. Parser errors recover or stop safely without creating misleading cascaded diagnostics.
-7. All 31 end-to-end vectors are mapped to the relevant parser productions and semantic rules.
+1. Finish PR01–PR68 row-by-row evidence and justify cases where indirect coverage is sufficient instead of adding redundant independent tests.
+2. Expand the remaining partial nested-loop, multi-statement CASE and line-wrapping combinations identified in the production traceability matrix.
+3. Keep the unresolved FILE syllabus/guide wording mismatch explicit; do not invent a FILE scalar declaration syntax.
+4. Map the 31 end-to-end vectors to parser/semantic evidence, then execute them only after a runtime and virtual file system exist.
+5. Keep runtime limits, input retry/atomicity, file contents/EOF cursor behaviour, debugger and UI as future runtime/UI gates, not parser claims.
 
-## Recommended next test additions
+## Remaining test and implementation backlog
 
-- A dedicated expression table covering each operator and precedence boundary, including `NOT A = B`, `A AND B OR C`, and parenthesised alternatives.
-- A CASE parser suite with multiple statements in each branch and nested IF/CASE.
-- A DATE-versus-division lexer/parser ambiguity suite.
-- Constant declarations for each literal type and rejected expression-valued constants.
-- RAND and EOF built-in signature/type tests.
-- Nested FOR/WHILE/REPEAT loops and matching NEXT identifiers.
-- Whole-array and whole-record assignment compatibility.
-- Typed INPUT retry tests that verify invalid input leaves the target unchanged.
+- Complete the PR01–PR68 production evidence matrix; keep direct, indirect and partial labels honest.
+- Add any remaining nested FOR/WHILE/REPEAT and multi-statement CASE combinations still marked partial.
+- Complete the SEM01–SEM53 evidence review, including the FILE terminology decision and any Insert-specific signatures not covered by the active registry.
+- Implement a virtual file system/runtime before claiming INPUT retry/atomicity, OUTPUT formatting, WRITE truncation, APPEND persistence or EOF cursor behaviour.
+- Keep the 31 end-to-end vectors as runtime acceptance criteria; they are not evidence of execution today.
+- Defer debugger, editor and accessible execution UI until the runtime contract is stable.
 
 
 ## Additional guide-derived semantic test requirements
@@ -104,7 +100,7 @@ The parser conformance plan now defines SEM01–SEM35 for guide-derived semantic
 DATE and built-in follow-up: SEM32 records explicit task-stated date formats. The lexer and parser now support the configured date-format option. SEM36 covers the documented string built-in examples/behaviour; SEM37 tracks negative INT semantics as an open convention because the guide's example is positive only. These remain planned, not executed.
 
 
-The current semantic plan contains SEM01–SEM37. All remain planned and unexecuted. The current lexer has two known DATE/FILE limitations: only dd/mm/yyyy literals are recognised, and FILE declaration syntax remains unresolved from the official syllabus/guide wording.
+The current semantic evidence plan extends through SEM01–SEM53; the direct semantic suite passes 167/167, but the matrix is not a claim that every runtime rule is implemented. DATE literals support configured component orders and consistent separators; the caller must supply the task-stated format. FILE declaration syntax remains unresolved from the official syllabus/guide wording.
 
 
 ## DATE-format coverage
@@ -117,12 +113,12 @@ Lexer-level coverage now includes the default `dd/mm/yyyy` and configurable comp
 - Uppercase keyword convention: implemented as a non-blocking lexer style diagnostic (`STYLE_KEYWORD_UPPERCASE`) with line/column. Parsing remains case-insensitive.
 - Mixed-case identifier spelling: original spelling preserved by lexer; identifier identity remains a later symbol-table concern.
 - Indentation, line numbering, monospaced type and editor visualisation remain UI/presentation requirements, not lexer features.
-- Current direct lexer suite: 59/59 passing; no parser/UI test exists.
+- Current direct suites: lexer 81/81, parser 123/123 and static semantic analyser 167/167. Indentation, line numbering, monospaced editor presentation and execution UI remain presentation/runtime work.
 
 
 ## EBNF production test traceability gate
 
-The grammar currently has 68 named productions. Parser test plan Section 13 assigns each production a positive and negative case (PR01–PR68). These are required planned tests, not implemented or executed tests. The parser implementation gate remains closed until the matrix is automated or a production's non-independent negative case is explicitly justified. Lexer tests do not substitute for parser production tests.
+The grammar has 68 named productions. The production traceability document maps PR01–PR68 to implementation and current direct/indirect/partial evidence. The parser exists and passes 123/123 tests, but not every production has an independent positive/negative pair; lexer tests do not substitute for parser evidence.
 
 - Mixed-case identifier convention: non-blocking `STYLE_IDENTIFIER_MIXED_CASE` warnings for multi-character names lacking both uppercase and lowercase letters; one-character conventional names are exempt.
 
@@ -131,7 +127,7 @@ The grammar currently has 68 named productions. Parser test plan Section 13 assi
 
 ## Expanded semantic acceptance plan
 
-The semantic test plan now contains SEM01–SEM48. New cases cover routine argument count/type compatibility, invocation-local scope, typed INPUT and invalid-input recovery, deterministic OUTPUT display conventions, malformed built-in calls, procedure/function call context, file-identifier typing, CASE selector/label compatibility, arithmetic operator types, string concatenation type policy and function return completeness. These remain planned acceptance tests; no parser or runtime exists to execute them.
+The semantic analyser is implemented and passes 167/167 direct tests. The SEM01–SEM53 evidence matrix covers declarations, typing, calls/returns, BYREF assignability, file lifecycle, built-ins and control-flow analysis; individual rows still carry direct/indirect/partial or runtime-pending status. Runtime-only behaviours remain unimplemented.
 
 
 ## Initial parser integration status
@@ -198,9 +194,9 @@ Top-level file lifecycle is now statically checked through sequential flow, bran
 
 ## Current verified status — 4 December 2026
 
-Direct committed-source suites: lexer **77/77**, parser **81/81**, semantic analyser **97/97**. Chapter parser integration: 210 text fences, 167 complete programs, 13 expressions, 3 expression lists and 27 excluded diagrams/data/templates/non-source blocks.
+Direct committed-source suites: lexer **81/81**, parser **123/123**, semantic analyser **167/167**. Chapter parser integration: 214 text fences, 170 complete programs, 13 expressions, 3 expression lists and 28 excluded diagrams/data/templates/non-source blocks.
 
-The semantic analyser now covers top-level and routine/interprocedural file lifecycle, with FILECALL01–FILECALL18 passing. Runtime file contents, WRITE/APPEND persistence, EOF cursor behaviour, interpreter, virtual file system, worker, debugger and UI remain unimplemented.
+The semantic analyser covers top-level and routine/interprocedural file lifecycle, with FILECALL01–FILECALL29 passing in the current direct suite. Runtime file contents, WRITE/APPEND persistence, EOF cursor behaviour, interpreter, virtual file system, worker, debugger and UI remain unimplemented.
 
 This matrix is still a backlog and evidence map, not an exhaustive conformance certificate. Retain the per-row qualifications above; do not infer that all planned positives/negatives have passed merely because the direct suite is green.
 
@@ -273,6 +269,6 @@ Parser suite: **123/123**. Five tests directly verify multiplication/addition pr
 
 ## Consolidated current direct-source status — 4 December 2026 (supersedes earlier totals in this file)
 
-The latest committed test files contain **81 named lexer cases, 123 named parser cases and 167 named semantic-analyser cases: 371 direct cases in total**. The corresponding latest execution record is in `pseudocode-paper2-conformance-audit.md` (81/81, 123/123, 167/167). Earlier 321/321, 317/317 and lower totals in this document are historical checkpoints, not the current count.
+The latest committed test files contain **81 named lexer cases, 123 named parser cases and 167 named semantic-analyser cases: 371 direct cases in total**. The corresponding latest execution record is in `pseudocode-paper2-conformance-audit.md` (81/81, 123/123, 167/167). Four-chapter syntax integration is 214 fences (170 programs, 13 expressions, 3 expression lists, 28 exclusions). Earlier lower totals in this document are historical checkpoints, not the current count.
 
 This count is not a certification that all 68 EBNF productions are independently covered. Keep PR01–PR68 statuses as recorded in the production traceability matrix; direct, indirect and partial evidence must not be collapsed. The semantic suite verifies static analysis only. The interpreter, virtual file system, runtime I/O, execution worker, debugger and user-facing execution interface remain out of scope for the current prototype and must not be presented as implemented.
