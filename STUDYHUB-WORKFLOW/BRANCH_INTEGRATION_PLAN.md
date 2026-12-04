@@ -316,3 +316,10 @@ Next source gates:
 4. Only then prepare conflict-aware merge order; no merge/deployment without explicit owner approval. Browser acceptance remains deferred.
 
 No production code deployment, database mutation, merge, rebase, force update or branch deletion was performed.
+
+
+### Latest workshop checkpoint — 409-case SEM48 pass — 4 December 2026
+
+The workshop branch now has 409 named tests: lexer 83, parser 128, semantic 198. CI run `47355445294` passed **409/409** at source commit `5709a07eb2a14e25d5e3c85a204751941359b634`. All test names are unique and all six lexer/parser/semantic implementation and test blobs match the tested commit and current branch head. Four SEM48 regressions cover guaranteed REPEAT execution and the non-guaranteed execution of WHILE/FOR. The initial FOR test fixture used the wrong assignment arrow and was corrected; no analyser source change was needed.
+
+Updated SEM24/SEM48 coverage and the workshop traceability/research records. PR01–PR68 remains 68 productions, 205 exact references, 163 unique names, zero unmatched. Branches remain separate and unmerged. Continue Paper 1 Chapters 2–4 examiner-style review, dashboard backup/progress edge checks, and only source-grounded Insert metadata integration. Browser acceptance remains deferred; no merge/deployment without approval.
