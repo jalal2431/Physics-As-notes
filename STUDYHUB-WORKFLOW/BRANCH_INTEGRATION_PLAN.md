@@ -453,3 +453,11 @@ These are separate unfinished workstreams and should remain until separately rev
 - PR #21 is the only open PR and remains draft until final acceptance and owner approval.
 - PRs #1–#19 are closed; all except #10 were merged.
 - After PR #21 merges, confirm no other open PRs remain, then delete only the merged/superseded/no-diff branches listed above. Do not delete unrelated unfinished branches.
+
+## Static route and responsive-source acceptance — 4 December 2026, 22:xx PKT
+
+- Checked nine HTML pages in the release tree: all four Paper 1 chapter pages, the Paper 2 landing page, and Paper 2 sections 9–12.
+- All nine have viewport metadata and a skip-to-main link.
+- Checked 62 local href/src references across those pages; no missing targets and no root-absolute local paths were found.
+- Shared `cs/cs.css` contains responsive breakpoints at 760px, 520px and 420px, focus-visible styling, and a reduced-motion media rule.
+- This is static source acceptance only. It does not replace real desktop/mobile browser rendering, keyboard interaction or screen-reader testing.
