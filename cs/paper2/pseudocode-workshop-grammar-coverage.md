@@ -4,7 +4,7 @@
 **Authority:** Cambridge 9618 Pseudocode Guide for 2027–2029  
 **Purpose:** Track parser coverage gaps and prevent premature claims of exhaustive grammar conformance.
 
-This matrix began as a test-planning artefact. The recursive-descent parser has an 101-case direct regression suite; the lexer has 77 passing tests; the static semantic analyser has 113 passing tests. The 68-production PR matrix remains a broader conformance checklist, not a claim that every production has an independent automated positive/negative pair. The 68-production PR matrix remains a broader planned conformance checklist, not a claim that every production has an independent automated positive/negative pair. The 31 original vectors are not all runtime-executed; chapter parser integration is tracked separately.
+This matrix began as a test-planning artefact. The recursive-descent parser has an 101-case direct regression suite; the lexer has 77 passing tests; the static semantic analyser has 118 passing tests. The 68-production PR matrix remains a broader conformance checklist, not a claim that every production has an independent automated positive/negative pair. The 68-production PR matrix remains a broader planned conformance checklist, not a claim that every production has an independent automated positive/negative pair. The 31 original vectors are not all runtime-executed; chapter parser integration is tracked separately.
 
 ## Coverage status
 
@@ -234,3 +234,8 @@ The production matrix still records partial/indirect coverage honestly; no exhau
 Parser suite: **101/101**. Added positive target cases for 2D array elements, array-of-record fields and whole aggregate variables. Semantic suite: **113/113**; added CONSTANT assignment rejection, incompatible whole-array element-type rejection and accepted array-of-record field assignment. Lexer: **77/77**.
 
 These tests strengthen PR41/PR57 and aggregate semantic checks. The wider production matrix remains a backlog.
+
+
+## REPEAT and CASE semantic-flow tests — 4 December 2026
+
+The semantic suite now has **118/118** passing cases. Added CASE filename alias branch-merge tests and REPEAT lifecycle cases for its mandatory first iteration, a possible second iteration, and the literal TRUE termination case. This is bounded static flow analysis, not runtime simulation.
