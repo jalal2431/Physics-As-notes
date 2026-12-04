@@ -267,7 +267,7 @@
 
 
 ## Current source-of-truth checkpoint — 4 December 2026
-- Paper boundary: Paper 2 assesses Sections 9–12; Paper 3 assesses 13–18; Paper 4 assesses 19–20. Workshop excludes Paper 4 OOP and all non-Paper-2 A Level guide syntax. Paper 2 retains record syntax, text-file handling and conceptual ADT coverage; stack/queue/linked-list pseudocode implementation is not required.
+- Paper boundary: Paper 2 assesses Sections 9–12; Paper 3 assesses 13–20; Paper 4 Practical assesses 19–20 (overlapping Paper 3's A Level content). Workshop excludes Paper 4 OOP and all non-Paper-2 A Level guide syntax. Paper 2 retains record syntax, text-file handling and conceptual ADT coverage; stack/queue/linked-list pseudocode implementation is not required.
 - Syllabus version: the 2027–2029 syllabus update identifies Version 2 (December 2025); it clarifies paper routes and calculator use on page 11. The linked base subject-content PDF is labelled Version 1 and should be used with the Version 2 update. Pseudocode guide remains Version 1 (September 2024).
 - Parser now supports `CALL Beep` without parentheses because this exact form appears in the guide's CASE example; it also retains `CALL Beep()` and argument-bearing calls. Exact CASE and text-file examples are covered by parser tests.
 - Latest direct tests: lexer **72/72**, parser **62/62**. Chapter integration from the current four chapter Markdown files: 210 text fences = 167 complete programs + 13 expressions + 3 expression lists + 27 intentionally schematic/incomplete/non-source teaching examples.
@@ -307,3 +307,7 @@
 - Latest parser test SHA `12676f6f0cf379201e46a04b48a79ac66d6e3bf0`; latest lexer test SHA `c46dc8dc10b38cfe77b7defe12d7168014bbbc79`. Parser SHA remains `33a6253341c6b456f17b973ca53481bd6f9a356d`; lexer SHA remains `6a5086b972ad38345c8bab2b0982ecf8c3f37df8`.
 - Added malformed parameter/argument lists, non-assignable assignment targets, missing field identifiers, missing expression operands and blank/comment separator tests; added STRING newline-crossing rejection.
 - The vector file's 13 pseudocode source examples all parse; its expected-output fixture is not source. Semantic/runtime execution remains unavailable; SEM01–SEM48 are planned, not passed.
+
+
+## Paper 3/Paper 4 boundary correction — 4 December 2026
+- Corrected the earlier paper mapping: Paper 3 assesses Sections **13–20**, not 13–18. Paper 4 Practical assesses Sections **19–20**, which overlap the Paper 3 A Level syllabus content. Paper 2 is Sections 9–12 only. The workshop excludes all Sections 13–20.
