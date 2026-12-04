@@ -301,3 +301,18 @@ Latest live branch comparisons: Paper 1 148/0, Paper 2 676/0, workshop 779/0, AI
 - The Cambridge syllabus PDF's Version 3 (October 2026) change-history note and Version 2 cover/update-notice inconsistency remain recorded. The Pseudocode Guide is Version 1.
 - No merge, rebase, deletion, force update, deployment, promotion or database mutation.
 
+
+
+### Final live branch snapshot and next gates — 4 December 2026
+
+The latest comparison immediately before this checkpoint showed Paper 1 150/0, Paper 2 700/0, workshop 819/0 and AI handbook 103/0 (ahead/behind main). This checkpoint adds two commits to Paper 2; expected post-checkpoint snapshot: **150/0, 702/0, 819/0, 103/0**.
+
+Current verified workshop state: 405 named tests (83 lexer, 128 parser, 194 semantic), all unique; successful CI run `47351363821` passed 405/405 at source commit `611fe6c0f1b1a0c4273a64257b8cb5c29ea3342b`. Six implementation/test blobs match the current workshop branch. PR01–PR68 map: 68 rows, 205 exact references, 163 unique referenced tests, zero unmatched.
+
+Next source gates:
+1. Continue SEM48/SEM50/SEM52 review and keep static-analysis evidence separate from runtime work.
+2. Integrate actual active exam Insert metadata only from verified paper-specific source material.
+3. Finish remaining Paper 1 examiner-style spot checks and cross-chapter/dashboard regression.
+4. Only then prepare conflict-aware merge order; no merge/deployment without explicit owner approval. Browser acceptance remains deferred.
+
+No production code deployment, database mutation, merge, rebase, force update or branch deletion was performed.
