@@ -8,7 +8,7 @@ const app = read('cs/app.js');
 const paper2Index = read('cs/paper2/index.html');
 
 const chapterValues = ['ir', 'com', 'hw', 'cpu', 'p2s9', 'p2s10', 'p2s11', 'p2s12'];
-const practiceSelect = hub.match(/<select id="qch">([\\s\\S]*?)<\\/select>/)?.[1] || '';
+const practiceSelect = hub.match(/<select id="qch">([\s\S]*?)<\/select>/)?.[1] || '';
 const options = [...practiceSelect.matchAll(/<option value="(ir|com|hw|cpu|p2s9|p2s10|p2s11|p2s12)"([^>]*)>/g)];
 assert.equal(options.length, chapterValues.length, 'Practice selector must include all four Paper 1 chapters and all four Paper 2 sections');
 for (const [, value, attrs] of options) {
