@@ -220,3 +220,15 @@ The two `cs/paper2/RESEARCH.md` files are materially different histories and mus
 - Future integration should keep the canonical Paper 2 log and archived cumulative snapshot distinct; do not concatenate blindly or replace either file. If later synthesis is needed, create a separate index/summary with links to both histories.
 
 Latest live branch comparisons: Paper 1 148/0, Paper 2 676/0, workshop 779/0, AI handbook 103/0 (ahead/behind main). No merge or deployment.
+
+
+### Paper 1 Chapter 1 and cross-chapter objective alignment — 4 December 2026
+
+- Audited Chapter 1 practice and tools: 15 MCQs, 13 structured answers / 48 marks; answer-index and mark-allocation data-shape checks passed. Reviewed calculations and tool logic for base conversion, minimum width, BCD, character/UTF-8, two's complement, signed arithmetic, bitmap, sound, RLE and representation choice.
+- Chapter 1 static wiring: 74 IDs, no duplicates, 12 local anchors/no broken anchors, 45 literal JS DOM references all resolve, 22/22 controls are label-wrapped.
+- Cross-chapter audit found stale dashboard Communication objective wording for CSMA/CD and minor wording drift. Updated `cs/app.js` and `cs/communication.js`; the objective descriptions now match the chapter scripts exactly for all 62 outcomes (17/15/13/17).
+- Dashboard lab registries match chapter tool IDs (9/9, 11/11, 8/8, 11/11). All four pages have zero duplicate IDs, broken anchors or unresolved literal JS DOM references; 65/65 form controls are label-wrapped.
+- Synced the shared dashboard and Communication updates to all three product branches. Verified identical blobs across all three for `app.js`, `communication.js`, `chapter.js`, `hardware.js`, `processor-fundamentals.js` and `sync.js`.
+- These are source/content/static checks, not browser, screen-reader, end-to-end cloud-sync or fresh runtime acceptance. No merge/deployment/migration/production change.
+- Latest branch comparisons with main: Paper 1 150/0, Paper 2 682/0, workshop 781/0, AI handbook 103/0 (ahead/behind).
+
