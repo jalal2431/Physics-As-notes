@@ -161,7 +161,7 @@ This is still static analysis. The 167 chapter programs were parsed and passed t
 
 The routine file-flow pass now stops analysing statements after an unconditional RETURN and after an IF/CASE construct that returns on every path. This prevents unreachable OPENFILE statements after all-path returns from being reported as real file leaks. Added FILECALL19 and FILECALL20; both pass. A one-branch early return that leaves a file open on another path remains conservatively UNKNOWN and produces warnings.
 
-Latest semantic direct suite: **110/110 passed**. Lexer remains 77/77 and parser 88/88.
+Latest semantic direct suite: **110/110 passed**. Lexer remains 77/77 and parser 98/98.
 
 
 ## 9. Filename literal-alias and BYREF write-back analysis — 4 December 2026
@@ -176,3 +176,8 @@ BYVAL filename reassignment now detaches the callee-local binding and records it
 ## 10. Additional semantic edge-case regressions — 4 December 2026
 
 The semantic suite now has **110/110** passing cases. Added checks for reversed constant array bounds, wrong procedure/function call arity, and conservative treatment of computed STRING filename expressions. The latter must not be equated with a literal path unless the analyser can prove that identity. Direct lexer/parser suites: **77/77** and **88/88**.
+
+
+## 11. Latest parser negative-case expansion — 4 December 2026
+
+The parser suite now has **98/98** passing tests. Added malformed file-operation, CASE-terminator, function-header, procedure-parameter, INPUT/OUTPUT and ARRAY-element-type cases. Semantic analyser remains **110/110**; lexer remains **77/77**. These are syntax/diagnostic tests, not runtime execution.
