@@ -335,3 +335,14 @@ Created pseudocode-semantic-analysis-design.md and pseudocode-semantic-coverage.
 Extended the semantic analyser with a virtual static file-state map. It tracks literal filenames and STRING variable identifiers through sequential top-level statements, IF/CASE branch merges and conservative WHILE/FOR/REPEAT loop merges. It checks READFILE requires READ mode, WRITEFILE requires WRITE/APPEND, EOF requires a file definitely open FOR READ, CLOSEFILE requires open state, double-open, files left open at program exit, and filename-variable reassignment while open. File state that differs between branches becomes UNKNOWN; later unsafe operations are rejected or warned.
 
 Added 15 file lifecycle regression cases, bringing the semantic suite to **77/77 passing**. This is static analysis only: no real file I/O, no proof of WRITE truncation/APPEND persistence/EOF cursor behaviour, and no interprocedural file-state analysis inside routines. The coverage matrix now records this distinction.
+
+## 68. Pseudocode workshop interprocedural file-lifecycle checkpoint — 4 December 2026
+
+The separate `cs/pseudocode-workshop` branch has progressed beyond the earlier Section 67 checkpoint. The static semantic analyser now propagates file state through procedure calls and user-defined function calls in expressions. It binds STRING filename parameters to caller file identities, qualifies routine-local filename variables by call frame, handles BYVAL/BYREF filename reassignment, processes nested calls and branch merges, and widens recursive call paths to UNKNOWN with a warning.
+
+Added FILECALL01–FILECALL18 as direct semantic regression tests. Latest committed direct suites were independently re-fetched and executed together: lexer **77/77**, parser **81/81**, semantic analyser **95/95** (253/253 total). This is not a GitHub Actions/CI result.
+
+Re-ran parser integration against the four current Paper 2 Markdown chapter drafts: 210 fenced `text` blocks = 167 complete programs, 13 standalone expressions, 3 expression lists and 27 excluded diagrams/data/templates/non-source blocks. The exclusions are not parser failures. The 167 complete programs were also passed through semantic analysis, but many are context fragments without their surrounding declarations; resulting undeclared-identifier diagnostics are expected for such fragments and are not a full chapter-wide semantic correctness result.
+
+The 68-production PR01–PR68 parser matrix remains a conformance backlog; 81 passing parser tests do not establish independent positive/negative coverage for every production. The FILE-vs-STRING wording mismatch remains unresolved. Virtual file contents, WRITE truncation, APPEND persistence, EOF cursor behaviour, actual file I/O, interpreter/runtime, worker, debugger and execution UI remain unimplemented. No merge, production deployment or CI/browser acceptance is claimed.
+
