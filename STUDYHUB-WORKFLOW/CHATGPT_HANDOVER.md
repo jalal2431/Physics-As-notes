@@ -1336,3 +1336,18 @@ No deployment, preview deployment, merge, rebase, production DB mutation, Supaba
 - Processor Fundamentals: 26 MCQs, 17 structured questions, 75 labelled marks. Overall four-bank inventory: **98 MCQs, 68 structured questions, 286 labelled practice marks**.
 - Latest workshop commit: `27215ac75ba6aee1722eac3c00816a2d47e22715`.
 - Latest CI: https://github.com/jalal2431/StudyHub/actions/runs/47379543718 — success; lexer 83, parser 128, semantic 202 (413 total); backup 19; sync 12; Paper 1 audit 290.
+
+
+## GitHub Pages documentation and main-branch reconciliation checkpoint — 4 December 2026
+
+- Updated the isolated workshop branch documentation: `CLAUDE.md`, `PLATFORM.md`, `source/cs/README.md`, and `cs/paper2/RESEARCH.md`.
+- These now identify `https://jalal2431.github.io/StudyHub/` as canonical, GitHub Pages publishing from `main`, the public repo, the eight existing `cs_*` tables, Paper 1's partial sections 1–4 scope, and the requirement for explicit approval before any main update/publication. The old Vercel references inside the historical Paper 2 research log are marked as historical, not current preview tasks.
+- Owner confirms new GitHub Pages URL is added to Supabase Auth Redirect URLs and old Vercel redirect retained. Supabase Site URL not independently verified.
+- Inspected main-only commits:
+  - Maths Chapter 4: `7acf28ecaa80424afedb1d99f29539daf46dbb1a`; owner confirms live.
+  - Hosting docs: `88b61bbf39169798fdbffbbb44c12c283aa76dfa`.
+- Main-only changes that must be preserved in final integration include `maths/circular_measure.html`, `maths/tools_cm.js`, Maths source/data/tests, updated `maths/index.html`, and updated root `index.html` / `about.html` which advertise Chapters 1–4. The CS branches still have old Chapters 1–3 copy on shared portal/about files. Preserve main's versions rather than overwriting them with branch copies.
+- Latest workshop code/test commit: `dd467ec092d13dee21cbf8f2c3617c530cb30b7b`; docs commit: `2cbd3426758faf88c836fc0b0f5befe6efd317af`.
+- Latest CI: https://github.com/jalal2431/StudyHub/actions/runs/47379739881 — success; lexer 83, parser 128, semantic 202 (413 total), backup 19, sync 12, Paper 1 audit 290. Subsequent edits were documentation-only.
+- Branch comparisons at checkpoint: workshop 882 ahead / 2 behind main; Paper 2 742/2; notes-quality 172/2; operating-handbook 103/2.
+- No deployment, Pages publication, merge, rebase, production DB mutation, Supabase change, Vercel setting change, force update or branch deletion occurred.

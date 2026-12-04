@@ -443,3 +443,18 @@ A fresh comparison shows that `main` advanced independently by one commit, `7acf
 - Processor Fundamentals inventory is now 26 MCQs / 17 structured questions / 75 labelled marks. Four current banks total **98 MCQs / 68 structured questions / 286 labelled practice marks**.
 - Latest workshop commit: `27215ac75ba6aee1722eac3c00816a2d47e22715`.
 - Latest successful CI: workflow `47379543718`: lexer 83/83, parser 128/128, semantic 202/202 (413/413 total), 19 backup tests, 12 sync tests and **290 Paper 1 structural checks**.
+
+
+## Hosting documentation and main-branch integration audit — 4 December 2026
+
+- The canonical GitHub Pages host is confirmed as `https://jalal2431.github.io/StudyHub/`, publishing from `main`. The owner reports the new URL is in Supabase Auth Redirect URLs and the old Vercel redirect remains. Do not infer that the Supabase Site URL changed.
+- Updated the isolated workshop branch's `CLAUDE.md`, `PLATFORM.md`, `source/cs/README.md` and `cs/paper2/RESEARCH.md` to reflect the GitHub Pages host, public repository, existing eight `cs_*` tables, partial Paper 1 scope, active Paper 2 work and no-deployment/no-main-push approval boundary. The old Vercel preview notes in the long Paper 2 research log are explicitly marked historical.
+- These documentation edits are on `cs/pseudocode-workshop` only; `main` has not been changed or published by ChatGPT.
+- Inspected the two main-only commits that active CS branches are behind:
+  - `7acf28ecaa80424afedb1d99f29539daf46dbb1a`: Claude's Maths Chapter 4 Circular Measure release, adding the chapter page, tools, question banks, tests and Maths source updates. Owner confirms it is live.
+  - `88b61bbf39169798fdbffbbb44c12c283aa76dfa`: host documentation update in `CLAUDE.md` and `PLATFORM.md`.
+- Integration must preserve the main-only Maths Chapter 4 files and updates to `index.html`, `about.html`, `maths/index.html`, `maths/tools_cm.js`, Maths source/data/tests, plus the corrected hosting docs. The CS branches still contain the pre-Chapter-4 portal/about copy, so blindly replacing these shared files during a future merge would regress the live Maths status. No merge/rebase was done.
+- Latest workshop code/test commit: `dd467ec092d13dee21cbf8f2c3617c530cb30b7b`; latest workshop documentation commit: `2cbd3426758faf88c836fc0b0f5befe6efd317af`.
+- Latest CI after code changes: run `47379739881`, success — lexer 83/83, parser 128/128, semantic 202/202 (413 total), backup 19, sync 12, Paper 1 structural audit 290. Later changes were documentation-only.
+- Current branch comparisons: workshop 882 ahead / 2 behind main; Paper 2 742/2; notes-quality 172/2; operating-handbook 103/2. Recheck before final integration.
+- No Pages publication, Vercel deployment, merge, rebase, Supabase setting change, production DB mutation, force update or branch deletion occurred.
