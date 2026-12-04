@@ -109,7 +109,7 @@ Latest direct-source suites on `cs/pseudocode-workshop`: lexer **81/81**, parser
 
 The isolated Paper 2 semantic analyser now recognises that a REPEAT loop executes its body at least once when checking function return completeness. A REPEAT body whose every path returns satisfies the return requirement; a body without a guaranteed return does not. WHILE and FOR are conservatively not treated as guaranteed-return constructs because they may execute zero times. Four regression tests cover unconditional and conditional REPEAT returns, a REPEAT without a return, and a RETURN inside WHILE.
 
-A further metadata-contract audit added SEM014 validation for malformed active Insert registries and signatures, including invalid names, missing fields, unsupported return/parameter types, and empty type unions. Six negative regression tests pass. Guide/core-function conflicts remain diagnosed separately as SEM013.
+A further metadata-contract audit added SEM015 validation for malformed active Insert registries and signatures, including invalid names, missing fields, unsupported return/parameter types, and empty type unions. SEM014 remains reserved for file-identifier and file-lifecycle diagnostics. Six negative regression tests pass. Guide/core-function conflicts remain diagnosed separately as SEM013.
 
 Latest workshop direct-source results: lexer **81/81**, parser **123/123**, semantic analyser **167/167** (**371/371** total, zero failures). Isolated execution from fetched committed source, not CI. These are analyser verification results, not evidence that every chapter note or syllabus objective has been independently content-checked.
 
