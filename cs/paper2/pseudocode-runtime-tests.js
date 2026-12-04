@@ -54,6 +54,22 @@ const randomValue=run("DECLARE Sample : REAL\nSample ← RAND(5)\nOUTPUT Sample"
 assert.equal(randomValue.ok,true,JSON.stringify(randomValue.error));const randomNumber=Number(randomValue.output[0]);assert.ok(Number.isFinite(randomNumber)&&randomNumber>=0&&randomNumber<5);
 const invalidRandom=run("OUTPUT RAND(-1)");
 assert.equal(invalidRandom.ok,false);assert.equal(invalidRandom.error.code,'RUNTIME_FUNCTION_ARGUMENT');
+ok(`OUTPUT LENGTH("Happy Days")
+OUTPUT LENGTH("")
+OUTPUT MID("ABCDEFGH", 2, 3)
+OUTPUT MID("ABCDEFGH", 1, 3)`,['10','0','BCD','ABC']);
+ok("DECLARE Counter : INTEGER\\ncounter ← 5\\nOUTPUT COUNTER",['5']);
+ok(`IF (TRUE AND (NOT FALSE)) OR FALSE THEN
+ OUTPUT "logic"
+ELSE
+ OUTPUT "wrong"
+ENDIF`,['logic']);
+const zeroRandom=run("OUTPUT RAND(0)");
+assert.equal(zeroRandom.ok,true,JSON.stringify(zeroRandom.error));assert.deepEqual(Array.from(zeroRandom.output),['0']);
+const yearZero=run("DECLARE StartDate : DATE\\nINPUT StartDate",['01/01/0000']);
+assert.equal(yearZero.ok,false);assert.equal(yearZero.error.code,'RUNTIME_INPUT_TYPE');
+const eofWrite=runRuntime("OPENFILE \\"Output.txt\\" FOR WRITE\\nOUTPUT EOF(\\"Output.txt\\")");
+assert.equal(eofWrite.ok,false);assert.equal(eofWrite.error.code,'RUNTIME_FILE');
 const wrongFileMode=runRuntime("OPENFILE \"Input.txt\" FOR READ\nWRITEFILE \"Input.txt\", \"no\"",[],{'Input.txt':['line']});
 assert.equal(wrongFileMode.ok,false);assert.equal(wrongFileMode.error.code,'RUNTIME_FILE');
 const unclosedWrite=runRuntime("OPENFILE \"New.txt\" FOR WRITE\nWRITEFILE \"New.txt\", \"saved\"");
