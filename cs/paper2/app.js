@@ -56,7 +56,48 @@ const SECTIONS=[
 'Explain how test and debugging activities expose and help avoid faults.'
 ],tools:['test-data-explorer'],draft:true}
 ];
-const TOOL_NAMES={'flowchart-studio':'Flowchart studio','array-inspector':'Array inspector','bubble-sort-stepper':'Bubble sort stepper'};
+const TOOL_NAMES={'flowchart-studio':'Flowchart studio','array-inspector':'Array inspector','bubble-sort-stepper':'Bubble sort stepper','pseudocode-checker':'Pseudocode syntax checker','test-data-explorer':'Test-data explorer'};
+const REFERENCE=[
+['Declarations','DECLARE Identifier : DataType','Declare a variable before using it. Use INTEGER, REAL, CHAR, STRING, BOOLEAN or DATE as appropriate.'],
+['Assignment','Identifier ← Expression','The arrow assigns the evaluated expression to the variable on the left.'],
+['Input and output','INPUT Identifier · OUTPUT Expression','INPUT obtains a value; OUTPUT displays a value or expression.'],
+['Selection','IF Condition THEN … ELSE … ENDIF','Use selection when the next action depends on a condition. ELSE is optional.'],
+['CASE','CASE OF … OTHERWISE … ENDCASE','Use CASE for a choice between several values or ranges of one expression.'],
+['Count-controlled iteration','FOR Counter ← Start TO End STEP Increment … NEXT Counter','Use FOR when the number of repetitions is known or controlled by a counter.'],
+['Pre-condition iteration','WHILE Condition … ENDWHILE','The condition is checked before each iteration; the body may execute zero times.'],
+['Post-condition iteration','REPEAT … UNTIL Condition','The body executes at least once; the condition is checked at the end.'],
+['Procedure','PROCEDURE Name(Parameters) … ENDPROCEDURE','A procedure performs an action and does not return a value.'],
+['Function','FUNCTION Name(Parameters) RETURNS Type … RETURN Value … ENDFUNCTION','A function returns a value of its declared type.'],
+['Arrays','DECLARE Name : ARRAY[Lower:Upper] OF DataType','An array stores multiple values of one declared element type, accessed by index.'],
+['Records','TYPE RecordName … ENDTYPE','A record groups related fields, which may have different data types.'],
+['Text files','OPENFILE Name FOR READ/WRITE/APPEND · READFILE · WRITEFILE · CLOSEFILE','Use the Cambridge guide and the examination Insert for exact file-operation conventions.']
+];
+const DEFINITIONS=[
+['Abstraction','Removing irrelevant detail while keeping the information needed for a stated purpose.'],
+['Decomposition','Breaking a complex problem into smaller, manageable sub-problems.'],
+['Algorithm','A finite, ordered set of unambiguous steps that solves a problem.'],
+['Input–Process–Output (IPO)','A way to describe the data entering a system, the processing performed and the results produced.'],
+['Identifier','A name used to identify a variable, constant, procedure, function or other program element.'],
+['Array','A data structure containing multiple elements of the same declared type, accessed using an index.'],
+['Record','A data structure that groups related fields, which can have different data types.'],
+['Bubble sort','A sorting algorithm that repeatedly compares adjacent elements and swaps them when they are in the wrong order.'],
+['Linear search','A search that checks elements in sequence until the target is found or the collection ends.'],
+['Stack','An abstract data type that follows last-in, first-out (LIFO) order.'],
+['Queue','An abstract data type that follows first-in, first-out (FIFO) order.'],
+['Linked list','A collection of nodes where each node stores data and a link to the next node.'],
+['Parameter and argument','A parameter is named in a subroutine definition; an argument is the value or variable supplied when the subroutine is called.'],
+['BYVAL','Passes a copy of the argument value to a subroutine parameter.'],
+['BYREF','Passes a reference so changes made through the parameter affect the original variable.'],
+['Structure chart','A diagram showing a program’s modules, their hierarchy and the relationships between them.'],
+['State-transition diagram','A model showing the states of a system and the events that cause transitions between states.'],
+['Normal test data','Valid data that should be accepted by the system.'],
+['Abnormal test data','Invalid data that should be rejected by the system.'],
+['Extreme test data','Valid data at or near the limits of the accepted range.'],
+['Syntax error','A violation of the language’s grammar or writing rules.'],
+['Logic error','A fault where a program runs but produces an incorrect result.'],
+['Run-time error','An error that occurs while a program is executing.'],
+['Regression testing','Testing again after a change to check that existing features still work.']
+];
 const read=()=>get('cs-sec',{}),used=()=>get('cs-sim',{}),statuses=()=>get('cs-lo',{});
 function stateFor(id){const a=statuses()[id]||[];return a;}
 function doneCount(s){return (stateFor(s.id).filter(x=>x==='done').length);}
@@ -81,6 +122,34 @@ function renderSyllabus(){
 function renderPractice(){
  $('p2-practice').innerHTML=SECTIONS.map(s=>'<article class="card"><div class="n">SECTION '+s.n+(s.draft?' · DRAFT':'')+'</div><h3>'+esc(s.title)+'</h3><p>Original exam-style questions with worked guidance and syllabus-linked practice.</p><span class="tag">'+(s.n===9?'15':s.n===10?'31':s.n===11?'26':'31')+' questions in the current draft</span><a class="btn" data-open-section="'+s.id+'" href="'+s.href+'#'+s.anchor+'">Open Section '+s.n+' practice →</a></article>').join('');
 }
+function renderReference(){
+ const q=($('p2-ref-search').value||'').trim().toLowerCase();
+ const rows=REFERENCE.filter(x=>!q||x.join(' ').toLowerCase().includes(q));
+ $('p2-reference-list').innerHTML=rows.map(x=>'<article class="card"><h3>'+esc(x[0])+'</h3><p><code>'+esc(x[1])+'</code></p><p>'+esc(x[2])+'</p></article>').join('')||'<div class="empty">No matching syntax items.</div>';
+}
+function renderDefinitions(){
+ $('p2-definitions').innerHTML=DEFINITIONS.map(x=>'<article class="card"><h3>'+esc(x[0])+'</h3><p>'+esc(x[1])+'</p></article>').join('');
+}
+function renderWorksheets(){
+ $('p2-worksheets').innerHTML=SECTIONS.map(s=>'<article class="card"><div class="n">SECTION '+s.n+'</div><h3>'+esc(s.title)+'</h3><p>'+esc(s.desc)+'</p><span class="tag">'+(s.n===9?'15':s.n===10?'31':s.n===11?'26':'31')+' original questions</span><a class="btn" href="'+s.href+'#'+s.anchor+'">Open practice pack →</a></article>').join('');
+}
+function renderPapers(){
+ const rows=get('cs-papers',[]).filter(x=>x&&typeof x==='object'&&typeof x.paper==='string'&&(String(x.ch||'').startsWith('p2')||/9618/.test(x.paper)));
+ $('p2-paper-list').innerHTML=rows.length?'<div class="panel"><div style="overflow-x:auto"><table><thead><tr><th>Paper</th><th>Session</th><th>Question</th><th>Section</th><th>Marks</th><th>Status</th></tr></thead><tbody>'+rows.slice().reverse().map(x=>'<tr><td>'+esc(x.paper)+'</td><td>'+esc(x.session)+'</td><td>'+esc(x.q||'—')+'</td><td>'+esc(SECTIONS.find(s=>s.id===x.ch)?.title||'General')+'</td><td>'+(x.mo!==''&&x.mt?esc(x.mo)+' / '+esc(x.mt):'—')+'</td><td>'+(x.rev?'Needs revision':'Recorded')+'</td></tr>').join('')+'</tbody></table></div></div>':'<div class="empty">No Paper 2 past-paper attempts logged yet.</div>';
+}
+function renderBookmarks(){
+ const rows=get('cs-bm',[]).filter(x=>x&&typeof x==='object'&&String(x.id||'').startsWith('p2'));
+ $('p2-bookmarks').innerHTML=rows.length?rows.map(x=>{const sec=SECTIONS.find(s=>String(x.id).startsWith(s.id));return '<div class="row panel"><span style="flex:1">'+esc(x.label||'Paper 2 bookmark')+'</span>'+(sec?'<a class="btn g" href="'+sec.href+'">Open</a>':'')+'<button class="btn g" data-remove-p2-bookmark="'+esc(x.id)+'">Remove</button></div>';}).join(''):'<div class="empty">No Paper 2 bookmarks yet. Bookmark a section from its chapter page or dashboard card.</div>';
+}
+function renderAccount(){
+ const A=window.ASPSync,box=$('p2-account-state');if(!box)return;
+ if(!A){box.textContent='Account service is loading. Your progress remains stored locally.';return;}
+ const st=A.state();box.textContent=st.mode==='cloud'?'Cloud sync active for Computer Science · '+(st.pending||0)+' pending changes':st.mode==='syncing'?'Synchronising Computer Science progress…':st.mode==='error'?'Cloud sync needs attention: '+(st.msg||'Local progress remains saved.'):'Progress is saved locally. Sign in through Computer Science account settings to enable cross-device sync.';
+}
+function addBookmark(id,label){
+ const list=get('cs-bm',[]).filter(x=>x&&typeof x==='object');if(list.some(x=>x.id===id))return;
+ list.push({id,label,at:Date.now()});put('cs-bm',list);renderBookmarks();renderCards();
+}
 function renderRevision(){
  const items=[];SECTIONS.forEach(s=>s.outcomes.forEach((o,i)=>{if((stateFor(s.id)[i]||'none')==='revise')items.push('<li><span class="tag">Section '+s.n+'</span> '+esc(o)+' <a href="'+s.href+'">Review notes →</a></li>');}));
  $('p2-revision').innerHTML=items.length?'<ul>'+items.join('')+'</ul>':'<div class="empty">Nothing in your revision queue yet. Mark an outcome “Needs revision” in the syllabus tracker to add it here.</div>';
@@ -90,9 +159,9 @@ function renderProgress(){
  $('p2-progress-stats').innerHTML=[[done+' / '+total,'Learning outcomes completed'],[readN+' / 4','Sections opened'],[toolN+' / 5','Interactive tools used']].map(x=>'<div class="stat"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('');
  $('p2-progress-table').innerHTML='<div style="overflow-x:auto"><table><thead><tr><th>Section</th><th>Objectives</th><th>Read</th><th>Tools available</th><th>Tools used</th></tr></thead><tbody>'+SECTIONS.map(s=>'<tr><td>'+s.n+'. '+esc(s.title)+(s.draft?' · Draft':'')+'</td><td>'+doneCount(s)+' / '+s.outcomes.length+'</td><td>'+(read()[s.id]||[]).length+'</td><td>'+s.tools.length+'</td><td>'+(used()[s.id]||[]).length+'</td></tr>').join('')+'</tbody></table></div>';
 }
-function renderAll(){renderStats();renderCards();renderSyllabus();renderPractice();renderRevision();renderProgress();syncPill();}
+function renderAll(){renderStats();renderCards();renderSyllabus();renderReference();renderDefinitions();renderWorksheets();renderPractice();renderPapers();renderBookmarks();renderRevision();renderProgress();renderAccount();syncPill();}
 function syncPill(){const box=$('p2-sync');if(!box)return;const A=window.ASPSync;if(!A){box.textContent='Local progress is available. Account sync service is loading.';return;}const s=A.state();box.textContent=s.mode==='cloud'?'Account sync active · '+(s.pending||0)+' pending changes':s.mode==='syncing'?'Synchronising your Computer Science progress…':s.mode==='error'?'Cloud sync needs attention · '+(s.msg||'Local progress remains saved'):'Progress saves on this device. Sign in from Account to enable cross-device sync.';}
-function showView(name){const allowed=['home','syllabus','tools','practice','revise','progress','help'];if(!allowed.includes(name))name='home';document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+name));document.querySelectorAll('nav.tabs [data-view]').forEach(a=>a.classList.toggle('on',a.dataset.view===name));history.replaceState(null,'','#'+name);if(name==='syllabus')renderSyllabus();if(name==='progress')renderProgress();window.scrollTo(0,0);}
+function showView(name){const allowed=['home','syllabus','reference','definitions','tools','practice','worksheets','papers','revise','bookmarks','progress','account','help'];if(!allowed.includes(name))name='home';document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+name));document.querySelectorAll('nav.tabs [data-view]').forEach(a=>a.classList.toggle('on',a.dataset.view===name));history.replaceState(null,'','#'+name);if(name==='syllabus')renderSyllabus();if(name==='progress')renderProgress();window.scrollTo(0,0);}
 document.querySelectorAll('[data-view]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();showView(el.dataset.view);}));
 ['p2-cards','p2-practice'].forEach(id=>$(id).addEventListener('click',e=>{const a=e.target.closest('[data-open-section]');if(a){const s=SECTIONS.find(x=>x.id===a.dataset.openSection);if(s)markRead(s.id,'overview');}}));
 
