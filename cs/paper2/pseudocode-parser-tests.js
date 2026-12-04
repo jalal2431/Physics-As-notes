@@ -48,6 +48,12 @@ var PseudocodeParserTests = (function () {
         node.value.value === -3.5;
     });
 
+    test("constant declaration accepts negative INTEGER literal", function () {
+      var node = firstStatement("CONSTANT Offset = -7");
+      return node.type === "ConstantDeclaration" && node.value.literalType === "INTEGER" &&
+        node.value.value === -7 && node.value.raw === "-7";
+    });
+
     test("constant declarations accept STRING BOOLEAN CHAR and DATE literals", function () {
       var ast = parsed("CONSTANT A = \"text\"\nCONSTANT B = TRUE\nCONSTANT C = 'Q'\nCONSTANT D = 04/12/2026");
       return ast.body.length === 4 &&
@@ -270,6 +276,29 @@ var PseudocodeParserTests = (function () {
     test("IF condition may continue after a trailing operator", function () {
       var result = PseudocodeParser.parse("IF IsRegistered = TRUE AND\nYearGroup >= 10 THEN\nOUTPUT 1\nENDIF");
       return result.ast && result.ast.body[0].condition.operator === "AND";
+    });
+
+    test("assignment expression may continue after the assignment operator", function () {
+      var node = firstStatement("DECLARE Total : INTEGER\nTotal ←\n7");
+      return node && node.value.type === "Literal" && node.value.value === 7;
+    });
+
+    test("multiline array bounds parse inside square brackets", function () {
+      var node = firstStatement("DECLARE Grid : ARRAY[\n1:2,\n1:3\n] OF INTEGER");
+      return node && node.dataType.type === "ArrayType" &&
+        node.dataType.dimensions.length === 2;
+    });
+
+    test("multiline procedure parameters parse inside parentheses", function () {
+      var ast = parsed("PROCEDURE Add(\nA : INTEGER,\nB : INTEGER\n)\nOUTPUT A + B\nENDPROCEDURE");
+      return ast && ast.body[0].type === "ProcedureDeclaration" &&
+        ast.body[0].parameters.length === 2;
+    });
+
+    test("multiline built-in function arguments parse inside parentheses", function () {
+      var node = firstStatement("OUTPUT MID(\n\"abcdef\",\n2,\n3\n)");
+      return node && node.values[0].type === "FunctionCall" &&
+        node.values[0].name === "MID" && node.values[0].arguments.length === 3;
     });
 
     test("missing right operand is rejected with source location", function () {
