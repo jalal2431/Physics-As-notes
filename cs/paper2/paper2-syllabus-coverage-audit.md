@@ -190,3 +190,10 @@ A further review moved beyond term presence and checked the correctness of selec
 - A supplementary semantic pass over the 171 parser-valid program blocks produced expected diagnostics for isolated teaching fragments and intentionally incomplete examples. The only function-return completeness diagnostic corresponds to the deliberately incorrect OUTPUT-instead-of-RETURN example in Question 23. No SEM002 type-compatibility or SEM005 array-bound diagnostics appeared. Because many note examples deliberately omit declarations or show one operation at a time, this pass is not a substitute for contextual review of every example.
 
 This review improves the notes but does not close external teacher review, timed learner testing or browser/accessibility validation.
+
+
+## Practice-answer and revision-sheet follow-up — 4 December 2026
+
+A manual pass through the practice-question sets found that three Section 9 pseudocode answers were not fully self-contained: the temperature-counting answer, five-number total answer and flowchart-to-pseudocode answer omitted declarations. These now declare all variables with suitable types. The two numeric-total examples use a REAL accumulator initialised with `0.0`. The updated three programs were parsed and semantically analysed with zero diagnostics.
+
+Section 12's structure-chart selection/parameter notation has also been propagated into the learning objectives, Question 7 answer, quick-revision sheet and syllabus mastery checklist. The HTML page is synchronized with the Markdown source.
