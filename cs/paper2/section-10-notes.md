@@ -54,9 +54,11 @@ For example:
 - Whether a payment has been received is a TRUE/FALSE value, so BOOLEAN is suitable.
 - A date of birth is a calendar date, so DATE is suitable.
 
-## 1.2 The six basic data types
+## 1.2 The six basic scalar data types
 
-The current syllabus names six basic data types: INTEGER, REAL, CHAR, STRING, BOOLEAN and DATE.
+The pseudocode guide identifies six basic scalar data types: INTEGER, REAL, CHAR, STRING, BOOLEAN and DATE.
+
+**Important syllabus wording:** AS syllabus §10.1 also lists ARRAY and FILE in its parenthetical list of pseudocode data types. ARRAY is a structured type rather than a scalar type. For FILE, follow the concrete text-file syntax in the pseudocode guide: a file identifier is a filename string literal or a STRING variable, and the guide does not show a declaration such as DECLARE FileHandle : FILE. This is a terminology difference between the syllabus list and the guide's examples; do not invent a FILE variable declaration unless an examination question explicitly supplies one.
 
 | Pseudocode type | What it stores | Example | Typical use |
 |---|---|---|---|
