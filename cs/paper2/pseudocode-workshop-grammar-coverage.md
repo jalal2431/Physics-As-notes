@@ -248,7 +248,7 @@ The semantic analyser now stores routine parameter alias bindings in the branch-
 
 ## Argument-list and RETURN negative tests — 4 December 2026
 
-Parser suite: **111/111**. Added malformed leading/doubled procedure argument comma, leading function argument comma, and bare RETURN tests. These strengthen PR37 and PR38. Semantic analyser: **120/120**; lexer: **77/77**. The PR01–PR68 matrix remains a backlog.
+Parser suite: **115/115**. Added malformed leading/doubled procedure argument comma, leading function argument comma, and bare RETURN tests. These strengthen PR37 and PR38. Semantic analyser: **120/120**; lexer: **77/77**. The PR01–PR68 matrix remains a backlog.
 
 
 ## Separator, file-target and loop-terminator parser coverage — 4 December 2026
@@ -259,3 +259,8 @@ Parser suite: **111/111**. Added six tests for blank/comment-only lines between 
 ## CASE range semantic tests — 4 December 2026
 
 Semantic suite: **122/122**. Added two SEM008 tests: range endpoints must match the CASE selector type, and lower range values must not exceed upper values. Lexer remains **77/77**; parser remains **111/111**. PR47's static type/order validation is now directly tested; runtime CASE matching remains out of scope.
+
+
+## CASE first-statement wrapping — 4 December 2026
+
+Added four parser regressions and fixed CASE parsing so the first branch/OTHERWISE statement can appear on the following line after the colon, with optional blank/comment-only lines. Current suites: lexer **77/77**, parser **115/115**, semantic analyser **122/122**.
