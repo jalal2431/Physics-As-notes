@@ -14,6 +14,17 @@
 - Save durable checkpoints in GitHub so work can resume after a conversation ends.
 - Keep Paper 1, Paper 2 and the workshop isolated; do not merge, deploy or change production without explicit approval.
 
+## Latest resume checkpoint — 4 December 2026, 400-case verification
+
+- Added SEM39 tests for routine-local CONSTANT visibility in its own routine, isolation from another routine, and global CONSTANT visibility inside a routine. Same-name shadowing/nested-block scope remain unresolved because Cambridge does not specify those policies in the guide.
+- Current named test inventory: lexer 83, parser 128, semantic 189 (**400 total**); all 400 names unique.
+- Successful CI run **47350435770**, tested source commit `2410109edd9115906ed36b0a7e4dfb32abbf4121`: **400/400 passed, zero failures** (83/83 lexer, 128/128 parser, 189/189 semantic).
+- All six implementation/test source blobs are identical between the tested commit and current workshop branch head; later commits changed documentation only.
+- PR01–PR68 appendix remains 68 production rows, 205 references, 163 unique referenced names, zero unmatched.
+- Cambridge source correction: the current syllabus PDF change-history says Version 3 (October 2026), with only a page-43 weblink update; the cover and separate update notice still say Version 2. Record the metadata inconsistency. The 2027–2029 Pseudocode Guide remains Version 1 (September 2024). Paper 2/4 content scope remains unchanged.
+- Latest branch comparisons with main: Paper 1 150/0, Paper 2 689/0, workshop 807/0, AI handbook 103/0 (ahead/behind).
+- PR19 continuation-line tests are implementation robustness, not explicit grammar mandates. Browser/runtime/file-I/O acceptance remains separate. No merge, deploy or production mutation.
+
 ## Latest resume checkpoint — 4 December 2026, 397-case verification
 
 - Latest semantic regression expansion adds SEM33 integer-constant arithmetic in ARRAY bounds.
