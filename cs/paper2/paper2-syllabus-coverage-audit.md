@@ -234,3 +234,15 @@ Latest direct-source regression suites re-run from fetched workshop source: lexe
 A targeted review of the flowchart-to-pseudocode practice answer (Question 14) found that it used `Mark` without declaring it. Added `DECLARE Mark : INTEGER` to the suggested answer and synchronized the HTML. The answer now parses and passes semantic analysis with zero diagnostics.
 
 Rechecked the three complete pseudocode practice answers in Section 9 (Questions 5, 8 and 14): **3/3** parse and pass semantic analysis with zero diagnostics. Section 9's 24 Markdown `text` fences match its 24 HTML PRE blocks in exact order after entity decoding; no duplicate HTML IDs found. This is a focused answer/example check, not a complete semantic validation of every chapter fragment.
+
+
+## Section 11 worked-answer contextual validation — 4 December 2026
+
+A semantic sweep of the 20 text pseudocode blocks in the Section 11 original practice set identified three avoidable context omissions:
+- the two expression-precedence examples assigned to an undeclared Result;
+- the CASE-range answer used Mark without declaring or inputting it;
+- the record-function exercise relied on a BinRecord type and Bins array described in prose but absent from its code answer.
+
+Corrected the first pair into complete assignments with INTEGER Result declarations; added an INTEGER Mark declaration and INPUT to the CASE-range answer; and made the BinRecord definition and 2D Bins declaration explicit, with bounds that include the requested Bins[2,4] call. The deliberately incorrect OUTPUT-instead-of-RETURN function in Question 23 remains intentionally invalid and is used to teach the error.
+
+Re-ran all 20 practice text blocks through the current parser and semantic analyser: **19/20** produced zero diagnostics; the only diagnostic was the expected function-return completeness error in the deliberately incorrect Question 23 example. Section 11 HTML parity: **98/98** Markdown text fences match HTML PRE blocks in exact order after entity decoding; no duplicate HTML IDs found.
