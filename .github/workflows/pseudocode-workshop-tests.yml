@@ -45,6 +45,9 @@ jobs:
           set -euo pipefail
           find cs -type f -name '*.js' -print0 | xargs -0 -n1 node --check
 
+      - name: Run Paper 2 discovery and practice navigation tests
+        run: node cs/navigation-tests.js
+
       - name: Run lexer, parser and semantic regression suites
         shell: bash
         run: |
