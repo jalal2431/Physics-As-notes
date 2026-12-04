@@ -267,3 +267,16 @@ Latest live branch comparisons: Paper 1 148/0, Paper 2 676/0, workshop 779/0, AI
 - Latest branch comparisons with main: Paper 1 **150/0**, Paper 2 **689/0**, workshop **807/0**, AI handbook **103/0** (ahead/behind).
 - No merge, rebase, deletion, force update, deployment, promotion or database mutation.
 
+
+
+### Latest SEM34 and source-parity checkpoint — 4 December 2026
+
+- Added SEM34 compatibility tests for 2D arrays with equal dimension sizes but different lower bounds, and arrays of the same declared record type.
+- Current test inventory: lexer 83, parser 128, semantic 191 (**402 total**); all names unique.
+- Successful CI run **47350799688**, source commit `3d984d110143eaeaffbbf4b780d2303deec6053e`: **402/402 passed, zero failures**.
+- Re-fetched all six lexer/parser/semantic implementation and test files at the tested commit and current workshop branch head; all six blobs match exactly.
+- SEM34 matrix now covers equal-size arrays despite different lower bounds, dimension/size/type mismatch, same/different record types and arrays of same/different record types. Runtime copy semantics remain unimplemented.
+- Cambridge authority note: current 2027–2029 syllabus PDF change-history says Version 3 (October 2026), only a page-43 weblink update; cover and separate update notice still say Version 2. Record metadata inconsistency. Pseudocode Guide remains Version 1 (September 2024).
+- Latest branch comparisons with main: Paper 1 **150/0**, Paper 2 **691/0**, workshop **811/0**, AI handbook **103/0** (ahead/behind).
+- No merge, rebase, branch deletion, force update, deployment, promotion or database write.
+
