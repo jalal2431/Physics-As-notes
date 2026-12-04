@@ -130,11 +130,16 @@ async function fetchAll(){
   return cloud;
 }
 function cleanRowKeep(t,r){const o={};Object.keys(r).forEach(k=>{if(k!=='user_id'&&k!=='updated_at')o[k]=r[k];});return o;}
+function chooseImportRow(k,cloudRow,localRow,dirty,out){
+  if(cloudRow){out.set(k,Object.assign({},cloudRow));delete dirty[k];}
+  else if(localRow){const ts=Date.now();out.set(k,{t:localRow.t,row:localRow.row,ts});dirty[k]={op:'up',ts};}
+  else delete dirty[k];
+}
 async function pull(importMode){
   const cloud=await fetchAll();const local=localRows();const dirty=getDirty();const out=new Map();let kept=0;
   const keys=new Set([...cloud.keys(),...local.keys()]);
   keys.forEach(k=>{const c=cloud.get(k),l=local.get(k),d=dirty[k];
-    if(importMode){if(c)out.set(k,Object.assign({},c));else if(l){out.set(k,{t:l.t,row:l.row,ts:Date.now()});dirty[k]={op:'up',ts:Date.now()};}return;}
+    if(importMode){chooseImportRow(k,c,l,dirty,out);return;}
     if(d){
       if(c&&c.ts>d.ts){out.set(k,c);delete dirty[k];}
       else{kept++;if(d.op==='up'&&l)out.set(k,{t:l.t,row:l.row,ts:d.ts});}
@@ -228,7 +233,7 @@ const ASP=window.ASPSync={
     if(!user)return;requireCloud();for(const t of TABLES){const {error}=await sb.from(TN(t)).delete().eq('user_id',user.id);if(error)throw new Error(friendly(error));}
     suppress=true;clearLocal();suppress=false;ls.set('cs-owner',user.id);snap=new Map();state.lastSaved=Date.now();setState('saved');window.dispatchEvent(new CustomEvent('cs-synced',{detail:{changed:true}}));},
   id:newId,ensureIds,
-  _test:{localRows,getDirty}
+  _test:{localRows,getDirty,chooseImportRow}
 };
 
 /* ---------- status pill ---------- */

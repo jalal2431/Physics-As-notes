@@ -109,3 +109,22 @@ run("startup ID repair ignores malformed paper entries", () => {
   assert.equal(papers[2].id, "sync-test-id");
   assert.equal(papers[3].id, "existing");
 });
+
+run("guest import preserves cloud rows and clears stale local deletions", () => {
+  const x = createSync({});
+  const dirty = {
+    "notes|ir": { op: "del", ts: 200, t: "notes", row: { chapter: "ir" } },
+    "notes|com": { op: "up", ts: 300, t: "notes", row: { chapter: "com", body: "guest copy" } },
+    "notes|hw": { op: "del", ts: 400, t: "notes", row: { chapter: "hw" } }
+  };
+  const out = new Map();
+  const cloud = { t: "notes", row: { chapter: "ir", body: "account copy" }, ts: 100 };
+  x.api._test.chooseImportRow("notes|ir", cloud, null, dirty, out);
+  assert.equal(out.get("notes|ir").row.body, "account copy");
+  assert.equal(dirty["notes|ir"], undefined);
+  x.api._test.chooseImportRow("notes|com", null, { t: "notes", row: { chapter: "com", body: "guest copy" } }, dirty, out);
+  assert.equal(out.get("notes|com").row.body, "guest copy");
+  assert.equal(dirty["notes|com"].op, "up");
+  x.api._test.chooseImportRow("notes|hw", null, null, dirty, out);
+  assert.equal(dirty["notes|hw"], undefined);
+});
