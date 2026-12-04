@@ -105,3 +105,8 @@ DATE and built-in follow-up: SEM32 now explicitly records that the current lexer
 
 
 The current semantic plan contains SEM01–SEM37. All remain planned and unexecuted. The current lexer has two known DATE/FILE limitations: only dd/mm/yyyy literals are recognised, and FILE declaration syntax remains unresolved from the official syllabus/guide wording.
+
+
+## DATE-format coverage
+
+Lexer-level coverage now includes the default `dd/mm/yyyy` and explicitly configured `mm/dd/yyyy`, `dd-mm-yyyy`, `mm-dd-yyyy`, `yyyy-mm-dd` and `yyyy/mm/dd` patterns. The caller must supply the task-stated `dateFormat`; no locale inference is permitted. Calendar validation is tested. Parser/editor propagation of task context remains pending.
