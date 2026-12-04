@@ -221,3 +221,10 @@ The parser suite now passes **118/118**. Lexer remains **77/77** and semantic an
 Added four named lexer regressions: short day/month components do not form a DATE token; a five-digit year does not form a DATE token; apostrophes are ordinary content inside a double-quoted STRING; and a double quote is accepted as the single character inside a CHAR literal. PR10, PR11 and PR13 now have direct source-level lexical evidence. PR16 remains indirect because the digit predicate is a scanner helper exercised by INTEGER/REAL token tests.
 
 Latest direct-source suites: lexer **81/81**, parser **118/118**, semantic analyser **122/122** (**321/321** total; zero failures). The parser and semantic counts are unchanged. Tests were executed from fetched committed source in an isolated JavaScript runtime, not CI.
+
+
+## Consolidated current direct-source status — 4 December 2026 (supersedes earlier totals in this file)
+
+Latest test source inventory: **81 lexer cases + 123 parser cases + 167 semantic-analyser cases = 371 named direct cases**. The latest recorded execution in `pseudocode-paper2-conformance-audit.md` is 81/81, 123/123 and 167/167 respectively. Earlier 321/321 and 317/317 totals in this traceability document are historical and superseded.
+
+The 68-production map remains an evidence/coverage matrix, not a complete conformance certificate. Some productions are explicitly indirect or partial; the test count must not be used as a substitute for row-by-row review. Static semantic analysis does not execute the program. Runtime execution, virtual files, real I/O, file-content persistence, EOF cursor behaviour, worker, debugger and UI remain unimplemented.
