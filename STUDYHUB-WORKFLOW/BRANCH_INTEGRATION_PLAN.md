@@ -461,3 +461,11 @@ These are separate unfinished workstreams and should remain until separately rev
 - Checked 62 local href/src references across those pages; no missing targets and no root-absolute local paths were found.
 - Shared `cs/cs.css` contains responsive breakpoints at 760px, 520px and 420px, focus-visible styling, and a reduced-motion media rule.
 - This is static source acceptance only. It does not replace real desktop/mobile browser rendering, keyboard interaction or screen-reader testing.
+
+## Complete Paper 1 answer-key source review — 4 December 2026
+
+- Reviewed all 98 current MCQ correct-answer selections/explanations and all 68 structured suggested answers across Information Representation, Communication, Hardware and Processor Fundamentals.
+- One worthwhile correction was made: the CSMA/CD structured answer now explicitly includes the jam signal before random back-off.
+- Added regression assertions for Chapter 1 representation conversions and size calculations, plus existing targeted checks for networking, buffer calculations and processor traces.
+- Latest successful CI: workflow `47387287405`, SHA `2396cb40a2d2a6c6ca795f306c9efc50c90538ce`: 414/414 pseudocode; backup 19; chapter storage/redirect 26; sync 12; Paper 1 audit 341.
+- This is a source-level answer-key pass, not an independent examiner sign-off of every MCQ distractor, command-word choice or structured mark allocation. Those are the remaining content-review limits.
