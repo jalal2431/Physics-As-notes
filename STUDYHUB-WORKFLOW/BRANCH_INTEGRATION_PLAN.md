@@ -232,3 +232,14 @@ Latest live branch comparisons: Paper 1 148/0, Paper 2 676/0, workshop 779/0, AI
 - These are source/content/static checks, not browser, screen-reader, end-to-end cloud-sync or fresh runtime acceptance. No merge/deployment/migration/production change.
 - Latest branch comparisons with main: Paper 1 150/0, Paper 2 682/0, workshop 781/0, AI handbook 103/0 (ahead/behind).
 
+
+
+### Successful automated pseudocode regression — 4 December 2026
+
+- Added `.github/workflows/pseudocode-workshop-tests.yml` on `cs/pseudocode-workshop`. It is scoped to that branch, relevant pseudocode JS paths, PRs targeting main, and manual dispatch. Uses `actions/checkout@v7.0.1`, `actions/setup-node@v7.2.0`, Node 20.20.2 and no third-party test framework.
+- First run exposed a faulty test assertion (it inspected the declaration instead of the following assignment) and a runner assumption about the different suite `failed` return shapes. Fixed both; no production lexer/parser/analyser implementation change was needed.
+- Successful run **47348907907**, job `regression`, tested source commit `c25e28c643cd180deab3e892fe9a1694a18ce433`: lexer **83/83**, parser **128/128**, semantic **174/174**; **385/385 passed, zero failures**. Later commits on the workshop branch changed documentation only, so the tested source/test inventory remains current.
+- The 385 pass is direct regression execution, not browser QA, interpreter runtime, virtual/physical file I/O or debugger validation.
+- Latest branch comparisons with main: Paper 1 **150/0**, Paper 2 **684/0**, workshop **788/0**, AI handbook **103/0** (ahead/behind).
+- No merge, rebase, branch deletion, force update, deployment, promotion or database write.
+
