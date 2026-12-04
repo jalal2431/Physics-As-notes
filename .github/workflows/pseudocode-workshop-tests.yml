@@ -1,0 +1,96 @@
+name: Pseudocode workshop regression tests
+
+on:
+  push:
+    branches:
+      - cs/pseudocode-workshop
+    paths:
+      - "cs/paper2/pseudocode-*.js"
+      - "cs/*.js"
+      - "cs/**/*.js"
+      - ".github/workflows/pseudocode-workshop-tests.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "cs/paper2/pseudocode-*.js"
+      - "cs/*.js"
+      - "cs/**/*.js"
+      - ".github/workflows/pseudocode-workshop-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pseudocode-workshop-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version: 20
+
+      - name: Check JavaScript syntax across CS source files
+        shell: bash
+        run: |
+          set -euo pipefail
+          find cs -type f -name '*.js' -print0 | xargs -0 -n1 node --check
+
+      - name: Run lexer, parser and semantic regression suites
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat \
+            cs/paper2/pseudocode-lexer.js \
+            cs/paper2/pseudocode-parser.js \
+            cs/paper2/pseudocode-semantic-analyser.js \
+            cs/paper2/pseudocode-lexer-tests.js \
+            cs/paper2/pseudocode-parser-tests.js \
+            cs/paper2/pseudocode-semantic-tests.js \
+            > /tmp/pseudocode-workshop-tests.js
+
+          cat >> /tmp/pseudocode-workshop-tests.js <<'NODE'
+          const suites = [
+            ["lexer", PseudocodeLexerTests.run()],
+            ["parser", PseudocodeParserTests.run(PseudocodeParser)],
+            ["semantic", PseudocodeSemanticTests.run(PseudocodeParser, PseudocodeSemanticAnalyzer)]
+          ];
+
+          let total = 0;
+          let passed = 0;
+          let failed = 0;
+          for (const [name, result] of suites) {
+            console.log(name + ": " + result.passed + "/" + result.total);
+            total += result.total;
+            passed += result.passed;
+            const failedItems = result.results.filter(item => item.pass === false || item.passed === false);
+            failed += failedItems.length;
+            for (const item of failedItems) {
+              console.error(name + " FAILED: " + item.name + " — " + (item.detail || "no detail"));
+            }
+          }
+          console.log("TOTAL: " + passed + "/" + total + " passed; " + failed + " failed");
+          if (failed > 0) process.exitCode = 1;
+          NODE
+
+          node /tmp/pseudocode-workshop-tests.js
+
+      - name: Run transactional backup restore tests
+        run: node cs/backup-tests.js
+      - name: Run Chapter 1 browser-storage resilience tests
+        run: node cs/chapter-storage-tests.js
+      - name: Run local sync state resilience tests
+        run: node cs/sync-tests.js
+
+
+      - name: Run Paper 1 source inventory and answer-data audit
+        run: node cs/paper1-audit-tests.js
