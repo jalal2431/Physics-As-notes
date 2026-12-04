@@ -540,3 +540,10 @@ Latest direct-source suites: lexer **77/77**, parser **118/118**, semantic analy
 Added four direct lexical tests covering exact DATE component widths (two-digit day/month and four-digit year) and quote characters that are ordinary content in the opposite quote-delimited literal type (apostrophe in STRING, double quote in CHAR). PR10, PR11 and PR13 now have direct lexical evidence. PR16 remains indirect as a helper predicate tested through complete numeric-token cases.
 
 Latest direct-source suites: lexer **81/81**, parser **118/118**, semantic analyser **122/122** (**321/321** total, zero failures). These tests were run in an isolated JavaScript runtime from fetched committed source; no CI result is claimed.
+
+
+## Expression precedence and associativity — 4 December 2026
+
+Five direct AST/negative tests cover: multiplication over addition; left-associative subtraction; NOT over a relational expression; AND over OR; and rejection of unparenthesised chained relational comparisons. These assert the workshop's documented parser convention, not an official Cambridge logical-precedence mandate.
+
+Latest direct-source suites: lexer **81/81**, parser **123/123**, semantic analyser **122/122** (**326/326** total, zero failures). Isolated JavaScript runtime execution from fetched committed source; no CI claim.
