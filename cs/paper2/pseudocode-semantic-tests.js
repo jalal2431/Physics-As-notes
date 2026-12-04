@@ -726,6 +726,26 @@
       return hasCode(analyze(source, options), "SEM013");
     });
 
+    test("REPEAT body with an unconditional RETURN proves function completeness", function () {
+      var source = "FUNCTION GetValue() RETURNS INTEGER\nREPEAT\nRETURN 5\nUNTIL TRUE\nENDFUNCTION";
+      return !hasCode(analyze(source), "SEM012");
+    });
+
+    test("REPEAT body with all IF paths returning proves function completeness", function () {
+      var source = "FUNCTION GetValue(Flag : BOOLEAN) RETURNS INTEGER\nREPEAT\nIF Flag THEN\nRETURN 1\nELSE\nRETURN 2\nENDIF\nUNTIL TRUE\nENDFUNCTION";
+      return !hasCode(analyze(source), "SEM012");
+    });
+
+    test("REPEAT body without a guaranteed RETURN does not prove completeness", function () {
+      var source = "FUNCTION GetValue() RETURNS INTEGER\nREPEAT\nOUTPUT 5\nUNTIL TRUE\nENDFUNCTION";
+      return hasCode(analyze(source), "SEM012");
+    });
+
+    test("WHILE body RETURN does not prove function completeness", function () {
+      var source = "FUNCTION GetValue(Flag : BOOLEAN) RETURNS INTEGER\nWHILE Flag\nRETURN 5\nENDWHILE\nENDFUNCTION";
+      return hasCode(analyze(source), "SEM012");
+    });
+
     return {
       total: results.length,
       passed: results.filter(function (item) { return item.passed; }).length,
