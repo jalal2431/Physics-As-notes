@@ -25,10 +25,10 @@ The 371/371 result is the last recorded direct execution before the 11 new regre
 | SEM05 | INTEGER safe range | Lexer literal range implemented | Runtime arithmetic/input overflow |
 | SEM06 | REAL finite values | Lexer literal validation implemented | Runtime overflow/NaN tests |
 | SEM07 | Whole-array assignment compatibility | Static dimensions/size/element-type check implemented | Unknown runtime bounds and execution |
-| SEM08 | Incompatible whole-array assignment | Static rejection implemented | More edge-case tests |
+| SEM08 | Incompatible whole-array assignment | Negative tests reject size, element-type and record-type mismatches | Runtime assignment semantics and unknown/dynamic bounds |
 | SEM09 | Array slice assignment rejected | Parser grammar rejects slices; named regression `array slice assignment is rejected` exists in parser suite | No additional syntax test currently identified; semantic runtime is not applicable |
 | SEM10 | Array index type, dimension and bounds | Static INTEGER/dimension/constant-bound checks implemented | Dynamic index bounds at runtime |
-| SEM11 | Record field access and assignment | Static record/field/type checks implemented | Additional nested-record cases |
+| SEM11 | Record field access and assignment | Tests cover nested fields, unknown/duplicate fields, arrays of records and compatible/incompatible record assignments | Runtime record/object behaviour and further deeply nested combinations |
 | SEM12 | FOR control/bound/STEP types and inclusive endpoints | Static INTEGER checks; tests cover control variable, start/end bounds and STEP types, plus negative INTEGER STEP acceptance | Inclusive iteration runtime tests |
 | SEM13 | Negative STEP | Static INTEGER check accepts negative values | Runtime loop direction and termination |
 | SEM14 | NEXT identifier consistency | Static warning implemented | UI presentation of warning |
@@ -398,3 +398,8 @@ Latest direct CI run: **402/402 passed** (lexer 83/83, parser 128/128, semantic 
 ## SEM32 DATE-format evidence reconciliation — 4 December 2026
 
 The earlier “more exam-specific format fixtures” note was stale. Existing lexer/parser suites already cover the default dd/mm/yyyy format, task-configurable mm/dd/yyyy and yyyy-mm-dd formats, dotted dates, uppercase format tokens, valid leap years (including century rules), invalid calendar dates, year zero, punctuation boundaries, identifier-prefix rejection and parser option pass-through. Add further formats only when an actual paper/Insert specifies them.
+
+
+## SEM08 / SEM11 existing evidence reconciliation — 4 December 2026
+
+The previous pending notes were stale. Existing semantic tests already reject whole-array assignments with different sizes, element types and record types. Record tests already cover multiple nested field levels, unknown fields, duplicate fields, arrays of records and compatible/incompatible declared record types. Runtime assignment/copy behaviour and untested dynamic-bound combinations remain separate.
