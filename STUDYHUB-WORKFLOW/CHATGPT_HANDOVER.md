@@ -416,3 +416,14 @@
 - Checks READFILE requires READ, WRITEFILE requires WRITE/APPEND, EOF requires READ-open, CLOSEFILE requires open, plus double-open, unclosed-at-exit and filename-variable reassignment while open.
 - Semantic direct suite: **77/77 passed**.
 - File lifecycle inside procedures/functions and real file I/O remain unimplemented. WRITE truncation, APPEND persistence and EOF cursor behaviour are runtime requirements, not verified by static analysis.
+
+
+## Section 12 — Latest semantic filename-alias checkpoint — 4 December 2026
+
+- Resumed from `cs/pseudocode-workshop` and addressed the previously documented filename literal/variable correlation limitation.
+- Static STRING filename values now propagate from literal assignments and STRING-to-STRING assignments. IF/CASE merges preserve the alias only if every path agrees; different branch values are not conflated.
+- BYVAL filename reassignment changes only the callee-local binding. BYREF reassignment writes back to the caller's filename identity, including nested BYREF calls. Reassignment while open remains diagnosed.
+- Added FILECALL21–FILECALL29. Latest direct committed-source suites: lexer **77/77**, parser **81/81**, semantic analyser **106/106** (264/264 total).
+- The direct tests were executed in an isolated JS runtime after fetching committed GitHub source; this is not a GitHub Actions/CI result.
+- Remaining alias limitation: computed/runtime STRING values and path equality without static evidence are unresolved. Runtime file contents, actual file I/O, interpreter, worker, debugger and UI remain unimplemented.
+- Continue PR01–PR68 independent positive/negative parser conformance audit. Keep `cs/pseudocode-workshop` and `cs/paper2-notes` isolated. No production merge/deployment or production branch change.
