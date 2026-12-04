@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - cs/pseudocode-workshop
+      - redesign/cs-subject-experience
     paths:
       - "cs/paper2/pseudocode-*.js"
       - "cs/*.js"
@@ -53,6 +54,9 @@ jobs:
 
       - name: Run browser pseudocode checker integration sample
         run: node cs/paper2/pseudocode-checker-tests.js
+
+      - name: Run pseudocode interpreter execution tests
+        run: node cs/paper2/pseudocode-runtime-tests.js
 
       - name: Run lexer, parser and semantic regression suites
         shell: bash
