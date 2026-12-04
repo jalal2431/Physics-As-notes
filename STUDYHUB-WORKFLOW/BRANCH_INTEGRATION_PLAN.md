@@ -18,9 +18,9 @@
 
 | Branch | Comparison with main | Contents / current assessment | Integration decision |
 |---|---:|---|---|
-| `cs/notes-quality-upgrade` | 121 ahead / 0 behind | Latest Paper 1 Chapters 1–4 pages, JavaScript, dashboard and styling (12 changed paths). | Preserve as the Paper 1 source branch. All 11 changed file blobs have now been checked against `cs/paper2-notes`; they match exactly. |
-| `cs/paper2-notes` | 601 ahead / 0 behind | Paper 2 Sections 9–12 notes, HTML, research and current handover; also carries the Paper 1 source files. | Best current integration base for the CS notes. It has been brought into exact content parity with all 12 Paper 1 source files from `cs/notes-quality-upgrade`. |
-| `cs/pseudocode-workshop` | 712 ahead / 0 behind | Lexer, parser, static semantic analyser, direct test suites, grammar/specification, conformance and traceability documents. | Preserve the workshop-specific implementation and research. Do not merge its older Section 9–12 notes over the newer `cs/paper2-notes` versions. |
+| `cs/notes-quality-upgrade` | 145 ahead / 0 behind | Latest Paper 1 Chapters 1–4 pages, JavaScript, dashboard and styling (14 changed paths). | Preserve as the Paper 1 source branch. All 12 shared Paper 1 source-file blobs have now been checked against `cs/paper2-notes`; they match exactly. |
+| `cs/paper2-notes` | 658 ahead / 0 behind | Paper 2 Sections 9–12 notes, HTML, research and current handover; also carries the Paper 1 source files. | Best current integration base for the CS notes. It has been brought into exact content parity with all 12 Paper 1 source files from `cs/notes-quality-upgrade`. |
+| `cs/pseudocode-workshop` | 763 ahead / 0 behind | Lexer, parser, static semantic analyser, direct test suites, grammar/specification, conformance and traceability documents. | Preserve the workshop-specific implementation and research. Do not merge its older Section 9–12 notes over the newer `cs/paper2-notes` versions. |
 | `ai-team/operating-handbook` | 103 ahead / 0 behind | 13 documentation files: archived AI-team records plus the current ChatGPT/Claude workflow, guides and handover. | Preserve and integrate the 12 non-conflicting documents. Its `STUDYHUB-WORKFLOW/CHATGPT_HANDOVER.md` conflicts with the newer Paper 2 handover at the same path and must be reconciled, not blindly overwritten. |
 | `chapter-6-wip` | 1 ahead / 500 behind | Only adds `CH6_PROGRESS.md`, a two-line status note; no application implementation. | Preserve the branch for now; do not merge as application work. |
 
@@ -69,8 +69,8 @@ The current `main/resources.html` is larger and contains the later resource-libr
 ### 1. Finish source/content audits
 
 - Complete the Paper 1 Chapters 1–4 syllabus, examiner-style worked-example and question-answer review.
-- Complete the Paper 2 Sections 9–12 content and mark-point audit, keeping Markdown/HTML parity.
-- Finish the pseudocode workshop conformance review. The latest direct-source suites were rerun on 4 December 2026: lexer 81/81, parser 123/123 and semantic analyser 167/167 (371/371 total); these are not GitHub Actions/CI results. The 68-production matrix and SEM01–SEM53 matrix still contain partial/indirect/pending items. Runtime, virtual files, actual I/O, debugger and UI remain unimplemented.
+- Complete the Paper 2 Sections 9–12 content and mark-point audit, keeping Markdown/HTML parity. The current four chapters contain 103 original practice questions; 2023–2025 Paper 22 examiner-report findings have been cross-checked and integrated. A source-level check now confirms 222/222 text code blocks match the HTML PRE blocks in order, with zero duplicate IDs or broken local anchors. This is static verification, not browser QA.
+- Finish the pseudocode workshop conformance review. The last recorded direct-source execution was lexer 81/81, parser 123/123 and semantic analyser 167/167 (371/371 total); these are not GitHub Actions/CI results. Subsequent test-file edits only clarified duplicate labels; test bodies and counts did not change, and no CI run was returned for those commits. The PR01–PR68 traceability appendix now maps all 68 productions to 195 exact test-name references, with zero unmatched references and unique names. Remaining gaps include a dedicated negative INTEGER constant test for PR04, standalone digit-helper evidence for PR16, partial line-wrapping combinations, and pending SEM/runtime cases. Runtime, virtual files, actual I/O, debugger and UI remain unimplemented.
 - Keep static source checks distinct from the later browser acceptance pass.
 
 ### 2. Build one integration branch
@@ -149,13 +149,23 @@ All configured syllabus section IDs and objective-to-section mappings resolve to
 
 | Branch | Ahead of main | Behind main | Scope |
 |---|---:|---:|---|
-| cs/notes-quality-upgrade | 140 | 0 | Paper 1 CS chapters, dashboard and shared sync fixes |
-| cs/paper2-notes | 642 | 0 | Canonical Paper 2 notes/research plus shared CS integration |
-| cs/pseudocode-workshop | 749 | 0 | Workshop lexer/parser/semantic analyser/tests plus Paper 2 content now synchronized |
+| cs/notes-quality-upgrade | 145 | 0 | Paper 1 CS chapters, dashboard and shared sync fixes |
+| cs/paper2-notes | 658 | 0 | Canonical Paper 2 notes/research plus shared CS integration |
+| cs/pseudocode-workshop | 763 | 0 | Workshop lexer/parser/semantic analyser/tests plus Paper 2 content now synchronized |
 | ai-team/operating-handbook | 103 | 0 | Workflow documentation and archived prior AI-team plan; no product code |
 
-**Verified convergence:** app.js, sync.js, chapter.js, communication.js, hardware.js and processor-fundamentals.js have identical blobs across the three product branches. All five CS pages pin Supabase JS 2.120.0 with config → SDK → sync script order. Sections 9–12 HTML and Markdown notes are identical across the Paper 2 notes and workshop branches. The migration, config.js and source README are identical across the product branches.
+**Verified convergence:** app.js, sync.js, chapter.js, communication.js, hardware.js and processor-fundamentals.js have identical blobs across the three product branches. All five CS pages pin Supabase JS 2.120.0 with config → SDK → sync script order. Sections 9–12 HTML and Markdown notes are identical across the Paper 2 notes and workshop branches, including the latest Section 11 examiner-report additions. The 2023–2025 examiner-report trend audit is also synced to both branches. The migration, config.js and source README are identical across the product branches.
 
 **Documentation conflict resolution proposal (not executed):** take the current 4 December CHATGPT_HANDOVER.md and branch integration plan from cs/paper2-notes as the active checkpoint. Bring in STUDYHUB-WORKFLOW/README.md and CLAUDE_GUIDE.md from ai-team/operating-handbook as current independent-assistant instructions. The AI branch's 3 December CHATGPT_HANDOVER.md contains stale product status and must not replace the newer handover. STUDYHUB-AI/ is explicitly marked archived; preserve it as historical reference if desired, but never treat its old Cursor/AlphaCode orchestration as active instructions. No merge or file deletion is authorized by this plan.
 
 **Remaining gates:** finish source/content audits and review partial PR/SEM coverage rows; prepare explicit merge order and conflict list; owner approves merge; then merge product branches and current workflow docs with history preserved; only after merge run side-by-side browser QA. No deployment or database migration is part of this sequence without separate approval.
+
+
+### Latest audit continuation — 4 December 2026
+
+- Paper 2 Sections 9–12: 103 original practice-question headings (15/31/26/31); 222/222 Markdown text fences match the corresponding HTML PRE blocks after entity decoding; all four HTML pages have zero duplicate IDs and broken local anchors.
+- The 2023, 2024 and 2025 May/June Paper 22 examiner reports were rechecked against the notes. Section 11 received explicit examples for Boolean operand errors, EOF loop bounds, LENGTH on arrays, 2D indexing, OUTPUT separators, multiplication notation and Insert-specific function substitutions. Markdown and HTML were updated together.
+- The latest Section 11 Markdown/HTML and the examiner-report trend audit were synchronized from `cs/paper2-notes` to `cs/pseudocode-workshop`. The eight Section 9–12 Markdown/HTML files and the trend audit now have matching blobs across those two branches. The workshop branch retains its own parser/lexer/semantic source and tests.
+- PR01–PR68 exact named-test traceability was added on the workshop branch. All 68 production rows have 195 exact references; a source check found zero unmatched references and zero duplicate test names. Duplicate test labels were renamed without changing test bodies or counts. The existing 371/371 execution record predates those label-only edits; no CI run was returned for them.
+- Current comparison against main: `cs/notes-quality-upgrade` 145 ahead / 0 behind; `cs/paper2-notes` 658 ahead / 0 behind; `cs/pseudocode-workshop` 763 ahead / 0 behind; `ai-team/operating-handbook` 103 ahead / 0 behind. The production baseline remains `8c084c09bd8a2d575c805c0f8bfde58489512356`.
+- No merge, rebase, deletion, force update, deployment or database mutation was performed.
