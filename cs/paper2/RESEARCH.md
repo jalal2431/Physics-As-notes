@@ -176,3 +176,8 @@ Implemented `pseudocode-parser.js` with complete-program parsing, standalone exp
 ## 55. Parser block-boundary hardening and current tests — 4 December 2026
 
 Fixed a parser permissiveness issue: block terminators (ENDIF, ENDCASE, NEXT, UNTIL, ENDWHILE, ENDPROCEDURE, ENDFUNCTION) and CASE branch boundaries must be on a new line after the preceding statement. Added parser regressions for IF and CASE. Parser suite: 48/48 passed. Lexer suite: 69/69 passed, including continuation after operators, commas and selected continuation keywords.
+
+
+## 56. AS array dimensionality enforcement — 4 December 2026
+
+The parser was tightened to match the syllabus's 1D/2D array scope. It accepts one- and two-dimensional declarations/subscripts and rejects 3D declarations or three-index accesses. Added parser regression tests. Current direct suites: lexer 69/69, parser 50/50. Chapter integration remains 167 program blocks, 13 expression blocks, 3 expression-list blocks; 27 incomplete/non-source examples excluded.
