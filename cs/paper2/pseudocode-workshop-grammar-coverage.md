@@ -102,3 +102,6 @@ The parser conformance plan now defines SEM01–SEM35 for guide-derived semantic
 
 
 DATE and built-in follow-up: SEM32 now explicitly records that the current lexer only supports default dd/mm/yyyy literals, while the guide allows the task to state a date format. SEM36 covers the documented string built-in examples/behaviour; SEM37 tracks negative INT semantics as an open convention because the guide's example is positive only. These remain planned, not executed.
+
+
+The current semantic plan contains SEM01–SEM37. All remain planned and unexecuted. The current lexer has two known DATE/FILE limitations: only dd/mm/yyyy literals are recognised, and FILE declaration syntax remains unresolved from the official syllabus/guide wording.
