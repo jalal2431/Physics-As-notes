@@ -206,3 +206,10 @@ This matrix is still a backlog and evidence map, not an exhaustive conformance c
 
 
 Return-flow regression update: semantic analyser **97/97** passing, including FILECALL19–FILECALL20 for unreachable file operations after all-path IF/CASE returns. This improves static file-flow accuracy but does not add runtime execution coverage.
+
+
+## Filename-alias analysis update — 4 December 2026
+
+The semantic file-state pass now resolves statically known STRING filename aliases established by literal assignment or STRING-to-STRING assignment. It preserves an alias across branch merges only when all paths agree, and drops it when paths disagree. BYVAL updates remain local to the callee; BYREF updates propagate to the caller, including nested BYREF calls. FILECALL21–FILECALL29 cover these regressions.
+
+Current direct suites: lexer 77/77, parser 81/81, semantic analyser 106/106. This improves static file-identity tracking; it does not model arbitrary runtime string values or file contents.
