@@ -1,5 +1,11 @@
 # Computer Science Paper 2 — Research and scope baseline
 
+## Current hosting and release boundary — 4 December 2026
+
+The canonical site is now GitHub Pages at https://jalal2431.github.io/StudyHub/, from the public `jalal2431/StudyHub` repository's `main` branch. The owner confirms that this URL has been added to Supabase Auth Redirect URLs and the previous Vercel redirect was retained. The Supabase Site URL was not independently verified. Vercel is the retired host: all older references below to Vercel previews, preview builds or Vercel production are historical records, not current tasks. Do not create Vercel deployments.
+
+GitHub Pages publishes from `main`. Keep all current work isolated; do not merge, push to `main`, or trigger Pages publication without explicit owner approval. The Paper 2 workshop is not merged into the live site. Paper 1 remains under active review: the four current chapter banks cover syllabus sections 1–4 only, and sections 5–8 remain outstanding.
+
 **Qualification:** Cambridge International AS & A Level Computer Science 9618  
 **Exam target:** May/June 2027, Administrative Zone 4  
 **Syllabus authority:** 2027–2029 syllabus, latest update version 2 (December 2025; rechecked 4 December 2026)  
@@ -8,7 +14,7 @@
 
 ## 1. Project boundary and phases
 
-This is a separate Paper 2 workstream. The existing Paper 1 work is frozen at the final CS release-readiness checkpoint in handover Section 52. It is not deployed or production-released. The remaining Paper 1 tasks are Vercel preview/build availability and external browser/accessibility/cloud-sync acceptance; do not merge or promote without explicit owner approval.
+This is a separate Paper 2 workstream. Paper 1 remains active in parallel: the current four chapter banks are undergoing examiner-style content review, and syllabus sections 5–8 are not yet developed. Browser/accessibility/cloud-sync acceptance also remains outstanding. Older Vercel preview/build notes in this research log are historical; the current host is GitHub Pages from `main`. Do not merge or promote any isolated branch without explicit owner approval.
 
 ### Phase 1 — research and complete chapter notes
 1. Verify the complete Paper 2 scope against the latest 2027–2029 syllabus and official pseudocode guide.
