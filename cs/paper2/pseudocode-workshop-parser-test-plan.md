@@ -526,3 +526,10 @@ Added six parser regressions for comment/blank separators around IF/CASE/loop cl
 ## 26. CASE body first-statement line wrapping — 4 December 2026
 
 Added four tests for CASE and OTHERWISE bodies whose first statement appears after a line break, including intervening blank and comment-only lines. Parser suite: **115/115**; lexer: **77/77**; semantic analyser: **122/122**.
+
+
+## Direct production-dispatch regression — 4 December 2026
+
+Three parser tests now directly exercise production-level dispatch and type-declaration edges: mixed top-level declarations/routines/statements (PR21), named record type references in procedure parameters and function return types (PR24), and multiple independently typed fields in a record declaration (PR30). These assertions inspect AST node kinds, declared type names and field ordering rather than merely checking that parsing succeeds.
+
+Latest direct-source suites: lexer **77/77**, parser **118/118**, semantic analyser **122/122**. The PR01–PR68 map still has four helper-level lexical rows (PR10, PR11, PR13, PR16) classified as indirect for a documented reason; the remaining matrix must continue to distinguish direct, indirect and partial evidence.
