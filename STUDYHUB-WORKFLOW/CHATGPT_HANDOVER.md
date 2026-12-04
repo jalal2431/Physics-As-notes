@@ -318,3 +318,10 @@
 - Updated Section 9 with the design-stage meaning of stepwise refinement; Section 10 with early-exit bubble sort, paired-array swapping and original Question 31; Section 11 with Insert-driven functions (including LEFT), RAND/INT signatures, LENGTH type limits, OUTPUT separators, block terminators and parameter interfaces; Section 12 with test-data, stub, state-transition, life-cycle and maintenance clarifications.
 - Four chapter notes now contain **103 original exam-style practice questions**. Section 10 has 31 questions.
 - Re-ran syntax integration after note changes: 212 text fences = 169 complete programs, 13 expressions, 3 expression lists and 27 intentionally schematic/incomplete/non-source blocks. The new paired-data bubble-sort sample parses successfully.
+
+
+## June 2023–2024 examiner-report refinements — 4 December 2026
+- Added `cs/paper2/paper2-examiner-report-trends-2023-2025.md` comparing recurring Paper 22 observations from 2023, 2024 and 2025.
+- Section 11 now highlights Insert-supplied DATE functions, exact signatures, no CALL before functions, no function headers in calls, use of & for concatenation, Boolean comparisons, and no string-as-array indexing.
+- Section 12 now reinforces selection notation in structure charts, initial state-transition arrows, transition labels and stubs producing known/expected results.
+- Section 10 reinforces literal filename quoting, variable file identifiers, EOF arguments and closing every opened file. Section 9 requires scenario-specific decomposition justification.
