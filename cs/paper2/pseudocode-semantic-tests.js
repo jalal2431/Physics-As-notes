@@ -539,6 +539,16 @@
       return hasCode(analyze(source), "SEM014");
     });
 
+    test("BYREF filename changes on one IF branch do not leak into the other branch", function () {
+      var source = "PROCEDURE MaybeChange(BYREF F : STRING, BYVAL Flag : BOOLEAN)\nIF Flag THEN\nF ← \"b.txt\"\nELSE\nOUTPUT \"unchanged\"\nENDIF\nENDPROCEDURE\nDECLARE F : STRING\nDECLARE Flag : BOOLEAN\nDECLARE Line : STRING\nF ← \"a.txt\"\nCALL MaybeChange(F, Flag)\nOPENFILE \"a.txt\" FOR READ\nREADFILE F, Line\nCLOSEFILE \"a.txt\"";
+      return hasCode(analyze(source), "SEM014");
+    });
+
+    test("BYREF filename changes to the same literal on every IF branch remain definite", function () {
+      var source = "PROCEDURE Change(BYREF F : STRING, BYVAL Flag : BOOLEAN)\nIF Flag THEN\nF ← \"b.txt\"\nELSE\nF ← \"b.txt\"\nENDIF\nENDPROCEDURE\nDECLARE F : STRING\nDECLARE Flag : BOOLEAN\nDECLARE Line : STRING\nF ← \"a.txt\"\nCALL Change(F, Flag)\nOPENFILE \"b.txt\" FOR READ\nREADFILE F, Line\nCLOSEFILE F";
+      return noErrors(analyze(source));
+    });
+
     return {
       total: results.length,
       passed: results.filter(function (item) { return item.passed; }).length,
