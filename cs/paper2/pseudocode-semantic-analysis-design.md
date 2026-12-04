@@ -245,3 +245,12 @@ Top-level program flow now tracks filename literals and STRING variable identifi
 ### File-identifier correlation limitation
 
 Static file-state keys distinguish a filename literal from a STRING variable name. Reusing the same identifier form is tracked. If a variable and a literal happen to contain the same path, or two variables contain the same path, the current analyser does not perform string-value alias analysis and cannot prove they refer to the same file. This limitation must be surfaced rather than silently assuming equivalence.
+
+
+## Surplus argument validation
+
+When a known function or procedure is called with more arguments than its signature declares, the analyser reports the arity mismatch and must still inspect every surplus expression. Otherwise an undeclared identifier or invalid nested function call inside an extra argument can be hidden by the arity error. The implementation now runs expression inference over surplus arguments after validating all argument/parameter pairs. Regressions cover both function and procedure calls and require both the arity and undeclared-identifier diagnostics.
+
+## Active Insert source boundary
+
+The core function registry is grounded in the Cambridge 2027–2029 pseudocode guide: RIGHT, LENGTH, MID, LCASE, UCASE, INT, RAND and EOF. The syllabus says functions not in the guide are provided in the examination Insert, and string manipulation functions are always provided. Do not promote historical examples (for example LEFT or MONTH) to global built-ins. Additional signatures are loaded only from explicit active-Insert metadata. No authenticated current Insert source is checked into the repository, so automatic extraction remains outstanding.

@@ -434,3 +434,38 @@ Added four focused semantic regressions:
 The first CI attempt exposed a malformed FOR fixture (`<-` instead of the Cambridge assignment arrow); the fixture was corrected to `←` and rerun. This was a test-fixture correction, not an analyser-code change.
 
 Latest successful CI run: **409/409 passed** (lexer 83/83, parser 128/128, semantic 198/198), workflow run `47355445294`, tested commit `5709a07eb2a14e25d5e3c85a204751941359b634`. All 409 test names are unique, and all six lexer/parser/semantic implementation and test blobs match the tested commit and current workshop branch head.
+
+
+## Official guide and active Insert boundary — 4 December 2026
+
+The core function registry in `pseudocode-semantic-analyser.js` matches the 2027–2029 Cambridge pseudocode guide:
+
+| Function | Signature | Source |
+|---|---|---|
+| `RIGHT` | `RIGHT(STRING, INTEGER) RETURNS STRING` | Guide §5.5 |
+| `LENGTH` | `LENGTH(STRING) RETURNS INTEGER` | Guide §5.5 |
+| `MID` | `MID(STRING, INTEGER, INTEGER) RETURNS STRING` | Guide §5.5 |
+| `LCASE`, `UCASE` | `(CHAR) RETURNS CHAR` | Guide §5.5 |
+| `INT` | `INT(REAL) RETURNS INTEGER` | Guide §5.6 |
+| `RAND` | `RAND(INTEGER) RETURNS REAL` | Guide §5.6 |
+| `EOF` | `EOF(fileIdentifier) RETURNS BOOLEAN` | Guide §9.1 |
+
+The guide states that string manipulation functions are provided in examinations and lists the signatures above (guide PDF pp. 16–17); `EOF` is used in the file-handling section (p. 25). The 2027–2029 syllabus §11.1 says built-in functions and library routines are used, functions not in the pseudocode guide are provided, and string manipulation functions are always given (syllabus PDF p. 29).
+
+Therefore:
+- These guide signatures are always installed as core signatures.
+- Additional functions are accepted only through the active examination's `insertFunctions` metadata.
+- Historical or illustrative names such as `LEFT`, `MONTH`, `IS_NUM` and `MAKE_LABEL` are not global built-ins. Tests register them explicitly to verify metadata handling; they do not claim that those signatures appear in a current Insert.
+- No authenticated active-examination Insert file is checked into this repository. Automatic extraction/loading of a current Insert catalogue remains outstanding; do not invent signatures to fill that gap.
+
+Official references:
+- [Cambridge 9618 pseudocode guide 2027–2029](https://www.cambridgeinternational.org/Images/721401-2027-2029-pseudocode-guide.pdf)
+- [Cambridge 9618 syllabus 2027–2029](https://www.cambridgeinternational.org/Images/721397-2027-2029-syllabus.pdf)
+
+## Surplus-argument semantic traversal — 4 December 2026
+
+A source-level audit found that `checkArguments` reported an arity mismatch but only inferred the arguments that had matching parameter positions. Extra arguments could therefore contain an undeclared identifier or invalid nested call without receiving its own semantic diagnostic.
+
+The analyser now reports the arity mismatch and still calls `inferExpression` for each surplus argument. Added function-call and procedure-call regressions require both the arity diagnostic and the undeclared-identifier diagnostic. The semantic suite is now **200/200**; latest CI run `47375550879` passed the complete 411-test lexer/parser/semantic suite and the other configured regression steps.
+
+This improves static checking of malformed calls. It does not replace the outstanding active-Insert catalogue integration or runtime evaluation.
