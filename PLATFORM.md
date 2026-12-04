@@ -11,4 +11,4 @@
 All pages use the same Supabase project and session. Progress goes to separate tables (`maths_*`; Physics tables unchanged), each protected by row level security so a user sees only their own rows.
 
 ## Deploying
-Hosted on Vercel at https://studyhub001.vercel.app (private GitHub repo `jalal2431/StudyHub`, deployed from `main`; the site is plain static files, no build step). Supabase Auth, Redirect URLs must include `https://studyhub001.vercel.app/**` (done by the owner).
+Hosted on GitHub Pages at https://jalal2431.github.io/StudyHub/ (public GitHub repo `jalal2431/StudyHub`, deployed from `main`; plain static files, no build step; the old Vercel host https://studyhub001.vercel.app hit a deployment limit). Supabase Auth, Redirect URLs must include `https://jalal2431.github.io/StudyHub/**` (the owner must add this in Supabase; not changed from here). Never commit secrets: the repo is public.
