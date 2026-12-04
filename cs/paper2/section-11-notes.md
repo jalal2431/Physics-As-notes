@@ -543,7 +543,9 @@ The official guide includes examples such as:
 
 The examination Insert is authoritative. It may provide additional functions or a different signature for a question.
 
-**Important:** the Insert may include functions that are not listed in the pseudocode guide, such as LEFT in a particular examination. Do not assume that a function has the same signature as a similarly named function in another language. Read the supplied name, parameter types, parameter order and return type before using it.
+**Important:** the Insert may include functions that are not listed in the pseudocode guide, such as LEFT or date-manipulation functions in a particular examination. Do not assume that a function has the same signature as a similarly named function in another language. Read the supplied name, parameter types, parameter order and return type before using it.
+
+A June 2023 examiner report specifically noted that candidates found the date-function section of the Insert less familiar than string functions. When the question provides a DATE value, use the supplied date function and its exact signature rather than trying to extract date parts with string functions. Do not memorise historical function names as guaranteed 2027 functions; the current question's Insert is authoritative.
 
 The guide's LENGTH function accepts a STRING and returns an INTEGER. It is not a general array-length function. For an ARRAY, use the declared or question-provided lower and upper bounds. Similarly, EOF returns BOOLEAN, so it must not be used as an INTEGER FOR-loop bound; use a condition-controlled file-reading loop instead.
 
@@ -1551,6 +1553,12 @@ The function returns the result; the main program decides what to do with it.
 | Omitting ENDIF, ENDWHILE, ENDFUNCTION or ENDPROCEDURE | The block is incomplete | Check every opening construct has its matching terminator |
 | Swapping a sort key but not its associated identifier | The data relationship is corrupted | Swap all associated values at the same index together |
 | Replacing required parameters with prompts inside a subroutine | The interface no longer matches the design | Pass arguments through the declared parameters |
+| Using CALL before a function name | CALL is for procedures; a function returns a value | Use the function directly in an expression or assignment |
+| Adding RETURNS and parameter types to a function call | The header defines the function interface; the call supplies arguments only | Write Result ← FunctionName(Argument1, Argument2) |
+| Using a language-specific method not shown in the Insert | It may not be valid Cambridge pseudocode | Use only guide functions or functions/operators supplied in the Insert |
+| Using + to concatenate strings | + is arithmetic addition | Use & for string concatenation |
+| Using a comma instead of AND in a Boolean condition | Commas separate OUTPUT items, not Boolean tests | Write each comparison explicitly and join with AND |
+| Treating a STRING as an ARRAY | String positions are accessed with string functions | Use MID/LEFT/RIGHT as specified by the guide or Insert |
 | Using REPEAT when the body must not execute at all | REPEAT always executes at least once | Use WHILE if zero executions are possible |
 | Using WHILE when an action must happen at least once | WHILE may execute zero times | Use REPEAT |
 | Incorrect FOR bounds | The loop may skip or repeat too many times | Remember start and end are inclusive |
