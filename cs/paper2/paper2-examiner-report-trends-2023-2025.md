@@ -96,3 +96,14 @@ The notes explicitly distinguish EOF's BOOLEAN result and LENGTH's STRING parame
 - This is static source/content verification. It does not replace browser, responsive, keyboard, or accessibility acceptance testing.
 
 **Sources checked:** Cambridge 9618 syllabus 2027–2029, Version 2 update (December 2025); Cambridge 2027–2029 Pseudocode Guide for Teachers; Cambridge Principal Examiner Report for Teachers, May/June 2025, Paper 9618/22. The syllabus confirms Paper 2 assesses Sections 9–12 and requires pseudocode; Paper 4 assesses Sections 19–20 and requires program code.
+
+
+## May/June 2023–2024 pseudocode error cross-check — 4 December 2026
+
+Rechecked the Paper 22 sections of the 2023 and 2024 Principal Examiner Reports against the notes, rather than relying only on the earlier trend summary.
+
+- **2023:** date functions should be taken from the Insert; do not replace them with string manipulation. Function calls use the returned value directly, without `CALL`, `RESULT`, or a copied module header. Parameters should be passed through the interface rather than replaced by prompts/INPUT statements. Literal filenames require quotation marks. Stub answers should identify a dummy module that returns a known/expected result.
+- **2024:** avoid programming-language substitutions such as `X` for multiplication; use `*`. Group arithmetic expressions correctly, for example `(Num1 + Num2 + Num3) / 3`. Use BOOLEAN comparisons before AND, use OUTPUT separators correctly, include required declarations and block terminators, distinguish 1D/2D array declarations, and use the correct procedure/function header and BYREF notation.
+- **Notes integration:** Section 11 now explicitly warns against `X` as multiplication, replacing `MID` with `LEFT` when the Insert specifies `MID`, and missing parentheses in averages. Its targeted 2025 examples also reinforce Boolean operands, EOF loop conditions, array bounds, 2D indexing and OUTPUT separators. Sections 9–12 already cover the remaining cross-year items listed above.
+
+The report sample is used to identify recurring answer-quality risks, not to predict future questions. The current examination Insert and the 2027–2029 Cambridge guide remain the authorities for syntax and function signatures.
