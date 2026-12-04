@@ -74,3 +74,25 @@
 
 
 **Paper 2 linked-list boundary:** the AS implementation uses arrays and integer indexes/references such as Start and Next. Do not import the A Level POINTER data type or pointer declarations into Paper 2 answers.
+
+
+## 2025 Paper 22 source recheck and targeted notes integration — 4 December 2026
+
+Rechecked the May/June 2025 Paper 22 Principal Examiner Report against the Section 11 notes. The report highlights several precise pseudocode errors: non-BOOLEAN operands in logical conditions, using EOF as a FOR-loop limit, applying LENGTH to an ARRAY, incorrect 2D-array indexing, using AND in OUTPUT, omitting required block terminators, incorrect Insert function signatures, and missing filenames/modes in file operations.
+
+Section 11 now has a dedicated worked-example subsection for four of these traps:
+- compare numeric values explicitly before joining conditions with AND;
+- use WHILE NOT EOF(...) for sequential text-file reading, not EOF as an INTEGER loop bound;
+- use declared/question-provided ARRAY bounds rather than LENGTH(array);
+- use one square-bracket pair for 2D indices, comma-separated OUTPUT items, and & only for STRING concatenation.
+
+The notes explicitly distinguish EOF's BOOLEAN result and LENGTH's STRING parameter type. The Insert remains authoritative for additional function names and signatures. This update is based on the report's general comments and does not treat a single examination series as a prediction.
+
+### Source-level delivery verification after the update
+
+- Original exam-style practice-question headings remain **103 total** across Sections 9–12 (15 + 31 + 26 + 31).
+- Markdown/HTML text-code parity was checked using both backtick and tilde text fences, in exact order after HTML entity decoding: Section 9 **24/24**, Section 10 **75/75**, Section 11 **104/104**, Section 12 **19/19** (**222/222** total).
+- All four chapter HTML files have zero duplicate IDs and zero broken local anchors.
+- This is static source/content verification. It does not replace browser, responsive, keyboard, or accessibility acceptance testing.
+
+**Sources checked:** Cambridge 9618 syllabus 2027–2029, Version 2 update (December 2025); Cambridge 2027–2029 Pseudocode Guide for Teachers; Cambridge Principal Examiner Report for Teachers, May/June 2025, Paper 9618/22. The syllabus confirms Paper 2 assesses Sections 9–12 and requires pseudocode; Paper 4 assesses Sections 19–20 and requires program code.
