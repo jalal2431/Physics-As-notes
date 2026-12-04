@@ -2000,3 +2000,13 @@ Official sources: 2027–2029 syllabus PDF (change-history page 48); 2027–2029
 - Current named test inventory: lexer **83**, parser **128**, semantic analyser **191** (**402 total**); all 402 names are unique.
 - Successful CI run **47350799688**, tested source commit `3d984d110143eaeaffbbf4b780d2303deec6053e`: lexer 83/83, parser 128/128, semantic 191/191; **402/402 passed, zero failures**.
 - Runtime copying of arrays/records remains unimplemented. The test suite validates static compatibility only.
+
+
+## 2026-12-04 — Insert-supplied DATE signature coverage and 405-case pass
+
+- Added three SEM50 tests around registered `MONTH(DATE) RETURNS INTEGER`: wrong argument type, wrong argument count and return-type assignment checking.
+- Current test inventory: lexer **83**, parser **128**, semantic analyser **194** (**405 total**); all 405 names are unique.
+- Successful CI run **47351363821**, tested source commit `611fe6c0f1b1a0c4273a64257b8cb5c29ea3342b`: lexer 83/83, parser 128/128, semantic 194/194; **405/405 passed, zero failures**.
+- All six implementation/test blobs match between the tested commit and current workshop branch head; subsequent changes are documentation-only.
+- The dynamic Insert function registry still receives metadata through analyser options; loading metadata from the active exam Insert and runtime date-function evaluation remain separate work.
+- PR01–PR68 appendix remains 68 rows, 205 exact references, 163 unique referenced names, zero unmatched.
