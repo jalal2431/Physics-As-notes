@@ -457,3 +457,11 @@ Latest direct-source suites: lexer **81/81**, parser **118/118**, semantic analy
 Added five AST/negative parser regressions for multiplication over addition, left-associative subtraction, NOT over relational comparisons, AND over OR, and rejection of unparenthesised chained relational comparisons. This verifies the workshop's explicitly documented precedence convention, not a claim that Cambridge mandates a full logical precedence table. Grammar, grammar-coverage and parser-test-plan documents were updated.
 
 Latest direct-source suites: lexer **81/81**, parser **123/123**, semantic analyser **122/122** (**326/326** total, zero failures). Isolated JavaScript runtime execution; not CI. No production merge or deployment.
+
+
+## Semantic expression/type regression checkpoint — 4 December 2026
+
+- Added seven semantic tests covering BOOLEAN requirements for IF/WHILE/UNTIL, mixed INTEGER/REAL relational comparisons, function return-type matching, function argument-type matching, and BYREF assignability.
+- The tests passed against the existing analyser; no implementation defect was found, so no semantic analyser code change was made.
+- Latest direct-source suites: lexer **81/81**, parser **123/123**, semantic analyser **129/129** (**333/333** total, zero failures). Executed in an isolated JavaScript runtime from fetched committed source; not CI.
+- Updated semantic coverage and Paper 2 conformance audit. Runtime/interpreter/file I/O remain outside current implementation.
