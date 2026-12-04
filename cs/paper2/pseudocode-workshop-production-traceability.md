@@ -8,8 +8,8 @@
 - Grammar: 68 named productions.
 - Lexer suite: 77/77 passing.
 - Parser suite: 81/81 passing.
-- Static semantic suite: 95/95 passing (tracked separately from grammar production coverage).
-- Four-chapter syntax integration: 210 text fences = 167 complete programs, 13 standalone expressions, 3 expression lists, and 27 deliberately schematic/incomplete/non-source teaching blocks.
+- Static semantic suite: 110/110 passing (tracked separately from grammar production coverage).
+- Four-chapter syntax integration: 212 text fences = 169 complete programs, 13 standalone expressions, 3 expression lists, and 27 deliberately schematic/incomplete/non-source teaching blocks.
 - The parser is syntax-only. This matrix does not prove type correctness, runtime behaviour, algorithm correctness or full Paper 2 syllabus coverage.
 - “Direct” means a named test specifically exercises the production or its central construct. “Indirect” means the production is exercised through a containing production. “Partial” means at least one important positive/negative path remains to be added.
 
@@ -35,17 +35,17 @@
 | PR16 | `digit` | ASCII numeric predicate | INTEGER/REAL scanning and malformed numeric literals | Indirect lexical tests |
 | PR17 | `comment` | Lexer // comment handling | comments ignored; CR-only comment termination | Direct lexical tests |
 | PR18 | `newline` | Lexer newline normalisation | LF/CRLF/CR and source-position tests | Direct lexical tests |
-| PR19 | `lineSeparators` | Parser newline-aware statement sequences | block terminator and ENDCASE line-boundary tests | Partial parser coverage |
-| PR20 | `program` | Parser parseProgram | empty program and chapter integration | Direct parser/integration tests |
+| PR19 | `lineSeparators` | Parser newline-aware statement sequences | block terminator and ENDCASE line-boundary tests; blank/comment-only separator test | Partial parser coverage; wrapped-clause cases remain open |
+| PR20 | `program` | Parser parseProgram | empty program; unexpected top-level token rejected; chapter integration | Direct parser/integration tests |
 | PR21 | `topLevelItem` | Parser parseTopLevelItem | declarations, routines and executable statements | Indirect parser tests |
 | PR22 | `constantDeclaration` | Parser parseConstantDeclaration | literal constants accepted; expression constants rejected | Direct parser tests |
 | PR23 | `variableDeclaration` | Parser parseVariableDeclaration | all six scalar types parse | Direct parser tests |
 | PR24 | `typeReference` | Parser parseTypeReference | scalar, array and declared-record types | Indirect parser tests |
 | PR25 | `scalarType` | Parser scalar type branch | all six scalar types parse | Direct parser tests |
-| PR26 | `arrayType` | Parser parseArrayType | 1D/2D arrays; nested and 3D arrays rejected | Direct parser tests |
+| PR26 | `arrayType` | Parser parseArrayType | 1D/2D arrays; missing OF, nested and 3D arrays rejected | Direct parser tests; reversed bounds are a separate semantic check |
 | PR27 | `arrayElementType` | Parser parseArrayElementType | scalar/record element forms; nested ARRAY rejected | Direct/indirect parser tests |
 | PR28 | `bound` | Parser expression parsing for bounds | expression and identifier bounds parse; integer-only constraint is semantic | Direct syntax test; semantic pending |
-| PR29 | `recordTypeDeclaration` | Parser parseRecordTypeDeclaration | record type and fields parse | Direct parser test |
+| PR29 | `recordTypeDeclaration` | Parser parseRecordTypeDeclaration | record type and fields parse; empty record rejected | Direct parser tests |
 | PR30 | `recordFieldDeclaration` | Record field declaration loop | record field declarations parse | Indirect parser test |
 | PR31 | `procedureDefinition` | Parser parseProcedureDefinition | non-empty procedure; empty body rejected; parameter modes | Direct parser tests |
 | PR32 | `functionDefinition` | Parser parseFunctionDefinition | function return type and RETURN; empty body rejected | Direct parser tests |
@@ -60,14 +60,14 @@
 | PR41 | `assignmentStatement` | Parser parseAssignmentStatement | target/expression assignment; array slice rejected | Direct parser tests |
 | PR42 | `inputStatement` | Parser parseInputStatement | INPUT accepts record field target | Direct parser test |
 | PR43 | `outputStatement` | Parser parseOutputStatement | comma-separated values; trailing comma rejected | Direct parser tests |
-| PR44 | `ifStatement` | Parser parseIfStatement | nested IF/ELSE; missing ENDIF rejected | Direct parser tests |
+| PR44 | `ifStatement` | Parser parseIfStatement | nested IF/ELSE; missing THEN/ENDIF and duplicate ELSE rejected | Direct parser tests |
 | PR45 | `caseStatement` | Parser parseCaseStatement | same-line statements, ranges, OTHERWISE, guide CASE example | Direct parser tests |
 | PR46 | `caseBranch` | CASE branch loop | same-line statement and empty branch rejection | Direct parser tests |
 | PR47 | `caseValue` | Parser parseCaseValue | single labels and inclusive ranges | Direct parser test; range typing semantic pending |
 | PR48 | `otherwiseBranch` | OTHERWISE body handling | OTHERWISE must be final; non-final branch rejected | Direct parser test |
 | PR49 | `forStatement` | Parser parseForStatement | STEP, bare NEXT, NEXT identifier, missing NEXT | Direct parser tests; loop execution semantics pending |
-| PR50 | `repeatStatement` | Parser parseRepeatStatement | REPEAT/UNTIL syntax | Direct parser test; at-least-once runtime behaviour pending |
-| PR51 | `whileStatement` | Parser parseWhileStatement | WHILE/ENDWHILE syntax | Direct parser test; pre-condition execution pending |
+| PR50 | `repeatStatement` | Parser parseRepeatStatement | REPEAT/UNTIL syntax; missing UNTIL rejected | Direct parser tests; at-least-once runtime behaviour pending |
+| PR51 | `whileStatement` | Parser parseWhileStatement | WHILE/ENDWHILE syntax; missing ENDWHILE rejected | Direct parser tests; pre-condition execution pending |
 | PR52 | `fileStatement` | Parser file-statement dispatch | text-file operations; invalid OPENFILE mode | Direct/indirect parser tests |
 | PR53 | `openFileStatement` | Parser parseOpenFileStatement | string literal and variable file identifiers; mode validation | Direct parser tests |
 | PR54 | `readFileStatement` | Parser parseReadFileStatement | full guide file example; non-assignable destination rejected | Direct parser tests |
@@ -88,9 +88,9 @@
 
 ## Separate semantic/runtime gate
 
-The PR matrix is syntax-oriented. SEM01–SEM48 remain separate acceptance requirements for type checking, compatible assignment and array/record shape; numeric semantics; loop execution; CASE matching; routine resolution/arity/parameter modes/return paths; built-in signatures; typed INPUT; text-file lifecycle; DATE propagation; and the unresolved FILE declaration wording.
+The PR matrix is syntax-oriented. SEM01–SEM53 remain separate acceptance requirements for type checking, compatible assignment and array/record shape; numeric semantics; loop execution; CASE matching; routine resolution/arity/parameter modes/return paths; built-in signatures; typed INPUT; text-file lifecycle; DATE propagation; and the unresolved FILE declaration wording.
 
-No SEM case is claimed as passing runtime behaviour because no semantic analyser or interpreter exists.
+The semantic analyser is a static checker, not an interpreter. No runtime behaviour is claimed as passing.
 
 ## Next audit priorities
 
@@ -132,3 +132,12 @@ Top-level file lifecycle static analysis is now included in pseudocode-semantic-
 
 
 Return-flow regression update: the semantic suite now has **97/97** passing cases, including FILECALL19–FILECALL20 for stopping file-state analysis after guaranteed IF/CASE/RETURN paths. Parser/lexer counts remain 81/77.
+
+
+## Latest conformance audit — 4 December 2026
+
+The exact parser regression suite now has **88/88** passing tests after adding named negative cases for unexpected top-level tokens, missing ARRAY OF, empty record declarations, missing IF THEN, duplicate ELSE, missing REPEAT UNTIL, and missing WHILE ENDWHILE. These directly improve evidence for PR19, PR20, PR26, PR29, PR44, PR50 and PR51.
+
+The semantic suite now has **110/110** passing tests. Additional checks reject reversed constant array bounds, wrong procedure/function arity, and filename identity assumptions for computed STRING expressions. Lexer remains **77/77**. Total direct suite: **275/275**.
+
+Chapter integration currently stands at 212 text fences: 169 complete programs, 13 standalone expressions, 3 expression lists and 27 excluded non-source/incomplete blocks. The PR01–PR68 table remains an evidence map, not an exhaustive certification; helper productions and some positive/negative combinations still need explicit coverage.
