@@ -572,3 +572,10 @@ This strengthens PR37/PR38 negative evidence but does not complete PR01–PR68. 
 - 17 whole-program parse non-passes were all intentional non-program content: five expression-only blocks (all five passed the expression/expression-list parser), six diagrams, five schematic syntax templates, and one deliberately incomplete IF illustration.
 - No malformed complete program example was identified in this scan. This is a syntax check only, not a semantic proof or external approval.
 - Updated `paper2-syllabus-coverage-audit.md` with method and classification. Preserve the earlier documented 183 complete program/expression fence baseline; this scan is a fresh classification check rather than a replacement count.
+
+
+## Record and Insert-signature semantic verification — 4 December 2026
+
+The isolated pseudocode workshop now has direct semantic regression coverage for nested record fields, array elements containing records, incompatible record assignments, and active examination Insert function metadata. The test set also verifies the eight guide-listed callable functions and their parameter/return contracts, confirms LEFT is only accepted when supplied by the active Insert, checks Insert parameter type unions and return types, and rejects Insert definitions that conflict with guide core functions.
+
+Latest direct-source suites on `cs/pseudocode-workshop`: lexer **81/81**, parser **123/123**, semantic analyser **157/157** (**361/361** total, zero failures). This was isolated direct-source execution, not CI. The Section 11 notes already explain that the current examination Insert is authoritative, that LEFT/date functions may be Insert-supplied, and that historical signatures are not guaranteed in a future paper; no chapter rewrite was necessary for this finding.
