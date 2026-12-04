@@ -9,10 +9,10 @@
 |---|---:|---:|---:|
 | Lexer | 83 | 83/83 passed | 0 |
 | Parser | 128 | 128/128 passed | 0 |
-| Semantic analyser | 194 | 194/194 passed | 0 |
-| **Total** | **405** | **405/405 passed** | **0** |
+| Semantic analyser | 198 | 198/198 passed | 0 |
+| **Total** | **409** | **409/409 passed** | **0** |
 
-The 371/371 result is the last recorded direct execution before the 11 new regression cases were added (and before the later test-label-only cleanup). It is historical evidence, not a pass result for the current 382-case source inventory. The current 11 added cases have not yet been executed. No GitHub Actions run was returned for the latest commits. The Vercel status check on the latest documentation commit reported a build-rate-limit/upgrade failure; it is not a test result.
+The current inventory is verified against the latest successful GitHub Actions run 47355445294 at source commit 5709a07eb2a14e25d5e3c85a204751941359b634: lexer 83/83, parser 128/128, semantic 198/198. All 409 named test definitions executed successfully; no unexecuted cases remain in these suites.
 
 ## 2. SEM01–SEM53 status
 
@@ -41,7 +41,7 @@ The 371/371 result is the last recorded direct execution before the 11 new regre
 | SEM21 | BYREF marker continues across following parameters | Parser AST and semantic tests cover BYREF continuation and BYVAL/BYREF mode switching | Additional unusual parameter-mode combinations |
 | SEM22 | BYREF prohibited in functions | Static rejection implemented | None for static rule |
 | SEM23 | RETURN exits immediately | Function context/type checks implemented | Runtime control flow |
-| SEM24 | Function return type and all-path return | Nested IF/CASE, missing OTHERWISE, fall-through, REPEAT and WHILE return-path cases tested | Additional complex mixed-control-flow cases |
+| SEM24 | Function return type and all-path return | Nested IF/CASE, missing OTHERWISE, fall-through, REPEAT, WHILE and FOR return-path cases tested | Additional complex mixed-control-flow cases |
 | SEM25 | WRITE mode truncates | Top-level and routine/interprocedural static analysis require WRITE mode for WRITEFILE | Runtime truncation semantics and virtual file-system tests |
 | SEM26 | APPEND preserves existing lines | Top-level and routine/interprocedural static analysis accept APPEND mode for WRITEFILE | Runtime persistence/append semantics and virtual file-system tests |
 | SEM27 | READFILE destination is STRING | Static STRING target and top-level plus routine/interprocedural READ-mode checks implemented | Runtime line reading and cursor behaviour |
@@ -65,7 +65,7 @@ The 371/371 result is the last recorded direct execution before the 11 new regre
 | SEM45 | CASE selector/label compatibility | Static scalar and label checks implemented | Duplicate/overlap semantics and runtime |
 | SEM46 | Arithmetic operator types | Static type inference implemented | Runtime numeric limits and division by zero |
 | SEM47 | String concatenation | Static STRING-only & check implemented | Runtime concatenation behaviour |
-| SEM48 | Function return completeness | Static IF/CASE path analysis implemented | More complex control-flow analysis |
+| SEM48 | Function return completeness | Static path analysis covers nested IF/CASE, exhaustive OTHERWISE, REPEAT (executes at least once), and correctly does not treat WHILE/FOR as guaranteed to execute; four dedicated edge tests added | More complex mixed-control-flow combinations; loops are not generalised into full control-flow analysis |
 | SEM49 | Active Insert function registry | Tests cover valid registration, malformed containers/names/required fields, unsupported or empty parameter unions, invalid return types and protection against replacing core functions | Load metadata automatically from the active exam Insert |
 | SEM50 | Historical DATE function signatures | Registered MONTH tests cover valid DATE input, wrong argument type/arity rejection and INTEGER return-type assignment checking | Fixtures for any additional actual paper/Insert signatures |
 | SEM51 | Union parameter types | Positive/negative tests cover CHAR/STRING unions and rejection outside the accepted set | Additional union combinations only if a real Insert requires them |
@@ -421,3 +421,16 @@ Latest direct CI run: **405/405 passed** (lexer 83/83, parser 128/128, semantic 
 ## SEM49 / SEM51 / SEM52 Insert-registry evidence reconciliation — 4 December 2026
 
 The prior matrix understated existing tests. The suite already covers valid Insert function registration, malformed registry containers and names, missing required fields, invalid return types, unsupported/empty parameter type unions, core-function replacement protection, custom LEFT registration, accepted/rejected union arguments and active Insert return-type checking. The remaining gap is integration: loading the real active paper's Insert metadata automatically and validating the full signature catalogue for each paper.
+
+
+## SEM48 return-path edge verification — 4 December 2026
+
+Added four focused semantic regressions:
+- An unconditional RETURN inside REPEAT satisfies function return completeness because REPEAT executes its body at least once.
+- A REPEAT whose conditional branch can fall through does not satisfy completeness.
+- RETURN inside WHILE does not satisfy completeness because the loop may execute zero times.
+- RETURN inside FOR does not satisfy completeness because the loop may execute zero times.
+
+The first CI attempt exposed a malformed FOR fixture (`<-` instead of the Cambridge assignment arrow); the fixture was corrected to `←` and rerun. This was a test-fixture correction, not an analyser-code change.
+
+Latest successful CI run: **409/409 passed** (lexer 83/83, parser 128/128, semantic 198/198), workflow run `47355445294`, tested commit `5709a07eb2a14e25d5e3c85a204751941359b634`. All 409 test names are unique, and all six lexer/parser/semantic implementation and test blobs match the tested commit and current workshop branch head.
