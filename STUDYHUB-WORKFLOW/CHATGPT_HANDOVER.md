@@ -108,3 +108,11 @@
 - Found and documented a real DATE conformance gap: guide §2.2 permits a task-stated format, but current lexer only recognises dd/mm/yyyy. A configurable date-format option is required; tracked in grammar/spec and SEM32.
 - Added SEM36 for documented string built-in examples and LCASE/UCASE unchanged-character behaviour; SEM37 tracks negative INT behaviour as an explicit convention question.
 - Parser/runtime tests remain planned only; no parser or interpreter has been implemented.
+
+
+## Latest verified checkpoint — 4 December 2026
+- Workshop branch head at this checkpoint: c669d49196560f324b70b575ef3226c6aa4bd355.
+- Notes branch head at this checkpoint: cdb1c971878682d5e869b096e134b5c3927dfe6c.
+- Lexer: 50/50 direct tests passed. EBNF: 68 productions, zero unresolved references. Chapter lexer check: 200/210 candidate blocks accepted; ten non-pseudocode data/diagram blocks excluded after manual review. Markdown/HTML code-block counts match 224/224.
+- Parser/semantic plan: SEM01–SEM37, all planned only and not executed.
+- Known blockers: FILE type declaration syntax unresolved between syllabus and guide; configurable task-specific DATE format not implemented (lexer currently dd/mm/yyyy only). Parser, AST, semantic analyser and interpreter remain unimplemented.
