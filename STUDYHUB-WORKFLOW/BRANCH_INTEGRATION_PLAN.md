@@ -254,3 +254,16 @@ Latest live branch comparisons: Paper 1 148/0, Paper 2 676/0, workshop 779/0, AI
 - Latest branch comparisons with main: Paper 1 **150/0**, Paper 2 **686/0**, workshop **802/0**, AI handbook **103/0** (ahead/behind).
 - This does not implement runtime interpreter, real file I/O, debugger, UI, or browser acceptance. No merge, deployment, promotion or database write.
 
+
+
+### Latest SEM39 and Cambridge authority refresh — 4 December 2026
+
+- Added SEM39 coverage for routine-local constants (visible in their own routine and isolated from another routine) and global constants (visible in routines). Same-name shadowing and nested-block scope remain unresolved because the guide does not define those policies.
+- Latest regression inventory: lexer 83, parser 128, semantic 189 (**400 total**); all 400 names unique.
+- Successful CI run **47350435770**, tested source commit `2410109edd9115906ed36b0a7e4dfb32abbf4121`: **400/400 passed, zero failures**. All six implementation/test blobs match between tested commit and current workshop branch head; subsequent changes were documentation-only.
+- PR01–PR68 appendix remains 68 production rows, 205 exact references, 163 unique referenced names, zero unmatched references.
+- Official Cambridge source refresh: current 2027–2029 syllabus PDF change-history page says Version 3 (October 2026), with only a page-43 weblink update. Its cover and separate update notice still display Version 2; record this metadata inconsistency. The 2027–2029 Pseudocode Guide remains Version 1 (September 2024). The syllabus's Paper 2/4 scope is unchanged.
+- PR19 line-wrap positions are implementation robustness tests, not explicit Cambridge grammar requirements; the guide only says continuation lines align and are unnumbered.
+- Latest branch comparisons with main: Paper 1 **150/0**, Paper 2 **689/0**, workshop **807/0**, AI handbook **103/0** (ahead/behind).
+- No merge, rebase, deletion, force update, deployment, promotion or database mutation.
+
