@@ -14,6 +14,16 @@
 - Save durable checkpoints in GitHub so work can resume after a conversation ends.
 - Keep Paper 1, Paper 2 and the workshop isolated; do not merge, deploy or change production without explicit approval.
 
+## Latest resume checkpoint — 4 December 2026, research-log preservation
+
+The two Paper 2 research logs were compared and found to be materially different:
+- Canonical `cs/paper2-notes:cs/paper2/RESEARCH.md`: 120,148 characters, blob `d7846744af976135120b92737757ac4484ad06c8`, begins at Section 40 and contains the later Paper 2 / Paper 1 audit continuation.
+- Workshop branch `cs/pseudocode-workshop:cs/paper2/RESEARCH.md`: 195,932 characters, blob `894e6ce09c8fda63c93a1f99054a777e28f031e0`, preserves the earlier cumulative research history.
+- Preserved the workshop source verbatim as `cs/paper2/RESEARCH_WORKSHOP_SNAPSHOT_2026-12-04.md` on `cs/paper2-notes`. The archive body was re-fetched and verified byte-for-byte against the source. The canonical `RESEARCH.md` was not overwritten.
+- Keep both histories distinct; no blind concatenation or replacement. If synthesis is useful later, create a separate index referencing both.
+
+Latest branch comparisons with main: Paper 1 148/0, Paper 2 676/0, workshop 779/0, AI handbook 103/0 (ahead/behind). No merge or deployment.
+ 
 ## Latest resume checkpoint — 4 December 2026, traceability refresh
 
 - PR01–PR68 appendix: **68/68 rows**, **205 exact test-name references**, **163 unique referenced names**, zero unmatched references. Repeated references are intentional. The appendix is a production-evidence map, not a full list of every test; 222 of the 385 named tests are not separately listed.
