@@ -613,6 +613,44 @@
       return !hasCode(analyze(source), "SEM012");
     });
 
+    test("nested record fields resolve through multiple levels", function () {
+      var source = "TYPE Address\nDECLARE Street : STRING\nENDTYPE\nTYPE Person\nDECLARE Home : Address\nDECLARE Age : INTEGER\nENDTYPE\nDECLARE P : Person\nP.Home.Street ← \"Main Road\"\nP.Age ← 17";
+      return noErrors(analyze(source));
+    });
+
+    test("array elements can be records with assignable fields", function () {
+      var source = "TYPE Student\nDECLARE Age : INTEGER\nENDTYPE\nDECLARE Class : ARRAY[1:3] OF Student\nClass[1].Age ← 17";
+      return noErrors(analyze(source));
+    });
+
+    test("arrays of different record types are incompatible", function () {
+      var source = "TYPE Student\nDECLARE Age : INTEGER\nENDTYPE\nTYPE Teacher\nDECLARE Age : INTEGER\nENDTYPE\nDECLARE Students : ARRAY[1:3] OF Student\nDECLARE Teachers : ARRAY[1:3] OF Teacher\nStudents ← Teachers";
+      return hasCode(analyze(source), "SEM004");
+    });
+
+    test("records with different declared types are incompatible", function () {
+      var source = "TYPE Student\nDECLARE Age : INTEGER\nENDTYPE\nTYPE Teacher\nDECLARE Age : INTEGER\nENDTYPE\nDECLARE S : Student\nDECLARE T : Teacher\nS ← T";
+      return hasCode(analyze(source), "SEM004");
+    });
+
+    test("active Insert function accepts its declared parameter types", function () {
+      var source = "OUTPUT MAKE_LABEL(\"Room\", 12)";
+      var options = { insertFunctions: [{ name: "MAKE_LABEL", parameters: [{ type: "STRING" }, { type: "INTEGER" }], returnType: "STRING" }] };
+      return noErrors(analyze(source, options));
+    });
+
+    test("active Insert function rejects an argument of the wrong type", function () {
+      var source = "OUTPUT MAKE_LABEL(12, \"Room\")";
+      var options = { insertFunctions: [{ name: "MAKE_LABEL", parameters: [{ type: "STRING" }, { type: "INTEGER" }], returnType: "STRING" }] };
+      return hasCode(analyze(source, options), "SEM010");
+    });
+
+    test("active Insert function enforces its declared argument count", function () {
+      var source = "OUTPUT MAKE_LABEL(\"Room\")";
+      var options = { insertFunctions: [{ name: "MAKE_LABEL", parameters: [{ type: "STRING" }, { type: "INTEGER" }], returnType: "STRING" }] };
+      return hasCode(analyze(source, options), "SEM010");
+    });
+
     return {
       total: results.length,
       passed: results.filter(function (item) { return item.passed; }).length,
