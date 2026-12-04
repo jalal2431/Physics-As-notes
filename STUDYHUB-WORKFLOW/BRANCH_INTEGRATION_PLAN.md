@@ -172,3 +172,31 @@ All configured syllabus section IDs and objective-to-section mappings resolve to
 
 
 **Comparison timing note:** these counts were captured on 4 December 2026 after the latest audit commits. Counts are snapshots, not invariant branch metadata.
+
+
+### Latest continuation checkpoint — 4 December 2026, after pseudocode/semantic source audit
+
+Current live comparisons with `main`:
+- `cs/notes-quality-upgrade`: **148 ahead / 0 behind**
+- `cs/paper2-notes`: **671 ahead / 0 behind**
+- `cs/pseudocode-workshop`: **777 ahead / 0 behind**
+- `ai-team/operating-handbook`: **103 ahead / 0 behind**
+
+Pseudocode workshop source changes on `cs/pseudocode-workshop`:
+- Added 7 parser/lexer regression definitions: negative INTEGER constant, ASCII digit boundary acceptance, non-ASCII numeral rejection, assignment continuation after arrow, multiline ARRAY bounds, multiline procedure parameters, multiline built-in function arguments.
+- Added 7 semantic regression definitions: FOR control-variable/start/end/STEP type and negative STEP acceptance (4); division INTEGER/INTEGER REAL result, DIV/MOD INTEGER result, MOD rejects REAL operand (3).
+- No production lexer/parser/analyser implementation was changed.
+- Current test definitions: lexer **83**, parser **128**, semantic **174** (**385 total**). Last recorded executed baseline remains 81/81, 123/123 and 167/167 (**371 total**). Fourteen new tests are not yet executed. Do not claim a fresh 385/385 pass.
+- Static source checks confirm unique test names in all three files and balanced delimiters. These checks do not replace JavaScript execution.
+- The latest queried GitHub Actions workflow-run list was empty for the new commits. A Vercel status check on an earlier documentation commit returned a build-rate-limit/upgrade failure; that is not a test result. Latest combined status query returned no statuses.
+- PR04 and PR16 coverage notes were updated. PR16 tests exercise the public tokenizer's ASCII digit boundaries without exporting its private helper. PR19 gained four parser-level multiline cases; broader wrapping coverage remains partial.
+- Semantic coverage matrix corrected SEM09's stale parser-test TODO; added SEM12 tests; strengthened SEM01/SEM03 evidence; clarified SEM25/SEM26/SEM28 routine/interprocedural static file-flow status. Runtime behaviour remains unimplemented.
+- PR01–PR68 traceability remains 68 productions / 195 exact named references. The exact-name reference audit should be rerun after any future test renames or additions; the current new tests are not yet added to all relevant appendix references.
+- No merge, rebase, branch deletion, force update, deployment, production promotion or database write was performed.
+
+Next work:
+1. Add the seven new PR/PR19 test names to the exact named-test traceability appendix, then rerun the reference/uniqueness audit.
+2. Continue SEM01–SEM53 row-by-row evidence review, especially any static claims without positive/negative named cases; keep runtime-pending rows explicitly separate.
+3. Obtain a genuine execution path for the expanded suites before calling them passed. Do not treat a Vercel build-rate-limit failure as evidence about test correctness.
+4. Reconcile the workshop and Paper 2 research logs without overwriting either history; continue Paper 1 Chapters 1–4 content/source audit.
+5. Only prepare merge order/conflict resolution; do not merge or deploy without owner approval. Browser acceptance remains deferred until an approved integration branch and fresh preview exist.
