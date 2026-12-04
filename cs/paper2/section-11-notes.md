@@ -1958,8 +1958,11 @@ CALL DisplayName("Amina")
 <details>
 <summary>Suggested answer and marking guidance</summary>
 
-- Parameter: Name.
-- Argument: "Amina".
+- Parameter: `Name` — the identifier declared in the procedure header.
+- Argument: `"Amina"` — the value supplied in the procedure call.
+- The argument is passed to the parameter when the procedure is called.
+
+**Marking guidance:** identify the parameter, identify the argument, and distinguish their roles (formal parameter versus supplied value).
 
 </details>
 
