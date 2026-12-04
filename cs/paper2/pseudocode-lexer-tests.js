@@ -473,6 +473,17 @@ var PseudocodeLexerTests = (function () {
       ]);
     });
 
+    test("ASCII digit boundary characters zero and nine are INTEGER tokens", function () {
+      return tokens("0 9", [
+        "INTEGER_LITERAL:0", "INTEGER_LITERAL:9", "EOF:null"
+      ]);
+    });
+
+    test("non-ASCII numeral characters are rejected as numeric starts", function () {
+      return throws("٣", "Unexpected character", 1, 1) &&
+        throws("３", "Unexpected character", 1, 1);
+    });
+
     test("INTEGER literal beyond safe range is rejected", function () {
       return throws("9007199254740992", "safe integer range", 1, 1);
     });
