@@ -532,8 +532,8 @@ var PseudocodeParserTests = (function () {
 
     test("whole array and record variables parse as assignment targets", function () {
       var ast = parsed("TYPE R\nDECLARE X : INTEGER\nENDTYPE\nDECLARE A : ARRAY[1:3] OF INTEGER\nDECLARE B : ARRAY[1:3] OF INTEGER\nDECLARE C : R\nDECLARE D : R\nA ← B\nC ← D");
-      return ast.body[6].target.type === "Identifier" &&
-        ast.body[7].target.type === "Identifier";
+      return ast.body[5].target.type === "Identifier" &&
+        ast.body[6].target.type === "Identifier";
     });
 
     return {
