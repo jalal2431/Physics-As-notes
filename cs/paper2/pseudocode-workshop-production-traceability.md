@@ -380,3 +380,12 @@ Two further SEM21/SEM38 tests now cover explicit BYVAL/BYREF mode switching: BYV
 Current named test definitions: lexer **83**, parser **128**, semantic analyser **183** (**394 total**). All names are unique. The latest direct CI run is **394/394 passed**, zero failures (run `47349386421`, tested commit `03a373e58d019aabb3707608805e39f1826495e9`). The six lexer/parser/semantic implementation and test blobs were unchanged after the tested commit; later commits only update documentation.
 
 The PR01–PR68 appendix remains **68/68 production rows**, **205 references**, **163 unique referenced test names**, zero unmatched references. The two new semantic tests do not alter the grammar-production reference count. Runtime BYVAL copying, BYREF aliasing and actual routine execution remain unimplemented.
+
+
+## Latest SEM43 and source-to-CI verification — 4 December 2026
+
+Added SEM43 forward-call tests for a procedure calling a later-declared procedure and a function calling a later-declared function. Current named test inventory is lexer **83**, parser **128**, semantic **185** (**396 total**); all 396 names are unique.
+
+Successful direct CI run **47349632259**, commit `03dd5e9f9ceec06fbeee9053723d5be804048fdc`: lexer 83/83, parser 128/128, semantic 185/185; **396/396 passed, zero failures**. Re-fetched all six implementation/test source files at the tested commit and current workshop branch head: all six blob SHAs are identical. Subsequent commits changed documentation only.
+
+The PR01–PR68 appendix remains 68/68 production rows, 205 exact references, 163 unique referenced names, zero unmatched references. The two new SEM43 cases do not alter grammar-production references. Passing this suite does not validate recursive execution, runtime call-stack behaviour, actual parameter copying/aliasing, file I/O or browser UI.
