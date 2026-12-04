@@ -758,20 +758,67 @@
     this.currentRoutine = previousRoutine;
   };
 
-  Analyzer.prototype.fileKey = function (node, scope) {
+  Analyzer.prototype.fileKey = function (node, scope, context) {
     if (!node) return null;
     if (node.type === "Literal" && node.literalType === "STRING") return "L:" + node.value;
     if (node.type === "Identifier") {
+      var identifierKey = key(node.name);
+      if (context && context.aliases && Object.prototype.hasOwnProperty.call(context.aliases, identifierKey)) {
+        return context.aliases[identifierKey];
+      }
       var symbol = lookup(scope, node.name);
       if (!symbol || !symbol.type || symbol.type.name !== "STRING") return null;
       if (symbol.kind === "constant" && typeof symbol.value === "string") return "L:" + symbol.value;
-      return "V:" + key(node.name);
+      if (context && Object.prototype.hasOwnProperty.call(scope.symbols, identifierKey)) {
+        return "V:" + context.frameId + ":" + identifierKey;
+      }
+      return "V:" + identifierKey;
     }
     return null;
   };
 
   Analyzer.prototype.fileState = function (state, fileKey) {
+    if (state.__ALL_UNKNOWN__) return Object.prototype.hasOwnProperty.call(state, fileKey) ? state[fileKey] : "UNKNOWN";
     return Object.prototype.hasOwnProperty.call(state, fileKey) ? state[fileKey] : "CLOSED";
+  };
+
+  Analyzer.prototype.createFileCallContext = function (routine, args, callerScope, callerContext, callNode, state) {
+    var routineKey = key(routine.name);
+    var stack = callerContext ? callerContext.callStack.slice() : [];
+    if (stack.indexOf(routineKey) !== -1) {
+      state.__ALL_UNKNOWN__ = true;
+      Object.keys(state).forEach(function (fileKey) {
+        if (fileKey !== "__ALL_UNKNOWN__") state[fileKey] = "UNKNOWN";
+      });
+      this.addDiagnostic("SEM014", "Recursive routine call involving '" + routine.name + "' prevents a definite file-lifecycle proof; affected file state is treated as UNKNOWN.", callNode, "warning");
+      return null;
+    }
+    stack.push(routineKey);
+    var frameId = (callerContext ? callerContext.frameId : "MAIN") + "/" + routineKey + "@" +
+      (callNode && callNode.span && callNode.span.start ? callNode.span.start.line + ":" + callNode.span.start.column : "0:0");
+    var scope = makeScope(this.globalScope);
+    var aliases = Object.create(null);
+    (routine.parameters || []).forEach(function (parameter, index) {
+      this.addSymbol(scope, {
+        name: parameter.name,
+        kind: "parameter",
+        type: parameter.type,
+        mode: parameter.mode
+      }, routine.declaration);
+      if (parameter.type && parameter.type.name === "STRING" && args[index]) {
+        aliases[key(parameter.name)] = this.fileKey(args[index], callerScope, callerContext);
+      }
+    }, this);
+    this.collectLocalDeclarations(routine.declaration.body || [], scope);
+    return { routine: routine, scope: scope, aliases: aliases, frameId: frameId, callStack: stack };
+  };
+
+  Analyzer.prototype.analyzeFileRoutineCall = function (name, args, state, callerScope, callerContext, callNode, expectedKind) {
+    var routine = lookup(callerScope, name);
+    if (!routine || routine.kind !== expectedKind) return;
+    var context = this.createFileCallContext(routine, args || [], callerScope, callerContext, callNode, state);
+    if (!context) return;
+    this.analyzeFileBlock(routine.declaration.body || [], state, context.scope, context);
   };
 
   Analyzer.prototype.cloneFileState = function (state) {
@@ -783,8 +830,9 @@
   Analyzer.prototype.mergeFileStates = function (states, node) {
     var merged = Object.create(null);
     var keys = Object.create(null);
+    var anyUnknown = states.some(function (state) { return !!state.__ALL_UNKNOWN__; });
     states.forEach(function (state) {
-      Object.keys(state).forEach(function (k) { keys[k] = true; });
+      Object.keys(state).forEach(function (k) { if (k !== "__ALL_UNKNOWN__") keys[k] = true; });
     });
     Object.keys(keys).forEach(function (k) {
       var first = states.length ? (Object.prototype.hasOwnProperty.call(states[0], k) ? states[0][k] : "CLOSED") : "CLOSED";
@@ -797,6 +845,7 @@
         this.addDiagnostic("SEM014", "File '" + k.slice(2) + "' has different open/closed states across control-flow paths; later operations cannot be proven safe.", node, "warning");
       }
     }, this);
+    if (anyUnknown) merged.__ALL_UNKNOWN__ = true;
     return merged;
   };
 
@@ -805,35 +854,41 @@
     Object.keys(source).forEach(function (k) { target[k] = source[k]; });
   };
 
-  Analyzer.prototype.analyzeFileExpression = function (node, state, scope) {
+  Analyzer.prototype.analyzeFileExpression = function (node, state, scope, context) {
     if (!node || typeof node !== "object") return;
     if (Array.isArray(node)) {
-      node.forEach(function (item) { this.analyzeFileExpression(item, state, scope); }, this);
+      node.forEach(function (item) { this.analyzeFileExpression(item, state, scope, context); }, this);
       return;
     }
-    if (node.type === "FunctionCall" && key(node.name) === "EOF") {
+    if (node.type === "FunctionCall") {
       var args = node.arguments || [];
-      var fileKey = args.length ? this.fileKey(args[0], scope) : null;
-      var mode = fileKey ? this.fileState(state, fileKey) : "UNKNOWN";
-      if (mode !== "READ") {
-        this.addDiagnostic("SEM014", "EOF can only be used when the identified file is definitely open FOR READ.", node);
+      args.forEach(function (argument) { this.analyzeFileExpression(argument, state, scope, context); }, this);
+      if (key(node.name) === "EOF") {
+        var fileKey = args.length ? this.fileKey(args[0], scope, context) : null;
+        var mode = fileKey ? this.fileState(state, fileKey) : "UNKNOWN";
+        if (mode !== "READ") {
+          this.addDiagnostic("SEM014", "EOF can only be used when the identified file is definitely open FOR READ.", node, mode === "UNKNOWN" ? "warning" : "error");
+        }
+      } else {
+        this.analyzeFileRoutineCall(node.name, args, state, scope, context, node, "function");
       }
+      return;
     }
     Object.keys(node).forEach(function (property) {
       if (property === "span" || property === "type") return;
       var value = node[property];
-      if (value && typeof value === "object") this.analyzeFileExpression(value, state, scope);
+      if (value && typeof value === "object") this.analyzeFileExpression(value, state, scope, context);
     }, this);
   };
 
-  Analyzer.prototype.analyzeFileBlock = function (body, state, scope) {
+  Analyzer.prototype.analyzeFileBlock = function (body, state, scope, context) {
     (body || []).forEach(function (node) {
       if (!node) return;
       var fileKey, mode, nextState, branchStates;
       switch (node.type) {
         case "OpenFileStatement":
-          this.analyzeFileExpression(node.file, state, scope);
-          fileKey = this.fileKey(node.file, scope);
+          this.analyzeFileExpression(node.file, state, scope, context);
+          fileKey = this.fileKey(node.file, scope, context);
           if (!fileKey) return;
           mode = this.fileState(state, fileKey);
           if (mode !== "CLOSED") {
@@ -843,24 +898,24 @@
           }
           return;
         case "ReadFileStatement":
-          this.analyzeFileExpression(node.file, state, scope);
-          fileKey = this.fileKey(node.file, scope);
+          this.analyzeFileExpression(node.file, state, scope, context);
+          fileKey = this.fileKey(node.file, scope, context);
           if (fileKey && this.fileState(state, fileKey) !== "READ") {
             this.addDiagnostic("SEM014", "READFILE requires the file to be definitely open FOR READ.", node);
           }
           return;
         case "WriteFileStatement":
-          this.analyzeFileExpression(node.file, state, scope);
-          this.analyzeFileExpression(node.value, state, scope);
-          fileKey = this.fileKey(node.file, scope);
+          this.analyzeFileExpression(node.file, state, scope, context);
+          this.analyzeFileExpression(node.value, state, scope, context);
+          fileKey = this.fileKey(node.file, scope, context);
           mode = fileKey ? this.fileState(state, fileKey) : "UNKNOWN";
           if (fileKey && mode !== "WRITE" && mode !== "APPEND") {
             this.addDiagnostic("SEM014", "WRITEFILE requires the file to be definitely open FOR WRITE or APPEND.", node);
           }
           return;
         case "CloseFileStatement":
-          this.analyzeFileExpression(node.file, state, scope);
-          fileKey = this.fileKey(node.file, scope);
+          this.analyzeFileExpression(node.file, state, scope, context);
+          fileKey = this.fileKey(node.file, scope, context);
           if (!fileKey) return;
           mode = this.fileState(state, fileKey);
           if (mode === "CLOSED" || mode === "UNKNOWN") {
@@ -870,67 +925,77 @@
           }
           return;
         case "IfStatement":
-          this.analyzeFileExpression(node.condition, state, scope);
+          this.analyzeFileExpression(node.condition, state, scope, context);
           var thenState = this.cloneFileState(state);
           var elseState = this.cloneFileState(state);
-          this.analyzeFileBlock(node.thenBody, thenState, scope);
-          this.analyzeFileBlock(node.elseBody, elseState, scope);
+          this.analyzeFileBlock(node.thenBody, thenState, scope, context);
+          this.analyzeFileBlock(node.elseBody, elseState, scope, context);
           this.replaceFileState(state, this.mergeFileStates([thenState, elseState], node));
           return;
         case "CaseStatement":
-          this.analyzeFileExpression(node.selector, state, scope);
+          this.analyzeFileExpression(node.selector, state, scope, context);
           branchStates = [];
           (node.branches || []).forEach(function (branch) {
-            this.analyzeFileExpression(branch.values || [], state, scope);
+            this.analyzeFileExpression(branch.values || [], state, scope, context);
             var branchState = this.cloneFileState(state);
-            this.analyzeFileBlock(branch.body, branchState, scope);
+            this.analyzeFileBlock(branch.body, branchState, scope, context);
             branchStates.push(branchState);
           }, this);
           if (!node.otherwiseBody || node.otherwiseBody.length === 0) branchStates.push(this.cloneFileState(state));
           else {
             var otherwiseState = this.cloneFileState(state);
-            this.analyzeFileBlock(node.otherwiseBody, otherwiseState, scope);
+            this.analyzeFileBlock(node.otherwiseBody, otherwiseState, scope, context);
             branchStates.push(otherwiseState);
           }
           this.replaceFileState(state, this.mergeFileStates(branchStates, node));
           return;
         case "WhileStatement":
-          this.analyzeFileExpression(node.condition, state, scope);
+          this.analyzeFileExpression(node.condition, state, scope, context);
           nextState = this.cloneFileState(state);
-          this.analyzeFileBlock(node.body, nextState, scope);
+          this.analyzeFileBlock(node.body, nextState, scope, context);
           this.replaceFileState(state, this.mergeFileStates([state, nextState], node));
           return;
         case "ForStatement":
-          this.analyzeFileExpression(node.start, state, scope);
-          this.analyzeFileExpression(node.end, state, scope);
-          this.analyzeFileExpression(node.step, state, scope);
+          this.analyzeFileExpression(node.start, state, scope, context);
+          this.analyzeFileExpression(node.end, state, scope, context);
+          this.analyzeFileExpression(node.step, state, scope, context);
           nextState = this.cloneFileState(state);
-          this.analyzeFileBlock(node.body, nextState, scope);
+          this.analyzeFileBlock(node.body, nextState, scope, context);
           this.replaceFileState(state, this.mergeFileStates([state, nextState], node));
           return;
         case "RepeatStatement":
           nextState = this.cloneFileState(state);
-          this.analyzeFileBlock(node.body, nextState, scope);
-          this.analyzeFileExpression(node.condition, nextState, scope);
+          this.analyzeFileBlock(node.body, nextState, scope, context);
+          this.analyzeFileExpression(node.condition, nextState, scope, context);
           this.replaceFileState(state, this.mergeFileStates([state, nextState], node));
           return;
         case "AssignmentStatement":
-          this.analyzeFileExpression(node.value, state, scope);
+          this.analyzeFileExpression(node.value, state, scope, context);
           if (node.target && node.target.type === "Identifier") {
-            fileKey = "V:" + key(node.target.name);
-            if (this.fileState(state, fileKey) !== "CLOSED") {
-              this.addDiagnostic("SEM014", "Do not change a filename variable while its file may be open.", node.target);
+            var targetNameKey = key(node.target.name);
+            var targetSymbol = lookup(scope, node.target.name);
+            var isFormal = context && targetSymbol && targetSymbol.kind === "parameter" &&
+              Object.prototype.hasOwnProperty.call(context.aliases, targetNameKey);
+            fileKey = this.fileKey(node.target, scope, context);
+            if (isFormal && targetSymbol.mode === "BYVAL") {
+              delete context.aliases[targetNameKey];
+            } else {
+              if (fileKey && this.fileState(state, fileKey) !== "CLOSED") {
+                this.addDiagnostic("SEM014", "Do not change a filename variable while its file may be open.", node.target);
+              }
+              if (isFormal) delete context.aliases[targetNameKey];
             }
           }
           return;
         case "OutputStatement":
-          this.analyzeFileExpression(node.values || [], state, scope);
+          this.analyzeFileExpression(node.values || [], state, scope, context);
           return;
         case "ProcedureCall":
-          this.analyzeFileExpression(node.arguments || [], state, scope);
+          this.analyzeFileExpression(node.arguments || [], state, scope, context);
+          this.analyzeFileRoutineCall(node.name, node.arguments || [], state, scope, context, node, "procedure");
           return;
         case "ReturnStatement":
-          this.analyzeFileExpression(node.value, state, scope);
+          this.analyzeFileExpression(node.value, state, scope, context);
           return;
         default:
           return;
@@ -939,7 +1004,11 @@
   };
 
   Analyzer.prototype.reportOpenFilesAtEnd = function (state) {
+    if (state.__ALL_UNKNOWN__) {
+      this.addDiagnostic("SEM014", "One or more file states may remain open because a recursive routine call prevented complete analysis.", null, "warning");
+    }
     Object.keys(state).forEach(function (fileKey) {
+      if (fileKey === "__ALL_UNKNOWN__") return;
       if (state[fileKey] === "UNKNOWN") {
         this.addDiagnostic("SEM014", "File '" + fileKey.slice(2) + "' may still be open at the end of the program.", null, "warning");
       } else {
