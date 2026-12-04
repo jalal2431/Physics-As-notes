@@ -122,3 +122,11 @@
 - Latest pseudocode workshop branch head: 68aa57575807efd3e102db1ed7056871b5bce050.
 - The current audit and coverage matrix are saved on that branch. Lexer suite was re-fetched and re-executed at 50/50 passing; parser/semantic plan has 37 planned cases, none executed.
 - Remaining blockers are unchanged: FILE declaration wording mismatch and task-specific DATE formats beyond dd/mm/yyyy. No parser/runtime exists.
+
+
+## Configurable DATE format checkpoint — 4 December 2026
+- Lexer API: `PseudocodeLexer.lex(source, { dateFormat })`; default `dd/mm/yyyy`.
+- Explicit supported formats: `dd/mm/yyyy`, `mm/dd/yyyy`, `dd-mm-yyyy`, `mm-dd-yyyy`, `yyyy-mm-dd`, `yyyy/mm/dd`.
+- Validates date components and Gregorian leap years; exact configured form is distinct from slash/hyphen arithmetic. Never infer format from user locale.
+- Direct lexer suite: 56/56 passing after alternative-format, separator, order, invalid-date and unsupported-format tests.
+- Parser/editor must pass the task-stated format; no parser currently exists. Arbitrary patterns beyond the six listed are not supported.
