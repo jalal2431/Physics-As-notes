@@ -152,3 +152,5 @@ Parser explicitly accepts 1D/2D array declarations and one/two-index subscripts,
 
 
 Latest direct tests: lexer 71/71 and parser 57/57. Chapter integration remains 167 complete programs, 13 expressions and 3 expression lists parsed from 210 text fences; 27 non-complete examples excluded. Vector pseudocode blocks: 13/13 parsed; expected-output fixture excluded.
+
+- Parser test suite includes all six scalar declaration types and constant literal categories STRING, BOOLEAN, CHAR and DATE; current parser suite 59/59 passing.
