@@ -253,4 +253,9 @@ Parser suite: **111/111**. Added malformed leading/doubled procedure argument co
 
 ## Separator, file-target and loop-terminator parser coverage — 4 December 2026
 
-Parser suite: **111/111**. Added six tests for blank/comment-only lines between IF clauses, CASE branches and before loop terminators; CLOSEFILE literal and variable operands; READFILE array-element/record-field targets; and optional NEXT identifier preservation. Lexer: **77/77**; semantic analyser: **120/120**. PR19 and PR49/PR54/PR56 have improved evidence, but remain partial where broader combinations are not independently covered.
+Parser suite: **111/111**. Added six tests for blank/comment-only lines between IF clauses, CASE branches and before loop terminators; CLOSEFILE literal and variable operands; READFILE array-element/record-field targets; and optional NEXT identifier preservation. Lexer: **77/77**; semantic analyser: **122/122**. PR19 and PR49/PR54/PR56 have improved evidence, but remain partial where broader combinations are not independently covered.
+
+
+## CASE range semantic tests — 4 December 2026
+
+Semantic suite: **122/122**. Added two SEM008 tests: range endpoints must match the CASE selector type, and lower range values must not exceed upper values. Lexer remains **77/77**; parser remains **111/111**. PR47's static type/order validation is now directly tested; runtime CASE matching remains out of scope.
