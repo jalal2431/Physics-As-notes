@@ -206,3 +206,12 @@ Added parser tests for all six basic scalar data types and constant declarations
 - Corrected the project status: a recursive-descent parser now exists. It builds syntax ASTs and reports lexical/parser diagnostics. Semantic analysis, execution/runtime, file I/O simulation, debugger and UI are not yet implemented.
 - The 68-production PR01–PR68 table remains a conformance plan; 59 parser tests are not proof that every production has an independent positive and negative automated test. Continue expanding the parser suite against that matrix before calling grammar coverage exhaustive.
 - DATE format option is already passed from `PseudocodeParser.parse(source, options)` into the lexer. Supported pattern rule is any order of `dd`, `mm`, `yyyy`, exactly once each, with one consistent separator `/`, `-` or `.`; default `dd/mm/yyyy`. Parser-level DATE option test is among the 59 passing cases.
+
+
+## 52. Corrected syllabus-version and Paper 2-only boundary audit — 4 December 2026
+
+Cambridge's current qualification page links the 2027–2029 syllabus and its update. The update identifies Version 2, published December 2025, and says it clarifies which papers are taken at each level and calculator use on page 11. The linked base subject-content PDF is labelled Version 1 (September 2024); it should be read with the Version 2 update. Avoid the misleading statement that Version 1 is the latest syllabus version by itself.
+
+Paper boundaries verified from the syllabus: Paper 2 = Sections 9–12; Paper 3 = Sections 13–18; Paper 4 = Sections 19–20. The Paper 2 pseudocode subset is guide §§1–3, record syntax from §4, §§5–8 and §9.1 text files. Exclude guide §9.2 random files (syllabus §13.2), guide §10 OOP (syllabus §20), and enum/pointer/set syntax from guide §4 (syllabus §13.1). Keep conceptual ADT content from AS §10.4 but do not implement stack/queue/linked-list pseudocode, as Cambridge explicitly says it is not required. Paper 2 candidates write pseudocode rather than programming-language code; the exam Insert supplies built-in functions and operators.
+
+Guide example audit: the guide's CASE sample writes `OTHERWISE : CALL Beep` without parentheses. Parser now accepts both no-parentheses zero-argument CALL and the parenthesised forms. Exact CASE and text-file examples are now parser regressions. Current suites: lexer **71/71**, parser **62/62**. Parser remains syntax-only; semantic/runtime tests are still planned.
