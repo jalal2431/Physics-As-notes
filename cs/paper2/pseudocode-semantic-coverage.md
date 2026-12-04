@@ -9,8 +9,8 @@
 |---|---:|---:|---:|
 | Lexer | 83 | 83/83 passed | 0 |
 | Parser | 128 | 128/128 passed | 0 |
-| Semantic analyser | 181 | 181/181 passed | 0 |
-| **Total** | **392** | **392/392 passed** | **0** |
+| Semantic analyser | 183 | 183/183 passed | 0 |
+| **Total** | **394** | **394/394 passed** | **0** |
 
 The 371/371 result is the last recorded direct execution before the 11 new regression cases were added (and before the later test-label-only cleanup). It is historical evidence, not a pass result for the current 382-case source inventory. The current 11 added cases have not yet been executed. No GitHub Actions run was returned for the latest commits. The Vercel status check on the latest documentation commit reported a build-rate-limit/upgrade failure; it is not a test result.
 
@@ -38,7 +38,7 @@ The 371/371 result is the last recorded direct execution before the 11 new regre
 | SEM18 | OTHERWISE is final and unique | Parser grammar check | Runtime fallback execution |
 | SEM19 | BYVAL default/copy semantics | Parser records default mode; static signatures checked | Runtime copy semantics |
 | SEM20 | BYREF actual argument assignability | Static l-value and type checks implemented | Runtime alias/reference behaviour |
-| SEM21 | BYREF marker continues across following parameters | Parser AST and semantic test implemented | More parameter-switching combinations |
+| SEM21 | BYREF marker continues across following parameters | Parser AST and semantic tests cover BYREF continuation and BYVAL/BYREF mode switching | Additional unusual parameter-mode combinations |
 | SEM22 | BYREF prohibited in functions | Static rejection implemented | None for static rule |
 | SEM23 | RETURN exits immediately | Function context/type checks implemented | Runtime control flow |
 | SEM24 | Function return type and all-path return | Nested IF/CASE, missing OTHERWISE, fall-through, REPEAT and WHILE return-path cases tested | Additional complex mixed-control-flow cases |
@@ -55,7 +55,7 @@ The 371/371 result is the last recorded direct execution before the 11 new regre
 | SEM35 | FILE declaration wording | Explicit unresolved diagnostic implemented | Cambridge clarification; do not invent syntax |
 | SEM36 | String built-in behaviour | Static signatures implemented | Runtime function behaviour |
 | SEM37 | INT negative rounding | Positive type/signature handled | Negative rounding convention and runtime tests |
-| SEM38 | Routine call arity/type compatibility | Static procedure/function checks implemented | More BYVAL/BYREF combinations |
+| SEM38 | Routine call arity/type compatibility | Static procedure/function checks and explicit BYVAL/BYREF switch regressions implemented | Further mixed-mode argument combinations and runtime copy/reference semantics |
 | SEM39 | Routine/global scope | Static routine-local/global lookup implemented | Shadowing/block-scope convention |
 | SEM40 | Typed INPUT | Assignable target check implemented | Runtime parsing/validation and correction |
 | SEM41 | OUTPUT expression/separator behaviour | Static expression checks implemented | Runtime left-to-right formatting and line endings |
@@ -342,3 +342,14 @@ Added seven static-signature regressions:
 Together with existing positive and negative tests, the current core guide registry has direct type/arity evidence for RIGHT, LENGTH, MID, LCASE, UCASE, INT, RAND and EOF. This confirms static call signatures only; runtime string/numeric results, random range, file cursor and EOF behaviour remain outside the analyser.
 
 Latest direct CI run: **392/392 passed** (lexer 83/83, parser 128/128, semantic analyser 181/181), workflow run `47349243255`, source commit `7a048368380c80583d50e9b56020333be4e308a8`. No unexecuted test definitions remain in the current three suites.
+
+
+## SEM21 / SEM38 parameter-mode switching — 4 December 2026
+
+Added two regressions for the mode-marker state machine:
+- A BYVAL marker switches subsequent parameters back to value mode after a BYREF group; literal actual arguments for those parameters are accepted.
+- A BYREF marker switches subsequent parameters to reference mode after a BYVAL parameter; a literal actual argument for the trailing BYREF parameter is rejected.
+
+The parser already verifies marker inheritance in the parameter AST; the new semantic tests verify that call-site assignability follows the inherited modes. Runtime copy/alias behaviour is still unimplemented.
+
+Latest direct CI run: **394/394 passed** (lexer 83/83, parser 128/128, semantic 183/183), workflow run `47349386421`, source commit `03a373e58d019aabb3707608805e39f1826495e9`. No current test definitions remain unexecuted.
