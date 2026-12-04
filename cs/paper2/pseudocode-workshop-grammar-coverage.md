@@ -4,7 +4,7 @@
 **Authority:** Cambridge 9618 Pseudocode Guide for 2027–2029  
 **Purpose:** Track parser coverage gaps and prevent premature claims of exhaustive grammar conformance.
 
-This matrix began as a test-planning artefact. The recursive-descent parser has an 101-case direct regression suite; the lexer has 77 passing tests; the static semantic analyser has 118 passing tests. The 68-production PR matrix remains a broader conformance checklist, not a claim that every production has an independent automated positive/negative pair. The 68-production PR matrix remains a broader planned conformance checklist, not a claim that every production has an independent automated positive/negative pair. The 31 original vectors are not all runtime-executed; chapter parser integration is tracked separately.
+This matrix began as a test-planning artefact. The recursive-descent parser has an 105-case direct regression suite; the lexer has 77 passing tests; the static semantic analyser has 118 passing tests. The 68-production PR matrix remains a broader conformance checklist, not a claim that every production has an independent automated positive/negative pair. The 68-production PR matrix remains a broader planned conformance checklist, not a claim that every production has an independent automated positive/negative pair. The 31 original vectors are not all runtime-executed; chapter parser integration is tracked separately.
 
 ## Coverage status
 
@@ -244,3 +244,8 @@ The semantic suite now has **120/120** passing cases. Added CASE filename alias 
 ## Branch-sensitive BYREF alias merge update — 4 December 2026
 
 The semantic analyser now stores routine parameter alias bindings in the branch-merged file state. BYREF changes in one branch cannot leak into another branch; identical branch outcomes remain definite, conflicting outcomes become unknown. Added two regression cases. Semantic suite: **120/120**; parser: **101/101**; lexer: **77/77**.
+
+
+## Argument-list and RETURN negative tests — 4 December 2026
+
+Parser suite: **105/105**. Added malformed leading/doubled procedure argument comma, leading function argument comma, and bare RETURN tests. These strengthen PR37 and PR38. Semantic analyser: **120/120**; lexer: **77/77**. The PR01–PR68 matrix remains a backlog.
