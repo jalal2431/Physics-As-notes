@@ -620,3 +620,12 @@ A manual answerability review found that original practice Question 31 (bubble s
 Evidence cross-check: the June 2024 Paper 22 examiner report highlights common losses from missing declarations/initialisation, incorrect pseudocode syntax, and failing to preserve data/parameter requirements; the June 2024 Paper 21 report also stresses correct function endings, RETURN rather than OUTPUT, and exact file handling. The existing Section 10 file questions already use quoted filename identifiers, include the filename in EOF/CLOSEFILE, use an EOF-controlled WHILE loop, close files, and distinguish WRITE from APPEND. The Section 11 examples already include complete function endings, distinguish OUTPUT from RETURN, and pass values through parameters rather than replacing parameters with prompts. No additional changes were justified in those reviewed examples.
 
 Source evidence: Cambridge 9618 June 2024 Principal Examiner Report for Teachers, Paper 21 and Paper 22, pp. 16–24 of the PDF (Paper 21/22 comments); official PDF: https://www.cambridgeinternational.org/Images/673617-june-2024-examiner-report.pdf. The guide's BYREF rule (one marker may apply to several parameters passed by the same method) is confirmed in the official 2027–2029 pseudocode guide, §8.3, p. 24: https://www.cambridgeinternational.org/Images/721401-2027-2029-pseudocode-guide.pdf.
+
+
+### Verification of the paired-array bubble-sort correction — 4 December 2026
+
+- Re-fetched the committed Section 10 Question 31 source and ran the complete solution through the current Paper 2 parser and semantic analyser: parse succeeded with zero parser diagnostics; semantic analysis returned zero diagnostics.
+- Independently traced the algorithm on four five-element cases: mixed order, already sorted, reverse order, and duplicate keys. All four outputs were ascending and every identifier remained paired with its original reading (including duplicate values).
+- Rechecked Section 10 Markdown/HTML code-block parity after the edit: **75/75** text fences match the 75 HTML PRE blocks in exact order after entity decoding. No duplicate HTML IDs or broken in-page anchors.
+- Re-fetched and directly executed the complete workshop regression suites: lexer **81/81**, parser **123/123**, semantic analyser **167/167** — **371/371** total, zero failures. This is direct-source execution, not GitHub Actions/CI.
+- Latest notes-branch checkpoint after this work: `a62bafaede4c12aaade72abcf9b7d04d499b0bb1`. No production merge/deployment.
