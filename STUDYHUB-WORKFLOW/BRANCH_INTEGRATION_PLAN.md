@@ -345,3 +345,8 @@ The full current Paper 2 branch tree contains 276 paths and no PDFs or exam/Inse
 - CI run `47359717623` passed JavaScript syntax checks, pseudocode suites **409/409** (83 lexer, 128 parser, 198 semantic), backup restore tests **9/9**, and **115 Paper 1 source-audit checks**. This run used workshop commit `2b73c4d0c442ce5db38193b5f0c59b45e787c218`.
 - Paper-specific Insert metadata remains blocked until verified exam/Insert source files are present. No function signatures have been invented.
 - Browser acceptance remains a separate pending gate. No merge, rebase, deployment, database mutation, force update or branch deletion.
+
+
+### Live branch snapshot after external main update — 4 December 2026
+
+A fresh comparison shows that `main` advanced independently by one commit, `7acf28ecaa80424afedb1d99f29539daf46dbb1a` (Physics Chapter 4: Circular measure). None of the working branches includes that commit yet. Current ahead/behind counts are Paper 1 **164/1**, Paper 2 **723/1**, workshop **839/1**, AI handbook **103/1**. This is an external main-branch change, not a merge performed during this audit. Do not rebase or merge it automatically; assess the Physics-only change during the eventual integration plan.
