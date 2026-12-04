@@ -131,7 +131,7 @@ Additional return-flow cases FILECALL19–FILECALL20 verify that file operations
 
 The static identity model has been extended beyond independent literal/variable keys. It now stores known literal filename values for STRING variables, propagates aliases through STRING-to-STRING assignments, and merges known values only when all control-flow branches agree. It does not invent a path when branches disagree or a value is computed/unknown.
 
-BYVAL parameter reassignment records a callee-local value without changing the caller. BYREF parameter reassignment writes the new identity back to the caller's variable, including nested BYREF calls. FILECALL21–FILECALL29 cover these cases plus branch alias agreement/disagreement. Latest direct suites: lexer 77/77, parser 88/88, semantic analyser 110/110.
+BYVAL parameter reassignment records a callee-local value without changing the caller. BYREF parameter reassignment writes the new identity back to the caller's variable, including nested BYREF calls. FILECALL21–FILECALL29 cover these cases plus branch alias agreement/disagreement. Latest direct suites: lexer 77/77, parser 98/98, semantic analyser 110/110.
 
 The remaining limitation is dynamic/computed filename values and any path equivalence that cannot be proven from literal or identifier assignment. No real file contents or runtime I/O are modelled.
 
@@ -139,3 +139,8 @@ The remaining limitation is dynamic/computed filename values and any path equiva
 ## 8. Parser negative cases and semantic filename boundaries — 4 December 2026
 
 The direct parser suite now includes malformed top-level, array, record, IF and loop-terminator cases; the direct semantic suite includes reversed array bounds, wrong procedure/function arity and computed filename values that cannot be statically resolved. Current direct suites: lexer **77/77**, parser **88/88**, semantic analyser **110/110**. The production matrix remains a backlog, not an exhaustive conformance certificate.
+
+
+## 9. Malformed syntax regression extension — 4 December 2026
+
+The parser now has targeted negative cases for missing OPENFILE mode/filename, READFILE destination, WRITEFILE data, CASE terminator, function RETURNS, procedure parameter colon, INPUT/OUTPUT operands and ARRAY element type. Current direct suites: lexer **77/77**, parser **98/98**, semantic analyser **110/110**. PR01–PR68 remains a non-exhaustive conformance backlog.
