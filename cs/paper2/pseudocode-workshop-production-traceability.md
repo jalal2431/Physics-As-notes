@@ -406,3 +406,10 @@ PR01–PR68 appendix remains 68 production rows, 205 references, 163 unique refe
 - PR01–PR68 appendix remains 68 production rows, 205 references, 163 unique referenced names, zero unmatched references.
 - The currently served Cambridge 2027–2029 syllabus PDF's change-history page identifies Version 3 (October 2026), with only a page-43 weblink update; its cover still displays Version 2 and the separate update notice still says Version 2 (December 2025). Treat this as a Cambridge version-label inconsistency; the current PDF content and prior Version 2 assessment clarification remain authoritative. The 2027–2029 Pseudocode Guide remains Version 1 (September 2024).
 - The guide's line-wrapping section says continuation lines are aligned and unnumbered; it does not enumerate every legal break point. PR19 tests for assignment-after-arrow and delimiter-wrapped lists are implementation robustness tests, not claims of explicit Cambridge syntax requirements.
+
+
+## Latest SEM34 compatibility evidence — 4 December 2026
+
+Added direct tests for 2D arrays with equal dimension sizes but different lower bounds, and arrays of the same declared record type. Together with existing 1D/2D, size, element-type and record-identity cases, the static compatibility matrix now covers the guide's rule that whole-array assignment requires matching size and data type.
+
+Current test inventory: lexer **83**, parser **128**, semantic **191** (**402 total**). Successful CI run **47350799688**, source commit `3d984d110143eaeaffbbf4b780d2303deec6053e`: **402/402 passed, zero failures**. PR01–PR68 appendix remains 68 production rows, 205 references, 163 unique referenced names, zero unmatched references.
