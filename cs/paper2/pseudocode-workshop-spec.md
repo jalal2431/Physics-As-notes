@@ -511,3 +511,8 @@ The interpreter's initial semantic policy is deliberately strict:
 - Routine calls must match parameter count and types; BYREF actual arguments must be assignable.
 
 These policies are separate from grammar syntax. Any implementation-specific rule not explicitly stated by Cambridge must be labelled as a workshop convention in the UI and notes.
+
+
+### AS array dimensionality limit
+
+The parser accepts one-dimensional and two-dimensional arrays only. It rejects 3D array declarations and three-index accesses because Paper 2 syllabus Section 10.2 specifies 1D and 2D arrays. This keeps the workshop from drifting into unsupported general-purpose syntax.
