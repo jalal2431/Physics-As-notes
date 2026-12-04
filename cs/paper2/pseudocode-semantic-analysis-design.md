@@ -1,6 +1,6 @@
 # Paper 2 pseudocode semantic-analysis design
 
-**Status:** Design and acceptance contract only. No semantic analyser is implemented yet.  
+**Status:** Initial static semantic analyser prototype implemented and tested. File lifecycle and runtime remain unimplemented.  
 **Scope:** Cambridge 9618 Paper 2, syllabus Sections 9–12 only.  
 **Inputs:** Syntax AST from pseudocode-parser.js plus optional active-examination Insert metadata.  
 **Outputs:** Structured diagnostics and inferred symbol/type information. No code execution.
@@ -33,7 +33,7 @@ PseudocodeSemanticAnalyzer.analyze(ast, options)
 ~~~
 
 Options:
-- insertFunctions: optional list of function signatures supplied by the active question's Insert;
+- insertFunctions: optional list of function signatures supplied by the active question's Insert. Each entry has name, parameters and returnType; each parameter uses type or types for a union, e.g. { name: "IS_NUM", parameters: [{ types: ["CHAR", "STRING"] }], returnType: "BOOLEAN" };
 - numericModel: fixed workshop implementation model, not a Cambridge syntax option;
 - sourceName: optional label for diagnostics.
 
@@ -214,4 +214,22 @@ The acceptance requirements are in pseudocode-workshop-parser-test-plan.md:
 - SEM01–SEM48 cover numeric, arrays, records, loops, CASE, routines, files, core built-ins, DATE, assignment and typed INPUT/OUTPUT.
 - SEM49–SEM53 cover active Insert function registry, historical DATE signatures, union parameter types, additional string/character functions and unknown Insert functions.
 
-These are requirements, not passing tests. No semantic analyser or runtime is implemented at this checkpoint.
+These are requirements, not all passing tests. The current static prototype has 62/62 direct regression tests passing, but the full SEM01–SEM53 matrix is not complete. File lifecycle and runtime execution are not implemented.
+
+
+## 15. Current prototype implementation status — 4 December 2026
+
+Implemented in pseudocode-semantic-analyser.js:
+- case-insensitive global and routine symbol lookup;
+- duplicate declaration detection;
+- scalar, array and record type resolution, including FILE ambiguity diagnostics;
+- constant-aware array bounds, array index type/dimension checks and constant out-of-range checks;
+- record field access and type compatibility;
+- expression type inference for arithmetic, relational, Boolean and string operators;
+- strict assignment compatibility, including whole-array shape and record identity;
+- IF/WHILE/REPEAT condition types, FOR variable/bound/STEP types, CASE selector/label types;
+- procedure/function signature, argument, BYREF l-value and return-type/path checks;
+- guide core function signatures and active Insert function registry;
+- filename STRING literal/variable checks, READFILE STRING destination and WRITEFILE STRING data.
+
+Direct semantic regression suite: **62/62 passed**. File open-mode lifecycle, branch-sensitive file state, complete runtime semantics, numeric runtime overflow, INPUT parsing, OUTPUT formatting, and execution remain unimplemented. The semantic coverage matrix lists each SEM01–SEM53 requirement and its current status.
