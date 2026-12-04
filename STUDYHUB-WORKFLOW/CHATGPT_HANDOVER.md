@@ -48,3 +48,11 @@
 ## Resume phrase
 
 **Resume StudyHub from this handover. Continue the Cambridge 9618 Paper 2 quality-first workflow, verify the repository state, and finish the pseudocode workshop grammar/semantics audit before implementing the parser.**
+
+## Paper 2 pseudocode guide audit — 4 December 2026
+- Completed a first cross-check of the official 2027–2029 pseudocode guide against Paper 2 syllabus Sections 9–12. Detailed audit is saved in cs/paper2/pseudocode-paper2-conformance-audit.md on the workshop branch and Section 40 of cs/paper2/RESEARCH.md.
+- The parser excludes A2 random-file commands/mode, enumerated/pointer/set types and OOP keywords. It also does not implement pseudocode for ADT stacks/queues/linked lists because AS syllabus §10.4 explicitly says candidates are not required to write their pseudocode.
+- Found an unresolved wording mismatch: AS syllabus §10.1 lists FILE among pseudocode data types, but the guide's concrete text-file syntax uses filename STRING literals or STRING variables and shows no FILE-typed declaration. Current lexer keeps FILE as an ordinary identifier pending stronger official syntax evidence. Do not claim this discrepancy is resolved.
+- Current lexer keyword matching is case-insensitive as a convenience, while the guide's presentation convention says keywords are uppercase. Add an exam-style style warning/lint before release.
+- Resolved stale CASE test-plan text: empty branches are rejected (CS11); the old open-decision paragraph has been removed.
+- Current lexer suite: 42/42 passing. Parser/runtime and the 31 end-to-end vectors remain unexecuted/not implemented.
