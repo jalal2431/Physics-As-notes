@@ -557,6 +557,25 @@ RandomWhole ← INT(RAND(36))
 
 This uses one INTEGER argument for RAND and one REAL result as the argument to INT. Do not invent extra RAND parameters or put a type declaration inside a function call.
 
+The 2027–2029 guide defines RAND(x : INTEGER) as returning a REAL in the range 0 to x, **not including x**. For a positive integer x, INT(RAND(x)) therefore produces an integer from 0 to x − 1. INT returns the integer part; its negative-value rounding behaviour is kept as an explicit workshop semantics question rather than assumed from the positive example.
+
+### Historical examples of Insert-supplied functions
+
+The following functions appeared in past examination Inserts. They are examples of the kind of additional library the Insert can supply, **not a promise that every 2027 paper will contain them**.
+
+| Function | Historical signature | Purpose |
+|---|---|---|
+| IS_NUM | IS_NUM(value : CHAR or STRING) RETURNS BOOLEAN | Check whether text represents a valid number |
+| ASC | ASC(character : CHAR) RETURNS INTEGER | Return the character's ASCII value |
+| CHR | CHR(value : INTEGER) RETURNS CHAR | Return the character for an ASCII value |
+| DAY / MONTH / YEAR | Each accepts DATE and returns INTEGER | Extract a date component |
+| DAYINDEX | DAYINDEX(date : DATE) RETURNS INTEGER | Return the day index, with Sunday = 1 in the cited Insert |
+| SETDATE | SETDATE(Day, Month, Year : INTEGER) RETURNS DATE | Construct a DATE value |
+| TODAY | TODAY() RETURNS DATE | Return the current date |
+
+If one of these appears in the current Insert, use that exact signature. Do not assume a historical function is available, and do not replace a supplied DATE function with string manipulation.
+
+
 ## 6.3 Using string functions
 
 Example: find the length of a name.
