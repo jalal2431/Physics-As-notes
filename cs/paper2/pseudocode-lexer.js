@@ -15,6 +15,7 @@ var PseudocodeLexer = (function () {
   ]);
 
   var WORD_OPERATORS = new Set(["DIV", "MOD", "AND", "OR", "NOT"]);
+  var BUILT_IN_FUNCTIONS = new Set(["RIGHT", "LENGTH", "MID", "LCASE", "UCASE", "INT", "RAND", "EOF"]);
 
   function isDigit(ch) {
     return ch >= "0" && ch <= "9";
@@ -304,7 +305,7 @@ var PseudocodeLexer = (function () {
           column: token.column
         });
       }
-      if (token.type === "IDENTIFIER" && token.raw.length > 1) {
+      if (token.type === "IDENTIFIER" && token.raw.length > 1 && !BUILT_IN_FUNCTIONS.has(token.value.toUpperCase())) {
         var hasUppercase = /[A-Z]/.test(token.raw);
         var hasLowercase = /[a-z]/.test(token.raw);
         if (!hasUppercase || !hasLowercase) {
