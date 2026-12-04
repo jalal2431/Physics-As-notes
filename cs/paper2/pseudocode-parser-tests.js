@@ -356,6 +356,40 @@ var PseudocodeParserTests = (function () {
         node.nextIdentifier === "J";
     });
 
+    test("unary minus parses in a general expression", function () {
+      var result = PseudocodeParser.parseExpression("-A");
+      return result.ast && result.ast.type === "UnaryExpression" &&
+        result.ast.operator === "-" && result.diagnostics.length === 0;
+    });
+
+    test("empty parenthesised expression is rejected", function () {
+      var result = PseudocodeParser.parseExpression("()");
+      return result.ast === null && result.diagnostics.length === 1 &&
+        result.diagnostics[0].message.indexOf("Expected an expression") !== -1;
+    });
+
+    test("procedure parameter list rejects a trailing comma", function () {
+      return rejected("PROCEDURE P(A : INTEGER,)\nOUTPUT A\nENDPROCEDURE",
+        "A parameter list cannot end with a comma");
+    });
+
+    test("CASE selector must be an identifier", function () {
+      return rejected("CASE OF A + 1\n1 : OUTPUT \"one\"\nENDCASE", "Expected identifier");
+    });
+
+    test("OTHERWISE must be the final CASE branch", function () {
+      return rejected("CASE OF A\n1 : OUTPUT \"one\"\nOTHERWISE : OUTPUT \"other\"\n2 : OUTPUT \"two\"\nENDCASE",
+        "Expected a statement");
+    });
+
+    test("READFILE destination must be an assignable target", function () {
+      return rejected("READFILE \"data.txt\", 123", "Expected identifier");
+    });
+
+    test("CLOSEFILE requires a file identifier", function () {
+      return rejected("CLOSEFILE", "Expected a file identifier");
+    });
+
     test("missing NEXT is rejected", function () {
       return rejected("FOR I ← 1 TO 2\nOUTPUT I", "Expected keyword NEXT");
     });
