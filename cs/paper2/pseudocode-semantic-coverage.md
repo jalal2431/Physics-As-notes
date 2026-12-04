@@ -161,7 +161,7 @@ This is still static analysis. The 167 chapter programs were parsed and passed t
 
 The routine file-flow pass now stops analysing statements after an unconditional RETURN and after an IF/CASE construct that returns on every path. This prevents unreachable OPENFILE statements after all-path returns from being reported as real file leaks. Added FILECALL19 and FILECALL20; both pass. A one-branch early return that leaves a file open on another path remains conservatively UNKNOWN and produces warnings.
 
-Latest semantic direct suite: **113/113 passed**. Lexer remains 77/77 and parser 101/101.
+Latest semantic direct suite: **118/118 passed**. Lexer remains 77/77 and parser 101/101.
 
 
 ## 9. Filename literal-alias and BYREF write-back analysis — 4 December 2026
@@ -186,3 +186,10 @@ The parser suite now has **98/98** passing tests. Added malformed file-operation
 ## 12. Aggregate assignment and assignable-target checks — 4 December 2026
 
 The semantic suite now has **113/113** passing tests, including assignment-to-CONSTANT rejection, whole-array element-type compatibility, and array-of-record field assignment. Parser suite: **101/101**; lexer: **77/77**. These are static syntax/type checks, not runtime array/record execution.
+
+
+## 13. CASE alias merges and REPEAT iteration file flow — 4 December 2026
+
+Added FILECALL-style semantic checks for CASE branches that agree/disagree on a known filename value. The file-flow pass now treats REPEAT as executing at least once, analyses a possible subsequent iteration, and avoids the second-iteration path when the UNTIL condition is the literal TRUE. Added tests for a definite filename assignment, safe open/close on repeated iterations, and a possible double-open when a file is left open.
+
+Current direct suites: lexer **77/77**, parser **101/101**, semantic analyser **118/118**. REPEAT analysis is still a bounded static approximation; it is not runtime execution or a general loop fixed-point proof.
