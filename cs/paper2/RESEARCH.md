@@ -196,3 +196,13 @@ Re-fetched saved lexer/parser sources and their test suites and ran them togethe
 ## 59. Scalar declaration and constant-literal parser coverage — 4 December 2026
 
 Added parser tests for all six basic scalar data types and constant declarations using STRING, BOOLEAN, CHAR and DATE literals. Current direct suites: lexer 71/71, parser 59/59. Expression-valued constants remain rejected. This remains syntax coverage only; semantic analysis/runtime work remains outstanding.
+
+
+## 51. Parser prototype and full Paper 2 chapter integration re-verification — 4 December 2026
+
+- Re-fetched the committed lexer, lexer tests, parser and parser tests from `cs/pseudocode-workshop` and executed both suites with the correct dependency injection. Lexer: **71/71 passed**. Parser: **59/59 passed**. An initial harness attempt that omitted the parser's `PseudocodeLexer` dependency produced harness errors; after loading the parser with its required lexer dependency, the actual parser suite passed 59/59. Do not count the harness errors as product test failures.
+- Re-fetched all four Paper 2 chapter Markdown files from `cs/paper2-notes` and passed every `text` fence through the parser, then the standalone expression and expression-list entry points. Result: 210 fences total; 167 complete programs parsed, 13 standalone expressions parsed, 3 expression lists parsed, and 27 intentionally schematic/incomplete/non-source teaching blocks did not parse. The latter include pseudocode templates with placeholders, isolated statement fragments, tables, array/list depictions, pointer/linked-list diagrams and structure charts. This is syntax integration only, not semantic correctness or browser rendering.
+- Manually isolated the full ascending bubble-sort pseudocode sample; it parses successfully as a complete program. The isolated `IF ... THEN` snippets in that chapter are teaching fragments, not complete programs.
+- Corrected the project status: a recursive-descent parser now exists. It builds syntax ASTs and reports lexical/parser diagnostics. Semantic analysis, execution/runtime, file I/O simulation, debugger and UI are not yet implemented.
+- The 68-production PR01–PR68 table remains a conformance plan; 59 parser tests are not proof that every production has an independent positive and negative automated test. Continue expanding the parser suite against that matrix before calling grammar coverage exhaustive.
+- DATE format option is already passed from `PseudocodeParser.parse(source, options)` into the lexer. Supported pattern rule is any order of `dd`, `mm`, `yyyy`, exactly once each, with one consistent separator `/`, `-` or `.`; default `dd/mm/yyyy`. Parser-level DATE option test is among the 59 passing cases.
