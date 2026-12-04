@@ -1129,3 +1129,13 @@ All configured syllabus section IDs and objective-to-section mappings resolve to
 - Next: continue SEM48/50/52 evidence review; integrate active Insert metadata only from verified paper-specific sources; finish remaining Paper 1 spot checks; prepare merge order only after audits. Browser acceptance remains deferred.
 - No merge, rebase, force update, deletion, deployment, production promotion or database mutation.
 
+
+
+## Latest resume checkpoint — SEM48 return-path audit — 4 December 2026
+
+- Added four semantic regressions: unconditional RETURN inside REPEAT satisfies completeness; a REPEAT path that can fall through does not; RETURN inside WHILE does not prove completeness; RETURN inside FOR does not prove completeness.
+- The first CI run exposed an invalid FOR fixture arrow (`<-`); corrected to Cambridge `←`. No analyser implementation change was required.
+- Latest successful workshop CI run `47355445294` at source commit `5709a07eb2a14e25d5e3c85a204751941359b634`: lexer 83/83, parser 128/128, semantic 198/198; **409/409 passed**. All 409 test names are unique; all six implementation/test blobs match tested commit and workshop branch head.
+- Updated workshop semantic coverage matrix, production traceability checkpoint and cumulative workshop research log. PR01–PR68 remains 68 rows, 205 references, 163 unique names, zero unmatched.
+- Live branch comparisons remain Paper 1 150/0, Paper 2 702/0, workshop 819/0, AI handbook 103/0 at the last comparison; refresh before merge planning.
+- Next: continue Paper 1 Chapter 2–4 examiner-style review and remaining dashboard edge checks; pursue active Insert loading only from verified paper-specific sources. No merge/deployment; browser acceptance deferred.
