@@ -211,14 +211,14 @@ Total ← Total + 5
 Label ← "finished"
 OUTPUT Total`);
 assert.equal(initialState.ok,true,JSON.stringify(initialState.error));
-assert.deepEqual(Array.from(initialState.initialVariables),[['LABEL',''],['TOTAL','0']]);
-assert.deepEqual(Array.from(initialState.variables),[['LABEL','finished'],['TOTAL','5']]);
+assert.deepEqual(Array.from(initialState.initialVariables, pair => Array.from(pair)),[['LABEL',''],['TOTAL','0']]);
+assert.deepEqual(Array.from(initialState.variables, pair => Array.from(pair)),[['LABEL','finished'],['TOTAL','5']]);
 const failedAfterMutation=run(`DECLARE Count : INTEGER
 Count ← 4
 Count ← Count + 1
 OUTPUT 1 / 0`);
 assert.equal(failedAfterMutation.ok,false);
-assert.deepEqual(Array.from(failedAfterMutation.initialVariables),[['COUNT','0']]);
-assert.deepEqual(Array.from(failedAfterMutation.variables),[['COUNT','5']]);
+assert.deepEqual(Array.from(failedAfterMutation.initialVariables, pair => Array.from(pair)),[['COUNT','0']]);
+assert.deepEqual(Array.from(failedAfterMutation.variables, pair => Array.from(pair)),[['COUNT','5']]);
 
 console.log('Pseudocode runtime acceptance tests passed: loops, nested calls, multidimensional arrays, BYREF, virtual files, date/input validation and execution limits.');
