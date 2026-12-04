@@ -249,3 +249,8 @@ After parser implementation, run these tests and all 31 end-to-end vectors. Unti
 ## 11. Configurable DATE format integration contract
 
 The lexer API is `PseudocodeLexer.lex(source, { dateFormat })`. If no option is supplied, it uses `dd/mm/yyyy`. Supported exact numeric patterns are `dd/mm/yyyy`, `mm/dd/yyyy`, `dd-mm-yyyy`, `mm-dd-yyyy`, `yyyy-mm-dd` and `yyyy/mm/dd`. Calendar validation uses the configured component order and Gregorian leap-year rules. The parser/editor must obtain the required format from the question/task context and pass it explicitly; it must never guess a locale from the user's region. The exact configured shape is tokenised as DATE before slash/hyphen operators; other shapes remain ordinary tokens and may then be rejected by syntax/type checking.
+
+
+## 12. Exam-style keyword case diagnostics
+
+The lexer exposes `PseudocodeLexer.lintStyle(source, options)`. It runs the ordinary lexer and returns non-blocking diagnostics for keyword spellings that are not uppercase, with code `STYLE_KEYWORD_UPPERCASE`, severity `warning`, and source line/column. It does not change tokenisation or reject otherwise valid input. The grammar/parser should continue accepting keyword spellings case-insensitively for editor convenience, while the study UI displays the warning so candidates practise Cambridge's uppercase presentation convention. Identifier case remains semantically case-insensitive; do not rewrite identifier spelling in source.
