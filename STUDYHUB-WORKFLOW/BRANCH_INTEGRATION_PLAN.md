@@ -291,3 +291,13 @@ Latest live branch comparisons: Paper 1 148/0, Paper 2 676/0, workshop 779/0, AI
 - Latest branch comparisons with main: Paper 1 **150/0**, Paper 2 **695/0**, workshop **817/0**, AI handbook **103/0** (ahead/behind).
 - Runtime date-function evaluation and loading metadata directly from active exam Inserts remain unimplemented. No merge, deployment, promotion or database write.
 
+
+
+### Insert registry audit and latest branch snapshot — 4 December 2026
+
+- SEM49/SEM51/SEM52 evidence was reconciled against the actual semantic tests. Existing tests cover valid Insert registration, malformed metadata, missing fields, invalid return/parameter types, union parameters, core-function override protection, custom LEFT registration, and return-type enforcement. Remaining work is automatic loading of the active paper's Insert metadata and a full per-paper signature catalogue.
+- Latest source/test inventory remains lexer 83, parser 128, semantic 194 (**405 total**), all names unique; latest successful run **47351363821** passed 405/405. No source/test changes occurred in the registry evidence reconciliation.
+- Latest branch comparisons with main: Paper 1 **150/0**, Paper 2 **698/0**, workshop **819/0**, AI handbook **103/0** (ahead/behind).
+- The Cambridge syllabus PDF's Version 3 (October 2026) change-history note and Version 2 cover/update-notice inconsistency remain recorded. The Pseudocode Guide is Version 1.
+- No merge, rebase, deletion, force update, deployment, promotion or database mutation.
+
