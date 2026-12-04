@@ -1945,3 +1945,13 @@ The workshop remains a lexer, recursive-descent parser, AST and static semantic 
 - Latest CI run **47349386421** on commit `03a373e58d019aabb3707608805e39f1826495e9`: lexer 83/83, parser 128/128, semantic 183/183; **394/394 passed, zero failures**.
 - The PR01–PR68 appendix remains 68 production rows, 205 exact references, 163 unique referenced test names, zero unmatched references. The two new semantic tests do not change the grammar-production map.
 - This pass still validates static signature/mode analysis only. Runtime BYVAL copying, BYREF aliasing, actual routine execution and core built-in result behaviour remain unimplemented.
+
+
+## 2026-12-04 — Forward-call analysis coverage and 396-case regression pass
+
+- Added SEM43 tests for a procedure calling a later-declared procedure and a function calling a later-declared function. These verify two-phase routine-signature collection and static resolution.
+- Current test definitions: lexer **83**, parser **128**, semantic analyser **185** (**396 total**); all 396 test names are unique.
+- Successful GitHub Actions run **47349632259**, tested source commit `03dd5e9f9ceec06fbeee9053723d5be804048fdc`: lexer 83/83, parser 128/128, semantic 185/185; **396/396 passed, zero failures**.
+- Re-fetched the three implementation files and three test files at the tested commit and current branch head; all six blob SHAs are identical. Subsequent changes are documentation-only.
+- PR01–PR68 exact-name appendix remains 68 rows, 205 references, 163 unique referenced names, zero unmatched references. SEM43 tests are semantic evidence and do not change the grammar-production map.
+- Runtime recursion/call-stack behaviour, actual BYVAL/BYREF semantics, file I/O and browser UI remain unimplemented. The successful suite validates lexer/parser/static semantic regressions only.
