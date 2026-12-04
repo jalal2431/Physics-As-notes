@@ -742,3 +742,11 @@ Four context-dependent data-structure answers were tested with their stated surr
 - Evidence and source URLs recorded in cs/paper2/RESEARCH.md. The June 2024 examiner report is an older-syllabus trend source, not proof of exact 2027–2029 question predictions.
 - Next: continue the remaining practice-answer audit, prioritising Section 9 flowchart branch labels and Section 12 test-data/model-choice explanations; then synchronize any justified changes and re-run exact Markdown/HTML parity and targeted parser/semantic checks.
 - No production changes, merges or deployments.
+
+
+### Verification details — paired-array bubble-sort correction
+- Section 10 Q31 parser check: success, zero parser diagnostics; semantic check: zero diagnostics.
+- Four independent algorithm traces (mixed, sorted, reverse, duplicate-key inputs) all produced ascending readings and preserved the reading-to-ID mapping.
+- Section 10 exact ordered Markdown/HTML parity: **75/75** text fences and PRE blocks; zero duplicate IDs; zero broken anchors.
+- Re-fetched full workshop suites: lexer 81/81, parser 123/123, semantic 167/167 = **371/371** direct-source tests, zero failures. Not CI.
+- Current branch head after this checkpoint: `a62bafaede4c12aaade72abcf9b7d04d499b0bb1`.
