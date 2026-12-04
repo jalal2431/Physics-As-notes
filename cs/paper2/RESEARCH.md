@@ -1902,3 +1902,8 @@ Compared dashboard lab registries with actual `markTool()` calls. Information Re
 - Executed the actual subnet and stream calculator functions in isolated harnesses; representative subnet outputs and invalid-input rejection pass, and 5 Mbit/s × 30 min gives 9000 Mbit / 1125 MB with 7.50 min ideal download at 20 Mbit/s. All six logic-gate truth tables and shift/mask spot checks pass.
 - Static accessibility inspection found all 94 controls across the five CS pages associated with labels, all 51 buttons have accessible text, and no icon-only unlabeled buttons. Viewport metadata, shared responsive CSS, breakpoints, reduced-motion handling and horizontal scrolling for the wide F-E diagram are present. Browser/screen-reader QA remains deferred.
 - All six shared JS files compile and remain byte-identical across the three product branches.
+
+
+## 2026-12-04 — Correction: include tilde-fenced pseudocode blocks
+
+The earlier 214-block parser sweep counted triple-backtick fences but missed tilde-fenced text examples. Re-running both fence styles against the current Markdown and HTML gives 222/222 text code blocks in exact order, plus 14/14 Mermaid diagrams. The parser classifies 175 complete programs, 13 standalone expressions and 3 expression lists as parseable (191 total); 31 remaining blocks are intentionally non-source templates, data, diagrams, incomplete fragments or deliberately invalid teaching examples. All 191 included cases parse successfully. This supersedes the earlier 214 / 170-program / 28-excluded checkpoint counts.
