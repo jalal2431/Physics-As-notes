@@ -103,3 +103,6 @@ No SEM case is claimed as passing runtime behaviour because no semantic analyser
 ## Latest test update — 4 December 2026
 
 The parser suite now has 80 passing cases and the lexer suite 72 passing cases. Recent additions target blank/comment-only separators, malformed parameter/argument lists, non-assignable targets, missing field identifiers, missing expression operands and newline-crossing STRING literals. The traceability map remains conservative: some helper productions are exercised indirectly, and semantic/runtime cases are not part of these parser/lexer counts.
+
+
+DATE lexer coverage now includes uppercase and mixed-case format tokens, dot separators, inconsistent-separator rejection and repeated-component rejection. Parser option propagation is tested. Latest direct suites: lexer **77/77**, parser **81/81**.
