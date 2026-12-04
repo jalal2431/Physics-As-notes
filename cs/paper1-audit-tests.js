@@ -7,7 +7,7 @@ const expected = {
   "chapter.js": { mcq: 16, structured: 14, marks: 51 },
   "communication.js": { mcq: 26, structured: 17, marks: 72 },
   "hardware.js": { mcq: 30, structured: 20, marks: 88 },
-  "processor-fundamentals.js": { mcq: 26, structured: 15, marks: 67 }
+  "processor-fundamentals.js": { mcq: 26, structured: 17, marks: 75 }
 };
 
 function extractArray(source, declaration) {
@@ -83,6 +83,17 @@ for (const [file, target] of Object.entries(expected)) {
       assert.match(signedQuestion.a, /11110010/);
       assert.match(signedQuestion.a, /−127 to \+127/);
       checks += 3;
+    }
+    if (file === "processor-fundamentals.js") {
+      const groups = structured.find(item => /Classify each instruction into one of the five syllabus groups/.test(item[0]));
+      assert.ok(groups, "Processor bank includes direct instruction-group classification");
+      assert.match(groups[1], /LDD 300: data movement/i);
+      assert.match(groups[1], /JPE 10: conditional instruction/i);
+      const leftShift = structured.find(item => /logical left shift by one place/.test(item[0]));
+      assert.ok(leftShift, "Processor bank includes left-shift practice");
+      assert.match(leftShift[1], /01100010/);
+      assert.match(leftShift[1], /01100011/);
+      checks += 5;
     }
     console.log("PASS " + file + ": " + mcq.length + " MCQs, " + structured.length + " structured questions, " + marks + " marks");
     continue;

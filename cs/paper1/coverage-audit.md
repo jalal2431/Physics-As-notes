@@ -23,8 +23,8 @@ The syllabus specifies Paper 1 as a 75-mark, 1 hour 30 minute written paper asse
 | Information representation | `cs/chapter.js` | 16 | 14 | 51 |
 | Communication | `cs/communication.js` | 26 | 17 | 72 |
 | Hardware | `cs/hardware.js` | 30 | 20 | 88 |
-| Processor Fundamentals | `cs/processor-fundamentals.js` | 26 | 15 | 67 |
-| **Total** | 4 source files | **98** | **66** | **278** |
+| Processor Fundamentals | `cs/processor-fundamentals.js` | 26 | 17 | 75 |
+| **Total** | 4 source files | **98** | **68** | **286** |
 
 The banks contain original StudyHub-authored questions and suggested answers. They are not copied from Cambridge papers.
 
@@ -74,8 +74,8 @@ The expanded bank includes:
 - Address, data and control buses; processor type, cores, bus width, clock speed and cache.
 - USB, HDMI and VGA.
 - Fetch–Execute cycle, register-transfer notation and interrupt handling/ISR.
-- Assembly language, two-pass assemblers, instruction groups, program tracing and immediate/direct/indirect/indexed/relative addressing.
-- Logical, arithmetic and cyclic shifts; AND/OR/XOR bit manipulation, masks, testing and setting bits.
+- Assembly language, two-pass assemblers, instruction groups, program tracing and immediate/direct/indirect/indexed/relative addressing. New structured practice directly classifies data movement, input/output, arithmetic, conditional and compare instructions.
+- Logical, arithmetic and cyclic shifts in both directions; AND/OR/XOR bit manipulation, masks, testing and setting bits. New structured practice covers logical and cyclic left shifts.
 
 The latest additions strengthen explicit ALU/CU/IAS, bus, VGA and general-purpose/special-purpose register practice.
 
@@ -97,7 +97,7 @@ Latest CI structural result: **279 Paper 1 source-audit checks passed** on works
 
 ## 5. Remaining review and release work
 
-1. Complete independent item-by-item review of all 98 MCQs and 66 structured questions against the current syllabus and official subject terminology.
+1. Complete independent item-by-item review of all 98 MCQs and 68 structured questions against the current syllabus and official subject terminology.
 2. Check every calculation, answer index, distractor, explanation and suggested marking point; record corrections and unresolved judgement calls.
 3. Check topic balance and command-word variety without treating practice-bank totals as a Cambridge paper blueprint.
 4. Add dedicated question banks for sections 5–8 before describing StudyHub as complete for Paper 1.
