@@ -36,7 +36,7 @@ const safeStringArray=v=>Array.isArray(v)?v.filter(x=>typeof x==='string'&&x.len
 const safeTime=v=>typeof v==='number'&&Number.isFinite(v)&&v>0?v:Date.now();
 function readCloudVersions(){
   const raw=asRecord(jget('cs-cloud-versions',{})),clean=Object.create(null);
-  Object.keys(raw).forEach(k=>{if(k&&k.length<=512&&Number.isSafeInteger(raw[k])&&raw[k]>0)clean[k]=raw[k];});
+  Object.keys(raw).forEach(k=>{if(k&&k.length<=512&&typeof raw[k]==='string'&&raw[k].length<=64)clean[k]=raw[k];});
   return clean;
 }
 function saveCloudVersions(){ls.set('cs-cloud-versions',JSON.stringify(cloudVersions));}
@@ -111,8 +111,8 @@ function getDirty(){
     const v=raw[k],prefix=k.split('|',1)[0];
     if(!isRecord(v)||!Number.isSafeInteger(v.ts)||v.ts<0)return;
     if(!['lo','sec','qr','qa','bm','nt','pp','pf'].includes(prefix))return;
-    if(v.op==='up')clean[k]={op:'up',ts:v.ts,base:Number.isSafeInteger(v.base)&&v.base>0?v.base:null};
-    else if(v.op==='del'&&TABLES.includes(v.t)&&isRecord(v.row)&&PK[v.t].every(col=>typeof v.row[col]==='string'&&v.row[col].length>0&&v.row[col].length<=256)&&cloudKey(v.t,v.row)===k)clean[k]={op:'del',ts:v.ts,base:Number.isSafeInteger(v.base)&&v.base>0?v.base:null,t:v.t,row:v.row};
+    if(v.op==='up')clean[k]={op:'up',ts:v.ts,base:typeof v.base==='string'&&v.base.length<=64?v.base:null};
+    else if(v.op==='del'&&TABLES.includes(v.t)&&isRecord(v.row)&&PK[v.t].every(col=>typeof v.row[col]==='string'&&v.row[col].length>0&&v.row[col].length<=256)&&cloudKey(v.t,v.row)===k)clean[k]={op:'del',ts:v.ts,base:typeof v.base==='string'&&v.base.length<=64?v.base:null,t:v.t,row:v.row};
   });
   const serialized=JSON.stringify(clean);
   if(ls.get('cs-dirty')!==serialized)ls.set('cs-dirty',serialized);
@@ -122,8 +122,8 @@ const setDirty=d=>ls.set('cs-dirty',JSON.stringify(d));
 function onLocalChange(){
   if(!user||suppress||state.needsImport)return;
   const now=localRows(),d=getDirty();let ch=false;
-  now.forEach((v,k)=>{const o=snap.get(k);if(!o||JSON.stringify(o.row)!==JSON.stringify(v.row)){d[k]={op:'up',ts:Math.max(Date.now(),(d[k]&&d[k].ts||0)+1),base:d[k]?d[k].base:(Number.isSafeInteger(cloudVersions[k])?cloudVersions[k]:null)};ch=true;}});
-  snap.forEach((v,k)=>{if(!now.has(k)){d[k]={op:'del',ts:Math.max(Date.now(),(d[k]&&d[k].ts||0)+1),base:d[k]?d[k].base:(Number.isSafeInteger(cloudVersions[k])?cloudVersions[k]:null),t:v.t,row:v.row};ch=true;}});
+  now.forEach((v,k)=>{const o=snap.get(k);if(!o||JSON.stringify(o.row)!==JSON.stringify(v.row)){d[k]={op:'up',ts:Math.max(Date.now(),(d[k]&&d[k].ts||0)+1),base:d[k]?d[k].base:(typeof cloudVersions[k]==='string'?cloudVersions[k]:null)};ch=true;}});
+  snap.forEach((v,k)=>{if(!now.has(k)){d[k]={op:'del',ts:Math.max(Date.now(),(d[k]&&d[k].ts||0)+1),base:d[k]?d[k].base:(typeof cloudVersions[k]==='string'?cloudVersions[k]:null),t:v.t,row:v.row};ch=true;}});
   snap=now;
   if(ch){setDirty(d);setState('pending','Saving soon');clearTimeout(flushTimer);flushTimer=setTimeout(flush,1800);}
 }
@@ -154,7 +154,7 @@ async function fetchAll(){
       const {data,error}=await query.range(offset,offset+pageSize-1);
       if(error)throw error;
       if(!Array.isArray(data))throw new Error('The cloud library returned an invalid response for '+TN(t)+'.');
-      data.forEach(row=>{const k=cloudKey(t,row);cloud.set(k,{t,row:cleanRowKeep(t,row),ts:Date.parse(row.updated_at)||0,at:Date.parse(row.created_at||row.taken_at||'')||0});});
+      data.forEach(row=>{const k=cloudKey(t,row);cloud.set(k,{t,row:cleanRowKeep(t,row),ts:Date.parse(row.updated_at)||0,version:typeof row.updated_at==='string'?row.updated_at:null,at:Date.parse(row.created_at||row.taken_at||'')||0});});
       if(data.length<pageSize)break;
       offset+=pageSize;
     }
@@ -168,9 +168,9 @@ function chooseImportRow(k,cloudRow,localRow,dirty,out){
   else delete dirty[k];
 }
 function resolveDirtyRow(k,cloudRow,localRow,dirtyEntry,dirty,out,versions){
-  const hasBase=Number.isSafeInteger(dirtyEntry.base)&&dirtyEntry.base>0;
-  const cloudChanged=!!cloudRow&&(!hasBase||!localRow||cloudRow.ts!==dirtyEntry.base);
-  if(cloudChanged){out.set(k,cloudRow);delete dirty[k];versions[k]=cloudRow.ts;return 'cloud';}
+  const hasBase=typeof dirtyEntry.base==='string'&&dirtyEntry.base.length>0;
+  const cloudChanged=!!cloudRow&&(!hasBase||!localRow||cloudRow.version!==dirtyEntry.base);
+  if(cloudChanged){out.set(k,cloudRow);delete dirty[k];versions[k]=cloudRow.version;return 'cloud';}
   if(cloudRow&&hasBase)versions[k]=dirtyEntry.base;
   else if(!cloudRow&&dirtyEntry.op==='del')delete versions[k];
   if(dirtyEntry.op==='up'&&localRow)out.set(k,{t:localRow.t,row:localRow.row,ts:dirtyEntry.ts});
@@ -180,9 +180,9 @@ async function pull(importMode){
   const cloud=await fetchAll();const local=localRows();const dirty=getDirty();const out=new Map();const versions=Object.assign(Object.create(null),cloudVersions);
   const keys=new Set([...cloud.keys(),...local.keys()]);
   keys.forEach(k=>{const c=cloud.get(k),l=local.get(k),d=dirty[k];
-    if(importMode){chooseImportRow(k,c,l,dirty,out);if(c)versions[k]=c.ts;else delete versions[k];return;}
+    if(importMode){chooseImportRow(k,c,l,dirty,out);if(c)versions[k]=c.version;else delete versions[k];return;}
     if(d)resolveDirtyRow(k,c,l,d,dirty,out,versions);
-    else if(c){out.set(k,c);versions[k]=c.ts;}
+    else if(c){out.set(k,c);versions[k]=c.version;}
     else delete versions[k];
   });
   Object.keys(dirty).forEach(k=>{if(!keys.has(k)){delete dirty[k];delete versions[k];}});
@@ -205,7 +205,7 @@ async function flush(){
   try{
     for(const t of Object.keys(ups)){
       const rows=ups[t].map(x=>{const r=x.row;if(t==='quiz_attempts'||t==='paper_records'||t==='bookmarks'){/* keep created/taken stamps */}return r;});
-      for(let i=0;i<rows.length;i+=200){const {data,error}=await sb.from(TN(t)).upsert(rows.slice(i,i+200),{onConflict:['user_id'].concat(PK[t]).join(',')}).select();if(error)throw error;(data||[]).forEach(row=>{const k=cloudKey(t,row),ts=Date.parse(row.updated_at);if(k&&Number.isFinite(ts)&&ts>0)cloudVersions[k]=ts;});}
+      for(let i=0;i<rows.length;i+=200){const {data,error}=await sb.from(TN(t)).upsert(rows.slice(i,i+200),{onConflict:['user_id'].concat(PK[t]).join(',')}).select();if(error)throw error;(data||[]).forEach(row=>{const k=cloudKey(t,row),ts=Date.parse(row.updated_at);if(k&&typeof row.updated_at==='string'&&row.updated_at.length<=64)cloudVersions[k]=row.updated_at;});}
     }
     for(const x of dels){let q=sb.from(TN(x.t)).delete().eq('user_id',user.id);PK[x.t].forEach(c=>{q=q.eq(c,x.row[c]);});const {error}=await q;if(error)throw error;delete cloudVersions[x.k];}
     saveCloudVersions();
