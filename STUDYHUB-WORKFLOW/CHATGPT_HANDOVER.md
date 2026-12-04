@@ -789,3 +789,14 @@ Four context-dependent data-structure answers were tested with their stated surr
 - Rechecked all four chapters after the latest edit: ordered text-code parity S9 24/24, S10 75/75, S11 98/98, S12 19/19; zero duplicate IDs and broken anchors.
 - No pseudocode workshop source changed in this refinement. The most recent full direct-source test run remains 371/371 (not CI).
 - Latest branch head before this checkpoint refresh: 9ed48a40b2c3d8e49fc93772089aca3eb518137d.
+
+
+## Latest continuation checkpoint — test-plan precision and cross-checks (4 December 2026)
+
+- Refined Section 12 §7.2 to state when test-plan fields are completed: define test data and expected results from the specification before running; record actual results only after execution; compare and mark Pass/Fail; repeat relevant tests after fixes (regression testing). Explicitly warn not to invent actual results before running the test.
+- Updated Section 12 Markdown and HTML together.
+- Rechecked official 2027–2029 syllabus §12.3 and pseudocode guide §§8.3/9.1. The existing BYREF grouping in Section 11 Q22 and Section 12 Q30 is valid; a repeated BYREF keyword is not required for consecutive parameters using the same passing method. File identifiers may be literal strings or STRING variables, and EOF accepts the file identifier.
+- Section 12 Q30 structure-chart-derived pseudocode parses and passes semantic analysis with zero diagnostics.
+- Four-chapter ordered Markdown/HTML parity: S9 24/24, S10 75/75, S11 98/98, S12 19/19 (Mermaid diagram blocks excluded); zero duplicate IDs and broken anchors.
+- Workshop source unchanged; last complete direct-source regression result remains 371/371 (lexer 81/81, parser 123/123, semantic 167/167), not CI.
+- No production merge/deployment. Continue auditing answer precision and scenario alignment.
