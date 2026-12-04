@@ -1590,6 +1590,66 @@ The function returns the result; the main program decides what to do with it.
 | Forgetting to initialise a flag before a loop | The loop may start or stop incorrectly | Set the flag before the loop |
 | Duplicating long blocks of code | Changes must be made in several places | Consider a procedure or function |
 
+
+
+### Specific traps highlighted in the 2025 Paper 22 examiner report
+
+These examples turn common marking comments into checks you can apply before submitting an answer.
+
+**1. Compare values before joining conditions**
+
+Incorrect:
+```text
+IF Num1 AND Num2 < 0 THEN
+```
+
+Correct, if the intention is to test whether both values are negative:
+```text
+IF Num1 < 0 AND Num2 < 0 THEN
+```
+
+AND joins BOOLEAN expressions. A numeric variable such as `Num1` is not itself a BOOLEAN condition; write the comparison explicitly.
+
+**2. Do not use EOF as a FOR-loop limit**
+
+Incorrect:
+```text
+FOR Count ← 1 TO EOF("TimeTaken.txt")
+```
+
+EOF returns BOOLEAN, not INTEGER. Open the file in READ mode and use a condition-controlled loop:
+```text
+DECLARE LineOfText : STRING
+OPENFILE "TimeTaken.txt" FOR READ
+WHILE NOT EOF("TimeTaken.txt")
+    READFILE "TimeTaken.txt", LineOfText
+    OUTPUT LineOfText
+ENDWHILE
+CLOSEFILE "TimeTaken.txt"
+```
+
+**3. Do not use LENGTH on an ARRAY**
+
+LENGTH accepts a STRING. It does not return an array's element count. Use the array's declared or question-provided bounds:
+```text
+DECLARE Loyalty : ARRAY[1:100] OF INTEGER
+DECLARE Index : INTEGER
+
+FOR Index ← 1 TO 100
+    OUTPUT Loyalty[Index]
+NEXT Index
+```
+
+**4. Keep 2D indexing and OUTPUT separators correct**
+
+Use one pair of square brackets for a 2D array, with the two indices separated by a comma. Use a comma in OUTPUT to display separate values; use `&` only when joining STRING values. Do not use AND as an OUTPUT separator.
+
+```text
+OUTPUT Loyalty[Index, 1], "has loyalty points above 10"
+```
+
+These are targeted examples from the May/June 2025 Paper 22 examiner report, not a prediction that the same questions will appear again.
+
 ---
 
 # 15. Original exam-style practice
