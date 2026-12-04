@@ -380,3 +380,10 @@ Added seven targeted parser negative tests for malformed top-level, array, recor
 Re-ran the current Sections 9–12 code fences: 212 total, comprising 169 complete programs, 13 standalone expressions, 3 expression lists and 27 excluded schematic/non-source/incomplete blocks. Every complete program and expression block parsed. A diagnostic-only semantic sweep yielded 260 errors across 99 snippets; many snippets are context fragments with declarations omitted, so this cannot be treated as a full semantic correctness result. No auto-fixes were made from those diagnostics.
 
 The PR01–PR68 map now includes new evidence for malformed top-level tokens, ARRAY OF, empty records, IF THEN/ELSE, REPEAT UNTIL and WHILE ENDWHILE. Remaining positive/negative production gaps are still open. No CI, merge, deployment, runtime execution or production modification is claimed.
+
+
+## 73. Additional malformed statement parser cases — 4 December 2026
+
+Added ten negative parser tests for incomplete OPENFILE, READFILE and WRITEFILE statements, missing CASE terminator, missing function RETURNS, malformed procedure parameter syntax, missing INPUT/OUTPUT operands and missing ARRAY element type. Current direct suites: lexer **77/77**, parser **98/98**, semantic analyser **110/110** (285/285 total).
+
+These tests strengthen selected grammar productions but do not complete PR01–PR68. The four chapter files are unchanged from the last integration run (212 text fences: 169 programs, 13 expressions, 3 expression lists, 27 exclusions). No CI, merge, deployment or production modification is claimed.
