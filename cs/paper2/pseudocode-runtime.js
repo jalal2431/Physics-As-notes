@@ -121,7 +121,7 @@ function createRuntime(ast,options){
   }
   fail('Invalid assignment target.',target,'RUNTIME_TARGET');
  }
- function expressionCell(node,e){if(!node)return null;if(node.type==='ParenthesizedExpression')return expressionCell(node.expression,e);if(node.type==='Identifier'||node.type==='ArrayAccess'||node.type==='FieldAccess')return getCell(node,e);return null;}
+ function expressionCell(node,e){if(!node)return null;if(node.type==='ParenthesizedExpression')return expressionCell(node.expression,e);if(node.type==='Identifier'||node.type==='ArrayAccess'||node.type==='FieldAccess')return getCell(node,e);if(node.type==='FunctionCall'){var routine=functions[key(node.name)];if(routine&&routine.returnType)return {type:typeOfNode(routine.returnType,global)};}return null;}
  function assign(target,value,e,node){
   var c=getCell(target,e);if(c.constant)fail('A CONSTANT cannot be changed.',node||target,'RUNTIME_CONSTANT');
   var t=c.type&&c.type.name;
