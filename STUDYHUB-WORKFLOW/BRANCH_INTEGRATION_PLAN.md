@@ -280,3 +280,14 @@ Latest live branch comparisons: Paper 1 148/0, Paper 2 676/0, workshop 779/0, AI
 - Latest branch comparisons with main: Paper 1 **150/0**, Paper 2 **691/0**, workshop **811/0**, AI handbook **103/0** (ahead/behind).
 - No merge, rebase, branch deletion, force update, deployment, promotion or database write.
 
+
+
+### Latest Insert-signature and 405-case checkpoint — 4 December 2026
+
+- Added three SEM50 tests for registered `MONTH(DATE) RETURNS INTEGER`: wrong argument type, wrong argument count, and return-type assignment enforcement.
+- Current named test inventory: lexer 83, parser 128, semantic 194 (**405 total**), all names unique.
+- Successful CI run **47351363821**, tested source commit `611fe6c0f1b1a0c4273a64257b8cb5c29ea3342b`: **405/405 passed, zero failures**. All six lexer/parser/semantic implementation and test blobs match the current workshop branch head; later commits changed documentation only.
+- PR01–PR68 appendix remains 68 rows, 205 exact references, 163 unique referenced names, zero unmatched.
+- Latest branch comparisons with main: Paper 1 **150/0**, Paper 2 **695/0**, workshop **817/0**, AI handbook **103/0** (ahead/behind).
+- Runtime date-function evaluation and loading metadata directly from active exam Inserts remain unimplemented. No merge, deployment, promotion or database write.
+
