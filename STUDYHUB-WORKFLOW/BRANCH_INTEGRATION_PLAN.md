@@ -19,7 +19,7 @@
 | Branch | Comparison with main | Contents / current assessment | Integration decision |
 |---|---:|---|---|
 | `cs/notes-quality-upgrade` | 145 ahead / 0 behind | Latest Paper 1 Chapters 1–4 pages, JavaScript, dashboard and styling (14 changed paths). | Preserve as the Paper 1 source branch. All 12 shared Paper 1 source-file blobs have now been checked against `cs/paper2-notes`; they match exactly. |
-| `cs/paper2-notes` | 658 ahead / 0 behind | Paper 2 Sections 9–12 notes, HTML, research and current handover; also carries the Paper 1 source files. | Best current integration base for the CS notes. It has been brought into exact content parity with all 12 Paper 1 source files from `cs/notes-quality-upgrade`. |
+| `cs/paper2-notes` | 659 ahead / 0 behind | Paper 2 Sections 9–12 notes, HTML, research and current handover; also carries the Paper 1 source files. | Best current integration base for the CS notes. It has been brought into exact content parity with all 12 Paper 1 source files from `cs/notes-quality-upgrade`. |
 | `cs/pseudocode-workshop` | 763 ahead / 0 behind | Lexer, parser, static semantic analyser, direct test suites, grammar/specification, conformance and traceability documents. | Preserve the workshop-specific implementation and research. Do not merge its older Section 9–12 notes over the newer `cs/paper2-notes` versions. |
 | `ai-team/operating-handbook` | 103 ahead / 0 behind | 13 documentation files: archived AI-team records plus the current ChatGPT/Claude workflow, guides and handover. | Preserve and integrate the 12 non-conflicting documents. Its `STUDYHUB-WORKFLOW/CHATGPT_HANDOVER.md` conflicts with the newer Paper 2 handover at the same path and must be reconciled, not blindly overwritten. |
 | `chapter-6-wip` | 1 ahead / 500 behind | Only adds `CH6_PROGRESS.md`, a two-line status note; no application implementation. | Preserve the branch for now; do not merge as application work. |
@@ -150,7 +150,7 @@ All configured syllabus section IDs and objective-to-section mappings resolve to
 | Branch | Ahead of main | Behind main | Scope |
 |---|---:|---:|---|
 | cs/notes-quality-upgrade | 145 | 0 | Paper 1 CS chapters, dashboard and shared sync fixes |
-| cs/paper2-notes | 658 | 0 | Canonical Paper 2 notes/research plus shared CS integration |
+| cs/paper2-notes | 659 | 0 | Canonical Paper 2 notes/research plus shared CS integration |
 | cs/pseudocode-workshop | 763 | 0 | Workshop lexer/parser/semantic analyser/tests plus Paper 2 content now synchronized |
 | ai-team/operating-handbook | 103 | 0 | Workflow documentation and archived prior AI-team plan; no product code |
 
@@ -169,3 +169,6 @@ All configured syllabus section IDs and objective-to-section mappings resolve to
 - PR01–PR68 exact named-test traceability was added on the workshop branch. All 68 production rows have 195 exact references; a source check found zero unmatched references and zero duplicate test names. Duplicate test labels were renamed without changing test bodies or counts. The existing 371/371 execution record predates those label-only edits; no CI run was returned for them.
 - Current comparison against main: `cs/notes-quality-upgrade` 145 ahead / 0 behind; `cs/paper2-notes` 658 ahead / 0 behind; `cs/pseudocode-workshop` 763 ahead / 0 behind; `ai-team/operating-handbook` 103 ahead / 0 behind. The production baseline remains `8c084c09bd8a2d575c805c0f8bfde58489512356`.
 - No merge, rebase, deletion, force update, deployment or database mutation was performed.
+
+
+**Comparison timing note:** the 659-ahead Paper 2 count was captured immediately before this plan-refresh commit; this commit itself adds one commit to `cs/paper2-notes`. Counts are snapshots, not invariant branch metadata.
