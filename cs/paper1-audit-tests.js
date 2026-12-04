@@ -4,9 +4,9 @@ const fs = require("node:fs");
 const vm = require("node:vm");
 
 const expected = {
-  "communication.js": { mcq: 21, structured: 13, marks: 53 },
-  "hardware.js": { mcq: 25, structured: 16, marks: 70 },
-  "processor-fundamentals.js": { mcq: 20, structured: 13, marks: 58 }
+  "communication.js": { mcq: 26, structured: 16, marks: 68 },
+  "hardware.js": { mcq: 28, structured: 18, marks: 78 },
+  "processor-fundamentals.js": { mcq: 24, structured: 14, marks: 62 }
 };
 
 function extractArray(source, declaration) {
