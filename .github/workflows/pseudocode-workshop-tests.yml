@@ -6,12 +6,16 @@ on:
       - cs/pseudocode-workshop
     paths:
       - "cs/paper2/pseudocode-*.js"
+      - "cs/*.js"
+      - "cs/**/*.js"
       - ".github/workflows/pseudocode-workshop-tests.yml"
   pull_request:
     branches:
       - main
     paths:
       - "cs/paper2/pseudocode-*.js"
+      - "cs/*.js"
+      - "cs/**/*.js"
       - ".github/workflows/pseudocode-workshop-tests.yml"
   workflow_dispatch:
 
@@ -34,6 +38,12 @@ jobs:
         uses: actions/setup-node@v7.2.0
         with:
           node-version: 20
+
+      - name: Check JavaScript syntax across CS source files
+        shell: bash
+        run: |
+          set -euo pipefail
+          find cs -type f -name '*.js' -print0 | xargs -0 -n1 node --check
 
       - name: Run lexer, parser and semantic regression suites
         shell: bash
