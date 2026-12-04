@@ -12,12 +12,14 @@ The parser is a pure, bounded syntax component. It does not execute source text.
 PseudocodeParser.parse(sourceText, options)
 PseudocodeParser.parseExpression(sourceText, options)
 PseudocodeParser.parseExpressionList(sourceText, options)
+PseudocodeParser.parseExpressionList(sourceText, options)
 ```
 
 - Uses `PseudocodeLexer.lex(sourceText, options)`.
 - `options.dateFormat` is passed unchanged to the lexer.
 - `parse` parses a complete program and returns `{ ast, diagnostics: [] }` on success.
 - `parseExpression` parses one standalone expression fragment.
+- `parseExpressionList` parses multiple standalone expressions separated by line breaks.
 - `parseExpressionList` parses multiple standalone expressions separated by line breaks.
 - On failure, returns `{ ast: null, diagnostics: [diagnostic] }`.
 - A diagnostic contains `code`, `severity: "error"`, `message`, `line`, `column`.
@@ -91,6 +93,7 @@ Identifier          { type, name, span }
 ArrayAccess         { type, target: Assignable, indices: Expression[], span }
 FieldAccess         { type, target: Assignable, field: Identifier, span }
 FunctionCall        { type, name, arguments: Expression[], span }
+ParenthesizedExpression { type, expression: Expression, span }
 UnaryExpression     { type, operator: "-", operand: Expression, span }
 BinaryExpression    { type, operator, left: Expression, right: Expression, span }
 ```
@@ -123,3 +126,8 @@ Do not put semantic checks into parser code merely to make a syntax test pass.
 5. Run all 31 end-to-end vectors through the complete interpreter once it exists; parser-only checks cannot verify outputs.
 
 Each slice must include executable positive and negative tests before moving to the next. This document is a contract, not evidence that any parser feature has been implemented.
+
+
+## Line continuation
+
+The lexer suppresses physical line breaks after an operator, a comma, or the continuation keywords TO, STEP and RETURNS. This allows a statement/expression to continue onto the next physical line without requiring parentheses. A line break after a completed statement remains a NEWLINE token. This is a targeted readability rule; it must be tested against Cambridge examples and must not merge independent statements.
