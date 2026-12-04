@@ -23,12 +23,12 @@ function renderVariables(before,after){
 function renderTrace(){
  trace.textContent='';const head=document.createElement('tr');['Step','Line','Statement'].forEach(v=>{const th=document.createElement('th');th.textContent=v;head.appendChild(th);});trace.appendChild(head);
  const rows=lastResult&&lastResult.trace||[];
- rows.forEach((r,i)=>{const tr=document.createElement('tr');if(i===traceIndex)tr.className='current';[r.step,r.line,r.statement].forEach((v,column)=>{const td=document.createElement('td');if(column===2){const button=document.createElement('button');button.type='button';button.className='pw-trace-select';button.textContent=String(v);button.setAttribute('aria-label','Review trace event '+r.step+', line '+r.line+': '+r.statement);button.addEventListener('click',()=>selectTrace(i));td.appendChild(button);}else td.textContent=String(v);tr.appendChild(td);});trace.appendChild(tr);});
+ rows.forEach((r,i)=>{const tr=document.createElement('tr');if(i===traceIndex)tr.className='current';[r.step,r.line,r.statement].forEach((v,column)=>{const td=document.createElement('td');if(column===2){const button=document.createElement('button');button.type='button';button.className='pw-trace-select';button.textContent=String(v);button.setAttribute('aria-label','Review trace event '+r.step+', line '+r.line+': '+r.statement);button.addEventListener('click',()=>selectTrace(i,true));td.appendChild(button);}else td.textContent=String(v);tr.appendChild(td);});trace.appendChild(tr);});
  $('pw-trace-position').textContent=rows.length?('Trace event '+(traceIndex+1)+' of '+rows.length):'Run a program to create a trace.';
  $('pw-prev').disabled=traceIndex<=0;$('pw-next').disabled=traceIndex<0||traceIndex>=rows.length-1;
  if(rows[traceIndex])renderVariables(rows[traceIndex].beforeVariables,rows[traceIndex].variables);
 }
-function selectTrace(i){traceIndex=i;renderTrace();}
+function selectTrace(i,restoreFocus){traceIndex=i;renderTrace();if(restoreFocus){const buttons=trace.querySelectorAll('.pw-trace-select');if(buttons[i])buttons[i].focus();}}
 function run(){
  output.textContent='';diagnostics.textContent='';variables.textContent='';trace.textContent='';
  const inputValues=inputs.value===''?[]:inputs.value.split(/\r?\n/);
