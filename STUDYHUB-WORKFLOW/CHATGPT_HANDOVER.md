@@ -116,3 +116,9 @@
 - Lexer: 50/50 direct tests passed. EBNF: 68 productions, zero unresolved references. Chapter lexer check: 200/210 candidate blocks accepted; ten non-pseudocode data/diagram blocks excluded after manual review. Markdown/HTML code-block counts match 224/224.
 - Parser/semantic plan: SEM01–SEM37, all planned only and not executed.
 - Known blockers: FILE type declaration syntax unresolved between syllabus and guide; configurable task-specific DATE format not implemented (lexer currently dd/mm/yyyy only). Parser, AST, semantic analyser and interpreter remain unimplemented.
+
+
+## Final verified branch pointer — 4 December 2026
+- Latest pseudocode workshop branch head: 68aa57575807efd3e102db1ed7056871b5bce050.
+- The current audit and coverage matrix are saved on that branch. Lexer suite was re-fetched and re-executed at 50/50 passing; parser/semantic plan has 37 planned cases, none executed.
+- Remaining blockers are unchanged: FILE declaration wording mismatch and task-specific DATE formats beyond dd/mm/yyyy. No parser/runtime exists.
