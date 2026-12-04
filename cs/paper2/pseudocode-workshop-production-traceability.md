@@ -26,10 +26,10 @@
 | PR07 | `stringLiteral` | Lexer STRING scanner | empty STRING accepted; unterminated STRING rejected | Direct lexical tests |
 | PR08 | `booleanLiteral` | Lexer BOOLEAN token classification | TRUE/FALSE are BOOLEAN_LITERAL; Boolean constants parse | Direct lexer/parser tests |
 | PR09 | `dateLiteral` | Lexer date scanner/calendar validator | valid leap DATE; invalid calendar/year zero; configured formats | Direct lexical tests |
-| PR10 | `twoDigits` | DATE format validation | day/month components in configured formats | Indirect DATE tests |
-| PR11 | `fourDigits` | DATE format validation | year component in configured formats; year zero rejected | Indirect DATE tests |
+| PR10 | `twoDigits` | DATE format validation | day/month components in configured formats; short day/month widths do not become DATE tokens | Direct DATE-width lexical regression |
+| PR11 | `fourDigits` | DATE format validation | four-digit year component; five-digit year does not become a DATE token; year zero rejected | Direct DATE-width lexical regression |
 | PR12 | `oneCharacter` | Unicode CHAR validation | one Unicode code point accepted; multiple rejected | Direct lexical tests |
-| PR13 | `stringCharacter` | STRING body scanner | empty STRING and quote/newline termination cases | Indirect lexical tests |
+| PR13 | `stringCharacter` | STRING body scanner | empty STRING; apostrophe accepted as ordinary STRING content; quote/newline termination cases | Direct lexical tests |
 | PR14 | `literal` | Parser literal and primary-expression handling | constant literals and standalone expressions | Direct/indirect parser tests |
 | PR15 | `letter` | ASCII identifier-start predicate | letter-starting identifier accepted; accented start rejected | Direct lexical tests |
 | PR16 | `digit` | ASCII numeric predicate | INTEGER/REAL scanning and malformed numeric literals | Indirect lexical tests |
@@ -214,3 +214,10 @@ Added three named parser tests to strengthen the formerly indirect rows:
 - PR30: a record with three independently typed fields is parsed and its field sequence asserted.
 
 The parser suite now passes **118/118**. Lexer remains **77/77** and semantic analyser **122/122**. PR10, PR11, PR13 and PR16 remain intentionally classified as indirect because twoDigits, fourDigits, stringCharacter and digit are lexical helper predicates/scanner internals rather than independent source-level productions; their behavior is exercised through complete DATE, STRING and numeric-token cases. This is an explicit testability qualification, not a missing user-facing syntax feature. Total direct suites: **317/317**.
+
+
+## DATE-width and quoted-literal lexical boundaries — 4 December 2026
+
+Added four named lexer regressions: short day/month components do not form a DATE token; a five-digit year does not form a DATE token; apostrophes are ordinary content inside a double-quoted STRING; and a double quote is accepted as the single character inside a CHAR literal. PR10, PR11 and PR13 now have direct source-level lexical evidence. PR16 remains indirect because the digit predicate is a scanner helper exercised by INTEGER/REAL token tests.
+
+Latest direct-source suites: lexer **81/81**, parser **118/118**, semantic analyser **122/122** (**321/321** total; zero failures). The parser and semantic counts are unchanged. Tests were executed from fetched committed source in an isolated JavaScript runtime, not CI.
