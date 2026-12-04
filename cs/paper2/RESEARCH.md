@@ -394,3 +394,10 @@ These tests strengthen selected grammar productions but do not complete PR01–P
 Added positive parser tests for 2D array-element assignment, array-of-record field assignment, and whole-array/record variable assignment. Added semantic checks for assignment to CONSTANT, mismatched whole-array element types and array-of-record field assignment. Current direct suites: lexer **77/77**, parser **101/101**, semantic analyser **113/113** (291/291 total).
 
 These cases strengthen PR41/PR57 and the aggregate assignment semantic gate, but do not complete every possible assignment target or the PR01–PR68 grammar matrix. Chapter files remain unchanged from the last integration (212 text fences). No CI, merge, deployment, runtime execution or production modification is claimed.
+
+
+## 75. CASE and REPEAT static file-flow refinement — 4 December 2026
+
+CASE filename alias branch merges now have positive/negative tests for matching and conflicting literal values. REPEAT file-flow analysis now models the mandatory first iteration and a possible second iteration; when UNTIL is literal TRUE, the second iteration is excluded. Added tests for filename assignment in REPEAT, safe repeated open/close, and possible double-open if the file remains open.
+
+Latest direct suites: lexer **77/77**, parser **101/101**, semantic analyser **118/118** (296/296 total). This remains bounded static analysis rather than runtime execution or a general fixed-point proof. The PR01–PR68 matrix remains a conformance backlog.
