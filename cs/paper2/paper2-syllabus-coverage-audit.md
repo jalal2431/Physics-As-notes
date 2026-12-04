@@ -156,3 +156,12 @@ Strengthened Section 10's ADT explanations with concrete array-state traces for:
 - a circular queue using Front and Rear, including wrap-around to reuse a freed array position.
 
 The new examples remain explanatory tables rather than ADT implementation pseudocode, preserving the explicit syllabus boundary that candidates are not required to write pseudocode for stack, queue or linked-list structures.
+
+
+## Examiner-report precision follow-up — 4 December 2026
+
+Addressed two additional examiner-report points in the notes:
+- **Section 10 file creation/appending:** added explicit guidance for a first record or a file that may not exist. Candidates must distinguish preserving existing data with APPEND from deliberately creating/replacing with WRITE, and must use only the existence-check or creation method supplied by the question/Insert rather than inventing a function.
+- **Section 12 state-transition diagrams:** the worked diagram now labels transitions using input/event and resulting output/action where the scenario specifies it. The text explicitly explains the initial arrow from the start marker and keeping labels clearly associated with transitions.
+
+These refinements follow the 2023–2025 examiner-report trend audit already stored in the repository; they do not change the syllabus boundary.
