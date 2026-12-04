@@ -30,7 +30,7 @@
 - Product specification, formal grammar and 31 end-to-end acceptance vectors are saved under `cs/paper2/pseudocode-workshop-*.md`.
 - A production-by-production positive/negative parser test matrix is saved at `cs/paper2/pseudocode-workshop-grammar-coverage.md`. A detailed parser conformance plan is saved at `cs/paper2/pseudocode-workshop-parser-test-plan.md`, with expression AST cases EX01–EX20, DATE/division cases DT01–DT10, signed-constant cases SG01–SG12, CASE cases CS01–CS15 and nested-block cases NB01–NB10. It also specifies statement-sequence, top-level separator, source-span and parser-recovery assertions.
 - A standalone lexer prototype exists at `cs/paper2/pseudocode-lexer.js`; regression suite: `cs/paper2/pseudocode-lexer-tests.js`.
-- Latest verified direct suites: lexer **71/71**, parser **71/71**; see the newest checkpoint below for the exact re-fetched SHA values. Added edge cases cover CR-only newlines/comments, Gregorian century leap years, DATE year 0001, DATE punctuation boundaries, malformed DATE-shaped identifier suffixes, TRUE/FALSE token classes and numeric overflow/underflow boundaries.
+- Latest verified direct suites: lexer **72/72**, parser **80/80**; see the newest checkpoint below for the exact re-fetched SHA values. Added edge cases cover CR-only newlines/comments, Gregorian century leap years, DATE year 0001, DATE punctuation boundaries, malformed DATE-shaped identifier suffixes, TRUE/FALSE token classes and numeric overflow/underflow boundaries.
 - Lexer supports keywords/operators, identifiers, numeric/CHAR/STRING/DATE literals, comments, source positions, line continuations inside parentheses and square brackets, valid calendar dates, and exactly one Unicode code point in CHAR literals.
 - The guide lists six basic scalar types (INTEGER, REAL, CHAR, STRING, BOOLEAN, DATE), and its text-file syntax uses a filename string literal or STRING variable. However, AS syllabus §10.1 also lists FILE among pseudocode data types. This wording/syntax mismatch remains unresolved; the current lexer leaves FILE as an ordinary identifier because the guide shows no FILE-typed declaration. Do not claim the discrepancy is settled.
 - Grammar/runtime design records explicit workshop conventions for logical precedence, negative DIV/MOD, typed INPUT, OUTPUT/WRITEFILE formatting and debugger stepping. These are clearly distinguished from Cambridge requirements. The grammar was corrected so negative constants match the actual minus-token + unsigned-number lexer output, CASE branches are explicitly non-empty, and top-level/block statement sequences have explicit NEWLINE boundaries. Blank lines and comment-only lines are accepted between statements; LF, CRLF and CR are explicitly defined. A static EBNF consistency check reports 68 productions and zero unresolved lower-case references; the grammar's newline rule directly matches the lexer's normalised NEWLINE token. INTEGER and REAL token range limits are documented and tested.
@@ -243,13 +243,13 @@
 
 ## Scalar type and constant parser checkpoint — 4 December 2026
 - Added parser coverage for all six scalar declarations and STRING/BOOLEAN/CHAR/DATE constant literals.
-- Current direct suites: lexer **71/71**, parser **62/62** passed.
+- Current direct suites: lexer **72/72**, parser **62/62** passed.
 
 
 ## Final verified checkpoint — 4 December 2026
 - Workshop branch head at verification: `4354aa18f8027a0c6f62324fea647efbe72ff44a` (exact SHA recorded in GitHub branch history).
 - Notes branch head before this handover update: `f29ce6001c7abbe286ffcba321712be884e054cc`.
-- Lexer file SHA `6a5086b972ad38345c8bab2b0982ecf8c3f37df8`; lexer tests SHA `6bcf03c3e6372145127c4bc653bb9f79871dd05b`; **71/71 passed**.
+- Lexer file SHA `6a5086b972ad38345c8bab2b0982ecf8c3f37df8`; lexer tests SHA `c46dc8dc10b38cfe77b7defe12d7168014bbbc79`; **71/71 passed**.
 - Parser file SHA `5baaa19d0a7d4aa2807c218953502f9fcbbc4078`; parser tests SHA `4f8e1ea4d47685eb0df0b583494318d6af154a69`; **59/59 passed**.
 - EBNF: 68 productions in 5 blocks; PR01–PR68 matrix has 68 matching rows; semantic plan has 48 SEM rows.
 - Chapter integration: 210 text fences; 167 complete programs, 13 expressions and 3 expression lists parsed; 27 intentional non-complete/non-source teaching blocks excluded after review.
@@ -270,13 +270,13 @@
 - Paper boundary: Paper 2 assesses Sections 9–12; Paper 3 assesses 13–18; Paper 4 assesses 19–20. Workshop excludes Paper 4 OOP and all non-Paper-2 A Level guide syntax. Paper 2 retains record syntax, text-file handling and conceptual ADT coverage; stack/queue/linked-list pseudocode implementation is not required.
 - Syllabus version: the 2027–2029 syllabus update identifies Version 2 (December 2025); it clarifies paper routes and calculator use on page 11. The linked base subject-content PDF is labelled Version 1 and should be used with the Version 2 update. Pseudocode guide remains Version 1 (September 2024).
 - Parser now supports `CALL Beep` without parentheses because this exact form appears in the guide's CASE example; it also retains `CALL Beep()` and argument-bearing calls. Exact CASE and text-file examples are covered by parser tests.
-- Latest direct tests: lexer **71/71**, parser **62/62**. Chapter integration from the current four chapter Markdown files: 210 text fences = 167 complete programs + 13 expressions + 3 expression lists + 27 intentionally schematic/incomplete/non-source teaching examples.
+- Latest direct tests: lexer **72/72**, parser **62/62**. Chapter integration from the current four chapter Markdown files: 210 text fences = 167 complete programs + 13 expressions + 3 expression lists + 27 intentionally schematic/incomplete/non-source teaching examples.
 - Parser is syntax-only. Semantic analysis/interpreter/runtime, file lifecycle execution, debugger and UI are not implemented. PR01–PR68 remains the parser coverage backlog; SEM01–SEM48 remain semantic/runtime acceptance requirements.
 
 
 ## Final current verification — 4 December 2026
 - Current source hashes: parser `33a6253341c6b456f17b973ca53481bd6f9a356d`; parser tests `2712b2eaa37157f8910d4928258c71c7c136d6b6`; lexer `6a5086b972ad38345c8bab2b0982ecf8c3f37df8`; lexer tests `6bcf03c3e6372145127c4bc653bb9f79871dd05b`.
-- Direct regression suites: lexer **71/71**, parser **62/62**.
+- Direct regression suites: lexer **72/72**, parser **62/62**.
 - Repeated all-four-chapter syntax integration after parser changes: 210 text fences = 167 programs + 13 standalone expressions + 3 expression lists + 27 deliberately schematic/incomplete/non-source examples.
 - Exact official guide parser examples tested: nested IF, CASE (including `CALL Beep` without parentheses), FOR loops, procedure BYREF, function, REPEAT, WHILE, record declaration/field access, whole-array assignment, OUTPUT concatenation and the complete text-file example. All 12 tested examples parse.
 - Paper 2 scope remains Sections 9–12 only. Latest syllabus update is Version 2 (December 2025); the linked base syllabus PDF is Version 1. Paper 4 Sections 19–20 and A Level-only guide syntax remain excluded.
@@ -284,7 +284,7 @@
 
 ## FOR/NEXT optional identifier checkpoint — 4 December 2026
 - Guide §7.1 describes repeating the FOR control identifier after NEXT as good practice. Parser now accepts bare `NEXT` and `NEXT I`; supplied names are retained for later semantic/style checking. Missing the NEXT keyword remains an error.
-- Added tests for bare NEXT and mismatched NEXT name. Current direct suites: lexer **71/71**, parser **71/71**. Semantic checking/runtime remain outstanding.
+- Added tests for bare NEXT and mismatched NEXT name. Current direct suites: lexer **72/72**, parser **80/80**. Semantic checking/runtime remain outstanding.
 
 
 ## Production traceability and latest parser suite — 4 December 2026
@@ -295,8 +295,15 @@
 
 
 ## Full guide sample verification — 4 December 2026
-- Re-ran the direct regression suites from committed sources: lexer **71/71**, parser **71/71**.
+- Re-ran the direct regression suites from committed sources: lexer **72/72**, parser **80/80**.
 - Independently parsed **12/12** representative official Paper 2 guide examples: arrays, records, nested IF, CASE (including no-parentheses `CALL Beep`), FOR, BYREF procedure, function/RETURN, REPEAT, WHILE, text files, concatenation and constants.
 - Lexer inventory independently checked: 45 reserved Paper 2 keywords; five word operators; eight guide built-in names remain identifiers; TRUE/FALSE are Boolean literal tokens. A2-only guide words remain unreserved.
-- Current workshop branch head at this checkpoint: `953cf23580caffd25b46d46c88ecca60c0c67403`. Current parser SHA `33a6253341c6b456f17b973ca53481bd6f9a356d`, parser tests SHA `2712b2eaa37157f8910d4928258c71c7c136d6b6`; lexer SHA `6a5086b972ad38345c8bab2b0982ecf8c3f37df8`, lexer tests SHA `6bcf03c3e6372145127c4bc653bb9f79871dd05b`.
+- Current workshop branch head at this checkpoint: `953cf23580caffd25b46d46c88ecca60c0c67403`. Current parser SHA `33a6253341c6b456f17b973ca53481bd6f9a356d`, parser tests SHA `12676f6f0cf379201e46a04b48a79ac66d6e3bf0`; lexer SHA `6a5086b972ad38345c8bab2b0982ecf8c3f37df8`, lexer tests SHA `c46dc8dc10b38cfe77b7defe12d7168014bbbc79`.
 - The 68-production traceability map is committed as `cs/paper2/pseudocode-workshop-production-traceability.md`. It does not replace the SEM01–SEM48 semantic/runtime gate.
+
+
+## Latest malformed-input regression checkpoint — 4 December 2026
+- Current direct suites: lexer **72/72**, parser **80/80**.
+- Latest parser test SHA `12676f6f0cf379201e46a04b48a79ac66d6e3bf0`; latest lexer test SHA `c46dc8dc10b38cfe77b7defe12d7168014bbbc79`. Parser SHA remains `33a6253341c6b456f17b973ca53481bd6f9a356d`; lexer SHA remains `6a5086b972ad38345c8bab2b0982ecf8c3f37df8`.
+- Added malformed parameter/argument lists, non-assignable assignment targets, missing field identifiers, missing expression operands and blank/comment separator tests; added STRING newline-crossing rejection.
+- The vector file's 13 pseudocode source examples all parse; its expected-output fixture is not source. Semantic/runtime execution remains unavailable; SEM01–SEM48 are planned, not passed.
