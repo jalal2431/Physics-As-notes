@@ -166,3 +166,8 @@ The parser suite now has **105/105** passing cases, including leading/doubled pr
 ## 13. CASE range semantic validation — 4 December 2026
 
 Added two semantic tests for CASE range endpoint type compatibility and lower endpoint not exceeding upper endpoint. Both exercise SEM008. Semantic suite: **122/122**; parser **111/111**; lexer **77/77**. This covers static type/order checks, not runtime branch matching.
+
+
+## Current direct-suite reference — 4 December 2026
+
+The latest recorded direct-source suites are lexer **81/81**, parser **123/123** and semantic analyser **167/167** (371/371 total), as recorded in `pseudocode-paper2-conformance-audit.md`. The earlier per-section counts above are chronological checkpoints and are superseded by these latest totals. The FILECALL01–FILECALL29 cases cover the static routine/interprocedural file-lifecycle and filename-alias behaviours described here. This remains static analysis only: no file contents, actual READ/WRITE/APPEND operation, EOF cursor, interpreter or runtime is implemented. These are direct isolated test records, not GitHub Actions/CI.
