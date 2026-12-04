@@ -430,3 +430,18 @@ Parser suite now **80/80 passing** and lexer suite **72/72 passing**. Added cove
 ## DATE format casing regression — 4 December 2026
 
 Lexer now accepts uppercase and mixed-case DATE format tokens by normalising the option before validation. Added tests for DD/MM/YYYY, Yyyy-Mm-Dd, dot separators, inconsistent separators and repeated components. Parser regression confirms PseudocodeParser.parse(source, { dateFormat: "DD/MM/YYYY" }) passes the option to the lexer. Direct suites: lexer **77/77**, parser **81/81**.
+
+
+## 12. Insert-supplied function registry acceptance cases
+
+The guide's core functions remain part of the base pseudocode environment. Examination Inserts may supply additional functions, and the set can vary between papers. The semantic analyser must receive the active Insert function signatures as question context; it must not hard-code a universal list of historical Insert functions.
+
+| ID | Case | Input | Expected result |
+|---|---|---|---|
+| SEM49 | Insert function registry | Core guide functions plus a supplied Insert function set | Resolve guide functions and only the additional functions present in the active Insert; absent historical functions are not assumed available |
+| SEM50 | Historical DATE Insert signatures | DAY, MONTH, YEAR, DAYINDEX, SETDATE and TODAY loaded as Insert definitions | Enforce each supplied function's exact arity, parameter types and return type; DATE functions are available only when included in the active Insert |
+| SEM51 | Union parameter types | IS_NUM with CHAR and STRING; invalid INTEGER argument | Accept the documented CHAR or STRING alternatives; reject other types |
+| SEM52 | Additional string/character functions | ASC(CHAR), CHR(INTEGER), LEFT/other supplied functions | Enforce the current Insert's exact signature; do not infer from another language or from a past Insert |
+| SEM53 | Unknown Insert function | Call a historical function not present in the active Insert | Report an unknown function rather than silently accepting a global historical superset |
+
+These cases are planned, not implemented or passing. The active Insert is part of the semantic-analysis context, not a change to the Paper 2 grammar. Function names remain ordinary identifiers in the lexer/parser.
