@@ -1281,3 +1281,21 @@ No deployment, preview deployment, merge, rebase, production DB mutation, Supaba
 - The semantic analyser also now validates surplus arguments after an arity mismatch; both function and procedure regressions are included.
 - Current branch comparison: workshop 866 ahead / 2 behind main; Paper 2 branch 737 ahead / 2 behind; notes-quality branch 172 ahead / 2 behind. Main remains `88b61bbf39169798fdbffbbb44c12c283aa76dfa`.
 - No deployment, merge, rebase, Supabase setting change, production DB mutation, Vercel setting change, force update or branch deletion occurred. Keep work isolated until all audits are complete and the owner approves the public release.
+
+
+## Sync restore and server-version conflict checkpoint — 4 December 2026
+
+- Latest verified workshop code commit: `45a0c511d8608380b37cc41befcca68ec29196ce`.
+- `applyRows()` now treats cloud-to-browser restoration transactionally: snapshot all synced localStorage keys, write under observer suppression, verify every resulting value, and roll back on failure. A rollback that cannot be verified produces a critical warning telling the user not to close the page before exporting/copying visible progress.
+- Tests now cover mid-restore write failure with successful rollback, rollback failure, preference serialization and absent-preference cleanup.
+- Fixed a conflict bug caused by comparing client-generated dirty timestamps with database `updated_at`. The CS SQL migration has a trigger that sets `updated_at := now()` on updates, so the two clocks are not a reliable basis for conflict resolution.
+- Conflict handling now stores each row's exact server `updated_at` string as a baseline when local edits begin. If the cloud version still matches that baseline, the dirty local row/deletion is preserved. If the server version changed, cloud wins. If there is no known baseline, the existing cloud account row wins. The exact timestamp string is retained to avoid losing PostgreSQL sub-millisecond precision.
+- Upsert calls now request returned rows and require complete server-version metadata before clearing dirty operations. Account switches reset in-memory version metadata; version records for deleted/unreferenced rows are pruned.
+- Regression tests cover server clock ahead, genuinely newer cloud row, unknown baseline, transactional restore, rollback failure, preferences and previous guest-import conflict behaviour.
+- Latest complete CI run: https://github.com/jalal2431/StudyHub/actions/runs/47378050780 — success.
+  - Lexer 83/83; parser 128/128; semantic 200/200; total 411/411.
+  - Backup suite passed (19 tests).
+  - Sync resilience suite passed (now 9 tests).
+  - Paper 1 structural source audit: 279 checks passed.
+- Main remains `88b61bbf39169798fdbffbbb44c12c283aa76dfa`. Branch comparisons: workshop 874/2; Paper 2 738/2; notes-quality 172/2; operating-handbook 103/2 (ahead/behind main).
+- No deployment, Pages publication, merge, rebase, production DB mutation, Supabase setting change, Vercel setting change, force update or branch deletion occurred.

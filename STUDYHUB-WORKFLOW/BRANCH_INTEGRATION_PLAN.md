@@ -397,3 +397,17 @@ A fresh comparison shows that `main` advanced independently by one commit, `7acf
 - The official-guide/active-Insert boundary and surplus-argument analysis were documented on the workshop branch in `pseudocode-semantic-coverage.md` and `pseudocode-semantic-analysis-design.md` at commit `99cfe3c748637bfff1a691eb233b970b452a04ee`.
 - Current branch comparison at this checkpoint: `cs/pseudocode-workshop` 866 ahead / 2 behind `main`; `cs/paper2-notes` 737 ahead / 2 behind; `cs/notes-quality-upgrade` 172 ahead / 2 behind. `main` remains `88b61bbf39169798fdbffbbb44c12c283aa76dfa`.
 - No merge, rebase, deployment, Pages publication, Supabase setting change, production DB change, Vercel setting change, force update or branch deletion occurred.
+
+
+## Local restore and clock-independent sync conflict hardening — 4 December 2026
+
+- A further source audit found that `applyRows()` used storage wrappers that silently swallowed browser storage failures. It now snapshots all synced local keys, applies the cloud state under observer suppression, verifies every write/removal, and restores the previous state if any operation fails. If rollback cannot be verified, the surfaced error is explicitly critical and tells the user not to close the page before exporting/copying remaining visible progress.
+- Added VM tests for a recoverable mid-restore write failure, a rollback-verification failure, correct preference serialization and removal of omitted preferences.
+- Another issue: local dirty timestamps were compared directly with database `updated_at`. The CS migration's update trigger sets `updated_at := now()` on the database, so a device clock behind the server could make a newer local edit look older and cause it to be discarded.
+- Replaced client/server clock comparison with per-row server-version baselines. The last exact server `updated_at` value is stored in local metadata; a dirty edit carries the baseline version observed when it began. A dirty local row is preserved if the cloud version is unchanged; a genuinely changed cloud version wins; an unknown baseline defaults to the existing account row. The exact timestamp string is retained (including sub-millisecond precision).
+- Successful upserts now request returned rows and require complete server-version metadata before the dirty queue is cleared. Account switching clears in-memory version metadata, and deleted/unreferenced version entries are pruned.
+- Added regressions for server-clock-ahead behaviour, remote-version changes, unknown baselines, restore rollback and preferences. This is still local/CI-only; no live account or database data was touched.
+- Latest workshop commit: `45a0c511d8608380b37cc41befcca68ec29196ce`.
+- Latest successful CI: [workflow 47378050780](https://github.com/jalal2431/StudyHub/actions/runs/47378050780). Lexer 83/83, parser 128/128, semantic 200/200 (411/411 total); backup suite passed; sync resilience suite passed; Paper 1 structural audit 279 checks passed.
+- Current branch comparison to `main`: workshop 874 ahead / 2 behind; Paper 2 738 ahead / 2 behind; notes-quality 172 ahead / 2 behind; operating-handbook 103 ahead / 2 behind. `main` remains `88b61bbf39169798fdbffbbb44c12c283aa76dfa`.
+- No merge, rebase, deployment, Pages publication, Supabase change, production DB change, Vercel setting change, force update or branch deletion occurred.
