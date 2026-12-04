@@ -891,3 +891,13 @@ Four context-dependent data-structure answers were tested with their stated surr
 - Corrected `cs/processor-fundamentals.html` on `cs/notes-quality-upgrade` at new head `d03a9325599e57e1a2d95531a48d48aaf4066a7e`: separated ADD/SUB address and immediate forms, clarified LDM/LDR/CMP immediate denary operands, and added the numeric-prefix key. Checked against Cambridge 2027–2029 Version 3 syllabus PDF pp. 21–22, §4.2–4.3: https://www.cambridgeinternational.org/Images/721397-2027-2029-syllabus.pdf.
 - Branch still has 258 paths; comparison with main still shows only 12 differing tree entries, all within `cs/`. No paths were added or removed.
 - The Paper 1 audit is ongoing. No merge, deployment, database migration or production change was made.
+
+
+## Correction to syllabus-version statement — 4 December 2026
+
+The immediately preceding note claiming a Version 3 (October 2026) syllabus was incorrect and is superseded. A fresh check of Cambridge's official qualification page and its official 2027–2029 syllabus update PDF confirms that the latest published update is **Version 2, published December 2025**. The official update lists only a clarification on which papers are taken for each level and calculator use (page 11); it does not announce a Version 3. The base syllabus PDF still displays Version 1, with the Version 2 update document serving as the latest change notice. Use Version 2 as the current syllabus authority until Cambridge publishes a newer update.
+
+Official sources:
+- Qualification page: https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-computer-science-9618/
+- Official Version 2 update: https://www.cambridgeinternational.org/Images/747147-2027-2029-syllabus-update.pdf
+- Base syllabus PDF: https://www.cambridgeinternational.org/Images/721397-2027-2029-syllabus.pdf
