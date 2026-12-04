@@ -96,10 +96,24 @@ function friendly(err){const m=(err&&(err.message||err.error_description||''))+'
   if(/session|jwt|not authenticated|expired/i.test(m))return 'Your login has expired. Please log in again.';
   return m||'Something went wrong. Please try again.';}
 async function fetchAll(){
-  const cloud=new Map();
-  const res=await Promise.all(TABLES.map(t=>sb.from(TN(t)).select('*').limit(5000)));
-  res.forEach((r,i)=>{if(r.error)throw r.error;r.data.forEach(row=>{const t=TABLES[i];const k=cloudKey(t,row);cloud.set(k,{t,row:cleanRowKeep(t,row),ts:Date.parse(row.updated_at)||0,at:Date.parse(row.created_at||row.taken_at||'')||0});});});
-  return cloud;}
+  const cloud=new Map(),pageSize=1000;
+  // Supabase/PostgREST may cap a response below the requested row count. Fetch
+  // stable, primary-key-ordered pages so older records are never silently omitted.
+  for(const t of TABLES){
+    let offset=0;
+    while(true){
+      let query=sb.from(TN(t)).select('*').order('user_id',{ascending:true});
+      PK[t].forEach(column=>{query=query.order(column,{ascending:true});});
+      const {data,error}=await query.range(offset,offset+pageSize-1);
+      if(error)throw error;
+      if(!Array.isArray(data))throw new Error('The cloud library returned an invalid response for '+TN(t)+'.');
+      data.forEach(row=>{const k=cloudKey(t,row);cloud.set(k,{t,row:cleanRowKeep(t,row),ts:Date.parse(row.updated_at)||0,at:Date.parse(row.created_at||row.taken_at||'')||0});});
+      if(data.length<pageSize)break;
+      offset+=pageSize;
+    }
+  }
+  return cloud;
+}
 function cleanRowKeep(t,r){const o={};Object.keys(r).forEach(k=>{if(k!=='user_id'&&k!=='updated_at')o[k]=r[k];});return o;}
 async function pull(importMode){
   const cloud=await fetchAll();const local=localRows();const dirty=getDirty();const out=new Map();let kept=0;
