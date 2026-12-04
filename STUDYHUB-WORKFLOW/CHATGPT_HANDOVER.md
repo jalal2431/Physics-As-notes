@@ -14,6 +14,15 @@
 - Save durable checkpoints in GitHub so work can resume after a conversation ends.
 - Keep Paper 1, Paper 2 and the workshop isolated; do not merge, deploy or change production without explicit approval.
 
+## Latest resume checkpoint — 4 December 2026, traceability refresh
+
+- PR01–PR68 appendix: **68/68 rows**, **205 exact test-name references**, **163 unique referenced names**, zero unmatched references. Repeated references are intentional. The appendix is a production-evidence map, not a full list of every test; 222 of the 385 named tests are not separately listed.
+- The seven new PR04/PR16/PR19 test names are now included in the appendix. Current test definitions remain lexer 83, parser 128, semantic 174 (**385 total**); 14 new cases remain unexecuted relative to the 371/371 historical baseline.
+- Static test-file check: all 385 test names unique; delimiters balanced across all three files. No full JavaScript execution has occurred for the expanded suite.
+- No GitHub Actions runs were returned for new test commits. One earlier Vercel status failure was due to build-rate limiting and is unrelated to test execution.
+- Latest branch comparisons with main: `cs/notes-quality-upgrade` 148/0; `cs/paper2-notes` 673/0; `cs/pseudocode-workshop` 779/0; `ai-team/operating-handbook` 103/0 (ahead/behind).
+- No merge, rebase, deletion, force update, deployment, promotion or database mutation. Browser QA remains deferred.
+
 ## Latest resume checkpoint — 4 December 2026, continued audit
 
 This entry supersedes older test counts and next-action notes below.
