@@ -552,6 +552,47 @@ var PseudocodeParserTests = (function () {
       return rejected("RETURN", "Expected an expression");
     });
 
+    test("blank and comment-only lines are accepted between IF clauses", function () {
+      var source = "IF Ready THEN\nOUTPUT 1\n\n// between branches\nELSE\n// else body follows\nOUTPUT 0\n\nENDIF";
+      var node = firstStatement(source);
+      return node.type === "IfStatement" && node.thenBody.length === 1 &&
+        node.elseBody.length === 1;
+    });
+
+    test("blank and comment-only lines are accepted between CASE branches", function () {
+      var source = "CASE OF Choice\n1: OUTPUT 1\n\n// second branch\n2: OUTPUT 2\n\nOTHERWISE: OUTPUT 0\n\nENDCASE";
+      var node = firstStatement(source);
+      return node.type === "CaseStatement" && node.branches.length === 2 &&
+        node.otherwiseBody.length === 1;
+    });
+
+    test("blank and comment-only lines are accepted before loop terminators", function () {
+      var source = "FOR I ← 1 TO 2\nOUTPUT I\n\n// end of body\nNEXT I\nREPEAT\nOUTPUT 1\n\n// post condition\nUNTIL TRUE";
+      var ast = parsed(source);
+      return ast.body[0].type === "ForStatement" &&
+        ast.body[1].type === "RepeatStatement";
+    });
+
+    test("CLOSEFILE accepts both literal and variable file identifiers", function () {
+      var ast = parsed("CLOSEFILE \"records.txt\"\nCLOSEFILE FileName");
+      return ast.body.length === 2 &&
+        ast.body[0].type === "CloseFileStatement" &&
+        ast.body[0].file.literalType === "STRING" &&
+        ast.body[1].file.name === "FileName";
+    });
+
+    test("READFILE accepts array-element and record-field destinations", function () {
+      var ast = parsed("READFILE \"data.txt\", Values[Index]\nREADFILE \"data.txt\", Student.Score");
+      return ast.body[0].target.type === "ArrayAccess" &&
+        ast.body[1].target.type === "FieldAccess";
+    });
+
+    test("NEXT identifier is optional and preserved when supplied", function () {
+      var withName = firstStatement("FOR I ← 1 TO 3\nOUTPUT I\nNEXT I");
+      var withoutName = firstStatement("FOR I ← 1 TO 3\nOUTPUT I\nNEXT");
+      return withName.nextIdentifier === "I" && withoutName.nextIdentifier === null;
+    });
+
     return {
       total: results.length,
       passed: results.filter(function (x) { return x.pass; }).length,
