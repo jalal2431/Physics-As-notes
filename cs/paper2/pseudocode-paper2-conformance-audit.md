@@ -3,7 +3,11 @@
 **Target:** 2027–2029 syllabus, Paper 2, May/June 2027 preparation
 **Scope:** Pseudocode syntax and the AS features needed by syllabus Sections 9–12
 **Authority:** Official 2027–2029 syllabus (latest linked update: Version 2, December 2025) and official 2027–2029 Pseudocode Guide for Teachers (Version 1, September 2024)
-**Status:** First-pass Paper 2 scope audit completed; one FILE terminology mismatch remains unresolved. The lexer, parser and static semantic analyser have direct passing suites; this is not a claim of exhaustive grammar conformance or runtime completion.
+**Current status (2026-12-05):** Paper 2 lexer, parser, static semantic analyser and bounded interpreter are implemented. The published workshop supports run-to-completion execution, input/output, arrays, records, procedures/functions, virtual text files and recorded-trace review within the documented AS subset. The FILE terminology mismatch remains unresolved. See [`PSEUDOCODE_RUNTIME_ACCEPTANCE.md`](PSEUDOCODE_RUNTIME_ACCEPTANCE.md) for the current runtime matrix and release limitations. Browser/mobile/keyboard acceptance and external teacher review remain open.
+
+
+
+> **Historical audit note:** Sections and dated checkpoint entries below preserve the development history. Any older statements that the interpreter, virtual files or execution UI are pending are superseded by the current implementation status and `PSEUDOCODE_RUNTIME_ACCEPTANCE.md` above. They are not current release claims.
 
 ## 1. Assessment boundary
 
@@ -15,21 +19,21 @@ Section 12 contributes program-development life cycle, program design and testin
 
 | Area | Required syntax / terms | Current grammar status |
 |---|---|---|
-| Presentation | Uppercase keywords, mixed-case identifiers, indentation, line numbering, // comments | Comments and source locations supported by lexer; visual formatting/style lint remains a UI task |
+| Presentation | Uppercase keywords, mixed-case identifiers, indentation, line numbering, // comments | Comments/source locations and non-blocking keyword-style lint are available; editor formatting remains a separate UI concern |
 | Scalar types | INTEGER, REAL, CHAR, STRING, BOOLEAN, DATE; literals including TRUE, FALSE | Grammar/lexer supported |
 | Identifiers | ASCII letters, digits, underscore; start with letter; case-insensitive identifier identity; no accented letters | Lexical form and case-insensitive symbol-table semantics supported by the static analyser |
 | Declarations | DECLARE, CONSTANT, TYPE, ENDTYPE; assignment arrow | Grammar and parser implemented; direct tests passing |
-| Arrays | ARRAY, bounds, OF, square-bracket subscripts; 1D and 2D | Grammar/parser implemented; runtime not implemented |
-| Records | TYPE ... ENDTYPE, field declarations, dot field access | Parser implemented and directly tested; runtime not implemented |
-| Input/output | INPUT, OUTPUT, comma-separated output values | Parser implemented and directly tested; runtime pending |
-| Arithmetic | +, -, *, /, DIV, MOD; / yields REAL | Parser syntax supported; static operator typing implemented; arithmetic runtime pending |
-| Comparison | >, <, >=, <=, =, <> | Parser syntax supported; static operand checks implemented; runtime pending |
-| Logic/string | AND, OR, NOT, & concatenation | Parser syntax and static typing implemented; complete logical precedence is a workshop convention because guide advises parentheses but does not define a full precedence table; runtime pending |
+| Arrays | ARRAY, bounds, OF, square-bracket subscripts; 1D and 2D | Parser, static checks and bounded runtime implemented; see runtime matrix for tested cases and limits |
+| Records | TYPE ... ENDTYPE, field declarations, dot field access | Parser, static checks and bounded runtime implemented, including record fields and composite-value copies |
+| Input/output | INPUT, OUTPUT, comma-separated output values | Runtime supports supplied input values and captured OUTPUT lines; execution is bounded |
+| Arithmetic | +, -, *, /, DIV, MOD; / yields REAL | Runtime arithmetic implemented; division-by-zero and numeric-range guards are enforced |
+| Comparison | >, <, >=, <=, =, <> | Runtime comparisons implemented, including chronological DATE-to-DATE comparisons |
+| Logic/string | AND, OR, NOT, & concatenation | Runtime logical operators and string concatenation implemented; use parentheses to make mixed logical expressions unambiguous |
 | Selection | IF, THEN, ELSE, ENDIF; CASE OF, labels, TO ranges, OTHERWISE, ENDCASE | Parser implemented and tested; non-empty CASE branches are the explicit workshop rule |
-| Iteration | FOR, TO, optional STEP, NEXT; REPEAT, UNTIL; WHILE, ENDWHILE | Parser implemented and directly tested; loop execution semantics pending runtime |
-| Procedures/functions | PROCEDURE, ENDPROCEDURE, FUNCTION, RETURNS, ENDFUNCTION, RETURN, CALL, BYVAL, BYREF | Parser implemented and tested; runtime pending |
-| Text files | OPENFILE, FOR READ/WRITE/APPEND, READFILE, WRITEFILE, CLOSEFILE, EOF | Parser and static file-lifecycle analysis implemented; virtual-file runtime pending |
-| Guide built-ins | RIGHT, LENGTH, MID, LCASE, UCASE, INT, RAND, EOF | Core guide signatures implemented statically; runtime implementations pending |
+| Iteration | FOR, TO, optional STEP, NEXT; REPEAT, UNTIL; WHILE, ENDWHILE | Runtime supports inclusive FOR, REPEAT/UNTIL and WHILE with execution-step limits |
+| Procedures/functions | PROCEDURE, ENDPROCEDURE, FUNCTION, RETURNS, ENDFUNCTION, RETURN, CALL, BYVAL, BYREF | Runtime supports routine calls, return values, BYVAL copying, BYREF aliasing and bounded call depth |
+| Text files | OPENFILE, FOR READ/WRITE/APPEND, READFILE, WRITEFILE, CLOSEFILE, EOF | In-memory virtual text-file runtime implemented; no device filesystem or network access |
+| Guide built-ins | RIGHT, LENGTH, MID, LCASE, UCASE, INT, RAND, EOF | Runtime implementations and argument checks are present; see the acceptance matrix for specific boundary tests |
 | Exam Insert functions | Additional routines and signatures supplied for a specific exam | Active Insert signature registry implemented; do not invent signatures or assume all functions are memorised |
 
 ### 2.1 Exact token classification checked against the guide index
@@ -69,21 +73,21 @@ Current conservative implementation decision:
 
 The guide states keywords are presented in uppercase and identifiers in mixed case. The current lexer accepts keyword spelling case-insensitively for convenience. This is more permissive than the published presentation convention. Keep examples uppercase and add a non-blocking style diagnostic for non-uppercase keywords before release. Identifier identity itself must remain case-insensitive.
 
-## 6. Existing implementation evidence
+## 6. Current implementation evidence
 
-- Lexer, parser/AST builder and static semantic analyser are implemented. Latest direct-source suites: lexer 81/81, parser 123/123 and semantic analyser 167/167 (371/371 total, zero failures). These are isolated source executions, not CI.
-- Static grammar reference scan: 68 named productions; the scan accounts for illustrative A ... Z / a ... z character-class notation and documented semantic aliases. The production traceability matrix distinguishes direct, indirect and partial evidence; the aggregate test count is not proof that every production has an independent positive/negative pair.
-- The 31 end-to-end vectors are acceptance criteria only and have not been executed. Interpreter, virtual file system, actual runtime file I/O, execution worker, editor UI and debugger are not implemented.
+- Lexer, parser/AST builder, static semantic analyser and bounded runtime are implemented. Their direct suites are run in CI; the runtime acceptance matrix records specific supported behaviours and unimplemented boundaries.
+- The runtime executes the parsed AST only; it does not evaluate student source as JavaScript. It provides bounded execution, virtual in-memory files, output capture, variable snapshots and recorded-trace review.
+- The workshop UI is published at `workshop.html`. It is a run-to-completion interpreter with trace navigation, not a live pause/resume debugger or execution worker.
+- The 68-production grammar traceability matrix remains useful evidence, but aggregate test counts do not prove that every production has an independent positive/negative pair. See `PSEUDOCODE_RUNTIME_ACCEPTANCE.md` for the current acceptance status.
 
-## 7. Required next gates
+## 7. Remaining release gates
 
-1. Resolve or explicitly retain the FILE terminology question after checking official exam Inserts.
-2. Add an exam-style keyword-case lint while preserving forgiving editor parsing.
-3. Continue reconciling all 68 grammar productions with positive and negative parser tests; PR01–PR68 is a backlog, not an exhaustive pass claim.
-4. Expand semantic edge-case tests and compare representative Paper 2 questions, mark schemes and examiner reports against the grammar and notes.
-5. Specify a bounded virtual file system before implementing runtime file semantics.
-6. Implement arithmetic, arrays/records, control flow and routines in separately tested runtime stages.
-7. Keep Paper 4/A2 syntax excluded unless explicitly requested as a separate feature.
+1. Resolve or explicitly retain the FILE terminology mismatch using official exam Inserts or Cambridge clarification; do not invent a FILE declaration syntax.
+2. Continue reconciling all 68 grammar productions with independent positive/negative tests; the production map is not an exhaustive conformance certificate.
+3. Expand semantic/runtime edge cases and compare representative Paper 2 questions, mark schemes and examiner reports against the grammar and notes.
+4. Complete live browser, mobile, keyboard and accessibility acceptance; source-level tests do not replace learner-facing interaction checks.
+5. Obtain external teacher review and a timed student trial, especially for Section 12, which remains a teaching draft.
+6. Keep Paper 4/A2 syntax excluded unless explicitly requested as a separate feature.
 
 ## 8. Routine-body grammar audit
 
