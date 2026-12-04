@@ -311,6 +311,18 @@ var PseudocodeLexerTests = (function () {
       ], { dateFormat: "yyyy-mm-dd" });
     });
 
+    test("all supported task-stated DATE format patterns tokenize", function () {
+      var cases = [
+        ["04-12-2026", "dd-mm-yyyy"],
+        ["12-31-2026", "mm-dd-yyyy"],
+        ["2026/12/04", "yyyy/mm/dd"]
+      ];
+      return cases.every(function (item) {
+        var result = PseudocodeLexer.lex(item[0], { dateFormat: item[1] });
+        return result.length === 2 && result[0].type === "DATE_LITERAL" && result[0].raw === item[0];
+      });
+    });
+
     test("configured DATE format validates real calendar dates", function () {
       try {
         PseudocodeLexer.lex("31/04/2026", { dateFormat: "dd/mm/yyyy" });
