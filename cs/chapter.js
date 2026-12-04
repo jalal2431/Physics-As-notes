@@ -3,6 +3,10 @@
 const $=id=>document.getElementById(id);
 const get=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}};
 const set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+function isRecord(v){return !!v&&typeof v==='object'&&!Array.isArray(v);}
+function normaliseQuizRecord(value,chapter,total){const root=isRecord(value)?value:{};const entry=isRecord(root[chapter])?root[chapter]:{};entry.answered=Number.isFinite(entry.answered)&&entry.answered>=0?Math.floor(entry.answered):0;entry.correct=Number.isFinite(entry.correct)&&entry.correct>=0?Math.floor(entry.correct):0;entry.total=total;root[chapter]=entry;return root;}
+function normaliseHistoryRecord(value,chapter){const root=isRecord(value)?value:{};const entry=isRecord(root[chapter])?root[chapter]:{};entry.attempts=Number.isFinite(entry.attempts)&&entry.attempts>=0?Math.floor(entry.attempts):0;entry.best=Number.isFinite(entry.best)&&entry.best>=0?Math.min(100,Math.floor(entry.best)):0;entry.last=typeof entry.last==='string'?entry.last:'';entry.wrong=Array.isArray(entry.wrong)?entry.wrong.filter(id=>typeof id==='string'&&id.length<=128):[];root[chapter]=entry;return root;}
+function normaliseHistoryArray(value){return Array.isArray(value)?value.filter(isRecord):[];}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const CH='ir';
 const LOS=[
@@ -105,15 +109,15 @@ function buildMCQ(){
   const i=+card.dataset.q,q=MCQ[i],pick=+b.dataset.opt;card.dataset.done='1';answered++;const ok=pick===q.a;if(ok)correct++;else wrong.push('ir-q'+String(i+1).padStart(2,'0'));
   card.querySelectorAll('[data-opt]').forEach((x,j)=>{x.disabled=true;if(j===q.a)x.classList.add('right');else if(j===pick)x.classList.add('wrong');});
   card.querySelector('[data-result]').textContent=ok?'Correct':'Not quite';card.classList.add('done');
-  const quiz=get('cs-quiz',{});quiz[CH]={answered:(quiz[CH]?.answered||0)+1,correct:(quiz[CH]?.correct||0)+(ok?1:0),total:MCQ.length};set('cs-quiz',quiz);
-  const hq=get('cs-hq',{});hq[CH]=hq[CH]||{attempts:0,best:0,last:'',wrong:[]};const qid='ir-q'+String(i+1).padStart(2,'0');hq[CH].wrong=ok?hq[CH].wrong.filter(id=>id!==qid):Array.from(new Set(hq[CH].wrong.concat(qid)));set('cs-hq',hq);
+  const quiz=normaliseQuizRecord(get('cs-quiz',{}),CH,MCQ.length);quiz[CH].answered+=1;quiz[CH].correct+=ok?1:0;set('cs-quiz',quiz);
+  const hq=normaliseHistoryRecord(get('cs-hq',{}),CH);const qid='ir-q'+String(i+1).padStart(2,'0');hq[CH].wrong=ok?hq[CH].wrong.filter(id=>id!==qid):Array.from(new Set(hq[CH].wrong.concat(qid)));set('cs-hq',hq);
   if(answered===MCQ.length){finishQuiz(correct,MCQ.length,wrong);}
  });
  box.addEventListener('click',e=>{const b=e.target.closest('[data-reveal]');if(b)b.closest('.mcq').classList.add('done');});
 }
 function finishQuiz(score,total,wrong){
- const hq=get('cs-hq',{});hq[CH]=hq[CH]||{attempts:0,best:0,last:'',wrong:[]};hq[CH].attempts++;hq[CH].best=Math.max(hq[CH].best||0,Math.round(score/total*100));hq[CH].last=score+'/'+total;set('cs-hq',hq);
- const hist=get('cs-qh',[]);hist.push({id:'cs-'+Date.now().toString(36),ch:CH,score,total,wrong,at:Date.now()});set('cs-qh',hist.slice(-100));
+ const hq=normaliseHistoryRecord(get('cs-hq',{}),CH);hq[CH].attempts++;hq[CH].best=Math.max(hq[CH].best,Math.round(score/total*100));hq[CH].last=score+'/'+total;set('cs-hq',hq);
+ const hist=normaliseHistoryArray(get('cs-qh',[]));hist.push({id:'cs-'+Date.now().toString(36),ch:CH,score,total,wrong,at:Date.now()});set('cs-qh',hist.slice(-100));
  const el=document.createElement('div');el.className='note';el.innerHTML='<b>Quiz complete:</b> '+score+' / '+total+' correct ('+Math.round(score/total*100)+'%). '+(wrong.length?'You can retry missed questions from the dashboard.':'Excellent — no missed questions in this attempt.');$('mcq-list').prepend(el);
 }
 const STRUCT=[
