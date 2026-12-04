@@ -137,3 +137,12 @@
 - Normal lexer/parser input remains case-insensitive; style diagnostics do not block parsing.
 - Regression suite: 59/59 passing after configurable DATE formats and style-lint additions.
 - Indentation, line numbering, monospaced rendering and other visual conventions remain UI work.
+
+
+## Latest continuation checkpoint — 4 December 2026
+- Configurable DATE lexing implemented: `PseudocodeLexer.lex(source, { dateFormat })`; default `dd/mm/yyyy`, with six supported explicit formats. Task context must be passed by the future parser/editor; no locale guessing.
+- Added non-blocking exam-style keyword uppercase warnings through `PseudocodeLexer.lintStyle`; ordinary lexing remains case-insensitive.
+- Re-fetched and executed lexer suite: **59/59 passed**. Latest lexer SHA: `b9e67eb7cabb5977788c6373866bba8bd2ffc3d6`; test SHA: `1f0a17403b7576e742f003dee7d394a51b897245`.
+- Added a complete 68-production positive/negative parser test matrix, PR01–PR68, in `pseudocode-workshop-parser-test-plan.md`. These cases are planned only; no parser exists and none have been executed.
+- Grammar and coverage docs updated with DATE configuration, style lint, and the 68-production gate.
+- Remaining major work: validate every PR case against grammar and refine false/ambiguous cases; implement parser/AST only after the gate; then semantic analyser/interpreter tests. FILE declaration wording remains unresolved. No production merge/deployment.
