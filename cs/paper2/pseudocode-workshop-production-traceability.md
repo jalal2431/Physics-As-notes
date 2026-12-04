@@ -8,8 +8,8 @@
 - Grammar: 68 named productions.
 - Lexer suite: 77/77 passing.
 - Parser suite: 105/105 passing.
-- Static semantic suite: 110/110 passing (tracked separately from grammar production coverage).
-- Four-chapter syntax integration: 212 text fences = 169 complete programs, 13 standalone expressions, 3 expression lists, and 27 deliberately schematic/incomplete/non-source teaching blocks.
+- Static semantic suite: 120/120 passing (tracked separately from grammar production coverage).
+- Four-chapter syntax integration: 210 text fences = 167 complete programs, 13 standalone expressions, 3 expression lists, and 27 deliberately schematic/incomplete/non-source teaching blocks.
 - The parser is syntax-only. This matrix does not prove type correctness, runtime behaviour, algorithm correctness or full Paper 2 syllabus coverage.
 - “Direct” means a named test specifically exercises the production or its central construct. “Indirect” means the production is exercised through a containing production. “Partial” means at least one important positive/negative path remains to be added.
 
@@ -126,7 +126,7 @@ Top-level file lifecycle static analysis is now included in pseudocode-semantic-
 - Lexer: **77/77** direct tests passing.
 - Parser: **105/105** direct tests passing.
 - Semantic analyser: **120/120** direct tests passing, including FILECALL01–FILECALL29 for routine/interprocedural file lifecycle and filename identity.
-- Four-chapter parser integration rerun: 212 text fences = 169 complete programs, 13 standalone expressions, 3 expression lists and 27 excluded non-source/incomplete blocks.
+- Four-chapter parser integration rerun: 210 text fences = 167 complete programs, 13 standalone expressions, 3 expression lists and 27 excluded non-source/incomplete blocks.
 - These results do not establish exhaustive PR01–PR68 coverage. The map remains conservative: direct, indirect and partial statuses are distinct, and untested production-level positive/negative cases remain backlog.
 - Runtime, virtual files, real I/O, debugger and execution UI remain unimplemented.
 
@@ -185,3 +185,10 @@ Latest direct suites: lexer **77/77**, parser **101/101**, semantic analyser **1
 ## Argument-list and RETURN negative cases — 4 December 2026
 
 Added four parser tests for leading and doubled procedure-call argument commas, leading function-call argument comma, and RETURN without a value. PR37 now has direct trailing/leading/doubled comma rejection coverage; PR38 has direct missing-value rejection. Current direct suites: lexer **77/77**, parser **105/105**, semantic analyser **120/120** (**302/302** total).
+
+
+## Latest parser integration and separator/file-target coverage — 4 December 2026
+
+Added six parser tests for blank/comment-only separators between IF clauses and CASE branches, blank/comment separators before loop terminators, CLOSEFILE literal and variable operands, READFILE array-element and record-field destinations, and optional NEXT identifier preservation. Current direct suites: lexer **77/77**, parser **111/111**, semantic analyser **120/120**.
+
+Re-ran the current Sections 9–12 text fences: 210 total = 167 complete programs, 13 standalone expressions, 3 expression lists and 27 schematic/incomplete/non-source blocks. All 183 complete programs/expressions parse; the 27 excluded blocks are not candidate source programs. This supersedes the earlier 212-fence count from the prior extraction method. PR01–PR68 remains a partial/indirect conformance matrix.
