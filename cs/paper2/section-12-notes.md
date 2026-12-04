@@ -1018,6 +1018,14 @@ It may include:
 
 A test plan makes the tests repeatable and allows actual results to be compared with expected results.
 
+**Important timing distinction:**
+- Before testing, define the test data and the expected result from the specification.
+- When the program is run, record the actual result.
+- Compare actual with expected and record Pass or Fail.
+- If a fault is corrected, repeat the relevant tests (regression testing) and update the recorded results.
+
+Do not invent an actual result before the test has been performed. An expected result is what *should* happen; an actual result is what *did* happen.
+
 ## 7.3 Strategy versus plan
 
 | Test strategy | Test plan |
