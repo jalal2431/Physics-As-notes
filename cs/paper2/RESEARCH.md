@@ -936,3 +936,12 @@ The workshop branch's current direct CI suite is **402/402 passing**: lexer 83/8
 Recent static semantic additions cover core built-in arity/type edges, BYVAL/BYREF marker switching, forward routine calls, constant expressions in array bounds, routine-local/global constant scope, and the 1D/2D array/record assignment matrix. The PR01–PR68 appendix remains 68 productions, 205 references, 163 unique referenced names, zero unmatched references.
 
 Actual interpreter execution, physical/virtual file I/O, runtime parameter copy/reference behaviour, debugger/stepper and browser acceptance remain unimplemented. No merge, deployment, production promotion or database mutation was performed.
+
+
+## 2026-12-04 — Latest pseudocode workshop CI checkpoint (405 tests)
+
+The workshop regression inventory now contains lexer 83, parser 128 and semantic 194 (**405 named tests**). The latest successful GitHub Actions run is **47351363821**, testing source commit `611fe6c0f1b1a0c4273a64257b8cb5c29ea3342b`: **405/405 passed, zero failures**. The six lexer/parser/semantic implementation and test blobs were re-fetched at the tested commit and current workshop branch head and match exactly; subsequent changes were documentation-only.
+
+Recent additions include SEM34 1D/2D array and record assignment compatibility, SEM39 routine-local/global constant scope, SEM32 DATE format evidence reconciliation, and SEM50 registered Insert DATE function argument/return-type checks. The PR01–PR68 appendix remains 68 production rows, 205 references, 163 unique referenced names, zero unmatched references.
+
+The successful CI run validates lexer/parser/static semantic regression tests only. Actual pseudocode execution, file I/O, runtime parameter semantics, debugger, browser and accessibility acceptance remain future work.
