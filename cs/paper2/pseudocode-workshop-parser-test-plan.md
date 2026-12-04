@@ -338,3 +338,8 @@ The current grammar has **68 named productions**. Every production must have at 
 ### Identifier case convention
 
 The same non-blocking style lint also reports multi-character identifiers that are entirely lowercase or entirely uppercase, using `STYLE_IDENTIFIER_MIXED_CASE`. It accepts PascalCase/camelCase spellings and conventional one-character identifiers such as `i` and `j`. This is a presentation warning only; identifiers remain case-insensitive for symbol resolution, and the linter does not rename or reject them.
+
+
+### Built-in function names and identifier-style lint
+
+The guide writes built-in function names in uppercase (RIGHT, LENGTH, MID, LCASE, UCASE, INT, RAND and EOF). They are not reserved language keywords, so the lexer continues to emit them as identifiers for function-call parsing, but the style linter exempts these exact guide-defined names from the mixed-case identifier warning. The exam Insert may define additional function names; future lint configuration should allow those names to be registered rather than hard-coding a broader set of reserved words.
