@@ -664,7 +664,9 @@ OUTPUT Total</code></pre>
 <p>(a) An IF statement is missing <code>ENDIF</code>. [3]   (b) A program calculates an average using <code>Total / (Count + 1)</code> when <code>Count</code> is the number of values. [3]   (c) An array is declared with bounds 1 to 5, but a loop accesses indices 0 to 5. [3]</p>
 <details>
 <summary>Suggested answer and marking guidance</summary>
-<p>(a) Syntax error — add the missing <code>ENDIF</code> to close the IF statement.   (b) Logic error — change the divisor to <code>Count</code>, after ensuring <code>Count</code> is greater than zero.   (c) Run-time error — change the loop bounds to match the declared array bounds, 1 to 5.</p>
+<p>(a) <strong>Syntax error.</strong> The IF structure is incomplete because its required closing keyword is missing. Add <code>ENDIF</code> to close the IF statement.</p>
+<p>(b) <strong>Logic error.</strong> The program can execute, but the average is calculated incorrectly because <code>Count + 1</code> is not the number of values. Divide by <code>Count</code> instead, after ensuring <code>Count</code> is greater than zero.</p>
+<p>(c) <strong>Run-time error.</strong> The loop attempts to access index 0, which is outside the declared array bounds of 1 to 5. Change the loop to use indices 1 to 5.</p>
 </details>
 <h3 id="question-13-dry-run-4">Question 13 — Dry run [4]</h3>
 <p>Explain how a dry run can help identify a logic error.</p>
