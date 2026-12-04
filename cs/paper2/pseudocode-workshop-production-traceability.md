@@ -371,3 +371,12 @@ The previous note that the 14 added cases were unexecuted is superseded. The bra
 The first CI attempt exposed only a parser-test selection mistake and a suite-result-shape assumption in the runner; both were corrected before the successful run. The parser test now inspects the assignment at `ast.body[1]` after the declaration. The workflow derives failure details from each suite's `results` array, accommodating the different `failed` property shapes.
 
 The exact named-test appendix remains 68/68 production rows, 205 references, 163 unique referenced test names, zero unmatched references; all 385 test names are unique. Passing these tests confirms the current lexer/parser/static-semantic regression suites only. It does not implement or validate actual execution, runtime file I/O, debugger/UI behaviour, or browser acceptance.
+
+
+## Latest semantic regression inventory — 4 December 2026
+
+Two further SEM21/SEM38 tests now cover explicit BYVAL/BYREF mode switching: BYVAL resets a prior BYREF group for following parameters, and BYREF mode continues after a BYVAL-to-BYREF transition. These are semantic tests, not new grammar-production references.
+
+Current named test definitions: lexer **83**, parser **128**, semantic analyser **183** (**394 total**). All names are unique. The latest direct CI run is **394/394 passed**, zero failures (run `47349386421`, tested commit `03a373e58d019aabb3707608805e39f1826495e9`). The six lexer/parser/semantic implementation and test blobs were unchanged after the tested commit; later commits only update documentation.
+
+The PR01–PR68 appendix remains **68/68 production rows**, **205 references**, **163 unique referenced test names**, zero unmatched references. The two new semantic tests do not alter the grammar-production reference count. Runtime BYVAL copying, BYREF aliasing and actual routine execution remain unimplemented.
