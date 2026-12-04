@@ -291,8 +291,26 @@ var PseudocodeLexer = (function () {
     return tokens;
   }
 
+  function lintStyle(sourceText, options) {
+    var tokens = lex(sourceText, options);
+    var diagnostics = [];
+    tokens.forEach(function (token) {
+      if (token.type === "KEYWORD" && token.raw !== token.value) {
+        diagnostics.push({
+          code: "STYLE_KEYWORD_UPPERCASE",
+          severity: "warning",
+          message: "Cambridge pseudocode keywords should be written in uppercase.",
+          line: token.line,
+          column: token.column
+        });
+      }
+    });
+    return diagnostics;
+  }
+
   return {
     lex: lex,
+    lintStyle: lintStyle,
     keywords: Array.from(KEYWORDS).sort(),
     operators: Array.from(WORD_OPERATORS).sort()
   };
