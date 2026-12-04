@@ -895,3 +895,22 @@ Read-only audit of `cs/notes-quality-upgrade` Chapter 1 (`cs/information-represe
 
 ### Limitations
 This was static source/content review, not browser execution, screen-reader testing, responsive visual QA or a fresh runtime test of the interactive calculations. No Paper 1 code was modified. The previously recorded Paper 1 browser-acceptance and cloud-sync gates remain open.
+
+
+## 2026-12-04 — Paper 1 Chapter 1 and cross-chapter dashboard consistency audit
+
+### Chapter 1 source/content review
+- Read-only audit of `cs/notes-quality-upgrade` Chapter 1 (`cs/information-representation.html`, `cs/chapter.js`, `cs/app.js`); no Chapter 1 source change was needed.
+- Reviewed all 15 MCQ keys/explanations and all 13 structured-answer mark points/calculations. Checked binary/hex conversions, BCD, signed ranges/two's complement, overflow, pixel depth/bitmap size, sampling rate/resolution/channel counts, Unicode U+0041, RLE and the combined bitmap/audio size. The structured set totals 48 marks. All MCQ answer indices are within the four-option range and all structured questions have positive mark allocations.
+- Reviewed the base-conversion, minimum-bit-width, BCD, character/UTF-8, two's-complement, signed add/subtract, bitmap-size, sound-size/quantisation, RLE and bitmap/vector-choice tool source. Edge checks include invalid digits, unsafe numeric ranges, invalid signed widths, invalid character length, invalid dimensions, non-positive sound settings and escaped RLE text.
+- Chapter 1 page static checks: 74 IDs, zero duplicates, 12 local anchors, zero broken anchors, 45 unique literal DOM references all resolved, and 22/22 form controls inside labels. Its 17 learning outcomes and 17 objective codes are consistent.
+
+### Four-chapter dashboard/chapter alignment
+- Compared dashboard objective descriptions with chapter-script `LOS` arrays. Found stale Communication dashboard wording for CSMA/CD (it still said “collision detection and avoidance”, while the chapter correctly described collision detection, jam signalling and random back-off). Also found minor wording drift in the client-server/peer-to-peer and WWW objectives.
+- Corrected `cs/app.js` to match the chapter wording for CSMA/CD and the client-server objective; changed the Communication chapter's “WWW” to the full “World Wide Web” phrase so dashboard and chapter wording match exactly.
+- Rechecked all four chapters: objective descriptions match **17/17, 15/15, 13/13 and 17/17**; objective-code arrays match where separately declared; dashboard lab registries match chapter tool IDs (**9/9, 11/11, 8/8, 11/11**).
+- All four pages have zero duplicate IDs, zero broken local fragment links and zero unresolved literal JS DOM references. All 65 input/select/textarea controls across the four pages are wrapped in labels.
+- The six shared source files `app.js`, `communication.js`, `chapter.js`, `hardware.js`, `processor-fundamentals.js` and `sync.js` have identical blob SHAs across `cs/notes-quality-upgrade`, `cs/paper2-notes` and `cs/pseudocode-workshop`.
+
+### Limits
+This is source/content/static wiring verification. No browser, screen-reader, responsive visual, end-to-end cloud-sync or fresh JavaScript runtime test was performed in this pass. The Paper 1 preview/browser acceptance gate remains open. No merge, deployment, migration or production change.
