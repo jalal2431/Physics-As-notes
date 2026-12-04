@@ -284,6 +284,10 @@
     body.forEach(function (item) {
       if (item.type !== "ProcedureDeclaration" && item.type !== "FunctionDeclaration") return;
       var isFunction = item.type === "FunctionDeclaration";
+      if (self.functionRegistry[key(item.name)]) {
+        self.addDiagnostic("SEM010", "Routine name '" + item.name + "' conflicts with a guide/Insert function name.", item);
+        return;
+      }
       var params = (item.parameters || []).map(function (parameter) {
         var type = self.resolveType(parameter.dataType, self.globalScope);
         if (isFunction && parameter.mode === "BYREF") {
@@ -548,24 +552,27 @@
   };
 
   Analyzer.prototype.checkFileIdentifier = function (node, scope) {
-    var type = this.inferExpression(node, scope);
     if (!node || (node.type !== "Literal" && node.type !== "Identifier")) {
+      this.inferExpression(node, scope);
       this.addDiagnostic("SEM014", "File identifier must be a filename STRING literal or STRING variable.", node);
       return;
     }
-    if (node.type === "Literal" && node.literalType !== "STRING") {
-      this.addDiagnostic("SEM014", "File identifier literal must be a STRING.", node);
+    if (node.type === "Literal") {
+      if (node.literalType !== "STRING") this.addDiagnostic("SEM014", "File identifier literal must be a STRING.", node);
       return;
     }
-    if (node.type === "Identifier") {
-      var symbol = lookup(scope, node.name);
-      if (!symbol || (symbol.kind !== "variable" && symbol.kind !== "constant" && symbol.kind !== "parameter")) {
-        this.addDiagnostic("SEM014", "File identifier variable '" + node.name + "' must be declared.", node);
-        return;
-      }
-      if (!isUnknown(type) && type.name !== "STRING") {
-        this.addDiagnostic("SEM014", "File identifier variable must have type STRING.", node);
-      }
+    var symbol = lookup(scope, node.name);
+    if (!symbol) {
+      this.inferExpression(node, scope);
+      return;
+    }
+    if (symbol.kind !== "variable" && symbol.kind !== "constant" && symbol.kind !== "parameter") {
+      this.inferExpression(node, scope);
+      return;
+    }
+    var type = symbol.type || UNKNOWN;
+    if (!isUnknown(type) && type.name !== "STRING") {
+      this.addDiagnostic("SEM014", "File identifier variable must have type STRING.", node);
     }
   };
 
@@ -666,7 +673,10 @@
         return;
       case "WriteFileStatement":
         this.checkFileIdentifier(node.file, scope);
-        this.inferExpression(node.value, scope);
+        valueType = this.inferExpression(node.value, scope);
+        if (!isUnknown(valueType) && valueType.name !== "STRING") {
+          this.addDiagnostic("SEM014", "WRITEFILE data must be a STRING value; convert other types explicitly if the active Insert supplies a conversion function.", node.value);
+        }
         return;
       case "CloseFileStatement":
         this.checkFileIdentifier(node.file, scope);
