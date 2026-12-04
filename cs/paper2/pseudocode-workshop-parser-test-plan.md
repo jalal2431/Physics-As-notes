@@ -475,3 +475,10 @@ This completes the current static routine-level file-lifecycle gate only. It doe
 Added FILECALL19–FILECALL20 for unreachable file operations after IF/CASE constructs that return on every path. The static file-flow pass now terminates block analysis after guaranteed RETURN paths, preventing false leak reports from unreachable statements. A one-branch early return remains conservatively merged with the continuing path.
 
 Latest direct suites: lexer **77/77**, parser **81/81**, semantic analyser **97/97**.
+
+
+## 18. Filename alias and parameter write-back regressions — 4 December 2026
+
+Added FILECALL21–FILECALL29 for known STRING filename-value propagation: literal assignment aliases, STRING-to-STRING aliases, branch agreement/disagreement, BYVAL-local reassignment, and direct/nested BYREF write-back to caller variables. The analyser records only statically proven literal identities and does not guess when control-flow paths disagree.
+
+Latest direct committed-source suites: lexer **77/77**, parser **81/81**, semantic analyser **106/106**. This remains static analysis; computed runtime STRING values and actual file contents are outside the current implementation.
