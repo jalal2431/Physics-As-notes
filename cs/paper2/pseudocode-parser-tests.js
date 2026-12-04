@@ -96,7 +96,7 @@ var PseudocodeParserTests = (function () {
     test("INPUT accepts a record field target", function () {
       var node = firstStatement("INPUT Student.Score");
       return node.type === "InputStatement" && node.target.type === "FieldAccess" &&
-        node.target.field === "Score";
+        node.target.field.name === "Score";
     });
 
     test("OUTPUT parses comma-separated expressions", function () {
@@ -112,7 +112,7 @@ var PseudocodeParserTests = (function () {
 
     test("CASE supports same-line statements, ranges and OTHERWISE", function () {
       var node = firstStatement("CASE OF Move\n1 TO 3: OUTPUT 1\n4: OUTPUT 2\nOTHERWISE: OUTPUT 0\nENDCASE");
-      return node.type === "CaseStatement" && node.branches.length === 2 &&
+      return node.type === "CaseStatement" && node.selector.type === "Identifier" && node.branches.length === 2 &&
         node.branches[0].values[0].upper.value === 3 &&
         node.otherwiseBody.length === 1;
     });
