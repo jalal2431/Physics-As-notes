@@ -639,3 +639,21 @@ Latest verified snapshot:
 - Notes branch comparison from the previous checkpoint: **31 commits ahead, 0 behind**. Workshop branch: **4 commits ahead, 0 behind**.
 
 Content corrections/additions in this review include duplicate declaration removal, REAL accumulator literal corrections, linked-list link-trace correction, whole-record and whole-array assignment rules, Cambridge pseudocode presentation conventions, stack/circular-queue array traces, file first-record mode guidance, and state-transition initial/input-output labels. The FILE type declaration ambiguity remains explicitly unresolved rather than guessed. External teacher/learner review remains pending. No production merge or deployment.
+
+
+## Latest checkpoint — deeper Paper 2 content and HTML review — 4 December 2026
+
+Recent work on `cs/paper2-notes`:
+
+- Expanded Section 12 structure-chart teaching to cover module rectangles, parent/child call relationships, selection diamonds for either/or branches, curved-arrow repetition, directional open-circle data parameter/return markers and filled-circle control/flag markers. Strengthened Question 27 to test selection and parameter/return direction.
+- Clarified Section 10 queue pointer convention: Rear means the last occupied position; the next enqueue advances it before storing.
+- Synchronized HTML and Markdown chapter examples. Restored whole-record and whole-array assignment, corrected the linked-list insertion/deletion example, changed REAL initial values to 0.0, restored the input statement in a nested IF example, removed a duplicate declaration from the CASE range example, formatted the RAND/INT composition as code, and aligned state-transition labels.
+
+Verification:
+- 229/229 Markdown code/diagram blocks have matching HTML PRE blocks after entity normalization.
+- Four HTML pages: no duplicate IDs and no broken in-page anchors.
+- 215 text/pseudocode fences: 171 complete programs, 13 standalone expressions, 3 expression lists and 28 intentional diagrams/data/templates/incomplete teaching fragments.
+- Direct-source tests: lexer 81/81, parser 123/123, semantic analyser 167/167 = 371/371. Isolated source execution, not CI.
+- Semantic sweep of parser-valid examples is diagnostic-only because many examples are intentionally isolated. The one function-return completeness diagnostic is the deliberate incorrect example in Question 23; no SEM002 type-compatibility or SEM005 array-bound diagnostics were found.
+
+No production merge/deployment. Continue the manual question/answer validation against syllabus, pseudocode guide and past-paper mark schemes. External teacher review and timed learner testing remain open.
