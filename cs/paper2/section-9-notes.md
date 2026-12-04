@@ -676,6 +676,8 @@ It is not a specific programming language. Its purpose is to communicate the alg
 Example:
 
 ```text
+DECLARE Mark : INTEGER
+
 INPUT Mark
 IF Mark >= 50 THEN
     OUTPUT "Pass"
