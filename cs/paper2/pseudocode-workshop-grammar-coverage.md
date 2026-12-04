@@ -99,3 +99,6 @@ The current Section 9–12 Markdown notes were re-fetched and 210 candidate fenc
 ## Expanded semantic acceptance plan
 
 The parser conformance plan now defines SEM01–SEM35 for guide-derived semantics and runtime behaviour: arithmetic result/range rules, array and record assignment, array slice rejection, loop boundaries, CASE first-match behaviour, parameter passing and RETURN, text-file modes/EOF, built-in signatures, task-specific DATE formats, constant/type checking, and the unresolved FILE declaration question. These are planned acceptance cases, not executed tests; no semantic runtime exists yet.
+
+
+DATE and built-in follow-up: SEM32 now explicitly records that the current lexer only supports default dd/mm/yyyy literals, while the guide allows the task to state a date format. SEM36 covers the documented string built-in examples/behaviour; SEM37 tracks negative INT semantics as an open convention because the guide's example is positive only. These remain planned, not executed.
