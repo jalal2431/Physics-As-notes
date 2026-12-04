@@ -1965,3 +1965,16 @@ The workshop remains a lexer, recursive-descent parser, AST and static semantic 
 - Re-fetched all six implementation/test source files at the tested commit and current branch head; all six blob SHAs match exactly. Later changes are documentation-only.
 - PR01–PR68 appendix remains 68 production rows, 205 references, 163 unique referenced names, zero unmatched references.
 - Static constant-bound analysis is covered; runtime evaluation and broader constant-expression contexts remain separate future work.
+
+
+## 2026-12-04 — Official Cambridge source-version and scope clarification
+
+A fresh check of the official Cambridge 2027–2029 documents found a version-label inconsistency that supersedes earlier notes describing Version 2 as the current syllabus:
+- The currently served 2027–2029 syllabus PDF's change-history page 48 identifies **Version 3, published October 2026**, and says its only change is an updated weblink on page 43.
+- The same PDF cover still displays **Version 2**, and the separate syllabus-update PDF still describes Version 2 (December 2025). Record this as an internal version-metadata inconsistency rather than silently choosing one label.
+- The Version 2 assessment clarification (which papers are taken at each level and calculator use) remains part of the current syllabus text. The Version 3 note reports no teaching/content change, so the established Paper 2 Sections 9–12 pseudocode scope and Paper 4 Sections 19–20 code scope are unchanged.
+- The official 2027–2029 Pseudocode Guide for Teachers remains **Version 1 (September 2024)**.
+- The pseudocode guide says continuation lines should align and are not numbered; it does not prescribe every legal line-break position. Accordingly, the new parser tests for line breaks after an assignment operator and inside delimiters are recorded as implementation robustness/formatting support, not as claims that Cambridge explicitly requires those exact continuation positions.
+- For SEM39, the guide says constants are normally declared at the start unless it is desirable to restrict their scope. It does not state a general same-name local/global variable shadowing or nested-block scope policy. Keep that convention unresolved; do not enforce a guessed shadowing rule.
+
+Official sources: 2027–2029 syllabus PDF (change-history page 48); 2027–2029 Pseudocode Guide for Teachers (Version 1, cover and Section 1.4).
