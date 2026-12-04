@@ -41,6 +41,8 @@
 <label for="pw-source"><strong>Your pseudocode</strong></label>
 <textarea id="pw-source" class="pw-editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Cambridge pseudocode editor"></textarea>
 <div class="pw-row"><button class="btn" id="pw-run" type="button">▶ Run program</button><button class="btn g" id="pw-reset" type="button">Reset results</button></div>
+<div class="pw-row"><span id="pw-example-level" class="pw-muted">Beginner example</span><button class="btn g" id="pw-test" type="button">Run example test cases</button></div>
+<div id="pw-test-results" class="pw-diag" aria-live="polite">Run the example test cases to check the current editor code against expected outputs.</div>
 <div class="pw-callout">Safety: this is an interpreter for the supported Cambridge AS pseudocode subset. It does not execute JavaScript, access your files, use the network or connect to your account. Execution has step, output, array and recursion limits.</div>
 <div class="pw-panel"><h3>Input values</h3><p class="pw-muted">Enter one value per line, in the same order as the program's INPUT statements. Use TRUE/FALSE for BOOLEAN and dd/mm/yyyy for DATE.</p><textarea id="pw-inputs" class="pw-input" spellcheck="false" aria-label="Program input values" placeholder="Amina&#10;72"></textarea></div>
 <div class="pw-panel"><h3>Virtual text files</h3><p class="pw-muted">Optional initial files, one per line: <code>filename.txt=first line|second line</code>. These files exist only for this run.</p><textarea id="pw-files" class="pw-input" spellcheck="false" aria-label="Initial virtual text files" placeholder="Input.txt=alpha|beta"></textarea></div>
@@ -59,5 +61,5 @@
 <footer class="wrap"><span>StudyHub · Independent student project · Cambridge 9618 AS subset.</span></footer>
 <script defer src="../../config.js"></script><script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
 <script defer src="../sync.js"></script><script defer src="../../platform/switcher.js"></script>
-<script defer src="pseudocode-lexer.js"></script><script defer src="pseudocode-parser.js"></script><script defer src="pseudocode-semantic-analyser.js"></script><script defer src="pseudocode-runtime.js"></script><script defer src="pseudocode-workshop.js"></script>
+<script defer src="pseudocode-lexer.js"></script><script defer src="pseudocode-parser.js"></script><script defer src="pseudocode-semantic-analyser.js"></script><script defer src="pseudocode-runtime.js"></script><script defer src="pseudocode-test-cases.js"></script><script defer src="pseudocode-workshop.js"></script>
 </body></html>
