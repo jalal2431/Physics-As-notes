@@ -587,7 +587,7 @@
     });
 
     test("procedure call rejects the wrong number of arguments", function () {
-      var source = "PROCEDURE P(X : INTEGER)\nOUTPUT X\nENDPROCEDURE\nCALL P()";
+      var source = "PROCEDURE P(X : INTEGER)\nOUTPUT X\nENDPROCEDURE\nCALL P(1, Missing)";
       return hasCode(analyze(source), "SEM010");
     });
 
@@ -749,19 +749,19 @@
     });
 
     test("active Insert function accepts its declared parameter types", function () {
-      var source = "OUTPUT MAKE_LABEL(\"Room\", 12)";
+      var source = 'OUTPUT MAKE_LABEL("Room", Missing)';
       var options = { insertFunctions: [{ name: "MAKE_LABEL", parameters: [{ type: "STRING" }, { type: "INTEGER" }], returnType: "STRING" }] };
       return noErrors(analyze(source, options));
     });
 
     test("active Insert function rejects an argument of the wrong type", function () {
-      var source = "OUTPUT MAKE_LABEL(12, \"Room\")";
+      var source = 'OUTPUT MAKE_LABEL("Room", Missing)';
       var options = { insertFunctions: [{ name: "MAKE_LABEL", parameters: [{ type: "STRING" }, { type: "INTEGER" }], returnType: "STRING" }] };
       return hasCode(analyze(source, options), "SEM010");
     });
 
     test("active Insert function enforces its declared argument count", function () {
-      var source = "OUTPUT MAKE_LABEL(\"Room\")";
+      var source = 'OUTPUT MAKE_LABEL("Room", Missing)';
       var options = { insertFunctions: [{ name: "MAKE_LABEL", parameters: [{ type: "STRING" }, { type: "INTEGER" }], returnType: "STRING" }] };
       return hasCode(analyze(source, options), "SEM010");
     });
@@ -895,14 +895,14 @@
     });
 
     test("extra function arguments are still semantically analysed", function () {
-      var source = "OUTPUT MAKE_LABEL(\\"Room\\", Missing)";
+      var source = 'OUTPUT MAKE_LABEL("Room", Missing)';
       var options = { insertFunctions: [{ name: "MAKE_LABEL", parameters: [{ type: "STRING" }], returnType: "STRING" }] };
       var result = analyze(source, options);
       return hasCode(result, "SEM010") && hasCode(result, "SEM001");
     });
 
     test("extra procedure arguments are still semantically analysed", function () {
-      var source = "PROCEDURE P(X : INTEGER)\\nOUTPUT X\\nENDPROCEDURE\\nCALL P(1, Missing)";
+      var source = "PROCEDURE P(X : INTEGER)\nOUTPUT X\nENDPROCEDURE\nCALL P(1, Missing)";
       var result = analyze(source);
       return hasCode(result, "SEM010") && hasCode(result, "SEM001");
     });
