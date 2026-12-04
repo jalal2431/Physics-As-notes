@@ -5,7 +5,7 @@
 **Status:** Parser prototype implemented; this document remains the test plan and conformance backlog.  
 **Related documents:** `pseudocode-workshop-grammar.md`, `pseudocode-workshop-grammar-coverage.md`, `pseudocode-workshop-test-vectors.md`
 
-This document turns the highest-risk grammar gaps into concrete parser-level tests. The recursive-descent parser prototype is implemented; the latest direct parser suite is 98/98 and the lexer suite is 77/77. The PR01–PR68 table remains a broader planned grammar conformance matrix; not every row is independently automated yet.
+This document turns the highest-risk grammar gaps into concrete parser-level tests. The recursive-descent parser prototype is implemented; the latest direct parser suite is 101/101 and the lexer suite is 77/77. The PR01–PR68 table remains a broader planned grammar conformance matrix; not every row is independently automated yet.
 
 ## 1. Parser test contract
 
@@ -496,3 +496,8 @@ Added semantic cases for reversed constant array bounds, function/procedure call
 Added ten parser regressions for missing OPENFILE mode or filename, missing READFILE destination, missing WRITEFILE expression, missing CASE terminator, missing function RETURNS, malformed procedure parameter colon, missing INPUT target, missing OUTPUT expression and missing ARRAY element type. Parser suite: **98/98**; lexer: **77/77**; semantic analyser: **110/110**.
 
 These improve negative coverage for the corresponding productions but do not establish independent positive/negative coverage for every PR01–PR68 production.
+
+
+## 21. Assignable target and aggregate assignment tests — 4 December 2026
+
+Added parser tests for two-dimensional array-element assignment, array-of-record field assignment and whole-array/record identifier targets. Added semantic tests for assignment to CONSTANT rejection, mismatched whole-array element types and accepted array-of-record field assignment. Parser: **101/101**; semantic: **113/113**; lexer: **77/77**.
