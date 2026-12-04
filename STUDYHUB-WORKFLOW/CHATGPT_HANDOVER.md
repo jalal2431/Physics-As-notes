@@ -760,3 +760,11 @@ Four context-dependent data-structure answers were tested with their stated surr
 - Rechecked all four chapter text blocks (excluding Mermaid diagrams): S9 24/24, S10 75/75, S11 98/98, S12 19/19; exact ordered parity. Zero duplicate HTML IDs and zero broken in-page anchors.
 - The paired-array bubble-sort correction remains parser/semantic clean, with four independent input traces passing. Workshop suites remain lexer 81/81, parser 123/123, semantic 167/167 = 371/371 direct-source tests, not CI.
 - No production merge/deployment. Continue the remaining manual answer audit, then update checkpoints and run a final all-chapter validation.
+
+
+## Latest Section 12 test-data terminology checkpoint — 4 December 2026
+
+- Refined the Section 12 distinction between normal, abnormal, extreme and boundary test data after rechecking the May/June 2025 Paper 22 examiner report and Paper 21 mark scheme.
+- Extreme = lowest/highest valid input; boundary = at, just inside or just outside a validation threshold; abnormal = invalid input. A just-outside boundary test can also be abnormal, and a valid endpoint can be normal/extreme/boundary simultaneously. Added the important scenario constraint that impossible values (e.g. negative readings from a sensor that cannot produce them) must not be selected.
+- Updated Section 12 teaching, example test-data table, Q18 suggested answer, quick revision sheet and HTML counterpart.
+- Source notes recorded in cs/paper2/RESEARCH.md. The 2025 report is evidence of examiner terminology and common errors, not a prediction of future questions.
