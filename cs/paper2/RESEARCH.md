@@ -734,3 +734,8 @@ A deeper Section 11 loop-semantics review found an over-generalised sentence: th
 - Duplicate HTML IDs: **0** across all four pages. Broken in-page anchors: **0**.
 - No pseudocode workshop source changed. No fresh workshop regression run is claimed; the latest recorded direct-source baseline remains 371/371 (lexer 81/81, parser 123/123, semantic analyser 167/167), not CI.
 - No merge, production change or deployment.
+
+
+## Official syllabus version correction — 4 December 2026
+
+A fresh check of Cambridge's live official 2027–2029 9618 syllabus PDF shows **Version 3, published October 2026**, superseding the Version 2 (December 2025) update referenced in earlier checkpoints. Version 3 changes only a weblink on PDF p. 43; Version 2's paper-route/calculator clarification remains recorded. No subject-content change is listed in Version 3, so the Section 9–12 content audit remains applicable, but all future checks must cite Version 3 as the current syllabus authority. Official source: https://www.cambridgeinternational.org/Images/721397-2027-2029-syllabus.pdf, PDF p. 48 (changes table).
