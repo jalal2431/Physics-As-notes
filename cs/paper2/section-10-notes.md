@@ -1178,7 +1178,7 @@ The file identifier may be:
 
 A file should be opened in only one mode at a time. Do not try to read from a file that is open in WRITE or APPEND mode.
 
-**Exam warning:** WRITE and APPEND are not interchangeable. If the task says to preserve existing contents and add new lines, APPEND is appropriate. WRITE replaces the previous contents.
+**Exam warning:** WRITE and APPEND are not interchangeable. If the task says to preserve existing contents and add new lines, APPEND is appropriate. WRITE replaces the previous contents. Always pass the file identifier to EOF, close every opened file, and quote a literal filename (for example, “Students.txt”). Do not put quotation marks around a STRING variable that already contains the filename.
 
 ## 6.5 Reading a line — READFILE
 
