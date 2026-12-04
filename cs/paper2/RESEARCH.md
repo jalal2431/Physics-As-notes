@@ -528,3 +528,8 @@ The updated syntax sweep covers 212 explicit text fences: 169 complete programs 
 ## Pseudocode presentation and ADT worked examples — 4 December 2026
 
 Section 9 now explicitly teaches the guide's presentation conventions: uppercase keywords, mixed-case/case-insensitive identifiers, valid identifier characters and starting character, indentation, and `//` comments. Section 10 now includes array-state traces for stack push/pop and circular queue Front/Rear wrap-around. These are explanatory traces, not required ADT implementation pseudocode.
+
+
+## Examiner-report precision follow-up — 4 December 2026
+
+Section 10 now distinguishes first-file creation/replacement from appending to an existing file, with a warning not to invent file-existence functions. Section 12 now explains the initial state arrow and labels transitions with the triggering input/event and resulting output/action where specified. These changes address recurring observations recorded in the 2023–2025 examiner-report trend audit.
