@@ -2050,3 +2050,12 @@ The current `section-12-notes.md` contains **49** checklist entries, not 47. The
 - Updated Paper 2 progress/research baseline to describe the implemented bounded runtime accurately. Historical entries below and above remain dated snapshots of earlier implementation states, not claims about the current branch.
 - Successful GitHub Actions run **#234** at code head `f23e3442ca3b74131d4c0b39b3bb9056e0df3124`: all workflow steps passed, including the dedicated Section 12 behaviour suite and dashboard regression tests. Lexer/parser/semantic suites remain **414/414** passing assertions.
 - PR #23 remains draft and unpublished. At this checkpoint the branch is 132 commits ahead of `main`, 0 behind, with 29 changed files; root `index.html` remains outside the PR diff. Live browser/mobile/accessibility acceptance, external teacher review, timed student trial, active Insert catalogue integration and true live debugger controls remain release gates.
+
+
+## 2026-12-05 — Trace-control accessibility refinement
+
+- Refined the execution trace selector from a clickable table row with a simulated button role to a native `button type="button"` inside the statement cell. This preserves table row semantics and gives keyboard users the browser's native Enter/Space activation behaviour.
+- Added a visible `:focus-visible` outline to trace-selection buttons and source-level regression assertions for the native control and focus style.
+- Successful GitHub Actions run **#239** at code head `0b14f13e7a566931c32d02de597b39120cdba7c2`: all workflow steps passed, including the Section 12 behaviour suite, Paper 2 dashboard regression suite, pseudocode checker/runtime and the 414/414 lexer/parser/semantic assertions.
+- PR #23 remains draft and unpublished. At this checkpoint it is 136 commits ahead of `main`, 0 behind, with 29 changed files. No root `index.html`, production database, hosting or deployment changes were made.
+- Keyboard-operable controls are now present in source, but screen-reader testing, mobile browser acceptance, external teacher review and timed student trial remain outstanding.
