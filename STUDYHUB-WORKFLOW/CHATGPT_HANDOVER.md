@@ -669,3 +669,17 @@ Caught and corrected a diagnostic namespace collision in the semantic analyser. 
 Three Section 9 pseudocode practice answers were made self-contained by adding declarations and suitable types: the seven-day temperature count, five-number total, and flowchart-to-pseudocode pass/fail answer. REAL totals use 0.0. Each revised program passes the current parser and semantic analyser with zero diagnostics.
 
 Also propagated the Section 12 structure-chart selection/iteration and parameter/return notation into the learning objectives, Question 7 answer, quick revision sheet and mastery checklist. The four HTML pages remain synchronized with Markdown code/diagram blocks.
+
+
+## Latest verification — 4 December 2026
+
+Final Section 12 Question 27 now specifies the complete interface: ReadOrder supplies OrderTotal and IsMember; Main passes OrderTotal (open-circle data marker) and IsMember (filled-circle control/flag marker) to CalculateFinalCost; the selected alternative function returns FinalCost; CalculateFinalCost returns it to Main; Main passes it to DisplayResult. The six-mark question now tests selection, control/data markers and the direction of all relevant values.
+
+Final verification after these edits:
+- Direct-source regression suites: **371/371** (lexer 81/81, parser 123/123, semantic 167/167), zero failures; isolated execution, not CI.
+- Notes syntax inventory: **215** text/pseudocode fences = 171 complete programs, 13 expressions, 3 expression lists, 28 intentional non-source teaching blocks.
+- Markdown/HTML block parity: **229/229**.
+- Four HTML pages: zero duplicate IDs and zero broken in-page anchors.
+- The three newly completed Section 9 pseudocode answers parse and pass semantic analysis with zero diagnostics.
+
+Continue with a final pass over explanatory examples and then external teacher/timed learner review. No production merge or deployment.
