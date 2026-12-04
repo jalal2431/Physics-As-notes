@@ -362,3 +362,12 @@ The separate `cs/pseudocode-workshop` branch now tracks statically known STRING 
 BYVAL filename reassignment now detaches and updates the callee-local binding. BYREF filename reassignment propagates the new known identity back to the caller, including nested BYREF calls. Reassignment while a file may be open is still diagnosed. Added FILECALL21–FILECALL29 to cover literal aliases, identifier aliases, branch agreement/disagreement, BYVAL local reassignment, and direct/nested BYREF write-back.
 
 Direct execution of the committed source fetched from GitHub: lexer **77/77**, parser **81/81**, semantic analyser **106/106** (264/264 total). This was an isolated direct JS test run, not a GitHub Actions/CI result. The remaining limitation is arbitrary computed/runtime STRING values and unproven path equivalence. No virtual file system, file contents, actual I/O, interpreter, worker or debugger is implemented. Production branch remains untouched; no merge or deployment was performed.
+
+
+## 71. Chapter code-fence integration rerun — 4 December 2026
+
+Re-ran the parser integration against the current four Paper 2 chapter drafts (Sections 9–12) using the committed \`cs/pseudocode-workshop\` parser. The current documents contain **212** fenced \`text\` blocks: **169** complete programs parsed, **13** standalone expressions parsed, **3** expression lists parsed, and **27** excluded diagrams/data/templates/non-source or incomplete blocks. No included complete program or expression fixture failed parsing.
+
+The 169 complete programs were also run through the static semantic analyser as a diagnostic sweep. It produced 260 error diagnostics across 99 snippets, predominantly undeclared identifiers (SEM001) and type/shape mismatches (SEM004). These chapter blocks are often isolated worked examples that intentionally omit declarations or surrounding context, so this is not a valid full semantic correctness verdict; each diagnostic needs contextual review before it can be labelled a note defect. No semantic errors were auto-fixed.
+
+The direct standalone suites remain lexer **77/77**, parser **81/81**, semantic analyser **106/106**. The semantic analyser is static only. This integration does not claim exhaustive semantic correctness of the chapter notes or full PR01–PR68 grammar coverage.
