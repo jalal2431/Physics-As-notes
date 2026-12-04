@@ -617,3 +617,8 @@ Latest chapter syntax sweep: 212 explicit text fences, 169 complete programs par
 ## Pseudocode style and ADT trace checkpoint — 4 December 2026
 
 Added Cambridge presentation conventions (keyword/identifier case, identifier rules, indentation and comments) to Section 9. Added explicit stack Top and circular queue Front/Rear array-state traces to Section 10, without adding implementation pseudocode that the syllabus does not require.
+
+
+## Examiner-report precision checkpoint — 4 December 2026
+
+Added guidance for first-record/file-existence scenarios in Section 10 without inventing unavailable file functions. Updated Section 12 state-transition teaching to explain the initial arrow and input/event plus output/action labels where specified by the scenario. This follows the stored 2023–2025 examiner-report trend audit.
