@@ -59,6 +59,9 @@ OUTPUT LENGTH("")
 OUTPUT MID("ABCDEFGH", 2, 3)
 OUTPUT MID("ABCDEFGH", 1, 3)`,['10','0','BCD','ABC']);
 ok("DECLARE Counter : INTEGER\ncounter ← 5\nOUTPUT COUNTER",['5']);
+ok("CONSTANT Limit = 10\\nDECLARE Value : INTEGER\\nValue ← limit\\nOUTPUT VALUE",['10']);
+const constantMutation=runRuntime("CONSTANT Limit = 10\\nLimit ← 11");
+assert.equal(constantMutation.ok,false);assert.equal(constantMutation.error.code,'RUNTIME_CONSTANT');
 ok(`IF (TRUE AND (NOT FALSE)) OR FALSE THEN
  OUTPUT "logic"
 ELSE
