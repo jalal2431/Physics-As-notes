@@ -30,7 +30,7 @@
 - Product specification, formal grammar and 31 end-to-end acceptance vectors are saved under `cs/paper2/pseudocode-workshop-*.md`.
 - A production-by-production positive/negative parser test matrix is saved at `cs/paper2/pseudocode-workshop-grammar-coverage.md`. A detailed parser conformance plan is saved at `cs/paper2/pseudocode-workshop-parser-test-plan.md`, with expression AST cases EX01–EX20, DATE/division cases DT01–DT10, signed-constant cases SG01–SG12, CASE cases CS01–CS15 and nested-block cases NB01–NB10. It also specifies statement-sequence, top-level separator, source-span and parser-recovery assertions.
 - A standalone lexer prototype exists at `cs/paper2/pseudocode-lexer.js`; regression suite: `cs/paper2/pseudocode-lexer-tests.js`.
-- Latest verified direct suites: lexer **71/71**, parser **62/62**; see the newest checkpoint below for the exact re-fetched SHA values. Added edge cases cover CR-only newlines/comments, Gregorian century leap years, DATE year 0001, DATE punctuation boundaries, malformed DATE-shaped identifier suffixes, TRUE/FALSE token classes and numeric overflow/underflow boundaries.
+- Latest verified direct suites: lexer **71/71**, parser **71/71**; see the newest checkpoint below for the exact re-fetched SHA values. Added edge cases cover CR-only newlines/comments, Gregorian century leap years, DATE year 0001, DATE punctuation boundaries, malformed DATE-shaped identifier suffixes, TRUE/FALSE token classes and numeric overflow/underflow boundaries.
 - Lexer supports keywords/operators, identifiers, numeric/CHAR/STRING/DATE literals, comments, source positions, line continuations inside parentheses and square brackets, valid calendar dates, and exactly one Unicode code point in CHAR literals.
 - The guide lists six basic scalar types (INTEGER, REAL, CHAR, STRING, BOOLEAN, DATE), and its text-file syntax uses a filename string literal or STRING variable. However, AS syllabus §10.1 also lists FILE among pseudocode data types. This wording/syntax mismatch remains unresolved; the current lexer leaves FILE as an ordinary identifier because the guide shows no FILE-typed declaration. Do not claim the discrepancy is settled.
 - Grammar/runtime design records explicit workshop conventions for logical precedence, negative DIV/MOD, typed INPUT, OUTPUT/WRITEFILE formatting and debugger stepping. These are clearly distinguished from Cambridge requirements. The grammar was corrected so negative constants match the actual minus-token + unsigned-number lexer output, CASE branches are explicitly non-empty, and top-level/block statement sequences have explicit NEWLINE boundaries. Blank lines and comment-only lines are accepted between statements; LF, CRLF and CR are explicitly defined. A static EBNF consistency check reports 68 productions and zero unresolved lower-case references; the grammar's newline rule directly matches the lexer's normalised NEWLINE token. INTEGER and REAL token range limits are documented and tested.
@@ -275,7 +275,7 @@
 
 
 ## Final current verification — 4 December 2026
-- Current source hashes: parser `5f5124c8b269f3c1adae8b6ae870a98b68e502fa`; parser tests `afcfd3591108a78c48d9c63f652753a28328b04`; lexer `6a5086b972ad38345c8bab2b0982ecf8c3f37df8`; lexer tests `6bcf03c3e6372145127c4bc653bb9f79871dd05b`.
+- Current source hashes: parser `33a6253341c6b456f17b973ca53481bd6f9a356d`; parser tests `2712b2eaa37157f8910d4928258c71c7c136d6b6`; lexer `6a5086b972ad38345c8bab2b0982ecf8c3f37df8`; lexer tests `6bcf03c3e6372145127c4bc653bb9f79871dd05b`.
 - Direct regression suites: lexer **71/71**, parser **62/62**.
 - Repeated all-four-chapter syntax integration after parser changes: 210 text fences = 167 programs + 13 standalone expressions + 3 expression lists + 27 deliberately schematic/incomplete/non-source examples.
 - Exact official guide parser examples tested: nested IF, CASE (including `CALL Beep` without parentheses), FOR loops, procedure BYREF, function, REPEAT, WHILE, record declaration/field access, whole-array assignment, OUTPUT concatenation and the complete text-file example. All 12 tested examples parse.
@@ -284,4 +284,11 @@
 
 ## FOR/NEXT optional identifier checkpoint — 4 December 2026
 - Guide §7.1 describes repeating the FOR control identifier after NEXT as good practice. Parser now accepts bare `NEXT` and `NEXT I`; supplied names are retained for later semantic/style checking. Missing the NEXT keyword remains an error.
-- Added tests for bare NEXT and mismatched NEXT name. Current direct suites: lexer **71/71**, parser **64/64**. Semantic checking/runtime remain outstanding.
+- Added tests for bare NEXT and mismatched NEXT name. Current direct suites: lexer **71/71**, parser **71/71**. Semantic checking/runtime remain outstanding.
+
+
+## Production traceability and latest parser suite — 4 December 2026
+- Added `cs/paper2/pseudocode-workshop-production-traceability.md` on the workshop branch: 68 grammar productions mapped to implementation paths and direct/indirect/partial test evidence.
+- Expanded parser suite to **71/71 passing**; lexer remains **71/71 passing**. Parser test SHA `2712b2eaa37157f8910d4928258c71c7c136d6b6`; parser SHA `33a6253341c6b456f17b973ca53481bd6f9a356d`.
+- Grammar EBNF static reference scan: 68 productions, zero unresolved references after accounting for documented semantic aliases and lexical character classes.
+- The 68-row PR map is a traceability/backlog document, not a claim that every grammar production has independent automated positive and negative tests. SEM01–SEM48 remain unexecuted semantic/runtime requirements.
