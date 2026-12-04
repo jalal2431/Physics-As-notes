@@ -97,3 +97,50 @@ A final syntax pass found that the draft grammar allowed empty procedure and fun
 A heuristic scan of fenced code examples in the four Paper 2 chapter Markdown files covered 224 code blocks and approximately 1,362 code lines (Section 9: 28 blocks; Section 10: 71; Section 11: 100; Section 12: 25). No matches were found for common non-Cambridge or out-of-scope patterns checked: WHILE ... DO, BYVALUE, ELSEIF, prompt arguments embedded in INPUT, multiple identifiers in one DECLARE, RANDOM-file syntax, OOP declarations, or DECLARE ... : FILE.
 
 This is a targeted static pattern scan, not a full parse or proof that every example is semantically correct. The workshop parser does not yet exist. Manual and automated parser validation remains a future gate.
+
+## Full Paper 2 syllabus skills cross-check (not just token syntax)
+
+The pseudocode guide defines the notation; the syllabus defines what Paper 2 candidates must do. These are separate coverage gates.
+
+| Syllabus objective | Paper 2 learning/practice coverage required | Interpreter relevance |
+|---|---|---|
+| 9.1 computational thinking | Abstraction, decomposition, modules/procedures/functions | Supports modular pseudocode; concepts also assessed without code |
+| 9.2 algorithms | Identifier tables; input-process-output; sequence/selection/iteration; write from structured English and flowcharts; draw flowcharts from pseudocode; stepwise refinement; logic statements | Core language constructs; flowcharts/structured English are not source syntax |
+| 10.1 data types and records | Choose suitable types; record purpose, declaration, read and save fields | Scalar types and record grammar; FILE wording unresolved |
+| 10.2 arrays | Index, upper/lower bounds; choose 1D/2D; process arrays; bubble sort and linear search | Array grammar plus algorithm examples; sorting/searching are not keywords |
+| 10.3 files | Why files are needed; pseudocode for one-or-more-line text files | Text-file statements and EOF |
+| 10.4 ADTs | Understand ADTs, stack/queue/linked list features/use; add/edit/delete; array implementation | No required ADT implementation pseudocode; keep conceptual/array examples in notes |
+| 11.1 programming basics | Write constants, variables, assignment, expressions, input/output; use built-ins/library routines | Core grammar; exam Insert supplies functions not defined in guide, and string functions are always supplied |
+| 11.2 constructs | IF/ELSE/nested IF, CASE, count-controlled, post-condition, pre-condition loops; justify loop choice | Core grammar and semantic practice |
+| 11.3 structured programming | Procedures/functions, parameters by value/reference, terminology, efficient pseudocode | Routine grammar and call/return semantics |
+| 12.1 development life cycle | Waterfall, iterative, RAD; analysis/design/coding/testing/maintenance | Notes/theory coverage; no new pseudocode tokens |
+| 12.2 program design | Structure charts, module parameters, derive pseudocode; state-transition diagrams | Notes/design exercises; procedure/function syntax supports resulting algorithms |
+| 12.3 testing/maintenance | Syntax/logic/runtime errors; dry run, walkthrough, white/black-box, integration, alpha/beta, acceptance, stub; normal/abnormal/extreme test data; test plan/strategy; perfective/adaptive/corrective maintenance | Error taxonomy and test examples; no new pseudocode keywords |
+
+**Important:** Paper 2 is not only the guide's AS-looking keywords. It assesses all Sections 9–12, including algorithm design and software development. Those topics must be fully covered in the notes and practice system even though the interpreter grammar cannot represent every diagram or design artefact.
+
+## Detailed guide-to-grammar checks
+
+- Guide §1: monospaced font, consistent size, usually three-space indentation, uppercase keywords, mixed-case identifiers, angle-bracket metavariables, line-number placement and // comments. The lexer supports comments/source locations; presentation requirements belong in editor/reference UI and exam-style lint.
+- Guide §2: six basic scalar types; denary INTEGER; REAL with a digit either side of decimal; single-quoted one-character CHAR; double-quoted STRING including empty; TRUE/FALSE; DATE normally dd/mm/yyyy with task-defined format; ASCII identifiers with underscore, start with a letter, no accents, case-insensitive identity; one-identifier DECLARE; literal-only CONSTANT; assignment arrow.
+- Guide §3: fixed-length homogeneous arrays, explicit bounds, 1D/2D, square-bracket subscripts, expression indices, whole-array assignment only when size and type match; no slice assignment. The parser plan still needs explicit whole-array assignment acceptance/rejection cases.
+- Guide §4: record definitions and dot access are Paper 2 AS. Enumerated, pointer and set types shown in this guide section belong to A Level syllabus §13.1 and are excluded. The guide's section numbering must not be mistaken for syllabus section numbering.
+- Guide §5: INPUT accepts an assignable variable/structure element; OUTPUT accepts comma-separated values; / always produces REAL; DIV gives integer quotient; MOD gives remainder; multiplication/division precede addition/subtraction; comparisons yield BOOLEAN; only AND/OR/NOT are logic operators; string and numeric functions have guide signatures; & concatenates strings.
+- Guide §6: IF with optional ELSE and nesting; CASE selector is an identifier; labels may be single values or inclusive ranges; branches execute in order; OTHERWISE, if present, is last.
+- Guide §7: FOR control variable and bounds are INTEGER; endpoints inclusive; optional integer STEP may be negative; NEXT repeats the identifier as good practice; REPEAT body executes at least once; WHILE condition is tested before the body.
+- Guide §8: procedure definitions/calls, function definitions/return type, immediate RETURN, parameters default BYVAL, repeated BYVAL/BYREF marker may govern subsequent parameters; BYREF is not valid for function parameters.
+- Guide §9.1: text files are line-based strings; OPENFILE mode READ/WRITE/APPEND; WRITE replaces existing content; APPEND adds to end; READFILE destination is STRING; EOF true for empty file or no remaining lines; WRITEFILE and CLOSEFILE.
+- Guide §9.2 random-file operations and guide §10 OOP syntax are outside Paper 2 because they align to A Level syllabus §§13.2 and 20, not AS Sections 9–12.
+
+## Audit gaps before parser implementation
+
+1. Resolve FILE type wording with Cambridge teacher/official Insert; do not invent DECLARE X : FILE syntax.
+2. Add explicit whole-array assignment compatibility and slice-assignment rejection tests.
+3. Add parser/semantic tests for FOR integer control variable, integer bounds/STEP, inclusive endpoints, negative STEP and mismatched NEXT identifier.
+4. Add tests for guide CASE selector form (identifier), ordered matching, inclusive ranges and final OTHERWISE.
+5. Add routine tests for omitted mode defaulting to BYVAL, mode continuation, immediate RETURN and function return paths.
+6. Add file-mode lifecycle tests: WRITE truncation, APPEND preserving old lines, READ-only READFILE, STRING destination, EOF empty-file behaviour, and close.
+7. Add a complete exact built-in signature/semantics table; do not assume extra functions must be memorised because the exam Insert supplies functions not in the guide.
+8. Add Paper 2 syllabus note audits for bubble sort, linear search, flowcharts, structured English, identifier tables, stepwise refinement, structure charts, state-transition diagrams and Section 12 testing terminology.
+9. Add a non-blocking exam-style style lint for uppercase keywords and mixed-case identifiers; do not mistake visual conventions for case-sensitive identifier lookup.
+10. Recheck every chapter example against the final grammar once the parser exists. The current 224-block scan is heuristic only.
