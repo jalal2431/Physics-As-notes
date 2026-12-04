@@ -97,3 +97,8 @@
 - Current pseudocode workshop branch head at checkpoint: fad0b8ac52ea85a000ceb9324274670ff0b294f5.
 - Lexer regression suite: 50/50 passed; chapter text/pseudocode block integration: 200/210 accepted, with all ten failures manually identified as non-pseudocode data/diagram blocks.
 - Official base syllabus Version 1 plus December 2025 Version 2 update reviewed; update clarifies routes/calculator use only, with no pseudocode feature inventory change.
+
+
+## Semantic acceptance test checkpoint — 4 December 2026
+- Expanded parser/semantic plan with SEM01–SEM35: numeric semantics, array/record assignment, loops, CASE order, parameter passing, RETURN, text-file lifecycle, built-in signatures, DATE format configuration and FILE syntax clarification.
+- These are planned acceptance cases only; they have not been executed. Parser, semantic analyser and interpreter remain unimplemented.
