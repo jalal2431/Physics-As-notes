@@ -1750,32 +1750,32 @@ The value 0 is being used as a special null-link marker in this example. It is n
 
 ### Inserting a node into the example
 
-Suppose a new node X is stored at index 4 and must be inserted between B and C.
+Suppose a new node Y is stored at the free array index 4 and must be inserted between B and the existing node X.
 
 Before insertion:
-- Next[5] = 1, so B links directly to C.
+- Next[5] = 2, so B links directly to X.
 
 After insertion:
-- Data[4] = X.
-- Next[4] = 1, so X links to C.
-- Next[5] = 4, so B now links to X.
+- Data[4] = Y.
+- Next[4] = 2, so Y links to X.
+- Next[5] = 4, so B now links to Y.
 
 The new chain is:
 
 ```text
-A → B → X → C → NULL
+A → B → Y → X → C → NULL
 ```
 
 ### Deleting a node from the example
 
-To delete X:
-- change the link from B so that it points directly to C;
+To delete the newly inserted node Y:
+- change the link from B so that it points directly to X (Next[5] ← 2);
 - the node at index 4 is no longer part of the list and can be marked as free.
 
 The chain becomes:
 
 ```text
-A → B → C → NULL
+A → B → X → C → NULL
 ```
 
 ### Important linked-list terms
