@@ -227,3 +227,10 @@ A targeted Section 10 review against syllabus §10.4 added two clarifications wi
 The Section 10 HTML was found to have the whole-record assignment example in a different location from the Markdown source. It has been moved to the matching position. After these edits, all **74/74** Markdown text pseudocode fences match the 74 HTML PRE blocks in exact order after entity decoding. No duplicate HTML IDs were found. The queue and linked-list additions are present in both versions.
 
 Latest direct-source regression suites re-run from fetched workshop source: lexer **81/81**, parser **123/123**, semantic analyser **167/167**, total **371/371**, zero failures. Isolated JavaScript execution; not CI. External teacher review and timed learner testing remain open.
+
+
+## Section 9 answer self-containment check — 4 December 2026
+
+A targeted review of the flowchart-to-pseudocode practice answer (Question 14) found that it used `Mark` without declaring it. Added `DECLARE Mark : INTEGER` to the suggested answer and synchronized the HTML. The answer now parses and passes semantic analysis with zero diagnostics.
+
+Rechecked the three complete pseudocode practice answers in Section 9 (Questions 5, 8 and 14): **3/3** parse and pass semantic analysis with zero diagnostics. Section 9's 24 Markdown `text` fences match its 24 HTML PRE blocks in exact order after entity decoding; no duplicate HTML IDs found. This is a focused answer/example check, not a complete semantic validation of every chapter fragment.
