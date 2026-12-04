@@ -4,7 +4,7 @@
 **Authority:** Cambridge 9618 Pseudocode Guide for 2027–2029  
 **Purpose:** Prevent parser implementation from beginning while grammar productions or diagnostics are untested.
 
-This matrix is a test-planning artefact, not a claim that a parser exists. The 42 passing tests currently exercise the lexer only. The 31 end-to-end vectors are acceptance designs; none has been executed against a parser or interpreter.
+This matrix is a test-planning artefact, not a claim that a parser exists. The 46 passing tests currently exercise the lexer only. The 31 end-to-end vectors are acceptance designs; none has been executed against a parser or interpreter.
 
 ## Coverage status
 
@@ -13,7 +13,7 @@ This matrix is a test-planning artefact, not a claim that a parser exists. The 4
 | Program and top-level items | Empty source; declarations and statements; mixed declarations and routine definitions | Unexpected token at top level; duplicate declaration | Lexer only; parser cases still required |
 | Statement sequences and separators | Multiple top-level items; multi-statement IF/CASE/loop/routine bodies; blank lines and comment-only lines between top-level items and inside block bodies; wrapped array OF clause | Missing statement separator; malformed/mismatched block terminator; invalid blank-line placement | Concrete statement-boundary assertions added to parser test plan; not executed |
 | Identifiers and reserved words | Mixed case; underscore; digits after first character; case-insensitive lookup | Leading digit; reserved keyword; accented identifier; duplicate differing only by case | Lexer covers valid identifier and case-insensitive keywords; parser/symbol-table tests missing |
-| Literals | INTEGER, REAL, CHAR, STRING (including empty), BOOLEAN, DATE; negative numeric values; maximum safe INTEGER; finite REAL | Malformed REAL; empty/multi-character CHAR; unterminated quotes; invalid DATE; INTEGER overflow; REAL overflow/underflow | Lexer tests cover 42 cases including valid leap days, century leap rules, year zero rejection, CR/CRLF/LF newlines, DATE token boundaries and numeric range limits; negative value composition remains a parser-level test |
+| Literals | INTEGER, REAL, CHAR, STRING (including empty), BOOLEAN, DATE; negative numeric values; maximum safe INTEGER; finite REAL | Malformed REAL; empty/multi-character CHAR; unterminated quotes; invalid DATE; INTEGER overflow; REAL overflow/underflow | Lexer tests cover 46 cases including the complete Paper 2 keyword and operator inventories, callable built-in names, A2-only reserved-word exclusions, valid leap days, century leap rules, year zero rejection, CR/CRLF/LF newlines, DATE token boundaries and numeric range limits; negative value composition remains a parser-level test |
 | Numeric runtime bounds | Safe INTEGER arithmetic/input conversion; finite REAL arithmetic; boundary values | INTEGER overflow/precision loss; non-finite REAL result; zero division | Numeric limits documented in grammar/spec and semantic cases added to parser test plan; runtime not implemented |
 | Constant declaration | One literal of every supported literal family; negative INTEGER/REAL constant parsed from minus + number tokens | Expression, identifier or another constant on right side; repeated sign | Concrete cases SG01–SG12 in parser test plan; not executed because parser does not exist |
 | Scalar variable declarations | All six basic types | Unknown or unsupported type; malformed declaration | T031 and lexer token tests; parser negative tests missing |
@@ -36,6 +36,8 @@ This matrix is a test-planning artefact, not a claim that a parser exists. The 4
 | Diagnostics and source locations | Lexer/parser/runtime diagnostics with line and column | Missing closing delimiters/block terminators; unexpected tokens | Lexer source-location tests pass; parser/runtime tests not implemented |
 | Runtime limits and isolation | Bounded loops, recursion, arrays, output and virtual files | Limit exceeded; attempts to use non-language runtime capabilities | T028/T029 acceptance designs only; no runtime exists |
 | Debugger and UI | Statement stepping, trace, breakpoints, input pause/resume, reset, keyboard and accessibility | Invalid step state; stale trace; inaccessible controls | T027 acceptance design only; no UI exists |
+
+A dedicated lexer test now checks every keyword and operator in the Paper 2 inventory, verifies guide built-in names remain callable identifiers, and ensures A2-only guide words are not reserved by the AS lexer. This is token-level coverage, not parser or runtime conformance.
 
 ## Paper 2 scope reconciliation
 
