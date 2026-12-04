@@ -1,0 +1,48 @@
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const read = path => fs.readFileSync(path, 'utf8');
+
+const chooser = read('cs/index.html');
+const p1 = read('cs/paper1.html');
+const p1App = read('cs/app.js');
+const p2 = read('cs/paper2/index.html');
+const p2App = read('cs/paper2/app.js');
+const sync = read('cs/sync.js');
+
+assert.ok(chooser.includes('href="paper1.html"') && chooser.includes('href="paper2/index.html"'), 'Computer Science entry must offer separate Paper 1 and Paper 2 choices');
+assert.ok(chooser.includes('Choose your paper'), 'Computer Science entry must explain the paper choice');
+assert.ok(p1.includes('id="v-syllabus"') && p1.includes('id="v-practice"') && p1.includes('id="v-progress"'), 'Paper 1 must retain the full subject dashboard');
+assert.ok(p1App.includes("function toolCount(c){return Array.isArray(c.labs)?c.labs.length:0;}"), 'Paper 1 chapter cards must count available tools, not previously used tools');
+
+const p2Tabs = ['Dashboard', 'Syllabus tracker', 'Interactive tools', 'Practice', 'Revise', 'Progress &amp; backup'];
+for (const label of p2Tabs) assert.ok(p2.includes(label), 'Paper 2 dashboard missing tab: ' + label);
+for (const path of ['section-9.html','section-10.html','section-11.html','section-12.html']) {
+  assert.ok(fs.existsSync('cs/paper2/' + path), 'Missing Paper 2 section page: ' + path);
+  assert.ok(p2.includes(path), 'Paper 2 dashboard must link to ' + path);
+}
+const ids = [...sync.matchAll(/P2-(?:09|10|11|12)-\d{2}/g)].map(x => x[0]);
+assert.equal(new Set(ids).size, 41, 'Paper 2 sync map must contain 41 unique learning-outcome IDs');
+assert.ok(['p2s9','p2s10','p2s11','p2s12'].every(x => sync.includes('"'+x+'"')), 'All four Paper 2 sections must be included in CS cloud progress mapping');
+
+for (const tool of ['flowchart-studio','array-inspector','bubble-sort-stepper','pseudocode-checker','test-data-explorer']) {
+  assert.ok(p2App.includes(tool), 'Paper 2 dashboard must track available tool: ' + tool);
+}
+assert.ok(p2App.includes("usedN+' / 5'"), 'Paper 2 dashboard must report the correct total available tool count');
+assert.ok(p2.includes('103 original exam-style questions'), 'Paper 2 dashboard must disclose the total original practice bank size');
+
+const s9 = read('cs/paper2/section-9.html');
+const s10 = read('cs/paper2/section-10.html');
+const s11 = read('cs/paper2/section-11.html');
+const s12 = read('cs/paper2/section-12.html');
+assert.ok(s9.includes('id="ch-flow-svg"') && s9.includes('id="ch-flow-next"'), 'Section 9 must contain a controllable step-through flowchart');
+assert.ok(s10.includes('id="ch-array-index"') && s10.includes('id="ch-sort-next"'), 'Section 10 must contain an array inspector and bubble-sort stepper');
+assert.ok(s11.includes('id="p2-code-input"') && s11.includes('pseudocode-parser.js') && s11.includes('pseudocode-semantic-analyser.js'), 'Section 11 must contain the syntax and semantic checker preview');
+assert.ok(s11.includes('does not execute the program'), 'Section 11 must not imply that the incomplete runtime is available');
+assert.ok(s12.includes('id="ch-test-value"') && s12.includes('id="ch-test-output"'), 'Section 12 must contain the test-data explorer');
+for (const page of [s9,s10,s11,s12]) {
+  assert.ok(page.includes('id="p2-chapter-mark"'), 'Every Paper 2 chapter must support mark-as-read progress');
+  assert.ok(page.includes('Paper 1 dashboard'), 'Every Paper 2 chapter must link back to Paper 1');
+  assert.ok(page.includes('platform/switcher.js'), 'Every Paper 2 chapter must include the shared subject switcher');
+}
+console.log('Paper 2 dashboard, subject routing, progress mapping and interactive chapter tools checks passed.');
