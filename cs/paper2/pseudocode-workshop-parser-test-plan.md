@@ -445,3 +445,10 @@ The guide's core functions remain part of the base pseudocode environment. Exami
 | SEM53 | Unknown Insert function | Call a historical function not present in the active Insert | Report an unknown function rather than silently accepting a global historical superset |
 
 These cases are planned, not implemented or passing. The active Insert is part of the semantic-analysis context, not a change to the Paper 2 grammar. Function names remain ordinary identifiers in the lexer/parser.
+
+
+## 13. Semantic analyser prototype regression status — 4 December 2026
+
+The first static semantic analyser prototype is implemented in pseudocode-semantic-analyser.js. Its dedicated suite pseudocode-semantic-tests.js currently has **62/62 direct tests passing**. Coverage includes declarations, scalar/array/record typing, expression operators, assignments, conditions, loops, CASE label compatibility, routine signatures/calls/returns, BYREF assignability, active Insert function signatures, file identifier forms and STRING-only READFILE/WRITEFILE targets.
+
+This does not mean SEM01–SEM53 are all complete. See pseudocode-semantic-coverage.md for each acceptance requirement's implemented/partial/pending status. File lifecycle and all runtime behaviour remain pending.
