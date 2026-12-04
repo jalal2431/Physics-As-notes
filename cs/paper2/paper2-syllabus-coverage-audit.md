@@ -7,7 +7,7 @@
 
 ## Executive result
 
-All named Paper 2 syllabus objectives in Sections 9–12 have a corresponding teaching section and at least one practice-question reference in the four current chapter drafts. The chapters contain 102 original exam-style practice questions in total. This is an internal coverage audit, not a claim of Cambridge endorsement, external teacher approval, or proof that every possible exam variation has been practised.
+All named Paper 2 syllabus objectives in Sections 9–12 have a corresponding teaching section and at least one practice-question reference in the four current chapter drafts. The chapters contain 103 original exam-style practice questions in total. This is an internal coverage audit, not a claim of Cambridge endorsement, external teacher approval, or proof that every possible exam variation has been practised.
 
 | Syllabus objective | Coverage in notes | Practice questions | Audit result |
 |---|---|---|---|
@@ -27,7 +27,7 @@ All named Paper 2 syllabus objectives in Sections 9–12 have a corresponding te
 | 10.1 ARRAY and FILE wording | Section 10 notes checklist explicitly records ARRAY and FILE as pseudocode data types. FILE declaration syntax remains unresolved because the syllabus lists FILE but the guide's text-file syntax uses a filename STRING literal or STRING variable and shows no FILE-typed declaration. | Q5, Q13–Q16 | Content covered; syntax ambiguity flagged |
 | 10.2 Array terminology and bounds | Section 10 notes §§3.1–3.3; index, lower/upper bounds, element count, declaration and initialisation | Q5, Q6, Q7 | Covered |
 | 10.2 1D and 2D arrays | Section 10 notes §§3.3–3.6; access, traversal, row/column processing and structure selection | Q6–Q8, Q27, Q29 | Covered |
-| 10.2 Bubble sort | Section 10 notes §4; trace, pseudocode, ascending/descending variants and efficiency | Q9–Q11, Q26 | Covered |
+| 10.2 Bubble sort | Section 10 notes §4; trace, pseudocode, ascending/descending variants and efficiency | Q9–Q11, Q26, Q31 | Covered |
 | 10.2 Linear search | Section 10 notes §5; trace, pseudocode, found/not-found and duplicate cases | Q12, Q25 | Covered |
 | 10.3 Files | Section 10 notes §6; why files are needed, text files, READ/WRITE/APPEND, READFILE, WRITEFILE, EOF, CLOSEFILE and multi-line processing | Q13–Q16, Q25 | Covered |
 | 10.4 ADTs | Section 10 notes §§7–11; ADT definition, stack, queue, linked list, operations, selection and array implementations | Q17–Q24, Q28, Q30 | Covered |
@@ -78,3 +78,6 @@ The following content is intentionally not part of this Paper 2 notes/interprete
 
 
 **Paper mapping correction:** Paper 3 assesses Sections 13–20. Paper 4 Practical assesses Sections 19–20, overlapping the Paper 3 A Level syllabus content. Both are outside Paper 2's Sections 9–12.
+
+
+**2025 Paper 22 extension:** Section 10 now includes an additional original question on early-exit bubble sort with paired data arrays (Question 31). It reinforces the examiner-report requirement to swap associated identifiers with their key values.
