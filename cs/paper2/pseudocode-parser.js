@@ -266,9 +266,15 @@ var PseudocodeParser = (function () {
     var statements = [];
     if (this.isStop(stopWords)) return statements;
     statements.push(this.parseStatement());
-    while (!this.isStop(stopWords)) {
-      if (this.skipNewlines() === 0) this.fail("Expected a line break between statements");
-      if (this.isStop(stopWords)) break;
+    while (true) {
+      var newlines = this.skipNewlines();
+      if (this.isStop(stopWords)) {
+        if (!this.is("EOF") && newlines === 0) {
+          this.fail("Expected a line break before the block terminator");
+        }
+        break;
+      }
+      if (newlines === 0) this.fail("Expected a line break between statements");
       statements.push(this.parseStatement());
     }
     return statements;
@@ -374,7 +380,10 @@ var PseudocodeParser = (function () {
       var body = [this.parseStatement()];
       while (true) {
         var newlines = this.skipNewlines();
-        if (this.is("KEYWORD", "OTHERWISE") || this.is("KEYWORD", "ENDCASE") || this.isCaseLabelStart()) break;
+        if (this.is("KEYWORD", "OTHERWISE") || this.is("KEYWORD", "ENDCASE") || this.isCaseLabelStart()) {
+          if (newlines === 0) this.fail("Expected a line break before the next CASE branch or ENDCASE");
+          break;
+        }
         if (newlines === 0) this.fail("Expected a line break after a CASE branch statement");
         body.push(this.parseStatement());
       }
@@ -387,7 +396,10 @@ var PseudocodeParser = (function () {
       otherwiseBody = [this.parseStatement()];
       while (true) {
         var otherNewlines = this.skipNewlines();
-        if (this.is("KEYWORD", "ENDCASE")) break;
+        if (this.is("KEYWORD", "ENDCASE")) {
+          if (otherNewlines === 0) this.fail("Expected a line break before ENDCASE");
+          break;
+        }
         if (otherNewlines === 0) this.fail("Expected a line break after an OTHERWISE statement");
         otherwiseBody.push(this.parseStatement());
       }
