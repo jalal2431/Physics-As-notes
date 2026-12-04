@@ -118,3 +118,8 @@ Lexer-level coverage now includes the default `dd/mm/yyyy` and explicitly config
 - Mixed-case identifier spelling: original spelling preserved by lexer; identifier identity remains a later symbol-table concern.
 - Indentation, line numbering, monospaced type and editor visualisation remain UI/presentation requirements, not lexer features.
 - Current direct lexer suite: 59/59 passing; no parser/UI test exists.
+
+
+## EBNF production test traceability gate
+
+The grammar currently has 68 named productions. Parser test plan Section 13 assigns each production a positive and negative case (PR01–PR68). These are required planned tests, not implemented or executed tests. The parser implementation gate remains closed until the matrix is automated or a production's non-independent negative case is explicitly justified. Lexer tests do not substitute for parser production tests.
