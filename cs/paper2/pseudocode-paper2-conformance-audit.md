@@ -266,3 +266,12 @@ The 224 blocks match the paired HTML PRE-block counts in the earlier rendering-p
 ## Semantic test-plan expansion — 4 December 2026
 
 Expanded the semantic acceptance plan from SEM01–SEM37 to **SEM01–SEM48**. Added explicit cases for routine argument count/type compatibility, routine scope, typed INPUT and correction behaviour, OUTPUT formatting/evaluation convention, malformed built-in calls, procedure/function call context, file-identifier typing, CASE selector compatibility, arithmetic operand typing, string concatenation conversion policy and function return completeness. These are planned only and have not been executed; parser/runtime remain unimplemented.
+
+
+## Initial parser and chapter integration checkpoint — 4 December 2026
+
+- Initial recursive-descent parser implemented in `pseudocode-parser.js` with `parse`, `parseExpression` and `parseExpressionList` APIs.
+- Parser tests: **46/46 passed**. Lexer tests: **69/69 passed**.
+- 31-vector file: 13/13 pseudocode code blocks parse; one fenced output block is not source code. No execution/output comparison is possible yet.
+- Four chapter integration: 210 text blocks; 167 parsed as complete programs, 13 as standalone expressions, 3 as expression lists. The remaining 27 were inspected and are non-complete teaching material: 11 data/diagram examples, 15 placeholders/incomplete snippets, and one deliberately invalid constant-expression example.
+- No complete program example failed the parser integration run. This does not establish type correctness, algorithm correctness or runtime behaviour. Semantic analyser/interpreter/UI remain unimplemented.
