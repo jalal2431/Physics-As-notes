@@ -501,6 +501,19 @@
       return hasCode(analyze(source), "SEM014");
     });
 
+    test("assignment to a CONSTANT is rejected", function () {
+      return hasCode(analyze("CONSTANT Limit = 10\nLimit ← 20"), "SEM004");
+    });
+
+    test("whole-array assignment rejects a different element type", function () {
+      return hasCode(analyze("DECLARE A : ARRAY[1:3] OF INTEGER\nDECLARE B : ARRAY[1:3] OF REAL\nA ← B"), "SEM004");
+    });
+
+    test("array-of-record field assignment is accepted", function () {
+      var source = "TYPE Student\nDECLARE Score : INTEGER\nENDTYPE\nDECLARE Students : ARRAY[1:3] OF Student\nDECLARE I : INTEGER\nStudents[I].Score ← 10";
+      return noErrors(analyze(source));
+    });
+
     return {
       total: results.length,
       passed: results.filter(function (item) { return item.passed; }).length,
