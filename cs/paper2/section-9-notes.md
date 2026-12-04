@@ -415,6 +415,8 @@ A condition is an expression that can be evaluated as TRUE or FALSE.
 Example: decide whether a student has passed.
 
 ```text
+DECLARE Mark : INTEGER
+
 INPUT Mark
 IF Mark >= 50 THEN
     OUTPUT "Pass"
@@ -674,6 +676,8 @@ It is not a specific programming language. Its purpose is to communicate the alg
 Example:
 
 ```text
+DECLARE Mark : INTEGER
+
 INPUT Mark
 IF Mark >= 50 THEN
     OUTPUT "Pass"
@@ -700,6 +704,23 @@ For this chapter, recognise these common forms:
 | Comment | `// Explain the purpose of this step` |
 
 The official Cambridge pseudocode guide and examination Insert control exact syntax and available built-in functions. Detailed syntax, declarations, types, operators, procedures and functions are taught in Chapter 3.
+
+### Cambridge pseudocode presentation conventions
+
+Use the guide's presentation style when writing answers:
+
+| Feature | Cambridge convention |
+|---|---|
+| Keywords | Write in UPPER CASE, e.g. `IF`, `WHILE`, `PROCEDURE` |
+| Identifiers | Use mixed case, e.g. `TotalToPay` or `NumberOfPlayers` |
+| Identifier characters | Use letters, digits and underscore; the first character must be a letter |
+| Identifier case | Identifiers are case-insensitive, so `Count` and `COUNT` refer to the same identifier |
+| Indentation | Indent statements inside a block consistently (normally three spaces) |
+| Comments | Begin each comment line with `//`; the comment continues to the end of that line |
+
+Do not use a reserved keyword as an identifier. Choose names that explain the value or purpose of a module. A conventional single-letter name such as `i` may be suitable for an array index when its role is clear.
+
+Indentation is not a substitute for block terminators: use the required `ENDIF`, `ENDCASE`, `NEXT`, `ENDWHILE`, `ENDPROCEDURE` or `ENDFUNCTION` as appropriate. Comments explain the algorithm but are not executable statements.
 
 ### Pseudocode quality checklist
 
@@ -855,6 +876,8 @@ The expected output is 3. The structured English, flowchart and pseudocode must 
 You start with a high-level description of the task. You then break each broad step into smaller, more precise steps. You continue refining until the algorithm is sufficiently detailed for implementation.
 
 The key idea is **progressively increasing detail**.
+
+**Exam distinction:** stepwise refinement is a design-stage activity. It develops a problem solution into more detailed steps. It is not a dry run, a walkthrough, testing the program, or simply reading program lines one by one. Refine the problem/algorithm, not the already-written program.
 
 ### Why use stepwise refinement?
 
@@ -1332,8 +1355,11 @@ After drawing:
 
 - follow every arrow from Start;
 - check both outcomes of every decision;
+- label the outgoing arrows from each decision clearly (for example, Yes and No);
 - confirm every loop can terminate;
 - check that every required output is reached.
+
+**Examiner-report reminder:** a decision diamond without clear Yes/No branch labels can lose a mark even when the intended decision is otherwise recognisable.
 
 ## 9.4 For structured English
 
@@ -1498,6 +1524,10 @@ An algorithm inputs the temperatures recorded over seven days. It counts how man
 (c)
 
 ```text
+DECLARE HotDays : INTEGER
+DECLARE Day : INTEGER
+DECLARE Temperature : REAL
+
 HotDays ← 0
 
 FOR Day ← 1 TO 7
@@ -1580,7 +1610,11 @@ Write equivalent pseudocode. [5]
 <summary>Suggested answer and marking guidance</summary>
 
 ```text
-Total ← 0
+DECLARE Total : REAL
+DECLARE Index : INTEGER
+DECLARE Number : REAL
+
+Total ← 0.0
 
 FOR Index ← 1 TO 5
     INPUT Number
@@ -1741,6 +1775,8 @@ flowchart TD
 <summary>Suggested answer and marking guidance</summary>
 
 ```text
+DECLARE Mark : INTEGER
+
 INPUT Mark
 IF Mark >= 50 THEN
     OUTPUT "Pass"
@@ -1874,4 +1910,10 @@ Use this checklist to confirm that you can do each current Section 9 objective. 
 - Chapter-specific research and evidence map: `cs/paper2/RESEARCH.md`, Sections 17–22.
 - Global Paper 2 research and cross-audit: `cs/paper2/RESEARCH.md`, Section 26.
 - Stepwise refinement is an explicit syllabus objective even though the sampled recent papers provide less standalone evidence than abstraction, decomposition, identifier tables and flowcharts. It is therefore taught and assessed here with original practice.
+- The May/June 2025 examiner report specifically distinguishes stepwise refinement in the design stage from dry runs, walkthroughs and program checking.
 - State-transition diagrams belong to Section 12.2; bubble sort and linear search belong to Section 10.2; full procedure/function syntax belongs to Section 11.3. They are intentionally not expanded as Chapter 1 learning objectives.
+
+
+### Examiner-report answer precision
+
+When a question asks you to justify a module or refinement, connect it to the specific scenario. A vague statement such as “it makes the program easier” is not enough; explain what information or responsibility the module isolates and why that helps this design. Use the command word precisely and avoid simply rephrasing the question.
