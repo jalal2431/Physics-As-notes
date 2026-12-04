@@ -134,3 +134,14 @@ The pseudocode parser was applied to all **210 explicitly `text`-tagged fences**
 The standalone semantic sweep of individual fences still produces expected diagnostics for fragments that rely on declarations/types in surrounding prose or separate blocks, and for the deliberately incorrect Function-versus-OUTPUT exercise. Those are not counted as defects. All four chapter question sets were also structurally checked: **103 questions**, each with a matching suggested-answer details block and closing tag (Section 9: 15; Section 10: 31; Section 11: 26; Section 12: 31).
 
 These are internal quality checks, not Cambridge endorsement or external teacher validation. The FILE data-type syntax ambiguity remains explicitly flagged.
+
+
+## Pseudocode-guide assignment coverage — 4 December 2026
+
+The deeper guide comparison identified two useful assignment rules that were not yet explicitly taught in the Section 10 notes. Added explanations and examples for:
+- assigning one record variable to another variable of the same record type;
+- assigning one complete array to another when the arrays have the same number of elements and element data type.
+
+The notes distinguish whole-array assignment from array-slice syntax, which the guide does not use. The workshop semantic analyser already has positive/negative regression tests for compatible/incompatible whole-array assignments and same/different record-type assignments. Four contextual checks were also run against the new examples: same-type record assignment and compatible array assignment pass; different-size and different-element-type array assignments are rejected.
+
+After adding the two new code examples, the parser sweep covers **212 explicit text fences**: **169** parse as complete programs; **43** are intentionally schematic fragments, expressions, templates or diagrams. No malformed complete program was identified in this sweep.
