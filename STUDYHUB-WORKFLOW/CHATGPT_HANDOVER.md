@@ -179,3 +179,11 @@
 - Fresh lexer integration: 210 text fences, 200 lexed, 10 non-pseudocode diagrams/data examples manually excluded. This is not parser acceptance or algorithm verification.
 - EBNF: 68 named productions; production matrix PR01–PR68 has 68 rows. Static scan leaves only `a`/`z` from the illustrative character range in the `letter` production; semantic aliases are documented.
 - Lexer suite: 65/65 passed. Parser/AST/semantic analyser/interpreter remain unimplemented.
+
+
+## Verified branch pointers — 4 December 2026
+- `cs/pseudocode-workshop`: `02197314282a2b1ac97fadac6eae913a51779cee`.
+- `cs/paper2-notes`: `28bdf0799793b996ff014a65cc0642baaa81498e` (this handover checkpoint is included in that commit).
+- Lexer SHA: `120834a53e5210d29d8c6924ea910e389015adea`.
+- Lexer tests SHA: `1eb9162eceaa51d0a2e84d5d501882d7405c461e`.
+- Direct lexer tests: 65/65 passing. Parser/semantic tests are planned, not executed.
