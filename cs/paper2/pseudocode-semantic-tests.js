@@ -89,6 +89,18 @@
       return hasCode(analyze("DECLARE Result : INTEGER\nResult ← 4.0 DIV 2"), "SEM007");
     });
 
+    test("division of INTEGER operands produces a REAL result", function () {
+      return hasCode(analyze("DECLARE Result : INTEGER\nResult ← 4 / 2"), "SEM004");
+    });
+
+    test("DIV and MOD with INTEGER operands produce INTEGER results", function () {
+      return noErrors(analyze("DECLARE DivResult : INTEGER\nDECLARE ModResult : INTEGER\nDivResult ← 5 DIV 2\nModResult ← 5 MOD 2"));
+    });
+
+    test("MOD rejects REAL operands", function () {
+      return hasCode(analyze("DECLARE Result : INTEGER\nResult ← 4.0 MOD 2"), "SEM007");
+    });
+
     test("IF condition must be BOOLEAN", function () {
       return hasCode(analyze("IF 1 THEN\nOUTPUT 1\nENDIF"), "SEM007");
     });
