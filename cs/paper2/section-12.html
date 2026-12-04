@@ -782,7 +782,7 @@ OUTPUT Total</code></pre>
 <h3 id="question-27-construct-a-structure-chart-6">Question 27 — Construct a structure chart [6]</h3>
 <p>A program must:</p>
 <ul><li>read and validate an order;</li><li>calculate the final cost;</li><li>display the result.</li></ul>
-<p><code>Main</code> calls <code>CalculateFinalCost</code>, passing <code>OrderTotal : REAL</code> and <code>IsMember : BOOLEAN</code>. The function returns <code>FinalCost : REAL</code>, which is then passed to <code>DisplayResult</code>.</p>
+<p><code>ReadOrder</code> supplies <code>OrderTotal : REAL</code> and <code>IsMember : BOOLEAN</code> to Main, and <code>ValidateOrder</code> checks them. Main then calls <code>CalculateFinalCost</code>, passing both values. The function returns <code>FinalCost : REAL</code>, which is passed to <code>DisplayResult</code>.</p>
 <p>Inside <code>CalculateFinalCost</code>, the program calls <strong>either</strong> <code>ApplyDiscount</code> or <code>KeepStandardPrice</code>, depending on <code>IsMember</code>. Both alternative modules receive <code>OrderTotal : REAL</code> and return <code>FinalCost : REAL</code>.</p>
 <p>Draw or describe a suitable structure chart. Include the selection symbol and show the direction and type of every parameter/return marker.</p>
 <details>
