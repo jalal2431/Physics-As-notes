@@ -534,3 +534,8 @@ The semantic analyser must combine the guide's core built-in functions with the 
 ### 3.6 Static semantic analyser prototype status
 
 A static analyser now exists at pseudocode-semantic-analyser.js. It consumes the parser AST and optional active Insert function signatures; it does not execute source. Current direct suite: **62/62**. Implemented checks include declarations/types, expression typing, assignments, conditions, arrays/records, routine calls/parameters/returns and file identifier/data types. File lifecycle analysis and all runtime execution remain out of scope at this stage. The per-requirement status is in pseudocode-semantic-coverage.md.
+
+
+### 3.7 Top-level file lifecycle static checks
+
+The static semantic analyser tracks top-level file identifiers through sequential code, IF/CASE path merges and conservative loop merges. READFILE requires READ mode; WRITEFILE requires WRITE or APPEND; EOF requires READ; CLOSEFILE requires an open file; double-open and unclosed-at-exit states are diagnosed. Filename variables cannot be reassigned while open. This does not execute file operations or verify file contents. File state inside routines and interprocedural file passing remain unimplemented.
