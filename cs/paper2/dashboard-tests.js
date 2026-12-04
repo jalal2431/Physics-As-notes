@@ -25,10 +25,13 @@ const ids = [...sync.matchAll(/P2-(?:09|10|11|12)-\d{2}/g)].map(x => x[0]);
 assert.equal(new Set(ids).size, 41, 'Paper 2 sync map must contain 41 unique learning-outcome IDs');
 assert.ok(['p2s9','p2s10','p2s11','p2s12'].every(x => sync.includes('"'+x+'"')), 'All four Paper 2 sections must be included in CS cloud progress mapping');
 
-for (const tool of ['flowchart-studio','array-inspector','bubble-sort-stepper','pseudocode-checker','test-data-explorer']) {
+for (const tool of ['flowchart-studio','array-inspector','bubble-sort-stepper','pseudocode-checker','pseudocode-workshop','test-data-explorer']) {
   assert.ok(p2App.includes(tool), 'Paper 2 dashboard must track available tool: ' + tool);
 }
-assert.ok(p2App.includes("usedN+' / 5'"), 'Paper 2 dashboard must report the correct total available tool count');
+assert.ok(p2App.includes("usedN+' / 6'"), 'Paper 2 dashboard must report the correct total available tool count');
+assert.ok(fs.existsSync('cs/paper2/workshop.html'), 'Student-facing pseudocode workshop page must be published');
+assert.ok(p2.includes('href="workshop.html"'), 'Paper 2 navigation must expose the pseudocode workshop');
+assert.ok(read('cs/paper2/section-11.html').includes('href="workshop.html"'), 'Section 11 must link to the full pseudocode workshop');
 assert.ok(p2.includes('103 original exam-style questions'), 'Paper 2 dashboard must disclose the total original practice bank size');
 
 const s9 = read('cs/paper2/section-9.html');
