@@ -275,3 +275,8 @@ Expanded the semantic acceptance plan from SEM01–SEM37 to **SEM01–SEM48**. A
 - 31-vector file: 13/13 pseudocode code blocks parse; one fenced output block is not source code. No execution/output comparison is possible yet.
 - Four chapter integration: 210 text blocks; 167 parsed as complete programs, 13 as standalone expressions, 3 as expression lists. The remaining 27 were inspected and are non-complete teaching material: 11 data/diagram examples, 15 placeholders/incomplete snippets, and one deliberately invalid constant-expression example.
 - No complete program example failed the parser integration run. This does not establish type correctness, algorithm correctness or runtime behaviour. Semantic analyser/interpreter/UI remain unimplemented.
+
+
+## Parser line-boundary hardening — 4 December 2026
+
+The parser now requires a physical line break before block terminators such as ENDIF, ENDCASE, NEXT, UNTIL, ENDWHILE, ENDPROCEDURE and ENDFUNCTION. CASE branch terminators and OTHERWISE are likewise required on separate lines. This closes a permissive-parse gap where `OUTPUT A ENDIF` could previously be accepted. Added two regressions; parser suite is now **48/48 passing**. Lexer continuation rules now suppress NEWLINE after operators, commas, TO, STEP and RETURNS; lexer suite remains **69/69 passing**.
