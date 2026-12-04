@@ -22,8 +22,8 @@ var PseudocodeLexerTests = (function () {
       }
     }
 
-    function tokens(source, expected) {
-      return equalArrays(tokenSummary(PseudocodeLexer.lex(source)), expected);
+    function tokens(source, expected, options) {
+      return equalArrays(tokenSummary(PseudocodeLexer.lex(source, options)), expected);
     }
 
     function throws(source, messagePart, line, column) {
@@ -298,6 +298,42 @@ var PseudocodeLexerTests = (function () {
       return throws("D ← 04/12/2026_name", "Unexpected character", 1, 15);
     });
 
+
+    test("task-stated mm/dd/yyyy DATE format is configurable", function () {
+      return tokens("D ← 12/31/2026", [
+        "IDENTIFIER:D", "OPERATOR:←", "DATE_LITERAL:12/31/2026", "EOF:null"
+      ], { dateFormat: "mm/dd/yyyy" });
+    });
+
+    test("task-stated yyyy-mm-dd DATE format is configurable", function () {
+      return tokens("D ← 2026-12-04", [
+        "IDENTIFIER:D", "OPERATOR:←", "DATE_LITERAL:2026-12-04", "EOF:null"
+      ], { dateFormat: "yyyy-mm-dd" });
+    });
+
+    test("configured DATE format validates real calendar dates", function () {
+      try {
+        PseudocodeLexer.lex("31/04/2026", { dateFormat: "dd/mm/yyyy" });
+        return "Expected invalid calendar date";
+      } catch (error) {
+        return error.name === "PseudocodeLexError" && error.message.indexOf("Invalid calendar DATE") !== -1;
+      }
+    });
+
+    test("default DATE format remains dd/mm/yyyy", function () {
+      return tokens("D ← 04/12/2026", [
+        "IDENTIFIER:D", "OPERATOR:←", "DATE_LITERAL:04/12/2026", "EOF:null"
+      ]);
+    });
+
+    test("unsupported DATE format is rejected explicitly", function () {
+      try {
+        PseudocodeLexer.lex("D ← 2026.12.04", { dateFormat: "yyyy.mm.dd" });
+        return "Expected unsupported DATE format error";
+      } catch (error) {
+        return error.message.indexOf("Unsupported DATE format") !== -1;
+      }
+    });
 
     test("TRUE and FALSE are BOOLEAN_LITERAL tokens", function () {
       return tokens("OUTPUT TRUE, false", [
