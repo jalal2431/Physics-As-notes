@@ -2486,10 +2486,12 @@ Identify suitable structures for each requirement and justify them.
 <details>
 <summary>Suggested answer and marking guidance</summary>
 
-- Use a record for one student because the ID, name and year group are related fields and may have different data types.
-- Use an array of records to store many students because each element is one StudentRecord.
-- Use a queue for the waiting line because it processes students in arrival order (FIFO).
-- Update the YearGroup field of the selected student's record using dot notation.
+- Use a record for one student because the ID, name and year group are related fields that may have different data types.
+- Use an array of StudentRecord elements to store many students; each array element represents one student's complete record.
+- Use a queue for the waiting line because a queue processes items in arrival order (FIFO): the first student to join is the first student processed.
+- Update only the selected student's YearGroup field using dot notation, for example: `Students[StudentIndex].YearGroup ← NewYearGroup`.
+
+**Marking guidance (5 marks):** credit the record choice, the array-of-records choice, the queue choice, the FIFO reason linked to arrival order, and the field update using the selected record and dot notation.
 
 </details>
 
