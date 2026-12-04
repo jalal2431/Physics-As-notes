@@ -127,3 +127,8 @@ The grammar currently has 68 named productions. Parser test plan Section 13 assi
 - Mixed-case identifier convention: non-blocking `STYLE_IDENTIFIER_MIXED_CASE` warnings for multi-character names lacking both uppercase and lowercase letters; one-character conventional names are exempt.
 
 - Built-in function identifiers `RIGHT`, `LENGTH`, `MID`, `LCASE`, `UCASE`, `INT`, `RAND`, `EOF` are exempt from the mixed-case identifier style warning because the guide presents them uppercase; they remain identifier tokens, not reserved keywords.
+
+
+## Expanded semantic acceptance plan
+
+The semantic test plan now contains SEM01–SEM48. New cases cover routine argument count/type compatibility, invocation-local scope, typed INPUT and invalid-input recovery, deterministic OUTPUT display conventions, malformed built-in calls, procedure/function call context, file-identifier typing, CASE selector/label compatibility, arithmetic operator types, string concatenation type policy and function return completeness. These remain planned acceptance tests; no parser or runtime exists to execute them.
