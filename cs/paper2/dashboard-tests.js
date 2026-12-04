@@ -36,6 +36,8 @@ assert.ok(p2App.includes("toolN+' / 6'"), 'Paper 2 progress summary must use the
 assert.ok(p2App.includes("$('array-first').addEventListener('click',()=>{$('array-index').value='0';renderArray();markTool('p2s10','array-inspector');});") && p2App.includes("$('array-last').addEventListener('click',()=>{$('array-index').value=String(Math.max(0,arrayValues().length-1));renderArray();markTool('p2s10','array-inspector');});"), 'Array first/last controls must count as tool use');
 assert.ok(fs.existsSync('cs/paper2/workshop.html'), 'Student-facing pseudocode workshop page must be published');
 assert.ok(p2.includes('href="workshop.html"'), 'Paper 2 navigation must expose the pseudocode workshop');
+assert.ok(p2.includes('Use the pseudocode workshop to write, run and trace complete programs.'), 'Paper 2 help must accurately describe the published pseudocode workshop');
+assert.ok(!p2.includes('The pseudocode workshop is not yet available'), 'Paper 2 help must not describe the published workshop as unavailable');
 assert.ok(read('cs/paper2/section-11.html').includes('href="workshop.html"'), 'Section 11 must link to the full pseudocode workshop');
 assert.ok(p2.includes('103 original exam-style questions'), 'Paper 2 dashboard must disclose the total original practice bank size');
 assert.ok(p2.includes('<option value="p2">General Paper 2</option>'), 'General Paper 2 attempts must be tagged separately from Paper 1');
