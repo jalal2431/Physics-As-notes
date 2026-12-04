@@ -1,0 +1,77 @@
+# Cambridge 9618 Paper 2 — syllabus-to-notes coverage audit
+
+**Target:** 2027–2029 syllabus, AS Paper 2, May/June 2027 preparation  
+**Scope:** Syllabus Sections 9–12 only. Paper 4 and A Level-only Sections 13–20 are outside this audit.  
+**Source versions:** Official 2027–2029 Pseudocode Guide, Version 1 (September 2024); syllabus base subject-content PDF, Version 1 (September 2024), read together with the December 2025 Version 2 syllabus update. The update clarifies assessment routes and calculator use; it does not change the Section 9–12 content inventory.  
+**Chapter sources:** `section-9-notes.md`, `section-10-notes.md`, `section-11-notes.md`, `section-12-notes.md`.
+
+## Executive result
+
+All named Paper 2 syllabus objectives in Sections 9–12 have a corresponding teaching section and at least one practice-question reference in the four current chapter drafts. The chapters contain 102 original exam-style practice questions in total. This is an internal coverage audit, not a claim of Cambridge endorsement, external teacher approval, or proof that every possible exam variation has been practised.
+
+| Syllabus objective | Coverage in notes | Practice questions | Audit result |
+|---|---|---|---|
+| 9.1 Abstraction | Section 9 notes §§1.1, 7; abstract models, essential details, benefits and scenario application | Q1, Q11, Q12 | Covered |
+| 9.1 Decomposition | Section 9 notes §§1.2, 1.3, 7; decomposition into sub-problems/modules and relationship to procedures/functions | Q2, Q11 | Covered |
+| 9.2 Algorithm concept | Section 9 notes §§2.1, 7; algorithm as defined steps and complete design workflow | Q3, Q5 | Covered |
+| 9.2 Identifier names and identifier tables | Section 9 notes §§2.2–2.3, 7; choose identifiers and represent them in tables | Q4 | Covered |
+| 9.2 Input-process-output | Section 9 notes §2.4 and integrated worked design | Q3, Q5 | Covered |
+| 9.2 Sequence, selection and iteration | Section 9 notes §3; individual and combined constructs | Q5 | Covered |
+| 9.2 Structured English | Section 9 notes §4.1 and representation-conversion examples | Q6, Q8 | Covered |
+| 9.2 Flowcharts | Section 9 notes §4.2; symbols, decisions, loops and construction rules | Q7, Q13–Q15 | Covered |
+| 9.2 Pseudocode and translation | Section 9 notes §§4.3–4.4; write pseudocode and translate to/from structured English and flowcharts | Q5, Q8, Q13–Q14 | Covered |
+| 9.2 Stepwise refinement | Section 9 notes §5; progressive refinement to programmable detail | Q9 | Covered |
+| 9.2 Logic statements | Section 9 notes §6; comparisons, Boolean operators, compound conditions and scenario translation | Q10, Q12 | Covered |
+| 10.1 Scalar data types | Section 10 notes §§1.1–1.3; INTEGER, REAL, CHAR, STRING, BOOLEAN, DATE and selection | Q1, Q2 | Covered |
+| 10.1 Records | Section 10 notes §2; definition, field access, reading, saving/outputting, arrays of records | Q3, Q4, Q8, Q27 | Covered |
+| 10.1 ARRAY and FILE wording | Section 10 notes checklist explicitly records ARRAY and FILE as pseudocode data types. FILE declaration syntax remains unresolved because the syllabus lists FILE but the guide's text-file syntax uses a filename STRING literal or STRING variable and shows no FILE-typed declaration. | Q5, Q13–Q16 | Content covered; syntax ambiguity flagged |
+| 10.2 Array terminology and bounds | Section 10 notes §§3.1–3.3; index, lower/upper bounds, element count, declaration and initialisation | Q5, Q6, Q7 | Covered |
+| 10.2 1D and 2D arrays | Section 10 notes §§3.3–3.6; access, traversal, row/column processing and structure selection | Q6–Q8, Q27, Q29 | Covered |
+| 10.2 Bubble sort | Section 10 notes §4; trace, pseudocode, ascending/descending variants and efficiency | Q9–Q11, Q26 | Covered |
+| 10.2 Linear search | Section 10 notes §5; trace, pseudocode, found/not-found and duplicate cases | Q12, Q25 | Covered |
+| 10.3 Files | Section 10 notes §6; why files are needed, text files, READ/WRITE/APPEND, READFILE, WRITEFILE, EOF, CLOSEFILE and multi-line processing | Q13–Q16, Q25 | Covered |
+| 10.4 ADTs | Section 10 notes §§7–11; ADT definition, stack, queue, linked list, operations, selection and array implementations | Q17–Q24, Q28, Q30 | Covered |
+| 11.1 Variables, constants and assignment | Section 11 notes §§1–3 | Q1–Q3, Q24 | Covered |
+| 11.1 Expressions and operators | Section 11 notes §4; arithmetic, relational, logical, precedence, concatenation and type compatibility | Q4, Q5, Q24 | Covered |
+| 11.1 INPUT and OUTPUT | Section 11 notes §5; keyboard input, console output and prompts | Q6, Q24 | Covered |
+| 11.1 Built-in/library functions | Section 11 notes §6; signatures, supplied functions and function calls in expressions | Q7, Q18, Q25, Q26 | Covered |
+| 11.2 IF, ELSE and nested IF | Section 11 notes §7 | Q8, Q9 | Covered |
+| 11.2 CASE | Section 11 notes §7.4; ranges and OTHERWISE | Q10, Q11 | Covered |
+| 11.2 Count-controlled, post-condition and pre-condition loops | Section 11 notes §8; FOR, STEP, REPEAT, WHILE and trace practice | Q12–Q15 | Covered |
+| 11.2 Loop choice | Section 11 notes §8.4; choose and justify a suitable loop | Q13, Q14 | Covered |
+| 11.3 Procedures and functions | Section 11 notes §§9–10; purpose, definitions, calls, interfaces, return values and expression calls | Q16–Q19, Q23, Q25, Q26 | Covered |
+| 11.3 Parameters and arguments | Section 11 notes §§9.5–9.6 and 11; BYVAL/BYREF and effects | Q17, Q20–Q22 | Covered |
+| 11.3 Efficient structured pseudocode | Section 11 notes §12 and integrated worked example | Q24 | Covered |
+| 12.1 Development life cycle | Section 12 notes §1; purpose and analysis/design/coding/testing/maintenance stages | Q1–Q3 | Covered |
+| 12.1 Waterfall, Iterative and RAD | Section 12 notes §2; principles, benefits, drawbacks and scenario selection | Q4–Q6 | Covered |
+| 12.2 Structure charts | Section 12 notes §3; decomposition, module hierarchy, parameters, repetition notation and deriving pseudocode | Q7–Q9, Q24, Q27, Q30 | Covered |
+| 12.2 State-transition diagrams | Section 12 notes §4; state/event distinction, interpretation and construction | Q10, Q11, Q28 | Covered |
+| 12.3 Errors and debugging | Section 12 notes §5; syntax, logic and run-time errors, locating/correcting faults, dry runs and walkthroughs | Q12, Q13, Q26 | Covered |
+| 12.3 Testing methods | Section 12 notes §6; white-box, black-box, integration, stubs, alpha, beta and acceptance | Q14–Q16, Q22 | Covered |
+| 12.3 Test strategy and test plan | Section 12 notes §7; purpose, contents and distinction | Q17, Q29 | Covered |
+| 12.3 Test data | Section 12 notes §8; normal, abnormal and extreme/boundary data; isolate validation rules | Q18, Q19 | Covered |
+| 12.3 Maintenance and amendments | Section 12 notes §§9–10; corrective, adaptive, perfective, amend existing program and regression testing | Q20, Q21, Q23, Q25 | Covered |
+| 12.3 Expose and avoid faults | Section 12 notes §§5–9 and integrated debugging/testing advice | Q12–Q19, Q22, Q31 | Covered |
+
+## Explicit Paper 2 boundary
+
+The following content is intentionally not part of this Paper 2 notes/interpreter scope:
+
+- Paper 1 syllabus Sections 1–8.
+- Paper 3 syllabus Sections 13–18, including user-defined enumerated/pointer/set types and random-file organisation/access.
+- Paper 4 syllabus Sections 19–20, including the advanced algorithms/recursion and further programming/practical code material.
+- Guide §10 object-oriented programming syntax (classes, methods/properties, constructors, inheritance, PUBLIC/PRIVATE and SUPER).
+- Programming-language source code. Paper 2 answers are written in pseudocode; candidates are not required to write programming code.
+- Pseudocode implementations of stack, queue and linked-list structures. Section 10.4 requires understanding, operations and array implementation, but explicitly says candidates are not required to write pseudocode for these structures.
+
+## Items that remain flagged
+
+1. **FILE data type wording:** syllabus §10.1 lists FILE, but the guide's text-file section shows a filename STRING literal or STRING variable and does not define a FILE-typed declaration. Notes preserve the syllabus requirement and flag the syntax ambiguity rather than inventing a declaration.
+2. **Past-paper evidence is not uniform:** some syllabus objectives, notably stepwise refinement and test strategy/test plan, have less direct standalone evidence in the publicly sampled recent papers. They remain taught and practised because they are explicit syllabus objectives.
+3. **External validation remains open:** a teacher review, timed learner trial and final browser/accessibility review are still required before claiming classroom readiness.
+
+## Official sources
+
+- Cambridge 9618 2027–2029 syllabus: https://www.cambridgeinternational.org/Images/721397-2027-2029-syllabus.pdf
+- Cambridge 9618 2027–2029 pseudocode guide: https://www.cambridgeinternational.org/Images/721401-2027-2029-pseudocode-guide.pdf
+- Cambridge 9618 qualification page (links the syllabus, update and guide): https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-computer-science-9618/
