@@ -137,3 +137,8 @@ The semantic test plan now contains SEM01–SEM48. New cases cover routine argum
 ## Initial parser integration status
 
 The first parser implementation is available. Direct tests: 46/46 passing; lexer: 69/69. Chapter text-fence integration: 167 complete programs, 13 standalone expressions, 3 expression lists parsed; 27 intentionally incomplete/non-source teaching blocks excluded after manual review. Parser production matrix PR01–PR68 remains the exhaustive test backlog; semantic tests SEM01–SEM48 remain planned and unexecuted.
+
+
+## Parser boundary regression
+
+Block terminators and CASE boundaries must begin on a new line after the preceding statement. The parser enforces this; parser suite 48/48 passing. Lexer continuation support after operators/commas/TO/STEP/RETURNS is covered by 69/69 lexer tests.
