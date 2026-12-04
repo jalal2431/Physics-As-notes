@@ -1018,13 +1018,13 @@ Result ← DoubleValue(12)</code></pre>
 <p>State: (a) the value of Number inside the procedure after the update;   (b) the value of Score after the call;   (c) explain why Score does not change.</p>
 <details>
 <summary>Suggested answer and marking guidance</summary>
-<p>(a) 11.   (b) 10.   (c) BYVAL passes a copy of the value, so changing the local parameter does not change the original variable.</p>
+<p>(a) <code>Number</code> becomes <strong>11</strong> inside the procedure.</p><p>(b) <code>Score</code> remains <strong>10</strong> after the call.</p><p>(c) BYVAL passes a separate copy of the value to the parameter. The procedure changes that local copy, not the caller&#39;s original variable.</p><p><strong>Four-mark check:</strong> correct local value, correct original value, copy is passed, and the original is unaffected by changes to the copy.</p>
 </details>
 <h3 id="question-21-byref-4">Question 21 — BYREF [4]</h3>
 <p>Repeat Question 20, but the parameter is BYREF.</p>
 <details>
 <summary>Suggested answer and marking guidance</summary>
-<p>(a) Number becomes 11.   (b) Score becomes 11.   (c) BYREF allows the parameter to refer to the original variable, so the assignment changes the caller&#39;s variable.</p>
+<p>(a) <code>Number</code> becomes <strong>11</strong> inside the procedure.</p><p>(b) <code>Score</code> also becomes <strong>11</strong> after the call.</p><p>(c) BYREF allows the parameter to refer to the caller&#39;s original variable. The assignment through the parameter therefore changes <code>Score</code> itself.</p><p><strong>Four-mark check:</strong> correct parameter value, correct caller value, parameter refers to the original variable, and the update is visible after the call.</p>
 </details>
 <h3 id="question-22-swap-using-byref-5">Question 22 — Swap using BYREF [5]</h3>
 <p>Write a procedure called SwapValues that swaps two INTEGER variables using BYREF parameters.</p>
@@ -1036,7 +1036,7 @@ Result ← DoubleValue(12)</code></pre>
     First ← Second
     Second ← Temp
 ENDPROCEDURE</code></pre>
-<p>Both parameters are BYREF, so the original arguments are changed.</p>
+<p>Both parameters are BYREF, so the original arguments are changed. The guide allows one BYREF keyword to apply to subsequent parameters in the same parameter list when they use the same passing method.</p><p><strong>Five-mark check:</strong> correct procedure header and two INTEGER parameters, BYREF mode, temporary variable, save the first value, then complete the two assignments that exchange the values.</p>
 </details>
 <h3 id="question-23-function-versus-output-4">Question 23 — Function versus OUTPUT [4]</h3>
 <p>A function is intended to return the total cost of an order. A student writes:</p>
@@ -1046,11 +1046,12 @@ ENDFUNCTION</code></pre>
 <p>Explain the error and correct the function.</p>
 <details>
 <summary>Suggested answer and marking guidance</summary>
-<p>The function should return the calculated value, not only display it. OUTPUT sends a value to the user; RETURN sends the value back to the calling expression.</p>
+<p>The function should return the calculated value, not only display it. OUTPUT sends a value to the user; RETURN sends the value back to the calling expression. Because the header promises a REAL return value, the function must use RETURN to supply that value.</p>
 <p>Correct:</p>
 <pre><code class="language-text">FUNCTION CalculateCost(Price : REAL, Quantity : INTEGER) RETURNS REAL
     RETURN Price * Quantity
 ENDFUNCTION</code></pre>
+<p><strong>Four-mark check:</strong> identify that OUTPUT is the wrong operation for returning a function result, explain the difference between OUTPUT and RETURN, replace OUTPUT with RETURN, and retain a valid function body and return type.</p>
 </details>
 <h3 id="question-24-integrated-programming-question-8">Question 24 — Integrated programming question [8]</h3>
 <p>A program processes 5 product prices. It must:</p>
