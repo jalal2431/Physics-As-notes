@@ -18,8 +18,8 @@
 
 | Branch | Comparison with main | Contents / current assessment | Integration decision |
 |---|---:|---|---|
-| `cs/notes-quality-upgrade` | 121 ahead / 0 behind | Latest Paper 1 Chapters 1–4 pages, JavaScript, dashboard and styling (11 changed paths). | Preserve as the Paper 1 source branch. All 11 changed file blobs have now been checked against `cs/paper2-notes`; they match exactly. |
-| `cs/paper2-notes` | 601 ahead / 0 behind | Paper 2 Sections 9–12 notes, HTML, research and current handover; also carries the Paper 1 source files. | Best current integration base for the CS notes. It has been brought into exact content parity with all 11 Paper 1 source files from `cs/notes-quality-upgrade`. |
+| `cs/notes-quality-upgrade` | 121 ahead / 0 behind | Latest Paper 1 Chapters 1–4 pages, JavaScript, dashboard and styling (12 changed paths). | Preserve as the Paper 1 source branch. All 11 changed file blobs have now been checked against `cs/paper2-notes`; they match exactly. |
+| `cs/paper2-notes` | 601 ahead / 0 behind | Paper 2 Sections 9–12 notes, HTML, research and current handover; also carries the Paper 1 source files. | Best current integration base for the CS notes. It has been brought into exact content parity with all 12 Paper 1 source files from `cs/notes-quality-upgrade`. |
 | `cs/pseudocode-workshop` | 712 ahead / 0 behind | Lexer, parser, static semantic analyser, direct test suites, grammar/specification, conformance and traceability documents. | Preserve the workshop-specific implementation and research. Do not merge its older Section 9–12 notes over the newer `cs/paper2-notes` versions. |
 | `ai-team/operating-handbook` | 103 ahead / 0 behind | 13 documentation files: archived AI-team records plus the current ChatGPT/Claude workflow, guides and handover. | Preserve and integrate the 12 non-conflicting documents. Its `STUDYHUB-WORKFLOW/CHATGPT_HANDOVER.md` conflicts with the newer Paper 2 handover at the same path and must be reconciled, not blindly overwritten. |
 | `chapter-6-wip` | 1 ahead / 500 behind | Only adds `CH6_PROGRESS.md`, a two-line status note; no application implementation. | Preserve the branch for now; do not merge as application work. |
@@ -75,7 +75,7 @@ The current `main/resources.html` is larger and contains the later resource-libr
 
 ### 2. Build one integration branch
 
-Recommended base: `cs/paper2-notes`, because it contains the latest Paper 2 notes and is now byte-for-byte aligned with the 11 Paper 1 source files on `cs/notes-quality-upgrade`.
+Recommended base: `cs/paper2-notes`, because it contains the latest Paper 2 notes and is now byte-for-byte aligned with the 12 Paper 1 source files on `cs/notes-quality-upgrade`.
 
 Bring across the 17 workshop-specific implementation/design/test files from `cs/pseudocode-workshop`. Preserve its larger workshop research log separately (for example as `cs/paper2/PSEUDOCODE_WORKSHOP_RESEARCH.md`) rather than overwriting the newer Paper 2 `cs/paper2/RESEARCH.md`. Reconcile the two handover documents; do not let the older AI-team handover overwrite the current Paper 2 handover.
 
