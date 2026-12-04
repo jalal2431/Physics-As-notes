@@ -1,6 +1,7 @@
 'use strict';
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
+const vm = require('node:vm');
 const read = path => fs.readFileSync(path, 'utf8');
 
 const chooser = read('cs/index.html');
@@ -37,6 +38,15 @@ assert.ok(read('cs/paper2/section-11.html').includes('href="workshop.html"'), 'S
 assert.ok(p2.includes('103 original exam-style questions'), 'Paper 2 dashboard must disclose the total original practice bank size');
 assert.ok(p2.includes('<option value="p2">General Paper 2</option>'), 'General Paper 2 attempts must be tagged separately from Paper 1');
 assert.ok(p2App.includes('function isPaper2Attempt(x)') && p2App.includes('&&isPaper2Attempt(x)'), 'Paper 2 attempt log must exclude Paper 1 entries and retain unassigned Paper 2 component entries');
+const matcherSource = p2App.match(/function isPaper2Attempt\\(x\\)\\{[^\\n]+\\}/)?.[0];
+assert.ok(matcherSource, 'Paper 2 attempt classifier must be present');
+const isPaper2Attempt = vm.runInNewContext('(' + matcherSource + ')');
+assert.equal(isPaper2Attempt({ ch: 'p2s12', paper: '9618/22' }), true, 'Section-linked Paper 2 attempts must be included');
+assert.equal(isPaper2Attempt({ ch: 'p2', paper: '9618/22' }), true, 'General Paper 2 attempts must be included');
+assert.equal(isPaper2Attempt({ ch: '', paper: '9618/22' }), true, 'Legacy unassigned Paper 2 component attempts must be included');
+assert.equal(isPaper2Attempt({ ch: 'ir', paper: '9618/12' }), false, 'Paper 1 attempts must not appear in the Paper 2 log');
+assert.equal(isPaper2Attempt({ ch: 'com', paper: '9618/22' }), false, 'A Paper 1 chapter tag must take precedence over a component-like paper label');
+assert.equal(isPaper2Attempt({ ch: '', paper: '9618/12' }), false, 'Unassigned Paper 1 attempts must not appear in the Paper 2 log');
 const workshopSource = read('cs/paper2/pseudocode-workshop.js');
 assert.ok(workshopSource.includes('tr.tabIndex=0') && workshopSource.includes("tr.setAttribute('role','button')") && workshopSource.includes("addEventListener('keydown'"), 'Execution trace events must be keyboard-operable');
 assert.ok(read('cs/paper2/workshop.html').includes(':focus-visible{outline:2px solid var(--ac)'), 'Keyboard-focused trace events must have a visible focus indicator');
