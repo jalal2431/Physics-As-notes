@@ -725,6 +725,30 @@
       var options = { insertFunctions: [{ name: "LENGTH", parameters: [{ type: "INTEGER" }], returnType: "STRING" }] };
       return hasCode(analyze(source, options), "SEM013");
     });
+    
+    test("malformed Insert registry container is diagnosed", function () {
+      return hasCode(analyze("OUTPUT 1", { insertFunctions: {} }), "SEM014");
+    });
+
+    test("Insert metadata with an invalid return type is rejected", function () {
+      return hasCode(analyze("OUTPUT 1", { insertFunctions: [{ name: "CUSTOM", parameters: [], returnType: "VOID" }] }), "SEM014");
+    });
+
+    test("Insert metadata with an unsupported parameter type is rejected", function () {
+      return hasCode(analyze("OUTPUT 1", { insertFunctions: [{ name: "CUSTOM", parameters: [{ type: "BINARY" }], returnType: "INTEGER" }] }), "SEM014");
+    });
+
+    test("Insert metadata with an empty parameter type union is rejected", function () {
+      return hasCode(analyze("OUTPUT 1", { insertFunctions: [{ name: "CUSTOM", parameters: [{ types: [] }], returnType: "INTEGER" }] }), "SEM014");
+    });
+
+    test("Insert metadata missing required fields is diagnosed instead of silently ignored", function () {
+      return hasCode(analyze("OUTPUT 1", { insertFunctions: [{ name: "CUSTOM", parameters: [] }] }), "SEM014");
+    });
+
+    test("Insert metadata rejects malformed function names", function () {
+      return hasCode(analyze("OUTPUT 1", { insertFunctions: [{ name: "CUSTOM NAME", parameters: [], returnType: "INTEGER" }] }), "SEM014");
+    });
 
     test("REPEAT body with an unconditional RETURN proves function completeness", function () {
       var source = "FUNCTION GetValue() RETURNS INTEGER\nREPEAT\nRETURN 5\nUNTIL TRUE\nENDFUNCTION";
