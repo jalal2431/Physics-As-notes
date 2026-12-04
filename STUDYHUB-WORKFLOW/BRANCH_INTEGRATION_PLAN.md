@@ -200,3 +200,12 @@ Next work:
 3. Obtain a genuine execution path for the expanded suites before calling them passed. Do not treat a Vercel build-rate-limit failure as evidence about test correctness.
 4. Reconcile the workshop and Paper 2 research logs without overwriting either history; continue Paper 1 Chapters 1–4 content/source audit.
 5. Only prepare merge order/conflict resolution; do not merge or deploy without owner approval. Browser acceptance remains deferred until an approved integration branch and fresh preview exist.
+
+
+### Latest traceability refresh and live branch snapshot — 4 December 2026
+
+- PR01–PR68 appendix refreshed after the new tests: **68/68 production rows**, **205 exact test-name references**, **163 unique referenced names**, zero unmatched references. Repeated references are intentional where a single test supports multiple productions. All **385** current test names are unique. This appendix is not an exhaustive index of every test; 222 test names are not separately listed.
+- New PR04/PR16/PR19 names are now included in the exact-name appendix. The 14 newly added tests remain unexecuted.
+- Latest branch comparisons with main: Paper 1 `148/0`, Paper 2 `673/0`, workshop `779/0`, AI handbook `103/0` (ahead/behind).
+- No workflow runs were returned for the new test commits. A Vercel build-rate-limit failure on an earlier documentation commit is not a test failure or a test pass. The current expanded suites have not been executed.
+- No merge, rebase, deletion, force update, deployment, promotion or database mutation was performed.
