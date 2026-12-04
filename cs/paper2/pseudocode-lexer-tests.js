@@ -386,6 +386,23 @@ var PseudocodeLexerTests = (function () {
         diagnostics[1].column === 17;
     });
 
+    test("style lint warns for non-mixed-case multi-character identifiers", function () {
+      var diagnostics = PseudocodeLexer.lintStyle("studentname ← 1");
+      return diagnostics.length === 1 &&
+        diagnostics[0].code === "STYLE_IDENTIFIER_MIXED_CASE" &&
+        diagnostics[0].severity === "warning" &&
+        diagnostics[0].column === 1;
+    });
+
+    test("style lint accepts PascalCase, camelCase and conventional single-letter identifiers", function () {
+      return PseudocodeLexer.lintStyle("StudentName ← studentCount + i").length === 0;
+    });
+
+    test("style lint warns for all-uppercase multi-character identifiers", function () {
+      var diagnostics = PseudocodeLexer.lintStyle("TOTAL ← 1");
+      return diagnostics.length === 1 && diagnostics[0].code === "STYLE_IDENTIFIER_MIXED_CASE";
+    });
+
     test("style lint accepts uppercase keywords", function () {
       return PseudocodeLexer.lintStyle("DECLARE Total : INTEGER").length === 0;
     });
