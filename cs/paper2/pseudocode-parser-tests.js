@@ -613,6 +613,26 @@ var PseudocodeParserTests = (function () {
       return node.type === "CaseStatement" && node.otherwiseBody.length === 1;
     });
 
+    test("top-level dispatcher accepts mixed declarations routines and executable statements", function () {
+      var ast = parsed("TYPE ScoreRecord\nDECLARE Value : INTEGER\nENDTYPE\nPROCEDURE Reset(ByVal Item : ScoreRecord)\nOUTPUT Item.Value\nENDPROCEDURE\nFUNCTION GetScore() RETURNS INTEGER\nRETURN 1\nENDFUNCTION\nDECLARE Current : ScoreRecord\nOUTPUT GetScore()");
+      return ast.body.map(function (item) { return item.type; }).join(",") ===
+        "RecordTypeDeclaration,ProcedureDeclaration,FunctionDeclaration,VariableDeclaration,OutputStatement";
+    });
+
+    test("type references resolve syntactically to declared record names in parameters and returns", function () {
+      var ast = parsed("TYPE ResultType\nDECLARE Score : INTEGER\nENDTYPE\nPROCEDURE Store(Item : ResultType)\nOUTPUT Item.Score\nENDPROCEDURE\nFUNCTION Make() RETURNS ResultType\nDECLARE Local : ResultType\nRETURN Local\nENDFUNCTION");
+      return ast.body[1].parameters[0].dataType.type === "NamedType" &&
+        ast.body[1].parameters[0].dataType.name === "ResultType" &&
+        ast.body[2].returnType.type === "NamedType" &&
+        ast.body[2].returnType.name === "ResultType";
+    });
+
+    test("record declaration accepts multiple independently typed fields", function () {
+      var ast = parsed("TYPE Student\nDECLARE Name : STRING\nDECLARE Age : INTEGER\nDECLARE Active : BOOLEAN\nENDTYPE");
+      return ast.body[0].fields.length === 3 &&
+        ast.body[0].fields.map(function (field) { return field.name; }).join(",") === "Name,Age,Active";
+    });
+
     return {
       total: results.length,
       passed: results.filter(function (x) { return x.pass; }).length,
