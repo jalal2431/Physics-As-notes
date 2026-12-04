@@ -392,3 +392,6 @@ Re-fetched this vector file and parsed every fenced `~~~text` block using the cu
 
 
 Latest source syntax suite status: lexer **72/72**, parser **80/80**. The 13/13 pseudocode source-fence parse result remains syntax-only; expected-output fixture and runtime expectations are not executed.
+
+
+DATE option integration now also accepts uppercase and mixed-case format tokens when the task explicitly specifies them. Latest direct suites: lexer **77/77**, parser **81/81**; the existing 13/13 vector parse result is unchanged.
