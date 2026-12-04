@@ -109,3 +109,8 @@ The earlier heuristic count of 224 fenced blocks covered all code languages. The
 - Current workshop branch checkpoint at the time of this audit: fad0b8ac52ea85a000ceb9324274670ff0b294f5.
 - Current lexer suite: 50/50. Chapter lexer pass: 200/210 text/pseudocode/unspecified fences; ten non-pseudocode diagrams/data examples excluded after manual inspection.
 - Official 2027–2029 base syllabus is Version 1; the December 2025 Version 2 update only clarifies paper routes/calculator use and does not alter the syntax inventory.
+
+
+## 48. Semantic acceptance suite expanded — 4 December 2026
+
+Expanded `pseudocode-workshop-parser-test-plan.md` with SEM01–SEM35 covering guide-derived semantic rules, array/record compatibility, loops, CASE order, BYVAL/BYREF, RETURN, text-file lifecycle, built-in signatures, numeric boundaries, DATE format configuration and the unresolved FILE declaration wording. Updated the coverage matrix to reference this suite. These are planned tests only; no parser, semantic analyser or interpreter exists yet.
