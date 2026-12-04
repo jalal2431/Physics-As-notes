@@ -530,17 +530,51 @@ If a function expects a STRING, do not pass an INTEGER unless the question expli
 
 The official guide includes examples such as:
 
-| Function | Purpose |
-|---|---|
-| `LENGTH(StringValue)` | Returns the number of characters in a string |
-| `MID(StringValue, Start, Count)` | Extracts a specified number of characters from a string |
-| `RIGHT(StringValue, Count)` | Extracts characters from the right-hand end of a string |
-| `LCASE(Character)` | Returns the lower-case equivalent of a CHAR |
-| `UCASE(Character)` | Returns the upper-case equivalent of a CHAR |
-| `INT(RealValue)` | Returns the integer part of a REAL value |
-| `RAND(Maximum)` | Returns a random REAL value from 0 up to, but not including, the supplied maximum |
+| Function signature | Return type | Purpose |
+|---|---|---|
+| `LENGTH(ThisString : STRING)` | INTEGER | Returns the number of characters in a string |
+| `MID(ThisString : STRING, Start : INTEGER, Count : INTEGER)` | STRING | Extracts the requested number of characters starting at the specified position |
+| `RIGHT(ThisString : STRING, Count : INTEGER)` | STRING | Extracts characters from the right-hand end of a string |
+| `LCASE(ThisChar : CHAR)` | CHAR | Returns the lower-case equivalent; a non-uppercase alphabetic character is unchanged |
+| `UCASE(ThisChar : CHAR)` | CHAR | Returns the upper-case equivalent; a non-lowercase alphabetic character is unchanged |
+| `INT(Value : REAL)` | INTEGER | Returns the integer part of a REAL value; it does not round |
+| `RAND(Maximum : INTEGER)` | REAL | Returns a random REAL value from 0 inclusive to Maximum exclusive |
+| `EOF(FileIdentifier)` | BOOLEAN | Returns TRUE when no more lines remain to be read, including for an empty file opened in READ mode |
 
 The examination Insert is authoritative. It may provide additional functions or a different signature for a question.
+
+**Important:** the Insert may include functions that are not listed in the pseudocode guide, such as LEFT or date-manipulation functions in a particular examination. Do not assume that a function has the same signature as a similarly named function in another language. Read the supplied name, parameter types, parameter order and return type before using it.
+
+A June 2023 examiner report specifically noted that candidates found the date-function section of the Insert less familiar than string functions. When the question provides a DATE value, use the supplied date function and its exact signature rather than trying to extract date parts with string functions. Do not memorise historical function names as guaranteed 2027 functions; the current question's Insert is authoritative.
+
+The guide's LENGTH function accepts a STRING and returns an INTEGER. It is not a general array-length function. For an ARRAY, use the declared or question-provided lower and upper bounds. Similarly, EOF returns BOOLEAN, so it must not be used as an INTEGER FOR-loop bound; use a condition-controlled file-reading loop instead.
+
+Example, if the Insert gives RAND(Maximum : INTEGER) returning REAL and INT(Value : REAL) returning INTEGER:
+
+~~~text
+RandomWhole ← INT(RAND(36))
+~~~
+
+This uses one INTEGER argument for RAND and one REAL result as the argument to INT. Do not invent extra RAND parameters or put a type declaration inside a function call.
+
+The 2027–2029 guide defines RAND(x : INTEGER) as returning a REAL in the range 0 to x, **not including x**. For a positive integer x, INT(RAND(x)) therefore produces an integer from 0 to x − 1. INT returns the integer part; its negative-value rounding behaviour is kept as an explicit workshop semantics question rather than assumed from the positive example.
+
+### Historical examples of Insert-supplied functions
+
+The following functions appeared in past examination Inserts. They are examples of the kind of additional library the Insert can supply, **not a promise that every 2027 paper will contain them**.
+
+| Function | Historical signature | Purpose |
+|---|---|---|
+| IS_NUM | IS_NUM(value : CHAR or STRING) RETURNS BOOLEAN | Check whether text represents a valid number |
+| ASC | ASC(character : CHAR) RETURNS INTEGER | Return the character's ASCII value |
+| CHR | CHR(value : INTEGER) RETURNS CHAR | Return the character for an ASCII value |
+| DAY / MONTH / YEAR | Each accepts DATE and returns INTEGER | Extract a date component |
+| DAYINDEX | DAYINDEX(date : DATE) RETURNS INTEGER | Return the day index, with Sunday = 1 in the cited Insert |
+| SETDATE | SETDATE(Day, Month, Year : INTEGER) RETURNS DATE | Construct a DATE value |
+| TODAY | TODAY() RETURNS DATE | Return the current date |
+
+If one of these appears in the current Insert, use that exact signature. Do not assume a historical function is available, and do not replace a supplied DATE function with string manipulation.
+
 
 ## 6.3 Using string functions
 
@@ -744,8 +778,6 @@ Example:
 
 ```text
 DECLARE Mark : INTEGER
-
-DECLARE Mark : INTEGER
 INPUT Mark
 
 CASE OF Mark
@@ -809,7 +841,7 @@ NEXT Number
 - The start and end values must evaluate to integers.
 - Both the start and end values are included.
 - If start = end, the loop executes once.
-- If start > end, the loop does not execute.
+- In the basic `FOR ... TO ... NEXT` form (without an explicit STEP), if the start value is greater than the end value, the loop does not execute. When STEP is specified, the counter advances by that increment until it reaches or passes the end value; a negative STEP therefore supports a descending sequence such as 10 TO 1 STEP -1.
 - The loop variable changes automatically; do not manually update it inside the loop unless the question explicitly requires a different design.
 
 ### STEP
@@ -974,6 +1006,9 @@ Use WHILE when:
 - Placing the output inside a loop when only the final result is required.
 - Initialising a counter or total inside the loop when it should accumulate across repetitions.
 - Failing to initialise a counter or total before the loop.
+- Writing a WHILE loop whose condition never becomes FALSE because no statement updates the relevant value; this can cause an infinite loop.
+- Writing a REPEAT loop whose condition can never become TRUE; check that the body can make progress towards the stopping condition.
+- Using a FOR loop with a STEP in the wrong direction, so the loop executes zero times or does not follow the intended sequence.
 
 ---
 
@@ -1070,6 +1105,10 @@ It includes:
 The implementation is the statements inside the procedure.
 
 A procedure with a clear interface can be called by other modules without needing to know every detail of its internal implementation.
+
+### Procedure-interface discipline
+
+If the design specifies parameters, pass the required values through the procedure or function interface. Do not replace the parameter interface with repeated prompts and INPUT statements inside the subroutine unless the question explicitly requires the subroutine itself to obtain input. The main program or calling module should normally obtain the data and pass it as arguments.
 
 ## 9.7 Calling a procedure
 
@@ -1183,6 +1222,8 @@ RETURN sends a value back from a function to the point where it was called.
 These are not interchangeable.
 
 A function that calculates a value should normally RETURN it. If it only OUTPUTs the value, the calling program cannot use that value in a further calculation.
+
+Every possible path through a function should produce a value of the declared return type. If an IF or CASE has alternative paths, check that none can reach ENDFUNCTION without returning a value. A RETURN executes immediately, so statements after an unconditional RETURN are not reached.
 
 ### Functions using record data
 
@@ -1311,6 +1352,8 @@ After the call, Score becomes 11 because Number refers to the original variable.
 - If several consecutive parameters use the same passing method, the keyword may be written once for that group, as in the Swap example.
 - The argument supplied must be compatible with the parameter's type.
 - The order of arguments must match the order of parameters.
+- A BYREF argument must identify a caller variable that can be updated. Do not pass a literal (such as `10`) or a calculated expression (such as `A + 1`) when the procedure needs a reference to the caller's storage; there is no original variable for the procedure to change.
+- BYVAL is suitable when the subroutine only needs a value, including a literal or calculated expression.
 - Parameters should not be passed BYREF to a function.
 
 ## 11.5 Swap procedure using BYREF
@@ -1526,6 +1569,20 @@ The function returns the result; the main program decides what to do with it.
 | Passing arguments in the wrong order | Values may be assigned to the wrong parameters | Match order and data types |
 | Assuming BYREF by default | BYVAL is the default | Specify BYREF when the original variable must change |
 | Using BYREF in a function | The pseudocode guide says parameters should not be BYREF in functions | Use BYVAL for function parameters |
+| Using LENGTH on an ARRAY | LENGTH in the guide accepts a STRING, not an ARRAY | Use the array's declared or question-provided bounds |
+| Using EOF as a FOR-loop bound | EOF returns BOOLEAN, not INTEGER | Use WHILE NOT EOF(FileIdentifier) for a file-reading loop |
+| Calling RAND with invented parameters | The Insert defines the available signature | Read the Insert; RAND may take one INTEGER maximum and return REAL |
+| Using AND to separate OUTPUT values | AND is a logical operator | Use commas between OUTPUT items or & for string concatenation |
+| Using a keyword such as STRING as an identifier | Reserved words cannot be variable names | Choose a distinct meaningful identifier such as LineOfText |
+| Omitting ENDIF, ENDWHILE, ENDFUNCTION or ENDPROCEDURE | The block is incomplete | Check every opening construct has its matching terminator |
+| Swapping a sort key but not its associated identifier | The data relationship is corrupted | Swap all associated values at the same index together |
+| Replacing required parameters with prompts inside a subroutine | The interface no longer matches the design | Pass arguments through the declared parameters |
+| Using CALL before a function name | CALL is for procedures; a function returns a value | Use the function directly in an expression or assignment |
+| Adding RETURNS and parameter types to a function call | The header defines the function interface; the call supplies arguments only | Write Result ← FunctionName(Argument1, Argument2) |
+| Using a language-specific method not shown in the Insert | It may not be valid Cambridge pseudocode | Use only guide functions or functions/operators supplied in the Insert |
+| Using + to concatenate strings | + is arithmetic addition | Use & for string concatenation |
+| Using a comma instead of AND in a Boolean condition | Commas separate OUTPUT items, not Boolean tests | Write each comparison explicitly and join with AND |
+| Treating a STRING as an ARRAY | String positions are accessed with string functions | Use MID/LEFT/RIGHT as specified by the guide or Insert |
 | Using REPEAT when the body must not execute at all | REPEAT always executes at least once | Use WHILE if zero executions are possible |
 | Using WHILE when an action must happen at least once | WHILE may execute zero times | Use REPEAT |
 | Incorrect FOR bounds | The loop may skip or repeat too many times | Remember start and end are inclusive |
@@ -1621,15 +1678,17 @@ State the result of:
 
 ## Question 5 — Expression evaluation [3]
 
-Evaluate:
+Evaluate these expressions:
 
 ```text
+DECLARE Result : INTEGER
 Result ← 5 + 3 * 4
 ```
 
 Then evaluate:
 
 ```text
+DECLARE Result : INTEGER
 Result ← (5 + 3) * 4
 ```
 
@@ -1778,6 +1837,10 @@ Write a CASE statement.
 <summary>Suggested answer and marking guidance</summary>
 
 ```text
+DECLARE Mark : INTEGER
+
+INPUT Mark
+
 CASE OF Mark
     0 TO 39 : OUTPUT "Below pass"
     40 TO 59 : OUTPUT "Pass"
@@ -1902,8 +1965,11 @@ CALL DisplayName("Amina")
 <details>
 <summary>Suggested answer and marking guidance</summary>
 
-- Parameter: Name.
-- Argument: "Amina".
+- Parameter: `Name` — the identifier declared in the procedure header.
+- Argument: `"Amina"` — the value supplied in the procedure call.
+- The argument is passed to the parameter when the procedure is called.
+
+**Marking guidance:** identify the parameter, identify the argument, and distinguish their roles (formal parameter versus supplied value).
 
 </details>
 
@@ -1955,9 +2021,11 @@ State:
 <details>
 <summary>Suggested answer and marking guidance</summary>
 
-(a) 11.  
-(b) 10.  
-(c) BYVAL passes a copy of the value, so changing the local parameter does not change the original variable.
+(a) `Number` becomes **11** inside the procedure.  
+(b) `Score` remains **10** after the call.  
+(c) BYVAL passes a separate copy of the value to the parameter. The procedure changes that local copy, not the caller's original variable.
+
+**Four-mark check:** correct local value, correct original value, copy is passed, and the original is unaffected by changes to the copy.
 
 </details>
 
@@ -1968,9 +2036,11 @@ Repeat Question 20, but the parameter is BYREF.
 <details>
 <summary>Suggested answer and marking guidance</summary>
 
-(a) Number becomes 11.  
-(b) Score becomes 11.  
-(c) BYREF allows the parameter to refer to the original variable, so the assignment changes the caller's variable.
+(a) `Number` becomes **11** inside the procedure.  
+(b) `Score` also becomes **11** after the call.  
+(c) BYREF allows the parameter to refer to the caller's original variable. The assignment through the parameter therefore changes `Score` itself.
+
+**Four-mark check:** correct parameter value, correct caller value, parameter refers to the original variable, and the update is visible after the call.
 
 </details>
 
@@ -1990,7 +2060,9 @@ PROCEDURE SwapValues(BYREF First : INTEGER, Second : INTEGER)
 ENDPROCEDURE
 ```
 
-Both parameters are BYREF, so the original arguments are changed.
+Both parameters are BYREF, so the original arguments are changed. The guide allows one BYREF keyword to apply to subsequent parameters in the same parameter list when they use the same passing method.
+
+**Five-mark check:** correct procedure header and two INTEGER parameters, BYREF mode, temporary variable, save the first value, then complete the two assignments that exchange the values.
 
 </details>
 
@@ -2009,7 +2081,7 @@ Explain the error and correct the function.
 <details>
 <summary>Suggested answer and marking guidance</summary>
 
-The function should return the calculated value, not only display it. OUTPUT sends a value to the user; RETURN sends the value back to the calling expression.
+The function should return the calculated value, not only display it. OUTPUT sends a value to the user; RETURN sends the value back to the calling expression. Because the header promises a REAL return value, the function must use RETURN to supply that value.
 
 Correct:
 
@@ -2018,6 +2090,8 @@ FUNCTION CalculateCost(Price : REAL, Quantity : INTEGER) RETURNS REAL
     RETURN Price * Quantity
 ENDFUNCTION
 ```
+
+**Four-mark check:** identify that OUTPUT is the wrong operation for returning a function result, explain the difference between OUTPUT and RETURN, replace OUTPUT with RETURN, and retain a valid function body and return type.
 
 </details>
 
@@ -2041,7 +2115,7 @@ DECLARE Index : INTEGER
 DECLARE HighPriceCount : INTEGER
 DECLARE Total : REAL
 
-Total ← 0
+Total ← 0.0
 HighPriceCount ← 0
 
 FOR Index ← 1 TO 5
@@ -2093,7 +2167,7 @@ Limit ← GetMaximumAttempts()
 
 ## Question 26 — Function using a record [5]
 
-A 2D array `Bins` stores elements of type BinRecord. Each record contains:
+A 2D array `Bins` stores elements of type BinRecord, declared as `ARRAY[1:2,1:4] OF BinRecord`. Each record contains:
 - Active : BOOLEAN
 - StockLevel : INTEGER
 
@@ -2107,6 +2181,13 @@ A function must return TRUE if the selected bin is active and its stock level is
 <summary>Suggested answer and marking guidance</summary>
 
 ```text
+TYPE BinRecord
+    DECLARE Active : BOOLEAN
+    DECLARE StockLevel : INTEGER
+ENDTYPE
+
+DECLARE Bins : ARRAY[1:2,1:4] OF BinRecord
+
 FUNCTION NeedsRestock(Item : BinRecord, Minimum : INTEGER) RETURNS BOOLEAN
     RETURN Item.Active = TRUE AND Item.StockLevel < Minimum
 ENDFUNCTION
