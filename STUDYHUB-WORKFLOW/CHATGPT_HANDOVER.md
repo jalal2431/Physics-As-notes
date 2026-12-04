@@ -102,3 +102,9 @@
 ## Semantic acceptance test checkpoint — 4 December 2026
 - Expanded parser/semantic plan with SEM01–SEM35: numeric semantics, array/record assignment, loops, CASE order, parameter passing, RETURN, text-file lifecycle, built-in signatures, DATE format configuration and FILE syntax clarification.
 - These are planned acceptance cases only; they have not been executed. Parser, semantic analyser and interpreter remain unimplemented.
+
+
+## DATE-format and built-in semantics checkpoint — 4 December 2026
+- Found and documented a real DATE conformance gap: guide §2.2 permits a task-stated format, but current lexer only recognises dd/mm/yyyy. A configurable date-format option is required; tracked in grammar/spec and SEM32.
+- Added SEM36 for documented string built-in examples and LCASE/UCASE unchanged-character behaviour; SEM37 tracks negative INT behaviour as an explicit convention question.
+- Parser/runtime tests remain planned only; no parser or interpreter has been implemented.
