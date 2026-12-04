@@ -472,6 +472,16 @@
       return noErrors(analyze(source));
     });
 
+    test("FILECALL28 BYREF filename reassignment updates the caller's known literal value", function () {
+      var source = "PROCEDURE Change(BYREF F : STRING)\nF ← \"b.txt\"\nENDPROCEDURE\nDECLARE F : STRING\nF ← \"a.txt\"\nCALL Change(F)\nOPENFILE \"b.txt\" FOR READ\nREADFILE F, F\nCLOSEFILE F";
+      return hasCode(analyze(source), "SEM014") === false;
+    });
+
+    test("FILECALL29 nested BYREF filename reassignment propagates to the original caller", function () {
+      var source = "PROCEDURE Inner(BYREF H : STRING)\nH ← \"b.txt\"\nENDPROCEDURE\nPROCEDURE Outer(BYREF G : STRING)\nCALL Inner(G)\nENDPROCEDURE\nDECLARE F : STRING\nF ← \"a.txt\"\nCALL Outer(F)\nOPENFILE \"b.txt\" FOR READ\nCLOSEFILE F";
+      return noErrors(analyze(source));
+    });
+
     return {
       total: results.length,
       passed: results.filter(function (item) { return item.passed; }).length,
