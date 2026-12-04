@@ -966,3 +966,14 @@ A static comparison found `sync.js`'s positional objective-code map was stale: H
 ### Chapter progress registry audit — 4 December 2026
 
 All configured syllabus section IDs and objective-to-section mappings resolve to HTML IDs. The dashboard's lab registry now matches the actual progress keys recorded by chapter scripts: Information Representation 9/9, Communication 11/11, Hardware 8/8, Processor Fundamentals 11/11. The CPU registry was corrected to include the already-recorded `bus-transfer` activity, so chapter and dashboard tool counts agree.
+
+
+## Latest source-audit continuation — 4 December 2026
+
+- Product branches remain separate and unmerged. Latest main comparisons: cs/notes-quality-upgrade 140 ahead/0 behind (14 changed paths); cs/paper2-notes 642 ahead/0 behind (29 paths); cs/pseudocode-workshop 749 ahead/0 behind (41 paths). The documentation-only ai-team/operating-handbook branch is 103 ahead/0 behind (13 paths).
+- Shared CS files are now byte-identical across the three product branches: app.js, sync.js, chapter.js, communication.js, hardware.js and processor-fundamentals.js. The five CS pages also share the pinned Supabase JS 2.120.0 client. Configuration → SDK → sync script order is verified.
+- Objective registry now matches exactly across 62 outcomes. Hardware fallback includes 3.2.5. Sync captures local edits made before the same user's restored auth callback and uses monotonic per-key dirty timestamps. MCQ accuracy is cumulative and consistent across all four chapters.
+- Fresh checks: six shared JS files compile; 80 MCQs pass structural validation; selector checks find only the two known dynamically-created dashboard quiz elements; subnet, streaming, logic-gate, shift and mask spot checks pass. Workshop suites pass 371/371 and current Paper 2 note parser sweep passes 186/186 included program/expression cases, with 28 intentional non-source fragments excluded.
+- Live Supabase status is read-only verified: project healthy, migration applied, eight CS tables and owner-scoped RLS policies present; direct schema query matches sync payload. No database writes/migration/deployment occurred.
+- Browser testing is still deferred until after the eventual merge. No merge has been performed. The AI-team branch is documentation-only; its STUDYHUB-WORKFLOW README and CLAUDE_GUIDE describe the current independent ChatGPT/Claude workflow, while its STUDYHUB-AI folder is explicitly archived. Its 3 December handover contains stale CS checkpoint statements and must not overwrite this 4 December handover during integration. Merge current workflow docs selectively and preserve the archived folder as historical reference if the owner approves.
+- Next source audits: finish Paper 1 Chapter 1–4 examiner-style review, review remaining dashboard backup/progress edge cases and workshop SEM/PR partial rows, then finalize a conflict-aware merge plan. Do not merge/deploy until owner approval.
