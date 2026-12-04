@@ -212,7 +212,7 @@ var PseudocodeParserTests = (function () {
 
     test("parseExpression accepts a standalone field access", function () {
       var result = PseudocodeParser.parseExpression("RecordIdentifier.FieldName");
-      return result.ast && result.ast.type === "FieldAccess" && result.ast.field === "FieldName";
+      return result.ast && result.ast.type === "FieldAccess" && result.ast.field.name === "FieldName";
     });
 
     test("parseExpression accepts a standalone built-in call", function () {
