@@ -109,7 +109,7 @@ The current semantic plan contains SEM01–SEM37. All remain planned and unexecu
 
 ## DATE-format coverage
 
-Lexer-level coverage now includes the default `dd/mm/yyyy` and explicitly configured `mm/dd/yyyy`, `dd-mm-yyyy`, `mm-dd-yyyy`, `yyyy-mm-dd` and `yyyy/mm/dd` patterns. The caller must supply the task-stated `dateFormat`; no locale inference is permitted. Calendar validation is tested. Parser/editor propagation of task context remains pending.
+Lexer-level coverage now includes the default `dd/mm/yyyy` and configurable component orders (`dd`, `mm`, `yyyy`) with consistent `/`, `-` or `.` separators. The caller must supply the task-stated `dateFormat`; no locale inference is permitted. Calendar validation is tested. Parser/editor propagation of task context remains pending.
 
 
 ## Presentation-style coverage
