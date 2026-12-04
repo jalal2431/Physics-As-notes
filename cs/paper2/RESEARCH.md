@@ -81,7 +81,7 @@ The four chapter mapping is therefore:
 
 ## 3. Critical syllabus-version controls
 
-The 2027–2029 syllabus update page identifies **version 3 (October 2026)** as the latest version. Version 3 only updates a web link on page 43; version 2 clarified paper entry and calculator information. Recheck the current official document before final syllabus sign-off.
+The official 2027–2029 syllabus update notice identifies **Version 2 (December 2025)** as the latest update. It clarifies which papers are taken for each level and the use of calculators; it does not change Paper 2 topic scope. The currently served syllabus PDF cover and change-history still display Version 1 (September 2024), so record that metadata discrepancy rather than claiming a later Version 3.
 
 Do not assume older Paper 2 questions map perfectly to the 2027–2029 AS scope. Earlier papers remain valuable for problem-solving style, Cambridge pseudocode conventions and transferable skills, but some content may now sit in A Level sections or be outside the AS pseudocode-writing requirement. For example:
 - Binary search and insertion sort are specified in A Level section 19.1, not as the explicit AS array algorithms in section 10.2.
@@ -134,7 +134,7 @@ Potential differentiators for our later tool should be based on genuine learning
 
 ### Official primary sources
 - 2027–2029 syllabus: https://www.cambridgeinternational.org/Images/721397-2027-2029-syllabus.pdf
-- 2027–2029 syllabus update (latest version 3, October 2026): https://www.cambridgeinternational.org/Images/747147-2027-2029-syllabus-update.pdf
+- 2027–2029 syllabus update (latest Version 2, December 2025): https://www.cambridgeinternational.org/Images/747147-2027-2029-syllabus-update.pdf
 - 2027–2029 pseudocode guide: https://www.cambridgeinternational.org/Images/721401-2027-2029-pseudocode-guide.pdf
 - Cambridge 9618 published/endorsed resources: https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-computer-science-9618/published-resources/
 - Cambridge 9618 qualification page and School Support Hub entry point: https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-computer-science-9618/
@@ -1311,7 +1311,7 @@ The evidence base is deliberately recorded with its limits:
 - 3 Mermaid diagrams.
 - 52 Markdown code-fence delimiters; count is even, so fences are balanced.
 - Automated term/coverage checks passed for abstraction, decomposition, algorithm, identifiers, IPO, sequence/selection/iteration, structured English, flowcharts, pseudocode, stepwise refinement and logic.
-- No stale Version 3 / October 2026 syllabus claim remains in the notes.
+- Syllabus version references are reconciled to the official Version 2 update notice (December 2025), with the served PDF's Version 1 metadata discrepancy recorded.
 
 ### Important status
 - This is a **complete first teaching draft**, not yet approved as final notes.
@@ -1977,10 +1977,9 @@ The workshop remains a lexer, recursive-descent parser, AST and static semantic 
 
 ## 2026-12-04 — Official Cambridge source-version and scope clarification
 
-A fresh check of the official Cambridge 2027–2029 documents found a version-label inconsistency that supersedes earlier notes describing Version 2 as the current syllabus:
-- The currently served 2027–2029 syllabus PDF's change-history page 48 identifies **Version 3, published October 2026**, and says its only change is an updated weblink on page 43.
-- The same PDF cover still displays **Version 2**, and the separate syllabus-update PDF still describes Version 2 (December 2025). Record this as an internal version-metadata inconsistency rather than silently choosing one label.
-- The Version 2 assessment clarification (which papers are taken at each level and calculator use) remains part of the current syllabus text. The Version 3 note reports no teaching/content change, so the established Paper 2 Sections 9–12 pseudocode scope and Paper 4 Sections 19–20 code scope are unchanged.
+A fresh check of the official Cambridge 2027–2029 documents confirms that the separate syllabus update notice identifies **Version 2, published December 2025**, as the latest update. It clarifies which papers are taken for each level and the use of calculators; it does not add or remove Paper 2 topics.
+- The currently served syllabus PDF cover and its change-history page still display **Version 1, published September 2024**. The separate official update notice says Version 2 is current, so the two served documents contain a version-metadata discrepancy. Do not claim Version 3.
+- The Version 2 update does not change the established Paper 2 Sections 9–12 content scope or the 2027–2029 pseudocode conventions.
 - The official 2027–2029 Pseudocode Guide for Teachers remains **Version 1 (September 2024)**.
 - The pseudocode guide says continuation lines should align and are not numbered; it does not prescribe every legal line-break position. Accordingly, the new parser tests for line breaks after an assignment operator and inside delimiters are recorded as implementation robustness/formatting support, not as claims that Cambridge explicitly requires those exact continuation positions.
 - For SEM39, the guide says constants are normally declared at the start unless it is desirable to restrict their scope. It does not state a general same-name local/global variable shadowing or nested-block scope policy. Keep that convention unresolved; do not enforce a guessed shadowing rule.
@@ -1996,7 +1995,7 @@ Official sources: 2027–2029 syllabus PDF (change-history page 48); 2027–2029
 - Re-fetched all six lexer/parser/semantic implementation and test files at the tested commit and current branch head; all six blob SHAs match exactly. Later commits changed documentation only.
 - SEM39 now documents routine-local/global variable and constant lookup. Same-name shadowing and nested-block scope remain unresolved because the official guide does not define those policies; no guessed rule is enforced.
 - The PR01–PR68 appendix remains 68 production rows, 205 exact references, 163 unique referenced names, zero unmatched references.
-- Cambridge source refresh: the current 2027–2029 syllabus PDF's change-history page identifies Version 3 (October 2026), whose only stated change is a page-43 weblink. Its cover and the separate update notice still say Version 2, so this is recorded as a metadata inconsistency. The 2027–2029 Pseudocode Guide remains Version 1 (September 2024).
+- Cambridge source refresh: the official 2027–2029 syllabus update notice identifies Version 2 (December 2025) as latest, while the currently served syllabus PDF cover and change-history still display Version 1 (September 2024). This is a metadata discrepancy between the two official documents; no Version 3 claim is supported. The 2027–2029 Pseudocode Guide remains Version 1 (September 2024).
 - PR19 line-wrap tests are implementation robustness tests; the guide only says continuation lines should align and are not numbered, not which exact break positions are allowed.
 - The successful suite remains static lexer/parser/semantic regression testing, not actual runtime execution, file I/O, debugger, browser or accessibility acceptance.
 
