@@ -2059,3 +2059,13 @@ The current `section-12-notes.md` contains **49** checklist entries, not 47. The
 - Successful GitHub Actions run **#239** at code head `0b14f13e7a566931c32d02de597b39120cdba7c2`: all workflow steps passed, including the Section 12 behaviour suite, Paper 2 dashboard regression suite, pseudocode checker/runtime and the 414/414 lexer/parser/semantic assertions.
 - PR #23 remains draft and unpublished. At this checkpoint it is 136 commits ahead of `main`, 0 behind, with 29 changed files. No root `index.html`, production database, hosting or deployment changes were made.
 - Keyboard-operable controls are now present in source, but screen-reader testing, mobile browser acceptance, external teacher review and timed student trial remain outstanding.
+
+
+## 2026-12-05 — Paper 2 attempt-log and trace-focus regression pass
+
+- Consolidated Paper 2 past-paper classification across the log, revision queue and progress totals. All three now use the same classifier: section-tagged Paper 2 records and unassigned 9618/2x records are included; Paper 1 chapter-tagged and 9618/1x records are excluded. Null and non-object records are ignored safely. The General Paper 2 form option stores an explicit `p2` tag.
+- The workshop trace selector now uses a native button within each statement cell rather than assigning button semantics to a table row. Selection restores focus to the corresponding newly rendered button, preserving keyboard position; the focus indicator remains visible.
+- The workshop records one available tool marker (`pseudocode-workshop`), while the embedded Section 11 checker records its own marker. No separate phantom runtime tool is counted. The six-tool denominator is consistent across dashboard and progress summary.
+- Successful GitHub Actions run **#249** at code head `50b886a3121a382bb2d1fed25a43c413cfa231bc`: all workflow steps passed, including dashboard classifier assertions, Section 12 behaviour, pseudocode checker/runtime and 414/414 lexer/parser/semantic assertions.
+- PR #23 remains a draft and is not published. Current branch comparison: 143 commits ahead of `main`, 0 behind, 29 changed files. Root `index.html`, production database, hosting and deployment configuration remain untouched.
+- Source-level keyboard controls are implemented, but live mobile/browser acceptance, screen-reader testing, teacher review and timed student trial remain outstanding.
