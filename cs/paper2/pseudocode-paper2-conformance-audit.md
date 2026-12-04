@@ -353,3 +353,8 @@ The lexer now normalises task-stated DATE format tokens to lowercase before vali
 ## Dynamic Insert function-registry requirement — 4 December 2026
 
 The guide's eight core functions are not the entire set of possible exam functions. Historical Inserts provide additional string, character, numeric and DATE functions (for example IS_NUM, ASC, CHR, DAY, MONTH, YEAR, DAYINDEX, SETDATE and TODAY). These names remain ordinary identifiers; the parser should not reserve them. The future semantic analyser must combine the core guide signatures with the active question Insert's supplied signatures and validate arity/types/return types. It must not treat historical Insert functions as universally available. Added SEM49–SEM53 to the semantic acceptance plan.
+
+
+## Semantic-analysis implementation checkpoint — 4 December 2026
+
+A first static semantic analyser prototype now exists with 62/62 direct tests passing. It performs declaration/type resolution, expression inference, assignment compatibility, array/record checks, condition/loop/CASE checks, routine signature/call/return checks, active Insert function resolution and file identifier/data type checks. It does not execute code or track file open-mode lifecycle. See pseudocode-semantic-analysis-design.md and pseudocode-semantic-coverage.md. The full SEM01–SEM53 acceptance set is not complete.
