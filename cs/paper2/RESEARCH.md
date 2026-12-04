@@ -606,3 +606,8 @@ The 20 text pseudocode blocks in the practice set were checked with the current 
 Clarified that Section 12 Q21 amends an existing program with declarations already in place, and Q24's Main variables are already declared. Contextual parser/semantic checks of Q9's header/body, Q21's amendment, Q24's function/call, and Q30's complete integrated program all passed: 4/4 with zero diagnostics.
 
 Full text-code parity recheck: Section 9 24/24, Section 10 74/74, Section 11 98/98, Section 12 19/19 — total **215/215** Markdown text fences match HTML PRE blocks in exact order after entity decoding. Four HTML pages have zero duplicate IDs and zero broken in-page anchors. This is not a full accessibility or visual browser review.
+
+
+## Section 10 contextual example verification — 4 December 2026
+
+Validated four context-dependent data-structure answers with their surrounding declarations: record-field access, nested 2D-array traversal, array-of-record assignment, and 2D-array-of-record field assignment. All four parse and pass semantic analysis with zero diagnostics. Contextless fragments such as isolated field assignments and individual file commands naturally produce undeclared/open-file diagnostics when detached from the surrounding question; they are not complete programs. Standalone bubble-sort, linear-search, file-reading and array-processing answers also passed the focused checks.
