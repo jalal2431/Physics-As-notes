@@ -161,3 +161,8 @@ Re-fetched all four current Section 9–12 Markdown chapters. They contain 102 o
 ## 52. Semantic acceptance matrix expanded to 48 cases — 4 December 2026
 
 Expanded the planned semantic/interpreter suite to SEM01–SEM48. New cases cover procedure/function argument count and type checking, local scope and repeated calls, typed INPUT with invalid-value recovery, OUTPUT evaluation/display conventions, malformed built-in calls, procedure/function call context, file identifier typing, CASE selector/label compatibility, arithmetic operand typing, string concatenation types and complete function return paths. Explicit workshop policies now state: assignments require same-type values (no implicit scalar widening); DIV/MOD require INTEGER operands; `&` accepts STRING operands only, with no implicit CHAR/numeric coercion. These are implementation policies where the guide does not define all runtime details. The parser/runtime do not exist, so all SEM cases remain unexecuted acceptance criteria.
+
+
+## 53. End-to-end vector traceability and semantic suite checkpoint — 4 December 2026
+
+Mapped all 31 end-to-end vectors T001–T031 to grammar production IDs, semantic acceptance cases, or explicitly identified runtime/UI/security scope. Corrected T030 to test INPUT into individual record fields (`Student.Name`, `Student.Score`) rather than assuming whole-record INPUT semantics. Expanded semantic acceptance plan to SEM01–SEM48. These are design/traceability updates only; no parser/interpreter/UI vector has been executed.
