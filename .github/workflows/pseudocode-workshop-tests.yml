@@ -86,6 +86,8 @@ jobs:
 
       - name: Run transactional backup restore tests
         run: node cs/backup-tests.js
+      - name: Run Chapter 1 browser-storage resilience tests
+        run: node cs/chapter-storage-tests.js
       - name: Run local sync state resilience tests
         run: node cs/sync-tests.js
 
