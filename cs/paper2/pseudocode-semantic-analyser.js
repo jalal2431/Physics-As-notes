@@ -1029,13 +1029,13 @@
             var assignedFileIdentity = this.fileKey(node.value, scope, context, state);
             if (isFormal && targetSymbol.mode === "BYVAL") {
               delete context.aliases[targetNameKey];
+              this.setFilenameIdentity(node.target, assignedFileIdentity, state, scope, context);
             } else {
               if (fileKey && this.fileState(state, fileKey) !== "CLOSED") {
                 this.addDiagnostic("SEM014", "Do not change a filename variable while its file may be open.", node.target);
               }
-              if (isFormal) delete context.aliases[targetNameKey];
+              this.setFilenameIdentity(node.target, assignedFileIdentity, state, scope, context);
             }
-            this.setFilenameIdentity(node.target, assignedFileIdentity, state, scope, context);
           }
           return;
         case "OutputStatement":
