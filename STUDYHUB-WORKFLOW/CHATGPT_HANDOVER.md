@@ -477,3 +477,13 @@
 - This is a bounded static approximation, not a general loop fixed-point proof or runtime execution. PR01–PR68 remains incomplete.
 - Workshop branch latest commit: dc51de9f50140a9317d6b0d843e87b5beebe5b3e. Notes/research branch is updated separately below.
 - No CI run, merge, deployment or production modification is claimed.
+
+
+## Section 18 — Branch-sensitive BYREF alias correction — 4 December 2026
+
+- Adversarial tests found that mutating a routine's in-memory alias map could leak a BYREF filename change from one IF/CASE branch into another.
+- Corrected the model: routine parameter alias bindings now live in the cloned/merged abstract file state. Nested BYREF write-back updates the caller binding in that same branch-specific state.
+- Added tests proving that one-branch reassignment becomes uncertain and identical reassignment on every branch remains definite.
+- Latest direct committed-source suites: lexer **77/77**, parser **101/101**, semantic analyser **120/120** (**298/298** total).
+- Latest workshop branch head: 7553651d5f101c3f597a5d19552fbb4dc746b309.
+- This remains static filename identity analysis. Computed/runtime STRING values, file contents, interpreter/runtime and UI remain outside scope. No CI, merge, deployment or production modification is claimed.
