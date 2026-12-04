@@ -1883,3 +1883,13 @@ Compared dashboard lab registries with actual `markTool()` calls. Information Re
 - Corrected stale environment statements from earlier checkpoints. Root config.js is present on main and all three CS branches. Read-only Supabase checks show project ACTIVE_HEALTHY, migration 20261202150726 cs_tables applied, eight cs_* tables with RLS and four owner-scoped policies per table, plus the shared profiles table and auth sign-up trigger. Direct SQL metadata confirms the cs_paper_records fields marks_obtained and marks_total match the migration and sync payload. No migration or database writes were performed.
 - No browser QA, merge, deployment or production setting change. Browser testing remains scheduled after the eventual merge.
 - This entry supersedes earlier statements in this branch's history claiming the root config was absent or the CS migration unapplied.
+
+
+## 2026-12-04 — Dashboard and shared-sync regression pass
+
+- Synced the latest shared CS source from cs/notes-quality-upgrade. The Hardware fallback now includes objective 3.2.5; all 62 objective codes match sync LOC exactly across the four chapters.
+- Fixed pre-auth edit capture and same-millisecond dirty timestamp collisions in sync.js. The restored same-user session path detects local edits before cloud pull; per-key dirty timestamps are monotonic. Isolated regression harness passed.
+- Fixed cumulative MCQ accuracy in Communication, Hardware and Processor Fundamentals so each answer increments the saved chapter totals. Chapter 1 already behaved this way. Isolated accumulation checks passed.
+- Pinned the Supabase browser SDK at 2.120.0 across all five CS pages; config → SDK → sync order verified. Browser acceptance remains deferred until after merge.
+- Six shared JS files compile and are identical across all three CS branches. MCQ structures pass for all four chapters (80 questions total). Shift and mask spot checks pass.
+- No merge, deployment or database write.
