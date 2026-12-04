@@ -28,7 +28,7 @@ run("valid quiz counters are retained and invalid counters reset", () => {
 });
 run("malformed history entry and wrong-question collection are repaired", () => {
   const result = api.normaliseHistoryRecord({ ir: { attempts: "many", best: 500, last: 7, wrong: "ir-q01" } }, "ir");
-  assert.deepEqual({ ...result.ir }, { attempts: 0, best: 100, last: "", wrong: [] });
+  assert.deepEqual({ ...result.ir, wrong: Array.from(result.ir.wrong) }, { attempts: 0, best: 100, last: "", wrong: [] });
 });
 run("valid missed-question IDs and history counters are preserved", () => {
   const result = api.normaliseHistoryRecord({ ir: { attempts: 3, best: 75, last: "3/4", wrong: ["ir-q01", 7, "x".repeat(129), "ir-q02"] } }, "ir");
