@@ -265,3 +265,35 @@ Implemented note improvements in Sections 9–12, including a new early-exit pai
 Compared the 2023 and 2024 Cambridge Principal Examiner Reports for Paper 9618/22 with the current notes. The 2023 report explicitly highlights date functions in the Insert as a weak area; confusion between literal filenames and identifiers; OUTPUT versus RETURN; parameters replaced with prompts; no language-specific functions absent from the Insert; function calls incorrectly prefixed with CALL; and file operations missing modes, filenames or EOF parameters. It also flags vague decomposition/structure-chart explanations, missing selection notation in structure charts, incorrect state-transition labels, string/array confusion, use of + rather than &, and stubs that do not produce known results.
 
 The 2024 report reinforces complete block terminators, exact Insert signatures, function/procedure distinctions, 2D array indexing, string operations, CASE/loop structure and correct file mode/EOF/CLOSEFILE usage. Added a multi-year synthesis file `paper2-examiner-report-trends-2023-2025.md` and incorporated these recurring issues into Sections 9–12.
+
+
+## 61. Full Paper 2 syllabus, examiner-report and HTML parity checkpoint — 4 December 2026
+
+### Paper boundary and syllabus coverage
+- Paper 2 remains syllabus Sections 9–12 only.
+- Correct paper mapping: Paper 3 assesses Sections 13–20; Paper 4 Practical assesses Sections 19–20, overlapping the Paper 3 A Level content. Both are outside this Paper 2 resource.
+- Added `paper2-syllabus-coverage-audit.md`, mapping every named objective in Sections 9–12 to chapter sections and practice-question references. It records **103 original exam-style questions** across the four chapters (15 + 31 + 26 + 31).
+- The FILE data-type wording remains flagged: syllabus §10.1 lists FILE, but the guide's text-file syntax uses filename STRING literals or STRING variables and does not show a FILE-typed declaration. Do not invent syntax.
+
+### Examiner-report audit
+- Added `paper2-2025-examiner-report-audit.md` for May/June 2025 Paper 22 and `paper2-examiner-report-trends-2023-2025.md` for recurring 2023–2025 observations.
+- Incorporated date functions from the Insert, exact signatures, function/procedure distinctions, parameters, OUTPUT/RETURN, string concatenation, file identifiers/modes, 2D array indexing, bubble sort with paired data and early exit, stepwise refinement, test-data terminology, stubs, structure charts, state-transition diagrams and ADT scenario application into the relevant chapters.
+- Section 10 gained a paired-data early-exit bubble-sort example and original Question 31.
+
+### Current chapter integration
+- Markdown and HTML versions of all four chapters were updated. HTML duplicate-ID scan: no duplicate IDs in the four chapter pages or index.
+- Practice-question counts: Section 9 = 15, Section 10 = 31, Section 11 = 26, Section 12 = 31; total **103**.
+- Re-ran syntax integration after note changes: **212** fenced text examples = **169** complete programs, **13** standalone expressions, **3** expression lists, and **27** deliberately schematic/incomplete/non-source teaching blocks. The new paired-data bubble-sort example parses.
+- Workshop vector file: 14 fenced text blocks; 13 are pseudocode source examples and **13/13** parse; the remaining block is an expected-output fixture, not source.
+
+### Current parser/lexer verification
+- Lexer: **72/72** direct regression tests pass.
+- Parser: **80/80** direct regression tests pass.
+- Grammar: **68** productions; static reference scan finds zero unresolved lower-case references after accounting for documented aliases/lexical character classes.
+- Representative official guide examples: **12/12** parse, including arrays, records, nested IF, CASE with no-parentheses CALL, FOR, BYREF procedure, function/RETURN, REPEAT, WHILE, text files, concatenation and constants.
+- Lexer inventory audit: 45 reserved Paper 2 keywords; five word operators; eight built-in function names remain identifiers; TRUE/FALSE are BOOLEAN_LITERAL tokens. A Level-only guide words remain unreserved.
+
+### Boundaries and limitations
+- Parser is syntax-only. No semantic analyser, interpreter/runtime, file execution, debugger, worker or production deployment exists.
+- SEM01–SEM48 remain planned semantic/runtime acceptance requirements. PR01–PR68 has a separate implementation/test traceability matrix, not an exhaustive-pass claim.
+- No GitHub Actions/CI run or browser visual acceptance is claimed.
