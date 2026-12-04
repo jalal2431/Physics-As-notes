@@ -503,3 +503,12 @@ This strengthens PR37/PR38 negative evidence but does not complete PR01–PR68. 
 - Re-ran Sections 9–12 text fences: 210 total = 167 complete programs, 13 standalone expressions, 3 expression lists, and 27 schematic/incomplete/non-source blocks. All 183 source programs/expressions parse. This supersedes the previous 212-fence count from a different extraction method.
 - PR19 and PR49/PR54/PR56 have stronger evidence, but the PR01–PR68 matrix remains partial/indirect where noted.
 - Latest workshop commit: 30e523b2c00ddd381396e2b6de0a6e3ce8abb2d2. No CI, merge, deployment, runtime execution or production change is claimed.
+
+
+## Section 21 — CASE range semantic validation — 4 December 2026
+
+- Added two SEM008 semantic tests: CASE range endpoints must match the selector type, and the lower endpoint must not exceed the upper endpoint.
+- This closes the previously marked static type/order test gap for PR47. Runtime CASE matching remains unimplemented.
+- Latest direct suites: lexer **77/77**, parser **111/111**, semantic analyser **122/122** (**310/310** total).
+- Latest Sections 9–12 integration remains 210 text fences: 167 programs, 13 expressions, 3 expression lists and 27 excluded teaching/template/data blocks.
+- Workshop documentation and coverage matrices updated. No CI, merge, deployment, runtime execution or production change is claimed.
