@@ -882,8 +882,9 @@
   };
 
   Analyzer.prototype.analyzeFileBlock = function (body, state, scope, context) {
+    var terminated = false;
     (body || []).forEach(function (node) {
-      if (!node) return;
+      if (terminated || !node) return;
       var fileKey, mode, nextState, branchStates;
       switch (node.type) {
         case "OpenFileStatement":
@@ -931,6 +932,7 @@
           this.analyzeFileBlock(node.thenBody, thenState, scope, context);
           this.analyzeFileBlock(node.elseBody, elseState, scope, context);
           this.replaceFileState(state, this.mergeFileStates([thenState, elseState], node));
+          if (this.statementAlwaysReturns(node)) terminated = true;
           return;
         case "CaseStatement":
           this.analyzeFileExpression(node.selector, state, scope, context);
@@ -948,6 +950,7 @@
             branchStates.push(otherwiseState);
           }
           this.replaceFileState(state, this.mergeFileStates(branchStates, node));
+          if (this.statementAlwaysReturns(node)) terminated = true;
           return;
         case "WhileStatement":
           this.analyzeFileExpression(node.condition, state, scope, context);
@@ -996,6 +999,7 @@
           return;
         case "ReturnStatement":
           this.analyzeFileExpression(node.value, state, scope, context);
+          terminated = true;
           return;
         default:
           return;
