@@ -901,3 +901,12 @@ Official sources:
 - Qualification page: https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-computer-science-9618/
 - Official Version 2 update: https://www.cambridgeinternational.org/Images/747147-2027-2029-syllabus-update.pdf
 - Base syllabus PDF: https://www.cambridgeinternational.org/Images/721397-2027-2029-syllabus.pdf
+
+
+## Continued audit checkpoint — 4 December 2026
+
+- Paper 2 S10–S12 question-level spot-check completed for this pass: circular queue trace and boundary-state guidance are consistent; linked-list insertion links are correct; EOF search checks before reading, stops on match, closes file; S11 Q17–24 parameter passing, swap, function/OUTPUT and integrated loop answers are internally consistent; S12 testing/data examples and maintenance classifications spot-checked without finding a correction.
+- Paper 1 audit continued. Chapter 1 arithmetic/tool checks (base conversion, minimum widths, BCD, Unicode, two's complement, overflow, bitmap and sound sizes, RLE) showed no numerical errors in the reviewed examples. Chapter 2 subnet arithmetic and special cases were reviewed; visible prefix selector excludes /31 and /32 even though defensive branches exist in the JS. Chapter 3 sensor table includes temperature, pressure, IR and sound. Chapter 4 assembly table now matches Cambridge's operand forms; the two-pass example's label addresses match its source listing.
+- Official syllabus update status: Version 2 (December 2025) is the latest published update per Cambridge's official qualification page and update PDF. The prior Version 3 statement was erroneous and has been explicitly superseded in the research log and this handover.
+- No additional source files edited in this pass; no fresh regression run claimed. No merge, deployment, migration or production change.
+- Next: continue Chapter 2–4 examiner-style question and worked-example audit, then recheck Paper 1 app interactions and cross-subject integration boundaries. Keep release work isolated until audit and deploy prerequisites are complete.
