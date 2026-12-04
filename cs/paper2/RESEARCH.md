@@ -499,7 +499,7 @@ Latest workshop direct-source suites: lexer **81/81**, parser **123/123**, seman
 
 ## Insert metadata validation checkpoint — 4 December 2026
 
-A code audit found the active Insert registry silently ignored malformed entries and accepted unsupported scalar names into signatures. The workshop analyser now validates the registry container, function identifier, required fields, scalar return type, and each parameter type/type union before registration. Invalid metadata emits SEM014; guide/core collisions remain SEM013. Six negative tests cover malformed container, invalid return type, unsupported parameter type, empty type union, missing fields, and malformed function names.
+A code audit found the active Insert registry silently ignored malformed entries and accepted unsupported scalar names into signatures. The workshop analyser now validates the registry container, function identifier, required fields, scalar return type, and each parameter type/type union before registration. Invalid metadata emits SEM015; SEM014 remains reserved for file-identifier and file-lifecycle diagnostics; guide/core collisions remain SEM013. Six negative tests cover malformed container, invalid return type, unsupported parameter type, empty type union, missing fields, and malformed function names.
 
 Latest workshop direct-source suites: lexer **81/81**, parser **123/123**, semantic analyser **167/167** (**371/371** total, zero failures). This is isolated JavaScript execution, not CI. No production merge/deployment.
 
