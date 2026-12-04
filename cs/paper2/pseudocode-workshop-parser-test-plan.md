@@ -215,7 +215,7 @@ These are not parser grammar tests. They are required semantic/interpreter accep
 | SEM36 | String built-in behaviour | RIGHT("ABCDEFGH",3); LENGTH("Happy Days"); MID("ABCDEFGH",2,3); LCASE('W'); UCASE('h'); non-letter CHAR input | Return "FGH", 10, "BCD", 'w', 'H'; LCASE/UCASE leave non-applicable characters unchanged |
 | SEM37 | INT negative value | INT(-27.5415) | Record as an open semantics check: guide defines integer part and shows a positive example only; do not silently assume negative rounding behaviour without documenting the workshop convention |
 | SEM31 | RAND boundary | Positive, zero and negative integer argument | Positive argument returns REAL in [0,x); zero/negative behaviour is not specified by guide and must be documented as workshop validation policy |
-| SEM32 | DATE format | Default dd/mm/yyyy and an explicitly task-stated alternative format | Default dd/mm/yyyy is supported. The lexer accepts any explicit format made from dd, mm and yyyy exactly once, in any order, separated consistently by /, - or .. The parser/runtime must pass the question's stated format through the lexer options; unsupported shapes are rejected. |
+| SEM32 | DATE format | Default dd/mm/yyyy and an explicitly task-stated alternative format | Default dd/mm/yyyy is supported. The lexer accepts any explicit format containing dd, mm and yyyy exactly once, in any order, separated consistently by /, - or .. Format-token casing is ignored, so DD/MM/YYYY is accepted. The parser/runtime must pass the question's stated format through the lexer options; unsupported shapes are rejected. |
 | SEM33 | Constant literals | Each literal family; negative numeric; expression/identifier on RHS | Accept literal-only values; reject expressions, identifiers and repeated signs |
 | SEM34 | Assignment typing | Same type, incompatible scalar types, record/array values | Accept same-type assignments and compatible whole record/array assignments; reject implicit scalar conversion because the guide says the assigned expression must evaluate to the same data type. Any explicit conversion must use a function supplied by the question/Insert |
 | SEM35 | FILE type wording | Attempt a FILE declaration | Blocked pending clarification: AS syllabus §10.1 lists FILE, but guide §9.1 shows only filename string literals or STRING variables and gives no FILE declaration syntax. Do not invent a form. |
@@ -260,7 +260,7 @@ After parser implementation, run these tests and all 31 end-to-end vectors. Unti
 
 ## 11. Configurable DATE format integration contract
 
-The lexer API is `PseudocodeLexer.lex(source, { dateFormat })`. If no option is supplied, it uses `dd/mm/yyyy`. A configured format must contain `dd`, `mm` and `yyyy` exactly once, in any order, separated by the same `/`, `-` or `.` character. Calendar validation uses the configured component order and Gregorian leap-year rules. The parser/editor must obtain the required format from the question/task context and pass it explicitly; it must never guess a locale from the user's region. The exact configured shape is tokenised as DATE before slash/hyphen operators; other shapes remain ordinary tokens and may then be rejected by syntax/type checking.
+The lexer API is `PseudocodeLexer.lex(source, { dateFormat })`. If no option is supplied, it uses `dd/mm/yyyy`. A configured format must contain `dd`, `mm` and `yyyy` exactly once, in any order, separated by the same `/`, `-` or `.` character. Token casing is ignored. Calendar validation uses the configured component order and Gregorian leap-year rules. The parser/editor must obtain the required format from the question/task context and pass it explicitly; it must never guess a locale from the user's region. The exact configured shape is tokenised as DATE before slash/hyphen operators; other shapes remain ordinary tokens and may then be rejected by syntax/type checking.
 
 
 ## 12. Exam-style keyword case diagnostics
@@ -425,3 +425,8 @@ See `pseudocode-workshop-production-traceability.md` for the 68-production imple
 ## Latest malformed-input regression expansion — 4 December 2026
 
 Parser suite now **80/80 passing** and lexer suite **72/72 passing**. Added coverage for blank/comment-only statement separators, leading/doubled parameter commas, doubled function-argument commas, invalid assignment targets, missing field identifiers, missing unary/logical/arithmetic operands, and STRING newline termination. Production mapping is maintained in `pseudocode-workshop-production-traceability.md`; PR01–PR68 remains a backlog rather than a blanket exhaustive pass claim.
+
+
+## DATE format casing regression — 4 December 2026
+
+Lexer now accepts uppercase and mixed-case DATE format tokens by normalising the option before validation. Added tests for DD/MM/YYYY, Yyyy-Mm-Dd, dot separators, inconsistent separators and repeated components. Parser regression confirms PseudocodeParser.parse(source, { dateFormat: "DD/MM/YYYY" }) passes the option to the lexer. Direct suites: lexer **77/77**, parser **81/81**.
