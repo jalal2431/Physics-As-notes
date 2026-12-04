@@ -2091,7 +2091,7 @@ DECLARE Index : INTEGER
 DECLARE HighPriceCount : INTEGER
 DECLARE Total : REAL
 
-Total ← 0
+Total ← 0.0
 HighPriceCount ← 0
 
 FOR Index ← 1 TO 5
