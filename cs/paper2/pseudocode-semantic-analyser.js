@@ -772,7 +772,8 @@
     if (node.type === "Identifier") {
       var identifierKey = key(node.name);
       if (context && context.aliases && Object.prototype.hasOwnProperty.call(context.aliases, identifierKey)) {
-        return context.aliases[identifierKey];
+        var aliasStateKey = context.aliases[identifierKey];
+        return state && Object.prototype.hasOwnProperty.call(state, aliasStateKey) ? state[aliasStateKey] : null;
       }
       var symbol = lookup(scope, node.name);
       if (!symbol || !symbol.type || symbol.type.name !== "STRING") return null;
@@ -793,8 +794,7 @@
     var symbol = lookup(scope, target.name);
     if (!symbol || !symbol.type || symbol.type.name !== "STRING" || symbol.kind === "constant") return;
     if (context && context.aliases && Object.prototype.hasOwnProperty.call(context.aliases, identifierKey)) {
-      if (resolved) context.aliases[identifierKey] = resolved;
-      else delete context.aliases[identifierKey];
+      state[context.aliases[identifierKey]] = resolved || null;
       var outerTarget = context.byRefTargets && context.byRefTargets[identifierKey];
       if (outerTarget) this.setFilenameIdentity(outerTarget.node, resolved, state, outerTarget.scope, outerTarget.context);
       return;
@@ -841,9 +841,12 @@
         mode: parameter.mode
       }, routine.declaration);
       if (parameter.type && parameter.type.name === "STRING" && args[index]) {
-        aliases[key(parameter.name)] = this.fileKey(args[index], callerScope, callerContext, state);
+        var parameterKey = key(parameter.name);
+        var aliasStateKey = "$ALIAS$V:" + frameId + ":" + parameterKey;
+        aliases[parameterKey] = aliasStateKey;
+        state[aliasStateKey] = this.fileKey(args[index], callerScope, callerContext, state);
         if (parameter.mode === "BYREF" && args[index].type === "Identifier") {
-          byRefTargets[key(parameter.name)] = { node: args[index], scope: callerScope, context: callerContext };
+          byRefTargets[parameterKey] = { node: args[index], scope: callerScope, context: callerContext };
         }
       }
     }, this);
@@ -873,7 +876,7 @@
       Object.keys(state).forEach(function (k) { if (k !== "__ALL_UNKNOWN__") keys[k] = true; });
     });
     Object.keys(keys).forEach(function (k) {
-      if (k.indexOf("$VALUE$") === 0) {
+      if (k.indexOf("$VALUE$") === 0 || k.indexOf("$ALIAS$") === 0) {
         var firstValue = states.length && Object.prototype.hasOwnProperty.call(states[0], k) ? states[0][k] : null;
         var sameValue = states.every(function (state) {
           return (Object.prototype.hasOwnProperty.call(state, k) ? state[k] : null) === firstValue;
@@ -1035,15 +1038,11 @@
               Object.prototype.hasOwnProperty.call(context.aliases, targetNameKey);
             fileKey = this.fileKey(node.target, scope, context, state);
             var assignedFileIdentity = this.fileKey(node.value, scope, context, state);
-            if (isFormal && targetSymbol.mode === "BYVAL") {
-              delete context.aliases[targetNameKey];
-              this.setFilenameIdentity(node.target, assignedFileIdentity, state, scope, context);
-            } else {
-              if (fileKey && this.fileState(state, fileKey) !== "CLOSED") {
-                this.addDiagnostic("SEM014", "Do not change a filename variable while its file may be open.", node.target);
-              }
-              this.setFilenameIdentity(node.target, assignedFileIdentity, state, scope, context);
+            if (!(isFormal && targetSymbol.mode === "BYVAL") &&
+                fileKey && this.fileState(state, fileKey) !== "CLOSED") {
+              this.addDiagnostic("SEM014", "Do not change a filename variable while its file may be open.", node.target);
             }
+            this.setFilenameIdentity(node.target, assignedFileIdentity, state, scope, context);
           }
           return;
         case "OutputStatement":
@@ -1068,7 +1067,7 @@
       this.addDiagnostic("SEM014", "One or more file states may remain open because a recursive routine call prevented complete analysis.", null, "warning");
     }
     Object.keys(state).forEach(function (fileKey) {
-      if (fileKey === "__ALL_UNKNOWN__" || fileKey.indexOf("$VALUE$") === 0) return;
+      if (fileKey === "__ALL_UNKNOWN__" || fileKey.indexOf("$VALUE$") === 0 || fileKey.indexOf("$ALIAS$") === 0) return;
       if (state[fileKey] === "UNKNOWN") {
         this.addDiagnostic("SEM014", "File '" + fileKey.slice(2) + "' may still be open at the end of the program.", null, "warning");
       } else {
