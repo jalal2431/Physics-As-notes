@@ -264,3 +264,8 @@ Semantic suite: **122/122**. Added two SEM008 tests: range endpoints must match 
 ## CASE first-statement wrapping — 4 December 2026
 
 Added four parser regressions and fixed CASE parsing so the first branch/OTHERWISE statement can appear on the following line after the colon, with optional blank/comment-only lines. Current suites: lexer **77/77**, parser **115/115**, semantic analyser **122/122**.
+
+
+## Expression precedence regression update — 4 December 2026
+
+Parser suite: **123/123**. Five tests directly verify multiplication/addition precedence, left-associative subtraction, NOT/relational precedence, AND/OR precedence, and rejection of unparenthesised chained relational comparisons. These encode the documented workshop convention; Cambridge does not specify every logical precedence relationship. Lexer: **81/81**; semantic analyser: **122/122**.
