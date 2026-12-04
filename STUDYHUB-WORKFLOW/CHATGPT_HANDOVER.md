@@ -487,3 +487,10 @@
 - Latest direct committed-source suites: lexer **77/77**, parser **101/101**, semantic analyser **120/120** (**298/298** total).
 - Latest workshop branch head: 7553651d5f101c3f597a5d19552fbb4dc746b309.
 - This remains static filename identity analysis. Computed/runtime STRING values, file contents, interpreter/runtime and UI remain outside scope. No CI, merge, deployment or production modification is claimed.
+
+
+## Section 19 — Argument-list and RETURN parser edge cases — 4 December 2026
+
+Added four parser regressions for leading/doubled procedure-call argument commas, a leading function-call argument comma, and RETURN without a value. The parser suite is now **105/105**. Current direct suites: lexer **77/77**, parser **105/105**, semantic analyser **120/120** (**302/302** total).
+
+This strengthens PR37/PR38 negative evidence but does not complete PR01–PR68. Latest workshop branch head: 7a7b6b89423b21b684e9eba80d1120c69c0581a5. No CI, merge, deployment or production change is claimed.
