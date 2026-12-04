@@ -86,3 +86,6 @@ Do not start the parser until the following are completed:
 - Guide built-ins: RIGHT(STRING, INTEGER)->STRING; LENGTH(STRING)->INTEGER; MID(STRING, INTEGER, INTEGER)->STRING; LCASE(CHAR)->CHAR; UCASE(CHAR)->CHAR; INT(REAL)->INTEGER; RAND(INTEGER)->REAL; EOF(fileIdentifier)->BOOLEAN.
 
 These are required parser/semantic/runtime tests; current lexer tests cannot prove them.
+
+
+Latest lexer regression additions (50/50): raw keyword spelling preservation for exam-style lint, mixed-case identifier preservation, rejection of accented identifier characters, and explicit DATE-token versus slash-division distinction. These are lexer-only tests; parser and semantic conformance remain untested until those components exist.
