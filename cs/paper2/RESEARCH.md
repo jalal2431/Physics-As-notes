@@ -1,6 +1,6 @@
 # Computer Science Paper 2 — Research and scope baseline
 
-## Current hosting and release boundary — 4 December 2026
+## Current hosting and release boundary — 5 December 2026
 
 The canonical site is now GitHub Pages at https://jalal2431.github.io/StudyHub/, from the public `jalal2431/StudyHub` repository's `main` branch. The owner confirms that this URL has been added to Supabase Auth Redirect URLs and the previous Vercel redirect was retained. The Supabase Site URL was not independently verified. Vercel is the retired host: all older references below to Vercel previews, preview builds or Vercel production are historical records, not current tasks. Do not create Vercel deployments.
 
@@ -9,8 +9,9 @@ GitHub Pages publishes from `main`. Keep all current work isolated; do not merge
 **Qualification:** Cambridge International AS & A Level Computer Science 9618  
 **Exam target:** May/June 2027, Administrative Zone 4  
 **Syllabus authority:** 2027–2029 syllabus, latest update version 2 (December 2025; rechecked 4 December 2026)  
-**Project branch:** `cs/paper2-notes`  
-**Status:** Paper 2 Sections 9–12 chapter drafts and global internal audit are complete. The pseudocode workshop is now implemented on isolated development branches: lexer 83/83, parser 128/128 and static semantic analysis 203/203 pass. Full runtime execution, authentic active-Insert catalogue integration and browser/mobile acceptance remain outstanding.
+**Active integration branch:** `redesign/cs-subject-experience` (PR #23; isolated, not published)  
+**Research/source branch:** `cs/paper2-notes`  
+**Status (5 December 2026):** Paper 2 Sections 9–12 chapter drafts and the global internal content audit are complete. The workshop now includes a bounded AST interpreter with regression-tested declarations, expressions, control flow, procedures/functions, parameter passing, arrays, records, typed input/output and in-memory text files. Lexer, parser and static-semantic suites report 414/414 combined assertions. The Section 12 test-data explorer now has dedicated behaviour tests. Remaining work includes live browser/mobile/accessibility acceptance, external teacher and timed-student review, active examination Insert-catalogue integration, and true live debugger controls; the current trace is recorded-event review.
 
 ## 1. Project boundary and phases
 
@@ -27,7 +28,7 @@ This is a separate Paper 2 workstream. Paper 1 remains active in parallel: the c
 ### Phase 2 — pseudocode workshop (deferred until Phase 1 notes are complete)
 Plan an original, responsive, fast, browser-based Cambridge pseudocode learning environment. The idea is inspired by the learning problem solved by Pseudocode Pro, not a request to copy its source code or interface.
 
-**Current implementation status:** This phase is underway and has progressed beyond the original planning stage. The lexer, parser, static semantic analyser and file-lifecycle analysis are implemented and regression-tested on `cs/pseudocode-workshop`. The workshop is not yet merged into the live site; runtime execution, real active-Insert metadata loading, browser acceptance and final integration remain open.
+**Current implementation status (5 December 2026):** This phase is implemented as an isolated development branch and PR #23, but is not yet merged into the live site. The lexer, parser, static semantic analyser, bounded AST runtime and in-memory text-file lifecycle are implemented and regression-tested. Active examination Insert metadata loading, live browser/mobile/accessibility acceptance and final integration remain open. The trace viewer reviews recorded before/after statement snapshots; true pause/resume execution and breakpoints are not implemented.
 
 Potential features to investigate and prioritise only where useful:
 - Cambridge 9618 pseudocode editor with syntax-aware validation and helpful, location-specific errors.
