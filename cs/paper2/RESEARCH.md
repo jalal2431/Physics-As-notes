@@ -2084,3 +2084,14 @@ The current `section-12-notes.md` contains **49** checklist entries, not 47. The
 
 - Extended chronological DATE comparison regression coverage beyond scalar variables and user-defined DATE-returning functions to DATE array elements and DATE fields inside records. All four expression forms now pass cross-year ordering tests.
 - Successful GitHub Actions run **#261** at code head `9dce9cd2c90bbc265231a775953129518211ca60`: all workflow steps passed, including the runtime suite with the new array/record cases, Section 12 behaviour, dashboard regression and 414/414 lexer/parser/semantic assertions.
+
+
+## 2026-12-05 — Paper 1 metrics and Paper 2 cloud-sync compatibility audit
+
+- Source audit found that the Paper 1 dashboard computed both available-tool and used-tool counts, but displayed only the available count. The dashboard now shows both separately; the Paper 1 audit suite includes assertions for the display and count source.
+- Read-only inspection of the connected Supabase project found that `cs_objective_progress.objective_code` accepts numeric three-part codes, while the Paper 2 local progress IDs use readable `P2-09-01`-style identifiers. Sending those local identifiers directly would violate the live table constraint and leave Paper 2 objective progress queued rather than saved.
+- Updated `cs/sync.js` to translate the four Paper 2 sections into unique schema-compatible cloud codes (`9.1.x` through `9.4.x`) and reverse-map them on pull. Added a 41-objective round-trip regression test. Direct read-only SQL confirmed the four generated code families satisfy the current constraint and the old local format does not.
+- Read-only Supabase checks confirm the `cs_*` tables have RLS enabled and authenticated-user SELECT/INSERT/UPDATE/DELETE policies scoped to `auth.uid()`. No database migration, schema mutation, user-data mutation or account-setting change was made. The security advisor still reports that leaked-password protection is disabled; this is a separate project setting and was not changed.
+- Successful GitHub Actions run **#273** at code head `aff2ff2f14fd797f93affe0eb5ac911e93c69bb7`: all 14 workflow steps passed; lexer/parser/semantic suites **414/414**, Paper 1 source audit **343 checks**, and the new Paper 2 41-objective cloud-code round-trip test passed.
+- PR #23 remains draft and unpublished. At this checkpoint it is 163 commits ahead of `main`, 0 behind, with 30 changed files; root `index.html` remains outside the PR diff. No merge, GitHub Pages publication, intentional Vercel deployment or Supabase mutation occurred.
+- Remaining release gates: live browser acceptance of the unpublished branch, mobile and assistive-technology acceptance, external teacher review, timed student trial, and disconnecting the still-linked Vercel Git project before merge. Section 12 remains a teaching draft; trace review is not live pause/resume debugging.
