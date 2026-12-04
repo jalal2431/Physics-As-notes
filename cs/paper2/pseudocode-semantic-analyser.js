@@ -1016,7 +1016,15 @@
           nextState = this.cloneFileState(state);
           this.analyzeFileBlock(node.body, nextState, scope, context);
           this.analyzeFileExpression(node.condition, nextState, scope, context);
-          this.replaceFileState(state, this.mergeFileStates([state, nextState], node));
+          if (node.condition && node.condition.type === "Literal" &&
+              node.condition.literalType === "BOOLEAN" && node.condition.value === true) {
+            this.replaceFileState(state, nextState);
+          } else {
+            var repeatedState = this.cloneFileState(nextState);
+            this.analyzeFileBlock(node.body, repeatedState, scope, context);
+            this.analyzeFileExpression(node.condition, repeatedState, scope, context);
+            this.replaceFileState(state, this.mergeFileStates([nextState, repeatedState], node));
+          }
           return;
         case "AssignmentStatement":
           this.analyzeFileExpression(node.value, state, scope, context);
