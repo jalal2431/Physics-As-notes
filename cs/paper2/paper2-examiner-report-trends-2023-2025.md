@@ -71,3 +71,6 @@
 - Cambridge International, June 2024 Principal Examiner Report for Teachers, 9618, Paper 22 (official Cambridge report).
 - May/June 2025 Principal Examiner Report for Teachers, 9618/22 (publicly accessible mirrored copy): https://dynamicpapers.com/paper/2015/09/9618_s25_er/
 - These reports cover particular variants and series. They are evidence for recurring risks, not a replacement for the 2027–2029 syllabus or pseudocode guide.
+
+
+**Paper 2 linked-list boundary:** the AS implementation uses arrays and integer indexes/references such as Start and Next. Do not import the A Level POINTER data type or pointer declarations into Paper 2 answers.
