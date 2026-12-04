@@ -1,7 +1,7 @@
 # StudyHub Pseudocode Workshop — Regression Test Vectors
 
 **Branch:** cs/pseudocode-workshop  
-**Status:** Acceptance-test design (31 end-to-end vectors). A separate lexer prototype has 29 passing regression tests; parser, interpreter and UI are not yet implemented.  
+**Status:** Acceptance-test design (31 end-to-end vectors). A separate lexer prototype has 65 passing regression tests; parser, semantic analyser, interpreter and UI are not yet implemented.  
 **Authority:** Cambridge 9618 pseudocode guide, 2027–2029.
 
 These are original test cases for the future lexer, parser, interpreter and UI. Expected output follows the workshop display convention: values in one OUTPUT statement are concatenated without automatic separators; each OUTPUT statement creates one line.
@@ -78,7 +78,7 @@ NegativePart ← INT(-3.7)
 OUTPUT PositivePart, "|", NegativePart
 ~~~
 
-Expected: 27|-3
+Expected: 27|-3. The negative result follows the workshop convention of truncating toward zero; the guide's example only demonstrates a positive argument.
 
 ## B. Selection and iteration
 
@@ -337,3 +337,42 @@ Input sequence: 12; 3.5; Q; Hello; TRUE; 04/12/2026.
 
 Expected output: 12|3.5|Q|Hello|TRUE|04/12/2026. Each input is validated against the declared type; DATE uses dd/mm/yyyy.
 
+
+
+## Test-vector traceability to grammar and semantic acceptance cases
+
+| Vector | Main coverage | Linked parser/semantic cases | Non-parser acceptance |
+|---|---|---|---|
+| T001 | Arithmetic operators, declarations, output | PR22–PR27, PR41–PR44, PR62–PR68; SEM01, SEM03, SEM46 | Exact output |
+| T002 | Negative DIV/MOD convention | PR04, PR62–PR64; SEM04, SEM46 | Workshop arithmetic convention |
+| T003 | String built-ins and concatenation | PR35–PR37, PR61–PR68; SEM30, SEM36, SEM47 | Exact output |
+| T004 | INT positive/negative behaviour | PR35–PR37, PR61–PR68; SEM30, SEM37 | Negative INT result is a workshop convention pending Cambridge clarification |
+| T005 | IF boundary selection | PR44, PR45, PR61–PR68 | Branch result |
+| T006 | CASE same-line branch, first match, OTHERWISE | PR46–PR48; SEM17, SEM18, SEM45 | Branch result |
+| T007 | FOR inclusive bounds | PR49; SEM12 | Loop output |
+| T008 | FOR negative STEP | PR49; SEM13 | Loop output |
+| T009 | FOR wrong-direction skip | PR49; SEM13 | Following statement still executes |
+| T010 | REPEAT and WHILE timing | PR50, PR51; SEM15, SEM16 | Loop execution count |
+| T011 | BYVAL procedure | PR31–PR35, PR39, PR40; SEM19, SEM20 | Caller value unchanged |
+| T012 | BYREF and mode continuation | PR31–PR35, PR39, PR40; SEM20, SEM21 | Caller values swapped |
+| T013 | Function expression and return | PR32, PR34–PR38; SEM23, SEM24, SEM43, SEM48 | Exact output |
+| T014 | Procedure, INPUT, loop, output | PR31–PR35, PR39–PR45, PR49; SEM38, SEM39, SEM40, SEM41 | Interactive input/output |
+| T015 | Array with lower bound zero | PR26–PR28, PR59–PR60; SEM10 | Bounds correctness |
+| T016 | 2D array traversal | PR26–PR28, PR49, PR59–PR60; SEM10 | Traversal output |
+| T017 | Record, array of records, chained access | PR29–PR30, PR59–PR60; SEM11 | Record/array type compatibility |
+| T018 | Bubble sort | PR49, PR59–PR60, PR61–PR68 | Algorithm correctness and ascending/descending output |
+| T019 | Linear search | PR49, PR59–PR60, PR61–PR68 | Search result and bounds safety |
+| T020 | Text-file READ and EOF loop | PR52–PR58, PR61–PR68; SEM27–SEM29, SEM44 | Virtual-file output |
+| T021 | Empty-file EOF | PR52–PR58; SEM28, SEM29 | Empty-file behaviour |
+| T022 | WRITE and APPEND | PR52–PR58; SEM25, SEM26, SEM29 | Virtual-file contents |
+| T023 | DATE literal validation | PR09–PR14, PR61–PR68; SEM32 | Date display/diagnostic |
+| T024 | Typed INTEGER INPUT | PR42, PR61–PR68; SEM40 | Invalid input recovery |
+| T025 | Array bounds diagnostic | PR26–PR28, PR59–PR60; SEM10 | Runtime diagnostic location |
+| T026 | Syntax/semantic diagnostics | PR44–PR58, PR61–PR68; SEM14, SEM22, SEM29, SEM43 | Error reporting |
+| T027 | Debugger controls | Parsed statements/control-flow productions; runtime integration | Step, trace, input pause, breakpoint, continue, reset |
+| T028 | Execution limits | All executable constructs | Runtime limits and responsiveness |
+| T029 | Isolation boundary | Parser rejects JavaScript syntax; no direct grammar production | Security/isolation review |
+| T030 | Whole-record INPUT | PR22–PR30, PR42; SEM11, SEM40 | Field-level typed input |
+| T031 | Typed scalar INPUT | PR22–PR27, PR42; SEM32, SEM40 | Input conversion and exact output |
+
+**Status:** this table maps all 31 end-to-end vectors to the relevant grammar/semantic cases or explicitly identifies their runtime/UI/security scope. It is traceability only; none of the parser/interpreter/UI vectors have been executed.
