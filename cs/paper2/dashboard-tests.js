@@ -50,6 +50,7 @@ assert.equal(isPaper2Attempt({ ch: 'ir', paper: '9618/12' }), false, 'Paper 1 at
 assert.equal(isPaper2Attempt({ ch: 'com', paper: '9618/22' }), false, 'A Paper 1 chapter tag must take precedence over a component-like paper label');
 assert.equal(isPaper2Attempt({ ch: '', paper: '9618/12' }), false, 'Unassigned Paper 1 attempts must not appear in the Paper 2 log');
 const workshopSource = read('cs/paper2/pseudocode-workshop.js');
+assert.ok(workshopSource.includes("o.p2s11.push('pseudocode-workshop')") && !workshopSource.includes("'pseudocode-runtime'"), 'Running the workshop must count as one available tool, not create a seventh phantom tool');
 assert.ok(workshopSource.includes('tr.tabIndex=0') && workshopSource.includes("tr.setAttribute('role','button')") && workshopSource.includes("addEventListener('keydown'"), 'Execution trace events must be keyboard-operable');
 assert.ok(read('cs/paper2/workshop.html').includes(':focus-visible{outline:2px solid var(--ac)'), 'Keyboard-focused trace events must have a visible focus indicator');
 
