@@ -425,3 +425,10 @@ Important Insert metadata contract: each ordinary parameter is currently represe
 Added four more regressions: accepted parameter type unions, rejection outside a union, enforcement of an Insert function's return type at the assignment site, and prevention of an active Insert entry from silently replacing a guide core function. All four pass without analyser code changes.
 
 Cumulative new coverage in this record/Insert audit: **23 tests**. Latest direct-source totals: lexer **81/81**, parser **123/123**, semantic analyser **157/157** (**361/361** total, zero failures). This is isolated direct-source execution, not CI.
+
+
+## REPEAT-loop function return completeness fix — 4 December 2026
+
+Four regression tests exposed a genuine semantic-analysis gap: the function return-path checker treated every loop as potentially executing zero times, but a REPEAT loop executes its body at least once. Therefore a REPEAT whose body returns on every path does satisfy function return completeness. Updated `statementAlwaysReturns` to recognise this property while leaving WHILE (and count-controlled FOR) non-guaranteed because they may execute zero times. Tests cover unconditional RETURN in REPEAT, nested IF where both paths return, a REPEAT body with no return, and RETURN inside WHILE.
+
+Latest direct-source suites: lexer **81/81**, parser **123/123**, semantic analyser **161/161** (**365/365** total, zero failures). Executed in an isolated JavaScript runtime from fetched committed source; not CI.
