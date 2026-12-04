@@ -136,6 +136,9 @@ var PseudocodeParser = (function () {
     var name = this.parseIdentifier();
     this.expectOperator("=");
     var value = this.parseConstantLiteral();
+    if (this.is("OPERATOR") && ["+", "-", "*", "/", "DIV", "MOD", "&", "=", "<>", "<", ">", "<=", ">="].indexOf(this.current().value) !== -1) {
+      this.fail("A constant value must be a single literal; expressions are not allowed");
+    }
     return this.finishNode("ConstantDeclaration", { name: name.value, value: value }, start);
   };
 
