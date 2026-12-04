@@ -146,3 +146,9 @@
 - Added a complete 68-production positive/negative parser test matrix, PR01–PR68, in `pseudocode-workshop-parser-test-plan.md`. These cases are planned only; no parser exists and none have been executed.
 - Grammar and coverage docs updated with DATE configuration, style lint, and the 68-production gate.
 - Remaining major work: validate every PR case against grammar and refine false/ambiguous cases; implement parser/AST only after the gate; then semantic analyser/interpreter tests. FILE declaration wording remains unresolved. No production merge/deployment.
+
+
+## Identifier style lint checkpoint — 4 December 2026
+- Style linter now warns for non-uppercase keywords and all-lowercase/all-uppercase multi-character identifiers (`STYLE_KEYWORD_UPPERCASE`, `STYLE_IDENTIFIER_MIXED_CASE`).
+- PascalCase/camelCase and single-character conventional names are accepted. Warnings are non-blocking; identifiers remain case-insensitive.
+- Re-fetched lexer/tests and executed suite: **62/62 passed**. Latest lexer SHA: `2aafe6c3b3b30fb9cc27b25ac11296dd1c094fcc`; tests SHA: `b2dbb53f9173fe8bc10dc7e6ca593608b64e57b6`.
