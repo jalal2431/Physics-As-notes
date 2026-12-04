@@ -14,6 +14,17 @@
 - Save durable checkpoints in GitHub so work can resume after a conversation ends.
 - Keep Paper 1, Paper 2 and the workshop isolated; do not merge, deploy or change production without explicit approval.
 
+## Latest resume checkpoint — 4 December 2026, 405-case verification
+
+- Added three SEM50 tests for registered `MONTH(DATE) RETURNS INTEGER`: wrong argument type, wrong argument count and return-type assignment checking.
+- Current named test inventory: lexer 83, parser 128, semantic 194 (**405 total**); all names unique.
+- Successful CI run **47351363821**, tested source commit `611fe6c0f1b1a0c4273a64257b8cb5c29ea3342b`: **405/405 passed, zero failures**.
+- All six implementation/test blobs match between the tested commit and current workshop branch head; subsequent changes were documentation-only.
+- PR01–PR68 appendix remains 68 rows, 205 references, 163 unique referenced names, zero unmatched.
+- Latest branch comparisons with main: Paper 1 150/0, Paper 2 695/0, workshop 817/0, AI handbook 103/0 (ahead/behind).
+- Remaining Insert integration: load actual metadata from the active paper; add only signatures grounded in real Insert material. Runtime date functions, file I/O, interpreter, debugger and browser acceptance remain future work.
+- No merge, rebase, deletion, force update, deployment, promotion or database mutation.
+
 ## Latest resume checkpoint — 4 December 2026, 402-case verification
 
 - Added SEM34 tests for 2D arrays with equal dimension sizes but different lower bounds, and arrays of the same declared record type.
