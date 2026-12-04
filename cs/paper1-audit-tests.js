@@ -1,0 +1,67 @@
+"use strict";
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const vm = require("node:vm");
+
+const expected = {
+  "communication.js": { mcq: 20, structured: 12, marks: 50 },
+  "hardware.js": { mcq: 25, structured: 16, marks: 70 },
+  "processor-fundamentals.js": { mcq: 20, structured: 13, marks: 58 }
+};
+
+function extractArray(source, declaration) {
+  const start = source.indexOf("const " + declaration + "=[");
+  assert.notEqual(start, -1, "Missing " + declaration + " declaration");
+  const open = source.indexOf("[", start);
+  let depth = 0, quote = null, escaped = false;
+  for (let i = open; i < source.length; i++) {
+    const ch = source[i];
+    if (quote) {
+      if (escaped) escaped = false;
+      else if (ch === "\\\\") escaped = true;
+      else if (ch === quote) quote = null;
+      continue;
+    }
+    if (ch === "'" || ch === '"' || ch === "`") { quote = ch; continue; }
+    if (ch === "[") depth++;
+    else if (ch === "]" && --depth === 0) {
+      return vm.runInNewContext("(" + source.slice(open, i + 1) + ")");
+    }
+  }
+  throw new Error("Unclosed " + declaration + " array");
+}
+
+let checks = 0;
+for (const [file, target] of Object.entries(expected)) {
+  const source = fs.readFileSync(__dirname + "/" + file, "utf8");
+  const mcq = extractArray(source, "MCQ");
+  const structured = extractArray(source, "STRUCT");
+  assert.equal(mcq.length, target.mcq, file + " MCQ inventory");
+  checks++;
+  assert.equal(structured.length, target.structured, file + " structured-question inventory");
+  checks++;
+  for (const [index, item] of mcq.entries()) {
+    assert.equal(item.length, 4, file + " MCQ " + (index + 1) + " field count");
+    assert.equal(typeof item[0], "string");
+    assert.ok(item[0].trim().length > 0);
+    assert.ok(Array.isArray(item[1]) && item[1].length === 4, file + " MCQ " + (index + 1) + " must have four options");
+    assert.ok(item[1].every(option => typeof option === "string" && option.trim().length > 0));
+    assert.ok(Number.isInteger(item[2]) && item[2] >= 0 && item[2] <= 3, file + " MCQ " + (index + 1) + " answer index");
+    assert.ok(typeof item[3] === "string" && item[3].trim().length > 0, file + " MCQ " + (index + 1) + " explanation");
+    checks++;
+  }
+  let marks = 0;
+  for (const [index, item] of structured.entries()) {
+    assert.equal(item.length, 3, file + " structured question " + (index + 1) + " field count");
+    assert.ok(typeof item[0] === "string" && item[0].trim().length > 0);
+    assert.ok(typeof item[1] === "string" && item[1].trim().length > 0);
+    const match = /^([0-9]+) marks$/.exec(item[2]);
+    assert.ok(match, file + " structured question " + (index + 1) + " mark label");
+    marks += Number(match[1]);
+    checks++;
+  }
+  assert.equal(marks, target.marks, file + " structured mark total");
+  checks++;
+  console.log("PASS " + file + ": " + mcq.length + " MCQs, " + structured.length + " structured questions, " + marks + " marks");
+}
+console.log("PAPER 1 SOURCE AUDIT: " + checks + " checks passed");
