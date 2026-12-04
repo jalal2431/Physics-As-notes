@@ -33,6 +33,28 @@
     }
     return false;
   }
+  function validOptionalNumber(record, field) {
+    return !(field in record) || (Number.isInteger(record[field]) && record[field] >= 0);
+  }
+  function validOptionalString(record, field) {
+    return !(field in record) || (typeof record[field] === "string" && record[field].length <= MAX_STRING_CHARS);
+  }
+  function validOptionalStringArray(record, field) {
+    return !(field in record) || (Array.isArray(record[field]) && record[field].length <= MAX_COLLECTION_ITEMS &&
+      record[field].every(function (item) { return typeof item === "string" && item.length <= 256; }));
+  }
+  function validQuizRecord(record, history) {
+    if (!isRecord(record)) return false;
+    if (!validOptionalNumber(record, "score") || !validOptionalNumber(record, "total") ||
+        !validOptionalNumber(record, "answered") || !validOptionalNumber(record, "correct") ||
+        !validOptionalNumber(record, "attempts") || !validOptionalNumber(record, "best") ||
+        !validOptionalNumber(record, "at")) return false;
+    if (!validOptionalString(record, "id") || !validOptionalString(record, "ch") ||
+        !validOptionalString(record, "last") || !validOptionalStringArray(record, "wrong")) return false;
+    if (history && ("score" in record || "total" in record) &&
+        (!("score" in record) || !("total" in record))) return false;
+    return true;
+  }
   function validate(data, allowedKeys) {
     if (!isRecord(data) || !Array.isArray(allowedKeys)) return false;
     var allowed = new Set(allowedKeys);
@@ -47,13 +69,23 @@
       if (["cs-lo", "cs-sec", "cs-sim"].indexOf(key) !== -1 && Object.values(value).some(function (entry) {
         return !Array.isArray(entry) || entry.some(function (item) { return typeof item !== "string"; });
       })) return false;
-      if (["cs-quiz", "cs-hq"].indexOf(key) !== -1 && Object.values(value).some(function (entry) { return !isRecord(entry); })) return false;
+      if (["cs-quiz", "cs-hq"].indexOf(key) !== -1 && Object.values(value).some(function (entry) {
+        if (!isRecord(entry)) return true;
+        if (!validQuizRecord(entry, false)) return true;
+        if (key === "cs-hq" && "wrong" in entry && !validOptionalStringArray(entry, "wrong")) return true;
+        return false;
+      })) return false;
       if (key === "cs-notes" && Object.values(value).some(function (entry) { return typeof entry !== "string" || entry.length > MAX_STRING_CHARS; })) return false;
     }
     for (var j = 0; j < ARRAY_KEYS.length; j++) {
       var arrayKey = ARRAY_KEYS[j];
       if (!(arrayKey in data) || data[arrayKey] === null) continue;
-      if (!Array.isArray(data[arrayKey]) || data[arrayKey].some(function (entry) { return !isRecord(entry); })) return false;
+      if (!Array.isArray(data[arrayKey]) || data[arrayKey].some(function (entry) {
+        if (!isRecord(entry)) return true;
+        if (arrayKey === "cs-qh") return !validQuizRecord(entry, true);
+        if (arrayKey === "cs-bm") return !validOptionalString(entry, "id") || !validOptionalString(entry, "label") || !validOptionalNumber(entry, "at");
+        return false;
+      })) return false;
     }
     try {
       var serialized = JSON.stringify(data);
