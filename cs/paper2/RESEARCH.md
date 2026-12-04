@@ -875,3 +875,23 @@ Live read-only inspection confirmed `public.profiles` has `id`, `display_name`, 
 ## 2026-12-04 — Correction: include tilde-fenced pseudocode blocks
 
 The earlier 214-block parser sweep counted triple-backtick fences but missed tilde-fenced text examples. Re-running both fence styles against the current Markdown and HTML gives 222/222 text code blocks in exact order, plus 14/14 Mermaid diagrams. The parser classifies 175 complete programs, 13 standalone expressions and 3 expression lists as parseable (191 total); 31 remaining blocks are intentionally non-source templates, data, diagrams, incomplete fragments or deliberately invalid teaching examples. All 191 included cases parse successfully. This supersedes the earlier 214 / 170-program / 28-excluded checkpoint counts.
+
+
+## 2026-12-04 — Paper 1 Chapter 1 source-level content and interaction audit
+
+Read-only audit of `cs/notes-quality-upgrade` Chapter 1 (`cs/information-representation.html`, `cs/chapter.js`, `cs/app.js`); no source changes were needed.
+
+### Practice content
+- Checked all 15 MCQ keys and explanations. The conversions, BCD, signed ranges/two's complement, overflow, colour depth, bitmap arithmetic, sampling-rate/channel effects, vector selection, Unicode and RLE explanations are consistent.
+- Checked all 13 structured-answer mark points and calculations, including minimum bit widths, 44.1 kHz stereo sample count, bitmap byte-size calculations, sampling resolution, Unicode U+0041, BCD 45, and the combined 10-frame bitmap + stereo audio raw-size calculation. The structured set totals 48 marks.
+- Static data-shape check: all 15 MCQ answer indices are within the four-option range; all 13 structured questions have positive mark allocations. This does not replace an independent second-marker review of every mark point.
+
+### Interactive calculations and source wiring
+- Reviewed the base-conversion, minimum-bit-width, BCD, character/UTF-8, two's-complement, signed add/subtract, bitmap-size, sound-size/quantisation, RLE and bitmap/vector-choice tools.
+- Checked edge handling in source: unsigned negative maxima rejected; signed min/max ordering validated; values outside selected two's-complement range rejected; safe-integer checks protect large conversion/bitmap/sample calculations; zero/negative sample rate or duration rejected; non-digit BCD input rejected; multi-code-point character input rejected; RLE output escapes user text.
+- Verified the nine dashboard lab IDs exactly match the nine chapter tool IDs: base, minimum-bits, BCD, character, signed, bitmap, sound, RLE and format.
+- All 45 unique literal `$('id')` references in `chapter.js` resolve to Chapter 1 HTML IDs. The page has 74 IDs, zero duplicate IDs, 12 local fragment links and zero broken local anchors.
+- All 22 input/select controls are inside associated labels. Chapter 1 has 17 learning outcomes and 17 objective codes in its chapter script; the dashboard and chapter tool registries agree.
+
+### Limitations
+This was static source/content review, not browser execution, screen-reader testing, responsive visual QA or a fresh runtime test of the interactive calculations. No Paper 1 code was modified. The previously recorded Paper 1 browser-acceptance and cloud-sync gates remain open.
