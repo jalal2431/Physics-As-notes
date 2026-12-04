@@ -145,11 +145,7 @@ ENDTYPE</code></pre>
 <p>To create a variable of that record type:</p>
 <pre><code class="language-text">DECLARE Student : StudentRecord</code></pre>
 <p>Now <code>Student</code> can hold one complete student record.</p>
-<h4>Assigning one record to another</h4>
-<p>Two variables declared using the same record type can be assigned as complete records. The assignment copies the record's field values.</p>
-<pre><code class="language-text">DECLARE StudentCopy : StudentRecord
-StudentCopy ← Student</code></pre>
-<p>Both variables must have the same record type. Use dot notation when only selected fields need to be changed; use whole-record assignment when the complete record should be copied.</p>
+
 <h3 id="23-accessing-record-fields-dot-notation">2.3 Accessing record fields — dot notation</h3>
 <p>Individual fields are accessed using a dot between the record identifier and the field name.</p>
 <p>Examples:</p>
@@ -160,6 +156,13 @@ Student.YearGroup ← 12
 Student.HasPaid ← TRUE</code></pre>
 <p>The general form is:</p>
 <pre><code class="language-text">RecordIdentifier.FieldName</code></pre>
+<p>For example, <code>Student.YearGroup</code> means the YearGroup field belonging to the Student record.</p>
+<p>Do not use an array index unless the record is actually stored in an array.</p>
+<h4>Assigning one record to another</h4>
+<p>Two variables declared using the same record type can be assigned as complete records. The assignment copies the record's field values.</p>
+<pre><code class="language-text">DECLARE StudentCopy : StudentRecord
+StudentCopy ← Student</code></pre>
+<p>Both variables must have the same record type. Use dot notation when only selected fields need to be changed; use whole-record assignment when the complete record should be copied.</p>
 <p>For example, <code>Student.YearGroup</code> means the YearGroup field belonging to the Student record.</p>
 <p>Do not use an array index unless the record is actually stored in an array.</p>
 <h3 id="24-reading-data-into-a-record">2.4 Reading data into a record</h3>
