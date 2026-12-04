@@ -401,3 +401,10 @@ These cases strengthen PR41/PR57 and the aggregate assignment semantic gate, but
 CASE filename alias branch merges now have positive/negative tests for matching and conflicting literal values. REPEAT file-flow analysis now models the mandatory first iteration and a possible second iteration; when UNTIL is literal TRUE, the second iteration is excluded. Added tests for filename assignment in REPEAT, safe repeated open/close, and possible double-open if the file remains open.
 
 Latest direct suites: lexer **77/77**, parser **101/101**, semantic analyser **118/118** (296/296 total). This remains bounded static analysis rather than runtime execution or a general fixed-point proof. The PR01–PR68 matrix remains a conformance backlog.
+
+
+## 76. Branch-sensitive BYREF filename alias correction — 4 December 2026
+
+Adversarial branch tests identified a potential cross-branch contamination risk when a BYREF filename parameter was reassigned in one branch. The analyser now stores routine parameter alias bindings inside the cloned/merged abstract file state. Nested BYREF write-back is therefore branch-specific. Added tests for one-branch reassignment (uncertain identity) and same-value reassignment across both branches (definite identity).
+
+Latest direct suites: lexer **77/77**, parser **101/101**, semantic analyser **120/120** (298/298 total). This is static analysis only; no computed runtime filename values or real file I/O are implemented.
