@@ -1451,9 +1451,9 @@ Give two differences between Iterative development and RAD.
 <details>
 <summary>Suggested answer and marking guidance</summary>
 
-- Iterative development uses repeated cycles to refine a system; RAD places particular emphasis on rapid prototypes and time-limited development.
-- RAD normally involves very frequent user feedback and rapid delivery; iterative development may use feedback at the end of each development cycle.
-- RAD often makes deliberate use of reusable components and rapid-development tools.
+- Iterative development is a broad approach that builds and refines a system through repeated cycles; RAD is a more specifically organised approach centred on rapid development and delivery.
+- RAD places particular emphasis on rapid prototyping, time-boxed development and intensive user involvement. Iterative development also uses feedback, so do not claim that feedback belongs only to RAD.
+- RAD may make deliberate use of reusable components and rapid-development tools to shorten development time; these are not defining requirements of every iterative process.
 
 </details>
 
