@@ -536,6 +536,22 @@ var PseudocodeParserTests = (function () {
         ast.body[6].target.type === "Identifier";
     });
 
+    test("procedure call rejects a leading argument comma", function () {
+      return rejected("CALL P(, 1)", "Expected an expression");
+    });
+
+    test("procedure call rejects doubled argument commas", function () {
+      return rejected("CALL P(1,,2)", "Expected an expression");
+    });
+
+    test("function call rejects a leading argument comma", function () {
+      return rejected("OUTPUT F(, 1)", "Expected an expression");
+    });
+
+    test("RETURN without a value is rejected", function () {
+      return rejected("RETURN", "Expected an expression");
+    });
+
     return {
       total: results.length,
       passed: results.filter(function (x) { return x.pass; }).length,
