@@ -499,3 +499,15 @@ The workshop's study materials and practice bank must also cover Paper 2 syllabu
 - Section 12: development life cycles, structure charts, state-transition diagrams, syntax/logic/runtime errors, test methods and normal/abnormal/extreme data, test plans and maintenance types.
 
 Do not confuse these syllabus objectives with parser grammar coverage. A complete Paper 2 StudyHub resource needs both.
+
+
+### 3.4 Semantic typing policies for the initial interpreter
+
+The interpreter's initial semantic policy is deliberately strict:
+- Assignment requires the expression to evaluate to the same data type as the target, consistent with the guide's assignment rule; do not silently widen INTEGER to REAL or coerce CHAR/numeric values to STRING.
+- `/` produces REAL. `DIV` and `MOD` require INTEGER operands as a documented workshop semantic convention.
+- `&` concatenates STRING operands only. Use explicit conversion only when an exam Insert supplies a suitable function.
+- CASE selector and labels/ranges must have compatible types; range endpoints must be ordered.
+- Routine calls must match parameter count and types; BYREF actual arguments must be assignable.
+
+These policies are separate from grammar syntax. Any implementation-specific rule not explicitly stated by Cambridge must be labelled as a workshop convention in the UI and notes.
