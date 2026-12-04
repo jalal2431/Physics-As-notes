@@ -50,6 +50,8 @@ assert.equal(isPaper2Attempt({ ch: '', paper: '9618/22' }), true, 'Legacy unassi
 assert.equal(isPaper2Attempt({ ch: 'ir', paper: '9618/12' }), false, 'Paper 1 attempts must not appear in the Paper 2 log');
 assert.equal(isPaper2Attempt({ ch: 'com', paper: '9618/22' }), false, 'A Paper 1 chapter tag must take precedence over a component-like paper label');
 assert.equal(isPaper2Attempt({ ch: '', paper: '9618/12' }), false, 'Unassigned Paper 1 attempts must not appear in the Paper 2 log');
+assert.equal(isPaper2Attempt(null), false, 'Malformed null records must be ignored safely');
+assert.equal(isPaper2Attempt('9618/22'), false, 'Non-object records must be ignored safely');
 const workshopSource = read('cs/paper2/pseudocode-workshop.js');
 assert.ok(workshopSource.includes("o.p2s11.push('pseudocode-workshop')") && !workshopSource.includes("'pseudocode-runtime'"), 'Running the workshop must count as one available tool, not create a seventh phantom tool');
 assert.ok(workshopSource.includes("button.className='pw-trace-select'") && workshopSource.includes("button.type='button'") && workshopSource.includes("button.addEventListener('click'"), 'Execution trace events must use native keyboard-operable buttons');
