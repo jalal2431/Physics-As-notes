@@ -197,7 +197,9 @@ OUTPUT Total</code></pre>
 <p><strong>Selection</strong> allows an algorithm to choose which action to perform based on a condition.</p>
 <p>A condition is an expression that can be evaluated as TRUE or FALSE.</p>
 <p>Example: decide whether a student has passed.</p>
-<pre><code class="language-text">INPUT Mark
+<pre><code class="language-text">DECLARE Mark : INTEGER
+
+INPUT Mark
 IF Mark &gt;= 50 THEN
     OUTPUT &quot;Pass&quot;
 ELSE
@@ -310,7 +312,9 @@ OUTPUT PassCount</code></pre>
 <p><strong>Pseudocode</strong> is a structured, language-independent way of describing an algorithm using conventions that resemble programming statements.</p>
 <p>It is not a specific programming language. Its purpose is to communicate the algorithm clearly without requiring the candidate to write Java, Python or another programming language.</p>
 <p>Example:</p>
-<pre><code class="language-text">INPUT Mark
+<pre><code class="language-text">DECLARE Mark : INTEGER
+
+INPUT Mark
 IF Mark &gt;= 50 THEN
     OUTPUT &quot;Pass&quot;
 ELSE
@@ -392,6 +396,8 @@ OUTPUT PositiveCount</code></pre>
 <p><strong>Stepwise refinement</strong> is the process of developing an algorithm by gradually increasing its level of detail until each step is clear enough to be programmed.</p>
 <p>You start with a high-level description of the task. You then break each broad step into smaller, more precise steps. You continue refining until the algorithm is sufficiently detailed for implementation.</p>
 <p>The key idea is <strong>progressively increasing detail</strong>.</p>
+<p><strong>Exam distinction:</strong> stepwise refinement is a design-stage activity. It develops a problem solution into increasingly precise steps. It is not a dry run, walkthrough, program testing or reading program lines one by one. Refine the problem and algorithm, not the already-written program.</p>
+<p>When justifying a module or refinement, connect it to the scenario. Explain what information or responsibility the module isolates and why that helps this particular design; do not rely on vague statements such as “it makes the program easier”.
 <h4 id="why-use-stepwise-refinement">Why use stepwise refinement?</h4>
 <p>It can:</p>
 <ul><li>make a complex task easier to design;</li><li>reveal missing operations or decisions;</li><li>help identify the inputs and outputs of each stage;</li><li>make the algorithm easier to review;</li><li>expose problems before coding begins;</li><li>produce steps that can be translated into program statements.</li></ul>
@@ -560,7 +566,8 @@ OUTPUT EligibleCount</code></pre>
 <p>Before drawing:</p>
 <ul><li>list the actions in order;</li><li>identify each decision and its two possible outcomes;</li><li>mark where repetition begins and ends;</li><li>identify initialisation and updates;</li><li>check where each branch rejoins or ends.</li></ul>
 <p>After drawing:</p>
-<ul><li>follow every arrow from Start;</li><li>check both outcomes of every decision;</li><li>confirm every loop can terminate;</li><li>check that every required output is reached.</li></ul>
+<ul><li>follow every arrow from Start;</li><li>check both outcomes of every decision;</li><li>label the outgoing arrows from each decision clearly (for example, Yes and No);</li><li>confirm every loop can terminate;</li><li>check that every required output is reached.</li></ul>
+<p><strong>Examiner-report reminder:</strong> a decision diamond without clear Yes/No branch labels can lose a mark even when the intended decision is otherwise recognisable.</p>
 <h3 id="94-for-structured-english">9.4 For structured English</h3>
 <ul><li>Use numbered steps.</li><li>Use clear verbs: input, initialise, compare, increment, store, output.</li><li>State the exact condition.</li><li>State what happens when the condition is true and, where relevant, false.</li><li>State how repetition ends.</li><li>Do not write vague steps such as “process the data”.</li></ul>
 <h3 id="95-for-pseudocode">9.5 For pseudocode</h3>
@@ -621,7 +628,11 @@ OUTPUT EligibleCount</code></pre>
 <p>(a) Iteration (repetition), specifically a count-controlled loop.</p>
 <p>(b) Selection.</p>
 <p>(c)</p>
-<pre><code class="language-text">HotDays ← 0
+<pre><code class="language-text">DECLARE HotDays : INTEGER
+DECLARE Day : INTEGER
+DECLARE Temperature : REAL
+
+HotDays ← 0
 
 FOR Day ← 1 TO 7
     INPUT Temperature
@@ -659,7 +670,11 @@ OUTPUT HotDays</code></pre>
 <p>Write equivalent pseudocode. [5]</p>
 <details>
 <summary>Suggested answer and marking guidance</summary>
-<pre><code class="language-text">Total ← 0
+<pre><code class="language-text">DECLARE Total : REAL
+DECLARE Index : INTEGER
+DECLARE Number : REAL
+
+Total ← 0.0
 
 FOR Index ← 1 TO 5
     INPUT Number
@@ -738,7 +753,9 @@ OUTPUT Total</code></pre>
     E --&gt; F</pre>
 <details>
 <summary>Suggested answer and marking guidance</summary>
-<pre><code class="language-text">INPUT Mark
+<pre><code class="language-text">DECLARE Mark : INTEGER
+
+INPUT Mark
 IF Mark &gt;= 50 THEN
     OUTPUT &quot;Pass&quot;
 ELSE
