@@ -1054,6 +1054,14 @@
         case "RepeatStatement":
           nextState = this.cloneFileState(state);
           this.analyzeFileBlock(node.body, nextState, scope, context);
+          // REPEAT executes its body at least once. If every path through the
+          // body returns, neither the UNTIL condition nor following statements
+          // can execute, so do not analyse their file operations.
+          if (this.returnsOnAllPaths(node.body || [])) {
+            this.replaceFileState(state, nextState);
+            terminated = true;
+            return;
+          }
           this.analyzeFileExpression(node.condition, nextState, scope, context);
           if (node.condition && node.condition.type === "Literal" &&
               node.condition.literalType === "BOOLEAN" && node.condition.value === true) {

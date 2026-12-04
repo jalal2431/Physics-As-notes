@@ -577,6 +577,12 @@
       return noErrors(analyze(source));
     });
 
+    test("FILECALL30 REPEAT with unconditional return skips its condition and following file statements", function () {
+      var source = "FUNCTION Done() RETURNS BOOLEAN\nREPEAT\nRETURN TRUE\nUNTIL EOF(\"unopened.txt\")\nOPENFILE \"unreachable.txt\" FOR READ\nENDFUNCTION\nOUTPUT Done()";
+      return noErrors(analyze(source));
+    });
+
+
     test("array lower bound greater than upper bound is diagnosed", function () {
       return hasCode(analyze("DECLARE A : ARRAY[3:1] OF INTEGER"), "SEM005");
     });
