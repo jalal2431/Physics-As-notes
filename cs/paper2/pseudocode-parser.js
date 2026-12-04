@@ -532,9 +532,10 @@ var PseudocodeParser = (function () {
       if (this.is("PUNCTUATION", "[")) {
         var subStart = this.consume();
         var indices = [this.parseExpression()];
-        while (this.is("PUNCTUATION", ",")) {
+        if (this.is("PUNCTUATION", ",")) {
           this.consume();
           indices.push(this.parseExpression());
+          if (this.is("PUNCTUATION", ",")) this.fail("Only one-dimensional and two-dimensional array subscripts are supported in AS Paper 2");
         }
         var close = this.expectPunctuation("]");
         target = this.node("ArrayAccess", { target: target, indices: indices }, start, close);
@@ -655,9 +656,10 @@ var PseudocodeParser = (function () {
         if (this.is("PUNCTUATION", "[")) {
           this.consume();
           var indices = [this.parseExpression()];
-          while (this.is("PUNCTUATION", ",")) {
+          if (this.is("PUNCTUATION", ",")) {
             this.consume();
             indices.push(this.parseExpression());
+            if (this.is("PUNCTUATION", ",")) this.fail("Only one-dimensional and two-dimensional array subscripts are supported in AS Paper 2");
           }
           this.expectPunctuation("]");
           target = this.node("ArrayAccess", { target: target, indices: indices }, id, this.tokens[this.index - 1]);
