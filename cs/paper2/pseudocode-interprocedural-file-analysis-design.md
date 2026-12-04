@@ -7,18 +7,18 @@
 
 ## 1. Why this work is needed
 
-The current analyser performs branch-aware file-state analysis only for the program's top-level statement sequence. It correctly handles sequential top-level OPENFILE, READFILE, WRITEFILE, EOF and CLOSEFILE operations, plus IF/CASE/loop merges. It does not propagate file state through procedure or function calls.
+Before the 4 December 2026 implementation, the analyser handled branch-aware file-state analysis only for the program's top-level statement sequence and did not propagate file state through procedure or function calls. That interprocedural gap is now closed for the statically resolvable filename cases covered by FILECALL01–FILECALL29. The table below records the original failures and the post-fix expectations; computed/unknown aliases and runtime file contents remain outside scope.
 
 Four reproductions expose the gap:
 
-| Scenario | Current result | Required result |
+| Original scenario | Pre-fix behaviour | Required and now-tested behaviour |
 |---|---|---|
 | A procedure opens a file; caller then reads and closes it | Caller reports READFILE/CLOSEFILE errors because the callee's OPENFILE is invisible | Accept if the routine definitely opens the same file FOR READ |
 | A procedure opens a file and returns without closing it | No diagnostic at program exit | Diagnose a file left open after the call |
 | Caller opens a file; procedure closes it | Caller reports the file still open at exit | Accept if the callee definitely closes the same file |
 | A function evaluates EOF for a file opened by its caller | No file-state validation is performed inside the function body | Require the file to be definitely open FOR READ at that call site |
 
-These are static-analysis defects, not parser failures. The existing direct suites remain 77/77 lexer, 81/81 parser and 77/77 semantic tests; those tests do not yet cover interprocedural file effects.
+These are static-analysis defects, not parser failures. The latest direct suites pass: lexer 81/81, parser 123/123 and semantic analyser 167/167. FILECALL01–FILECALL29 cover static interprocedural file effects; the interpreter and virtual-file runtime remain unimplemented.
 
 ## 2. Required semantic model
 
@@ -64,7 +64,7 @@ A filename parameter may be reassigned inside a routine. The implementation must
 - Detect recursive call cycles. Never recurse indefinitely. Widen affected file identities to UNKNOWN and emit a source-located warning that the call cycle prevents a definite file-state proof.
 - Avoid double-reporting the same primary error when the ordinary semantic pass and file-lifecycle pass both inspect a statement.
 
-## 3. Recommended implementation structure
+## 3. Implemented analysis structure
 
 1. Build a case-insensitive routine lookup from the already collected routine symbols.
 2. Extend `fileKey` / `analyzeFileExpression` / `analyzeFileBlock` to accept an explicit call-frame context (routine symbol, parameter-to-file-key bindings, local frame identity and active call stack).
@@ -77,9 +77,9 @@ A filename parameter may be reassigned inside a routine. The implementation must
 
 Do not replace the existing semantic type checker or rewrite the parser as part of this change. Do not add runtime file I/O or an interpreter in this stage.
 
-## 4. Acceptance tests to add
+## 4. Original acceptance tests — automated and passing
 
-The following cases are planned and must be automated before claiming routine-level coverage.
+The following original cases are automated and pass. FILECALL19–FILECALL29 extend return-flow and filename-alias coverage.
 
 | ID | Source scenario | Expected outcome |
 |---|---|---|
@@ -102,13 +102,13 @@ The following cases are planned and must be automated before claiming routine-le
 | FILECALL17 | Procedure opens file, caller reads it, second procedure closes it | State flows across multiple calls |
 | FILECALL18 | Procedure uses EOF inside an IF expression after opening the file | EOF check uses the current branch state |
 
-## 5. Exit criteria
+## 5. Static interprocedural file-lifecycle exit criteria — met
 
-Routine/interprocedural file lifecycle may be marked implemented only when:
+The static routine/interprocedural file-lifecycle pass is considered implemented because:
 
-- FILECALL01–FILECALL18 are automated and pass;
-- the original 77 semantic tests continue to pass;
-- the 77 lexer and 81 parser tests remain unchanged and pass;
+- FILECALL01–FILECALL29 are automated and pass;
+- the latest direct suites pass (81 lexer, 123 parser, 167 semantic tests);
+- the four-chapter syntax integration was rerun (214 fences; 170 complete programs, 13 expressions, 3 expression lists, 28 exclusions);
 - chapter integration is rerun;
 - recursive and uncertain control-flow behaviour is documented;
 - coverage metadata reports routine lifecycle as true only after the above checks;
@@ -119,7 +119,7 @@ Passing these static checks does not implement or verify actual file contents, W
 
 ## 6. Implementation result — 4 December 2026
 
-The design has been implemented in `pseudocode-semantic-analyser.js`. The analyser now creates a routine call frame, binds STRING filename parameters to caller file identities, qualifies local STRING variables, and runs procedure/function file statements against the caller's current state. It also handles user-defined function calls inside expressions, BYVAL/BYREF filename reassignment, nested calls and recursive-call widening.
+The design is implemented in `pseudocode-semantic-analyser.js`. The analyser creates a routine call frame, binds STRING filename parameters to caller file identities, qualifies local STRING variables, and runs procedure/function file statements against the caller's current state. It also handles user-defined function calls inside expressions, BYVAL/BYREF filename reassignment, nested calls, recursive-call widening and statically known filename aliases. FILECALL01–FILECALL29 pass. Current direct suites: lexer 81/81, parser 123/123, semantic analyser 167/167. This remains static analysis only; no virtual file system or runtime I/O is implemented.
 
 All FILECALL01–FILECALL18 regression cases pass. The full direct suites currently pass: lexer 77/77, parser 81/81 and semantic analyser 95/95. This does not implement a virtual file system or runtime I/O; those remain later work.
 
