@@ -20,7 +20,7 @@
 - Paper 2 chapters map to syllabus Sections 9–12.
 - Four chapter Markdown drafts and matching HTML pages exist under `cs/paper2/`.
 - The overall Paper 2 research gate and internal four-chapter syllabus/syntax/consistency audit are recorded in `cs/paper2/RESEARCH.md`.
-- Official 2027–2029 syllabus update version 3 (October 2026) and official pseudocode guide are the controlling sources.
+- Controlling sources: the official 2027–2029 syllabus, its latest linked update (version 2, December 2025), and the official 2027–2029 pseudocode guide (Version 1, September 2024). The syllabus update clarifies paper routes and calculator use; it does not replace the syllabus content or pseudocode guide.
 - Internal audits passed; external teacher review, timed student trial and live browser/accessibility acceptance remain outstanding.
 - Paper 1 remains frozen and not production-released; do not promote it without owner approval.
 
