@@ -134,6 +134,26 @@ ok("DECLARE Grid : ARRAY[1:2,1:2] OF INTEGER\nGrid[1,1] ← 3\nGrid[1,2] ← 4\n
 ok("PROCEDURE Increase(BYREF Number : INTEGER)\n Number ← Number + 1\nENDPROCEDURE\nDECLARE Values : ARRAY[1:2] OF INTEGER\nValues[1] ← 10\nValues[2] ← 20\nCALL Increase(Values[2])\nOUTPUT Values[1], \"|\", Values[2]",['10|21']);
 ok("FUNCTION Bigger(A : INTEGER, B : INTEGER) RETURNS INTEGER\n IF A > B THEN\n  RETURN A\n ELSE\n  RETURN B\n ENDIF\nENDFUNCTION\nOUTPUT Bigger(7, 9)",['9']);
 const earlyDate=run("DECLARE StartDate : DATE\nINPUT StartDate\nOUTPUT StartDate",['01/01/0001']);
+const chronologicalDates=run(`DECLARE Earlier : DATE
+DECLARE Later : DATE
+INPUT Earlier
+INPUT Later
+IF Earlier < Later THEN
+ OUTPUT "Chronological"
+ELSE
+ OUTPUT "Wrong order"
+ENDIF`,['31/12/2025','01/01/2026']);
+assert.equal(chronologicalDates.ok,true,JSON.stringify(chronologicalDates.error));assert.deepEqual(Array.from(chronologicalDates.output),['Chronological']);
+const reversedChronologicalDates=run(`DECLARE Earlier : DATE
+DECLARE Later : DATE
+INPUT Earlier
+INPUT Later
+IF Earlier > Later THEN
+ OUTPUT "Chronological"
+ELSE
+ OUTPUT "Wrong order"
+ENDIF`,['02/01/2025','31/12/2024']);
+assert.equal(reversedChronologicalDates.ok,true,JSON.stringify(reversedChronologicalDates.error));assert.deepEqual(Array.from(reversedChronologicalDates.output),['Chronological']);
 assert.equal(earlyDate.ok,true,JSON.stringify(earlyDate.error));assert.deepEqual(Array.from(earlyDate.output),['01/01/0001']);
 const stepAst=context.PseudocodeParser.parse("WHILE TRUE\n OUTPUT \"x\"\nENDWHILE").ast;
 const stepLimit=context.PseudocodeRuntime.create(stepAst,{maxSteps:100}).run();
