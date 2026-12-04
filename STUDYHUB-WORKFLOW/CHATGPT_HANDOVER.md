@@ -239,3 +239,8 @@
 - Chapter integration: 210 text fences; 167 complete programs, 13 expressions, 3 expression lists parsed; 27 incomplete/non-source examples excluded after review.
 - End-to-end vector file: 13/13 pseudocode source blocks parse; one additional fenced block is expected-output fixture data.
 - No semantic analysis or interpreter execution/output comparison exists yet.
+
+
+## Scalar type and constant parser checkpoint — 4 December 2026
+- Added parser coverage for all six scalar declarations and STRING/BOOLEAN/CHAR/DATE constant literals.
+- Current direct suites: lexer **71/71**, parser **59/59** passed.
