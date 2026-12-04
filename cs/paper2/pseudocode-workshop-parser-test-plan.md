@@ -459,3 +459,12 @@ This does not mean SEM01–SEM53 are all complete. See pseudocode-semantic-cover
 The semantic analyser now tracks top-level file state through sequential statements, IF/CASE merges and conservative loop merges. It rejects READFILE without a definitely READ-open file, WRITEFILE without WRITE/APPEND mode, EOF unless definitely READ-open, CLOSEFILE unless definitely open, double-open and files left open at program exit. It warns/rejects when branches leave inconsistent state and prevents filename-variable reassignment while open. Dedicated cases were added to pseudocode-semantic-tests.js. Direct semantic suite: **77/77 passed**.
 
 Limitations: file lifecycle inside procedures/functions is not analysed interprocedurally; actual file contents, WRITE truncation, APPEND persistence, EOF cursor state and runtime I/O are not implemented. See pseudocode-semantic-coverage.md.
+
+
+## 16. Interprocedural file-lifecycle implementation checkpoint — 4 December 2026
+
+The FILECALL01–FILECALL18 cases in `pseudocode-interprocedural-file-analysis-design.md` are now implemented as direct semantic regression tests. The analyser propagates caller file state through procedures and user-defined functions, binds STRING filename parameters, distinguishes BYVAL/BYREF filename reassignment, qualifies routine locals and widens recursive call paths to UNKNOWN.
+
+Latest direct suite results after implementation: lexer **77/77**, parser **81/81**, semantic analyser **95/95**. The semantic coverage metadata reports `routineFileLifecycle: true`.
+
+This completes the current static routine-level file-lifecycle gate only. It does not implement actual file contents, WRITE truncation, APPEND persistence, EOF cursor movement, runtime I/O, an interpreter, worker or debugger. The PR01–PR68 matrix remains a broader parser-conformance backlog; do not claim every grammar production has an independent positive/negative test.
