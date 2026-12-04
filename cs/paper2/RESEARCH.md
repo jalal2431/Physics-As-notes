@@ -587,3 +587,8 @@ Added explanatory coverage for circular queue full/empty state conventions and l
 Corrected a Markdown/HTML ordering mismatch for the whole-record assignment example. Section 10 now has exact ordered parity across 74 text pseudocode fences and 74 HTML PRE blocks; no duplicate HTML IDs. The new explanations are present in both formats.
 
 Re-ran workshop direct-source suites: lexer 81/81, parser 123/123, semantic 167/167 = 371/371, zero failures. Not CI.
+
+
+## Section 9 practice answer validation — 4 December 2026
+
+Question 14's flowchart-to-pseudocode answer used Mark without a declaration. Added `DECLARE Mark : INTEGER` and synchronized HTML. The complete pseudocode answers in Questions 5, 8 and 14 were each run through the current parser and semantic analyser: **3/3** passed with zero diagnostics. Exact ordered Markdown/HTML parity for the 24 Section 9 text code fences was also verified, with no duplicate HTML IDs.
