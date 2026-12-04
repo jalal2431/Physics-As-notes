@@ -1650,7 +1650,7 @@ Explain the difference between a test strategy and a test plan.
 <summary>Suggested answer and marking guidance</summary>
 
 - A test strategy is the high-level overall approach to testing, including scope, methods, responsibilities and resources.
-- A test plan contains specific test cases, data, expected results, actual results and pass/fail outcomes.
+- A test plan records the specific test cases, test data and expected results; after each test is run, the actual result is recorded and compared with the expected result to mark Pass or Fail.
 
 </details>
 
