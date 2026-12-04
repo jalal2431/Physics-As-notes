@@ -2,7 +2,9 @@
 
 **Scope:** StudyHub's bounded, browser-local interpreter for the Cambridge International AS Computer Science 9618 Paper 2 learning subset. This is not a claim of complete support for every feature in the full 2027–2029 Pseudocode Guide.
 
-**Automated baseline:** GitHub Actions run #204, commit `878a027ca4fa5bbf5de6687ae04e082ed62d4961`, completed successfully. All 13 workflow steps passed; 414 lexer/parser/semantic assertions also passed. All 13 workflow steps passed. The runtime-specific cases are in `pseudocode-runtime-tests.js`; lexer, parser and static-semantic suites run separately in the same workflow.
+**Automated baseline:** GitHub Actions run #273, code commit `aff2ff2f14fd797f93affe0eb5ac911e93c69bb7`, completed successfully. All 14 workflow steps passed, including pseudocode runtime, checker, dashboard, Section 12, backup, storage and sync tests; lexer/parser/semantic suites passed **414/414** assertions and the Paper 1 source audit passed **343** checks. The runtime-specific cases are in `pseudocode-runtime-tests.js`; lexer, parser and static-semantic suites run separately in the same workflow.
+
+**Cloud-progress compatibility:** the live `cs_objective_progress` constraint accepts numeric three-part objective codes. The sync layer now translates the 41 Paper 2 local IDs to schema-compatible codes at the cloud boundary and restores the local IDs on pull. A dedicated test checks all 41 mappings and the round trip. No Supabase schema or data was changed.
 
 ## Authority and scope boundaries
 
