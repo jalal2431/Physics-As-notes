@@ -1893,3 +1893,12 @@ Compared dashboard lab registries with actual `markTool()` calls. Information Re
 - Pinned the Supabase browser SDK at 2.120.0 across all five CS pages; config → SDK → sync order verified. Browser acceptance remains deferred until after merge.
 - Six shared JS files compile and are identical across all three CS branches. MCQ structures pass for all four chapters (80 questions total). Shift and mask spot checks pass.
 - No merge, deployment or database write.
+
+
+## 2026-12-04 — Paper 1 content precision and accessibility checks
+
+- Corrected the Communication learning-outcome wording so CSMA/CD is described as collision detection, jam signalling and random back-off, not collision avoidance (which could be confused with CSMA/CA).
+- Clarified the Processor Fundamentals software-interrupt example: a software interrupt is raised by a program/system instruction, while ordinary errors are not automatically software interrupts and many faults are exceptions.
+- Executed the actual subnet and stream calculator functions in isolated harnesses; representative subnet outputs and invalid-input rejection pass, and 5 Mbit/s × 30 min gives 9000 Mbit / 1125 MB with 7.50 min ideal download at 20 Mbit/s. All six logic-gate truth tables and shift/mask spot checks pass.
+- Static accessibility inspection found all 94 controls across the five CS pages associated with labels, all 51 buttons have accessible text, and no icon-only unlabeled buttons. Viewport metadata, shared responsive CSS, breakpoints, reduced-motion handling and horizontal scrolling for the wide F-E diagram are present. Browser/screen-reader QA remains deferred.
+- All six shared JS files compile and remain byte-identical across the three product branches.
