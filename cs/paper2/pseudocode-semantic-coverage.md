@@ -9,7 +9,7 @@
 |---|---:|---:|
 | Lexer | 81 | 81 passed |
 | Parser | 123 | 123 passed |
-| Semantic analyser | 129 | 129 passed |
+| Semantic analyser | 167 | 167 passed |
 
 Tests were executed directly against the current source files. This is not a claim that GitHub Actions/CI ran.
 
@@ -43,7 +43,7 @@ Tests were executed directly against the current source files. This is not a cla
 | SEM24 | Function return type and all-path return | Static checks implemented | More nested CASE/IF flow tests |
 | SEM25 | WRITE mode truncates | Top-level WRITE mode is statically required for WRITEFILE | Runtime truncation semantics and virtual file-system tests |
 | SEM26 | APPEND preserves existing lines | Top-level APPEND mode is statically accepted for WRITEFILE | Runtime persistence/append semantics and virtual file-system tests |
-| SEM27 | READFILE destination is STRING | Static STRING target and top-level READ mode checks implemented | Runtime line reading and routine/interprocedural file state |
+| SEM27 | READFILE destination is STRING | Static STRING target and top-level plus routine/interprocedural READ-mode checks implemented | Runtime line reading and cursor behaviour |
 | SEM28 | EOF empty/no-remaining-line behaviour | Function signature, STRING file identifier and top-level READ-open state checks implemented | Runtime file cursor behaviour |
 | SEM29 | File open/read/write/close lifecycle | Branch-aware top-level and routine/interprocedural static mode-flow implemented; FILECALL01–FILECALL29 pass | Runtime lifecycle and actual file I/O |
 | SEM30 | Guide core built-in signatures | Static registry implemented | Complete argument edge-case tests |
@@ -106,17 +106,16 @@ Not implemented:
 
 ## 5. Next implementation gates
 
-1. Extend file-state analysis into routines and interprocedural calls.
-2. Expand return-path analysis and test nested CASE/IF paths.
-3. Add complete core and active-Insert signature fixtures.
-4. Resolve shadowing and nested declaration scope conventions.
-5. Implement a bounded virtual file system before any file execution feature.
-6. Only then begin a restricted interpreter/runtime with execution budgets and comprehensive runtime tests.
+1. Expand return-path analysis and test deeper nested CASE/IF/loop paths.
+2. Add complete core and active-Insert signature fixtures for each supported exam Insert.
+3. Resolve shadowing and nested declaration scope conventions.
+4. Implement a bounded virtual file system before any file execution feature.
+5. Only then begin a restricted interpreter/runtime with execution budgets and comprehensive runtime tests.
 
 No production deployment or CI run is claimed.
 
 
-Top-level file lifecycle regression suite is included in the semantic tests. Latest direct semantic suite: **77/77 passed**. File I/O remains simulated only by static state analysis; no actual file is opened or read.
+Historical checkpoint: the top-level file lifecycle regression suite first reached **77/77**. Later work added routine/interprocedural state analysis; the latest recorded semantic suite is **167/167**. File I/O remains static analysis only; no actual file is opened or read.
 
 
 **Remaining filename-value limitation:** the analyser now correlates literals with STRING variables when their values are established by literal assignment or STRING-to-STRING assignment, and preserves the identity through agreeing branch merges. It does not evaluate arbitrary computed STRING expressions or infer path equality without static evidence; those cases remain unresolved/unknown.
@@ -169,7 +168,7 @@ The file-lifecycle pass now tracks statically known STRING filename values in it
 
 BYVAL filename reassignment now detaches the callee-local binding and records its new local identity. BYREF filename reassignment propagates the updated identity back through caller bindings, including nested BYREF routine calls. Reassignment while the identified file may be open remains diagnosed. Added FILECALL21–FILECALL29 for literal aliases, identifier-to-identifier aliases, branch agreement/disagreement, BYVAL local reassignment and direct/nested BYREF write-back.
 
-**Current direct committed-source regression results:** lexer 77/77, parser 81/81, semantic analyser 106/106. These tests cover static filename identity only; arbitrary computed STRING values, runtime string contents, and aliases whose values cannot be proven remain UNKNOWN/unresolved. This is not a virtual file system or runtime I/O implementation.
+**Current direct committed-source regression results (historical checkpoint): lexer 77/77, parser 81/81, semantic analyser 106/106. These tests cover static filename identity only; arbitrary computed STRING values, runtime string contents, and aliases whose values cannot be proven remain UNKNOWN/unresolved. This is not a virtual file system or runtime I/O implementation.
 
 
 ## 10. Additional semantic edge-case regressions — 4 December 2026
