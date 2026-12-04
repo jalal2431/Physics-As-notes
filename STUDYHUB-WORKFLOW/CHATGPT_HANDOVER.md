@@ -598,3 +598,10 @@ Latest direct-source test result on `cs/pseudocode-workshop`: lexer **81/81**, p
 ## Paper 2 notes vocabulary cross-check — 4 December 2026
 
 A 79-term presence sweep across Sections 9–12 notes found all 79 selected syllabus/guide terms in their expected chapter file. This was a mechanical presence check only; it does not prove explanatory completeness or semantic correctness. The syllabus-to-notes matrix remains the detailed coverage record, and external teacher/learner review is still pending.
+
+
+## Deep content-quality checkpoint — 4 December 2026
+
+First substantial notes review completed. Corrected a duplicated declaration in Section 11, four REAL accumulator initialisations that used integer literals, and a contradictory linked-list insertion/deletion worked example in Section 10. The revised linked-list sequence was traced independently and produces A → B → Y → X → C after insertion and A → B → X → C after deleting Y.
+
+Checks: 210 explicit `text` fences reviewed with the parser (167 complete programs accepted; 43 intentionally schematic expressions/templates/isolated statements/diagrams); 10 representative contextual programs passed parser and semantic analysis with zero errors; all 103 original practice questions have matching suggested-answer details blocks and closing tags. Isolated snippet semantic diagnostics are expected for teaching fragments, missing surrounding declarations, and the intentionally incorrect Function-versus-OUTPUT exercise. Not CI, not external Cambridge approval. FILE type syntax remains flagged. No production merge/deployment.
