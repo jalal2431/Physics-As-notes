@@ -244,3 +244,14 @@
 ## Scalar type and constant parser checkpoint — 4 December 2026
 - Added parser coverage for all six scalar declarations and STRING/BOOLEAN/CHAR/DATE constant literals.
 - Current direct suites: lexer **71/71**, parser **59/59** passed.
+
+
+## Final verified checkpoint — 4 December 2026
+- Workshop branch head at verification: `4354aa18d7a0f...` (exact SHA recorded in GitHub branch history).
+- Notes branch head before this handover update: `f29ce6001c7abbe286ffcba321712be884e054cc`.
+- Lexer file SHA `6a5086b972ad38345c8bab2b0982ecf8c3f37df8`; lexer tests SHA `6bcf03c3e6372145127c4bc653bb9f79871dd05b`; **71/71 passed**.
+- Parser file SHA `5baaa19d0a7d4aa2807c218953502f9fcbbc4078`; parser tests SHA `4f8e1ea4d47685eb0df0b583494318d6af154a69`; **59/59 passed**.
+- EBNF: 68 productions in 5 blocks; PR01–PR68 matrix has 68 matching rows; semantic plan has 48 SEM rows.
+- Chapter integration: 210 text fences; 167 complete programs, 13 expressions and 3 expression lists parsed; 27 intentional non-complete/non-source teaching blocks excluded after review.
+- Vector file: 13 pseudocode source blocks parse; one of 14 fenced blocks is expected-output fixture data.
+- Parser is syntax-only. Semantic analyser, interpreter, execution engine, debugger and UI are still not implemented. No production merge/deployment.
