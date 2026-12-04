@@ -813,8 +813,8 @@ ENDIF</code></pre>
 <p>A <strong>linked list</strong> is a collection of nodes. Each node stores:</p>
 <ul><li>data;</li><li>a link to the next node.</li></ul>
 <p>The link identifies where the next node is located.</p>
-<p>A linked list normally has a start pointer or start reference that identifies the first node.</p>
-<p>The final node has a null link because there is no next node.</p>
+<p>A linked list conceptually has a start reference that identifies the first node. In the Paper 2 array implementation, Start stores an INTEGER array index, not an A Level POINTER data type.</p>
+<p>The final node has a null/end link because there is no next node. In the worked array example below, 0 is used as the end marker; it is not a real node index.</p>
 <p>Unlike an ordinary array traversal, the next item is found by following the link stored in the current node.</p>
 <h3 id="102-linked-list-example">10.2 Linked list example</h3>
 <p>A list may contain the values A, B and C:</p>
