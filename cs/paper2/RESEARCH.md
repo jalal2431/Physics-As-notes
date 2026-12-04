@@ -523,3 +523,8 @@ All 103 original practice questions have corresponding suggested-answer details 
 Added Section 10 explanations for whole-record assignment between variables of the same record type and whole-array assignment when arrays have the same number of elements and same element type. The notes distinguish whole-array assignment from unsupported slice syntax. Existing semantic regression tests cover compatible/incompatible whole-array assignments and same/different record types. Targeted contextual checks confirm valid examples pass and invalid array size/type combinations are rejected.
 
 The updated syntax sweep covers 212 explicit text fences: 169 complete programs parse; 43 non-passes are intentional expressions/templates/diagrams/fragments. No malformed complete program was identified in this sweep.
+
+
+## Pseudocode presentation and ADT worked examples — 4 December 2026
+
+Section 9 now explicitly teaches the guide's presentation conventions: uppercase keywords, mixed-case/case-insensitive identifiers, valid identifier characters and starting character, indentation, and `//` comments. Section 10 now includes array-state traces for stack push/pop and circular queue Front/Rear wrap-around. These are explanatory traces, not required ADT implementation pseudocode.
