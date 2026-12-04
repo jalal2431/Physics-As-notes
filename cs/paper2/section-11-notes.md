@@ -1562,7 +1562,7 @@ The function returns the result; the main program decides what to do with it.
 | Using `/` when integer division is required | Division returns REAL | Use DIV for the integer quotient |
 | Using DIV when a decimal result is needed | Fractional part is discarded | Use `/` and a REAL result |
 | Confusing DIV and MOD | One gives quotient, the other remainder | Check what the question asks for |
-| Forgetting parentheses | The expression may be evaluated in an unintended order | Group complex expressions explicitly |
+| Forgetting parentheses | The expression may be evaluated in an unintended order | Group complex expressions explicitly, e.g. `(Num1 + Num2 + Num3) / 3` for an average |
 | Using CALL for a function | Functions return values and are used in expressions | Use the function call directly |
 | Using OUTPUT instead of RETURN | OUTPUT displays; RETURN sends a value back from a function | Use RETURN in the function |
 | Using RETURN in a procedure | Procedures do not return a value | Use OUTPUT or update parameters as required |
