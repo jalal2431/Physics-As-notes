@@ -28,7 +28,7 @@ const isRecord=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
 const asRecord=v=>isRecord(v)?v:{};
 const asArray=v=>Array.isArray(v)?v:[];
 const safeInt=v=>Number.isSafeInteger(v)&&v>=0?v:0;
-const safeOptionalInt=v=>{const n=typeof v==='string'&&/^\\d+$/.test(v)?Number(v):v;return Number.isSafeInteger(n)&&n>=0?n:null;};
+const safeOptionalInt=v=>{const n=typeof v==='string'&&/^\d+$/.test(v)?Number(v):v;return Number.isSafeInteger(n)&&n>=0?n:null;};
 const safeString=(v,max=20000)=>typeof v==='string'?v.slice(0,max):'';
 const safeStringArray=v=>Array.isArray(v)?v.filter(x=>typeof x==='string'&&x.length<=256).slice(0,5000):[];
 const safeTime=v=>typeof v==='number'&&Number.isFinite(v)&&v>0?v:Date.now();
