@@ -147,3 +147,5 @@ Block terminators and CASE boundaries must begin on a new line after the precedi
 ## Array dimensionality parser checks
 
 Parser explicitly accepts 1D/2D array declarations and one/two-index subscripts, and rejects 3D declarations or three-index access. This aligns with AS Paper 2 syllabus Section 10.2. Parser suite 50/50 passing.
+
+- Parser regression suite: **56/56 passing**, including 1D/2D arrays, record field access, procedure/function declarations and calls, all text-file statement forms, control flow and expression precedence. Full PR01–PR68 production test matrix remains the exhaustive backlog.
