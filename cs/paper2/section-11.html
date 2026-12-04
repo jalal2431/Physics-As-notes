@@ -279,7 +279,9 @@ INPUT Mark</code></pre>
 <p>The examination Insert is authoritative. It may provide additional functions or a different signature for a question.</p>
 <p><strong>Additional Insert functions:</strong> a question may supply functions not listed in the pseudocode guide, including LEFT or date-manipulation functions. Read the exact name, parameter types, order and return type. A June 2023 examiner report specifically noted that candidates found date functions less familiar than string functions; when a DATE value is supplied, use the Insert's date function rather than treating the date as a STRING.</p>
 <p>The guide's LENGTH function accepts a STRING and returns an INTEGER; it is not an array-length operation. For an ARRAY, use the declared or question-provided bounds. EOF returns BOOLEAN, so it must not be used as an INTEGER FOR-loop bound; use a condition-controlled file-reading loop.</p>
-<p>If the Insert gives RAND(Maximum : INTEGER) returning REAL and INT(Value : REAL) returning INTEGER, a composition such as <code>RandomWhole ← INT(RAND(36))</code> uses one INTEGER argument for RAND and the REAL result as INT's argument. Do not invent extra parameters or add a type declaration to a function call.</p>
+<p>If the Insert gives RAND(Maximum : INTEGER) returning REAL and INT(Value : REAL) returning INTEGER:</p>
+<pre><code class="language-text">RandomWhole ← INT(RAND(36))</code></pre>
+<p>This uses one INTEGER argument for RAND and one REAL result as the argument to INT. Do not invent extra RAND parameters or put a type declaration inside a function call.</p>
 <p>The 2027–2029 guide defines RAND(x : INTEGER) as returning a REAL in the range 0 to x, not including x. For positive x, INT(RAND(x)) therefore produces an integer from 0 to x − 1. INT returns the integer part; negative-value rounding remains a separately documented workshop convention.</p>
 <h4>Historical examples of Insert-supplied functions</h4>
 <p>These appeared in past examination Inserts and are examples only, not a promise that every 2027 paper will contain them:</p>
@@ -361,6 +363,8 @@ ENDIF</code></pre>
 <p>Example: classify a mark.</p>
 <pre><code class="language-text">DECLARE Mark : INTEGER
 
+INPUT Mark
+
 IF Mark &gt;= 50 THEN
     IF Mark &gt;= 80 THEN
         OUTPUT &quot;High pass&quot;
@@ -406,7 +410,6 @@ ENDCASE</code></pre>
 <p>Example:</p>
 <pre><code class="language-text">DECLARE Mark : INTEGER
 
-DECLARE Mark : INTEGER
 INPUT Mark
 
 CASE OF Mark
@@ -1054,7 +1057,7 @@ DECLARE Index : INTEGER
 DECLARE HighPriceCount : INTEGER
 DECLARE Total : REAL
 
-Total ← 0
+Total ← 0.0
 HighPriceCount ← 0
 
 FOR Index ← 1 TO 5
