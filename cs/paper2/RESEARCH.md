@@ -141,3 +141,8 @@ Added a 68-row positive/negative test matrix (PR01–PR68) to the parser test pl
 ## 48. Mixed-case identifier presentation lint — 4 December 2026
 
 Extended the style linter to warn on multi-character identifiers lacking both uppercase and lowercase letters (`STYLE_IDENTIFIER_MIXED_CASE`), while accepting PascalCase/camelCase and exempting single-character conventional identifiers. Parsing and case-insensitive identifier identity are unchanged. Direct lexer suite: 62/62 passed.
+
+
+## 49. Built-in function style convention correction — 4 December 2026
+
+The mixed-case identifier linter initially warned on uppercase guide built-ins because they are lexed as IDENTIFIER tokens, not keywords. Corrected by exempting the eight guide-defined built-in function names RIGHT, LENGTH, MID, LCASE, UCASE, INT, RAND and EOF. They remain identifiers for parser purposes. A regression test confirms no warnings for calls to LENGTH, RIGHT and EOF. Suite: 63/63 passing.
