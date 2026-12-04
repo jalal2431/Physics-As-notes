@@ -444,21 +444,21 @@ The guide's core functions remain part of the base pseudocode environment. Exami
 | SEM52 | Additional string/character functions | ASC(CHAR), CHR(INTEGER), LEFT/other supplied functions | Enforce the current Insert's exact signature; do not infer from another language or from a past Insert |
 | SEM53 | Unknown Insert function | Call a historical function not present in the active Insert | Report an unknown function rather than silently accepting a global historical superset |
 
-These cases are planned, not implemented or passing. The active Insert is part of the semantic-analysis context, not a change to the Paper 2 grammar. Function names remain ordinary identifiers in the lexer/parser.
+The active-Insert registry mechanism is now implemented in the static semantic analyser, and selected SEM49–SEM53 cases pass. The current tests cover supplied signatures, absent historical functions, type/arity validation, supported type unions and malformed metadata. Coverage is not yet exhaustive for every historical DATE/string/character signature: MONTH and selected examples are directly tested, while each actual examination must supply its own verified Insert metadata. The active Insert is part of semantic-analysis context, not a change to Paper 2 grammar. Function names remain ordinary identifiers in the lexer/parser.
 
 
 ## 13. Semantic analyser prototype regression status — 4 December 2026
 
-The first static semantic analyser prototype is implemented in pseudocode-semantic-analyser.js. Its dedicated suite pseudocode-semantic-tests.js currently has **77/77 direct tests passing**. Coverage includes declarations, scalar/array/record typing, expression operators, assignments, conditions, loops, CASE label compatibility, routine signatures/calls/returns, BYREF assignability, active Insert function signatures, file identifier forms and STRING-only READFILE/WRITEFILE targets.
+The static semantic analyser prototype is implemented in pseudocode-semantic-analyser.js. Its latest recorded dedicated suite has **167/167 direct tests passing**. Coverage includes declarations, scalar/array/record typing, expression operators, assignments, conditions, loops, CASE label compatibility, routine signatures/calls/returns, BYREF assignability, active Insert function signatures and metadata validation, file identifier forms, and top-level plus routine/interprocedural file-lifecycle checks.
 
-This does not mean SEM01–SEM53 are all complete. See pseudocode-semantic-coverage.md for each acceptance requirement's implemented/partial/pending status. File lifecycle and all runtime behaviour remain pending.
+This does not mean SEM01–SEM53 are all complete. See pseudocode-semantic-coverage.md for each acceptance requirement's implemented/partial/pending status. Runtime execution, virtual files, actual file I/O, numeric runtime overflow and interactive execution remain pending.
 
 
 ## 14. Top-level file lifecycle static analysis — 4 December 2026
 
 The semantic analyser now tracks top-level file state through sequential statements, IF/CASE merges and conservative loop merges. It rejects READFILE without a definitely READ-open file, WRITEFILE without WRITE/APPEND mode, EOF unless definitely READ-open, CLOSEFILE unless definitely open, double-open and files left open at program exit. It warns/rejects when branches leave inconsistent state and prevents filename-variable reassignment while open. Dedicated cases were added to pseudocode-semantic-tests.js. Direct semantic suite: **77/77 passed**.
 
-Limitations: file lifecycle inside procedures/functions is not analysed interprocedurally; actual file contents, WRITE truncation, APPEND persistence, EOF cursor state and runtime I/O are not implemented. See pseudocode-semantic-coverage.md.
+Limitations: routine/interprocedural file lifecycle is now statically analysed; actual file contents, WRITE truncation, APPEND persistence, EOF cursor state and runtime I/O are not implemented. See pseudocode-semantic-coverage.md.
 
 
 ## 16. Interprocedural file-lifecycle implementation checkpoint — 4 December 2026
