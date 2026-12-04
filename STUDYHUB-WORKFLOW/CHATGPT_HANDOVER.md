@@ -57,3 +57,6 @@
 - Resolved stale CASE test-plan text: empty branches are rejected (CS11); the old open-decision paragraph has been removed.
 - Current lexer suite: 46/46 passing, including full Paper 2 keyword/operator inventory and A2-word exclusion tests. Parser/runtime and the 31 end-to-end vectors remain unexecuted/not implemented.
 - Added 4 token-level regression tests for the full Paper 2 keyword/operator inventory, built-in-name classification and A2-only word exclusion; all 46/46 lexer tests pass.
+
+- Full guide-index token classification is saved in the conformance audit: 45 Paper 2 reserved words, 17 operators, TRUE/FALSE literal tokens, built-in names as identifiers, and A2-only guide words left unreserved. Latest direct lexer suite: 46/46 passed.
+- Official source version check: 2027–2029 pseudocode guide Version 1 (September 2024); latest linked syllabus update Version 2 (December 2025), not a newer 2026 version.
