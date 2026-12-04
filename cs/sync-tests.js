@@ -1,0 +1,110 @@
+"use strict";
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const vm = require("node:vm");
+
+function createSync(seed) {
+  class TestStorage {
+    constructor(values) { this.values = new Map(Object.entries(values || {})); }
+    getItem(key) { return this.values.has(key) ? this.values.get(key) : null; }
+    setItem(key, value) { this.values.set(key, String(value)); }
+    removeItem(key) { this.values.delete(key); }
+  }
+  const storage = new TestStorage(seed);
+  const win = {
+    localStorage: storage, ASP_CONFIG: {}, ASP_HUB: true,
+    addEventListener() {}, dispatchEvent() {}
+  };
+  const doc = { readyState: "loading", body: null, addEventListener() {} };
+  const context = {
+    window: win, document: doc, localStorage: storage, Storage: TestStorage,
+    navigator: { onLine: true },
+    CustomEvent: function (type, options) { this.type = type; this.detail = options && options.detail; },
+    setTimeout: () => 1, clearTimeout() {},
+    crypto: { randomUUID: () => "sync-test-id" },
+    Date, Math, JSON, Object, Array, String, Number, Map, Set, Promise, console
+  };
+  vm.runInNewContext(fs.readFileSync(__dirname + "/sync.js", "utf8"), context, { filename: "sync.js" });
+  return { api: win.ASPSync, storage, boot: win.ASP_BOOT };
+}
+
+function run(name, fn) {
+  try { fn(); console.log("PASS " + name); }
+  catch (error) { console.error("FAIL " + name + ": " + error.message); process.exitCode = 1; }
+}
+
+run("maps valid local progress into canonical sync rows", () => {
+  const x = createSync({
+    "cs-lo": JSON.stringify({ ir: ["done"], com: ["learning"] }),
+    "cs-sec": JSON.stringify({ ir: ["intro"] }),
+    "cs-sim": JSON.stringify({ cpu: ["fetch"] }),
+    "cs-quiz": JSON.stringify({ ir: { answered: 2, correct: 1, total: 15 } }),
+    "cs-hq": JSON.stringify({ ir: { attempts: 1, best: 50, last: "1/2", wrong: ["ir-q02"] } }),
+    "cs-qh": JSON.stringify([{ id: "attempt-1", ch: "ir", score: 1, total: 2, wrong: ["ir-q02"], at: 1000 }]),
+    "cs-bm": JSON.stringify([{ id: "bm-1", label: "Binary prefixes" }]),
+    "cs-notes": JSON.stringify({ ir: "My revision notes" }),
+    "cs-papers": JSON.stringify([{ id: "paper-1", paper: "P1", session: "M/J", q: "1", ch: "ir", mo: 2, mt: 3, at: 1000 }]),
+    "cs-open": JSON.stringify(["intro"]), "cs-last": JSON.stringify("ir"),
+    "cs-ws": JSON.stringify([{ topic: "Teacher worksheet" }]), "cs-wslimit": "10"
+  });
+  const rows = x.api._test.localRows();
+  assert.equal(rows.get("lo|ir|1.1.1").row.status, "done");
+  assert.equal(rows.get("sec|ir|intro|read").row.section_id, "intro");
+  assert.equal(rows.get("sec|cpu|fetch|tool").row.kind, "tool");
+  assert.equal(rows.get("qr|ir|chapter").row.answered, 2);
+  assert.deepEqual(Array.from(rows.get("qa|attempt-1").row.wrong_ids), ["ir-q02"]);
+  assert.equal(rows.get("bm|bm-1").row.label, "Binary prefixes");
+  assert.equal(rows.get("nt|ir").row.body, "My revision notes");
+  assert.equal(rows.get("pp|paper-1").row.marks_total, 3);
+  assert.equal(rows.get("pf|last").row.value, "ir");
+});
+
+run("malformed root values and chapter collections do not crash sync mapping", () => {
+  const x = createSync({
+    "cs-lo": JSON.stringify({ ir: "done", com: ["learning"], hw: { bad: true } }),
+    "cs-sec": JSON.stringify({ ir: "intro", com: ["networks"] }),
+    "cs-sim": JSON.stringify({ hw: { invalid: true }, cpu: ["fetch"] }),
+    "cs-quiz": JSON.stringify("not an object"),
+    "cs-hq": JSON.stringify({ ir: "not a record", com: { attempts: "many", wrong: "bad" } }),
+    "cs-qh": JSON.stringify("not an array"),
+    "cs-bm": JSON.stringify({ id: "not-an-array" }),
+    "cs-notes": JSON.stringify("not an object"),
+    "cs-papers": JSON.stringify("not an array")
+  });
+  const rows = x.api._test.localRows();
+  assert.equal(rows.has("lo|ir|1.1.1"), false);
+  assert.equal(rows.get("lo|com|2.1.1").row.status, "learning");
+  assert.equal(rows.has("sec|ir|intro|read"), false);
+  assert.equal(rows.get("sec|com|networks|read").row.section_id, "networks");
+  assert.equal(rows.get("sec|cpu|fetch|tool").row.kind, "tool");
+  assert.equal(rows.has("qr|ir|chapter"), false);
+  assert.equal(rows.has("qr|com|hub"), false);
+  assert.equal(rows.has("nt|ir"), false);
+});
+
+run("malformed nested history, bookmarks and paper records are skipped safely", () => {
+  const x = createSync({
+    "cs-qh": JSON.stringify([null, "bad", { id: "bad", ch: "unknown", score: 1, total: 2 }, { id: "good", ch: "ir", score: 2, total: 3, wrong: "bad", at: "invalid" }]),
+    "cs-bm": JSON.stringify([null, { id: 4, label: {} }, { id: "good-bm", label: 9 }]),
+    "cs-papers": JSON.stringify([null, "bad", { id: "good-paper", paper: {}, session: "M/J", ch: "not-a-chapter", at: "invalid" }])
+  });
+  const rows = x.api._test.localRows();
+  assert.equal(rows.has("qa|bad"), false);
+  assert.equal(rows.get("qa|good").row.total, 3);
+  assert.deepEqual(Array.from(rows.get("qa|good").row.wrong_ids), []);
+  assert.equal(rows.has("bm|4"), false);
+  assert.equal(rows.get("bm|good-bm").row.label, "good-bm");
+  assert.equal(rows.get("pp|good-paper").row.paper, "");
+  assert.equal(rows.get("pp|good-paper").row.chapter, null);
+  assert.ok(Number.isFinite(Date.parse(rows.get("pp|good-paper").row.created_at)));
+});
+
+run("startup ID repair ignores malformed paper entries", () => {
+  const x = createSync({ "cs-papers": JSON.stringify([null, "bad", {}, { id: "existing", at: 123 }]) });
+  assert.doesNotThrow(() => x.boot());
+  const papers = JSON.parse(x.storage.getItem("cs-papers"));
+  assert.equal(papers[0], null);
+  assert.equal(papers[1], "bad");
+  assert.equal(papers[2].id, "sync-test-id");
+  assert.equal(papers[3].id, "existing");
+});

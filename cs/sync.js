@@ -24,20 +24,34 @@ function setState(m,msg){state.mode=m;state.msg=msg||'';emit();}
 /* ---------- canonical rows ---------- */
 const iso=t=>new Date(t).toISOString();
 function newId(){try{return crypto.randomUUID()}catch(e){return 'id-'+Date.now().toString(36)+Math.random().toString(36).slice(2,10)}}
+const isRecord=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
+const asRecord=v=>isRecord(v)?v:{};
+const asArray=v=>Array.isArray(v)?v:[];
+const safeInt=v=>Number.isSafeInteger(v)&&v>=0?v:0;
+const safeString=(v,max=20000)=>typeof v==='string'?v.slice(0,max):'';
+const safeStringArray=v=>Array.isArray(v)?v.filter(x=>typeof x==='string'&&x.length<=256).slice(0,5000):[];
+const safeTime=v=>typeof v==='number'&&Number.isFinite(v)&&v>0?v:Date.now();
 function ensureIds(){ // give old past-paper records and bookmarks stable ids
-  const L=jget('cs-papers',null);if(Array.isArray(L)){let ch=false;L.forEach((p,i)=>{if(!p.id){p.id=newId();ch=true}if(!p.at){p.at=Date.now()+i;ch=true}});if(ch)ls.set('cs-papers',JSON.stringify(L));}
+  const L=jget('cs-papers',null);if(Array.isArray(L)){let ch=false;L.forEach((p,i)=>{if(!isRecord(p))return;if(typeof p.id!=='string'||!p.id){p.id=newId();ch=true}if(typeof p.at!=='number'||!Number.isFinite(p.at)||p.at<=0){p.at=Date.now()+i;ch=true}});if(ch)ls.set('cs-papers',JSON.stringify(L));}
 }
 function localRows(){
   const m=new Map();const add=(k,t,row)=>m.set(k,{t,row});
-  const lo=jget('cs-lo',{});CHAPS.forEach(c=>{(lo[c]||[]).forEach((st,i)=>{const code=LOC[c][i];if(code&&st&&st!=='none')add('lo|'+c+'|'+code,'objective_progress',{chapter:c,objective_code:code,status:st});});});
-  [['cs-sec','read'],['cs-sim','tool']].forEach(([key,kind])=>{const o=jget(key,{});CHAPS.forEach(c=>{(o[c]||[]).forEach(id=>add('sec|'+c+'|'+id+'|'+kind,'section_progress',{chapter:c,section_id:String(id),kind}));});});
-  const q=jget('cs-quiz',{});CHAPS.forEach(c=>{const v=q[c];if(v&&(v.answered||v.total))add('qr|'+c+'|chapter','quiz_results',{chapter:c,source:'chapter',answered:v.answered|0,correct:v.correct|0,total:v.total|0,attempts:0,best:null,last:null,wrong_ids:[]});});
-  const h=jget('cs-hq',{});CHAPS.forEach(c=>{const v=h[c];if(v&&v.attempts)add('qr|'+c+'|hub','quiz_results',{chapter:c,source:'hub',answered:0,correct:0,total:0,attempts:v.attempts|0,best:v.best==null?null:v.best|0,last:v.last==null?null:String(v.last).slice(0,12),wrong_ids:v.wrong||[]});});
-  (jget('cs-qh',[])||[]).forEach(a=>{if(a&&a.id)add('qa|'+a.id,'quiz_attempts',{id:String(a.id),chapter:a.ch,score:a.score|0,total:a.total|0,wrong_ids:a.wrong||[],taken_at:iso(a.at||Date.now())});});
-  (jget('cs-bm',[])||[]).forEach(b=>{if(b&&b.id)add('bm|'+b.id,'bookmarks',{item_id:String(b.id),label:String(b.label||b.id).slice(0,200)});});
-  const n=jget('cs-notes',{});CHAPS.forEach(c=>{if(n[c]&&String(n[c]).trim())add('nt|'+c,'notes',{chapter:c,body:String(n[c]).slice(0,20000)});});
-  (jget('cs-papers',[])||[]).forEach(p=>{if(p&&p.id)add('pp|'+p.id,'paper_records',{id:String(p.id),paper:p.paper||'',session:p.session||'',question:p.q||'',chapter:p.ch||null,objective_code:p.obj||null,marks_obtained:(p.mo===undefined||p.mo===null||p.mo==='')?null:(p.mo|0),marks_total:(p.mt===undefined||p.mt===null||p.mt==='')?null:(p.mt|0),needs_revision:!!p.rev,notes:p.notes||'',created_at:iso(p.at||Date.now())});});
-  Object.entries(PREF).forEach(([k,pk])=>{const v=jget(k,undefined);if(v!==undefined&&v!==null)add('pf|'+pk,'preferences',{key:pk,value:v});});
+  const lo=asRecord(jget('cs-lo',{})),validStatuses=new Set(['learning','practised','done','revise']);
+  CHAPS.forEach(c=>{asArray(lo[c]).forEach((st,i)=>{const code=LOC[c][i];if(code&&validStatuses.has(st))add('lo|'+c+'|'+code,'objective_progress',{chapter:c,objective_code:code,status:st});});});
+  [['cs-sec','read'],['cs-sim','tool']].forEach(([key,kind])=>{const o=asRecord(jget(key,{}));CHAPS.forEach(c=>{asArray(o[c]).forEach(id=>{if(typeof id==='string'&&id.length<=128)add('sec|'+c+'|'+id+'|'+kind,'section_progress',{chapter:c,section_id:id,kind});});});});
+  const q=asRecord(jget('cs-quiz',{}));CHAPS.forEach(c=>{const v=q[c];if(isRecord(v)){const answered=safeInt(v.answered),correct=safeInt(v.correct),total=safeInt(v.total);if(answered||correct||total)add('qr|'+c+'|chapter','quiz_results',{chapter:c,source:'chapter',answered,correct,total,attempts:0,best:null,last:null,wrong_ids:[]});}});
+  const h=asRecord(jget('cs-hq',{}));CHAPS.forEach(c=>{const v=h[c];if(isRecord(v)){const attempts=safeInt(v.attempts),best=safeInt(v.best),last=safeString(v.last,12),wrong=safeStringArray(v.wrong);if(attempts||best||last||wrong.length)add('qr|'+c+'|hub','quiz_results',{chapter:c,source:'hub',answered:0,correct:0,total:0,attempts,best,last:last||null,wrong_ids:wrong});}});
+  asArray(jget('cs-qh',[])).forEach(a=>{if(isRecord(a)&&typeof a.id==='string'&&a.id&&CHAPS.includes(a.ch)){const total=safeInt(a.total),score=Math.min(safeInt(a.score),total);if(total>0)add('qa|'+a.id,'quiz_attempts',{id:a.id,chapter:a.ch,score,total,wrong_ids:safeStringArray(a.wrong),taken_at:iso(safeTime(a.at))});}});
+  asArray(jget('cs-bm',[])).forEach(b=>{if(isRecord(b)&&typeof b.id==='string'&&b.id)add('bm|'+b.id,'bookmarks',{item_id:b.id,label:safeString(b.label,200)||b.id.slice(0,200)});});
+  const n=asRecord(jget('cs-notes',{}));CHAPS.forEach(c=>{if(typeof n[c]==='string'&&n[c].trim())add('nt|'+c,'notes',{chapter:c,body:n[c].slice(0,20000)});});
+  asArray(jget('cs-papers',[])).forEach(p=>{if(isRecord(p)&&typeof p.id==='string'&&p.id)add('pp|'+p.id,'paper_records',{id:p.id,paper:safeString(p.paper,120),session:safeString(p.session,80),question:safeString(p.q,80),chapter:CHAPS.includes(p.ch)?p.ch:null,objective_code:safeString(p.obj,32)||null,marks_obtained:Number.isSafeInteger(p.mo)&&p.mo>=0?p.mo:null,marks_total:Number.isSafeInteger(p.mt)&&p.mt>=0?p.mt:null,needs_revision:!!p.rev,notes:safeString(p.notes,1000),created_at:iso(safeTime(p.at))});});
+  Object.entries(PREF).forEach(([k,pk])=>{const v=jget(k,undefined);if(v===undefined||v===null)return;let value;
+    if(pk==='opened')value=safeStringArray(v);
+    else if(pk==='last')value=typeof v==='string'&&CHAPS.includes(v)?v:null;
+    else if(pk==='worksheets')value=Array.isArray(v)?v.filter(isRecord).slice(0,5000):null;
+    else if(pk==='worksheet_limit')value=Number.isSafeInteger(v)&&v>=0?v:null;
+    if(value!==undefined&&value!==null)add('pf|'+pk,'preferences',{key:pk,value});
+  });
   return m;
 }
 function cloudKey(t,r){switch(t){
