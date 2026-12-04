@@ -522,3 +522,13 @@ This strengthens PR37/PR38 negative evidence but does not complete PR01–PR68. 
 - Latest direct suites: lexer **77/77**, parser **115/115**, semantic analyser **122/122** (**314/314** total).
 - PR19 now has direct tests for this CASE line-wrapping behaviour. General multiline expression wrapping is not claimed.
 - Latest workshop docs and traceability matrix updated. No CI, merge, deployment or production change.
+
+
+## Section 23 — Direct parser production coverage refinement — 4 December 2026
+
+- Added three AST-asserting parser regressions for PR21 top-level dispatch (record declaration, procedure, function, variable declaration and executable statement in one program), PR24 named record types in procedure parameters/function returns, and PR30 multiple independently typed record fields.
+- Updated the production traceability table and parser test plan. PR21, PR24 and PR30 now have direct evidence instead of indirect classifications.
+- PR10, PR11, PR13 and PR16 remain honestly classified as indirect because they are scanner/helper-level productions; complete DATE, STRING and numeric token tests exercise them without exposing artificial standalone grammar rules.
+- Direct committed-source suites rerun: lexer **77/77**, parser **118/118**, semantic analyser **122/122** (**317/317** total; zero failures).
+- Test execution was performed against fetched committed source in an isolated JavaScript runtime. This is not a GitHub Actions/CI claim.
+- Latest workshop branch documentation commit: `116570a82ec4f92cab16858923a9c4f9d4014afb`. No merge, deployment, runtime implementation or production modification.
