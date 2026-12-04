@@ -794,6 +794,37 @@ OUTPUT DeliveryCharge</code></pre>
 <tr><td>Using a comma instead of AND in a Boolean condition</td><td>Commas separate OUTPUT items, not Boolean tests</td><td>Write each comparison explicitly and join with AND</td></tr>
 <tr><td>Treating a STRING as an ARRAY</td><td>String positions are accessed with string functions</td><td>Use MID/LEFT/RIGHT as specified by the guide or Insert</td></tr>
 <tr><td>Treating a DATE as a STRING</td><td>The Insert may provide DATE-specific functions</td><td>Use the supplied DATE function and its signature; do not extract date parts as text unless required</td></tr></tbody></table></div>
+<h3 id="14-specific-2025-paper-22-examiner-report-traps">Specific traps highlighted in the 2025 Paper 22 examiner report</h3>
+<p>These examples turn common marking comments into checks you can apply before submitting an answer.</p>
+<p><strong>1. Compare values before joining conditions</strong></p>
+<p>Incorrect:</p>
+<pre><code class="language-text">IF Num1 AND Num2 &lt; 0 THEN</code></pre>
+<p>Correct, if the intention is to test whether both values are negative:</p>
+<pre><code class="language-text">IF Num1 &lt; 0 AND Num2 &lt; 0 THEN</code></pre>
+<p>AND joins BOOLEAN expressions. A numeric variable such as <code>Num1</code> is not itself a BOOLEAN condition; write the comparison explicitly.</p>
+<p><strong>2. Do not use EOF as a FOR-loop limit</strong></p>
+<p>Incorrect:</p>
+<pre><code class="language-text">FOR Count ← 1 TO EOF("TimeTaken.txt")</code></pre>
+<p>EOF returns BOOLEAN, not INTEGER. Open the file in READ mode and use a condition-controlled loop:</p>
+<pre><code class="language-text">DECLARE LineOfText : STRING
+OPENFILE "TimeTaken.txt" FOR READ
+WHILE NOT EOF("TimeTaken.txt")
+    READFILE "TimeTaken.txt", LineOfText
+    OUTPUT LineOfText
+ENDWHILE
+CLOSEFILE "TimeTaken.txt"</code></pre>
+<p><strong>3. Do not use LENGTH on an ARRAY</strong></p>
+<p>LENGTH accepts a STRING. It does not return an array&#39;s element count. Use the array&#39;s declared or question-provided bounds:</p>
+<pre><code class="language-text">DECLARE Loyalty : ARRAY[1:100] OF INTEGER
+DECLARE Index : INTEGER
+
+FOR Index ← 1 TO 100
+    OUTPUT Loyalty[Index]
+NEXT Index</code></pre>
+<p><strong>4. Keep 2D indexing and OUTPUT separators correct</strong></p>
+<p>Use one pair of square brackets for a 2D array, with the two indices separated by a comma. Use a comma in OUTPUT to display separate values; use <code>&amp;</code> only when joining STRING values. Do not use AND as an OUTPUT separator.</p>
+<pre><code class="language-text">OUTPUT Loyalty[Index, 1], "has loyalty points above 10"</code></pre>
+<p>These are targeted examples from the May/June 2025 Paper 22 examiner report, not a prediction that the same questions will appear again.</p>
 <hr>
 <h2 id="15-original-exam-style-practice">15. Original exam-style practice</h2>
 <p>These questions are original practice for Section 11. They are not copied from Cambridge examination papers. Suggested marks are practice guidance.</p>
