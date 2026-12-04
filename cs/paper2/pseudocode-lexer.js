@@ -73,9 +73,14 @@ var PseudocodeLexer = (function () {
 
   function lex(sourceText, options) {
     options = options || {};
-    var dateFormat = options.dateFormat || "dd/mm/yyyy";
+    var requestedDateFormat = options.dateFormat || "dd/mm/yyyy";
+    // Format tokens are case-insensitive: the guide uses dd/mm/yyyy while
+    // examination Inserts may display DD/MM/YYYY.
+    var dateFormat = typeof requestedDateFormat === "string"
+      ? requestedDateFormat.toLowerCase()
+      : requestedDateFormat;
     if (!isSupportedDateFormat(dateFormat)) {
-      throw new Error("Unsupported DATE format '" + dateFormat + "'");
+      throw new Error("Unsupported DATE format '" + requestedDateFormat + "'");
     }
     var source = String(sourceText == null ? "" : sourceText);
     var tokens = [];
