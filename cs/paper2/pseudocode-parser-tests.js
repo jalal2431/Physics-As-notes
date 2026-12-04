@@ -259,7 +259,33 @@ var PseudocodeParserTests = (function () {
       return rejected("OUTPUT A,", "Expected an expression");
     });
 
+    test("block terminator must be on a separate line", function () {
+      return rejected("IF A THEN\nOUTPUT A ENDIF", "line break before the block terminator");
+    });
+
+    test("ENDCASE must follow a branch on a new line", function () {
+      return rejected("CASE OF A\n1: OUTPUT 1 ENDCASE", "line break before the next CASE branch");
+    });
+
     test("missing ENDIF is rejected", function () {
+      return rejected("IF A THEN\nOUTPUT A", "Expected keyword ENDIF");
+    });
+
+    test("missing NEXT is rejected", function () {
+      return rejected("FOR I ← 1 TO 2\nOUTPUT I", "Expected keyword NEXT");
+    });
+
+    return {
+      total: results.length,
+      passed: results.filter(function (x) { return x.pass; }).length,
+      failed: results.filter(function (x) { return !x.pass; }),
+      results: results
+    };
+  }
+
+  return { run: run };
+}());
+
       return rejected("IF A THEN\nOUTPUT A", "Expected keyword ENDIF");
     });
 
