@@ -2,7 +2,7 @@
 
 **Target:** 2027–2029 syllabus, Paper 2, May/June 2027 preparation
 **Scope:** Pseudocode syntax and the AS features needed by syllabus Sections 9–12
-**Authority:** Official 2027–2029 syllabus and official 2027–2029 Pseudocode Guide for Teachers
+**Authority:** Official 2027–2029 syllabus (latest linked update: Version 2, December 2025) and official 2027–2029 Pseudocode Guide for Teachers (Version 1, September 2024)
 **Status:** First-pass audit completed; one terminology mismatch remains unresolved. This is not a claim that the parser or interpreter has passed.
 
 ## 1. Assessment boundary
@@ -31,6 +31,19 @@ Section 12 contributes program-development life cycle, program design and testin
 | Text files | OPENFILE, FOR READ/WRITE/APPEND, READFILE, WRITEFILE, CLOSEFILE, EOF | Grammar supported; virtual-file runtime pending |
 | Guide built-ins | RIGHT, LENGTH, MID, LCASE, UCASE, INT, RAND, EOF | Signatures documented; implementations pending |
 | Exam Insert functions | Additional routines and signatures supplied for a specific exam | Extensible registry required; do not invent signatures or assume all functions are memorised |
+
+### 2.1 Exact token classification checked against the guide index
+
+- **45 reserved Paper 2 words:** DECLARE, CONSTANT, TYPE, ENDTYPE, ARRAY, INTEGER, REAL, CHAR, STRING, BOOLEAN, DATE, PROCEDURE, ENDPROCEDURE, FUNCTION, RETURNS, ENDFUNCTION, BYVAL, BYREF, CALL, RETURN, INPUT, OUTPUT, IF, THEN, ELSE, ENDIF, CASE, OF, OTHERWISE, ENDCASE, FOR, TO, STEP, NEXT, REPEAT, UNTIL, WHILE, ENDWHILE, OPENFILE, READ, WRITE, APPEND, READFILE, WRITEFILE, CLOSEFILE.
+- **Five word operators:** DIV, MOD, AND, OR, NOT.
+- **Twelve symbolic operators:** ←, +, -, *, /, >, <, >=, <=, =, <>, &.
+- **Boolean literals:** TRUE and FALSE are literal tokens, not reserved-word tokens.
+- **Built-in callable names:** RIGHT, LENGTH, MID, LCASE, UCASE, INT, RAND and EOF are identifier/function names, not statement keywords. Additional exam Insert routines remain dynamically defined by the question.
+- **Presentation/comment symbols:** // starts a line comment; punctuation includes parentheses, square brackets, commas, colon and dot field access.
+- **A2-only words left unreserved:** RANDOM, SEEK, GETRECORD, PUTRECORD, CLASS, ENDCLASS, PUBLIC, PRIVATE, NEW, INHERITS, SUPER, DEFINE, POINTER and SET. The A2 pointer caret operator is not part of the Paper 2 lexer.
+- **FILE:** kept as an ordinary identifier pending resolution of the syllabus/guide wording mismatch in Section 4.
+
+An automated token-level test now checks the complete 45-word Paper 2 reserved-word inventory, all 17 operators, built-in name classification and A2-word exclusion. The saved lexer suite passes 46/46.
 
 ## 3. Out-of-scope guide material
 
