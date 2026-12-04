@@ -9,7 +9,7 @@
 |---|---:|---:|
 | Lexer | 77 | 77 passed |
 | Parser | 81 | 81 passed |
-| Semantic analyser | 95 | 95 passed |
+| Semantic analyser | 97 | 97 passed |
 
 Tests were executed directly against the current source files. This is not a claim that GitHub Actions/CI ran.
 
@@ -45,7 +45,7 @@ Tests were executed directly against the current source files. This is not a cla
 | SEM26 | APPEND preserves existing lines | Top-level APPEND mode is statically accepted for WRITEFILE | Runtime persistence/append semantics and virtual file-system tests |
 | SEM27 | READFILE destination is STRING | Static STRING target and top-level READ mode checks implemented | Runtime line reading and routine/interprocedural file state |
 | SEM28 | EOF empty/no-remaining-line behaviour | Function signature, STRING file identifier and top-level READ-open state checks implemented | Runtime file cursor behaviour |
-| SEM29 | File open/read/write/close lifecycle | Branch-aware top-level and routine/interprocedural static mode-flow implemented; FILECALL01–FILECALL18 pass | Runtime lifecycle and actual file I/O |
+| SEM29 | File open/read/write/close lifecycle | Branch-aware top-level and routine/interprocedural static mode-flow implemented; FILECALL01–FILECALL20 pass | Runtime lifecycle and actual file I/O |
 | SEM30 | Guide core built-in signatures | Static registry implemented | Complete argument edge-case tests |
 | SEM31 | RAND range | Signature/type check implemented; guide range documented as [0,x) | Random runtime and boundary tests |
 | SEM32 | Task-stated DATE formats | Lexer/parser option implemented; case-insensitive tokens, consistent / - . separators, any dd/mm/yyyy order | More exam-specific format fixtures |
@@ -132,7 +132,7 @@ A direct probe against the committed parser/analyser confirmed that file state c
 
 The implementation design and FILECALL01–FILECALL18 acceptance matrix are in `pseudocode-interprocedural-file-analysis-design.md`.
 
-**Status:** routine/interprocedural file lifecycle is implemented statically. The analyser maps STRING filename parameters to caller file identities, propagates OPENFILE/READFILE/WRITEFILE/CLOSEFILE effects through procedure calls and user-defined function calls in expressions, qualifies routine-local filename variables by call frame, respects BYVAL/BYREF filename reassignment, and widens recursive call paths to UNKNOWN with a warning. `coverage.routineFileLifecycle` is true. FILECALL01–FILECALL18 are included in the 95/95 semantic suite.
+**Status:** routine/interprocedural file lifecycle is implemented statically. The analyser maps STRING filename parameters to caller file identities, propagates OPENFILE/READFILE/WRITEFILE/CLOSEFILE effects through procedure calls and user-defined function calls in expressions, qualifies routine-local filename variables by call frame, respects BYVAL/BYREF filename reassignment, and widens recursive call paths to UNKNOWN with a warning. `coverage.routineFileLifecycle` is true. FILECALL01–FILECALL18 are included in the 97/97 semantic suite.
 
 The next implementation must preserve caller state, bind STRING filename parameters to caller file identities, qualify local file-variable identities by call frame, process user-defined function calls inside expressions, and conservatively widen recursive/uncertain call paths to UNKNOWN. Runtime file I/O remains a separate future stage.
 
@@ -152,6 +152,13 @@ Implemented in `pseudocode-semantic-analyser.js` and covered by FILECALL01–FIL
 - Recursive call cycles terminate analysis and conservatively mark file state UNKNOWN with a warning.
 - The semantic analyser coverage metadata now reports `routineFileLifecycle: true`.
 
-**Latest direct regression results after implementation:** lexer 77/77, parser 81/81, semantic analyser 95/95. The chapter parser integration was also rerun: 210 text fences, comprising 167 complete programs, 13 expressions, 3 expression lists and 27 excluded non-source/incomplete blocks.
+**Latest direct regression results after implementation:** lexer 77/77, parser 81/81, semantic analyser 97/97. The chapter parser integration was also rerun: 210 text fences, comprising 167 complete programs, 13 expressions, 3 expression lists and 27 excluded non-source/incomplete blocks.
 
 This is still static analysis. The 167 chapter programs were parsed and passed through semantic analysis, but many are intentionally context fragments without their surrounding declarations; their undeclared-identifier diagnostics are not interpreted as chapter-note defects. Runtime file contents, WRITE truncation, APPEND persistence, EOF cursor behaviour, actual I/O, interpreter, worker and debugger remain unimplemented.
+
+
+## 8. Early-return file-flow correction — 4 December 2026
+
+The routine file-flow pass now stops analysing statements after an unconditional RETURN and after an IF/CASE construct that returns on every path. This prevents unreachable OPENFILE statements after all-path returns from being reported as real file leaks. Added FILECALL19 and FILECALL20; both pass. A one-branch early return that leaves a file open on another path remains conservatively UNKNOWN and produces warnings.
+
+Latest semantic direct suite: **97/97 passed**. Lexer remains 77/77 and parser 81/81.
