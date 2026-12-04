@@ -14,6 +14,32 @@
 - Save durable checkpoints in GitHub so work can resume after a conversation ends.
 - Keep Paper 1, Paper 2 and the workshop isolated; do not merge, deploy or change production without explicit approval.
 
+## Latest resume checkpoint — 4 December 2026, evening PKT
+
+This checkpoint supersedes the older status and next-action bullets below where they conflict.
+
+### Current work completed in this continuation
+
+- **Official scope revalidated:** Cambridge 9618 2027–2029 Version 2 (December 2025) is the current syllabus update. Paper 2 assesses Sections 9–12 and requires pseudocode; Paper 4 assesses Sections 19–20 and requires program code. The official 2027–2029 pseudocode guide remains Version 1 (September 2024).
+- **Paper 2 notes and examiner-report audit:** 2023, 2024 and 2025 May/June Paper 22 examiner-report comments were checked against Sections 9–12. Section 11 Markdown and HTML now contain explicit examples for Boolean-condition errors, EOF loop bounds, LENGTH on arrays, 2D indexing, OUTPUT separators, multiplication notation, Insert-specific function substitutions and arithmetic parentheses.
+- **Paper 2 practice and page parity:** 103 original question headings remain (Sections 9–12: 15, 31, 26, 31). Static source comparison confirms 222/222 Markdown text code blocks match HTML PRE blocks in order. All four HTML pages have zero duplicate IDs and zero broken local anchors. This is not browser, responsive, keyboard or accessibility QA.
+- **PR01–PR68 traceability:** the workshop traceability appendix maps all 68 grammar productions to 195 exact test-name references. Source check: zero unmatched references and zero duplicate names. Duplicate parser/semantic test labels were clarified; test bodies and test counts were not changed. Remaining gaps include a dedicated negative INTEGER constant test for PR04, standalone digit-helper evidence for PR16 and partial line-wrapping coverage.
+- **Test execution caveat:** the latest recorded direct execution remains lexer 81/81, parser 123/123 and semantic analyser 167/167 (371 total). Those execution records predate the label-only test edits in this continuation. No GitHub Actions run was returned for the latest commits. Do not claim a fresh 371/371 execution in this checkpoint.
+- **Branch synchronization:** the updated Section 11 Markdown/HTML and 2023–2025 examiner-report trend audit were copied from `cs/paper2-notes` to `cs/pseudocode-workshop`. All eight Sections 9–12 Markdown/HTML files and the trend audit now have matching blobs across those two branches. Workshop parser/lexer/semantic source and tests remain on the workshop branch.
+- **Current comparisons with main:** `cs/notes-quality-upgrade` 145 ahead / 0 behind; `cs/paper2-notes` 658 ahead / 0 behind; `cs/pseudocode-workshop` 763 ahead / 0 behind; `ai-team/operating-handbook` 103 ahead / 0 behind. Main remains at `8c084c09bd8a2d575c805c0f8bfde58489512356`.
+- **Preview status:** the READY Paper 2 preview at `cdf4663ab0a0a953274bd319929c5a97b3db33e3` is now 69 commits behind the current `cs/paper2-notes` branch. It is stale and must not be used as acceptance evidence. No new deployment or browser test was performed.
+- **Safety boundary:** no merge, rebase, branch deletion, force update, deployment, production promotion, Supabase migration or database write was performed.
+
+### Immediate next actions
+
+1. Continue row-by-row PR/SEM source review, starting with PR04 and PR16 gaps and the partial line-wrapping cases. Keep syntax conformance distinct from semantic and runtime behaviour.
+2. Reconcile the workshop research log with the Paper 2 research log without overwriting either history. Keep the notes branch as canonical Paper 2 content.
+3. Continue the Paper 1 Chapters 1–4 examiner-style content audit, then review cross-chapter/dashboard edge cases. Keep Markdown/HTML or script/page pairs synchronized.
+4. Refresh the conflict-aware integration plan after each meaningful branch update. Do not merge or deploy until the source audits are complete and the owner approves.
+5. Browser acceptance remains deferred until after an approved integration branch exists and a fresh preview is available.
+
+**Durable integration plan:** `STUDYHUB-WORKFLOW/BRANCH_INTEGRATION_PLAN.md`.
+
 ## Current resume state — 4 December 2026 (supersedes older chronological status bullets below)
 
 ### Latest verified state — quality-first consolidation phase (4 December 2026)
