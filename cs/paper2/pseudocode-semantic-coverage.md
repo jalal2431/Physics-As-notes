@@ -231,3 +231,10 @@ Latest direct-source suites: lexer **81/81**, parser **123/123**, semantic analy
 ## Latest semantic verification — 4 December 2026
 
 The current direct suites are lexer **81/81**, parser **123/123**, semantic analyser **129/129** (**333/333** total). Seven new semantic regressions verify BOOLEAN IF/WHILE/UNTIL conditions, mixed INTEGER/REAL relational comparisons, function return-type matching, function argument-type matching, and BYREF actual-argument assignability. The new cases passed against the existing analyser; no code change was needed. Tests were executed in an isolated JavaScript runtime from fetched committed source, not CI.
+
+
+## Function return-path regression update — 4 December 2026
+
+Added five direct tests for nested IF/CASE structures where all branches return, CASE without OTHERWISE, a CASE branch that falls through, nested IF with a missing ELSE return, and a guaranteed RETURN followed by unreachable statements. All five pass against the current analyser; no implementation defect was found.
+
+Latest direct-source suites: lexer **81/81**, parser **123/123**, semantic analyser **134/134** (**338/338** total, zero failures). Executed in an isolated JavaScript runtime from fetched committed source, not CI.
