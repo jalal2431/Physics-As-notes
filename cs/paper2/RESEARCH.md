@@ -89,3 +89,8 @@ The grammar is only one layer. Notes/practice must also cover Section 9 abstract
 - The 224 code-block scan is heuristic; no parser has checked those examples.
 - FILE remains unresolved: syllabus names it as a pseudocode data type, guide text-file syntax uses filename STRING literals or STRING variables and does not show FILE-typed declaration syntax. Do not silently drop or invent that syntax.
 - No parser, AST, semantic analyser, interpreter, worker, UI, or production deployment has been implemented.
+
+
+## 45. Lexer edge-case regression checkpoint — 4 December 2026
+
+Added four regressions for raw keyword spelling preservation (future uppercase style lint), mixed-case identifier preservation, accented identifier rejection, and DATE-versus-slash-division token distinction. Re-fetched lexer/tests and directly executed the complete suite: **50/50 passed**. Static EBNF scan: 68 productions, zero unresolved references after accounting for the documented semantic aliases and A–Z/a–z character-range notation. No parser/runtime tests have run.
