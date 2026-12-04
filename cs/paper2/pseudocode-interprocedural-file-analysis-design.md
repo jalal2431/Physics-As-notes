@@ -125,3 +125,12 @@ All FILECALL01–FILECALL18 regression cases pass. The full direct suites curren
 
 
 Additional return-flow cases FILECALL19–FILECALL20 verify that file operations after an IF/CASE which returns on every path are unreachable and do not create false file-leak diagnostics. The analyser stops processing a block after a direct RETURN or a construct that returns on all paths. One-branch early returns continue to merge conservatively.
+
+
+## 7. Filename-value alias extension — 4 December 2026
+
+The static identity model has been extended beyond independent literal/variable keys. It now stores known literal filename values for STRING variables, propagates aliases through STRING-to-STRING assignments, and merges known values only when all control-flow branches agree. It does not invent a path when branches disagree or a value is computed/unknown.
+
+BYVAL parameter reassignment records a callee-local value without changing the caller. BYREF parameter reassignment writes the new identity back to the caller's variable, including nested BYREF calls. FILECALL21–FILECALL29 cover these cases plus branch alias agreement/disagreement. Latest direct suites: lexer 77/77, parser 81/81, semantic analyser 106/106.
+
+The remaining limitation is dynamic/computed filename values and any path equivalence that cannot be proven from literal or identifier assignment. No real file contents or runtime I/O are modelled.
