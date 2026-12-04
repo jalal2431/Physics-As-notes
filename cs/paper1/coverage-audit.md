@@ -3,6 +3,7 @@
 **Audit date:** 4 December 2026  
 **Qualification:** Cambridge International AS & A Level Computer Science 9618  
 **Syllabus target:** examinations in 2027–2029  
+**Version note:** The official December 2025 syllabus update is Version 2; it clarifies assessment routes and calculator guidance. It does not change the AS content coverage used in this audit.  
 **Scope:** current StudyHub Paper 1 question banks for AS content sections 1–4
 
 ## 1. Official scope and limits
@@ -11,6 +12,7 @@ Cambridge Paper 1 assesses syllabus sections **1–8**. The current StudyHub bui
 
 Official sources:
 - [9618 syllabus for 2027–2029](https://www.cambridgeinternational.org/Images/721397-2027-2029-syllabus.pdf)
+- [Official 2027–2029 syllabus update (Version 2)](https://www.cambridgeinternational.org/Images/747147-2027-2029-syllabus-update.pdf)
 - [9618 qualification page and syllabus downloads](https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-computer-science-9618/)
 - [9618 past papers, examiner reports and specimen materials](https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-computer-science-9618/past-papers/)
 
