@@ -380,3 +380,8 @@ A fresh run over the 210 fenced `text` blocks in the four Section 9–12 chapter
 - 27 blocks intentionally excluded as non-complete examples: 11 data/diagram illustrations, 15 templates/incomplete fragments, and one deliberately invalid constant-expression example.
 
 All 27 failures were inspected. No complete pseudocode program block failed parser integration. This is not semantic or algorithm correctness verification.
+
+
+## Parser regression update — 4 December 2026
+
+The parser regression suite now has **48/48 passing** after adding standalone expression and expression-list APIs, explicit continuation-line parsing, and enforcement of line breaks before block terminators. The lexer suite now has **69/69 passing** after continuation-line tokenisation. The parser suite remains a partial production coverage suite; PR01–PR68 are still the exhaustive planned test matrix.
