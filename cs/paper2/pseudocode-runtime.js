@@ -218,7 +218,7 @@ function createRuntime(ast,options){
    case'REAL':if(!/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(s.trim()))fail('Input "'+s+'" is not a valid REAL.',node,'RUNTIME_INPUT_TYPE');return safeNumber(Number(s),node);
    case'BOOLEAN':if(/^TRUE$/i.test(s.trim()))return true;if(/^FALSE$/i.test(s.trim()))return false;fail('Input must be TRUE or FALSE for a BOOLEAN variable.',node,'RUNTIME_INPUT_TYPE');break;
    case'CHAR':if(s.length!==1)fail('Input must contain exactly one character for a CHAR variable.',node,'RUNTIME_INPUT_TYPE');return s;
-   case'DATE':if(!/^\d{2}\/\d{2}\/\d{4}$/.test(s))fail('DATE input must use dd/mm/yyyy.',node,'RUNTIME_INPUT_TYPE');var d=s.split('/').map(Number),dt=new Date(d[2],d[1]-1,d[0]);if(dt.getFullYear()!==d[2]||dt.getMonth()!==d[1]-1||dt.getDate()!==d[0])fail('Input is not a valid calendar date.',node,'RUNTIME_INPUT_TYPE');return s;
+   case'DATE':if(!/^\d{2}\/\d{2}\/\d{4}$/.test(s))fail('DATE input must use dd/mm/yyyy.',node,'RUNTIME_INPUT_TYPE');var d=s.split('/').map(Number),dt=new Date(0);dt.setFullYear(d[2],d[1]-1,d[0]);dt.setHours(0,0,0,0);if(dt.getFullYear()!==d[2]||dt.getMonth()!==d[1]-1||dt.getDate()!==d[0])fail('Input is not a valid calendar date.',node,'RUNTIME_INPUT_TYPE');return s;
    case'STRING':return s;
    default:return s;
   }
