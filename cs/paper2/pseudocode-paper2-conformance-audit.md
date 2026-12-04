@@ -348,3 +348,8 @@ Expanded the parser suite with malformed separator/argument/parameter lists, inv
 ## DATE format casing correction — 4 December 2026
 
 The lexer now normalises task-stated DATE format tokens to lowercase before validation, accepting DD/MM/YYYY and mixed-case forms. Supported formats are any ordering of dd, mm and yyyy exactly once with a consistent separator (/,-,.); unsupported token combinations or inconsistent separators are rejected. The parser passes the explicit option through. Direct suites: lexer **77/77**, parser **81/81**.
+
+
+## Dynamic Insert function-registry requirement — 4 December 2026
+
+The guide's eight core functions are not the entire set of possible exam functions. Historical Inserts provide additional string, character, numeric and DATE functions (for example IS_NUM, ASC, CHR, DAY, MONTH, YEAR, DAYINDEX, SETDATE and TODAY). These names remain ordinary identifiers; the parser should not reserve them. The future semantic analyser must combine the core guide signatures with the active question Insert's supplied signatures and validate arity/types/return types. It must not treat historical Insert functions as universally available. Added SEM49–SEM53 to the semantic acceptance plan.
