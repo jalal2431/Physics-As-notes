@@ -53,6 +53,6 @@ for (const [file, anchor] of Object.entries(paper2Anchors)) {
   assert.ok(paper2App.includes("href:'" + file + "'"), 'Paper 2 dashboard data must link to ' + file);
 }
 
-assert.ok(paper2Index.includes('Draft in progress') && paper2Index.includes('Do not treat this section as final'), 'Section 12 must remain clearly labelled as a draft');
+assert.ok(paper2App.includes("draft:true") && read('cs/paper2/section-12.html').includes('First teaching draft'), 'Section 12 must remain clearly labelled as a draft');
 assert.ok(paper2Index.includes('103 original exam-style questions'), 'Paper 2 dashboard must disclose the original practice bank size');
 console.log('Computer Science paper chooser, Paper 1 practice routing and Paper 2 section navigation checks passed.');
