@@ -938,7 +938,7 @@
         case "WriteFileStatement":
           this.analyzeFileExpression(node.file, state, scope, context);
           this.analyzeFileExpression(node.value, state, scope, context);
-          fileKey = this.fileKey(node.file, scope, context);
+          fileKey = this.fileKey(node.file, scope, context, state);
           mode = fileKey ? this.fileState(state, fileKey) : "UNKNOWN";
           if (fileKey && mode !== "WRITE" && mode !== "APPEND") {
             this.addDiagnostic("SEM014", "WRITEFILE requires the file to be definitely open FOR WRITE or APPEND.", node);
@@ -946,7 +946,7 @@
           return;
         case "CloseFileStatement":
           this.analyzeFileExpression(node.file, state, scope, context);
-          fileKey = this.fileKey(node.file, scope, context);
+          fileKey = this.fileKey(node.file, scope, context, state);
           if (!fileKey) return;
           mode = this.fileState(state, fileKey);
           if (mode === "CLOSED" || mode === "UNKNOWN") {
