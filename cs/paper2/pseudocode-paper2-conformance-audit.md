@@ -381,3 +381,10 @@ The semantic prototype now checks top-level OPENFILE/READFILE/WRITEFILE/EOF/CLOS
 ## Return-flow regression update — 4 December 2026
 
 The semantic analyser now stops file-flow analysis after direct RETURN and after IF/CASE constructs that return on every path. FILECALL19–FILECALL20 cover unreachable file operations after all-path returns. Latest direct suites: lexer **77/77**, parser **81/81**, semantic analyser **97/97** (255/255 total). This remains static analysis, not runtime execution.
+
+
+## DATE-width and quoted-literal boundary audit — 4 December 2026
+
+Added direct lexical regressions for exact two-digit DATE day/month fields, exact four-digit year fields, apostrophes within STRING bodies, and double quotes within CHAR bodies. The traceability matrix now marks PR10, PR11 and PR13 as direct. PR16 (`digit`) remains indirect because it is an internal scanner predicate tested through INTEGER/REAL tokens.
+
+Latest direct-source suites: lexer **81/81**, parser **118/118**, semantic analyser **122/122** (**321/321** total, zero failures). Tests were executed in an isolated JavaScript runtime from fetched committed source; this is not GitHub Actions/CI. PR01–PR68 remains a syntax evidence map, not a blanket conformance certification. Runtime execution, real file I/O, debugger and execution UI remain unimplemented.
