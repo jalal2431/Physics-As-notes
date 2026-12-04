@@ -927,3 +927,6 @@ Paper 1 Chapter 2–4 exam-practice and interaction review continued on `cs/note
 1. Continue source-level review of Chapter 2–4 syllabus coverage and edge cases, then Chapter 1 consistency.
 2. Audit dashboard interactions and sync state transitions (guest import prompt, account switching, sign-out with pending changes, offline/retry, deletion) and test them in a real browser when an approved preview is available.
 3. Prepare a preview deployment plan separately from production; inspect existing Vercel project settings and root/build configuration before any deployment action.
+
+
+Dashboard integration follow-up (2026-12-04): checked `cs/app.js` guest-import prompt registration, import/discard event handlers, sync-status subscription, dashboard refresh on `cs-synced`, guarded sign-out and different-account local-data clearing. The intended flows are wired at source level; no runtime/auth/RLS test was run. Keep the asynchronous `beforeunload` flush and migration-dependent cloud behaviour on the preview-test checklist.
