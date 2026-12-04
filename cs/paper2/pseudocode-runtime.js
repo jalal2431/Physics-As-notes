@@ -23,7 +23,7 @@ function createRuntime(ast,options){
  var maxDepth=Math.min(200,Math.max(5,Number(options.maxDepth)||50));
  var inputValues=Array.isArray(options.inputs)?options.inputs.slice():[];
  var inputIndex=0,steps=0,output=[],trace=[],files=Object.create(null),handles=Object.create(null);
- if(options.files&&typeof options.files==='object')Object.keys(options.files).forEach(n=>{var v=options.files[n];files[key(n)]=Array.isArray(v)?v.map(String):String(v).split(/\\r?\\n/);});
+ if(options.files&&typeof options.files==='object')Object.keys(options.files).forEach(n=>{var v=options.files[n];files[key(n)]=Array.isArray(v)?v.map(String):String(v).split(/\r?\n/);});
  var global=env(null),types=Object.create(null),procedures=Object.create(null),functions=Object.create(null),callDepth=0;
  function fail(message,node,code){throw new RuntimeError(message,node,code);}
  function evaluate(node,e){
