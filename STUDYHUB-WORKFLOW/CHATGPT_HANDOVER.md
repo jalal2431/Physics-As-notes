@@ -311,3 +311,10 @@
 
 ## Paper 3/Paper 4 boundary correction — 4 December 2026
 - Corrected the earlier paper mapping: Paper 3 assesses Sections **13–20**, not 13–18. Paper 4 Practical assesses Sections **19–20**, which overlap the Paper 3 A Level syllabus content. Paper 2 is Sections 9–12 only. The workshop excludes all Sections 13–20.
+
+
+## May/June 2025 Paper 22 examiner-report updates — 4 December 2026
+- Added `cs/paper2/paper2-2025-examiner-report-audit.md` summarising the 2025 Paper 22 examiner observations and mapping them to note improvements.
+- Updated Section 9 with the design-stage meaning of stepwise refinement; Section 10 with early-exit bubble sort, paired-array swapping and original Question 31; Section 11 with Insert-driven functions (including LEFT), RAND/INT signatures, LENGTH type limits, OUTPUT separators, block terminators and parameter interfaces; Section 12 with test-data, stub, state-transition, life-cycle and maintenance clarifications.
+- Four chapter notes now contain **103 original exam-style practice questions**. Section 10 has 31 questions.
+- Re-ran syntax integration after note changes: 212 text fences = 169 complete programs, 13 expressions, 3 expression lists and 27 intentionally schematic/incomplete/non-source blocks. The new paired-data bubble-sort sample parses successfully.
