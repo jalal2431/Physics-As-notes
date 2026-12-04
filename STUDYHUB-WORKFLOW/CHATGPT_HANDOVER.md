@@ -60,3 +60,9 @@
 
 - Full guide-index token classification is saved in the conformance audit: 45 Paper 2 reserved words, 17 operators, TRUE/FALSE literal tokens, built-in names as identifiers, and A2-only guide words left unreserved. Latest direct lexer suite: 46/46 passed.
 - Official source version check: 2027–2029 pseudocode guide Version 1 (September 2024); latest linked syllabus update Version 2 (December 2025), not a newer 2026 version.
+
+## Additional Paper 2 conformance checkpoint — 4 December 2026
+- Grammar now requires non-empty procedure and function bodies, matching the guide's statement(s) notation. Parser plan includes RT01–RT12; these remain unexecuted until parser implementation.
+- Section 10 notes clarify the six basic scalar types versus the AS syllabus's ARRAY/FILE wording; Section 11's built-in function table now includes EOF and exact parameter/return types. Markdown and HTML were updated together.
+- Section 10 ADT notes retain conceptual/array-implementation coverage but explicitly state that stack, queue and linked-list pseudocode implementations are not required.
+- Current lexer evidence remains 46/46 direct tests passed; static grammar scan is 68 productions with zero unresolved references. Parser/runtime remain unimplemented.
