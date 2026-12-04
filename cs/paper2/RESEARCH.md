@@ -1855,3 +1855,12 @@ Design the Cambridge AS pseudocode workshop specification before implementation.
 - Five dashboard/chapter JS files passed isolated syntax compilation. Processor page has 87 unique IDs, zero duplicates; 62/62 JS ID references resolve; interrupt-step options match the JS order; structural HTML tag counts are balanced.
 - The 68-production and SEM01–SEM53 evidence matrices remain open/partial where labelled; direct test counts are not a substitute for row-by-row conformance. No interpreter, virtual file system, actual I/O, worker, debugger or execution UI is implemented.
 - No browser QA, merge, deployment, Supabase migration or production change.
+
+
+## 2026-12-04 — Dashboard local-only fallback and backup validation
+
+- Updated `cs/app.js` so the account view hides auth forms when `ASPSync.configured` is false or sync state is `off`, and explains the local-only state with a link to Progress & backup. Updated `cs/sync.js` with a defensive `requireCloud()` guard for auth/account methods; missing configuration and missing Supabase library now return distinct useful messages.
+- Backup import now validates the known progress-key shapes before deleting or replacing any existing local data. The validation is intentionally compatibility-friendly for missing/null legacy keys while rejecting malformed object/array structures and overlong notes.
+- Backup validation harness: **10/10** cases passed. Import-flow harness: **3/3** passed, including confirmation cancellation and proof that invalid data causes zero local deletions/writes. Updated app/sync scripts pass isolated JavaScript syntax compilation.
+- The Vercel project has no environment-variable entries in the read-only project metadata, and the tracked branch does not contain the root `config.js` expected by the CS page. Cloud account sync is therefore not assumed available on the current preview; local progress remains available.
+- No browser QA, merge, deployment, migration or production change.
