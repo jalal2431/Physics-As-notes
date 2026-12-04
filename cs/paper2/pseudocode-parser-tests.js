@@ -61,6 +61,10 @@ var PseudocodeParserTests = (function () {
       return rejected("DECLARE A : ARRAY[1:2, 1:2, 1:2] OF INTEGER", "Only one-dimensional and two-dimensional");
     });
 
+    test("three-index array access is rejected for AS Paper 2", function () {
+      return rejected("OUTPUT A[1, 2, 3]", "Only one-dimensional and two-dimensional array subscripts");
+    });
+
     test("record type and fields", function () {
       var ast = parsed("TYPE Student\nDECLARE Name : STRING\nDECLARE Score : INTEGER\nENDTYPE");
       return ast.body[0].type === "RecordTypeDeclaration" &&
