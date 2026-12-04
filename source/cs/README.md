@@ -14,6 +14,9 @@ The CS account-sync layer uses its own eight `cs_*` tables. It does not reuse or
 
 The tracked root `config.js` contains the project's public Supabase URL and active publishable key. This key is intended for browser use and is not a service-role/secret key. GitHub Pages serves the static frontend directly; there are no hosting environment variables required for this client-side configuration. The tracked static config supplies the browser configuration. RLS remains essential: never place a Supabase service-role or secret key in frontend files.
 
+## Hosting and Auth redirect status
+The canonical site is https://jalal2431.github.io/StudyHub/, served by GitHub Pages from the public repository's `main` branch. The owner confirms this URL has been added to Supabase Auth Redirect URLs and the previous Vercel redirect was retained. The Supabase Site URL was not independently verified. Vercel is the retired host; references to Vercel previews in older audit notes are historical. Do not trigger Pages publication or update `main` without explicit owner approval.
+
 Guest/local progress remains available if the config or Supabase client library is unavailable. Cloud account sync should be accepted only after the planned browser-level sign-in, save, reload and cross-device checks.
 
 ## Important boundaries
