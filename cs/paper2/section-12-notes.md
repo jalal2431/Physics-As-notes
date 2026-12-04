@@ -367,7 +367,7 @@ It may be suitable when:
 
 ## 2.5 Choosing a life cycle model
 
-A suitable model depends on the project.
+A suitable model depends on the project. Different projects have different constraints, so no single life cycle model is best for every project.
 
 Consider:
 - how stable the requirements are;
@@ -396,6 +396,8 @@ A weak answer would be:
 > Iterative is good because it is flexible.
 
 The stronger answer connects flexibility to the actual scenario.
+
+**Common exam trap:** if asked why different development life cycles are needed, explain how project constraints differ (for example, stable or changing requirements, the need for rapid prototypes, available user involvement, risk, budget or timescale). Do not answer only with generic benefits of having a life cycle, such as organising work or supporting testing.
 
 ---
 
@@ -1437,16 +1439,11 @@ Choose a suitable life cycle model and justify your answer.
 <details>
 <summary>Suggested answer and marking guidance</summary>
 
-An Iterative model or RAD may be suitable.
+One suitable choice is the **Iterative model**. It produces working versions in repeated cycles, so the customer can review each version and give feedback. That feedback can be used to refine the requirements and improve the next version.
 
-- Iterative development produces versions that can be reviewed and improved.
-- User feedback can be used to refine requirements and later versions.
+RAD could also be justified if the answer focuses on its rapid prototypes, time-limited development cycles and intensive user involvement, which allow the customer to evaluate features quickly.
 
-For RAD:
-- rapid prototypes allow the customer to evaluate features quickly;
-- frequent user involvement helps refine requirements.
-
-A full answer should connect the model's characteristics to the customer's uncertainty and desire to review working versions.
+In an examination, choose one model and justify it using the scenario. Do not simply list two models without explaining why the chosen model fits.
 
 </details>
 
