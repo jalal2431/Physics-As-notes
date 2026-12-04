@@ -5,8 +5,8 @@ const vm = require("node:vm");
 
 const expected = {
   "communication.js": { mcq: 26, structured: 16, marks: 68 },
-  "hardware.js": { mcq: 28, structured: 18, marks: 78 },
-  "processor-fundamentals.js": { mcq: 24, structured: 14, marks: 62 }
+  "hardware.js": { mcq: 30, structured: 20, marks: 88 },
+  "processor-fundamentals.js": { mcq: 26, structured: 15, marks: 67 }
 };
 
 function extractArray(source, declaration) {
