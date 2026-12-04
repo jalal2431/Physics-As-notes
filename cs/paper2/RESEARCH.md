@@ -429,3 +429,10 @@ PR01–PR68 remains an open evidence map. No CI, merge, deployment, runtime exec
 Added SEM008 regressions for CASE range endpoint type agreement and lower endpoint not exceeding upper endpoint. PR47's static range type/order validation is now directly tested; runtime CASE matching is still not implemented. Latest direct suites: lexer **77/77**, parser **111/111**, semantic analyser **122/122** (310/310 total).
 
 The latest chapter parser integration remains 210 text fences (167 programs, 13 expressions, 3 expression lists, 27 excluded schematic/incomplete/non-source blocks). No CI, merge, deployment or production modification is claimed.
+
+
+## 80. CASE first-statement line wrapping — 4 December 2026
+
+A parser/grammar mismatch was fixed: the first statement after a CASE branch label or OTHERWISE colon may appear on the following line. The parser now skips newline tokens before reading that first statement. Four regression tests cover ordinary branch and OTHERWISE next-line bodies, with and without intervening blank/comment-only lines.
+
+Current direct suites: lexer **77/77**, parser **115/115**, semantic analyser **122/122** (314/314 total). PR19's CASE line-wrapping coverage is improved; this does not claim general multiline expression support. No CI, merge, deployment or production change.
