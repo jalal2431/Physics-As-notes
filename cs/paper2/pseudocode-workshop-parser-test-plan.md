@@ -360,3 +360,23 @@ The guide writes built-in function names in uppercase (RIGHT, LENGTH, MID, LCASE
 ## 14. End-to-end vector traceability
 
 All 31 original end-to-end vectors T001–T031 are mapped to grammar productions, semantic acceptance cases or explicit runtime/UI/security acceptance scope in `pseudocode-workshop-test-vectors.md`. This satisfies the traceability-documentation gate only. It does not mean the vectors have been implemented or executed.
+
+
+## 15. Initial parser implementation checkpoint — 4 December 2026
+
+The first recursive-descent parser is now implemented in `pseudocode-parser.js`. Its current API:
+- `PseudocodeParser.parse(source, options)` — complete program parse.
+- `PseudocodeParser.parseExpression(source, options)` — one standalone expression fragment.
+- `PseudocodeParser.parseExpressionList(source, options)` — multiple standalone expressions separated by line breaks.
+
+The parser emits AST nodes with one-based, end-exclusive source spans and returns structured diagnostics instead of throwing to the caller. The parser regression suite has **46/46 passing**. The lexer suite has **69/69 passing**. The parser currently covers program/declaration/type/record/routine/statement/file/expression grammar, but this is not a complete proof that every one of PR01–PR68 has a dedicated positive and negative automated test. The PR matrix remains the exhaustive test backlog. Semantic analysis and execution do not exist yet.
+
+### Chapter snippet integration
+
+A fresh run over the 210 fenced `text` blocks in the four Section 9–12 chapters produced:
+- 167 complete program blocks parsed successfully;
+- 13 single-expression blocks parsed through `parseExpression`;
+- 3 multi-expression blocks parsed through `parseExpressionList`;
+- 27 blocks intentionally excluded as non-complete examples: 11 data/diagram illustrations, 15 templates/incomplete fragments, and one deliberately invalid constant-expression example.
+
+All 27 failures were inspected. No complete pseudocode program block failed parser integration. This is not semantic or algorithm correctness verification.
