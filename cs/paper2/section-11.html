@@ -831,10 +831,10 @@ CONSTANT MaximumAttempts = 5</code></pre>
 <p>(a) 3.8333… (REAL result).   (b) 3.   (c) 5.   (d) DIV returns the integer quotient; MOD returns the remainder.</p>
 </details>
 <h3 id="question-5-expression-evaluation-3">Question 5 — Expression evaluation [3]</h3>
-<p>Evaluate:</p>
-<pre><code class="language-text">Result ← 5 + 3 * 4</code></pre>
+<p>Evaluate these expressions:</p><p>Treat each code block as an expression, not a complete assignment statement.</p>
+<pre><code class="language-text">5 + 3 * 4</code></pre>
 <p>Then evaluate:</p>
-<pre><code class="language-text">Result ← (5 + 3) * 4</code></pre>
+<pre><code class="language-text">(5 + 3) * 4</code></pre>
 <p>Explain why the results differ.</p>
 <details>
 <summary>Suggested answer and marking guidance</summary>
@@ -918,7 +918,11 @@ ENDCASE</code></pre>
 <p>Write a CASE statement.</p>
 <details>
 <summary>Suggested answer and marking guidance</summary>
-<pre><code class="language-text">CASE OF Mark
+<pre><code class="language-text">DECLARE Mark : INTEGER
+
+INPUT Mark
+
+CASE OF Mark
     0 TO 39 : OUTPUT &quot;Below pass&quot;
     40 TO 59 : OUTPUT &quot;Pass&quot;
     60 TO 79 : OUTPUT &quot;Merit&quot;
@@ -1086,13 +1090,20 @@ Limit ← GetMaximumAttempts()</code></pre>
 </details>
 <hr>
 <h3 id="question-26-function-using-a-record-5">Question 26 — Function using a record [5]</h3>
-<p>A 2D array <code>Bins</code> stores elements of type BinRecord. Each record contains:</p>
+<p>A 2D array <code>Bins</code> stores elements of type BinRecord, declared as <code>ARRAY[1:2,1:4] OF BinRecord</code>. Each record contains:</p>
 <ul><li>Active : BOOLEAN</li><li>StockLevel : INTEGER</li></ul>
 <p>A function must return TRUE if the selected bin is active and its stock level is below a supplied minimum.</p>
 <p>(a) Write the function header with suitable parameters and return type. [2]   (b) Write the RETURN expression. [1]   (c) Show a call using <code>Bins[2,4]</code> and a minimum of 5 inside an IF condition. [2]</p>
 <details>
 <summary>Suggested answer and marking guidance</summary>
-<pre><code class="language-text">FUNCTION NeedsRestock(Item : BinRecord, Minimum : INTEGER) RETURNS BOOLEAN
+<pre><code class="language-text">TYPE BinRecord
+    DECLARE Active : BOOLEAN
+    DECLARE StockLevel : INTEGER
+ENDTYPE
+
+DECLARE Bins : ARRAY[1:2,1:4] OF BinRecord
+
+FUNCTION NeedsRestock(Item : BinRecord, Minimum : INTEGER) RETURNS BOOLEAN
     RETURN Item.Active = TRUE AND Item.StockLevel &lt; Minimum
 ENDFUNCTION
 
