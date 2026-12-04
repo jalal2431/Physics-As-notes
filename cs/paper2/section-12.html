@@ -779,11 +779,12 @@ OUTPUT Total</code></pre>
 <summary>Suggested answer and marking guidance</summary>
 <ul><li>A dry run manually executes the algorithm using test data and records variable values to check the result.</li><li>A walkthrough is a systematic review of the algorithm or program, often with other reviewers, to examine the logic and identify possible faults.</li></ul>
 </details>
-<h3 id="question-27-construct-a-structure-chart-5">Question 27 — Construct a structure chart [5]</h3>
+<h3 id="question-27-construct-a-structure-chart-6">Question 27 — Construct a structure chart [6]</h3>
 <p>A program must:</p>
-<ul><li>read an order;</li><li>validate the order;</li><li>calculate the final cost;</li><li>display the result.</li></ul>
-<p>The <code>CalculateFinalCost</code> module calls <strong>either</strong> <code>ApplyDiscount</code> or <code>KeepStandardPrice</code>, depending on whether the customer is a member. Both alternative modules receive <code>OrderTotal : REAL</code> and return <code>FinalCost : REAL</code>.</p>
-<p>Draw or describe a suitable structure chart. Include the selection symbol and show the direction of the parameter and return-value arrows.</p>
+<ul><li>read and validate an order;</li><li>calculate the final cost;</li><li>display the result.</li></ul>
+<p><code>Main</code> calls <code>CalculateFinalCost</code>, passing <code>OrderTotal : REAL</code> and <code>IsMember : BOOLEAN</code>. The function returns <code>FinalCost : REAL</code>, which is then passed to <code>DisplayResult</code>.</p>
+<p>Inside <code>CalculateFinalCost</code>, the program calls <strong>either</strong> <code>ApplyDiscount</code> or <code>KeepStandardPrice</code>, depending on <code>IsMember</code>. Both alternative modules receive <code>OrderTotal : REAL</code> and return <code>FinalCost : REAL</code>.</p>
+<p>Draw or describe a suitable structure chart. Include the selection symbol and show the direction and type of every parameter/return marker.</p>
 <details>
 <summary>Suggested answer and marking guidance</summary>
 <p>A suitable hierarchy is:</p>
@@ -795,11 +796,25 @@ OUTPUT Total</code></pre>
 │   ├── ApplyDiscount
 │   └── KeepStandardPrice
 └── DisplayResult</code></pre>
-<p>On both alternative-module connections:</p>
-<ul><li>show an open-circle data-parameter arrow labelled <code>OrderTotal</code> pointing down towards the called module;</li><li>show an open-circle return-value arrow labelled <code>FinalCost</code> pointing back up towards <code>CalculateFinalCost</code>.</li></ul>
+<p>Show these parameter/return flows:</p>
+<ul>
+<li>Main passes <code>OrderTotal</code> down to <code>CalculateFinalCost</code> using an open-circle data marker.</li>
+<li>Main passes <code>IsMember</code> down to <code>CalculateFinalCost</code> using a filled-circle control/flag marker.</li>
+<li><code>CalculateFinalCost</code> returns <code>FinalCost</code> up to Main using an open-circle data marker.</li>
+<li><code>CalculateFinalCost</code> passes <code>OrderTotal</code> down to either alternative module using an open-circle data marker.</li>
+<li>The selected alternative returns <code>FinalCost</code> up to <code>CalculateFinalCost</code> using an open-circle data marker.</li>
+<li>Main passes <code>FinalCost</code> down to <code>DisplayResult</code> using an open-circle data marker.</li>
+</ul>
 <p>The diamond means that only one of the two alternatives is called for a particular order. Do not show both alternatives as unconditional sequential calls.</p>
 <p>Marking points:</p>
-<ul><li>Main and the required read, validate, calculate and display modules are shown in a clear hierarchy;</li><li>ApplyDiscount and KeepStandardPrice are both shown as children of CalculateFinalCost;</li><li>a selection diamond is included to represent the word “either”;</li><li>OrderTotal is shown as data passed down to each alternative;</li><li>FinalCost is shown as a value returned upwards from each alternative.</li></ul>
+<ul>
+<li>Main and the required read, validate, calculate and display modules are shown in a clear hierarchy;</li>
+<li>ApplyDiscount and KeepStandardPrice are both shown as children of CalculateFinalCost;</li>
+<li>a selection diamond is included to represent the word “either”;</li>
+<li>the IsMember control/flag parameter is shown with the correct filled marker and downward direction;</li>
+<li>OrderTotal and FinalCost data markers show the correct direction of transfer;</li>
+<li>the returned FinalCost is passed to DisplayResult.</li>
+</ul>
 </details>
 <h3 id="question-28-construct-a-state-transition-diagram-4">Question 28 — Construct a state-transition diagram [4]</h3>
 <p>A door-control system starts in the Locked state and has two states: Locked and Unlocked.</p>
