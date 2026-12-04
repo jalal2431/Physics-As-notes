@@ -168,14 +168,18 @@ var PseudocodeParser = (function () {
     var start = this.expectKeyword("ARRAY");
     this.expectPunctuation("[");
     var dimensions = [];
-    do {
-      var lower = this.parseExpression();
-      this.expectPunctuation(":");
-      var upper = this.parseExpression();
-      dimensions.push({ lower: lower, upper: upper });
-      if (!this.is("PUNCTUATION", ",")) break;
+    var lower = this.parseExpression();
+    this.expectPunctuation(":");
+    var upper = this.parseExpression();
+    dimensions.push({ lower: lower, upper: upper });
+    if (this.is("PUNCTUATION", ",")) {
       this.consume();
-    } while (true);
+      lower = this.parseExpression();
+      this.expectPunctuation(":");
+      upper = this.parseExpression();
+      dimensions.push({ lower: lower, upper: upper });
+      if (this.is("PUNCTUATION", ",")) this.fail("Only one-dimensional and two-dimensional arrays are supported in AS Paper 2");
+    }
     this.expectPunctuation("]");
     this.skipNewlines();
     this.expectKeyword("OF");
