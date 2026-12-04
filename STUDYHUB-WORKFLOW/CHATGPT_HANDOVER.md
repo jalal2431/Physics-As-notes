@@ -662,3 +662,10 @@ No production merge/deployment. Continue the manual question/answer validation a
 ## Diagnostic-code correction — 4 December 2026
 
 Caught and corrected a diagnostic namespace collision in the semantic analyser. SEM014 was already used for file-identifier and file-lifecycle errors, so active Insert metadata validation now uses SEM015. Six Insert metadata tests assert SEM015; existing file lifecycle tests continue to assert SEM014. Latest direct-source tests: lexer 81/81, parser 123/123, semantic 167/167 (**371/371**, zero failures). Not CI.
+
+
+## Section 9 answer-completeness checkpoint — 4 December 2026
+
+Three Section 9 pseudocode practice answers were made self-contained by adding declarations and suitable types: the seven-day temperature count, five-number total, and flowchart-to-pseudocode pass/fail answer. REAL totals use 0.0. Each revised program passes the current parser and semantic analyser with zero diagnostics.
+
+Also propagated the Section 12 structure-chart selection/iteration and parameter/return notation into the learning objectives, Question 7 answer, quick revision sheet and mastery checklist. The four HTML pages remain synchronized with Markdown code/diagram blocks.
