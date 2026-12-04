@@ -212,4 +212,8 @@ assert.ok(animation, "Representation bank includes combined animation/audio calc
 assert.match(animation.a, /1,209,000 bytes/);
 assert.match(animation.a, /1\.209 MB/);
 checks += 3;
+const dashboard = fs.readFileSync(__dirname + "/app.js", "utf8");
+assert.match(dashboard, /function toolCount\\(c\\)\\{return Array\\.isArray\\(c\\.labs\\)\\?c\\.labs\\.length:0;\\}/, "Paper 1 dashboard counts tools available from chapter metadata");
+assert.match(dashboard, /Tools available: '\\+toolCount\\(c\\).*Tools used: '\\+toolsUsed\\(c\\)/, "Paper 1 dashboard displays available and used tool counts separately");
+checks += 2;
 console.log("PAPER 1 SOURCE AUDIT: " + checks + " checks passed");
