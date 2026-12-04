@@ -232,3 +232,10 @@
 - Added parser tests for expression-valued array bounds, 2D subscripts, empty functions, zero-argument procedure calls, WRITEFILE and invalid OPENFILE modes.
 - Current direct suites: lexer **69/69**, parser **56/56** passing.
 - Semantic analyser/interpreter/UI remain unimplemented; PR01–PR68 and SEM01–SEM48 are not all individually executed.
+
+
+## Latest verified test checkpoint — 4 December 2026
+- Lexer: **71/71 passed**; parser: **57/57 passed**, re-fetched and executed from the committed branch.
+- Chapter integration: 210 text fences; 167 complete programs, 13 expressions, 3 expression lists parsed; 27 incomplete/non-source examples excluded after review.
+- End-to-end vector file: 13/13 pseudocode source blocks parse; one additional fenced block is expected-output fixture data.
+- No semantic analysis or interpreter execution/output comparison exists yet.
