@@ -722,3 +722,15 @@ Continued the Paper 2 answer-quality audit on `cs/paper2-notes`, starting from c
 - The Section 10 and Section 11 additions are prose-only; no pseudocode examples or workshop source were changed.
 - No fresh workshop regression run was performed. The latest recorded direct-source baseline remains **371/371** (lexer 81/81, parser 123/123, semantic analyser 167/167); not CI.
 - Section 12 was reviewed but not modified. No production changes, merges or deployments.
+
+
+## 4 December 2026 — FOR STEP direction correction and cross-chapter validation
+
+A deeper Section 11 loop-semantics review found an over-generalised sentence: the notes said that a FOR loop does not execute whenever the start value is greater than the end value, without limiting that statement to the basic form without an explicit STEP. That contradicted the same chapter's descending example (10 TO 1 STEP -1) and Cambridge's guide.
+
+- Corrected the explanation in Section 11 Markdown and HTML: the no-STEP form does not execute when start > end; with an explicit STEP, the counter advances by the stated increment until it reaches or passes the end value, so a negative STEP supports a descending sequence.
+- Verified against the official 2027–2029 pseudocode guide, §7.1, PDF p. 20: https://www.cambridgeinternational.org/Images/721401-2027-2029-pseudocode-guide.pdf (the no-STEP rule is stated at guide lines corresponding to p. 20; the STEP rule immediately follows and explicitly permits negative increments).
+- Re-fetched all four Paper 2 Markdown/HTML pairs. Ordered code-block parity (backtick and tilde fences; Mermaid excluded): S9 **24/24**, S10 **75/75**, S11 **98/98**, S12 **19/19**. All code blocks match in exact order after HTML entity decoding.
+- Duplicate HTML IDs: **0** across all four pages. Broken in-page anchors: **0**.
+- No pseudocode workshop source changed. No fresh workshop regression run is claimed; the latest recorded direct-source baseline remains 371/371 (lexer 81/81, parser 123/123, semantic analyser 167/167), not CI.
+- No merge, production change or deployment.
