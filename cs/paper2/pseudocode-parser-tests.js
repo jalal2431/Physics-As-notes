@@ -344,6 +344,18 @@ var PseudocodeParserTests = (function () {
       return rejected("IF A THEN\nOUTPUT A", "Expected keyword ENDIF");
     });
 
+    test("FOR accepts NEXT without repeating the identifier", function () {
+      var node = firstStatement("FOR I ← 1 TO 3\nOUTPUT I\nNEXT");
+      return node && node.type === "ForStatement" && node.variable === "I" &&
+        node.nextIdentifier === null;
+    });
+
+    test("mismatched NEXT identifier is preserved for semantic diagnostics", function () {
+      var node = firstStatement("FOR I ← 1 TO 3\nOUTPUT I\nNEXT J");
+      return node && node.type === "ForStatement" && node.variable === "I" &&
+        node.nextIdentifier === "J";
+    });
+
     test("missing NEXT is rejected", function () {
       return rejected("FOR I ← 1 TO 2\nOUTPUT I", "Expected keyword NEXT");
     });
