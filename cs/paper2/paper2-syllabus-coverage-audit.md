@@ -81,3 +81,6 @@ The following content is intentionally not part of this Paper 2 notes/interprete
 
 
 **2025 Paper 22 extension:** Section 10 now includes an additional original question on early-exit bubble sort with paired data arrays (Question 31). It reinforces the examiner-report requirement to swap associated identifiers with their key values.
+
+
+**Linked-list boundary clarification:** the Paper 2 linked-list requirement is conceptual understanding and array implementation using Data/Next arrays and a Start index. This must not be confused with the A Level POINTER data type or pointer declaration syntax, which is outside Paper 2.
