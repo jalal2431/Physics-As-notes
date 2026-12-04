@@ -35,7 +35,7 @@
 | PR16 | `digit` | ASCII numeric predicate | INTEGER/REAL scanning and malformed numeric literals | Indirect lexical tests |
 | PR17 | `comment` | Lexer // comment handling | comments ignored; CR-only comment termination | Direct lexical tests |
 | PR18 | `newline` | Lexer newline normalisation | LF/CRLF/CR and source-position tests | Direct lexical tests |
-| PR19 | `lineSeparators` | Parser newline-aware statement sequences | block terminator and ENDCASE line-boundary tests; blank/comment-only separator test | Partial parser coverage; wrapped-clause cases remain open |
+| PR19 | `lineSeparators` | Parser newline-aware statement sequences | blank/comment separators between statements, IF/CASE clauses and loop terminators; CASE branch/OTHERWISE first statement may follow colon on next line | Direct parser tests; broader line-wrapping still subject to grammar audit |
 | PR20 | `program` | Parser parseProgram | empty program; unexpected top-level token rejected; chapter integration | Direct parser/integration tests |
 | PR21 | `topLevelItem` | Parser parseTopLevelItem | declarations, routines and executable statements | Indirect parser tests |
 | PR22 | `constantDeclaration` | Parser parseConstantDeclaration | literal constants accepted; expression constants rejected | Direct parser tests |
@@ -197,3 +197,10 @@ Re-ran the current Sections 9–12 text fences: 210 total = 167 complete program
 ## CASE range semantic validation — 4 December 2026
 
 Added semantic regressions proving CASE range endpoints must match the selector type and the lower endpoint cannot exceed the upper endpoint. PR47's range typing/order semantic gap is now directly tested in the workshop analyser (SEM008). Current direct suites: lexer **77/77**, parser **111/111**, semantic analyser **122/122** (**310/310** total). This is static validation, not CASE runtime matching.
+
+
+## CASE branch line-separator conformance — 4 December 2026
+
+Fixed a parser/grammar mismatch: CASE branch and OTHERWISE bodies may begin on the line after the colon, as specified by the workshop grammar. The parser now skips newline tokens before parsing the first body statement. Added four regressions covering next-line statements and blank/comment lines for both branch types.
+
+Current direct suites: lexer **77/77**, parser **115/115**, semantic analyser **122/122** (**314/314** total). PR19 now has direct evidence for these wrapped CASE clauses; this does not certify every possible multiline expression layout.
