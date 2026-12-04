@@ -125,7 +125,7 @@ Top-level file lifecycle static analysis is now included in pseudocode-semantic-
 
 - Lexer: **77/77** direct tests passing.
 - Parser: **101/101** direct tests passing.
-- Semantic analyser: **113/113** direct tests passing, including FILECALL01–FILECALL29 for routine/interprocedural file lifecycle and filename identity.
+- Semantic analyser: **118/118** direct tests passing, including FILECALL01–FILECALL29 for routine/interprocedural file lifecycle and filename identity.
 - Four-chapter parser integration rerun: 212 text fences = 169 complete programs, 13 standalone expressions, 3 expression lists and 27 excluded non-source/incomplete blocks.
 - These results do not establish exhaustive PR01–PR68 coverage. The map remains conservative: direct, indirect and partial statuses are distinct, and untested production-level positive/negative cases remain backlog.
 - Runtime, virtual files, real I/O, debugger and execution UI remain unimplemented.
@@ -148,7 +148,7 @@ Chapter integration currently stands at 212 text fences: 169 complete programs, 
 - Lexer: **77/77**.
 - Parser: **88/88**.
 - Semantic analyser: **110/110**.
-- Total: **291/291** direct tests.
+- Total: **296/296** direct tests.
 - Four-chapter integration: 212 text fences = 169 complete programs, 13 expressions, 3 expression lists, 27 excluded non-source/incomplete blocks.
 - New parser negatives cover unexpected top-level input, missing ARRAY OF, empty record, missing IF THEN, duplicate ELSE, missing REPEAT UNTIL and missing WHILE ENDWHILE.
 - New semantic cases cover reversed array bounds, routine-call arity, and conservative handling of computed STRING filename values.
@@ -168,3 +168,8 @@ The PR01–PR68 matrix remains partial where its row explicitly says partial or 
 Added three parser tests for two-dimensional array-element assignment, array-of-record field assignment, and whole-array/record assignment targets. Added three semantic tests for rejecting assignment to CONSTANT, rejecting whole-array assignment with incompatible element types, and accepting array-of-record field assignment.
 
 Latest direct suites: lexer **77/77**, parser **101/101**, semantic analyser **113/113** (**291/291** total). This strengthens PR41/PR57 and the separate aggregate assignment semantic gate; it does not complete every assignment/assignable edge case.
+
+
+## REPEAT and CASE semantic-flow update — 4 December 2026
+
+Added CASE alias-merge tests for agreeing and disagreeing branch values. REPEAT file-flow now accounts for the mandatory first iteration and a possible subsequent iteration, except when UNTIL is literal TRUE. Added three regressions for known filename assignment, safe repeated open/close, and possible double-open. Semantic suite: **118/118**; parser: **101/101**; lexer: **77/77** (**296/296** total).
