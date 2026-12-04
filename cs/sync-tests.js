@@ -5,9 +5,9 @@ const vm = require("node:vm");
 
 function createSync(seed) {
   class TestStorage {
-    constructor(values) { this.values = new Map(Object.entries(values || {})); }
+    constructor(values) { this.values = new Map(Object.entries(values || {})); this.writeCount = 0; this.failWrites = new Set(); }
     getItem(key) { return this.values.has(key) ? this.values.get(key) : null; }
-    setItem(key, value) { this.values.set(key, String(value)); }
+    setItem(key, value) { this.writeCount++; if (this.failWrites.has(this.writeCount)) throw new Error("simulated storage quota failure"); this.values.set(key, String(value)); }
     removeItem(key) { this.values.delete(key); }
   }
   const storage = new TestStorage(seed);
@@ -108,6 +108,38 @@ run("startup ID repair ignores malformed paper entries", () => {
   assert.equal(papers[1], "bad");
   assert.equal(papers[2].id, "sync-test-id");
   assert.equal(papers[3].id, "existing");
+});
+
+
+run("cloud restore rolls back all local keys when a storage write fails", () => {
+  const x = createSync({
+    "cs-lo": JSON.stringify({ ir: ["learning"] }),
+    "cs-notes": JSON.stringify({ ir: "keep this note" }),
+    "cs-open": JSON.stringify(["old"])
+  });
+  x.storage.failWrites.add(2);
+  const rows = new Map([
+    ["lo|ir|1.1.1", { t: "objective_progress", row: { chapter: "ir", objective_code: "1.1.1", status: "done" } }],
+    ["nt|ir", { t: "notes", row: { chapter: "ir", body: "cloud note" } }]
+  ]);
+  assert.throws(() => x.api._test.applyRows(rows), /previous local progress was restored/);
+  assert.equal(x.storage.getItem("cs-lo"), JSON.stringify({ ir: ["learning"] }));
+  assert.equal(x.storage.getItem("cs-notes"), JSON.stringify({ ir: "keep this note" }));
+  assert.equal(x.storage.getItem("cs-open"), JSON.stringify(["old"]));
+});
+
+run("cloud restore reports a critical warning if rollback cannot be verified", () => {
+  const x = createSync({
+    "cs-lo": JSON.stringify({ ir: ["learning"] }),
+    "cs-notes": JSON.stringify({ ir: "keep this note" })
+  });
+  x.storage.failWrites.add(2);
+  x.storage.failWrites.add(3);
+  const rows = new Map([
+    ["lo|ir|1.1.1", { t: "objective_progress", row: { chapter: "ir", objective_code: "1.1.1", status: "done" } }],
+    ["nt|ir", { t: "notes", row: { chapter: "ir", body: "cloud note" } }]
+  ]);
+  assert.throws(() => x.api._test.applyRows(rows), /CRITICAL: Cloud progress could not be safely restored/);
 });
 
 run("guest import preserves cloud rows and clears stale local deletions", () => {

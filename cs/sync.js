@@ -74,13 +74,23 @@ function applyRows(map){ // rebuild local keys from merged rows
     else if(t==='paper_records')pp.push({id:row.id,paper:row.paper||'',session:row.session||'',q:row.question||'',ch:row.chapter||'',obj:row.objective_code||'',mo:row.marks_obtained==null?'':row.marks_obtained,mt:row.marks_total==null?'':row.marks_total,rev:!!row.needs_revision,notes:row.notes||'',at:Date.parse(row.created_at)||ts});
     else if(t==='preferences')pf[row.key]=row.value;
   });
-  suppress=true;
+  const desired=new Map();
+  const w=(k,v)=>desired.set(k,JSON.stringify(v));
+  w('cs-lo',lo);w('cs-sec',sec);w('cs-sim',sim);w('cs-quiz',qz);w('cs-hq',hq);
+  qh.sort((a,b)=>a.at-b.at);w('cs-qh',qh);bm.sort((a,b)=>a.at-b.at);w('cs-bm',bm);w('cs-notes',nt);pp.sort((a,b)=>a.at-b.at);w('cs-papers',pp);
+  Object.entries(PREF).forEach(([k,pk])=>{if(pk in pf)w(k,JSON.stringify(pf[pk]));else desired.set(k,null);});
+  const previous=new Map(SYNC_KEYS.map(k=>[k,ls.get(k)]));
+  const wasSuppress=suppress;suppress=true;
   try{
-    const w=(k,v)=>{const s=JSON.stringify(v);if(ls.get(k)!==s)ls.set(k,s);};
-    w('cs-lo',lo);w('cs-sec',sec);w('cs-sim',sim);w('cs-quiz',qz);w('cs-hq',hq);
-    qh.sort((a,b)=>a.at-b.at);w('cs-qh',qh);bm.sort((a,b)=>a.at-b.at);w('cs-bm',bm);w('cs-notes',nt);pp.sort((a,b)=>a.at-b.at);w('cs-papers',pp);
-    Object.entries(PREF).forEach(([k,pk])=>{if(pk in pf)w(k,pf[pk]);else ls.del(k);});
-  }finally{suppress=false;}
+    desired.forEach((value,k)=>{if(value===null)rawRemove.call(localStorage,k);else rawSet.call(localStorage,k,value);});
+    desired.forEach((value,k)=>{if(ls.get(k)!==value)throw new Error('Storage verification failed for '+k+'.');});
+  }catch(error){
+    let rollbackError=null;
+    previous.forEach((value,k)=>{try{if(value===null)rawRemove.call(localStorage,k);else rawSet.call(localStorage,k,value);}catch(e){rollbackError=e;}});
+    previous.forEach((value,k)=>{if(ls.get(k)!==value)rollbackError=rollbackError||new Error('Rollback verification failed for '+k+'.');});
+    if(rollbackError)throw new Error('CRITICAL: Cloud progress could not be safely restored to this browser, and rollback could not be verified. Do not close this page. Export or copy any progress still visible before trying again.');
+    throw new Error('Cloud progress could not be applied to this browser. Your previous local progress was restored; check available browser storage and try again.');
+  }finally{suppress=wasSuppress;}
   snap=localRows();
 }
 
@@ -246,7 +256,7 @@ const ASP=window.ASPSync={
     if(!user)return;requireCloud();for(const t of TABLES){const {error}=await sb.from(TN(t)).delete().eq('user_id',user.id);if(error)throw new Error(friendly(error));}
     suppress=true;clearLocal();suppress=false;ls.set('cs-owner',user.id);snap=new Map();state.lastSaved=Date.now();setState('saved');window.dispatchEvent(new CustomEvent('cs-synced',{detail:{changed:true}}));},
   id:newId,ensureIds,
-  _test:{localRows,getDirty,chooseImportRow}
+  _test:{localRows,getDirty,chooseImportRow,applyRows}
 };
 
 /* ---------- status pill ---------- */
