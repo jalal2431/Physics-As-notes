@@ -3,7 +3,7 @@
 **Project:** StudyHub · Cambridge International AS & A Level Computer Science 9618  
 **Target:** AS Paper 2, syllabus 2027–2029  
 **Design branch:** `cs/pseudocode-workshop`  
-**Status:** Specification draft — lexer and initial recursive-descent parser prototypes exist; lexer 72/72 and parser 80/80 direct tests pass; semantic analyser, interpreter and UI remain unimplemented  
+**Status:** Specification draft — lexer and initial recursive-descent parser prototypes exist; lexer 77/77 and parser 81/81 direct tests pass; semantic analyser, interpreter and UI remain unimplemented  
 **Research authority:** `cs/paper2/RESEARCH.md`, especially Sections 1–18, 25–26 and 33–34  
 **Official syntax authority:** [Cambridge 9618 Pseudocode Guide for Teachers (2027–2029)](https://www.cambridgeinternational.org/Images/721401-2027-2029-pseudocode-guide.pdf)  
 **Official syllabus:** [Cambridge 9618 syllabus (2027–2029)](https://www.cambridgeinternational.org/Images/721397-2027-2029-syllabus.pdf)  
@@ -61,7 +61,7 @@ The intended supported subset covers the pseudocode required across Paper 2 Sect
 - `INTEGER`, `REAL`, `CHAR`, `STRING`, `BOOLEAN`, `DATE`. The AS syllabus §10.1 also lists ARRAY and FILE in its pseudocode data-type parenthesis; ARRAY is implemented as a structural type, while FILE's declaration status is unresolved because the guide's text-file syntax uses a filename literal or STRING variable and shows no FILE variable declaration. Do not present this mismatch as settled.
 - Keywords are uppercase; identifiers use mixed case, are case-insensitive, begin with a letter and contain only letters, digits or underscores. Reserved keywords cannot be identifiers.
 - Integer literals use denary notation. REAL literals contain at least one digit on each side of the decimal point. CHAR literals use single quotes; STRING literals use double quotes and may be empty. BOOLEAN literals are `TRUE` and `FALSE`.
-- DATE values are valid calendar dates, normally written `dd/mm/yyyy`; the task's stated date format must be followed and the value should be treated explicitly as DATE. The lexer/parser accept an explicit `dateFormat` option. The default is `dd/mm/yyyy`; a configured format must contain `dd`, `mm` and `yyyy` exactly once in any order, separated consistently by `/`, `-` or `.`. The task-stated format must be passed explicitly; do not infer locale.
+- DATE values are valid calendar dates, normally written `dd/mm/yyyy`; the task's stated date format must be followed and the value should be treated explicitly as DATE. The lexer/parser accept an explicit `dateFormat` option. The default is `dd/mm/yyyy`; a configured format must contain `dd`, `mm` and `yyyy` exactly once in any order, separated consistently by `/`, `-` or `.`. Format-token casing is ignored. The task-stated format must be passed explicitly; do not infer locale.
 - `DECLARE` uses one identifier per declaration: `DECLARE Identifier : DataType`.
 - `CONSTANT Identifier = LiteralValue` accepts a literal only; do not allow a variable, another constant or an expression as the constant value.
 - Assignment using `←`.
