@@ -58,7 +58,7 @@ ok(`OUTPUT LENGTH("Happy Days")
 OUTPUT LENGTH("")
 OUTPUT MID("ABCDEFGH", 2, 3)
 OUTPUT MID("ABCDEFGH", 1, 3)`,['10','0','BCD','ABC']);
-ok("DECLARE Counter : INTEGER\\ncounter ← 5\\nOUTPUT COUNTER",['5']);
+ok("DECLARE Counter : INTEGER\ncounter ← 5\nOUTPUT COUNTER",['5']);
 ok(`IF (TRUE AND (NOT FALSE)) OR FALSE THEN
  OUTPUT "logic"
 ELSE
@@ -66,7 +66,7 @@ ELSE
 ENDIF`,['logic']);
 const zeroRandom=run("OUTPUT RAND(0)");
 assert.equal(zeroRandom.ok,true,JSON.stringify(zeroRandom.error));assert.deepEqual(Array.from(zeroRandom.output),['0']);
-const yearZero=run("DECLARE StartDate : DATE\\nINPUT StartDate",['01/01/0000']);
+const yearZero=run("DECLARE StartDate : DATE\nINPUT StartDate",['01/01/0000']);
 assert.equal(yearZero.ok,false);assert.equal(yearZero.error.code,'RUNTIME_INPUT_TYPE');
 const eofWrite=runRuntime(`OPENFILE "Output.txt" FOR WRITE
 OUTPUT EOF("Output.txt")`);
