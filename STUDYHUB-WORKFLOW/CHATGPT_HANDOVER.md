@@ -128,7 +128,7 @@
 - Lexer API: `PseudocodeLexer.lex(source, { dateFormat })`; default `dd/mm/yyyy`.
 - Explicit supported formats: `dd/mm/yyyy`, `mm/dd/yyyy`, `dd-mm-yyyy`, `mm-dd-yyyy`, `yyyy-mm-dd`, `yyyy/mm/dd`.
 - Validates date components and Gregorian leap years; exact configured form is distinct from slash/hyphen arithmetic. Never infer format from user locale.
-- Direct lexer suite: 56/56 passing after alternative-format, separator, order, invalid-date and unsupported-format tests.
+- Direct lexer suite after generalizing DATE format patterns: 65/65 passing, including all three component orders and slash/hyphen/dot separators.
 - Parser/editor must pass the task-stated format; no parser currently exists. Arbitrary patterns beyond the six listed are not supported.
 
 
@@ -140,7 +140,7 @@
 
 
 ## Latest continuation checkpoint — 4 December 2026
-- Configurable DATE lexing implemented: `PseudocodeLexer.lex(source, { dateFormat })`; default `dd/mm/yyyy`, with six supported explicit formats. Task context must be passed by the future parser/editor; no locale guessing.
+- Configurable DATE lexing implemented: `PseudocodeLexer.lex(source, { dateFormat })`; default `dd/mm/yyyy`, with configurable component order and consistent `/`, `-` or `.` separators. Task context must be passed by the future parser/editor; no locale guessing.
 - Added non-blocking exam-style keyword uppercase warnings through `PseudocodeLexer.lintStyle`; ordinary lexing remains case-insensitive.
 - Re-fetched and executed lexer suite: **59/59 passed**. Latest lexer SHA: `b9e67eb7cabb5977788c6373866bba8bd2ffc3d6`; test SHA: `1f0a17403b7576e742f003dee7d394a51b897245`.
 - Added a complete 68-production positive/negative parser test matrix, PR01–PR68, in `pseudocode-workshop-parser-test-plan.md`. These cases are planned only; no parser exists and none have been executed.
@@ -157,3 +157,10 @@
 ## Built-in style-lint correction — 4 December 2026
 - Exempted the eight guide-defined uppercase function names RIGHT, LENGTH, MID, LCASE, UCASE, INT, RAND and EOF from mixed-case identifier warnings. They remain IDENTIFIER tokens, not keywords.
 - Added regression coverage; current direct lexer suite: **63/63 passed**. Latest lexer SHA: `c719fa33a0cb6fca9899fff595520ca651cbf2f8`; tests SHA: `6390bc83bff4712b7d9770b063719efbff085fe5`.
+
+
+## Generalized DATE format checkpoint — 4 December 2026
+- The lexer now accepts a format containing `dd`, `mm` and `yyyy` exactly once, in any order, separated by the same `/`, `-` or `.` character. Default remains `dd/mm/yyyy`.
+- Gregorian date validation is based on the selected component order. Unsupported or malformed format strings are rejected explicitly.
+- Regression suite: **65/65 passed** after testing all three component orders and all three supported separators.
+- Parser/editor must pass the task-stated format; no locale inference. No parser exists yet.
