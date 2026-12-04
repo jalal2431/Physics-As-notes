@@ -5,7 +5,7 @@
 **Status:** Test specification only. No parser or AST implementation exists.  
 **Related documents:** `pseudocode-workshop-grammar.md`, `pseudocode-workshop-grammar-coverage.md`, `pseudocode-workshop-test-vectors.md`
 
-This document turns the highest-risk grammar gaps into concrete parser-level tests. These are required tests, not executed results. The existing 42/42 result applies only to the lexer.
+This document turns the highest-risk grammar gaps into concrete parser-level tests. These are required tests, not executed results. The current 65/65 result applies only to the lexer.
 
 ## 1. Parser test contract
 
@@ -355,3 +355,8 @@ The same non-blocking style lint also reports multi-character identifiers that a
 ### Built-in function names and identifier-style lint
 
 The guide writes built-in function names in uppercase (RIGHT, LENGTH, MID, LCASE, UCASE, INT, RAND and EOF). They are not reserved language keywords, so the lexer continues to emit them as identifiers for function-call parsing, but the style linter exempts these exact guide-defined names from the mixed-case identifier warning. The exam Insert may define additional function names; future lint configuration should allow those names to be registered rather than hard-coding a broader set of reserved words.
+
+
+## 14. End-to-end vector traceability
+
+All 31 original end-to-end vectors T001–T031 are mapped to grammar productions, semantic acceptance cases or explicit runtime/UI/security acceptance scope in `pseudocode-workshop-test-vectors.md`. This satisfies the traceability-documentation gate only. It does not mean the vectors have been implemented or executed.
