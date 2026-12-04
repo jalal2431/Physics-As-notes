@@ -651,6 +651,57 @@
       return hasCode(analyze(source, options), "SEM010");
     });
 
+    test("guide RIGHT signature accepts STRING and INTEGER", function () {
+      return noErrors(analyze("OUTPUT RIGHT(\"StudyHub\", 3)"));
+    });
+
+    test("guide RIGHT signature rejects incorrect argument types", function () {
+      return hasCode(analyze("OUTPUT RIGHT(3, \"three\")"), "SEM010");
+    });
+
+    test("guide MID signature accepts STRING and two INTEGER arguments", function () {
+      return noErrors(analyze("OUTPUT MID(\"StudyHub\", 2, 3)"));
+    });
+
+    test("guide MID signature rejects an incorrect argument count", function () {
+      return hasCode(analyze("OUTPUT MID(\"StudyHub\", 2)"), "SEM010");
+    });
+
+    test("guide LCASE and UCASE signatures accept CHAR", function () {
+      return noErrors(analyze("OUTPUT LCASE('A'), UCASE('b')"));
+    });
+
+    test("guide LCASE and UCASE signatures reject STRING", function () {
+      return hasCode(analyze("OUTPUT LCASE(\"ABC\")"), "SEM010");
+    });
+
+    test("guide INT and RAND signatures return their declared numeric types", function () {
+      return noErrors(analyze("DECLARE Whole : INTEGER\nDECLARE RandomValue : REAL\nWhole ← INT(3.8)\nRandomValue ← RAND(10)"));
+    });
+
+    test("guide RAND rejects a REAL maximum", function () {
+      return hasCode(analyze("OUTPUT RAND(10.5)"), "SEM010");
+    });
+
+    test("guide EOF accepts an opened text-file identifier", function () {
+      var source = "OPENFILE \"data.txt\" FOR READ\nOUTPUT EOF(\"data.txt\")\nCLOSEFILE \"data.txt\"";
+      return noErrors(analyze(source));
+    });
+
+    test("guide EOF rejects a non-file argument", function () {
+      return hasCode(analyze("OUTPUT EOF(1)"), "SEM014");
+    });
+
+    test("LEFT is not assumed to be a core guide function unless supplied by the Insert", function () {
+      return hasCode(analyze("OUTPUT LEFT(\"StudyHub\", 3)"), "SEM013");
+    });
+
+    test("LEFT is accepted when the active Insert supplies its signature", function () {
+      var source = "OUTPUT LEFT(\"StudyHub\", 3)";
+      var options = { insertFunctions: [{ name: "LEFT", parameters: [{ type: "STRING" }, { type: "INTEGER" }], returnType: "STRING" }] };
+      return noErrors(analyze(source, options));
+    });
+
     return {
       total: results.length,
       passed: results.filter(function (item) { return item.passed; }).length,
