@@ -894,6 +894,19 @@
       return hasCode(analyze("OUTPUT 1", { insertFunctions: [{ name: "CUSTOM NAME", parameters: [], returnType: "INTEGER" }] }), "SEM015");
     });
 
+    test("extra function arguments are still semantically analysed", function () {
+      var source = "OUTPUT MAKE_LABEL(\\"Room\\", Missing)";
+      var options = { insertFunctions: [{ name: "MAKE_LABEL", parameters: [{ type: "STRING" }], returnType: "STRING" }] };
+      var result = analyze(source, options);
+      return hasCode(result, "SEM010") && hasCode(result, "SEM001");
+    });
+
+    test("extra procedure arguments are still semantically analysed", function () {
+      var source = "PROCEDURE P(X : INTEGER)\\nOUTPUT X\\nENDPROCEDURE\\nCALL P(1, Missing)";
+      var result = analyze(source);
+      return hasCode(result, "SEM010") && hasCode(result, "SEM001");
+    });
+
     test("REPEAT body with an unconditional RETURN proves function completeness", function () {
       var source = "FUNCTION GetValue() RETURNS INTEGER\nREPEAT\nRETURN 5\nUNTIL TRUE\nENDFUNCTION";
       return !hasCode(analyze(source), "SEM012");

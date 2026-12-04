@@ -545,6 +545,10 @@
         this.addDiagnostic("SEM010", "Argument " + (i + 1) + " of '" + signature.name + "' must be " + accepted.map(typeLabel).join(" or ") + ", not " + typeLabel(argType) + ".", argument);
       }
     }
+    // Arity errors must not suppress semantic checks inside surplus arguments.
+    for (var extraIndex = params.length; extraIndex < args.length; extraIndex += 1) {
+      this.inferExpression(args[extraIndex], scope);
+    }
   };
 
   Analyzer.prototype.isAssignableExpression = function (node, scope) {
