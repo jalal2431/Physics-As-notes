@@ -153,11 +153,11 @@ function addBookmark(id,label){
  list.push({id,label,at:Date.now()});put('cs-bm',list);renderBookmarks();renderCards();
 }
 function renderRevision(){const items=[];SECTIONS.forEach(s=>s.outcomes.forEach((o,i)=>{if((stateFor(s.id)[i]||'none')==='revise')items.push('<li><span class="tag">Section '+s.n+'</span> '+esc(o)+' <a href="'+s.href+'">Review notes →</a></li>');}));
- asArray(get('cs-papers',[])).filter(x=>x&&x.rev&&String(x.ch||'').startsWith('p2')).forEach(x=>items.push('<li><span class="tag">Past paper</span> '+esc(x.paper)+' '+esc(x.session)+' '+esc(x.q||'')+' — '+esc(x.notes||'Flagged for revision')+'</li>'));
+ asArray(get('cs-papers',[])).filter(x=>x&&x.rev&&isPaper2Attempt(x)).forEach(x=>items.push('<li><span class="tag">Past paper</span> '+esc(x.paper)+' '+esc(x.session)+' '+esc(x.q||'')+' — '+esc(x.notes||'Flagged for revision')+'</li>'));
  $('p2-revision').innerHTML=items.length?'<ul>'+items.join('')+'</ul>':'<div class="empty">Nothing in your revision queue yet. Mark an outcome “Needs revision” or flag a past-paper attempt.</div>';
 }
 function renderProgress(){
- const total=SECTIONS.reduce((n,s)=>n+s.outcomes.length,0),done=SECTIONS.reduce((n,s)=>n+doneCount(s),0),readN=SECTIONS.filter(s=>(read()[s.id]||[]).length>0).length,toolN=SECTIONS.reduce((n,s)=>n+(used()[s.id]||[]).length,0),paperN=asArray(get('cs-papers',[])).filter(x=>x&&String(x.ch||'').startsWith('p2')).length,bookmarkN=asArray(get('cs-bm',[])).filter(x=>x&&String(x.id||'').startsWith('p2')).length;
+ const total=SECTIONS.reduce((n,s)=>n+s.outcomes.length,0),done=SECTIONS.reduce((n,s)=>n+doneCount(s),0),readN=SECTIONS.filter(s=>(read()[s.id]||[]).length>0).length,toolN=SECTIONS.reduce((n,s)=>n+(used()[s.id]||[]).length,0),paperN=asArray(get('cs-papers',[])).filter(isPaper2Attempt).length,bookmarkN=asArray(get('cs-bm',[])).filter(x=>x&&String(x.id||'').startsWith('p2')).length;
  $('p2-progress-stats').innerHTML=[[done+' / '+total,'Learning outcomes completed'],[readN+' / 4','Sections opened'],[toolN+' / 6','Interactive tools used'],[paperN,'Past-paper attempts'],[bookmarkN,'Bookmarks']].map(x=>'<div class="stat"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('');
  $('p2-progress-table').innerHTML='<div style="overflow-x:auto"><table><thead><tr><th>Section</th><th>Objectives</th><th>Read</th><th>Tools available</th><th>Tools used</th></tr></thead><tbody>'+SECTIONS.map(s=>'<tr><td>'+s.n+'. '+esc(s.title)+(s.draft?' · Draft':'')+'</td><td>'+doneCount(s)+' / '+s.outcomes.length+'</td><td>'+(read()[s.id]||[]).length+'</td><td>'+s.tools.length+'</td><td>'+(used()[s.id]||[]).length+'</td></tr>').join('')+'</tbody></table></div>';
 }
