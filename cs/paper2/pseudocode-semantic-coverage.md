@@ -192,7 +192,7 @@ The semantic suite now has **113/113** passing tests, including assignment-to-CO
 
 Added FILECALL-style semantic checks for CASE branches that agree/disagree on a known filename value. The file-flow pass now treats REPEAT as executing at least once, analyses a possible subsequent iteration, and avoids the second-iteration path when the UNTIL condition is the literal TRUE. Added tests for a definite filename assignment, safe open/close on repeated iterations, and a possible double-open when a file is left open.
 
-Current direct suites: lexer **77/77**, parser **105/105**, semantic analyser **120/120**. REPEAT analysis is still a bounded static approximation; it is not runtime execution or a general loop fixed-point proof.
+Current direct suites: lexer **77/77**, parser **105/105**, semantic analyser **122/122**. REPEAT analysis is still a bounded static approximation; it is not runtime execution or a general loop fixed-point proof.
 
 
 ## 14. Branch-sensitive BYREF filename identity — 4 December 2026
@@ -210,3 +210,8 @@ The parser regression suite has since expanded to **105/105**, including leading
 ## 16. Latest syntax suite count refresh — 4 December 2026
 
 The parser suite now has **111/111** passing tests. The latest six additions cover clause separators, file statement operands/destinations and optional NEXT identifiers. Lexer remains **77/77** and semantic analyser **120/120**.
+
+
+## 17. CASE range semantic validation — 4 December 2026
+
+Added tests for CASE range endpoint type agreement with the selector and for lower-to-upper ordering. Both are checked by SEM008. Current suites: lexer **77/77**, parser **111/111**, semantic analyser **122/122**.
