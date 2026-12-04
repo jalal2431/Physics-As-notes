@@ -20,7 +20,7 @@
 | PR01 | `identifier` | Lexer identifier scanner | identifier with underscore and digits; mixed-case spelling preserved; accented identifiers rejected | Direct lexical tests |
 | PR02 | `integerLiteral` | Lexer integer scanner | maximum safe INTEGER accepted; unsafe INTEGER rejected | Direct lexical tests |
 | PR03 | `realLiteral` | Lexer REAL scanner | REAL without fractional digit rejected; overflow/underflow rejected | Direct lexical tests |
-| PR04 | `constantNumericLiteral` | Parser parseConstantLiteral | negative REAL constant accepted; minus remains unary token | Direct parser tests |
+| PR04 | `constantNumericLiteral` | Parser parseConstantLiteral | negative INTEGER and REAL constants accepted; minus remains unary token in general expressions | Direct parser tests |
 | PR05 | `constantLiteral` | Parser parseConstantLiteral | STRING/BOOLEAN/CHAR/DATE constants accepted; expression value rejected | Direct parser tests |
 | PR06 | `charLiteral` | Lexer CHAR scanner | single and Unicode code-point CHAR; empty/multiple CHAR rejected | Direct lexical tests |
 | PR07 | `stringLiteral` | Lexer STRING scanner | empty STRING accepted; unterminated STRING rejected | Direct lexical tests |
@@ -32,7 +32,7 @@
 | PR13 | `stringCharacter` | STRING body scanner | empty STRING; apostrophe accepted as ordinary STRING content; quote/newline termination cases | Direct lexical tests |
 | PR14 | `literal` | Parser literal and primary-expression handling | constant literals and standalone expressions | Direct/indirect parser tests |
 | PR15 | `letter` | ASCII identifier-start predicate | letter-starting identifier accepted; accented start rejected | Direct lexical tests |
-| PR16 | `digit` | ASCII numeric predicate | INTEGER/REAL scanning and malformed numeric literals | Indirect lexical tests |
+| PR16 | `digit` | ASCII numeric predicate | `0` and `9` accepted as INTEGER token starts; Arabic-Indic and full-width numerals rejected | Direct lexical boundary tests through public tokenizer; helper remains private |
 | PR17 | `comment` | Lexer // comment handling | comments ignored; CR-only comment termination | Direct lexical tests |
 | PR18 | `newline` | Lexer newline normalisation | LF/CRLF/CR and source-position tests | Direct lexical tests |
 | PR19 | `lineSeparators` | Parser newline-aware statement sequences | blank/comment separators between statements, IF/CASE clauses and loop terminators; CASE branch/OTHERWISE first statement may follow colon on next line | Direct parser tests; broader line-wrapping still subject to grammar audit |
@@ -239,7 +239,7 @@ This appendix makes the automated evidence discoverable by exact test name. Name
 | PR01 identifier | `identifier with underscore and digits`; `mixed-case identifier spelling is preserved`; `accented identifier characters are rejected` | Lexer direct |
 | PR02 integerLiteral | `maximum safe INTEGER literal is accepted exactly`; `INTEGER literal beyond safe range is rejected` | Lexer direct |
 | PR03 realLiteral | `REAL without fractional digit rejected`; `REAL literal overflow is rejected`; `REAL literal underflow is rejected` | Lexer direct |
-| PR04 constantNumericLiteral | `constant declaration accepts negative REAL literal`; `unary minus parses in a general expression` | Parser direct/supporting; INTEGER negative-constant boundary remains a targeted gap |
+| PR04 constantNumericLiteral | `constant declaration accepts negative INTEGER literal`; `constant declaration accepts negative REAL literal`; `unary minus parses in a general expression` | Parser direct |
 | PR05 constantLiteral | `constant declarations accept STRING BOOLEAN CHAR and DATE literals`; `constant declaration rejects expression value` | Parser direct |
 | PR06 charLiteral | `single-character CHAR literal`; `single Unicode code point CHAR literal`; `multi-character CHAR rejected`; `empty CHAR rejected` | Lexer direct |
 | PR07 stringLiteral | `empty STRING literal`; `unterminated STRING rejected`; `STRING literal cannot cross a physical newline` | Lexer direct |
@@ -251,10 +251,10 @@ This appendix makes the automated evidence discoverable by exact test name. Name
 | PR13 stringCharacter | `STRING body accepts an apostrophe as ordinary content`; `CHAR body accepts a double quote as its character` | Lexer direct |
 | PR14 literal | `constant declarations accept STRING BOOLEAN CHAR and DATE literals`; `parseExpression accepts a standalone Boolean condition`; `parseExpression accepts a standalone built-in call` | Parser direct/supporting |
 | PR15 letter | `identifier with underscore and digits`; `accented identifier characters are rejected` | Lexer supporting; letter predicate is exercised through complete identifiers |
-| PR16 digit | `maximum safe INTEGER literal is accepted exactly`; `INTEGER literal beyond safe range is rejected`; `REAL without fractional digit rejected` | Lexer indirect; helper predicate has no standalone test |
+| PR16 digit | `ASCII digit boundary characters zero and nine are INTEGER tokens`; `non-ASCII numeral characters are rejected as numeric starts`; `maximum safe INTEGER literal is accepted exactly`; `INTEGER literal beyond safe range is rejected` | Direct tokenizer-boundary evidence; helper remains private and is not exported solely for testing |
 | PR17 comment | `comment is ignored and newline retained`; `comment ends correctly at CR-only newline` | Lexer direct |
 | PR18 newline | `CRLF newline`; `CR-only newline`; `source positions advance across suppressed newlines`; `second-line source position` | Lexer direct |
-| PR19 lineSeparators | `blank and comment-only lines separate statements`; `blank and comment-only lines are accepted between IF clauses`; `blank and comment-only lines are accepted between CASE branches`; `blank and comment-only lines are accepted before loop terminators`; `block terminator must be on a separate line` | Parser direct; broader wrapping combinations remain partial |
+| PR19 lineSeparators | `blank and comment-only lines separate statements`; `blank and comment-only lines are accepted between IF clauses`; `blank and comment-only lines are accepted between CASE branches`; `blank and comment-only lines are accepted before loop terminators`; `block terminator must be on a separate line`; `assignment expression may continue after the assignment operator`; `multiline array bounds parse inside square brackets`; `multiline procedure parameters parse inside parentheses`; `multiline built-in function arguments parse inside parentheses` | Parser direct; additional line-wrapping combinations remain partial |
 | PR20 program | `empty program is valid`; `unexpected top-level token is rejected with a source location` | Parser direct |
 | PR21 topLevelItem | `top-level dispatcher accepts mixed declarations routines and executable statements` | Parser direct |
 | PR22 constantDeclaration | `constant declaration accepts negative REAL literal`; `constant declarations accept STRING BOOLEAN CHAR and DATE literals`; `constant declaration rejects expression value` | Parser direct |
@@ -312,3 +312,18 @@ This appendix makes the automated evidence discoverable by exact test name. Name
 3. The parser is implemented as a recursive-descent `Parser.prototype` method set. Some grammar productions are intentionally implemented inline or through shared methods (for example `functionCall` in primary-expression parsing, `arraySubscript` and `fieldAccess` in assignable/primary parsing, and `caseBranch` in CASE parsing). The absence of a one-to-one method name is not itself a missing implementation; the AST and named test evidence above are the relevant checks.
 4. The named-test map improves auditability but does not convert the matrix into a complete conformance certificate. Partial line-wrapping combinations, independent helper-level tests, and the unresolved FILE terminology remain explicit gates.
 5. The source changes in this audit only renamed duplicate test labels; no parser, lexer or semantic implementation code changed. The existing 81/81, 123/123 and 167/167 execution records are unchanged and were not rerun by those label-only edits. No GitHub Actions run was returned for the label-only commits.
+
+
+## PR04, PR16 and line-wrapping follow-up — 4 December 2026
+
+Added seven source-level regression cases on this branch:
+
+- Parser: negative INTEGER constant accepted as an INTEGER literal with value `-7` and raw spelling `-7`.
+- Lexer: ASCII boundary digits `0` and `9` are recognized as INTEGER token starts; Arabic-Indic `٣` and full-width `３` numerals are rejected rather than silently treated as ASCII digits.
+- Parser line continuation: assignment value may continue after the assignment operator; ARRAY bounds may span lines within square brackets; procedure parameter lists and built-in function argument lists may span lines within parentheses.
+
+The PR04 missing boundary case is now directly represented by a named parser test. PR16 now has direct public-tokenizer boundary evidence for the ASCII digit rule without exposing the private `isDigit` helper as a production API. It remains accurate to say that the helper itself has no standalone exported unit test.
+
+The parser and lexer test sources now contain 128 and 83 named cases respectively; semantic remains 167, for 378 total test definitions. **The seven added cases have not yet been executed in this checkpoint.** The previously recorded 371/371 pass is historical evidence only and must not be represented as a fresh pass for the expanded suites. No GitHub Actions run was returned for the two test commits.
+
+The new line-wrapping tests cover four concrete parser-level constructs, but do not establish exhaustive multiline formatting conformance. Remaining PR19 review should derive further cases from the guide grammar and representative mark schemes rather than inventing unsupported formatting rules.
