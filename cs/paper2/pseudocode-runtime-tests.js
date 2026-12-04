@@ -89,6 +89,8 @@ const leapDate=run("DECLARE StartDate : DATE\nINPUT StartDate\nOUTPUT StartDate"
 assert.equal(leapDate.ok,true,JSON.stringify(leapDate.error));assert.deepEqual(Array.from(leapDate.output),['29/02/2024']);
 const invalidDate=run("DECLARE StartDate : DATE\nINPUT StartDate",['29/02/2025']);
 assert.equal(invalidDate.ok,false);assert.equal(invalidDate.error.code,'RUNTIME_INPUT_TYPE');
+const invalidDateAssignment=runRuntime('DECLARE StartDate : DATE\nStartDate ← "31/02/2025"');
+assert.equal(invalidDateAssignment.ok,false);assert.equal(invalidDateAssignment.error.code,'RUNTIME_TYPE');
 const invalidInteger=run("DECLARE Count : INTEGER\nINPUT Count",['12.5']);
 assert.equal(invalidInteger.ok,false);assert.equal(invalidInteger.error.code,'RUNTIME_INPUT_TYPE');
 ok(`OUTPUT RIGHT("ABC", 0)
