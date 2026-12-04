@@ -238,7 +238,7 @@ This appendix makes the automated evidence discoverable by exact test name. Name
 |---|---|---|
 | PR01 identifier | `identifier with underscore and digits`; `mixed-case identifier spelling is preserved`; `accented identifier characters are rejected` | Lexer direct |
 | PR02 integerLiteral | `maximum safe INTEGER literal is accepted exactly`; `INTEGER literal beyond safe range is rejected` | Lexer direct |
-| PR03 realLiteral | `REAL without fractional digit is rejected`; `REAL literal overflow is rejected`; `REAL literal underflow is rejected` | Lexer direct |
+| PR03 realLiteral | `REAL without fractional digit rejected`; `REAL literal overflow is rejected`; `REAL literal underflow is rejected` | Lexer direct |
 | PR04 constantNumericLiteral | `constant declaration accepts negative REAL literal`; `unary minus parses in a general expression` | Parser direct/supporting; INTEGER negative-constant boundary remains a targeted gap |
 | PR05 constantLiteral | `constant declarations accept STRING BOOLEAN CHAR and DATE literals`; `constant declaration rejects expression value` | Parser direct |
 | PR06 charLiteral | `single-character CHAR literal`; `single Unicode code point CHAR literal`; `multi-character CHAR rejected`; `empty CHAR rejected` | Lexer direct |
@@ -251,7 +251,7 @@ This appendix makes the automated evidence discoverable by exact test name. Name
 | PR13 stringCharacter | `STRING body accepts an apostrophe as ordinary content`; `CHAR body accepts a double quote as its character` | Lexer direct |
 | PR14 literal | `constant declarations accept STRING BOOLEAN CHAR and DATE literals`; `parseExpression accepts a standalone Boolean condition`; `parseExpression accepts a standalone built-in call` | Parser direct/supporting |
 | PR15 letter | `identifier with underscore and digits`; `accented identifier characters are rejected` | Lexer supporting; letter predicate is exercised through complete identifiers |
-| PR16 digit | `maximum safe INTEGER literal is accepted exactly`; `INTEGER literal beyond safe range is rejected`; `REAL without fractional digit is rejected` | Lexer indirect; helper predicate has no standalone test |
+| PR16 digit | `maximum safe INTEGER literal is accepted exactly`; `INTEGER literal beyond safe range is rejected`; `REAL without fractional digit rejected` | Lexer indirect; helper predicate has no standalone test |
 | PR17 comment | `comment is ignored and newline retained`; `comment ends correctly at CR-only newline` | Lexer direct |
 | PR18 newline | `CRLF newline`; `CR-only newline`; `source positions advance across suppressed newlines`; `second-line source position` | Lexer direct |
 | PR19 lineSeparators | `blank and comment-only lines separate statements`; `blank and comment-only lines are accepted between IF clauses`; `blank and comment-only lines are accepted between CASE branches`; `blank and comment-only lines are accepted before loop terminators`; `block terminator must be on a separate line` | Parser direct; broader wrapping combinations remain partial |
@@ -273,7 +273,7 @@ This appendix makes the automated evidence discoverable by exact test name. Name
 | PR35 procedureCall | `zero-argument procedure call parses`; `guide-style zero-argument CALL without parentheses parses`; `Cambridge guide CASE example with CALL Beep parses verbatim`; `procedure call uses CALL statement` | Parser direct |
 | PR36 functionCall | `function call is an expression, not a procedure statement`; `parseExpression accepts a standalone built-in call`; `procedure cannot be used as an expression` | Parser + semantic |
 | PR37 argumentList | `function call with trailing comma is rejected`; `function argument list rejects doubled commas`; `function call rejects a leading argument comma`; `procedure call rejects a leading argument comma`; `procedure call rejects doubled argument commas` | Parser direct |
-| PR38 returnStatement | `function definition and RETURN statement`; `RETURN without a value is rejected`; `RETURN outside a function is diagnosed` | Parser + semantic |
+| PR38 returnStatement | `function definition and RETURN statement`; `RETURN without a value is rejected`; `RETURN outside a function is rejected` | Parser + semantic |
 | PR39 statementSequence | `IF with nested IF and ELSE parses`; `CASE supports same-line statements, ranges and OTHERWISE`; `blank and comment-only lines separate statements` | Parser direct/supporting |
 | PR40 statement | `top-level dispatcher accepts mixed declarations routines and executable statements`; construct-specific statement tests across PR41–PR56 | Parser broad dispatch/supporting |
 | PR41 assignmentStatement | `assignment parses target and expression`; `two-dimensional array element is an assignable target`; `array-of-record field is an assignable target`; `whole array and record variables parse as assignment targets` | Parser direct |
