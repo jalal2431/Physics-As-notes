@@ -285,21 +285,3 @@ var PseudocodeParserTests = (function () {
 
   return { run: run };
 }());
-
-      return rejected("IF A THEN\nOUTPUT A", "Expected keyword ENDIF");
-    });
-
-    test("missing NEXT is rejected", function () {
-      return rejected("FOR I ← 1 TO 2\nOUTPUT I", "Expected keyword NEXT");
-    });
-
-    return {
-      total: results.length,
-      passed: results.filter(function (x) { return x.pass; }).length,
-      failed: results.filter(function (x) { return !x.pass; }),
-      results: results
-    };
-  }
-
-  return { run: run };
-}());
