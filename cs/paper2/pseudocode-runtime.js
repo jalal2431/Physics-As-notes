@@ -6,6 +6,26 @@
 'use strict';
 function key(s){return String(s||'').toUpperCase();}
 function clone(v){if(v===null||typeof v!=='object')return v;if(Array.isArray(v))return v.map(clone);var o=Object.create(Object.getPrototypeOf(v)===null?null:Object.prototype);Object.keys(v).forEach(k=>o[k]=clone(v[k]));return o;}
+function copyValue(v,t){
+ if(!v||!t)return clone(v);
+ if(t.kind==='array'&&v.kind==='array'){
+  var sourceDims=v.dimensions||[],targetDims=t.dimensions||[];
+  if(sourceDims.length!==targetDims.length)return clone(v);
+  var values=Object.create(null);
+  function copyDimension(dim,sourceIndex,targetIndex){
+   if(dim===sourceDims.length){
+    var sourceCell=v.values[sourceIndex.join(',')];
+    if(sourceCell)values[targetIndex.join(',')]=cell(copyValue(sourceCell.value,t.elementType),t.elementType,sourceCell.constant);
+    return;
+   }
+   var sd=sourceDims[dim],td=targetDims[dim],count=sd.upper-sd.lower+1;
+   for(var offset=0;offset<count;offset++)copyDimension(dim+1,sourceIndex.concat(sd.lower+offset),targetIndex.concat(td.lower+offset));
+  }
+  copyDimension(0,[],[]);
+  return {kind:'array',dimensions:clone(targetDims),values:values,elementType:clone(t.elementType)};
+ }
+ return clone(v);
+}
 function RuntimeError(message,node,code){this.name='PseudocodeRuntimeError';this.message=message;this.code=code||'RUNTIME_ERROR';this.line=node&&node.span&&node.span.start?node.span.start.line:1;this.column=node&&node.span&&node.span.start?node.span.start.column:1;}
 RuntimeError.prototype=Object.create(Error.prototype);RuntimeError.prototype.constructor=RuntimeError;
 function env(parent){return {parent:parent||null,cells:Object.create(null)};}
@@ -107,7 +127,7 @@ function createRuntime(ast,options){
   if(t==='BOOLEAN'&&typeof value!=='boolean')fail('A BOOLEAN variable requires TRUE or FALSE.',node||target,'RUNTIME_TYPE');
   if(t==='CHAR'&&(typeof value!=='string'||value.length!==1))fail('A CHAR variable requires exactly one character.',node||target,'RUNTIME_TYPE');
   if(t==='STRING'&&typeof value!=='string')fail('A STRING variable requires text.',node||target,'RUNTIME_TYPE');
-  c.value=clone(value);
+  c.value=copyValue(value,c.type);
  }
  function fileName(node,e){var v=node.type==='Literal'?node.value:evaluate(node,e);if(typeof v!=='string'||!v)fail('A text-file identifier must resolve to a non-empty STRING.',node,'RUNTIME_FILE');return v;}
  function fileHandle(node,e){var n=fileName(node,e),h=handles[key(n)];if(!h)fail('File '+n+' is not open.',node,'RUNTIME_FILE');return h;}
@@ -147,7 +167,7 @@ function createRuntime(ast,options){
      if(!arg)fail('BYREF requires a variable argument.',node);
      local.cells[key(p.name)]=getCell(arg,e);
     }else{
-     var pt=typeOfNode(p.dataType,local),v=clone(values[i]);
+     var pt=typeOfNode(p.dataType,local),v=copyValue(values[i],pt);
      local.cells[key(p.name)]=cell(v,pt);
     }
    });
