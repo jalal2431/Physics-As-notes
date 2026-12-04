@@ -142,3 +142,8 @@ The first parser implementation is available. Direct tests: 46/46 passing; lexer
 ## Parser boundary regression
 
 Block terminators and CASE boundaries must begin on a new line after the preceding statement. The parser enforces this; parser suite 48/48 passing. Lexer continuation support after operators/commas/TO/STEP/RETURNS is covered by 69/69 lexer tests.
+
+
+## Array dimensionality parser checks
+
+Parser explicitly accepts 1D/2D array declarations and one/two-index subscripts, and rejects 3D declarations or three-index access. This aligns with AS Paper 2 syllabus Section 10.2. Parser suite 50/50 passing.
