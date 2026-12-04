@@ -120,7 +120,7 @@ No production deployment or CI run is claimed.
 Top-level file lifecycle regression suite is included in the semantic tests. Latest direct semantic suite: **77/77 passed**. File I/O remains simulated only by static state analysis; no actual file is opened or read.
 
 
-**File-identifier correlation limitation:** top-level lifecycle tracking keys filename literals and STRING variable names separately. The analyser does not currently prove that a variable and a literal (or two variables) contain the same path. Use a consistent identifier form within a file lifecycle until string-value alias analysis is implemented.
+**Remaining filename-value limitation:** the analyser now correlates literals with STRING variables when their values are established by literal assignment or STRING-to-STRING assignment, and preserves the identity through agreeing branch merges. It does not evaluate arbitrary computed STRING expressions or infer path equality without static evidence; those cases remain unresolved/unknown.
 
 ## 6. Routine/interprocedural file-lifecycle gap — 4 December 2026
 
