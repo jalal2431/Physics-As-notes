@@ -41,7 +41,7 @@
 - Paper 2 chapters map to syllabus Sections 9–12.
 - Four chapter Markdown drafts and matching HTML pages exist under `cs/paper2/`.
 - The overall Paper 2 research gate and internal four-chapter syllabus/syntax/consistency audit are recorded in `cs/paper2/RESEARCH.md`.
-- Controlling sources: the official 2027–2029 syllabus, its latest linked update (version 2, December 2025), and the official 2027–2029 pseudocode guide (Version 1, September 2024). The syllabus update clarifies paper routes and calculator use; it does not replace the syllabus content or pseudocode guide.
+- Controlling sources: the official 2027–2029 syllabus (Version 3, October 2026) and the official 2027–2029 pseudocode guide (Version 1, September 2024). The syllabus update clarifies paper routes and calculator use; it does not replace the syllabus content or pseudocode guide.
 - Internal audits passed; external teacher review, timed student trial and live browser/accessibility acceptance remain outstanding.
 - Paper 1 remains frozen and not production-released; do not promote it without owner approval.
 
@@ -866,3 +866,10 @@ Four context-dependent data-structure answers were tested with their stated surr
 - Compared with `main`, the five main HTML files have different blob SHAs on `cs/notes-quality-upgrade`; main therefore does not currently contain these exact enhanced versions. The individual `cs/chapter-2-and-inline-labs`, `cs/chapter-3-hardware`, and `cs/chapter-4-processor-fundamentals` branches are older/intermediate candidates; the Chapter 4 branch's five HTML SHAs match main, while `cs/notes-quality-upgrade` contains the cumulative enhanced versions.
 - This is branch discovery only, not a content audit or merge-readiness decision. Still to inspect: the branch's exact commit history/diff against main, all four chapters against the current 2027–2029 syllabus and source evidence, page navigation, scripts, local progress behaviour, Supabase migration requirements, and interaction/accessibility behaviour.
 - Do not merge or deploy this branch yet. Keep the Paper 1 review isolated while finishing the current Paper 2 audit.
+
+
+## Current syllabus authority correction — 4 December 2026
+
+- The official Cambridge 9618 syllabus PDF currently available for 2027–2029 is **Version 3, published October 2026**, not Version 2. Version 3's only listed change is an updated weblink on PDF p. 43; Version 2's clarification of paper routes/calculator use remains relevant. The subject-content audit is therefore not invalidated by this version change, but all future work must use Version 3 as the current authority.
+- Official source: https://www.cambridgeinternational.org/Images/721397-2027-2029-syllabus.pdf, PDF p. 48.
+- Paper 1 branch discovery follows below; the cumulative candidate is `cs/notes-quality-upgrade` at `cdd19925b84c4f606a2a3a8e0ee6199e4dce637e`. Audit remains pending; no merge/deployment.
