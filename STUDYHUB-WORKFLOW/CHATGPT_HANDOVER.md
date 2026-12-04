@@ -1171,3 +1171,14 @@ Inspected the complete repository tree at the current Paper 2 branch (276 paths;
 ### Live branch snapshot after external main update — 4 December 2026
 
 A fresh comparison shows that `main` advanced independently by one commit, `7acf28ecaa80424afedb1d99f29539daf46dbb1a` (Physics Chapter 4: Circular measure). None of the working branches includes that commit yet. Current ahead/behind counts are Paper 1 **164/1**, Paper 2 **723/1**, workshop **839/1**, AI handbook **103/1**. This is an external main-branch change, not a merge performed during this audit. Do not rebase or merge it automatically; assess the Physics-only change during the eventual integration plan.
+
+
+## Continued dashboard and Paper 1 audit — 4 December 2026
+
+- Dashboard read paths now tolerate malformed localStorage roots and nested quiz/retry records. Invalid objective statuses fall back safely; malformed history, bookmark, paper and worksheet entries are skipped; quiz answer/completion paths repair malformed chapter records before updating them.
+- Backup validation now checks nested quiz/retry record shapes and bounded JSON structure (total size, nesting, collection sizes, strings, numeric counters and prototype-sensitive keys) before mutation. New tests cover malformed/valid quiz history, malformed retry state, aggregate size and a rollback that cannot be verified. Latest suite currently contains 19 backup cases.
+- Added IPv6 MCQ and structured practice to Communication, aligned to the official 2027–2029 syllabus. Paper 1 Chapters 2–4 now contain 66 MCQs and 42 structured questions (181 labelled marks): Communication 21/13/53; Hardware 25/16/70; Processor Fundamentals 20/13/58.
+- Shared app.js, backup.js, backup-tests.js, communication.js and paper1-audit-tests.js are byte-identical across the three CS working branches.
+- Latest workshop CI run 47366437858 was pending at note time. Previous successful run 47365730258 predates the final validation and IPv6 additions; do not treat it as verification of the newest commits.
+- Branches remain separate. Current ahead/behind versus main: Paper 1 172/1, Paper 2 733/1, workshop 848/1, AI handbook 103/1. main has one independent Physics Chapter 4 commit not yet assessed for integration.
+- No merge, rebase, deployment, database mutation, force update or branch deletion. Browser acceptance and real Insert-source integration remain outstanding.
