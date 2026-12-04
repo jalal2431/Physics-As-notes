@@ -1467,9 +1467,9 @@ Explain the purpose of a structure chart and give two types of information it ca
 A structure chart shows how a problem is decomposed into modules and how the modules relate.
 
 It can show:
-- module hierarchy;
-- which modules call other modules;
-- parameters or data passed between modules;
+- module hierarchy and which modules call other modules;
+- selection relationships, where one of several alternative modules is chosen;
+- parameters and return values, including their direction;
 - repeated module calls where the notation indicates repetition.
 
 </details>
