@@ -720,6 +720,35 @@
       return hasCode(analyze("OUTPUT EOF(1)"), "SEM014");
     });
 
+    test("guide RIGHT signature rejects incorrect argument count", function () {
+      return hasCode(analyze("OUTPUT RIGHT(\"StudyHub\")"), "SEM010");
+    });
+
+    test("core LENGTH signature rejects incorrect argument count", function () {
+      return hasCode(analyze("OUTPUT LENGTH(\"abc\", 1)"), "SEM010");
+    });
+
+    test("guide MID signature rejects non-INTEGER position arguments", function () {
+      return hasCode(analyze("OUTPUT MID(\"StudyHub\", 2.5, 3)"), "SEM010");
+    });
+
+    test("guide LCASE and UCASE signatures reject incorrect argument count", function () {
+      return hasCode(analyze("OUTPUT LCASE()"), "SEM010");
+    });
+
+    test("guide INT signature rejects STRING argument", function () {
+      return hasCode(analyze("OUTPUT INT(\"3.5\")"), "SEM010");
+    });
+
+    test("guide RAND signature rejects incorrect argument count", function () {
+      return hasCode(analyze("OUTPUT RAND()"), "SEM010");
+    });
+
+    test("guide EOF signature rejects incorrect argument count", function () {
+      var source = "OPENFILE \"data.txt\" FOR READ\nOUTPUT EOF(\"data.txt\", 1)\nCLOSEFILE \"data.txt\"";
+      return hasCode(analyze(source), "SEM010");
+    });
+
     test("LEFT is not assumed to be a core guide function unless supplied by the Insert", function () {
       return hasCode(analyze("OUTPUT LEFT(\"StudyHub\", 3)"), "SEM013");
     });
