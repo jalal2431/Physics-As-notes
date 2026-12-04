@@ -4,29 +4,13 @@ const fs = require("node:fs");
 const vm = require("node:vm");
 const source = fs.readFileSync(__dirname + "/chapter.js", "utf8");
 const names = ["isRecord", "normaliseQuizRecord", "normaliseHistoryRecord", "normaliseHistoryArray"];
-const extracted = [];
-for (const name of names) {
-  const start = source.indexOf("function " + name + "(");
-  assert.notEqual(start, -1, "Missing " + name + " in chapter.js");
-  const brace = source.indexOf("{", start);
-  let depth = 0, quote = null, escaped = false, end = -1;
-  for (let i = brace; i < source.length; i++) {
-    const ch = source[i];
-    if (quote) {
-      if (escaped) escaped = false;
-      else if (ch === "\\") escaped = true;
-      else if (ch === quote) quote = null;
-      continue;
-    }
-    if (ch === "'" || ch === '"' || ch === "`") { quote = ch; continue; }
-    if (ch === "{") depth++;
-    if (ch === "}") { depth--; if (depth === 0) { end = i + 1; break; } }
-  }
-  assert.ok(end > start, "Could not extract " + name);
-  extracted.push(source.slice(start, end));
-}
+const extracted = names.map(name => {
+  const line = source.split(/\r?\n/).find(item => item.startsWith("function " + name + "("));
+  assert.ok(line, "Missing helper " + name);
+  return line;
+});
 const context = {};
-vm.runInNewContext(extracted.join("\\n") + "\\nglobalThis.api = { isRecord, normaliseQuizRecord, normaliseHistoryRecord, normaliseHistoryArray };", context);
+vm.runInNewContext(extracted.join("\n") + "\nglobalThis.api = { isRecord, normaliseQuizRecord, normaliseHistoryRecord, normaliseHistoryArray };", context);
 const api = context.api;
 function run(name, fn) {
   try { fn(); console.log("PASS " + name); }
