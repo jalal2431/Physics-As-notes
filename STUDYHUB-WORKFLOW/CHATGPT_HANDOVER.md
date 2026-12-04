@@ -17,12 +17,12 @@
 ## Current resume state — 4 December 2026 (supersedes older chronological status bullets below)
 
 ### Latest independently verified workshop state
-- Active isolated branch: `cs/pseudocode-workshop`, latest verified head `4cc92ae63374250b87bfbd2688c5632fb236ee91`. Paper 2 notes/research branch: `cs/paper2-notes`, latest verified head before this handover refresh `6ff1319923a4dd0f8923b8614129edae4ea05242`.
-- Re-fetched and directly executed committed source/test files after the implementation: lexer **77/77**, parser **81/81**, semantic analyser **95/95** (253/253 total). This is direct execution in an isolated JavaScript runtime, not GitHub Actions/CI.
+- Active isolated branch: `cs/pseudocode-workshop`, latest verified head `761b8a978964572220f4c36555e3a48cba521bbf`. Paper 2 notes/research branch: `cs/paper2-notes`, latest verified head before this handover refresh `fd9438689517308ff54c85f00df274ebe366d30a`.
+- Re-fetched and directly executed committed source/test files after the implementation: lexer **77/77**, parser **81/81**, semantic analyser **97/97** (255/255 total). This is direct execution in an isolated JavaScript runtime, not GitHub Actions/CI.
 - Re-ran parser integration against all four current Markdown chapter drafts on `cs/paper2-notes`: 210 `text` fences; 167 complete programs parsed, 13 standalone expressions parsed, 3 expression lists parsed, and 27 other text/code blocks excluded as diagrams/data/templates/non-source examples. The exclusions are not parser failures.
 - The 167 complete chapter programs were also passed through semantic analysis. Many are intentionally context fragments without their surrounding declarations, so undeclared-identifier diagnostics are expected for those fragments and must not be counted as note defects. This is not a chapter-wide semantic correctness pass.
 - Implemented: lexer, recursive-descent syntax parser, AST/diagnostics, static semantic analyser, top-level file lifecycle and routine/interprocedural file lifecycle.
-- Routine file analysis now propagates caller state through procedures and user-defined functions in expressions; maps STRING filename parameters to caller file identities; qualifies routine locals; handles BYVAL/BYREF filename reassignment; processes nested calls/branch merges; and widens recursive call paths to UNKNOWN with a warning. FILECALL01–FILECALL18 are automated and passing. `coverage.routineFileLifecycle` is true. Latest workshop status and scope are recorded in Section 68 of `cs/paper2/RESEARCH.md`.
+- Routine file analysis now propagates caller state through procedures and user-defined functions in expressions; maps STRING filename parameters to caller file identities; qualifies routine locals; handles BYVAL/BYREF filename reassignment; processes nested calls/branch merges; and widens recursive call paths to UNKNOWN with a warning. FILECALL01–FILECALL20 are automated and passing. File-flow analysis stops after direct RETURN and IF/CASE constructs that return on every path, preventing false leak reports from unreachable file statements. `coverage.routineFileLifecycle` is true. Latest workshop status and scope are recorded in Section 68 of `cs/paper2/RESEARCH.md`.
 - Still unimplemented: virtual file system, actual file contents/I/O, WRITE truncation, APPEND persistence, EOF cursor behaviour, interpreter/runtime, execution worker, debugger and execution UI.
 - Parser PR01–PR68 remains a broader conformance matrix; do not claim every production has an independent positive/negative automated test.
 - The FILE-vs-STRING filename specification wording mismatch remains unresolved. Do not invent a FILE-typed declaration.
@@ -30,7 +30,7 @@
 
 ### Immediate next actions
 1. Continue expanding parser conformance against PR01–PR68 and test exact Cambridge guide examples plus every complete chapter pseudocode example.
-2. Audit semantic analyser edge cases beyond FILECALL01–FILECALL18: parameter aliasing, recursion with file state already open, nested function side effects, and flow through early RETURN/other terminating control flow. Add regressions for any confirmed gaps.
+2. Audit semantic analyser edge cases beyond FILECALL01–FILECALL20: parameter aliasing, recursion with file state already open, nested function side effects, and flow through early RETURN/other terminating control flow. Add regressions for any confirmed gaps.
 3. Complete the Paper 2 notes research/mark-scheme cross-audit on `cs/paper2-notes`; preserve research-first workflow and validate all Sections 9–12 syllabus objectives.
 4. Keep runtime design separate. Before implementation, specify a bounded virtual file system and runtime semantics for WRITE, APPEND, READFILE, EOF, INPUT/OUTPUT and numeric edge cases.
 5. Re-run all direct suites and chapter integration after changes. Keep Paper 1 frozen and do not merge, deploy, alter production, add cloud execution or change databases.
