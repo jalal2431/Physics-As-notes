@@ -2,7 +2,7 @@
 
 **Parent specification:** `pseudocode-workshop-spec.md`  
 **Authority:** Cambridge 9618 Pseudocode Guide for Teachers, 2027–2029  
-**Status:** Grammar design draft — lexer and recursive-descent parser prototypes exist; latest direct suites: lexer 77/77 and parser 81/81; semantic analyser/interpreter are not implemented. Original concrete test vectors are in `pseudocode-workshop-test-vectors.md`.  
+**Status:** Grammar design draft — lexer (77/77), recursive-descent parser (81/81) and static semantic analyser (95/95) are implemented and directly tested. Top-level and routine/interprocedural file-lifecycle analysis is implemented; interpreter/runtime is not. Original concrete test vectors are in `pseudocode-workshop-test-vectors.md`.  
 **Target:** Paper 2 AS subset, Sections 9–12
 
 This document converts the official pseudocode conventions into an implementation-oriented grammar. It is a design aid, not a replacement for the Cambridge guide. Any syntax not explicitly required by the AS syllabus is excluded unless a later documented decision adds it.
@@ -619,3 +619,10 @@ The guide's general call templates show parentheses, including `CALL Name()` for
 ### Optional identifier after NEXT
 
 The guide's FOR template shows `NEXT <identifier>`, then explicitly describes repeating the identifier as *good practice*. Accordingly, the parser accepts both `NEXT` and `NEXT <identifier>`. If present, the identifier is preserved in the AST so a future semantic/style diagnostic can compare it with the FOR control variable; its absence is not a syntax error.
+
+
+## Current implementation status — 4 December 2026
+
+The grammar remains a design aid, not a replacement for the official Cambridge guide. The current workshop has an implemented lexer, parser and static semantic analyser. Direct suites pass: lexer **77/77**, parser **81/81**, semantic analyser **95/95**. Routine/interprocedural file lifecycle is statically analysed, including STRING filename parameter binding, nested calls, BYVAL/BYREF reassignment and recursive-call widening.
+
+The PR01–PR68 production map remains the authoritative conformance backlog; a passing 81-case parser suite is not proof that every production has an independent positive/negative test. Runtime execution, virtual files, actual I/O, debugger and UI remain unimplemented. The FILE-vs-STRING wording mismatch remains unresolved.
