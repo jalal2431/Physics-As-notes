@@ -371,3 +371,12 @@ Re-ran the parser integration against the current four Paper 2 chapter drafts (S
 The 169 complete programs were also run through the static semantic analyser as a diagnostic sweep. It produced 260 error diagnostics across 99 snippets, predominantly undeclared identifiers (SEM001) and type/shape mismatches (SEM004). These chapter blocks are often isolated worked examples that intentionally omit declarations or surrounding context, so this is not a valid full semantic correctness verdict; each diagnostic needs contextual review before it can be labelled a note defect. No semantic errors were auto-fixed.
 
 The direct standalone suites remain lexer **77/77**, parser **81/81**, semantic analyser **106/106**. The semantic analyser is static only. This integration does not claim exhaustive semantic correctness of the chapter notes or full PR01–PR68 grammar coverage.
+
+
+## 72. Parser conformance and latest verified checkpoint — 4 December 2026
+
+Added seven targeted parser negative tests for malformed top-level, array, record, IF and loop constructs. Added semantic edge cases for reversed array bounds, procedure/function arity and unresolved computed filename values. Latest direct committed-source suites: lexer **77/77**, parser **88/88**, semantic analyser **110/110** (275/275 total).
+
+Re-ran the current Sections 9–12 code fences: 212 total, comprising 169 complete programs, 13 standalone expressions, 3 expression lists and 27 excluded schematic/non-source/incomplete blocks. Every complete program and expression block parsed. A diagnostic-only semantic sweep yielded 260 errors across 99 snippets; many snippets are context fragments with declarations omitted, so this cannot be treated as a full semantic correctness result. No auto-fixes were made from those diagnostics.
+
+The PR01–PR68 map now includes new evidence for malformed top-level tokens, ARRAY OF, empty records, IF THEN/ELSE, REPEAT UNTIL and WHILE ENDWHILE. Remaining positive/negative production gaps are still open. No CI, merge, deployment, runtime execution or production modification is claimed.
