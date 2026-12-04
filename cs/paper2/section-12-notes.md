@@ -1837,9 +1837,9 @@ Marking points:
 
 ## Question 28 — Construct a state-transition diagram [4]
 
-A door-control system has two states: Locked and Unlocked.
-- Entering the correct code changes the system from Locked to Unlocked.
-- Pressing the lock button changes the system from Unlocked to Locked.
+A door-control system starts in the Locked state and has two states: Locked and Unlocked.
+- Entering the correct code unlocks the door and changes the state from Locked to Unlocked.
+- Pressing the lock button locks the door and changes the state from Unlocked to Locked.
 
 Draw or describe the state-transition diagram.
 
@@ -1849,15 +1849,16 @@ Draw or describe the state-transition diagram.
 ```mermaid
 stateDiagram-v2
     [*] --> Locked
-    Locked --> Unlocked: Correct code entered
-    Unlocked --> Locked: Lock button pressed
+    Locked --> Unlocked: Correct code entered / Door unlocked
+    Unlocked --> Locked: Lock button pressed / Door locked
 ```
 
 Marking points:
 - both states are included;
+- the initial arrow identifies Locked as the starting state;
 - the transition from Locked to Unlocked is correct;
 - the transition from Unlocked to Locked is correct;
-- each arrow is labelled with the correct event.
+- each transition is labelled with the correct input/event and resulting output/action.
 
 </details>
 
