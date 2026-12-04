@@ -437,6 +437,11 @@ var PseudocodeParserTests = (function () {
         result.diagnostics[0].message.indexOf("Expected an expression") !== -1;
     });
 
+    test("parser passes task-stated uppercase DATE format to the lexer", function () {
+      var result = PseudocodeParser.parse("D ← 04/12/2026", { dateFormat: "DD/MM/YYYY" });
+      return !!result.ast && result.diagnostics.length === 0;
+    });
+
     test("missing NEXT is rejected", function () {
       return rejected("FOR I ← 1 TO 2\nOUTPUT I", "Expected keyword NEXT");
     });
