@@ -143,3 +143,19 @@ All configured syllabus section IDs and objective-to-section mappings resolve to
 - Fresh source checks: chapter scripts compile; Chapter 2–4 HTML/JS selector references resolve; Communication/Hardware/Processor Fundamentals source is identical across all three CS branches; MCQ structures pass (20 Communication, 25 Hardware, 20 Processor questions); subnet and logic-gate calculations spot-check correctly. Workshop suites pass 371/371 and current Paper 2 notes parse sweep passes 186/186 program/expression cases (170 + 13 + 3), with 28 intentionally excluded fragments.
 - Read-only live Supabase reconciliation: project healthy; CS migration 20261202150726 applied; eight CS tables have RLS and owner-scoped CRUD policies; shared profiles and auth sign-up trigger exist. Direct schema query confirms paper-record columns match the migration and sync payload. No database writes or migration operations were performed.
 - The product branches are still not merged. Browser QA remains deferred until after merge. The AI-team operating-handbook branch is separate documentation scope and should not be merged into the product without a separate explicit scope decision.
+
+
+### 4 December 2026 — Current branch and documentation integration map
+
+| Branch | Ahead of main | Behind main | Scope |
+|---|---:|---:|---|
+| cs/notes-quality-upgrade | 140 | 0 | Paper 1 CS chapters, dashboard and shared sync fixes |
+| cs/paper2-notes | 642 | 0 | Canonical Paper 2 notes/research plus shared CS integration |
+| cs/pseudocode-workshop | 749 | 0 | Workshop lexer/parser/semantic analyser/tests plus Paper 2 content now synchronized |
+| ai-team/operating-handbook | 103 | 0 | Workflow documentation and archived prior AI-team plan; no product code |
+
+**Verified convergence:** app.js, sync.js, chapter.js, communication.js, hardware.js and processor-fundamentals.js have identical blobs across the three product branches. All five CS pages pin Supabase JS 2.120.0 with config → SDK → sync script order. Sections 9–12 HTML and Markdown notes are identical across the Paper 2 notes and workshop branches. The migration, config.js and source README are identical across the product branches.
+
+**Documentation conflict resolution proposal (not executed):** take the current 4 December CHATGPT_HANDOVER.md and branch integration plan from cs/paper2-notes as the active checkpoint. Bring in STUDYHUB-WORKFLOW/README.md and CLAUDE_GUIDE.md from ai-team/operating-handbook as current independent-assistant instructions. The AI branch's 3 December CHATGPT_HANDOVER.md contains stale product status and must not replace the newer handover. STUDYHUB-AI/ is explicitly marked archived; preserve it as historical reference if desired, but never treat its old Cursor/AlphaCode orchestration as active instructions. No merge or file deletion is authorized by this plan.
+
+**Remaining gates:** finish source/content audits and review partial PR/SEM coverage rows; prepare explicit merge order and conflict list; owner approves merge; then merge product branches and current workflow docs with history preserved; only after merge run side-by-side browser QA. No deployment or database migration is part of this sequence without separate approval.
