@@ -343,3 +343,8 @@ Added `pseudocode-workshop-production-traceability.md`, mapping all 68 EBNF prod
 ## Latest malformed-input test checkpoint — 4 December 2026
 
 Expanded the parser suite with malformed separator/argument/parameter lists, invalid assignment targets, missing field identifiers and missing unary/logical/arithmetic operands. Added a lexer regression for STRING literals crossing physical newlines. Current direct tests: lexer **72/72**, parser **80/80**. These are syntax/lexical tests only; SEM01–SEM48 remain unexecuted semantic/runtime acceptance requirements.
+
+
+## DATE format casing correction — 4 December 2026
+
+The lexer now normalises task-stated DATE format tokens to lowercase before validation, accepting DD/MM/YYYY and mixed-case forms. Supported formats are any ordering of dd, mm and yyyy exactly once with a consistent separator (/,-,.); unsupported token combinations or inconsistent separators are rejected. The parser passes the explicit option through. Direct suites: lexer **77/77**, parser **81/81**.
