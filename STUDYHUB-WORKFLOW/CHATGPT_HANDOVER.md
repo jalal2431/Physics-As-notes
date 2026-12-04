@@ -380,3 +380,11 @@
 - Added SEM49–SEM53 for active Insert registry loading, historical DATE signatures, union argument types, additional string/character functions and unknown historical functions.
 - Design rule: guide functions are core; Insert additions are per-question context. Function names remain identifiers, not lexer keywords. Future semantic analysis must check exact arity, argument types and return types.
 - No semantic analyser has been implemented yet; SEM49–SEM53 are planned acceptance cases only.
+
+
+## Initial static semantic analyser checkpoint — 4 December 2026
+- Added pseudocode-semantic-analyser.js and pseudocode-semantic-tests.js on cs/pseudocode-workshop.
+- Direct semantic suite: **62/62 passed**.
+- Static coverage: declarations, scalar/array/record types, expression inference, assignments, conditions, loops/CASE typing, procedure/function signatures/calls/BYREF/returns, guide and active Insert function registry, file identifier types, READFILE STRING target and WRITEFILE STRING data.
+- Added pseudocode-semantic-analysis-design.md and pseudocode-semantic-coverage.md; SEM01–SEM53 status is mapped individually.
+- File open-mode lifecycle, virtual file system, runtime INPUT/OUTPUT, numeric runtime behaviour, interpreter, debugger and worker remain unimplemented. Do not claim full semantic conformance.
