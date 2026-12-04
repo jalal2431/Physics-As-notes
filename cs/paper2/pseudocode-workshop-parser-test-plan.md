@@ -5,7 +5,7 @@
 **Status:** Parser prototype implemented; this document remains the test plan and conformance backlog.  
 **Related documents:** `pseudocode-workshop-grammar.md`, `pseudocode-workshop-grammar-coverage.md`, `pseudocode-workshop-test-vectors.md`
 
-This document turns the highest-risk grammar gaps into concrete parser-level tests. The recursive-descent parser prototype is implemented; the latest direct parser suite is 88/88 and the lexer suite is 77/77. The PR01–PR68 table remains a broader planned grammar conformance matrix; not every row is independently automated yet.
+This document turns the highest-risk grammar gaps into concrete parser-level tests. The recursive-descent parser prototype is implemented; the latest direct parser suite is 98/98 and the lexer suite is 77/77. The PR01–PR68 table remains a broader planned grammar conformance matrix; not every row is independently automated yet.
 
 ## 1. Parser test contract
 
@@ -489,3 +489,10 @@ Latest direct committed-source suites: lexer **77/77**, parser **81/81**, semant
 Added seven parser tests for unexpected top-level tokens, missing ARRAY OF, empty record declarations, missing IF THEN, duplicate ELSE, missing REPEAT UNTIL, and missing WHILE ENDWHILE. These improve negative evidence for PR20, PR26, PR29, PR44, PR50 and PR51, with separator evidence also informing PR19. Parser suite: **88/88**.
 
 Added semantic cases for reversed constant array bounds, function/procedure call arity, and refusing to infer literal filename identity from a computed STRING expression. Semantic suite: **110/110**; lexer suite: **77/77**. Runtime semantics remain separate and unimplemented.
+
+
+## 20. Malformed file/routine/I-O/CASE parser cases — 4 December 2026
+
+Added ten parser regressions for missing OPENFILE mode or filename, missing READFILE destination, missing WRITEFILE expression, missing CASE terminator, missing function RETURNS, malformed procedure parameter colon, missing INPUT target, missing OUTPUT expression and missing ARRAY element type. Parser suite: **98/98**; lexer: **77/77**; semantic analyser: **110/110**.
+
+These improve negative coverage for the corresponding productions but do not establish independent positive/negative coverage for every PR01–PR68 production.
