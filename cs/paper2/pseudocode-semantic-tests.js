@@ -153,6 +153,22 @@
       return hasCode(analyze("DECLARE I : INTEGER\nFOR I ← 1.5 TO 4\nOUTPUT I\nNEXT I"), "SEM009");
     });
 
+    test("FOR control variable must be INTEGER", function () {
+      return hasCode(analyze("DECLARE I : REAL\nFOR I ← 1 TO 3\nOUTPUT I\nNEXT I"), "SEM009");
+    });
+
+    test("FOR end bound must be INTEGER", function () {
+      return hasCode(analyze("DECLARE I : INTEGER\nFOR I ← 1 TO 3.5\nOUTPUT I\nNEXT I"), "SEM009");
+    });
+
+    test("FOR STEP must be INTEGER", function () {
+      return hasCode(analyze("DECLARE I : INTEGER\nFOR I ← 1 TO 3 STEP 0.5\nOUTPUT I\nNEXT I"), "SEM009");
+    });
+
+    test("negative INTEGER STEP is accepted by static type analysis", function () {
+      return noErrors(analyze("DECLARE I : INTEGER\nFOR I ← 3 TO 1 STEP -1\nOUTPUT I\nNEXT I"));
+    });
+
     test("mismatched NEXT identifier produces a consistency warning", function () {
       return hasWarning(analyze("DECLARE I : INTEGER\nFOR I ← 1 TO 3\nOUTPUT I\nNEXT J"), "SEM009");
     });
