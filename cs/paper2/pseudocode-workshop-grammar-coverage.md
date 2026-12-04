@@ -149,3 +149,6 @@ Block terminators and CASE boundaries must begin on a new line after the precedi
 Parser explicitly accepts 1D/2D array declarations and one/two-index subscripts, and rejects 3D declarations or three-index access. This aligns with AS Paper 2 syllabus Section 10.2. Parser suite 50/50 passing.
 
 - Parser regression suite: **56/56 passing**, including 1D/2D arrays, record field access, procedure/function declarations and calls, all text-file statement forms, control flow and expression precedence. Full PR01–PR68 production test matrix remains the exhaustive backlog.
+
+
+Latest direct tests: lexer 71/71 and parser 57/57. Chapter integration remains 167 complete programs, 13 expressions and 3 expression lists parsed from 210 text fences; 27 non-complete examples excluded. Vector pseudocode blocks: 13/13 parsed; expected-output fixture excluded.
