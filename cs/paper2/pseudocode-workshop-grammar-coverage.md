@@ -125,3 +125,5 @@ Lexer-level coverage now includes the default `dd/mm/yyyy` and explicitly config
 The grammar currently has 68 named productions. Parser test plan Section 13 assigns each production a positive and negative case (PR01–PR68). These are required planned tests, not implemented or executed tests. The parser implementation gate remains closed until the matrix is automated or a production's non-independent negative case is explicitly justified. Lexer tests do not substitute for parser production tests.
 
 - Mixed-case identifier convention: non-blocking `STYLE_IDENTIFIER_MIXED_CASE` warnings for multi-character names lacking both uppercase and lowercase letters; one-character conventional names are exempt.
+
+- Built-in function identifiers `RIGHT`, `LENGTH`, `MID`, `LCASE`, `UCASE`, `INT`, `RAND`, `EOF` are exempt from the mixed-case identifier style warning because the guide presents them uppercase; they remain identifier tokens, not reserved keywords.
