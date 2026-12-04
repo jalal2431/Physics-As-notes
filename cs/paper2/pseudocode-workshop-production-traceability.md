@@ -1,0 +1,100 @@
+# Paper 2 pseudocode production-to-test traceability
+
+**Branch:** `cs/pseudocode-workshop`  
+**Purpose:** Map every named EBNF production to its implementation path and current test evidence without overstating completeness.
+
+## Current verified baseline
+
+- Grammar: 68 named productions.
+- Lexer suite: 71/71 passing.
+- Parser suite: 71/71 passing.
+- Four-chapter syntax integration: 210 text fences = 167 complete programs, 13 standalone expressions, 3 expression lists, and 27 deliberately schematic/incomplete/non-source teaching blocks.
+- The parser is syntax-only. This matrix does not prove type correctness, runtime behaviour, algorithm correctness or full Paper 2 syllabus coverage.
+- “Direct” means a named test specifically exercises the production or its central construct. “Indirect” means the production is exercised through a containing production. “Partial” means at least one important positive/negative path remains to be added.
+
+## Production traceability
+
+| PR | Production | Implementation | Current test evidence | Coverage note |
+|---|---|---|---|---|
+| PR01 | `identifier` | Lexer identifier scanner | identifier with underscore and digits; mixed-case spelling preserved; accented identifiers rejected | Direct lexical tests |
+| PR02 | `integerLiteral` | Lexer integer scanner | maximum safe INTEGER accepted; unsafe INTEGER rejected | Direct lexical tests |
+| PR03 | `realLiteral` | Lexer REAL scanner | REAL without fractional digit rejected; overflow/underflow rejected | Direct lexical tests |
+| PR04 | `constantNumericLiteral` | Parser parseConstantLiteral | negative REAL constant accepted; minus remains unary token | Direct parser tests |
+| PR05 | `constantLiteral` | Parser parseConstantLiteral | STRING/BOOLEAN/CHAR/DATE constants accepted; expression value rejected | Direct parser tests |
+| PR06 | `charLiteral` | Lexer CHAR scanner | single and Unicode code-point CHAR; empty/multiple CHAR rejected | Direct lexical tests |
+| PR07 | `stringLiteral` | Lexer STRING scanner | empty STRING accepted; unterminated STRING rejected | Direct lexical tests |
+| PR08 | `booleanLiteral` | Lexer BOOLEAN token classification | TRUE/FALSE are BOOLEAN_LITERAL; Boolean constants parse | Direct lexer/parser tests |
+| PR09 | `dateLiteral` | Lexer date scanner/calendar validator | valid leap DATE; invalid calendar/year zero; configured formats | Direct lexical tests |
+| PR10 | `twoDigits` | DATE format validation | day/month components in configured formats | Indirect DATE tests |
+| PR11 | `fourDigits` | DATE format validation | year component in configured formats; year zero rejected | Indirect DATE tests |
+| PR12 | `oneCharacter` | Unicode CHAR validation | one Unicode code point accepted; multiple rejected | Direct lexical tests |
+| PR13 | `stringCharacter` | STRING body scanner | empty STRING and quote/newline termination cases | Indirect lexical tests |
+| PR14 | `literal` | Parser literal and primary-expression handling | constant literals and standalone expressions | Direct/indirect parser tests |
+| PR15 | `letter` | ASCII identifier-start predicate | letter-starting identifier accepted; accented start rejected | Direct lexical tests |
+| PR16 | `digit` | ASCII numeric predicate | INTEGER/REAL scanning and malformed numeric literals | Indirect lexical tests |
+| PR17 | `comment` | Lexer // comment handling | comments ignored; CR-only comment termination | Direct lexical tests |
+| PR18 | `newline` | Lexer newline normalisation | LF/CRLF/CR and source-position tests | Direct lexical tests |
+| PR19 | `lineSeparators` | Parser newline-aware statement sequences | block terminator and ENDCASE line-boundary tests | Partial parser coverage |
+| PR20 | `program` | Parser parseProgram | empty program and chapter integration | Direct parser/integration tests |
+| PR21 | `topLevelItem` | Parser parseTopLevelItem | declarations, routines and executable statements | Indirect parser tests |
+| PR22 | `constantDeclaration` | Parser parseConstantDeclaration | literal constants accepted; expression constants rejected | Direct parser tests |
+| PR23 | `variableDeclaration` | Parser parseVariableDeclaration | all six scalar types parse | Direct parser tests |
+| PR24 | `typeReference` | Parser parseTypeReference | scalar, array and declared-record types | Indirect parser tests |
+| PR25 | `scalarType` | Parser scalar type branch | all six scalar types parse | Direct parser tests |
+| PR26 | `arrayType` | Parser parseArrayType | 1D/2D arrays; nested and 3D arrays rejected | Direct parser tests |
+| PR27 | `arrayElementType` | Parser parseArrayElementType | scalar/record element forms; nested ARRAY rejected | Direct/indirect parser tests |
+| PR28 | `bound` | Parser expression parsing for bounds | expression and identifier bounds parse; integer-only constraint is semantic | Direct syntax test; semantic pending |
+| PR29 | `recordTypeDeclaration` | Parser parseRecordTypeDeclaration | record type and fields parse | Direct parser test |
+| PR30 | `recordFieldDeclaration` | Record field declaration loop | record field declarations parse | Indirect parser test |
+| PR31 | `procedureDefinition` | Parser parseProcedureDefinition | non-empty procedure; empty body rejected; parameter modes | Direct parser tests |
+| PR32 | `functionDefinition` | Parser parseFunctionDefinition | function return type and RETURN; empty body rejected | Direct parser tests |
+| PR33 | `parameterList` | Parser parseParameterList | mode continuation; trailing comma rejected | Direct parser tests |
+| PR34 | `parameter` | Parser parameter loop | BYVAL/BYREF/default mode representation | Direct parser test |
+| PR35 | `procedureCall` | Parser parseProcedureCall | CALL P, CALL P(), CALL P(args), exact guide CALL Beep | Direct parser tests |
+| PR36 | `functionCall` | Parser primary-expression call branch | function call in expression; standalone built-in call | Direct parser tests |
+| PR37 | `argumentList` | Parser parseArgumentList | trailing argument comma rejected | Direct parser test; more malformed variants useful |
+| PR38 | `returnStatement` | Parser parseReturnStatement | function definition and RETURN | Direct parser test; return path/type semantic pending |
+| PR39 | `statementSequence` | Parser parseStatementSequence | multi-statement blocks and newline/terminator checks | Direct/indirect parser tests |
+| PR40 | `statement` | Parser parseStatement dispatch | all statement families used across suite | Broad indirect coverage |
+| PR41 | `assignmentStatement` | Parser parseAssignmentStatement | target/expression assignment; array slice rejected | Direct parser tests |
+| PR42 | `inputStatement` | Parser parseInputStatement | INPUT accepts record field target | Direct parser test |
+| PR43 | `outputStatement` | Parser parseOutputStatement | comma-separated values; trailing comma rejected | Direct parser tests |
+| PR44 | `ifStatement` | Parser parseIfStatement | nested IF/ELSE; missing ENDIF rejected | Direct parser tests |
+| PR45 | `caseStatement` | Parser parseCaseStatement | same-line statements, ranges, OTHERWISE, guide CASE example | Direct parser tests |
+| PR46 | `caseBranch` | CASE branch loop | same-line statement and empty branch rejection | Direct parser tests |
+| PR47 | `caseValue` | Parser parseCaseValue | single labels and inclusive ranges | Direct parser test; range typing semantic pending |
+| PR48 | `otherwiseBranch` | OTHERWISE body handling | OTHERWISE must be final; non-final branch rejected | Direct parser test |
+| PR49 | `forStatement` | Parser parseForStatement | STEP, bare NEXT, NEXT identifier, missing NEXT | Direct parser tests; loop execution semantics pending |
+| PR50 | `repeatStatement` | Parser parseRepeatStatement | REPEAT/UNTIL syntax | Direct parser test; at-least-once runtime behaviour pending |
+| PR51 | `whileStatement` | Parser parseWhileStatement | WHILE/ENDWHILE syntax | Direct parser test; pre-condition execution pending |
+| PR52 | `fileStatement` | Parser file-statement dispatch | text-file operations; invalid OPENFILE mode | Direct/indirect parser tests |
+| PR53 | `openFileStatement` | Parser parseOpenFileStatement | string literal and variable file identifiers; mode validation | Direct parser tests |
+| PR54 | `readFileStatement` | Parser parseReadFileStatement | full guide file example; non-assignable destination rejected | Direct parser tests |
+| PR55 | `writeFileStatement` | Parser parseWriteFileStatement | WRITEFILE file identifier and expression | Direct parser test |
+| PR56 | `closeFileStatement` | Parser parseCloseFileStatement | missing file identifier rejected | Direct parser test |
+| PR57 | `assignable` | Parser parseAssignable | record field, array-of-record field, slice assignment rejection | Direct parser tests |
+| PR58 | `arraySubscript` | Array access parsing | 2D access; 3D access rejected | Direct parser tests |
+| PR59 | `fieldAccess` | Dot-field access parsing | record field and chained array-of-record field access | Direct parser tests |
+| PR60 | `primaryExpression` | Parser parsePrimaryExpression | literal, function call, field access, parenthesised expression | Direct parser tests |
+| PR61 | `unaryExpression` | Parser parseUnaryExpression | general unary minus and negative constants | Direct parser tests |
+| PR62 | `multiplicative` | Parser parseMultiplicativeExpression | multiplication precedence; DIV/MOD associativity | Direct parser tests |
+| PR63 | `additive` | Parser parseAdditiveExpression | subtraction associativity and concatenation examples | Direct/indirect parser tests |
+| PR64 | `relational` | Parser parseRelationalExpression | chained comparisons rejected | Direct parser test |
+| PR65 | `notExpression` | Parser parseNotExpression | NOT before AND | Direct parser test |
+| PR66 | `andExpression` | Parser parseAndExpression | AND precedence over OR | Direct parser test |
+| PR67 | `orExpression` | Parser parseOrExpression | OR precedence and Boolean conditions | Direct parser tests |
+| PR68 | `expression` | Parser parseExpression | conditions, expression lists, precedence, missing operands | Broad direct parser coverage |
+
+## Separate semantic/runtime gate
+
+The PR matrix is syntax-oriented. SEM01–SEM48 remain separate acceptance requirements for type checking, compatible assignment and array/record shape; numeric semantics; loop execution; CASE matching; routine resolution/arity/parameter modes/return paths; built-in signatures; typed INPUT; text-file lifecycle; DATE propagation; and the unresolved FILE declaration wording.
+
+No SEM case is claimed as passing runtime behaviour because no semantic analyser or interpreter exists.
+
+## Next audit priorities
+
+1. Map each PR row to exact automated test names or document why a separate negative test is not meaningful.
+2. Expand lexical tests for string-body edge cases and grammar-helper boundaries where required.
+3. Add parser tests for malformed parameter/argument lists, malformed file statements and any uncovered CASE/loop edge.
+4. Keep semantic/runtime tests separate from syntax tests and do not mark them complete until executable.
+5. Re-run chapter integration after every parser change and manually inspect any newly rejected complete pseudocode example.
