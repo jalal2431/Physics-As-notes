@@ -739,3 +739,13 @@ A deeper Section 11 loop-semantics review found an over-generalised sentence: th
 ## Official syllabus version correction — 4 December 2026
 
 A fresh check of Cambridge's live official 2027–2029 9618 syllabus PDF shows **Version 3, published October 2026**, superseding the Version 2 (December 2025) update referenced in earlier checkpoints. Version 3 changes only a weblink on PDF p. 43; Version 2's paper-route/calculator clarification remains recorded. No subject-content change is listed in Version 3, so the Section 9–12 content audit remains applicable, but all future checks must cite Version 3 as the current syllabus authority. Official source: https://www.cambridgeinternational.org/Images/721397-2027-2029-syllabus.pdf, PDF p. 48 (changes table).
+
+
+## Correction to syllabus-version statement — 4 December 2026
+
+The immediately preceding note claiming a Version 3 (October 2026) syllabus was incorrect and is superseded. A fresh check of Cambridge's official qualification page and its official 2027–2029 syllabus update PDF confirms that the latest published update is **Version 2, published December 2025**. The official update lists only a clarification on which papers are taken for each level and calculator use (page 11); it does not announce a Version 3. The base syllabus PDF still displays Version 1, with the Version 2 update document serving as the latest change notice. Use Version 2 as the current syllabus authority until Cambridge publishes a newer update.
+
+Official sources:
+- Qualification page: https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-computer-science-9618/
+- Official Version 2 update: https://www.cambridgeinternational.org/Images/747147-2027-2029-syllabus-update.pdf
+- Base syllabus PDF: https://www.cambridgeinternational.org/Images/721397-2027-2029-syllabus.pdf
