@@ -703,6 +703,26 @@
       return hasCode(analyze(source), "SEM012");
     });
 
+    test("REPEAT with an unconditional RETURN satisfies function completeness", function () {
+      var source = "FUNCTION RepeatValue() RETURNS INTEGER\nREPEAT\nRETURN 1\nUNTIL TRUE\nENDFUNCTION";
+      return !hasCode(analyze(source), "SEM012");
+    });
+
+    test("REPEAT with a conditional path that can fall through does not prove completeness", function () {
+      var source = "FUNCTION MaybeRepeat(Flag : BOOLEAN) RETURNS INTEGER\nREPEAT\nIF Flag THEN\nRETURN 1\nELSE\nOUTPUT 2\nENDIF\nUNTIL TRUE\nENDFUNCTION";
+      return hasCode(analyze(source), "SEM012");
+    });
+
+    test("WHILE containing RETURN does not prove function completeness", function () {
+      var source = "FUNCTION MaybeWhile() RETURNS INTEGER\nWHILE TRUE\nRETURN 1\nENDWHILE\nENDFUNCTION";
+      return hasCode(analyze(source), "SEM012");
+    });
+
+    test("FOR containing RETURN does not prove function completeness", function () {
+      var source = "FUNCTION MaybeFor() RETURNS INTEGER\nDECLARE I : INTEGER\nFOR I <- 1 TO 3\nRETURN I\nNEXT I\nENDFUNCTION";
+      return hasCode(analyze(source), "SEM012");
+    });
+
     test("a guaranteed return followed by unreachable statements still proves completeness", function () {
       var source = "FUNCTION Value() RETURNS INTEGER\nRETURN 7\nOUTPUT 99\nENDFUNCTION";
       return !hasCode(analyze(source), "SEM012");
