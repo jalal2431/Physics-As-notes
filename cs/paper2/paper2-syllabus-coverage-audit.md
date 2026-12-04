@@ -215,3 +215,15 @@ Corrected the exercise so ReadOrder both reads and validates the order, then ret
 This aligns the exercise with the mark-scheme emphasis on correctly interconnected modules, all and only required parameters, and the selection diamond. The June 2023 examiner report specifically notes that candidates often missed the diamond when the question said "either". The exact marker labels and directions remain scenario-dependent; the pseudocode guide itself does not define structure-chart symbols.
 
 Focused post-edit check: Section 12 contains 19 `text` fences and 7 Mermaid diagrams; its HTML has 19 matching PRE blocks and one SVG diagram. The revised Question 27 scenario, hierarchy, ReadOrder return-flow instruction and marking guidance are present in both Markdown and HTML. A full all-block parity re-run is not claimed by this focused check.
+
+
+## ADT edge-case and delivery consistency review — 4 December 2026
+
+A targeted Section 10 review against syllabus §10.4 added two clarifications without expanding the Paper 2 requirement into ADT implementation pseudocode:
+
+- **Circular queue state:** explains why a circular queue needs a consistent full/empty convention when Front and Rear wrap, with common representation choices (item count, explicit flag, or one reserved slot). Candidates are told to follow the convention given rather than assume Front = Rear has one universal meaning.
+- **Linked-list boundary operations:** adds a compact table for insertion at the beginning, deletion at the beginning, deletion at the end, insertion into an empty list, and deletion of the only node. It clarifies the Start and terminal-link changes and retains the array-index/null-marker model.
+
+The Section 10 HTML was found to have the whole-record assignment example in a different location from the Markdown source. It has been moved to the matching position. After these edits, all **74/74** Markdown text pseudocode fences match the 74 HTML PRE blocks in exact order after entity decoding. No duplicate HTML IDs were found. The queue and linked-list additions are present in both versions.
+
+Latest direct-source regression suites re-run from fetched workshop source: lexer **81/81**, parser **123/123**, semantic analyser **167/167**, total **371/371**, zero failures. Isolated JavaScript execution; not CI. External teacher review and timed learner testing remain open.
