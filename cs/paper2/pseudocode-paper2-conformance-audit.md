@@ -200,7 +200,7 @@ These are acceptance criteria only. They have not been executed because parser, 
 
 ## Final audit actions and current blockers — 4 December 2026
 
-The 50-case lexer inventory is complete. Remaining work is not more keyword counting: implement the parser and execute positive/negative cases for every grammar production; execute SEM01–SEM37; add configurable DATE literal formats (the current lexer supports only dd/mm/yyyy); resolve the syllabus FILE type/declaration mismatch without inventing syntax; add the exam-style case lint; and complete a deeper accuracy review of the Paper 2 notes' algorithm and software-development content. The 37 SEM cases are planned acceptance tests, not passing tests. The parser, AST, semantic analyser and interpreter remain unimplemented.
+The 50-case lexer inventory is complete. Remaining work is not more keyword counting: implement the parser and execute positive/negative cases for every grammar production; execute SEM01–SEM37; continue testing configurable DATE literal formats across all guide-relevant question formats; resolve the syllabus FILE type/declaration mismatch without inventing syntax; add the exam-style case lint; and complete a deeper accuracy review of the Paper 2 notes' algorithm and software-development content. The 37 SEM cases are planned acceptance tests, not passing tests. The parser, AST, semantic analyser and interpreter remain unimplemented.
 
 
 ## Configurable DATE format implementation checkpoint — 4 December 2026
