@@ -61,7 +61,7 @@ The intended supported subset covers the pseudocode required across Paper 2 Sect
 - `INTEGER`, `REAL`, `CHAR`, `STRING`, `BOOLEAN`, `DATE`. The AS syllabus §10.1 also lists ARRAY and FILE in its pseudocode data-type parenthesis; ARRAY is implemented as a structural type, while FILE's declaration status is unresolved because the guide's text-file syntax uses a filename literal or STRING variable and shows no FILE variable declaration. Do not present this mismatch as settled.
 - Keywords are uppercase; identifiers use mixed case, are case-insensitive, begin with a letter and contain only letters, digits or underscores. Reserved keywords cannot be identifiers.
 - Integer literals use denary notation. REAL literals contain at least one digit on each side of the decimal point. CHAR literals use single quotes; STRING literals use double quotes and may be empty. BOOLEAN literals are `TRUE` and `FALSE`.
-- DATE values are valid calendar dates, normally written `dd/mm/yyyy`; the task's stated date format must be followed and the value should be treated explicitly as DATE.
+- DATE values are valid calendar dates, normally written `dd/mm/yyyy`; the task's stated date format must be followed and the value should be treated explicitly as DATE. The current lexer only supports the default `dd/mm/yyyy` literal form; task-stated alternative formats need a configurable lexer/parser option and remain an open conformance gap.
 - `DECLARE` uses one identifier per declaration: `DECLARE Identifier : DataType`.
 - `CONSTANT Identifier = LiteralValue` accepts a literal only; do not allow a variable, another constant or an expression as the constant value.
 - Assignment using `←`.
