@@ -599,7 +599,7 @@ The grammar has been manually cross-checked against the current Section 9–12 n
 
 ## Configurable DATE literal format (lexer API)
 
-The grammar's canonical DATE example remains `dd/mm/yyyy`. Where a question explicitly states another numeric DATE format, the editor/parser must call `PseudocodeLexer.lex(source, { dateFormat: "..." })`. Supported formats are `dd/mm/yyyy`, `mm/dd/yyyy`, `dd-mm-yyyy`, `mm-dd-yyyy`, `yyyy-mm-dd` and `yyyy/mm/dd`; the default is `dd/mm/yyyy`. This is a configurable lexical rule, not a claim that all six forms are always interchangeable in an exam. Never infer the date format from a candidate's locale. The configured format is validated as a real Gregorian date before emitting DATE_LITERAL.
+The grammar's canonical DATE example remains `dd/mm/yyyy`. Where a question explicitly states another numeric DATE format, the editor/parser must call `PseudocodeLexer.lex(source, { dateFormat: "..." })`. The format must contain `dd`, `mm` and `yyyy` exactly once, in any order, separated consistently by `/`, `-` or `.`; the default is `dd/mm/yyyy`. This is a configurable lexical rule, not a claim that all forms are always interchangeable in an exam. Never infer the date format from a candidate's locale. The configured format is validated as a real Gregorian date before emitting DATE_LITERAL.
 
 
 ## Exam-style keyword casing diagnostics
