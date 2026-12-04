@@ -657,3 +657,8 @@ Verification:
 - Semantic sweep of parser-valid examples is diagnostic-only because many examples are intentionally isolated. The one function-return completeness diagnostic is the deliberate incorrect example in Question 23; no SEM002 type-compatibility or SEM005 array-bound diagnostics were found.
 
 No production merge/deployment. Continue the manual question/answer validation against syllabus, pseudocode guide and past-paper mark schemes. External teacher review and timed learner testing remain open.
+
+
+## Diagnostic-code correction — 4 December 2026
+
+Caught and corrected a diagnostic namespace collision in the semantic analyser. SEM014 was already used for file-identifier and file-lifecycle errors, so active Insert metadata validation now uses SEM015. Six Insert metadata tests assert SEM015; existing file lifecycle tests continue to assert SEM014. Latest direct-source tests: lexer 81/81, parser 123/123, semantic 167/167 (**371/371**, zero failures). Not CI.
