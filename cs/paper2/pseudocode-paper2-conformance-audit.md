@@ -149,3 +149,20 @@ The pseudocode guide defines the notation; the syllabus defines what Paper 2 can
 ## Lexer edge-case regression checkpoint — 4 December 2026
 
 Four additional tests now verify: (1) keyword raw spelling is retained even though the token value is normalized, enabling a future exam-style uppercase warning; (2) mixed-case identifier spelling is preserved; (3) accented identifier characters are rejected; and (4) an exact dd/mm/yyyy DATE token remains distinct from ordinary slash-division sequences. The re-fetched lexer and test suite were executed together: **50/50 passed**. This still does not test parser grammar, type checking or runtime semantics.
+
+
+## Full Paper 2 chapter example lexer pass — 4 December 2026
+
+A new static integration check extracted every fenced Markdown block labelled text, pseudocode or with no language label from the four Section 9–12 note files and passed each candidate block to the current saved lexer. Results:
+
+| Chapter | Candidate blocks | Lexically accepted | Excluded/non-pseudocode blocks |
+|---|---:|---:|---:|
+| Section 9 | 62 | 62 | 0 |
+| Section 10 | 72 | 64 | 8 |
+| Section 11 | 39 | 38 | 1 |
+| Section 12 | 37 | 36 | 1 |
+| **Total** | **210** | **200** | **10** |
+
+All ten failures were manually inspected and are not pseudocode: Section 10 contains two delimited/encrypted data-line examples and six stack/queue/linked-list diagrams; Section 11 contains a structure-chart tree; Section 12 contains a structure-chart tree. No actual pseudocode example was identified among the failures. This is a lexer-only integration check: it does not establish grammar acceptance, type correctness or algorithmic correctness. It also does not mean every one of the 200 lexed blocks is a complete standalone program; many are fragments.
+
+The Markdown chapter files were re-fetched from the current notes branch. A separate targeted vocabulary scan also found the expected Section 9–12 syllabus terms in their relevant chapters, but word presence is not a depth/accuracy review. The 224-block historical scan count includes additional fenced blocks in other languages; the 210 count above is the exact subset passed to the pseudocode lexer.
