@@ -838,3 +838,12 @@ Four context-dependent data-structure answers were tested with their stated surr
 - Markdown/HTML synchronized for Sections 10 and 11. Section 12 unchanged.
 - Workshop source untouched. No fresh 371/371 test run is claimed; latest recorded baseline remains 371/371 direct-source tests, not CI.
 - No production changes, merges or deployments.
+
+
+### Verification record — latest Paper 2 notes continuation (4 December 2026)
+
+- Branch: `cs/paper2-notes`; latest saved head before this verification note: `2686bf53e3737050cfdaed850a541ccb3de59151`.
+- Section 10 and 11 Markdown/HTML are synchronized. Section 12 was audited and left unchanged.
+- All four chapter pages re-fetched and checked: exact ordered text-block parity S9 24/24, S10 75/75, S11 98/98, S12 19/19 (Mermaid excluded); zero duplicate IDs and zero broken in-page anchors.
+- No pseudocode workshop source changed and no new 371/371 run is claimed. Existing recorded direct-source baseline remains 371/371, not CI.
+- No production changes, merges or deployments.
