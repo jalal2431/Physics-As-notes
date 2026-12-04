@@ -401,3 +401,13 @@ A fresh comparison shows that `main` advanced independently by one commit, `7acf
 - The existing Supabase migration is already recorded as applied version 20261202150726, with eight cs_* tables and RLS. Do not re-run the SQL or alter production data. Owner confirms the GitHub Pages redirect URL was added and the old Vercel redirect retained; do not infer that the Supabase Site URL changed.
 - Pages publishes from main. No merge, rebase, production DB change, Pages publication or deployment is authorised by this preparation work. Obtain explicit owner approval before updating main.
 
+
+## Final reliability pass — 4 December 2026, 22:xx PKT
+
+- Latest successful workflow: `47385836314`, source SHA `13a30ed1eed534969dad97a5f95b36e9dc1031fa`.
+- Results: lexer 83/83, parser 128/128, semantic 203/203 (414/414); backup 19 tests; chapter storage 24 tests across all four standalone chapter practice pages; sync resilience 12 tests; Paper 1 audit 313 checks.
+- The audit suite now checks selected high-risk answer keys/calculations: CSMA/CD jam signalling and random back-off; 3.5 Mbit/s × 20 min = 525 MB; /24 mask and network address; buffer occupancy/capacity arithmetic; branch/ASCII trace; indexed addressing; and PC/MAR/MDR/CIR register-transfer notation.
+- Examiner review is still a targeted source review, not a substitute for a qualified teacher checking every MCQ and mark point. The bank totals remain 98 MCQs and 68 structured questions across chapters 1–4.
+- Malformed local quiz storage was found in the standalone chapter practice scripts, including root records and nested retry arrays. All four pages now normalise quiz, retry and attempt-history data before writes. The new 24-case suite verifies the helpers and that each page uses them.
+- The official 2027–2029 syllabus audit record now notes the December 2025 Version 2 update notice (assessment-route/calculator clarification; no content-scope change) and links the official update document.
+- The release candidate must include the latest chapter JS changes, `chapter-storage-tests.js`, updated workflow, expanded `paper1-audit-tests.js`, and refreshed coverage audit before final PR acceptance.
