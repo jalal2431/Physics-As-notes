@@ -132,3 +132,8 @@ The grammar currently has 68 named productions. Parser test plan Section 13 assi
 ## Expanded semantic acceptance plan
 
 The semantic test plan now contains SEM01–SEM48. New cases cover routine argument count/type compatibility, invocation-local scope, typed INPUT and invalid-input recovery, deterministic OUTPUT display conventions, malformed built-in calls, procedure/function call context, file-identifier typing, CASE selector/label compatibility, arithmetic operator types, string concatenation type policy and function return completeness. These remain planned acceptance tests; no parser or runtime exists to execute them.
+
+
+## Initial parser integration status
+
+The first parser implementation is available. Direct tests: 46/46 passing; lexer: 69/69. Chapter text-fence integration: 167 complete programs, 13 standalone expressions, 3 expression lists parsed; 27 intentionally incomplete/non-source teaching blocks excluded after manual review. Parser production matrix PR01–PR68 remains the exhaustive test backlog; semantic tests SEM01–SEM48 remain planned and unexecuted.
