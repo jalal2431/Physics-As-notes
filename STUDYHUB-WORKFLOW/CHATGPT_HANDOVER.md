@@ -996,7 +996,7 @@ All configured syllabus section IDs and objective-to-section mappings resolve to
 
 ## Latest source-audit continuation — 4 December 2026
 
-- Product branches remain separate and unmerged. Latest main comparisons: cs/notes-quality-upgrade 140 ahead/0 behind (14 changed paths); cs/paper2-notes 642 ahead/0 behind (29 paths); cs/pseudocode-workshop 749 ahead/0 behind (41 paths). The documentation-only ai-team/operating-handbook branch is 103 ahead/0 behind (13 paths).
+- Product branches remain separate and unmerged. Latest main comparisons: cs/notes-quality-upgrade 147 ahead/0 behind (14 changed paths); cs/paper2-notes 664 ahead/0 behind (29 paths); cs/pseudocode-workshop 767 ahead/0 behind (42 paths). The documentation-only ai-team/operating-handbook branch is 103 ahead/0 behind (13 paths).
 - Shared CS files are now byte-identical across the three product branches: app.js, sync.js, chapter.js, communication.js, hardware.js and processor-fundamentals.js. The five CS pages also share the pinned Supabase JS 2.120.0 client. Configuration → SDK → sync script order is verified.
 - Objective registry now matches exactly across 62 outcomes. Hardware fallback includes 3.2.5. Sync captures local edits made before the same user's restored auth callback and uses monotonic per-key dirty timestamps. MCQ accuracy is cumulative and consistent across all four chapters.
 - Fresh checks: six shared JS files compile; 80 MCQs pass structural validation; selector checks find only the two known dynamically-created dashboard quiz elements; subnet, streaming, logic-gate, shift and mask spot checks pass. Workshop suites pass 371/371 and current Paper 2 note parser sweep passes 186/186 included program/expression cases, with 28 intentional non-source fragments excluded.
