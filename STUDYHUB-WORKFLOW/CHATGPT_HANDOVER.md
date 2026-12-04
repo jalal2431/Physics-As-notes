@@ -172,3 +172,10 @@
 - Style linter warns on non-uppercase keywords and all-uppercase/all-lowercase multi-character identifiers; exempts the eight guide built-ins (RIGHT, LENGTH, MID, LCASE, UCASE, INT, RAND, EOF).
 - All 68 grammar productions have planned positive/negative cases PR01–PR68; SEM01–SEM37 are planned semantic tests. Neither suite has been executed because parser/runtime are not implemented.
 - Paper 2 scope: Sections 9–12 only. Guide's random-file and OOP sections remain A2/out of scope for this parser. FILE type wording remains an unresolved syllabus/guide discrepancy.
+
+
+## Paper 2 notes inventory and latest static verification — 4 December 2026
+- Four chapter files contain 102 original exam-style practice questions and 224 fenced code/diagram blocks; paired HTML pages have matching PRE-block counts.
+- Fresh lexer integration: 210 text fences, 200 lexed, 10 non-pseudocode diagrams/data examples manually excluded. This is not parser acceptance or algorithm verification.
+- EBNF: 68 named productions; production matrix PR01–PR68 has 68 rows. Static scan leaves only `a`/`z` from the illustrative character range in the `letter` production; semantic aliases are documented.
+- Lexer suite: 65/65 passed. Parser/AST/semantic analyser/interpreter remain unimplemented.
