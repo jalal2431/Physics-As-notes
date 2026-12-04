@@ -243,3 +243,14 @@ Latest live branch comparisons: Paper 1 148/0, Paper 2 676/0, workshop 779/0, AI
 - Latest branch comparisons with main: Paper 1 **150/0**, Paper 2 **684/0**, workshop **788/0**, AI handbook **103/0** (ahead/behind).
 - No merge, rebase, branch deletion, force update, deployment, promotion or database write.
 
+
+
+### Latest workshop source verification — 4 December 2026
+
+- Current regression inventory: lexer 83, parser 128, semantic 186 (**397 total**); all names unique.
+- Successful CI run **47349925175**, source commit `2879150d12feaee659ea3afbd317181e531b63f0`: 83/83 lexer, 128/128 parser, 186/186 semantic; **397/397 passed, zero failures**.
+- Re-fetched the six lexer/parser/semantic implementation and test files at the tested commit and current workshop branch head; all six blobs are identical. Subsequent changes were documentation only.
+- Added SEM33 constant-bound test; SEM43 forward procedure/function calls; SEM21/38 BYVAL/BYREF mode switching; SEM30 core built-in type/arity edge cases. PR01–PR68 appendix remains 68 rows, 205 references, 163 unique referenced names, zero unmatched.
+- Latest branch comparisons with main: Paper 1 **150/0**, Paper 2 **686/0**, workshop **802/0**, AI handbook **103/0** (ahead/behind).
+- This does not implement runtime interpreter, real file I/O, debugger, UI, or browser acceptance. No merge, deployment, promotion or database write.
+
