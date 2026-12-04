@@ -84,3 +84,15 @@ The following content is intentionally not part of this Paper 2 notes/interprete
 
 
 **Linked-list boundary clarification:** the Paper 2 linked-list requirement is conceptual understanding and array implementation using Data/Next arrays and a Start index. This must not be confused with the A Level POINTER data type or pointer declaration syntax, which is outside Paper 2.
+
+
+## Chapter code-fence syntax re-audit — 4 December 2026
+
+Re-scanned the current Section 9–12 Markdown files against the current committed lexer/parser from `cs/pseudocode-workshop`.
+
+- 212 fenced blocks with `text` or no language tag were inventoried; Mermaid blocks were excluded.
+- 17 blocks were not valid complete programs when passed to the whole-program parser. Manual classification found all 17 were intentional teaching fragments rather than broken complete examples: five expression-only blocks, four stack/queue/linked-list diagrams, two structure-chart diagrams, one incomplete IF illustration, and five schematic syntax templates (CASE/loop/function forms).
+- All five expression-only blocks passed the parser's expression or expression-list entry point.
+- The remaining 12 are intentionally schematic, diagrammatic or incomplete examples and should not be counted as complete pseudocode programs.
+
+This is a syntax-only check. It does not prove semantic correctness of every example or replace syllabus/content review. The previous 183 complete program/expression fence result remains the documented baseline; this scan confirms the apparent parser failures are expected from using the whole-program entry point on non-program fragments.
