@@ -269,3 +269,10 @@ Added four parser regressions and fixed CASE parsing so the first branch/OTHERWI
 ## Expression precedence regression update — 4 December 2026
 
 Parser suite: **123/123**. Five tests directly verify multiplication/addition precedence, left-associative subtraction, NOT/relational precedence, AND/OR precedence, and rejection of unparenthesised chained relational comparisons. These encode the documented workshop convention; Cambridge does not specify every logical precedence relationship. Lexer: **81/81**; semantic analyser: **122/122**.
+
+
+## Consolidated current direct-source status — 4 December 2026 (supersedes earlier totals in this file)
+
+The latest committed test files contain **81 named lexer cases, 123 named parser cases and 167 named semantic-analyser cases: 371 direct cases in total**. The corresponding latest execution record is in `pseudocode-paper2-conformance-audit.md` (81/81, 123/123, 167/167). Earlier 321/321, 317/317 and lower totals in this document are historical checkpoints, not the current count.
+
+This count is not a certification that all 68 EBNF productions are independently covered. Keep PR01–PR68 statuses as recorded in the production traceability matrix; direct, indirect and partial evidence must not be collapsed. The semantic suite verifies static analysis only. The interpreter, virtual file system, runtime I/O, execution worker, debugger and user-facing execution interface remain out of scope for the current prototype and must not be presented as implemented.
