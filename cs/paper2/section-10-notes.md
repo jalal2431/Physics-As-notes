@@ -1695,6 +1695,16 @@ The important concepts are:
 - In a circular implementation, an index can wrap around to the beginning.
 - The queue must still distinguish between full and empty states.
 
+### How a circular queue distinguishes full from empty
+
+When Front and Rear wrap around, the index values can meet again. Depending on the chosen convention, that situation could represent an empty queue or a full queue. The implementation therefore needs a consistent way to distinguish the two states. Common approaches include:
+- maintaining a separate item count;
+- maintaining an explicit full/empty flag;
+- reserving one array position so that the full state is distinguishable from the empty state.
+
+Do not assume that `Front = Rear` always means full or always means empty. Read the convention given in the question and keep it consistent throughout the trace. This is a representation concept; you are not required to write queue-implementation pseudocode.
+
+
 **Syllabus boundary:** understand the array implementation and how Front/Rear change. You are not required to write pseudocode implementing the queue structure.
 
 ---
