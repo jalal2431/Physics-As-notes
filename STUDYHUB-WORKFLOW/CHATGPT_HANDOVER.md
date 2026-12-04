@@ -466,3 +466,14 @@
 - This strengthens PR41/PR57 and aggregate semantic coverage. PR01–PR68 remains an open conformance matrix.
 - Current chapter integration remains 212 fences: 169 programs, 13 expressions, 3 expression lists and 27 excluded blocks. The chapter files have not changed since the last integration run.
 - No CI run, merge, deployment, runtime execution or production change is claimed.
+
+
+## Section 17 — CASE and REPEAT file-flow audit — 4 December 2026
+
+- Added filename-alias merge tests for CASE branches that agree or disagree on a literal filename value.
+- Improved REPEAT static file-flow analysis: it models the mandatory first iteration and a possible second iteration; the second path is omitted when UNTIL is the literal TRUE.
+- Added regression cases for filename assignment within REPEAT, safe open/close across iterations, and a possible double-open when a file remains open.
+- Current direct committed-source suites: lexer **77/77**, parser **101/101**, semantic analyser **118/118** (**296/296** total).
+- This is a bounded static approximation, not a general loop fixed-point proof or runtime execution. PR01–PR68 remains incomplete.
+- Workshop branch latest commit: dc51de9f50140a9317d6b0d843e87b5beebe5b3e. Notes/research branch is updated separately below.
+- No CI run, merge, deployment or production modification is claimed.
