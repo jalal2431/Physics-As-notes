@@ -3,15 +3,16 @@
 **Scope:** Cambridge 9618 Paper 2, syllabus Sections 9–12.  
 **Current status:** Static semantic analyser with top-level and routine/interprocedural file-lifecycle analysis; not an interpreter/runtime.
 
-## 1. Direct test baseline
+## 1. Direct test baseline and current source inventory
 
-| Layer | Direct tests | Result |
-|---|---:|---:|
-| Lexer | 81 | 81 passed |
-| Parser | 123 | 123 passed |
-| Semantic analyser | 167 | 167 passed |
+| Layer | Current named test definitions | Last recorded executed baseline | Added cases not yet executed |
+|---|---:|---:|---:|
+| Lexer | 83 | 81/81 passed | 2 |
+| Parser | 128 | 123/123 passed | 5 |
+| Semantic analyser | 171 | 167/167 passed | 4 |
+| **Total** | **382** | **371/371 passed** | **11** |
 
-Tests were executed directly against the current source files. This is not a claim that GitHub Actions/CI ran.
+The 371/371 result is the last recorded direct execution before the 11 new regression cases were added (and before the later test-label-only cleanup). It is historical evidence, not a pass result for the current 382-case source inventory. The current 11 added cases have not yet been executed. No GitHub Actions run was returned for the latest commits. The Vercel status check on the latest documentation commit reported a build-rate-limit/upgrade failure; it is not a test result.
 
 ## 2. SEM01–SEM53 status
 
@@ -25,10 +26,10 @@ Tests were executed directly against the current source files. This is not a cla
 | SEM06 | REAL finite values | Lexer literal validation implemented | Runtime overflow/NaN tests |
 | SEM07 | Whole-array assignment compatibility | Static dimensions/size/element-type check implemented | Unknown runtime bounds and execution |
 | SEM08 | Incompatible whole-array assignment | Static rejection implemented | More edge-case tests |
-| SEM09 | Array slice assignment rejected | Parser grammar rejects slices | Add explicit parser regression if not already represented |
+| SEM09 | Array slice assignment rejected | Parser grammar rejects slices; named regression `array slice assignment is rejected` exists in parser suite | No additional syntax test currently identified; semantic runtime is not applicable |
 | SEM10 | Array index type, dimension and bounds | Static INTEGER/dimension/constant-bound checks implemented | Dynamic index bounds at runtime |
 | SEM11 | Record field access and assignment | Static record/field/type checks implemented | Additional nested-record cases |
-| SEM12 | FOR control/bound/STEP types and inclusive endpoints | Static INTEGER checks implemented | Inclusive iteration runtime tests |
+| SEM12 | FOR control/bound/STEP types and inclusive endpoints | Static INTEGER checks implemented; tests now cover control variable, start bound, end bound and STEP types, plus negative INTEGER STEP acceptance | Inclusive iteration runtime tests; current added cases await execution |
 | SEM13 | Negative STEP | Static INTEGER check accepts negative values | Runtime loop direction and termination |
 | SEM14 | NEXT identifier consistency | Static warning implemented | UI presentation of warning |
 | SEM15 | REPEAT executes at least once | Condition type checked | Runtime execution |
@@ -279,3 +280,18 @@ Six regression tests cover malformed registry containers, invalid return types, 
 ## Diagnostic-code namespace audit — 4 December 2026
 
 A collision was found during the metadata validation follow-up: SEM014 was already used for file-identifier and file-lifecycle diagnostics. Insert metadata validation has therefore been assigned **SEM015**. SEM014 remains unchanged for file-related checks. The six malformed-Insert regression tests now assert SEM015, while existing file-lifecycle tests continue to assert SEM014. Latest direct-source suites remain **371/371** (lexer 81, parser 123, semantic 167), with zero failures. This is isolated direct-source execution, not CI.
+
+
+## SEM09 / SEM12 evidence correction — 4 December 2026
+
+The previous SEM09 backlog note asked for an explicit parser regression. The existing parser suite already contains the named test `array slice assignment is rejected`; the coverage row now points to that evidence rather than carrying a stale TODO.
+
+Added four SEM12 static-analysis cases:
+- REAL FOR control variable rejected;
+- REAL end bound rejected;
+- REAL STEP rejected;
+- negative INTEGER STEP accepted by static type analysis.
+
+The existing suite already checks a non-INTEGER start bound, zero STEP rejection under the workshop's documented safety rule, and NEXT identifier consistency. These tests exercise the current analyser's explicit SEM009 branches. They do not test actual loop iteration or prove inclusive runtime endpoints.
+
+Current semantic test definitions: 171. The four new SEM12 cases are part of the 11 added-but-not-yet-executed cases recorded in Section 1. Do not mark them passed until an actual direct execution is available.
