@@ -42,10 +42,10 @@ The 371/371 result is the last recorded direct execution before the 11 new regre
 | SEM22 | BYREF prohibited in functions | Static rejection implemented | None for static rule |
 | SEM23 | RETURN exits immediately | Function context/type checks implemented | Runtime control flow |
 | SEM24 | Function return type and all-path return | Static checks implemented | More nested CASE/IF flow tests |
-| SEM25 | WRITE mode truncates | Top-level WRITE mode is statically required for WRITEFILE | Runtime truncation semantics and virtual file-system tests |
-| SEM26 | APPEND preserves existing lines | Top-level APPEND mode is statically accepted for WRITEFILE | Runtime persistence/append semantics and virtual file-system tests |
+| SEM25 | WRITE mode truncates | Top-level and routine/interprocedural static analysis require WRITE mode for WRITEFILE | Runtime truncation semantics and virtual file-system tests |
+| SEM26 | APPEND preserves existing lines | Top-level and routine/interprocedural static analysis accept APPEND mode for WRITEFILE | Runtime persistence/append semantics and virtual file-system tests |
 | SEM27 | READFILE destination is STRING | Static STRING target and top-level plus routine/interprocedural READ-mode checks implemented | Runtime line reading and cursor behaviour |
-| SEM28 | EOF empty/no-remaining-line behaviour | Function signature, STRING file identifier and top-level READ-open state checks implemented | Runtime file cursor behaviour |
+| SEM28 | EOF empty/no-remaining-line behaviour | Function signature, STRING file identifier and top-level plus routine/interprocedural READ-open state checks implemented | Runtime file cursor behaviour |
 | SEM29 | File open/read/write/close lifecycle | Branch-aware top-level and routine/interprocedural static mode-flow implemented; FILECALL01–FILECALL29 pass | Runtime lifecycle and actual file I/O |
 | SEM30 | Guide core built-in signatures | Static registry implemented | Complete argument edge-case tests |
 | SEM31 | RAND range | Signature/type check implemented; guide range documented as [0,x) | Random runtime and boundary tests |
@@ -305,3 +305,10 @@ Added three semantic regressions:
 - MOD rejects a REAL operand, complementing the existing DIV REAL-operand rejection.
 
 These tests directly exercise the analyser's expression-type rules; they do not evaluate numeric values or test divide-by-zero at runtime. Semantic test definitions now total 174. The seven semantic additions in this continuation (four SEM12 and three SEM01/SEM03 cases) have not yet been executed; the 167/167 result remains the last recorded execution baseline.
+
+
+## File-lifecycle matrix wording reconciliation — 4 December 2026
+
+Updated SEM25, SEM26 and SEM28 to reflect the already-implemented routine/interprocedural abstract file-state propagation. The implementation and FILECALL01–FILECALL29 tests cover caller/callee state propagation, WRITE/APPEND/READ mode checks, EOF state, branch merges and filename alias identity. The coverage rows had retained older top-level-only wording.
+
+This is still static analysis. The following remain unimplemented and must not be implied by these rows: WRITE truncating actual contents, APPEND preserving actual lines, READFILE consuming lines, EOF cursor advancement/empty-file behaviour, and physical or virtual file persistence.
