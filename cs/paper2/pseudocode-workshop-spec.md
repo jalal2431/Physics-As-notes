@@ -3,7 +3,7 @@
 **Project:** StudyHub · Cambridge International AS & A Level Computer Science 9618  
 **Target:** AS Paper 2, syllabus 2027–2029  
 **Design branch:** `cs/pseudocode-workshop`  
-**Status:** Specification draft — lexer and initial recursive-descent parser prototypes exist; lexer 71/71 and parser 59/59 direct tests pass; semantic analyser, interpreter and UI remain unimplemented  
+**Status:** Specification draft — lexer and initial recursive-descent parser prototypes exist; lexer 71/71 and parser 62/62 direct tests pass; semantic analyser, interpreter and UI remain unimplemented  
 **Research authority:** `cs/paper2/RESEARCH.md`, especially Sections 1–18, 25–26 and 33–34  
 **Official syntax authority:** [Cambridge 9618 Pseudocode Guide for Teachers (2027–2029)](https://www.cambridgeinternational.org/Images/721401-2027-2029-pseudocode-guide.pdf)  
 **Official syllabus:** [Cambridge 9618 syllabus (2027–2029)](https://www.cambridgeinternational.org/Images/721397-2027-2029-syllabus.pdf)  
