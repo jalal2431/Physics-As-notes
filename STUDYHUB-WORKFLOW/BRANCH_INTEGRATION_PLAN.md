@@ -328,3 +328,8 @@ Updated SEM24/SEM48 coverage and the workshop traceability/research records. PR0
 ### Paper 1 audit and retry fixes — 4 December 2026
 
 The Chapter 2–4 content/structure review found 65 MCQs with valid four-option answer data and explanations, plus 47 structured questions (50/70/58 labelled marks across the chapters). Objective/code counts align (15/13/17), anchors and IDs are clean, JS element references resolve, and controls are accessible. Two retry UX/data issues were fixed: communication quiz updates now preserve unanswered old misses, and dashboard retry links for chapters 2–4 now open their actual chapter quiz rather than the Chapter 1-only generic bank. Shared JS parity is restored across all three product branches. CI run `47356941245` passed all CS JS syntax checks and 409/409 pseudocode tests. Refresh live branch counts; do not merge or deploy without owner approval.
+
+
+### Insert source availability check — 4 December 2026
+
+The full current Paper 2 branch tree contains 276 paths and no PDFs or exam/Insert source files. Code search did not identify a verified paper-specific Insert signature catalogue. Automatic Insert metadata loading therefore remains blocked on source material; do not guess function availability or signatures. Keep metadata injection explicit and add exact per-paper fixtures only from a real Insert.
