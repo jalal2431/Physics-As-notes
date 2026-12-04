@@ -587,6 +587,11 @@
       return noErrors(analyze(source));
     });
 
+    test("FILECALL32 WHILE re-evaluates file side effects in its condition", function () {
+      var source = "FUNCTION Check() RETURNS BOOLEAN\nOPENFILE \"a.txt\" FOR READ\nRETURN TRUE\nENDFUNCTION\nWHILE Check()\nOUTPUT 1\nENDWHILE\nCLOSEFILE \"a.txt\"";
+      return hasCode(analyze(source), "SEM014");
+    });
+
 
     test("array lower bound greater than upper bound is diagnosed", function () {
       return hasCode(analyze("DECLARE A : ARRAY[3:1] OF INTEGER"), "SEM005");

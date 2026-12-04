@@ -1043,6 +1043,10 @@
               node.condition.literalType === "BOOLEAN" && node.condition.value === false) return;
           nextState = this.cloneFileState(state);
           this.analyzeFileBlock(node.body, nextState, scope, context);
+          // A WHILE condition is evaluated again after each completed body.
+          // Revisit it in the post-body state so file side effects in a called
+          // function are not silently treated as one-time operations.
+          this.analyzeFileExpression(node.condition, nextState, scope, context);
           this.replaceFileState(state, this.mergeFileStates([state, nextState], node));
           return;
         case "ForStatement":
