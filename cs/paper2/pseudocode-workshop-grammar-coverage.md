@@ -161,3 +161,8 @@ Latest direct tests: lexer 71/71 and parser 57/57. Chapter integration remains 1
 - Parser regression suite is now **62/62 passing**; lexer remains **71/71 passing**.
 - Cambridge's formatted CASE example uses `OTHERWISE : CALL Beep` without parentheses, although the general procedure-call template shows parentheses. The parser now accepts `CALL Beep`, `CALL Beep()` and argument-bearing `CALL Name(...)`; no-parentheses form means zero arguments. A direct regression covers the exact CASE example and a second test covers the exact text-file example.
 - The matrix is a backlog, not an implementation claim. Parser tests currently cover many constructs, but PR01–PR68 still needs explicit mapping to automated tests and any non-independent negative case justification.
+
+
+## FOR/NEXT guide nuance
+
+Cambridge's guide says repeating the control identifier after NEXT is good practice. The parser now accepts both `NEXT` and `NEXT I`; if an identifier is present it is retained in the AST for a future consistency diagnostic. Missing the NEXT keyword itself remains a parser error. Direct parser suite: **64/64**; lexer: **71/71**.
