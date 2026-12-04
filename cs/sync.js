@@ -185,7 +185,8 @@ async function pull(importMode){
     else if(c){out.set(k,c);versions[k]=c.ts;}
     else delete versions[k];
   });
-  Object.keys(dirty).forEach(k=>{if(!keys.has(k))delete dirty[k];});
+  Object.keys(dirty).forEach(k=>{if(!keys.has(k)){delete dirty[k];delete versions[k];}});
+  Object.keys(versions).forEach(k=>{if(!keys.has(k))delete versions[k];});
   // Client and database clocks are not comparable. Dirty entries carry the last
   // server version observed when the local edit began; only a changed server
   // version can win a conflict.
@@ -218,7 +219,7 @@ async function flush(){
 }
 
 /* ---------- session handling ---------- */
-function clearLocal(){suppress=true;try{Object.keys(localStorage).filter(k=>k.indexOf('cs-')===0).forEach(k=>ls.del(k));}catch(e){}finally{suppress=false;}snap=new Map();}
+function clearLocal(){suppress=true;try{Object.keys(localStorage).filter(k=>k.indexOf('cs-')===0).forEach(k=>ls.del(k));}catch(e){}finally{suppress=false;}snap=new Map();cloudVersions=Object.create(null);}
 function hasGuestData(){return localRows().size>0;}
 async function onSession(session){
   const u=session&&session.user;
