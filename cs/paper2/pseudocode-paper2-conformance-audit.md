@@ -3,7 +3,7 @@
 **Target:** 2027–2029 syllabus, Paper 2, May/June 2027 preparation
 **Scope:** Pseudocode syntax and the AS features needed by syllabus Sections 9–12
 **Authority:** Official 2027–2029 syllabus (latest linked update: Version 2, December 2025) and official 2027–2029 Pseudocode Guide for Teachers (Version 1, September 2024)
-**Status:** First-pass audit completed; one terminology mismatch remains unresolved. This is not a claim that the parser or interpreter has passed.
+**Status:** First-pass Paper 2 scope audit completed; one FILE terminology mismatch remains unresolved. The lexer, parser and static semantic analyser have direct passing suites; this is not a claim of exhaustive grammar conformance or runtime completion.
 
 ## 1. Assessment boundary
 
@@ -17,20 +17,20 @@ Section 12 contributes program-development life cycle, program design and testin
 |---|---|---|
 | Presentation | Uppercase keywords, mixed-case identifiers, indentation, line numbering, // comments | Comments and source locations supported by lexer; visual formatting/style lint remains a UI task |
 | Scalar types | INTEGER, REAL, CHAR, STRING, BOOLEAN, DATE; literals including TRUE, FALSE | Grammar/lexer supported |
-| Identifiers | ASCII letters, digits, underscore; start with letter; case-insensitive identifier identity; no accented letters | Lexical form supported; symbol-table semantics await parser |
-| Declarations | DECLARE, CONSTANT, TYPE, ENDTYPE; assignment arrow | Grammar supported; parser not implemented |
-| Arrays | ARRAY, bounds, OF, square-bracket subscripts; 1D and 2D | Grammar supported; parser/runtime not implemented |
+| Identifiers | ASCII letters, digits, underscore; start with letter; case-insensitive identifier identity; no accented letters | Lexical form and case-insensitive symbol-table semantics supported by the static analyser |
+| Declarations | DECLARE, CONSTANT, TYPE, ENDTYPE; assignment arrow | Grammar and parser implemented; direct tests passing |
+| Arrays | ARRAY, bounds, OF, square-bracket subscripts; 1D and 2D | Grammar/parser implemented; runtime not implemented |
 | Records | TYPE ... ENDTYPE, field declarations, dot field access | Grammar supported; parser/runtime not implemented |
 | Input/output | INPUT, OUTPUT, comma-separated output values | Grammar supported |
 | Arithmetic | +, -, *, /, DIV, MOD; / yields REAL | Grammar supported; arithmetic runtime pending |
 | Comparison | >, <, >=, <=, =, <> | Grammar supported |
 | Logic/string | AND, OR, NOT, & concatenation | Grammar supported; complete logical precedence is a workshop convention because guide advises parentheses but does not define a full precedence table |
-| Selection | IF, THEN, ELSE, ENDIF; CASE OF, labels, TO ranges, OTHERWISE, ENDCASE | Grammar supported; non-empty CASE branches are the explicit workshop rule |
+| Selection | IF, THEN, ELSE, ENDIF; CASE OF, labels, TO ranges, OTHERWISE, ENDCASE | Parser implemented and tested; non-empty CASE branches are the explicit workshop rule |
 | Iteration | FOR, TO, optional STEP, NEXT; REPEAT, UNTIL; WHILE, ENDWHILE | Grammar supported |
-| Procedures/functions | PROCEDURE, ENDPROCEDURE, FUNCTION, RETURNS, ENDFUNCTION, RETURN, CALL, BYVAL, BYREF | Grammar supported; parser/runtime pending |
-| Text files | OPENFILE, FOR READ/WRITE/APPEND, READFILE, WRITEFILE, CLOSEFILE, EOF | Grammar supported; virtual-file runtime pending |
-| Guide built-ins | RIGHT, LENGTH, MID, LCASE, UCASE, INT, RAND, EOF | Signatures documented; implementations pending |
-| Exam Insert functions | Additional routines and signatures supplied for a specific exam | Extensible registry required; do not invent signatures or assume all functions are memorised |
+| Procedures/functions | PROCEDURE, ENDPROCEDURE, FUNCTION, RETURNS, ENDFUNCTION, RETURN, CALL, BYVAL, BYREF | Parser implemented and tested; runtime pending |
+| Text files | OPENFILE, FOR READ/WRITE/APPEND, READFILE, WRITEFILE, CLOSEFILE, EOF | Parser and static file-lifecycle analysis implemented; virtual-file runtime pending |
+| Guide built-ins | RIGHT, LENGTH, MID, LCASE, UCASE, INT, RAND, EOF | Core guide signatures implemented statically; runtime implementations pending |
+| Exam Insert functions | Additional routines and signatures supplied for a specific exam | Active Insert signature registry implemented; do not invent signatures or assume all functions are memorised |
 
 ### 2.1 Exact token classification checked against the guide index
 
@@ -43,7 +43,7 @@ Section 12 contributes program-development life cycle, program design and testin
 - **A2-only words left unreserved:** RANDOM, SEEK, GETRECORD, PUTRECORD, CLASS, ENDCLASS, PUBLIC, PRIVATE, NEW, INHERITS, SUPER, DEFINE, POINTER and SET. The A2 pointer caret operator is not part of the Paper 2 lexer.
 - **FILE:** kept as an ordinary identifier pending resolution of the syllabus/guide wording mismatch in Section 4.
 
-An automated token-level test now checks the complete 45-word Paper 2 reserved-word inventory, all 17 operators, built-in name classification and A2-word exclusion. The saved lexer suite passes 50/50.
+An automated token-level test checks the complete 45-word Paper 2 reserved-word inventory, all 17 operators, built-in name classification and A2-word exclusion. The latest saved lexer suite passes 77/77.
 
 ## 3. Out-of-scope guide material
 
@@ -72,31 +72,31 @@ The guide states keywords are presented in uppercase and identifiers in mixed ca
 ## 6. Existing implementation evidence
 
 - Lexer prototype exists.
-- Saved lexer regression suite: 50/50 passed on direct isolated execution.
+- Saved lexer regression suite: 77/77 passed on direct isolated execution.
 - Static grammar reference scan: 68 productions; the quick scan must account for illustrative A ... Z / a ... z character-class notation and documented semantic aliases.
-- Parser, AST builder, semantic analyser, interpreter, execution worker, editor UI and debugger are not implemented.
+- Parser and AST builder are implemented with 81/81 direct tests; static semantic analyser is implemented with 95/95 direct tests. Interpreter, virtual file system, execution worker, editor UI and debugger are not implemented.
 - The 31 end-to-end vectors are acceptance criteria only and have not been executed.
 
 ## 7. Required next gates
 
 1. Resolve or explicitly retain the FILE terminology question after checking official exam Inserts.
 2. Add an exam-style keyword-case lint while preserving forgiving editor parsing.
-3. Reconcile every grammar production with positive and negative parser tests.
-4. Add token-level tests for the full Paper 2 keyword/operator inventory. (Completed: 46-case lexer suite now includes full keyword/operator inventory, built-in-name classification and A2-word exclusion.)
-5. Implement parser and AST tests before interpreter work.
-6. Implement and test arithmetic, arrays/records, control flow, routines and virtual text files independently.
-7. Compare representative Paper 2 questions, mark schemes and examiner reports against the completed grammar and notes.
+3. Continue reconciling all 68 grammar productions with positive and negative parser tests; PR01–PR68 is a backlog, not an exhaustive pass claim.
+4. Expand semantic edge-case tests and compare representative Paper 2 questions, mark schemes and examiner reports against the grammar and notes.
+5. Specify a bounded virtual file system before implementing runtime file semantics.
+6. Implement arithmetic, arrays/records, control flow and routines in separately tested runtime stages.
+7. Keep Paper 4/A2 syntax excluded unless explicitly requested as a separate feature.
 8. Keep all Paper 4/A2 syntax excluded unless explicitly requested as a separate feature.
 
 ## 8. Routine-body grammar audit
 
-A final syntax pass found that the draft grammar allowed empty procedure and function bodies, while the guide describes each body as containing statement(s). Both productions now require a non-empty statementSequence. The parser test plan adds RT01–RT12 for routine definitions, parameter modes, procedure/function calls, expression use, and rejection of empty routine bodies. These are planned parser cases only; no parser exists yet.
+A final syntax pass found that the draft grammar allowed empty procedure and function bodies, while the guide describes each body as containing statement(s). Both productions now require a non-empty statementSequence. The parser test plan's RT01–RT12 cases have been partly implemented in the 81-case parser suite and 95-case semantic suite. Routine file-state analysis now also propagates through procedure/function calls; see pseudocode-semantic-coverage.md. Remaining production-level gaps are tracked separately.
 
 ## 9. Paper 2 chapter pseudocode sample scan
 
 A heuristic scan of fenced code examples in the four Paper 2 chapter Markdown files covered 224 code blocks and approximately 1,362 code lines (Section 9: 28 blocks; Section 10: 71; Section 11: 100; Section 12: 25). No matches were found for common non-Cambridge or out-of-scope patterns checked: WHILE ... DO, BYVALUE, ELSEIF, prompt arguments embedded in INPUT, multiple identifiers in one DECLARE, RANDOM-file syntax, OOP declarations, or DECLARE ... : FILE.
 
-This is a targeted static pattern scan, not a full parse or proof that every example is semantically correct. The workshop parser does not yet exist. Manual and automated parser validation remains a future gate.
+This is a targeted static pattern scan, not a proof that every example is semantically correct. The current parser integration has since been rerun against 210 text fences; see the latest checkpoint below.
 
 ## Full Paper 2 syllabus skills cross-check (not just token syntax)
 
@@ -363,3 +363,16 @@ A first static semantic analyser prototype now exists with 62/62 direct tests pa
 ## Top-level file lifecycle static-analysis update — 4 December 2026
 
 The semantic prototype now checks top-level OPENFILE/READFILE/WRITEFILE/EOF/CLOSEFILE state, including branch/loop merges, double-open, missing open mode, unclosed files at exit and filename-variable reassignment while open. It does not track file state inside routines or perform real I/O. Direct semantic suite: **77/77**.
+
+
+## Latest implementation and verification checkpoint — 4 December 2026
+
+- Lexer direct suite: **77/77**.
+- Parser direct suite: **81/81**.
+- Static semantic analyser direct suite: **95/95**.
+- Total: **253/253** direct tests passing. These are isolated direct test executions, not GitHub Actions/CI.
+- Four-chapter integration rerun: 210 text fences = 167 complete programs parsed, 13 standalone expressions parsed, 3 expression lists parsed and 27 excluded diagrams/data/templates/non-source blocks. The 27 exclusions are not parser failures.
+- Routine/interprocedural file lifecycle is implemented and covered by FILECALL01–FILECALL18. Caller state propagates through procedure/function calls; recursive call paths are widened to UNKNOWN with a warning.
+- The 68-production parser matrix remains a conformance backlog. The 81 parser tests do not independently prove every production's full positive/negative behaviour.
+- Static semantic analysis is not runtime execution. Virtual files, real file I/O, WRITE truncation, APPEND persistence, EOF cursor behaviour, interpreter, worker and debugger remain unimplemented.
+- The FILE-vs-STRING wording mismatch remains unresolved; do not invent a FILE-typed declaration.
