@@ -169,6 +169,28 @@ ELSE
  OUTPUT "Wrong order"
 ENDIF`,['31/12/2025','01/01/2026']);
 assert.equal(dateFunctionComparison.ok,true,JSON.stringify(dateFunctionComparison.error));assert.deepEqual(Array.from(dateFunctionComparison.output),['Function date']);
+const arrayDateComparison=run(`DECLARE Dates : ARRAY[1:2] OF DATE
+INPUT Dates[1]
+INPUT Dates[2]
+IF Dates[1] < Dates[2] THEN
+ OUTPUT "Array date"
+ELSE
+ OUTPUT "Wrong order"
+ENDIF`,['31/12/2025','01/01/2026']);
+assert.equal(arrayDateComparison.ok,true,JSON.stringify(arrayDateComparison.error));assert.deepEqual(Array.from(arrayDateComparison.output),['Array date']);
+const recordDateComparison=run(`TYPE EventRecord
+ DECLARE StartDate : DATE
+ENDTYPE
+DECLARE First : EventRecord
+DECLARE Second : EventRecord
+INPUT First.StartDate
+INPUT Second.StartDate
+IF First.StartDate < Second.StartDate THEN
+ OUTPUT "Record date"
+ELSE
+ OUTPUT "Wrong order"
+ENDIF`,['31/12/2025','01/01/2026']);
+assert.equal(recordDateComparison.ok,true,JSON.stringify(recordDateComparison.error));assert.deepEqual(Array.from(recordDateComparison.output),['Record date']);
 assert.equal(earlyDate.ok,true,JSON.stringify(earlyDate.error));assert.deepEqual(Array.from(earlyDate.output),['01/01/0001']);
 const stepAst=context.PseudocodeParser.parse("WHILE TRUE\n OUTPUT \"x\"\nENDWHILE").ast;
 const stepLimit=context.PseudocodeRuntime.create(stepAst,{maxSteps:100}).run();
