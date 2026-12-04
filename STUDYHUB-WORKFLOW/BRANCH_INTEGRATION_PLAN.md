@@ -86,7 +86,7 @@ Integrate the 12 non-conflicting AI workflow/archive files from `ai-team/operati
 - Compare the integrated tree with `main`; review every changed path and every deletion/rename.
 - Re-run JavaScript syntax checks, pseudocode direct suites, chapter integration, duplicate-ID/anchor/static DOM checks, and all available project tests.
 - The CS migration is already applied to the live StudyHub Supabase project (history version `20261202150726`). Do not reapply it. Guest/local progress remains a fallback, not the only supported mode.
-- Inspect Vercel build configuration and the exact integration-branch preview. Do not treat an older preview as testing the current integration branch.
+- Validate GitHub Pages project-site path compatibility on a local static server. After an owner-approved main update, perform live browser acceptance at the canonical Pages URL. Do not create Vercel previews or Pages publications during the audit phase.
 - Perform the real-browser visual, responsive, keyboard and interactive acceptance pass later, as requested.
 - Produce a final merge report with passed, failed, blocked and untested checks.
 
@@ -94,7 +94,7 @@ Integrate the 12 non-conflicting AI workflow/archive files from `ai-team/operati
 
 The goal is one coherent mainline containing all useful work, not a mechanical merge of every stale branch. Keep old remote branches as recovery references until the owner approves any deletion. Do not deploy/promote production or apply database changes as part of the merge unless separately approved.
 
-## Vercel status snapshot — read-only inspection, 4 December 2026
+## Historical Vercel status snapshot — read-only inspection, 4 December 2026 (not canonical hosting)
 
 - Vercel project: `studyhub`, project ID `prj_dq7DJErSvHCypTnWid7Rj7Wut98S`, Hobby plan.
 - Production deployment is READY on `main` commit `8c084c09bd8a2d575c805c0f8bfde58489512356`.
@@ -361,3 +361,17 @@ A fresh comparison shows that `main` advanced independently by one commit, `7acf
 - The latest workshop CI run 47366437858 was still pending when this note was written. Do not describe the latest changes as CI-verified until the run completes. The preceding successful run 47365730258 passed 409/409 pseudocode tests, 14/14 backup tests and 115 Paper 1 audit checks; it predates the IPv6 and final validation additions.
 - Current branch comparisons against main: Paper 1 172/1, Paper 2 733/1, workshop 848/1, AI handbook 103/1 (ahead/behind). The one-behind state is the independent Physics Chapter 4 commit on main; do not merge/rebase automatically.
 - No merge, rebase, deployment, database mutation, force update or branch deletion. Browser acceptance and source-grounded Paper 2 Insert integration remain outstanding.
+
+
+
+## Hosting transition — GitHub Pages selected by owner, 4 December 2026
+
+- The owner made `jalal2431/StudyHub` public and selected GitHub Pages publishing from `main`. The owner supplied the canonical project-site URL: **https://jalal2431.github.io/StudyHub/**.
+- The selected publishing folder was not independently confirmed. The intended setting is `main` + `/(root)`, because the application entry point is the repository-root `index.html`. Confirm this in Settings → Pages if the site ever shows a 404 or serves the wrong content.
+- GitHub Pages is now the canonical website host. Supabase remains the backend for authentication and cloud progress.
+- The repository's Vercel project was not disconnected, deleted or changed. Vercel deployment records earlier in this plan are historical; they are not the current site or current QA evidence. There is no need to disconnect Vercel for Pages to work.
+- Source spot-check on `main`: root `index.html` and the Maths, Physics and CS entry pages use relative local paths; `platform/portal.js` builds the root auth return URL from the current path and therefore includes `/StudyHub/` when used from this project site. This is not a full browser acceptance pass.
+- Supabase Auth Site URL / redirect allow-list values have **not** been read back or changed. The new hosting checklist is in [HOSTING.md](HOSTING.md); the owner previously said they would make the Supabase URL change themselves.
+- The supplied Pages URL could not be independently loaded by the available browser inspection. Treat the URL as owner-provided, not as a completed live smoke-test result.
+- **Release boundary:** Pages publishes from `main`; any push or merge to the selected publishing source can update the public site. Do not update `main` without explicit owner approval for that publication. Continue audits and integration on isolated branches; no preview or deployment is authorised.
+- Documentation changes are being isolated on `docs/github-pages-hosting`, based on `cs/paper2-notes`. The latest comparison at branch creation was 735 commits ahead / 1 behind `main`; the independent `main` commit `7acf28ecaa80424afedb1d99f29539daf46dbb1a` remains unintegrated and must be assessed separately.
