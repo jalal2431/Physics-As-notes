@@ -758,7 +758,15 @@
     this.currentRoutine = previousRoutine;
   };
 
-  Analyzer.prototype.fileKey = function (node, scope, context) {
+  Analyzer.prototype.filenameValueKey = function (node, scope, context) {
+    var identifierKey = key(node && node.name);
+    if (context && Object.prototype.hasOwnProperty.call(scope.symbols, identifierKey)) {
+      return "$VALUE$V:" + context.frameId + ":" + identifierKey;
+    }
+    return "$VALUE$V:" + identifierKey;
+  };
+
+  Analyzer.prototype.fileKey = function (node, scope, context, state) {
     if (!node) return null;
     if (node.type === "Literal" && node.literalType === "STRING") return "L:" + node.value;
     if (node.type === "Identifier") {
@@ -769,12 +777,26 @@
       var symbol = lookup(scope, node.name);
       if (!symbol || !symbol.type || symbol.type.name !== "STRING") return null;
       if (symbol.kind === "constant" && typeof symbol.value === "string") return "L:" + symbol.value;
+      var valueKey = this.filenameValueKey(node, scope, context);
+      if (state && Object.prototype.hasOwnProperty.call(state, valueKey)) return state[valueKey];
       if (context && Object.prototype.hasOwnProperty.call(scope.symbols, identifierKey)) {
         return "V:" + context.frameId + ":" + identifierKey;
       }
       return "V:" + identifierKey;
     }
     return null;
+  };
+
+  Analyzer.prototype.setFilenameValue = function (target, value, state, scope, context) {
+    if (!target || target.type !== "Identifier") return;
+    var symbol = lookup(scope, target.name);
+    if (!symbol || !symbol.type || symbol.type.name !== "STRING" || symbol.kind === "constant") return;
+    var valueKey = this.filenameValueKey(target, scope, context);
+    var resolved = null;
+    if (value && value.type === "Literal" && value.literalType === "STRING") resolved = "L:" + value.value;
+    else if (value && value.type === "Identifier") resolved = this.fileKey(value, scope, context, state);
+    if (resolved) state[valueKey] = resolved;
+    else delete state[valueKey];
   };
 
   Analyzer.prototype.fileState = function (state, fileKey) {
@@ -806,7 +828,7 @@
         mode: parameter.mode
       }, routine.declaration);
       if (parameter.type && parameter.type.name === "STRING" && args[index]) {
-        aliases[key(parameter.name)] = this.fileKey(args[index], callerScope, callerContext);
+        aliases[key(parameter.name)] = this.fileKey(args[index], callerScope, callerContext, state);
       }
     }, this);
     this.collectLocalDeclarations(routine.declaration.body || [], scope);
@@ -835,6 +857,14 @@
       Object.keys(state).forEach(function (k) { if (k !== "__ALL_UNKNOWN__") keys[k] = true; });
     });
     Object.keys(keys).forEach(function (k) {
+      if (k.indexOf("$VALUE$") === 0) {
+        var firstValue = states.length && Object.prototype.hasOwnProperty.call(states[0], k) ? states[0][k] : null;
+        var sameValue = states.every(function (state) {
+          return (Object.prototype.hasOwnProperty.call(state, k) ? state[k] : null) === firstValue;
+        });
+        if (sameValue && firstValue !== null) merged[k] = firstValue;
+        return;
+      }
       var first = states.length ? (Object.prototype.hasOwnProperty.call(states[0], k) ? states[0][k] : "CLOSED") : "CLOSED";
       var same = states.every(function (state) {
         return (Object.prototype.hasOwnProperty.call(state, k) ? state[k] : "CLOSED") === first;
@@ -889,7 +919,7 @@
       switch (node.type) {
         case "OpenFileStatement":
           this.analyzeFileExpression(node.file, state, scope, context);
-          fileKey = this.fileKey(node.file, scope, context);
+          fileKey = this.fileKey(node.file, scope, context, state);
           if (!fileKey) return;
           mode = this.fileState(state, fileKey);
           if (mode !== "CLOSED") {
@@ -979,7 +1009,7 @@
             var targetSymbol = lookup(scope, node.target.name);
             var isFormal = context && targetSymbol && targetSymbol.kind === "parameter" &&
               Object.prototype.hasOwnProperty.call(context.aliases, targetNameKey);
-            fileKey = this.fileKey(node.target, scope, context);
+            fileKey = this.fileKey(node.target, scope, context, state);
             if (isFormal && targetSymbol.mode === "BYVAL") {
               delete context.aliases[targetNameKey];
             } else {
@@ -988,6 +1018,7 @@
               }
               if (isFormal) delete context.aliases[targetNameKey];
             }
+            this.setFilenameValue(node.target, node.value, state, scope, context);
           }
           return;
         case "OutputStatement":
@@ -1012,7 +1043,7 @@
       this.addDiagnostic("SEM014", "One or more file states may remain open because a recursive routine call prevented complete analysis.", null, "warning");
     }
     Object.keys(state).forEach(function (fileKey) {
-      if (fileKey === "__ALL_UNKNOWN__") return;
+      if (fileKey === "__ALL_UNKNOWN__" || fileKey.indexOf("$VALUE$") === 0) return;
       if (state[fileKey] === "UNKNOWN") {
         this.addDiagnostic("SEM014", "File '" + fileKey.slice(2) + "' may still be open at the end of the program.", null, "warning");
       } else {
