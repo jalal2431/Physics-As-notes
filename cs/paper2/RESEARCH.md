@@ -151,3 +151,8 @@ The mixed-case identifier linter initially warned on uppercase guide built-ins b
 ## 50. Generalized DATE formats and style-lint final check — 4 December 2026
 
 DATE configuration now accepts `dd`, `mm`, `yyyy` exactly once in any order, with one consistent separator chosen from `/`, `-` and `.`. The default is `dd/mm/yyyy`; calendar validity is checked. The style linter reports keyword-case and identifier-case warnings but exempts the guide's uppercase built-ins RIGHT, LENGTH, MID, LCASE, UCASE, INT, RAND and EOF. The full saved lexer regression suite was re-fetched and directly executed: **65/65 passed**. The 68-production parser matrix is a specification only; parser/semantic/runtime work remains unimplemented.
+
+
+## 51. Four-chapter Paper 2 inventory and integration verification — 4 December 2026
+
+Re-fetched all four current Section 9–12 Markdown chapters. They contain 102 original exam-style practice questions across the four sections and 224 fenced code/diagram blocks, matching the HTML PRE-block counts in the rendering parity audit. A fresh lexer pass over 210 fenced `text` blocks accepted 200; all ten failures were manually classified as non-pseudocode data/ADT/structure-chart illustrations. The 68-production EBNF matrix has 68 rows; the static reference scan has no unresolved grammar nonterminals after documented aliases, with only illustrative `a`/`z` character-range endpoints remaining. Direct lexer suite: 65/65. This is not parser or algorithm correctness verification.
