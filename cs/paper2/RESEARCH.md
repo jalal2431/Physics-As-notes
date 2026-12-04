@@ -578,3 +578,12 @@ Final verification after the change: direct-source suites **371/371** with zero 
 Reviewing the revised Section 12 Question 27 exposed an interface omission: ReadOrder was said to supply OrderTotal and IsMember to Main, but the suggested chart omitted the corresponding upward return markers. A ValidateOrder child was also shown without any specified inputs or output. The exercise is now coherent: ReadOrder reads and validates, returns both values to Main, and ValidateOrder has been removed. The answer now accounts for all specified parameter and return flows through CalculateFinalCost and DisplayResult. Markdown and HTML were updated together.
 
 The correction follows the June 2023 Paper 21 structure-chart question and examiner guidance: the mark scheme awards for correctly labelled/interconnected modules, all and only required parameters, and a selection diamond; the examiner report notes the common omission of the diamond for an "either" relationship. The official 2027–2029 pseudocode guide does not define structure-chart symbol notation. A focused HTML check confirms 19 text code fences correspond to 19 PRE blocks; 7 Mermaid diagrams are rendered separately, with one SVG observed in the page source. No claim of full-page parity from this focused check.
+
+
+## Section 10 ADT follow-up — 4 December 2026
+
+Added explanatory coverage for circular queue full/empty state conventions and linked-list boundary cases (head insertion, head deletion, tail deletion, empty-list insertion and deleting the only node). This is conceptual array/ADT understanding, not a request to write ADT implementation pseudocode.
+
+Corrected a Markdown/HTML ordering mismatch for the whole-record assignment example. Section 10 now has exact ordered parity across 74 text pseudocode fences and 74 HTML PRE blocks; no duplicate HTML IDs. The new explanations are present in both formats.
+
+Re-ran workshop direct-source suites: lexer 81/81, parser 123/123, semantic 167/167 = 371/371, zero failures. Not CI.
