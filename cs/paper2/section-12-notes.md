@@ -1842,7 +1842,7 @@ A program must:
 - calculate the final cost;
 - display the result.
 
-`ReadOrder` supplies `OrderTotal : REAL` and `IsMember : BOOLEAN` to Main, and `ValidateOrder` checks them. Main then calls `CalculateFinalCost`, passing both values. The function returns `FinalCost : REAL`, which is passed to `DisplayResult`.
+`ReadOrder` reads and validates the order. It supplies `OrderTotal : REAL` and `IsMember : BOOLEAN` to Main. Main then calls `CalculateFinalCost`, passing both values. The function returns `FinalCost : REAL`, which is passed to `DisplayResult`.
 
 Inside `CalculateFinalCost`, the program calls **either** `ApplyDiscount` or `KeepStandardPrice`, depending on `IsMember`. Both alternative modules are functions: each receives `OrderTotal : REAL` and returns `FinalCost : REAL`.
 
@@ -1856,7 +1856,6 @@ A suitable hierarchy is:
 ```text
 Main
 ├── ReadOrder
-├── ValidateOrder
 ├── CalculateFinalCost
 │   ◇ selection
 │   ├── ApplyDiscount
@@ -1865,6 +1864,7 @@ Main
 ```
 
 Show these parameter/return flows:
+- `ReadOrder` supplies `OrderTotal` and `IsMember` to Main, so show both values returning upwards from ReadOrder to Main using the appropriate markers.
 - Main passes `OrderTotal` down to `CalculateFinalCost` using an open-circle data marker.
 - Main passes `IsMember` down to `CalculateFinalCost` using a filled-circle control/flag marker.
 - `CalculateFinalCost` returns `FinalCost` up to Main using an open-circle data marker.
@@ -1872,18 +1872,17 @@ Show these parameter/return flows:
 - The selected alternative returns `FinalCost` up to `CalculateFinalCost` using an open-circle data marker.
 - Main passes `FinalCost` down to `DisplayResult` using an open-circle data marker.
 
-The diamond means that only one of the two alternatives is called for a particular order. Do not show both alternatives as unconditional sequential calls.
+The diamond means that only one of the two alternatives is called for a particular order. Do not show both alternatives as unconditional sequential calls. The ReadOrder outputs must also be shown: omitting them would leave the values used by Main unexplained in the chart.
 
 Marking points:
-- Main and the required read, validate, calculate and display modules are shown in a clear hierarchy;
+- Main and the required read, calculate and display modules are shown in a clear hierarchy;
 - ApplyDiscount and KeepStandardPrice are both shown as children of CalculateFinalCost;
-- a selection diamond is included to represent the word “either”;
+- a selection diamond is included to represent the word `either`;
 - the IsMember control/flag parameter is shown with the correct filled marker and downward direction;
-- OrderTotal and FinalCost data markers show the correct direction of transfer;
+- OrderTotal and FinalCost data markers show the correct direction of transfer, including the two values returned by ReadOrder;
 - the returned FinalCost is passed to DisplayResult.
 
 </details>
-
 
 ## Question 28 — Construct a state-transition diagram [4]
 
