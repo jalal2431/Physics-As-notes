@@ -390,6 +390,53 @@ var PseudocodeParserTests = (function () {
       return rejected("CLOSEFILE", "Expected identifier");
     });
 
+    test("blank and comment-only lines separate statements", function () {
+      var result = PseudocodeParser.parse("OUTPUT 1\n\n// middle comment\nOUTPUT 2");
+      return !!result.ast && result.diagnostics.length === 0;
+    });
+
+    test("procedure parameter list rejects a leading comma", function () {
+      return rejected("PROCEDURE P(, A : INTEGER)\nOUTPUT A\nENDPROCEDURE", "Expected identifier");
+    });
+
+    test("procedure parameter list rejects doubled commas", function () {
+      return rejected("PROCEDURE P(A : INTEGER,, B : INTEGER)\nOUTPUT A\nENDPROCEDURE", "Expected identifier");
+    });
+
+    test("function argument list rejects doubled commas", function () {
+      var result = PseudocodeParser.parseExpression("F(A,,B)");
+      return result.ast === null && result.diagnostics.length === 1 &&
+        result.diagnostics[0].message.indexOf("Expected an expression") !== -1;
+    });
+
+    test("function call result is not an assignment target", function () {
+      return rejected("F() ← 1", "Expected operator ←");
+    });
+
+    test("field access requires a field identifier", function () {
+      return rejected("OUTPUT Student.", "Expected identifier");
+    });
+
+    test("NOT without an operand is rejected", function () {
+      var result = PseudocodeParser.parseExpression("NOT");
+      return result.ast === null && result.diagnostics.length === 1 &&
+        result.diagnostics[0].message.indexOf("Expected an expression") !== -1;
+    });
+
+    test("AND and OR without right operands are rejected", function () {
+      return ["A AND", "A OR"].every(function (source) {
+        var result = PseudocodeParser.parseExpression(source);
+        return result.ast === null && result.diagnostics.length === 1 &&
+          result.diagnostics[0].message.indexOf("Expected an expression") !== -1;
+      });
+    });
+
+    test("additive operator without right operand is rejected", function () {
+      var result = PseudocodeParser.parseExpression("A +");
+      return result.ast === null && result.diagnostics.length === 1 &&
+        result.diagnostics[0].message.indexOf("Expected an expression") !== -1;
+    });
+
     test("missing NEXT is rejected", function () {
       return rejected("FOR I ← 1 TO 2\nOUTPUT I", "Expected keyword NEXT");
     });
