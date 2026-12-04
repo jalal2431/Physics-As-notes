@@ -55,7 +55,10 @@ assert.equal(isPaper2Attempt({ ch: '', paper: '9618/12' }), false, 'Unassigned P
 assert.equal(isPaper2Attempt(null), false, 'Malformed null records must be ignored safely');
 assert.equal(isPaper2Attempt('9618/22'), false, 'Non-object records must be ignored safely');
 const workshopSource = read('cs/paper2/pseudocode-workshop.js');
+const runtimeSource = read('cs/paper2/pseudocode-runtime.js');
 assert.ok(workshopSource.includes("o.p2s11.push('pseudocode-workshop')") && !workshopSource.includes("'pseudocode-runtime'"), 'Running the workshop must count as one available tool, not create a seventh phantom tool');
+assert.ok(workshopSource.includes('renderVariables(result.initialVariables||[],result.variables||[])'), 'Workshop variable panel must compare initial and final snapshots');
+assert.ok(runtimeSource.includes('initialVariables:initialVariables'), 'Runtime must expose initial variable snapshots on both success and failure');
 assert.ok(workshopSource.includes("button.className='pw-trace-select'") && workshopSource.includes("button.type='button'") && workshopSource.includes("button.addEventListener('click'"), 'Execution trace events must use native keyboard-operable buttons');
 assert.ok(workshopSource.includes('selectTrace(i,true)') && workshopSource.includes('buttons[i].focus()'), 'Selecting a trace event must restore focus to the selected native button');
 assert.ok(read('cs/paper2/workshop.html').includes('.pw-trace-select:focus-visible{outline:2px solid var(--ac)'), 'Keyboard-focused trace buttons must have a visible focus indicator');
