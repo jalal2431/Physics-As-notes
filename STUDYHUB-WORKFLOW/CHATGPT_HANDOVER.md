@@ -1267,3 +1267,11 @@ A fresh comparison shows that `main` advanced independently by one commit, `7acf
 - Refreshed `cs/paper1/coverage-audit.md` to cite the official 2027–2029 syllabus update notice and the latest 313-check CI result. Full Paper 1 item-by-item examiner review remains incomplete; sections 5–8 are not included in this partial release.
 - Before PR #21 can be considered final, copy all updated source/test/workflow/audit files from this branch into `release/cs-integration-candidate`, verify its exact head and wait for a full PR workflow pass. Keep PR #21 draft until remaining acceptance checks and owner release approval.
 - Do not merge/update `main` or delete unmerged branches until the release has been reviewed and the owner has explicitly approved the main-branch update. After merge, delete only branches proven to be merged/superseded; preserve unrelated active work branches.
+
+## Supabase redirect-path checkpoint — 4 December 2026, 22:xx PKT
+
+- Root portal auth callback: `https://jalal2431.github.io/StudyHub/index.html`.
+- CS auth callback from any chapter page: `https://jalal2431.github.io/StudyHub/cs/index.html`.
+- `cs/sync.js` builds its return URL relative to the current page directory; this is why the CS callback differs from the root portal callback.
+- HOSTING.md now lists both URLs. Owner says the GitHub Pages redirect was added and the previous redirect retained; the exact Supabase allowlist has not been read back. Confirm both paths or a supported project-scoped wildcard. Do not change Supabase settings without owner instruction.
+- Two path tests were added to `cs/chapter-storage-tests.js`. Latest CI run `47386367733` at `940d0daf613286eed11b2b53dc8c1529c0b26e13` passed: pseudocode 414/414, backup 19, chapter storage/path 26, sync 12, Paper 1 audit 313.

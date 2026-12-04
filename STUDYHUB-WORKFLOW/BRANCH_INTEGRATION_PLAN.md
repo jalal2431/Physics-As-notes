@@ -411,3 +411,10 @@ A fresh comparison shows that `main` advanced independently by one commit, `7acf
 - Malformed local quiz storage was found in the standalone chapter practice scripts, including root records and nested retry arrays. All four pages now normalise quiz, retry and attempt-history data before writes. The new 24-case suite verifies the helpers and that each page uses them.
 - The official 2027–2029 syllabus audit record now notes the December 2025 Version 2 update notice (assessment-route/calculator clarification; no content-scope change) and links the official update document.
 - The release candidate must include the latest chapter JS changes, `chapter-storage-tests.js`, updated workflow, expanded `paper1-audit-tests.js`, and refreshed coverage audit before final PR acceptance.
+
+## Supabase redirect-path verification — 4 December 2026, 22:xx PKT
+
+- The CS sync client computes its own return URL from the current page directory. From `/StudyHub/cs/communication.html` or another CS chapter page, this resolves to `https://jalal2431.github.io/StudyHub/cs/index.html`.
+- The root portal independently resolves to `https://jalal2431.github.io/StudyHub/index.html`.
+- The hosting guide now documents both explicit redirect destinations. The owner has confirmed adding the new GitHub Pages redirect and retaining the old one, but the exact Supabase allowlist has not been read back. Confirm both destinations (or a correctly scoped supported wildcard) before declaring account confirmation/reset fully accepted.
+- Added two path regression checks to the chapter-storage suite. Latest successful CI is workflow `47386367733`, SHA `940d0daf613286eed11b2b53dc8c1529c0b26e13`: 414/414 pseudocode; 19 backup; 26 chapter storage/path; 12 sync; 313 Paper 1 checks.
