@@ -197,3 +197,10 @@ This review improves the notes but does not close external teacher review, timed
 A manual pass through the practice-question sets found that three Section 9 pseudocode answers were not fully self-contained: the temperature-counting answer, five-number total answer and flowchart-to-pseudocode answer omitted declarations. These now declare all variables with suitable types. The two numeric-total examples use a REAL accumulator initialised with `0.0`. The updated three programs were parsed and semantically analysed with zero diagnostics.
 
 Section 12's structure-chart selection/parameter notation has also been propagated into the learning objectives, Question 7 answer, quick-revision sheet and syllabus mastery checklist. The HTML page is synchronized with the Markdown source.
+
+
+## Final structure-chart exercise and verification — 4 December 2026
+
+Question 27 is now a six-mark complete structure-chart interface exercise. It specifies the values supplied by ReadOrder, the BOOLEAN IsMember control flag, the OrderTotal data parameter, the either/or selection, the return from the selected alternative, the function return to Main, and the value passed to DisplayResult. The answer identifies filled-circle control/flag and open-circle data/return markers with their directions.
+
+Final checks after all edits: **371/371** direct-source tests; **215** text/pseudocode fences classified as 171 complete programs, 13 expressions, 3 expression lists and 28 intentional non-source blocks; **229/229** Markdown/HTML code and diagram blocks matched; no duplicate IDs or broken in-page anchors. Three completed Section 9 pseudocode answers pass parser and semantic analysis without diagnostics. These checks do not replace external teacher review or timed learner testing.
