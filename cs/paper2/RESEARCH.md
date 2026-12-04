@@ -450,3 +450,10 @@ Direct committed-source suites: lexer **77/77**, parser **118/118**, semantic an
 Four direct lexer regressions now check exact DATE component widths (two-digit day/month, four-digit year) and quote characters used as ordinary content inside the opposite quote-delimited literal type. PR10, PR11 and PR13 now have direct lexical evidence; PR16 remains indirect as a scanner helper exercised through numeric-token tests.
 
 Latest direct-source suites: lexer **81/81**, parser **118/118**, semantic analyser **122/122** (**321/321** total, zero failures). Isolated JavaScript runtime execution only; no CI result. No merge, deployment, runtime implementation or production modification.
+
+
+## 83. Expression precedence and associativity regression audit — 4 December 2026
+
+Added five AST/negative parser regressions for multiplication over addition, left-associative subtraction, NOT over relational comparisons, AND over OR, and rejection of unparenthesised chained relational comparisons. This verifies the workshop's explicitly documented precedence convention, not a claim that Cambridge mandates a full logical precedence table. Grammar, grammar-coverage and parser-test-plan documents were updated.
+
+Latest direct-source suites: lexer **81/81**, parser **123/123**, semantic analyser **122/122** (**326/326** total, zero failures). Isolated JavaScript runtime execution; not CI. No production merge or deployment.
