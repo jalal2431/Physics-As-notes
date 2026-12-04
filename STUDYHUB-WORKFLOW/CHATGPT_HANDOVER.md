@@ -130,3 +130,10 @@
 - Validates date components and Gregorian leap years; exact configured form is distinct from slash/hyphen arithmetic. Never infer format from user locale.
 - Direct lexer suite: 56/56 passing after alternative-format, separator, order, invalid-date and unsupported-format tests.
 - Parser/editor must pass the task-stated format; no parser currently exists. Arbitrary patterns beyond the six listed are not supported.
+
+
+## Exam-style keyword case lint checkpoint — 4 December 2026
+- Added `PseudocodeLexer.lintStyle(source, options)` returning non-blocking warnings for non-uppercase keywords (`STYLE_KEYWORD_UPPERCASE`) with line/column.
+- Normal lexer/parser input remains case-insensitive; style diagnostics do not block parsing.
+- Regression suite: 59/59 passing after configurable DATE formats and style-lint additions.
+- Indentation, line numbering, monospaced rendering and other visual conventions remain UI work.
