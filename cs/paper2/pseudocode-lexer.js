@@ -43,7 +43,7 @@ var PseudocodeLexer = (function () {
   }
 
   function datePattern(format) {
-    return format.replace(/\\./g, "\\\\.")
+    return format.replace(/\./g, "\\.")
       .replace("dd", "([0-9]{2})")
       .replace("mm", "([0-9]{2})")
       .replace("yyyy", "([0-9]{4})");
