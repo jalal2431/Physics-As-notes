@@ -1,0 +1,50 @@
+# Pseudocode runtime acceptance matrix
+
+**Scope:** StudyHub's bounded, browser-local interpreter for the Cambridge International AS Computer Science 9618 Paper 2 learning subset. This is not a claim of complete support for every feature in the full 2027–2029 Pseudocode Guide.
+
+**Automated baseline:** GitHub Actions run #182, commit `6ee7da708be0d0ddd8649ddb146775ed4b612a98`, completed successfully. All 13 workflow steps passed. The runtime-specific cases are in `pseudocode-runtime-tests.js`; lexer, parser and static-semantic suites run separately in the same workflow.
+
+## Authority and scope boundaries
+
+- [Cambridge 9618 syllabus for 2027–2029](https://www.cambridgeinternational.org/Images/721397-2027-2029-syllabus.pdf)
+- [Official 2027–2029 syllabus update notice](https://www.cambridgeinternational.org/Images/747147-2027-2029-syllabus-update.pdf) — identifies Version 2 (December 2025) as the latest update and clarifies paper entry/calculator use.
+- [Cambridge 9618 Pseudocode Guide for Teachers, 2027–2029](https://www.cambridgeinternational.org/Images/721401-2027-2029-pseudocode-guide.pdf) — Version 1 (September 2024).
+
+The served syllabus PDF still displays Version 1 on its cover/change-history, while the separate official update notice identifies Version 2. The repository research log records this document-metadata discrepancy; no Version 3 claim is supported by the official documents checked.
+
+The full Pseudocode Guide also contains random-file handling and object-oriented programming. Those are not part of this AS Paper 2 workshop subset and must not be implied to work here.
+
+## Acceptance matrix
+
+| Area | Cambridge convention / expected behaviour | Current implementation | Evidence and status |
+|---|---|---|---|
+| Scalar declarations and values | INTEGER, REAL, CHAR, STRING, BOOLEAN and DATE; explicit declarations are good practice | Supported; DATE input is validated as a real calendar date in dd/mm/yyyy form | Typed-input, leap-date, invalid-date and year-0001 cases pass in the runtime suite |
+| Constants | CONSTANT values are literals; constants cannot be reassigned | Literal constants and immutable runtime cells are implemented | Parser/semantic suites cover constant syntax and scope; a dedicated runtime mutation case remains desirable |
+| Identifiers | Identifiers are case-insensitive | Runtime symbol lookup normalises names | Implemented in source; add a dedicated runtime case to the matrix before claiming exhaustive coverage |
+| Expressions | Arithmetic, relational and logical operators; / produces REAL; DIV and MOD produce integer quotient/remainder; & concatenates strings | Implemented | Runtime suite checks /, DIV and MOD; IF/CASE exercise comparisons. A complete operator-pair truth table is not yet claimed |
+| String functions | RIGHT, LENGTH, MID, LCASE and UCASE follow the guide's signatures | Implemented with runtime argument checks | RIGHT with zero and non-zero lengths, LCASE and UCASE are tested. LENGTH/MID still need dedicated runtime boundary cases |
+| Numeric functions | INT returns the integer part; RAND(x) returns a REAL in the range 0 to x, excluding x | Implemented; RAND scales by x; invalid negative bounds are rejected | INT(-3.9), RAND(5) range and invalid RAND bound are tested |
+| Arrays | Fixed-length arrays; one- and two-dimensional indexing; valid integer indexes and bounds | Implemented, including multidimensional arrays and element references | 1D, 2D, out-of-range and BYREF array-element cases pass |
+| Records | Record types contain named typed fields | Implemented, including arrays of records | Record-array field read/write case passes |
+| Selection | IF/ELSE and CASE | Implemented | IF and CASE execution cases pass |
+| Iteration | FOR is count-controlled and inclusive; REPEAT checks after the body; WHILE checks before the body | Implemented | Ascending/descending FOR, WHILE and REPEAT cases pass |
+| Procedures and functions | Procedures use CALL; functions return values; BYVAL is the default; BYREF can be specified for procedure parameters and should not be used for function parameters | Implemented with bounded call depth | BYVAL, BYREF, nested functions, function return and conditional return cases pass; semantic analysis separately checks parameter rules |
+| Text files | OPENFILE READ/WRITE/APPEND, READFILE, WRITEFILE, EOF and CLOSEFILE | Implemented with an in-memory virtual file system; no device-file or network access | READ, empty-file EOF, APPEND, WRITE/overwrite, missing file, wrong mode and read-past-EOF cases pass |
+| Trace review | Students should be able to inspect execution state | Completed statement events record before- and after-statement variable snapshots | Assignment regression confirms a variable changes from 0 before to 2 after; this is recorded-trace review, not live stepping |
+| Runtime safety | Execution must remain bounded | Step, output, array-size, file-line and recursion limits are enforced | Step, output and recursion limit cases pass; array and file guards are implemented |
+| Browser interaction | Source, inputs and virtual files are processed locally in the workshop page | Run-to-completion, output, diagnostics, virtual-file results and recorded-trace navigation | Source-level tests pass; live browser/mobile/keyboard acceptance on the unpublished branch remains outstanding |
+
+## Explicitly not implemented
+
+- Random files and their RANDOM, SEEK, GETRECORD and PUTRECORD operations.
+- Object-oriented classes, methods, properties, constructors and inheritance.
+- Enumerated, pointer and set types outside the current AS workshop subset.
+- Dynamic loading of an examination Insert catalogue.
+- True pause/resume execution, breakpoints, or live variable inspection while a program is running.
+- A complete implementation of every feature in the full qualification guide.
+
+## Release interpretation
+
+A passing CI run proves that the listed automated source tests passed at the recorded commit. It does **not** prove complete Cambridge conformance, live browser acceptance, mobile/keyboard accessibility, external teacher approval or a timed student trial. Those checks remain separate release gates.
+
+Do not describe the workshop as a complete Cambridge interpreter or as a live debugger.
