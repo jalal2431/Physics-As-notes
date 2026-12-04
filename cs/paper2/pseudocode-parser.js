@@ -430,8 +430,9 @@ var PseudocodeParser = (function () {
     var body = this.parseStatementSequence(["NEXT"]);
     if (body.length === 0) this.fail("FOR loop body must contain at least one statement");
     this.expectKeyword("NEXT");
-    var nextIdentifier = this.parseIdentifier();
-    return this.finishNode("ForStatement", { variable: variable.value, start: initial, end: end, step: step, body: body, nextIdentifier: nextIdentifier.value }, start);
+    // Repeating the loop identifier is good practice in the guide, not mandatory syntax.
+    var nextIdentifier = this.is("IDENTIFIER") ? this.parseIdentifier().value : null;
+    return this.finishNode("ForStatement", { variable: variable.value, start: initial, end: end, step: step, body: body, nextIdentifier: nextIdentifier }, start);
   };
 
   Parser.prototype.parseRepeatStatement = function () {
