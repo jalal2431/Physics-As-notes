@@ -20,13 +20,13 @@ Section 12 contributes program-development life cycle, program design and testin
 | Identifiers | ASCII letters, digits, underscore; start with letter; case-insensitive identifier identity; no accented letters | Lexical form and case-insensitive symbol-table semantics supported by the static analyser |
 | Declarations | DECLARE, CONSTANT, TYPE, ENDTYPE; assignment arrow | Grammar and parser implemented; direct tests passing |
 | Arrays | ARRAY, bounds, OF, square-bracket subscripts; 1D and 2D | Grammar/parser implemented; runtime not implemented |
-| Records | TYPE ... ENDTYPE, field declarations, dot field access | Grammar supported; parser/runtime not implemented |
-| Input/output | INPUT, OUTPUT, comma-separated output values | Grammar supported |
-| Arithmetic | +, -, *, /, DIV, MOD; / yields REAL | Grammar supported; arithmetic runtime pending |
-| Comparison | >, <, >=, <=, =, <> | Grammar supported |
-| Logic/string | AND, OR, NOT, & concatenation | Grammar supported; complete logical precedence is a workshop convention because guide advises parentheses but does not define a full precedence table |
+| Records | TYPE ... ENDTYPE, field declarations, dot field access | Parser implemented and directly tested; runtime not implemented |
+| Input/output | INPUT, OUTPUT, comma-separated output values | Parser implemented and directly tested; runtime pending |
+| Arithmetic | +, -, *, /, DIV, MOD; / yields REAL | Parser syntax supported; static operator typing implemented; arithmetic runtime pending |
+| Comparison | >, <, >=, <=, =, <> | Parser syntax supported; static operand checks implemented; runtime pending |
+| Logic/string | AND, OR, NOT, & concatenation | Parser syntax and static typing implemented; complete logical precedence is a workshop convention because guide advises parentheses but does not define a full precedence table; runtime pending |
 | Selection | IF, THEN, ELSE, ENDIF; CASE OF, labels, TO ranges, OTHERWISE, ENDCASE | Parser implemented and tested; non-empty CASE branches are the explicit workshop rule |
-| Iteration | FOR, TO, optional STEP, NEXT; REPEAT, UNTIL; WHILE, ENDWHILE | Grammar supported |
+| Iteration | FOR, TO, optional STEP, NEXT; REPEAT, UNTIL; WHILE, ENDWHILE | Parser implemented and directly tested; loop execution semantics pending runtime |
 | Procedures/functions | PROCEDURE, ENDPROCEDURE, FUNCTION, RETURNS, ENDFUNCTION, RETURN, CALL, BYVAL, BYREF | Parser implemented and tested; runtime pending |
 | Text files | OPENFILE, FOR READ/WRITE/APPEND, READFILE, WRITEFILE, CLOSEFILE, EOF | Parser and static file-lifecycle analysis implemented; virtual-file runtime pending |
 | Guide built-ins | RIGHT, LENGTH, MID, LCASE, UCASE, INT, RAND, EOF | Core guide signatures implemented statically; runtime implementations pending |
@@ -43,7 +43,7 @@ Section 12 contributes program-development life cycle, program design and testin
 - **A2-only words left unreserved:** RANDOM, SEEK, GETRECORD, PUTRECORD, CLASS, ENDCLASS, PUBLIC, PRIVATE, NEW, INHERITS, SUPER, DEFINE, POINTER and SET. The A2 pointer caret operator is not part of the Paper 2 lexer.
 - **FILE:** kept as an ordinary identifier pending resolution of the syllabus/guide wording mismatch in Section 4.
 
-An automated token-level test checks the complete 45-word Paper 2 reserved-word inventory, all 17 operators, built-in name classification and A2-word exclusion. The latest saved lexer suite passes 77/77.
+An automated token-level test checks the complete 45-word Paper 2 reserved-word inventory, all 17 operators, built-in name classification and A2-word exclusion. The latest saved lexer suite passes 81/81; parser 123/123 and static semantic analyser 167/167 also pass direct suites.
 
 ## 3. Out-of-scope guide material
 
