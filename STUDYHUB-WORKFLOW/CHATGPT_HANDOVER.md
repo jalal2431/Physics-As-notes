@@ -84,3 +84,9 @@
 - Re-fetched saved lexer and test files and executed them together: **50/50 passed**.
 - Static EBNF consistency scan: 68 productions, zero unresolved references after accounting for documented semantic aliases and A–Z/a–z character-range notation.
 - This is lexer-only verification; parser, AST, semantic analyser, interpreter and UI remain unimplemented. No parser or runtime pass is claimed.
+
+
+## Chapter-wide pseudocode lexer integration — 4 December 2026
+- Re-fetched all four Paper 2 chapter Markdown files and ran 210 text/pseudocode/unspecified-language fenced blocks through the saved lexer: **200 accepted, 10 excluded**.
+- Manually inspected all ten failures: they are two data/delimiter examples and eight ASCII diagrams (stack/queue/linked list/structure charts), not pseudocode examples. No pseudocode failure was found in this pass.
+- This is lexer-only. It does not prove parser acceptance, type correctness or algorithm correctness. Many blocks are fragments rather than standalone programs.
