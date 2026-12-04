@@ -1878,3 +1878,8 @@ Use this checklist to confirm that you can do each current Section 9 objective. 
 - Stepwise refinement is an explicit syllabus objective even though the sampled recent papers provide less standalone evidence than abstraction, decomposition, identifier tables and flowcharts. It is therefore taught and assessed here with original practice.
 - The May/June 2025 examiner report specifically distinguishes stepwise refinement in the design stage from dry runs, walkthroughs and program checking.
 - State-transition diagrams belong to Section 12.2; bubble sort and linear search belong to Section 10.2; full procedure/function syntax belongs to Section 11.3. They are intentionally not expanded as Chapter 1 learning objectives.
+
+
+### Examiner-report answer precision
+
+When a question asks you to justify a module or refinement, connect it to the specific scenario. A vague statement such as “it makes the program easier” is not enough; explain what information or responsibility the module isolates and why that helps this design. Use the command word precisely and avoid simply rephrasing the question.
