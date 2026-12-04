@@ -129,6 +129,16 @@
       return noErrors(analyze("FUNCTION DoubleValue(X : INTEGER) RETURNS INTEGER\nRETURN X * 2\nENDFUNCTION\nDECLARE Result : INTEGER\nResult ← DoubleValue(3)"));
     });
 
+    test("procedure can call a later-declared procedure", function () {
+      var source = "PROCEDURE First()\nCALL Second()\nENDPROCEDURE\nPROCEDURE Second()\nOUTPUT 1\nENDPROCEDURE\nCALL First()";
+      return noErrors(analyze(source));
+    });
+
+    test("function can call a later-declared function", function () {
+      var source = "FUNCTION First() RETURNS INTEGER\nRETURN Second()\nENDFUNCTION\nFUNCTION Second() RETURNS INTEGER\nRETURN 2\nENDFUNCTION\nDECLARE Result : INTEGER\nResult ← First()";
+      return noErrors(analyze(source));
+    });
+
     test("procedure call rejects wrong argument type", function () {
       return hasCode(analyze("PROCEDURE ShowValue(X : INTEGER)\nOUTPUT X\nENDPROCEDURE\nCALL ShowValue(\"x\")"), "SEM010");
     });
