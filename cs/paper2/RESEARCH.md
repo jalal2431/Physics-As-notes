@@ -220,3 +220,8 @@ Guide example audit: the guide's CASE sample writes `OTHERWISE : CALL Beep` with
 ## 53. Guide example compatibility regression and current parser count — 4 December 2026
 
 The guide's CASE example includes `OTHERWISE : CALL Beep` without parentheses. Parser was updated to accept this exact zero-argument call form, while retaining the parenthesised form from the general template. Added direct tests for the guide's full CASE sample and full §9.1 text-file sample. Re-fetched and executed current suites: lexer **71/71**, parser **62/62**. Re-ran chapter integration after the parser change: 210 text fences; 167 complete programs, 13 expressions, 3 expression lists; 27 schematic/incomplete/non-source teaching blocks excluded. Parser remains syntax-only.
+
+
+## 54. FOR/NEXT optional identifier correction — 4 December 2026
+
+A detailed reread of guide §7.1 found that the displayed template includes `NEXT <identifier>`, but the prose says repeating the identifier is good practice. Requiring the identifier was stricter than that prose. Parser now accepts `NEXT` and `NEXT I`; if an identifier is supplied it is retained in the AST for future consistency diagnostics. Added two parser tests for omitted and mismatched identifiers. Current suites: lexer **71/71**, parser **64/64**. This is syntax parsing only; FOR type/range/step execution semantics remain unimplemented.
