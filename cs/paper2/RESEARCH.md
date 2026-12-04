@@ -465,3 +465,11 @@ Latest direct-source suites: lexer **81/81**, parser **123/123**, semantic analy
 - The tests passed against the existing analyser; no implementation defect was found, so no semantic analyser code change was made.
 - Latest direct-source suites: lexer **81/81**, parser **123/123**, semantic analyser **129/129** (**333/333** total, zero failures). Executed in an isolated JavaScript runtime from fetched committed source; not CI.
 - Updated semantic coverage and Paper 2 conformance audit. Runtime/interpreter/file I/O remain outside current implementation.
+
+
+## Function return-path verification — 4 December 2026
+
+- Added five tests for nested IF/CASE all-path returns, CASE without OTHERWISE, a CASE fall-through branch, nested IF missing an ELSE return, and unreachable statements after guaranteed RETURN.
+- All five passed; no analyser code change was required.
+- Latest direct-source suites: lexer **81/81**, parser **123/123**, semantic analyser **134/134** (**338/338** total, zero failures). Executed in an isolated JavaScript runtime from fetched committed source; not CI.
+- Semantic coverage and conformance audit refreshed. No production merge/deployment.
