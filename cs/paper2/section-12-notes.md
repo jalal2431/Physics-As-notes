@@ -1707,7 +1707,7 @@ Identify the maintenance type and explain each example.
 
 ## Question 21 — Amend an existing program [5]
 
-An existing program calculates the total cost:
+An existing program calculates the total cost. Assume `Quantity : INTEGER`, `UnitPrice : REAL`, `Total : REAL` and `IsMember : BOOLEAN` have already been declared:
 
 ```text
 Total ← Quantity * UnitPrice
@@ -1779,7 +1779,7 @@ A structure chart shows a Main module calling:
 - CalculateAverage;
 - DisplayAverage.
 
-CalculateAverage receives Total (REAL) and Count (INTEGER), and returns a REAL value.
+CalculateAverage receives Total (REAL) and Count (INTEGER), and returns a REAL value. Assume Main has already declared `Total : REAL`, `Count : INTEGER` and `Average : REAL`.
 
 (a) Write a suitable function header for CalculateAverage. [2]  
 (b) Write a suitable call in Main that stores the returned value in Average. [1]  
