@@ -58,8 +58,8 @@ All named Paper 2 syllabus objectives in Sections 9–12 have a corresponding te
 The following content is intentionally not part of this Paper 2 notes/interpreter scope:
 
 - Paper 1 syllabus Sections 1–8.
-- Paper 3 syllabus Sections 13–18, including user-defined enumerated/pointer/set types and random-file organisation/access.
-- Paper 4 syllabus Sections 19–20, including the advanced algorithms/recursion and further programming/practical code material.
+- Paper 3 syllabus Sections 13–20, including A Level user-defined types, random-file organisation/access, advanced algorithms/recursion and further programming.
+- Paper 4 Practical assesses Sections 19–20, which are also within Paper 3's A Level content; it is a practical programming component, not Paper 2 pseudocode.
 - Guide §10 object-oriented programming syntax (classes, methods/properties, constructors, inheritance, PUBLIC/PRIVATE and SUPER).
 - Programming-language source code. Paper 2 answers are written in pseudocode; candidates are not required to write programming code.
 - Pseudocode implementations of stack, queue and linked-list structures. Section 10.4 requires understanding, operations and array implementation, but explicitly says candidates are not required to write pseudocode for these structures.
@@ -75,3 +75,6 @@ The following content is intentionally not part of this Paper 2 notes/interprete
 - Cambridge 9618 2027–2029 syllabus: https://www.cambridgeinternational.org/Images/721397-2027-2029-syllabus.pdf
 - Cambridge 9618 2027–2029 pseudocode guide: https://www.cambridgeinternational.org/Images/721401-2027-2029-pseudocode-guide.pdf
 - Cambridge 9618 qualification page (links the syllabus, update and guide): https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-computer-science-9618/
+
+
+**Paper mapping correction:** Paper 3 assesses Sections 13–20. Paper 4 Practical assesses Sections 19–20, overlapping the Paper 3 A Level syllabus content. Both are outside Paper 2's Sections 9–12.
