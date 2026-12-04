@@ -238,3 +238,19 @@ The current direct suites are lexer **81/81**, parser **123/123**, semantic anal
 Added five direct tests for nested IF/CASE structures where all branches return, CASE without OTHERWISE, a CASE branch that falls through, nested IF with a missing ELSE return, and a guaranteed RETURN followed by unreachable statements. All five pass against the current analyser; no implementation defect was found.
 
 Latest direct-source suites: lexer **81/81**, parser **123/123**, semantic analyser **134/134** (**338/338** total, zero failures). Executed in an isolated JavaScript runtime from fetched committed source, not CI.
+
+
+## Record compatibility and callable-function signature verification — 4 December 2026
+
+Added 19 semantic regressions across two batches:
+
+- Nested record field resolution through multiple levels.
+- Assignable fields in array elements whose element type is a record.
+- Rejection of assignment between distinct record types, including arrays of distinct record types.
+- Active Insert function parameter typing, wrong argument types, and argument-count enforcement.
+- Guide signatures for RIGHT, MID, LCASE, UCASE, INT, RAND and EOF, including negative type/arity cases.
+- LEFT is not silently treated as a core guide function; it is accepted when supplied by the active Insert.
+
+The current analyser passed all new cases without implementation changes. Latest direct-source test totals: lexer **81/81**, parser **123/123**, semantic analyser **153/153** (**357/357** total, zero failures). Tests were executed in an isolated JavaScript runtime from fetched committed source, not CI.
+
+Important Insert metadata contract: each ordinary parameter is currently represented as `{ type: "STRING" }` (or `{ types: ["INTEGER", "REAL"] }` for an accepted type union); `returnType` is a scalar type name. File identifiers use `{ kind: "fileIdentifier" }`. This metadata schema should be documented at the call site and validated before production use.
