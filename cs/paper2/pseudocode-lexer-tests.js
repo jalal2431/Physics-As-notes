@@ -226,7 +226,7 @@ var PseudocodeLexerTests = (function () {
         return "Expected newline-crossing STRING rejection";
       } catch (error) {
         return error.name === "PseudocodeLexError" &&
-          error.message.indexOf("Unterminated STRING") !== -1;
+          error.message.indexOf("cannot cross a line break") !== -1;
       }
     });
 
