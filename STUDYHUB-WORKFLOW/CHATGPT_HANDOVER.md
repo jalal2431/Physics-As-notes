@@ -800,3 +800,17 @@ Four context-dependent data-structure answers were tested with their stated surr
 - Four-chapter ordered Markdown/HTML parity: S9 24/24, S10 75/75, S11 98/98, S12 19/19 (Mermaid diagram blocks excluded); zero duplicate IDs and broken anchors.
 - Workshop source unchanged; last complete direct-source regression result remains 371/371 (lexer 81/81, parser 123/123, semantic 167/167), not CI.
 - No production merge/deployment. Continue auditing answer precision and scenario alignment.
+
+
+
+## Latest continuation checkpoint — practice-answer precision (4 December 2026)
+
+- Continued the Section 9 and Section 12 manual practice-answer audit.
+- Section 12 Q17: clarified the four-mark strategy-versus-plan answer. Planned test cases, data and expected results are distinguished from actual results and Pass/Fail outcomes, which are recorded after execution.
+- Section 12 Q12: expanded the three-mark explanations for syntax, logic and run-time errors so each identifies the type, explains the scenario-specific fault and states a correction. The average calculation answer explicitly requires Count > 0 before division.
+- Updated Section 12 Markdown and HTML together.
+- Rechecked Section 9 Questions 1–6 and 7–15, and Section 12 Questions 1–31 for obvious answer/mark-allocation gaps. No further correction was justified in this focused pass.
+- Final ordered Markdown/HTML code-block parity (backtick and tilde fences; Mermaid excluded): S9 24/24, S10 75/75, S11 98/98, S12 19/19. All four HTML pages have zero duplicate IDs and broken in-page anchors.
+- Workshop source unchanged. Latest complete direct-source regression baseline remains 371/371 (lexer 81/81, parser 123/123, semantic 167/167); not rerun in this notes-only pass and not CI.
+- Research log updated in `cs/paper2/RESEARCH.md`.
+- No production changes, merges or deployments. External teacher review and timed learner testing remain open.
