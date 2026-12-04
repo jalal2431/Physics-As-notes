@@ -219,3 +219,8 @@ Added `PseudocodeLexer.lintStyle(source, options)`. It warns when a reserved key
 - Configurable DATE lexer option supports six explicit numeric formats, defaulting to dd/mm/yyyy. The parser/editor must pass task-stated format; no locale inference.
 - Non-blocking uppercase keyword lint implemented as `PseudocodeLexer.lintStyle`; diagnostic `STYLE_KEYWORD_UPPERCASE`.
 - Latest lexer suite: **59/59 passing**. Parser/AST/semantic analyser/interpreter remain unimplemented; no parser tests have run.
+
+
+## Mixed-case identifier style lint checkpoint — 4 December 2026
+
+Extended `PseudocodeLexer.lintStyle` to report multi-character identifiers that are all-uppercase or all-lowercase using `STYLE_IDENTIFIER_MIXED_CASE`. PascalCase/camelCase forms and single-character conventional identifiers are accepted. Warnings are non-blocking and preserve source spelling. Direct lexer regression suite: **62/62 passed**. This is a presentation convention check; symbol resolution remains case-insensitive.
