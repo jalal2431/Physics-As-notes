@@ -238,7 +238,7 @@ Do not begin parser implementation until:
 
 - signed constants match the lexer token contract;
 - the empty CASE branch rule is explicit and CS11 tests rejection;
-- every grammar production has at least one positive and relevant negative parser test;
+- every grammar production has at least one positive and relevant negative parser test (PR01–PR68 in Section 13);
 - EX01–EX20, DT01–DT10, SG01–SG12, CS01–CS15 and NB01–NB10 are represented in automated parser/semantic test files or explicitly justified as not applicable;
 - AST-shape, source-span and malformed-input tests are specified;
 - all 31 end-to-end vectors are mapped to grammar productions and semantic rules.
@@ -254,3 +254,82 @@ The lexer API is `PseudocodeLexer.lex(source, { dateFormat })`. If no option is 
 ## 12. Exam-style keyword case diagnostics
 
 The lexer exposes `PseudocodeLexer.lintStyle(source, options)`. It runs the ordinary lexer and returns non-blocking diagnostics for keyword spellings that are not uppercase, with code `STYLE_KEYWORD_UPPERCASE`, severity `warning`, and source line/column. It does not change tokenisation or reject otherwise valid input. The grammar/parser should continue accepting keyword spellings case-insensitively for editor convenience, while the study UI displays the warning so candidates practise Cambridge's uppercase presentation convention. Identifier case remains semantically case-insensitive; do not rewrite identifier spelling in source.
+
+
+## 13. Complete EBNF production traceability matrix
+
+The current grammar has **68 named productions**. Every production must have at least one positive and one relevant negative test before parser implementation is approved. The following matrix makes that requirement explicit. For helper productions (for example `digit`, `twoDigits`, `lineSeparators`), tests may exercise them through their enclosing production, but the test report must still identify the production covered. The cases below are planned, not executed.
+
+| ID | EBNF production | Positive case (required) | Negative case (required) |
+|---|---|---|---|
+| PR01 | `identifier` | ASCII letter-starting name with digits/underscore | digit as first character |
+| PR02 | `integerLiteral` | 12 | decimal point or non-digit suffix |
+| PR03 | `realLiteral` | 12.5 | missing fractional digit |
+| PR04 | `constantNumericLiteral` | -12 or -3.5 | repeated sign or expression |
+| PR05 | `constantLiteral` | 'Q' or TRUE or 12 | identifier or arithmetic expression |
+| PR06 | `charLiteral` | 'Q' | empty or multiple characters |
+| PR07 | `stringLiteral` | "" or "Hello" | unterminated or newline-crossing string |
+| PR08 | `booleanLiteral` | TRUE / FALSE | non-Boolean identifier in a Boolean-only context |
+| PR09 | `dateLiteral` | 29/02/2024 under dd/mm/yyyy | 31/02/2026 |
+| PR10 | `twoDigits` | 04 | one or three digits in the configured date shape |
+| PR11 | `fourDigits` | 2026 | three or five digits in the configured date shape |
+| PR12 | `oneCharacter` | one Unicode code point inside single quotes | zero or two code points |
+| PR13 | `stringCharacter` | ordinary character or empty string body | unescaped quote/newline termination error |
+| PR14 | `literal` | integer, real, CHAR or supported DATE literal | operator-only or identifier-only token |
+| PR15 | `letter` | A or z | digit or punctuation as identifier start |
+| PR16 | `digit` | 0 or 9 | alphabetic character in numeric literal |
+| PR17 | `comment` | // comment followed by newline | unterminated delimiter is not a comment form |
+| PR18 | `newline` | LF, CRLF or CR | missing line boundary between line statements |
+| PR19 | `lineSeparators` | one or more NEWLINE tokens | zero separators where grammar requires a new line |
+| PR20 | `program` | empty program or valid top-level statement | malformed/incomplete top-level construct |
+| PR21 | `topLevelItem` | declaration, routine or executable statement | A2-only class definition |
+| PR22 | `constantDeclaration` | CONSTANT Limit = 10 | CONSTANT with expression or missing literal |
+| PR23 | `variableDeclaration` | DECLARE Count : INTEGER | missing identifier, colon or type |
+| PR24 | `typeReference` | scalar, array or declared record type | missing type reference |
+| PR25 | `scalarType` | INTEGER / REAL / CHAR / STRING / BOOLEAN / DATE | unsupported scalar type token; FILE declaration remains blocked pending clarification |
+| PR26 | `arrayType` | ARRAY[1:10] OF INTEGER | missing bound, colon, closing bracket or OF |
+| PR27 | `arrayElementType` | INTEGER or record type identifier | malformed element type |
+| PR28 | `bound` | integer expression such as 1 or N + 1 | real or Boolean bound rejected semantically |
+| PR29 | `recordTypeDeclaration` | TYPE Student ... ENDTYPE | missing field or ENDTYPE |
+| PR30 | `recordFieldDeclaration` | DECLARE Score : INTEGER | field without declaration/type |
+| PR31 | `procedureDefinition` | PROCEDURE P() with non-empty body | empty body or missing ENDPROCEDURE |
+| PR32 | `functionDefinition` | FUNCTION F() RETURNS INTEGER with RETURN | empty body or missing return/ENDFUNCTION |
+| PR33 | `parameterList` | A : INTEGER, BYREF B : REAL | leading/trailing/doubled comma |
+| PR34 | `parameter` | BYVAL A : INTEGER or B : STRING | missing identifier/type or invalid mode |
+| PR35 | `procedureCall` | CALL P() or CALL P(A) | missing procedure identifier/parenthesis |
+| PR36 | `functionCall` | F() or F(A) in expression | call missing closing parenthesis |
+| PR37 | `argumentList` | A, B + 1 | leading/trailing/doubled comma |
+| PR38 | `returnStatement` | RETURN Result | RETURN with no expression |
+| PR39 | `statementSequence` | two statements separated by NEWLINE | adjacent statements without separator |
+| PR40 | `statement` | any supported statement form | unsupported statement token |
+| PR41 | `assignmentStatement` | Count ← Count + 1 | missing target/assignment/expression |
+| PR42 | `inputStatement` | INPUT Student.Score | INPUT with non-assignable expression |
+| PR43 | `outputStatement` | OUTPUT A, B + 1 | empty output or trailing comma |
+| PR44 | `ifStatement` | IF X > 0 THEN ... ENDIF | missing THEN, body or ENDIF |
+| PR45 | `caseStatement` | CASE OF Choice with branches | missing selector, branches or ENDCASE |
+| PR46 | `caseBranch` | 1: OUTPUT "one" | empty branch or missing colon/value |
+| PR47 | `caseValue` | single literal or inclusive literal range | reversed or incompatible range |
+| PR48 | `otherwiseBranch` | OTHERWISE: OUTPUT "other" as final branch | empty, duplicate or non-final OTHERWISE |
+| PR49 | `forStatement` | FOR I ← 1 TO 10 STEP 2 ... NEXT I | non-integer control/bounds, missing NEXT or mismatched identifier |
+| PR50 | `repeatStatement` | REPEAT ... UNTIL Done | missing body or UNTIL condition |
+| PR51 | `whileStatement` | WHILE Ready ... ENDWHILE | missing Boolean condition/body/terminator |
+| PR52 | `fileStatement` | any valid text-file operation | unknown file operation |
+| PR53 | `openFileStatement` | OPENFILE F FOR READ | missing identifier/FOR/mode |
+| PR54 | `readFileStatement` | READFILE F, Line | missing comma/target or non-assignable target |
+| PR55 | `writeFileStatement` | WRITEFILE F, Text | missing expression or malformed target |
+| PR56 | `closeFileStatement` | CLOSEFILE F | missing file identifier |
+| PR57 | `assignable` | A, A[I], Student.Score, A[I].Score | literal or function-call result as assignment target |
+| PR58 | `arraySubscript` | [I] or [I, J] | missing index or bracket |
+| PR59 | `fieldAccess` | .Score | dot without field identifier |
+| PR60 | `primaryExpression` | literal, identifier, call or parenthesised expression | empty parentheses or unsupported primary |
+| PR61 | `unaryExpression` | -A or primary expression | dangling unary minus |
+| PR62 | `multiplicative` | A * B or A DIV B MOD C | missing operand or invalid operator sequence |
+| PR63 | `additive` | A + B or A & B | missing operand |
+| PR64 | `relational` | A < B or A = B | chained relational operators without parentheses |
+| PR65 | `notExpression` | NOT A = B or relational expression | NOT without operand |
+| PR66 | `andExpression` | A AND B | AND without right operand |
+| PR67 | `orExpression` | A OR B | OR without right operand |
+| PR68 | `expression` | complete expression across precedence levels | empty or incomplete expression |
+
+
+**Gate:** automated parser tests must implement PR01–PR68 positive and negative cases, or document a precise reason why a negative case is not independently meaningful. Lexer-only cases remain in the lexer suite; they do not count as parser passes. Semantic constraints (types, array compatibility, FOR integer rules, file lifecycle) remain separately covered by SEM01–SEM37.
