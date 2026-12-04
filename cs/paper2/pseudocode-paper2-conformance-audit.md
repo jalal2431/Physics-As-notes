@@ -388,3 +388,10 @@ The semantic analyser now stops file-flow analysis after direct RETURN and after
 Added direct lexical regressions for exact two-digit DATE day/month fields, exact four-digit year fields, apostrophes within STRING bodies, and double quotes within CHAR bodies. The traceability matrix now marks PR10, PR11 and PR13 as direct. PR16 (`digit`) remains indirect because it is an internal scanner predicate tested through INTEGER/REAL tokens.
 
 Latest direct-source suites: lexer **81/81**, parser **118/118**, semantic analyser **122/122** (**321/321** total, zero failures). Tests were executed in an isolated JavaScript runtime from fetched committed source; this is not GitHub Actions/CI. PR01–PR68 remains a syntax evidence map, not a blanket conformance certification. Runtime execution, real file I/O, debugger and execution UI remain unimplemented.
+
+
+## Expression and routine semantic regression update — 4 December 2026
+
+Added seven direct semantic tests: IF, WHILE and UNTIL conditions must be BOOLEAN; mixed INTEGER/REAL relational operands are accepted; function RETURN values must match declared return types; function arguments must match parameter types; and BYREF procedure arguments must be assignable variables. These tests exercise existing checks; no implementation defect was exposed, so no analyser code change was necessary.
+
+Latest direct-source suites: lexer **81/81**, parser **123/123**, semantic analyser **129/129** (**333/333** total, zero failures). Executed in an isolated JavaScript runtime from fetched committed source, not CI.
