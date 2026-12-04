@@ -230,3 +230,12 @@ A detailed reread of guide §7.1 found that the displayed template includes `NEX
 ## 55. Parser test expansion and production traceability — 4 December 2026
 
 Added seven parser regressions for general unary minus, empty parentheses, trailing parameter comma, CASE selector form, final OTHERWISE, READFILE assignability and CLOSEFILE identifier requirements. After correcting two test expectations to match the parser's actual source-located diagnostics, the direct suites re-fetched and executed at **lexer 71/71** and **parser 71/71**. Added `pseudocode-workshop-production-traceability.md`, a 68-row mapping from every grammar production to implementation and current test evidence. It distinguishes direct/indirect/partial syntax coverage and leaves SEM01–SEM48 as a separate semantic/runtime gate.
+
+
+## 56. Full official guide example and token-inventory regression — 4 December 2026
+
+- Re-fetched and executed current lexer/parser test files: **71/71 lexer**, **71/71 parser**; no failures.
+- Independently parsed 12 representative examples transcribed from the Paper 2-relevant parts of the official guide: whole-array assignment, record declaration/field access, nested IF, CASE with `CALL Beep` without parentheses, nested FOR, BYREF procedure, function with RETURN, REPEAT, WHILE, text-file lifecycle, string concatenation and constants. **12/12 parsed**.
+- Rechecked exported lexer inventory: 45 Paper 2 reserved keywords; five word operators (DIV, MOD, AND, OR, NOT); eight guide built-in function names remain ordinary identifiers for function-call parsing; TRUE/FALSE are BOOLEAN_LITERAL tokens. The existing regression suite also verifies A Level-only words are not reserved by the Paper 2 lexer.
+- Four-chapter syntax integration remains 210 text fences: 167 complete programs, 13 expressions, 3 expression lists, 27 schematic/incomplete/non-source examples excluded after inspection.
+- No semantic analyser/interpreter exists. Successful parsing is not proof of algorithm correctness, type compatibility, file behaviour or runtime output.
