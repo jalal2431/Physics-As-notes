@@ -340,9 +340,16 @@ Added 15 file lifecycle regression cases, bringing the semantic suite to **77/77
 
 The separate `cs/pseudocode-workshop` branch has progressed beyond the earlier Section 67 checkpoint. The static semantic analyser now propagates file state through procedure calls and user-defined function calls in expressions. It binds STRING filename parameters to caller file identities, qualifies routine-local filename variables by call frame, handles BYVAL/BYREF filename reassignment, processes nested calls and branch merges, and widens recursive call paths to UNKNOWN with a warning.
 
-Added FILECALL01–FILECALL18 as direct semantic regression tests. Latest committed direct suites were independently re-fetched and executed together: lexer **77/77**, parser **81/81**, semantic analyser **95/95** (253/253 total). This is not a GitHub Actions/CI result.
+Added FILECALL01–FILECALL20 as direct semantic regression tests. Latest committed direct suites were independently re-fetched and executed together: lexer **77/77**, parser **81/81**, semantic analyser **97/97** (255/255 total). This is not a GitHub Actions/CI result.
 
 Re-ran parser integration against the four current Paper 2 Markdown chapter drafts: 210 fenced `text` blocks = 167 complete programs, 13 standalone expressions, 3 expression lists and 27 excluded diagrams/data/templates/non-source blocks. The exclusions are not parser failures. The 167 complete programs were also passed through semantic analysis, but many are context fragments without their surrounding declarations; resulting undeclared-identifier diagnostics are expected for such fragments and are not a full chapter-wide semantic correctness result.
 
 The 68-production PR01–PR68 parser matrix remains a conformance backlog; 81 passing parser tests do not establish independent positive/negative coverage for every production. The FILE-vs-STRING wording mismatch remains unresolved. Virtual file contents, WRITE truncation, APPEND persistence, EOF cursor behaviour, actual file I/O, interpreter/runtime, worker, debugger and execution UI remain unimplemented. No merge, production deployment or CI/browser acceptance is claimed.
 
+
+
+## 69. Routine file-flow return-path regression — 4 December 2026
+
+During adversarial testing, a false-positive file-leak diagnostic was found when an IF/CASE returned on every path but an unreachable OPENFILE followed it. The file-flow analyser now stops processing after direct RETURN and after IF/CASE constructs that return on every path. Added FILECALL19–FILECALL20; both pass. A one-branch early return continues to merge conservatively with the path that proceeds.
+
+Latest direct suites: lexer **77/77**, parser **81/81**, semantic analyser **97/97** (255/255 total). This remains static analysis; runtime I/O and the virtual file system are not implemented.
