@@ -194,3 +194,13 @@
 - Added tests for routine argument compatibility/scope, typed INPUT recovery, OUTPUT conventions, built-in errors, procedure/function call context, file identifier typing, CASE selector compatibility, arithmetic types, string concatenation and return completeness.
 - Explicit implementation conventions: no implicit scalar assignment conversion; DIV/MOD require INTEGER operands; `&` accepts STRING & STRING only, no implicit coercion. Do not present these implementation policies as additional Cambridge syntax.
 - All SEM cases are planned only; parser/runtime remain unimplemented.
+
+
+## Latest work checkpoint — 4 December 2026
+- End-to-end vectors T001–T031 now have traceability mappings to grammar productions, semantic cases, or runtime/UI/security scope.
+- T030 was corrected to INPUT into individual record fields (Student.Name and Student.Score); do not assume whole-record INPUT.
+- Semantic acceptance suite is SEM01–SEM48, all planned and not executed.
+- Parser production matrix PR01–PR68 is present, all planned and not executed.
+- Current lexer suite remains 65/65 passing. Lexer SHA: 120834a53e5210d29d8c6924ea910e389015adea; test SHA: 1eb9162eceaa51d0a2e84d5d501882d7405c461e.
+- Current workshop branch head before this handover update: ea02b0b251f31d5168c1ff3ea7f8947952b7e268.
+- Current notes branch head before this handover update: ed8faafeadc1c415bfd28cb5e9f54b7b59f27622.
