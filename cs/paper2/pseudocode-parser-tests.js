@@ -279,8 +279,10 @@ var PseudocodeParserTests = (function () {
     });
 
     test("assignment expression may continue after the assignment operator", function () {
-      var node = firstStatement("DECLARE Total : INTEGER\nTotal ←\n7");
-      return node && node.value.type === "Literal" && node.value.value === 7;
+      var ast = parsed("DECLARE Total : INTEGER\nTotal ←\n7");
+      var node = ast && ast.body[1];
+      return node && node.type === "AssignmentStatement" &&
+        node.value.type === "Literal" && node.value.value === 7;
     });
 
     test("multiline array bounds parse inside square brackets", function () {
