@@ -114,3 +114,10 @@ The earlier heuristic count of 224 fenced blocks covered all code languages. The
 ## 48. Semantic acceptance suite expanded — 4 December 2026
 
 Expanded `pseudocode-workshop-parser-test-plan.md` with SEM01–SEM35 covering guide-derived semantic rules, array/record compatibility, loops, CASE order, BYVAL/BYREF, RETURN, text-file lifecycle, built-in signatures, numeric boundaries, DATE format configuration and the unresolved FILE declaration wording. Updated the coverage matrix to reference this suite. These are planned tests only; no parser, semantic analyser or interpreter exists yet.
+
+
+## 49. DATE-format and built-in semantic gaps — 4 December 2026
+
+- Rechecked guide §2.2: DATE literals normally use dd/mm/yyyy, but the task may state a different format. Current lexer only recognises strict dd/mm/yyyy. Grammar/spec now explicitly record configurable task-specific date format support as a gap; parser plan SEM32 tests it. Do not claim full conformance until implemented.
+- Added SEM36 for exact guide string built-in examples (RIGHT, LENGTH, MID, LCASE, UCASE) and unchanged non-applicable characters. Added SEM37 for negative INT semantics, which need an explicit documented convention because the guide's example is positive only.
+- These are planned semantic tests; parser/runtime do not exist.
