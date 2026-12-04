@@ -7,7 +7,7 @@
 
 - Grammar: 68 named productions.
 - Lexer suite: 77/77 passing.
-- Parser suite: 81/81 passing.
+- Parser suite: 88/88 passing.
 - Static semantic suite: 110/110 passing (tracked separately from grammar production coverage).
 - Four-chapter syntax integration: 212 text fences = 169 complete programs, 13 standalone expressions, 3 expression lists, and 27 deliberately schematic/incomplete/non-source teaching blocks.
 - The parser is syntax-only. This matrix does not prove type correctness, runtime behaviour, algorithm correctness or full Paper 2 syllabus coverage.
@@ -124,14 +124,14 @@ Top-level file lifecycle static analysis is now included in pseudocode-semantic-
 ## Latest verified checkpoint — 4 December 2026
 
 - Lexer: **77/77** direct tests passing.
-- Parser: **81/81** direct tests passing.
-- Semantic analyser: **95/95** direct tests passing, including FILECALL01–FILECALL18 for routine/interprocedural file lifecycle.
-- Four-chapter parser integration rerun: 210 text fences = 167 complete programs, 13 standalone expressions, 3 expression lists and 27 excluded non-source/incomplete blocks.
+- Parser: **88/88** direct tests passing.
+- Semantic analyser: **110/110** direct tests passing, including FILECALL01–FILECALL29 for routine/interprocedural file lifecycle and filename identity.
+- Four-chapter parser integration rerun: 212 text fences = 169 complete programs, 13 standalone expressions, 3 expression lists and 27 excluded non-source/incomplete blocks.
 - These results do not establish exhaustive PR01–PR68 coverage. The map remains conservative: direct, indirect and partial statuses are distinct, and untested production-level positive/negative cases remain backlog.
 - Runtime, virtual files, real I/O, debugger and execution UI remain unimplemented.
 
 
-Return-flow regression update: the semantic suite now has **97/97** passing cases, including FILECALL19–FILECALL20 for stopping file-state analysis after guaranteed IF/CASE/RETURN paths. Parser/lexer counts remain 81/77.
+Return-flow regression update: the semantic suite has since expanded beyond 97/97; see the latest conformance audit below. Parser/lexer counts in this historical checkpoint are superseded.
 
 
 ## Latest conformance audit — 4 December 2026
@@ -141,3 +141,16 @@ The exact parser regression suite now has **88/88** passing tests after adding n
 The semantic suite now has **110/110** passing tests. Additional checks reject reversed constant array bounds, wrong procedure/function arity, and filename identity assumptions for computed STRING expressions. Lexer remains **77/77**. Total direct suite: **275/275**.
 
 Chapter integration currently stands at 212 text fences: 169 complete programs, 13 standalone expressions, 3 expression lists and 27 excluded non-source/incomplete blocks. The PR01–PR68 table remains an evidence map, not an exhaustive certification; helper productions and some positive/negative combinations still need explicit coverage.
+
+
+## Latest verified direct-source status — 4 December 2026
+
+- Lexer: **77/77**.
+- Parser: **88/88**.
+- Semantic analyser: **110/110**.
+- Total: **275/275** direct tests.
+- Four-chapter integration: 212 text fences = 169 complete programs, 13 expressions, 3 expression lists, 27 excluded non-source/incomplete blocks.
+- New parser negatives cover unexpected top-level input, missing ARRAY OF, empty record, missing IF THEN, duplicate ELSE, missing REPEAT UNTIL and missing WHILE ENDWHILE.
+- New semantic cases cover reversed array bounds, routine-call arity, and conservative handling of computed STRING filename values.
+- PR01–PR68 remains a conformance backlog; selected rows have stronger negative evidence, but not every production has a separate independent positive/negative pair.
+- No CI result, production merge, deployment or runtime execution is claimed.
