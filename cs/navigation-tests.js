@@ -3,23 +3,26 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 
 const read = path => fs.readFileSync(path, 'utf8');
-const hub = read('cs/index.html');
+const chooser = read('cs/index.html');
+const hub = read('cs/paper1.html');
 const app = read('cs/app.js');
 const paper2Index = read('cs/paper2/index.html');
+
+assert.ok(chooser.includes('href="paper1.html"') && chooser.includes('href="paper2/index.html"'), 'Computer Science entry must offer explicit Paper 1 and Paper 2 choices');
+assert.ok(chooser.includes('Choose your paper'), 'Computer Science entry must identify the paper-selection step');
 
 const chapterValues = ['ir', 'com', 'hw', 'cpu', 'p2s9', 'p2s10', 'p2s11', 'p2s12'];
 const practiceSelect = hub.match(/<select id="qch">([\s\S]*?)<\/select>/)?.[1] || '';
 const options = [...practiceSelect.matchAll(/<option value="(ir|com|hw|cpu|p2s9|p2s10|p2s11|p2s12)"([^>]*)>/g)];
-assert.equal(options.length, chapterValues.length, 'Practice selector must include all four Paper 1 chapters and all four Paper 2 sections');
+assert.equal(options.length, chapterValues.length, 'Paper 1 dashboard practice selector must retain all eight enabled chapter destinations');
 for (const [, value, attrs] of options) {
   assert.ok(chapterValues.includes(value), 'Unexpected chapter option: ' + value);
   assert.ok(!/\bdisabled\b/.test(attrs), 'Practice option must be selectable: ' + value);
 }
 
-assert.ok(hub.indexOf('href="paper2/index.html"') < hub.indexOf('href="#syllabus"'), 'Paper 2 must be prominent beside Dashboard');
-assert.ok(hub.includes('id="paper2-overview"'), 'CS dashboard must contain a visible Paper 2 overview');
+assert.ok(hub.includes('id="v-syllabus"') && hub.includes('id="v-practice"') && hub.includes('id="v-progress"'), 'Paper 1 dashboard must retain its subject workflow');
 for (const file of ['section-9.html', 'section-10.html', 'section-11.html', 'section-12.html']) {
-  assert.ok(hub.includes('href="paper2/' + file + '"'), 'Dashboard must link to ' + file);
+  assert.ok(paper2Index.includes('href="' + file + '"'), 'Paper 2 dashboard must link to ' + file);
 }
 
 const destinations = {
@@ -46,9 +49,9 @@ const paper2Anchors = {
 for (const [file, anchor] of Object.entries(paper2Anchors)) {
   const page = read('cs/paper2/' + file);
   assert.ok(page.includes('id="' + anchor + '"'), file + ' must contain the linked practice anchor');
-  assert.ok(paper2Index.includes('href="' + file + '"'), 'Paper 2 index must link to ' + file);
+  assert.ok(paper2Index.includes('href="' + file + '"'), 'Paper 2 dashboard must link to ' + file);
 }
 
 assert.ok(paper2Index.includes('Draft in progress') && paper2Index.includes('Do not treat this section as final'), 'Section 12 must remain clearly labelled as a draft');
-assert.ok(hub.includes('Section 12 · Draft') || hub.includes('Section 12 · Draft'), 'Dashboard must identify Section 12 as a draft');
-console.log('Paper 2 discovery and practice navigation checks passed (' + (options.length + Object.keys(destinations).length + Object.keys(paper2Anchors).length + 6) + ' assertions).');
+assert.ok(paper2Index.includes('103 original exam-style questions'), 'Paper 2 dashboard must disclose the original practice bank size');
+console.log('Computer Science paper chooser, Paper 1 practice routing and Paper 2 section navigation checks passed.');
