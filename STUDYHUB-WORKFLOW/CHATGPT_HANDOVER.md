@@ -827,3 +827,14 @@ Four context-dependent data-structure answers were tested with their stated surr
 - Final ordered Markdown/HTML code-block parity: S9 24/24, S10 75/75, S11 98/98, S12 19/19. Mermaid excluded. Zero duplicate IDs and zero broken in-page anchors across all four HTML pages.
 - Workshop source unchanged; regression suite not rerun. Latest recorded direct-source baseline remains 371/371.
 - Research log updated. No production changes, merges or deployments. Teacher review and timed learner testing remain open.
+
+
+## Latest continuation checkpoint — queue, loop and subroutine edge cases (4 December 2026)
+
+- Paper 2 notes branch: `cs/paper2-notes`.
+- Section 10 queue boundary checks added: overflow, underflow, first enqueue, final dequeue and circular wrap-around; existing stack and linked-list boundary coverage retained.
+- Section 11 added loop-progress checks, function return-path completeness and BYREF caller-variable argument guidance.
+- Section 12 integration/stub/alpha/beta/acceptance coverage reviewed; no additional edit was justified.
+- Markdown/HTML synchronized for Sections 10 and 11. Section 12 unchanged.
+- Workshop source untouched. No fresh 371/371 test run is claimed; latest recorded baseline remains 371/371 direct-source tests, not CI.
+- No production changes, merges or deployments.
