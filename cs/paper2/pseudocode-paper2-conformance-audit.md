@@ -369,10 +369,15 @@ The semantic prototype now checks top-level OPENFILE/READFILE/WRITEFILE/EOF/CLOS
 
 - Lexer direct suite: **77/77**.
 - Parser direct suite: **81/81**.
-- Static semantic analyser direct suite: **95/95**.
-- Total: **253/253** direct tests passing. These are isolated direct test executions, not GitHub Actions/CI.
+- Static semantic analyser direct suite: **97/97**.
+- Total: **255/255** direct tests passing. These are isolated direct test executions, not GitHub Actions/CI.
 - Four-chapter integration rerun: 210 text fences = 167 complete programs parsed, 13 standalone expressions parsed, 3 expression lists parsed and 27 excluded diagrams/data/templates/non-source blocks. The 27 exclusions are not parser failures.
-- Routine/interprocedural file lifecycle is implemented and covered by FILECALL01–FILECALL18. Caller state propagates through procedure/function calls; recursive call paths are widened to UNKNOWN with a warning.
+- Routine/interprocedural file lifecycle is implemented and covered by FILECALL01–FILECALL20. Caller state propagates through procedure/function calls; recursive call paths are widened to UNKNOWN with a warning.
 - The 68-production parser matrix remains a conformance backlog. The 81 parser tests do not independently prove every production's full positive/negative behaviour.
 - Static semantic analysis is not runtime execution. Virtual files, real file I/O, WRITE truncation, APPEND persistence, EOF cursor behaviour, interpreter, worker and debugger remain unimplemented.
 - The FILE-vs-STRING wording mismatch remains unresolved; do not invent a FILE-typed declaration.
+
+
+## Return-flow regression update — 4 December 2026
+
+The semantic analyser now stops file-flow analysis after direct RETURN and after IF/CASE constructs that return on every path. FILECALL19–FILECALL20 cover unreachable file operations after all-path returns. Latest direct suites: lexer **77/77**, parser **81/81**, semantic analyser **97/97** (255/255 total). This remains static analysis, not runtime execution.
