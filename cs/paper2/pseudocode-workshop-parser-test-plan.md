@@ -220,6 +220,18 @@ These are not parser grammar tests. They are required semantic/interpreter accep
 | SEM34 | Assignment typing | Same type, incompatible scalar types, record/array values | Accept only type-compatible assignments; any permitted widening must be explicitly specified |
 | SEM35 | FILE type wording | Attempt a FILE declaration | Blocked pending clarification: AS syllabus §10.1 lists FILE, but guide §9.1 shows only filename string literals or STRING variables and gives no FILE declaration syntax. Do not invent a form. |
 
+| SEM38 | Routine call compatibility | Procedure/function call with correct, missing, extra and wrong-type arguments | Accept only matching parameter count and compatible argument types; BYREF arguments must be assignable |
+| SEM39 | Routine scope | Two routines use same local name; repeated calls; parameter and local variable access | Locals remain invocation-local and do not leak between calls; globals follow the documented workshop scope rule |
+| SEM40 | Typed INPUT | INTEGER, REAL, CHAR, STRING, BOOLEAN and DATE input; malformed value then corrected value | Valid input converts to target type; invalid input leaves target unchanged and can be corrected (workshop interaction convention) |
+| SEM41 | OUTPUT evaluation | OUTPUT with multiple expressions, side-effect-free function calls and explicit spaces in strings | Evaluate left-to-right, concatenate without automatic separators, append one newline per OUTPUT (workshop display convention) |
+| SEM42 | Built-in malformed calls | Each guide built-in with wrong arity and wrong argument types | Produce a clear call error; no crash or silent coercion, consistent with guide statement that malformed calls return an error |
+| SEM43 | Procedure/function call context | Procedure used as expression; function called with CALL; valid procedure statement and function expression | Reject wrong call context; accept procedure only as CALL statement and function only within expression |
+| SEM44 | File identifier typing | Filename STRING literal; STRING variable; non-STRING variable; undeclared identifier | Accept filename literal and STRING variable; reject non-STRING or unresolved file identifier |
+| SEM45 | CASE selector compatibility | Selector with matching literal/range types; mismatched label type; invalid range ordering | Require compatible selector/label types and ordered range endpoints; report a semantic diagnostic |
+| SEM46 | Arithmetic operator types | INTEGER/REAL combinations for +, -, *, /, DIV and MOD | / returns REAL; DIV/MOD enforce the workshop's documented integer-operand rule; invalid types are diagnosed |
+| SEM47 | String concatenation types | STRING & STRING; CHAR & STRING; numeric & STRING | Follow the documented supported string conversion policy; never silently coerce without an explicit rule |
+| SEM48 | Function return completeness | RETURN in every branch; missing RETURN on one control-flow path; RETURN outside function | Accept complete valid functions; reject or diagnose missing/invalid return paths |
+
 The built-in signatures to enforce are:
 - RIGHT(STRING, INTEGER) RETURNS STRING
 - LENGTH(STRING) RETURNS INTEGER
@@ -332,7 +344,7 @@ The current grammar has **68 named productions**. Every production must have at 
 | PR68 | `expression` | complete expression across precedence levels | empty or incomplete expression |
 
 
-**Gate:** automated parser tests must implement PR01–PR68 positive and negative cases, or document a precise reason why a negative case is not independently meaningful. Lexer-only cases remain in the lexer suite; they do not count as parser passes. Semantic constraints (types, array compatibility, FOR integer rules, file lifecycle) remain separately covered by SEM01–SEM37.
+**Gate:** automated parser tests must implement PR01–PR68 positive and negative cases, or document a precise reason why a negative case is not independently meaningful. Lexer-only cases remain in the lexer suite; they do not count as parser passes. Semantic constraints (types, array compatibility, FOR integer rules, file lifecycle) remain separately covered by SEM01–SEM48.
 
 
 ### Identifier case convention
