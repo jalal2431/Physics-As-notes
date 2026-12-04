@@ -66,3 +66,4 @@
 - Section 10 notes clarify the six basic scalar types versus the AS syllabus's ARRAY/FILE wording; Section 11's built-in function table now includes EOF and exact parameter/return types. Markdown and HTML were updated together.
 - Section 10 ADT notes retain conceptual/array-implementation coverage but explicitly state that stack, queue and linked-list pseudocode implementations are not required.
 - Current lexer evidence remains 46/46 direct tests passed; static grammar scan is 68 productions with zero unresolved references. Parser/runtime remain unimplemented.
+- Static pseudocode-example scan across all four Paper 2 chapter Markdown files covered 224 fenced code blocks (~1,362 lines) and found no matches for selected non-Cambridge/out-of-scope patterns (WHILE ... DO, BYVALUE, ELSEIF, INPUT prompt arguments, multiple identifiers in DECLARE, random-file/OOP syntax, FILE-typed declarations). This is a heuristic scan, not a full parse.
