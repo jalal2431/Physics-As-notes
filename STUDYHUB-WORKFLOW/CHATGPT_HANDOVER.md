@@ -512,3 +512,13 @@ This strengthens PR37/PR38 negative evidence but does not complete PR01–PR68. 
 - Latest direct suites: lexer **77/77**, parser **111/111**, semantic analyser **122/122** (**310/310** total).
 - Latest Sections 9–12 integration remains 210 text fences: 167 programs, 13 expressions, 3 expression lists and 27 excluded teaching/template/data blocks.
 - Workshop documentation and coverage matrices updated. No CI, merge, deployment, runtime execution or production change is claimed.
+
+
+## Section 22 — CASE first-statement line wrapping — 4 December 2026
+
+- Found a real grammar/parser mismatch: the grammar permits the first statement in a CASE branch or OTHERWISE body to start on the line after its colon, but parser implementation required same-line start.
+- Updated parser to skip newline tokens after each branch colon before parsing the first statement.
+- Added four tests: next-line ordinary branch; next-line OTHERWISE; blank/comment lines before ordinary branch body; blank/comment lines before OTHERWISE body.
+- Latest direct suites: lexer **77/77**, parser **115/115**, semantic analyser **122/122** (**314/314** total).
+- PR19 now has direct tests for this CASE line-wrapping behaviour. General multiline expression wrapping is not claimed.
+- Latest workshop docs and traceability matrix updated. No CI, merge, deployment or production change.
