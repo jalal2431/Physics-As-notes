@@ -3,7 +3,7 @@
 **Project:** StudyHub · Cambridge International AS & A Level Computer Science 9618  
 **Target:** AS Paper 2, syllabus 2027–2029  
 **Design branch:** `cs/pseudocode-workshop`  
-**Status:** Specification draft — a lexer prototype and 42 passing lexer regression tests exist; parser, interpreter and UI have not been started  
+**Status:** Specification draft — a lexer prototype and 46 passing lexer regression tests exist; parser, interpreter and UI have not been started  
 **Research authority:** `cs/paper2/RESEARCH.md`, especially Sections 1–18, 25–26 and 33–34  
 **Official syntax authority:** [Cambridge 9618 Pseudocode Guide for Teachers (2027–2029)](https://www.cambridgeinternational.org/Images/721401-2027-2029-pseudocode-guide.pdf)  
 **Official syllabus:** [Cambridge 9618 syllabus (2027–2029)](https://www.cambridgeinternational.org/Images/721397-2027-2029-syllabus.pdf)  
@@ -487,4 +487,4 @@ The workshop is ready for owner review when:
 - source and progress remain local-only;
 - all work is isolated from Paper 1 and production.
 
-**Current state:** specification and grammar are documented; a standalone lexer prototype is implemented and passes 29 regression tests. No parser, interpreter, editor, worker, database change, production integration or deployment has been made.
+**Current state:** specification and grammar are documented; a standalone lexer prototype is implemented and passes 46 regression tests. No parser, interpreter, editor, worker, database change, production integration or deployment has been made.
