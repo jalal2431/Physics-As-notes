@@ -673,3 +673,16 @@ Cross-checks during this pass:
 - Section 12 Q30 structure-chart-derived pseudocode parses successfully and semantic analysis returns zero diagnostics.
 - Four-chapter Markdown/HTML parity after the latest edit (Mermaid diagram PRE blocks excluded): Section 9 24/24, Section 10 75/75, Section 11 98/98, Section 12 19/19; exact ordered matches. All four pages have zero duplicate IDs and zero broken in-page anchors.
 - No pseudocode workshop source changed. The last complete direct-source regression run remains 371/371 (lexer 81/81, parser 123/123, semantic 167/167); not CI.
+
+
+
+## Practice-answer audit continuation — 4 December 2026
+
+Continued the Section 9 and Section 12 practice-answer review, focusing on whether suggested answers visibly satisfy the command word and mark allocation.
+
+- Section 12 Question 17: retained the existing four-mark allocation shown in the heading. Clarified the suggested answer so it distinguishes planned test cases/data/expected results from actual results and Pass/Fail outcomes, which are recorded only after tests are run. Updated Markdown and HTML together.
+- Section 12 Question 12: the question allocates three marks to each syntax, logic and run-time error scenario. Expanded each suggested answer to make three assessable elements explicit: identify the error type, explain the fault in the given scenario, and state the correction. The logic-error answer also retains the necessary Count > 0 precondition before division. Updated Markdown and HTML together.
+- Rechecked the Section 9 opening practice questions and Section 12 Questions 1–31 for obvious answer/mark-allocation gaps. No further change was justified in this focused pass.
+- Final ordered Markdown-to-HTML code-block parity (both backtick and tilde fences; Mermaid diagrams excluded): Section 9 **24/24**, Section 10 **75/75**, Section 11 **98/98**, Section 12 **19/19**. All four HTML pages have zero duplicate IDs and zero broken in-page anchors.
+- No pseudocode workshop source changed. The latest full direct-source regression baseline remains **371/371** (lexer 81/81, parser 123/123, semantic analyser 167/167); it was not rerun during this notes-only answer audit and is not CI.
+- No production changes, merges or deployments. External teacher review and timed learner testing remain open.
