@@ -131,7 +131,7 @@ Additional return-flow cases FILECALL19–FILECALL20 verify that file operations
 
 The static identity model has been extended beyond independent literal/variable keys. It now stores known literal filename values for STRING variables, propagates aliases through STRING-to-STRING assignments, and merges known values only when all control-flow branches agree. It does not invent a path when branches disagree or a value is computed/unknown.
 
-BYVAL parameter reassignment records a callee-local value without changing the caller. BYREF parameter reassignment writes the new identity back to the caller's variable, including nested BYREF calls. FILECALL21–FILECALL29 cover these cases plus branch alias agreement/disagreement. Latest direct suites: lexer 77/77, parser 98/98, semantic analyser 110/110.
+BYVAL parameter reassignment records a callee-local value without changing the caller. BYREF parameter reassignment writes the new identity back to the caller's variable, including nested BYREF calls. FILECALL21–FILECALL29 cover these cases plus branch alias agreement/disagreement. Latest direct suites: lexer 77/77, parser 101/101, semantic analyser 118/118.
 
 The remaining limitation is dynamic/computed filename values and any path equivalence that cannot be proven from literal or identifier assignment. No real file contents or runtime I/O are modelled.
 
@@ -144,3 +144,10 @@ The direct parser suite now includes malformed top-level, array, record, IF and 
 ## 9. Malformed syntax regression extension — 4 December 2026
 
 The parser now has targeted negative cases for missing OPENFILE mode/filename, READFILE destination, WRITEFILE data, CASE terminator, function RETURNS, procedure parameter colon, INPUT/OUTPUT operands and ARRAY element type. Current direct suites: lexer **77/77**, parser **98/98**, semantic analyser **110/110**. PR01–PR68 remains a non-exhaustive conformance backlog.
+
+
+## 10. CASE filename merges and mandatory REPEAT iteration — 4 December 2026
+
+Filename-value alias merges are now directly tested for CASE branches that agree and disagree. REPEAT file-flow analysis now models its mandatory first body execution and a possible second iteration; the second iteration is omitted when the UNTIL condition is the literal TRUE. Tests cover stable assignment, open/close across repeats, and possible double-open when the file remains open.
+
+Current direct suites: lexer **77/77**, parser **101/101**, semantic analyser **118/118**. This remains bounded static analysis, not a general loop fixed-point proof or runtime execution.
