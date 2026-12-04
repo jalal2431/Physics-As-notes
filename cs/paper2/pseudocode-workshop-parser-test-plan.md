@@ -505,4 +505,9 @@ Added parser tests for two-dimensional array-element assignment, array-of-record
 
 ## 22. CASE and REPEAT semantic-flow regressions — 4 December 2026
 
-The semantic suite now has **118/118** passing tests. CASE branch merges are tested for matching and conflicting filename values. REPEAT lifecycle analysis now accounts for its mandatory first iteration and a possible subsequent iteration, with a literal TRUE UNTIL condition stopping the second-iteration path. Lexer/parser/semantic totals: **77/77**, **101/101**, **118/118**.
+The semantic suite now has **120/120** passing tests. CASE branch merges are tested for matching and conflicting filename values. REPEAT lifecycle analysis now accounts for its mandatory first iteration and a possible subsequent iteration, with a literal TRUE UNTIL condition stopping the second-iteration path. Lexer/parser/semantic totals: **77/77**, **101/101**, **120/120**.
+
+
+## 23. Branch-sensitive routine alias-state tests — 4 December 2026
+
+Parameter alias bindings are now stored in the cloned/merged abstract file state. This prevents BYREF filename updates in one IF/CASE branch from contaminating another branch and preserves nested caller write-back. Added tests for divergent and matching branch outcomes. Latest direct suites: lexer **77/77**, parser **101/101**, semantic analyser **120/120**.
