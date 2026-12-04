@@ -161,7 +161,7 @@ This is still static analysis. The 167 chapter programs were parsed and passed t
 
 The routine file-flow pass now stops analysing statements after an unconditional RETURN and after an IF/CASE construct that returns on every path. This prevents unreachable OPENFILE statements after all-path returns from being reported as real file leaks. Added FILECALL19 and FILECALL20; both pass. A one-branch early return that leaves a file open on another path remains conservatively UNKNOWN and produces warnings.
 
-Latest semantic direct suite: **118/118 passed**. Lexer remains 77/77 and parser 101/101.
+Latest semantic direct suite: **120/120 passed**. Lexer remains 77/77 and parser 101/101.
 
 
 ## 9. Filename literal-alias and BYREF write-back analysis — 4 December 2026
@@ -192,4 +192,11 @@ The semantic suite now has **113/113** passing tests, including assignment-to-CO
 
 Added FILECALL-style semantic checks for CASE branches that agree/disagree on a known filename value. The file-flow pass now treats REPEAT as executing at least once, analyses a possible subsequent iteration, and avoids the second-iteration path when the UNTIL condition is the literal TRUE. Added tests for a definite filename assignment, safe open/close on repeated iterations, and a possible double-open when a file is left open.
 
-Current direct suites: lexer **77/77**, parser **101/101**, semantic analyser **118/118**. REPEAT analysis is still a bounded static approximation; it is not runtime execution or a general loop fixed-point proof.
+Current direct suites: lexer **77/77**, parser **101/101**, semantic analyser **120/120**. REPEAT analysis is still a bounded static approximation; it is not runtime execution or a general loop fixed-point proof.
+
+
+## 14. Branch-sensitive BYREF filename identity — 4 December 2026
+
+Routine STRING parameter aliases now live in the branch-merged abstract file state rather than a mutable call-context object. This prevents a BYREF filename reassignment in one IF/CASE branch from leaking into another branch during analysis. Caller write-back also remains branch-sensitive through nested BYREF calls. Added tests where one branch changes the filename and the other does not (identity must become uncertain), and where both branches change it to the same literal (identity remains definite).
+
+Current direct suites: lexer **77/77**, parser **101/101**, semantic analyser **120/120**. The alias state remains static and only tracks identities proven by literal/identifier assignments.
