@@ -181,3 +181,8 @@ Fixed a parser permissiveness issue: block terminators (ENDIF, ENDCASE, NEXT, UN
 ## 56. AS array dimensionality enforcement — 4 December 2026
 
 The parser was tightened to match the syllabus's 1D/2D array scope. It accepts one- and two-dimensional declarations/subscripts and rejects 3D declarations or three-index accesses. Added parser regression tests. Current direct suites: lexer 69/69, parser 50/50. Chapter integration remains 167 program blocks, 13 expression blocks, 3 expression-list blocks; 27 incomplete/non-source examples excluded.
+
+
+## 57. Parser regression suite expansion — 4 December 2026
+
+Expanded parser tests with expression-valued array bounds, 2D array subscripts, empty function rejection, zero-argument procedure calls, WRITEFILE parsing and invalid OPENFILE mode rejection. Current parser suite: **56/56 passing**; lexer suite: **69/69 passing**. The parser is still syntax-only; semantic analysis/interpreter execution remain unimplemented.
