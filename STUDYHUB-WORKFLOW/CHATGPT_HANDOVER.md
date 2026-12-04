@@ -768,3 +768,10 @@ Four context-dependent data-structure answers were tested with their stated surr
 - Extreme = lowest/highest valid input; boundary = at, just inside or just outside a validation threshold; abnormal = invalid input. A just-outside boundary test can also be abnormal, and a valid endpoint can be normal/extreme/boundary simultaneously. Added the important scenario constraint that impossible values (e.g. negative readings from a sensor that cannot produce them) must not be selected.
 - Updated Section 12 teaching, example test-data table, Q18 suggested answer, quick revision sheet and HTML counterpart.
 - Source notes recorded in cs/paper2/RESEARCH.md. The 2025 report is evidence of examiner terminology and common errors, not a prediction of future questions.
+
+
+### Validation checkpoint — all four chapter pages
+- After the Section 12 test-data terminology correction, all four Markdown/HTML pages were re-fetched and checked: S9 24/24, S10 75/75, S11 98/98, S12 19/19 ordered text-code blocks match (Mermaid diagrams excluded); zero duplicate IDs and broken anchors.
+- Section 10 Q31 still parses and passes semantic analysis with zero diagnostics; four independent algorithm traces confirm sorted order and preserved reading/ID pairs.
+- Latest direct workshop suites remain 371/371 (lexer 81/81, parser 123/123, semantic 167/167), zero failures. No workshop code changed in this notes-only pass; this is not CI.
+- Current checkpoint before this handover refresh: 6e977dbff37faa2b0b9811751187a747b76a8f0d.
