@@ -804,13 +804,6 @@
     else delete state[valueKey];
   };
 
-  Analyzer.prototype.setFilenameValue = function (target, value, state, scope, context) {
-    var resolved = null;
-    if (value && value.type === "Literal" && value.literalType === "STRING") resolved = "L:" + value.value;
-    else if (value && value.type === "Identifier") resolved = this.fileKey(value, scope, context, state);
-    this.setFilenameIdentity(target, resolved, state, scope, context);
-  };
-
   Analyzer.prototype.fileState = function (state, fileKey) {
     if (state.__ALL_UNKNOWN__) return Object.prototype.hasOwnProperty.call(state, fileKey) ? state[fileKey] : "UNKNOWN";
     return Object.prototype.hasOwnProperty.call(state, fileKey) ? state[fileKey] : "CLOSED";
