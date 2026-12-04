@@ -44,7 +44,7 @@ var PseudocodeLexerTests = (function () {
       ]);
     });
 
-    test("FILE is not a primitive type keyword", function () {
+    test("FILE remains an ordinary identifier in the guide text-file syntax", function () {
       return tokens("DECLARE FILE : STRING", [
         "KEYWORD:DECLARE", "IDENTIFIER:FILE", "PUNCTUATION::",
         "KEYWORD:STRING", "EOF:null"
