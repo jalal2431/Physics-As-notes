@@ -15,7 +15,7 @@ This document converts the official pseudocode conventions into an implementatio
 
 ### 1.1 Token categories
 
-- Keywords: case-insensitive during parsing, displayed in uppercase in examples.
+- Keywords are displayed in uppercase in Cambridge examples. The lexer currently accepts keyword spellings case-insensitively as a permissive editor convenience; this is more permissive than the guide's stated presentation convention. Preserve raw spelling so a future exam-style lint can warn when a keyword is not uppercase.
 - Identifiers: ASCII letters, digits and underscores; first character must be a letter.
 - Integer and REAL numeric literals.
 - CHAR literals delimited by single quotes.
@@ -204,7 +204,7 @@ Rules:
 - A constant's value must be one literal. Do not accept expressions, variables or another constant as the right-hand side.
 - A declared record type can be used as a variable type, record field type or array element type.
 - In this AS subset, an identifier used as a type must name a declared record type. Reject enumerated, pointer, set, class/object and other A2-only types.
-- The official 2027–2029 guide identifies six basic data types: INTEGER, REAL, CHAR, STRING, BOOLEAN and DATE. FILE is not a primitive data-type keyword in that list. For text-file operations, the guide specifies a file identifier as a filename string literal or a STRING variable. Therefore FILE must not be reserved as a type keyword; a variable named `FILE` is lexically valid (subject to ordinary identifier rules).
+- The 2027–2029 pseudocode guide §2.1 identifies six basic scalar types: INTEGER, REAL, CHAR, STRING, BOOLEAN and DATE. Its §9.1 text-file syntax specifies a file identifier as a filename string literal or a STRING variable; it does not show DECLARE ... : FILE. However, the 2027–2029 AS syllabus §10.1 parenthetically lists ARRAY and FILE alongside the pseudocode data types. This is a terminology/syntax mismatch between the syllabus wording and the guide's concrete examples. Until an official Insert or further Cambridge clarification establishes a FILE declaration form, this workshop follows the concrete guide syntax: do not accept FILE as a declared scalar type, and keep FILE available as an ordinary identifier. Record this as an unresolved conformance question, not as proof that FILE is never called a data type.
 
 ## 4. Procedures and functions
 
@@ -577,10 +577,12 @@ Before parser implementation, turn every rule above into tests, verify every gra
 | 7 — Iteration | 5, 8.3 | FOR/STEP/NEXT, REPEAT/UNTIL and WHILE/ENDWHILE |
 | 8 — Procedures and functions | 4 | CALL, RETURN, parameters, BYVAL and BYREF |
 | 9.1 — Text-file handling | 5, 7, 8.4 | READ/WRITE/APPEND, READFILE, WRITEFILE, EOF and CLOSEFILE |
+| 9.2 — Random-file handling | Excluded | A2 file organisation/access; not required for Paper 2 |
+| 10 — Object-oriented programming | Excluded | A2 methods, properties, constructors and inheritance; not required for Paper 2 |
 | 9.2 — Random-file handling | Excluded | A2 scope, not AS Paper 2 |
 | 10 — Object-oriented programming | Excluded | A2 scope, not AS Paper 2 |
 
-The syllabus boundary is checked against the 2027–2029 9618 syllabus, not older versions. The current AS notes explicitly state that candidates are not required to write ADT implementation pseudocode.
+The syllabus boundary is checked against the 2027–2029 9618 syllabus, not older versions. Paper 2 is Sections 9–12; Sections 12.1–12.3 include software-development life cycle, program design and testing/maintenance knowledge, but do not add new pseudocode keywords to this interpreter. The current AS syllabus explicitly states that candidates are not required to write pseudocode for stack, queue or linked-list implementations. The syllabus §10.1 / guide §2.1 FILE terminology discrepancy is tracked above and in pseudocode-paper2-conformance-audit.md.
 
 ## 13. Manual validation against the completed chapter notes
 
