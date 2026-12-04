@@ -291,11 +291,11 @@
 <h3 id="43-example-state-transition-diagram">4.3 Example state-transition diagram</h3>
 <pre class="mermaid">stateDiagram-v2
     [*] --&gt; Available
-    Available --&gt; OnLoan: Book borrowed
-    OnLoan --&gt; Available: Book returned on time
-    OnLoan --&gt; Overdue: Due date reached
-    Overdue --&gt; Available: Book returned</pre>
-<p>The arrows show the direction of the transition. The label on each arrow identifies the event that causes the change.</p>
+    Available --&gt; OnLoan: Borrow request / Loan confirmed
+    OnLoan --&gt; Available: Return on time / Loan closed
+    OnLoan --&gt; Overdue: Due date reached / Mark overdue
+    Overdue --&gt; Available: Return book / Loan closed</pre>
+<p>The initial arrow from the start marker identifies the system's starting state. Each later arrow shows the direction of a transition. The label gives the input or event that triggers the transition and, where the scenario specifies it, the resulting output or system action. Keep the label close to its arrow and use the input/output format requested by the question.</p>
 <h3 id="44-reading-a-state-transition-diagram">4.4 Reading a state-transition diagram</h3>
 <p>To interpret a diagram:</p>
 <ol><li>Identify all states.</li><li>Identify each event written on a transition arrow.</li><li>Follow the arrow direction.</li><li>State the new state after the event.</li><li>Check that every required transition is represented.</li></ol>
