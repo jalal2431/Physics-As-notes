@@ -176,8 +176,21 @@ var PseudocodeParser = (function () {
     this.expectPunctuation("]");
     this.skipNewlines();
     this.expectKeyword("OF");
-    var elementType = this.parseTypeReference();
+    var elementType = this.parseArrayElementType();
     return this.finishNode("ArrayType", { dimensions: dimensions, elementType: elementType }, start);
+  };
+
+  Parser.prototype.parseArrayElementType = function () {
+    var token = this.current();
+    if (token.type === "KEYWORD" && ["INTEGER", "REAL", "CHAR", "STRING", "BOOLEAN", "DATE"].indexOf(token.value) !== -1) {
+      this.consume();
+      return this.node("ScalarType", { name: token.value }, token, token);
+    }
+    if (token.type === "IDENTIFIER") {
+      this.consume();
+      return this.node("NamedType", { name: token.value }, token, token);
+    }
+    this.fail("Expected a scalar or record type for ARRAY elements");
   };
 
   Parser.prototype.parseRecordTypeDeclaration = function () {
@@ -199,11 +212,12 @@ var PseudocodeParser = (function () {
 
   Parser.prototype.parseParameterList = function () {
     var parameters = [];
+    var currentMode = "BYVAL";
     if (this.is("PUNCTUATION", ")")) return parameters;
     do {
       var start = this.current();
-      var mode = "BYVAL";
-      if (this.is("KEYWORD", "BYVAL") || this.is("KEYWORD", "BYREF")) mode = this.consume().value;
+      if (this.is("KEYWORD", "BYVAL") || this.is("KEYWORD", "BYREF")) currentMode = this.consume().value;
+      var mode = currentMode;
       var name = this.parseIdentifier();
       this.expectPunctuation(":");
       var dataType = this.parseTypeReference();
@@ -519,15 +533,25 @@ var PseudocodeParser = (function () {
   Parser.prototype.parseExpression = function () {
     return this.parseOrExpression();
   };
-  Parser.prototype.binary = function (operator, left, right, start) {
-    return this.node("BinaryExpression", { operator: operator, left: left, right: right }, start, this.tokens[this.index - 1]);
+  Parser.prototype.binary = function (operator, left, right) {
+    var end = this.tokens[this.index - 1];
+    return {
+      type: "BinaryExpression",
+      operator: operator,
+      left: left,
+      right: right,
+      span: {
+        start: { line: left.span.start.line, column: left.span.start.column },
+        end: { line: end.endLine, column: end.endColumn }
+      }
+    };
   };
   Parser.prototype.parseOrExpression = function () {
     var left = this.parseAndExpression();
     while (this.is("OPERATOR", "OR")) {
       var start = this.tokens[this.index - 1];
       var op = this.consume().value;
-      left = this.binary(op, left, this.parseAndExpression(), start || left.span.start);
+      left = this.binary(op, left, this.parseAndExpression());
     }
     return left;
   };
@@ -536,7 +560,7 @@ var PseudocodeParser = (function () {
     while (this.is("OPERATOR", "AND")) {
       var start = this.tokens[this.index - 1];
       var op = this.consume().value;
-      left = this.binary(op, left, this.parseNotExpression(), start || left.span.start);
+      left = this.binary(op, left, this.parseNotExpression());
     }
     return left;
   };
@@ -553,7 +577,7 @@ var PseudocodeParser = (function () {
     if (this.is("OPERATOR") && ["=", "<>", "<", ">", "<=", ">="].indexOf(this.current().value) !== -1) {
       var operator = this.consume().value;
       var right = this.parseAdditiveExpression();
-      left = this.binary(operator, left, right, this.tokens[this.index - 1]);
+      left = this.binary(operator, left, right);
       if (this.is("OPERATOR") && ["=", "<>", "<", ">", "<=", ">="].indexOf(this.current().value) !== -1) {
         this.fail("Chained relational comparisons must be parenthesised");
       }
