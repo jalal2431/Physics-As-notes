@@ -593,6 +593,26 @@ var PseudocodeParserTests = (function () {
       return withName.nextIdentifier === "I" && withoutName.nextIdentifier === null;
     });
 
+    test("CASE branch accepts its first statement on the following line", function () {
+      var node = firstStatement("CASE OF Choice\n1:\nOUTPUT 1\nENDCASE");
+      return node.type === "CaseStatement" && node.branches[0].body.length === 1;
+    });
+
+    test("CASE OTHERWISE accepts its first statement on the following line", function () {
+      var node = firstStatement("CASE OF Choice\n1: OUTPUT 1\nOTHERWISE:\nOUTPUT 0\nENDCASE");
+      return node.type === "CaseStatement" && node.otherwiseBody.length === 1;
+    });
+
+    test("CASE branch accepts blank and comment lines after its label", function () {
+      var node = firstStatement("CASE OF Choice\n1:\n\n// first body statement\nOUTPUT 1\nENDCASE");
+      return node.type === "CaseStatement" && node.branches[0].body.length === 1;
+    });
+
+    test("CASE OTHERWISE accepts blank and comment lines after its label", function () {
+      var node = firstStatement("CASE OF Choice\n1: OUTPUT 1\nOTHERWISE:\n\n// fallback body\nOUTPUT 0\nENDCASE");
+      return node.type === "CaseStatement" && node.otherwiseBody.length === 1;
+    });
+
     return {
       total: results.length,
       passed: results.filter(function (x) { return x.pass; }).length,
