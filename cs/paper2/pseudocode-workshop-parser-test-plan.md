@@ -110,13 +110,13 @@ The parser must not use indentation as the sole branch terminator. A CASE branch
 | CS08 | OTHERWISE followed by another case label | Reject: OTHERWISE must be final |
 | CS09 | Two OTHERWISE branches | Reject duplicate OTHERWISE |
 | CS10 | Missing ENDCASE | Reject with source location of opening CASE or end of input |
-| CS11 | Empty branch followed by next label | Accept only if the grammar deliberately permits an empty branch; otherwise reject consistently. Decision must be explicit before parser coding |
+| CS11 | Empty branch followed by next label | Reject: this grammar requires at least one statement in every CASE/OTHERWISE branch |
 | CS12 | Label has no colon | Reject at the malformed label |
 | CS13 | Range label `1 TO 4` | Accept; AST records inclusive range |
 | CS14 | Reversed or incompatible range | Parse where syntactically valid; semantic checker rejects invalid ordering/type |
 | CS15 | Duplicate/overlapping labels | Semantic policy must be documented; at minimum, detect exact duplicates rather than silently choosing ambiguous behaviour |
 
-**Open design decision:** the current EBNF's `[ statement ] { newline statement }` permits an empty CASE branch. Decide whether that is intentional, then update the grammar and this test before parser implementation. Do not leave it to accidental parser behaviour.
+**Resolved grammar decision:** CASE and OTHERWISE branches are non-empty. The first statement may appear inline after the colon or on a following line; subsequent statements continue on following lines. CS11 must reject an empty branch. This matches the current EBNF and removes the earlier stale open decision.
 
 ## 6. Nested constructs and matching terminators
 
