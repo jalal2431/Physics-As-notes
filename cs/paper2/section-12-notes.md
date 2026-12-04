@@ -22,7 +22,7 @@ By the end of this chapter, you should be able to:
 3. Compare the benefits and drawbacks of each model.
 4. Identify and explain the analysis, design, coding, testing and maintenance stages.
 5. Use structure charts to decompose a problem into modules.
-6. Interpret the relationships and parameters shown on a structure chart.
+6. Interpret and construct structure charts, including selection, iteration, and parameter/return notation.
 7. Derive procedure/function headers and suitable pseudocode from a structure chart.
 8. Explain the purpose of state-transition diagrams.
 9. Identify states, events and transitions in a state-transition diagram.
@@ -1304,7 +1304,9 @@ Even if the new feature works, the change may have affected another part of the 
 - Use meaningful module names.
 - Include parameters and data types where required.
 - Match procedure/function headers to the chart.
+- Use a selection diamond when the caller chooses one of several alternative modules.
 - Interpret the curved arrow as repetition where that notation is shown.
+- Follow open-circle data and filled-circle control/flag markers, including arrow direction.
 - Do not invent parameters or modules not supported by the chart or scenario.
 
 ## 11.3 State-transition diagrams
@@ -2022,8 +2024,10 @@ Award credit for relevant suggestions and an explanation linked to how the pract
 
 ## Design diagrams
 
-- Structure chart: module hierarchy, relationships and parameters.
-- Curved arrow in the relevant structure-chart notation: repetition of module calls.
+- Structure chart: module hierarchy, parent/child calls, parameters and return values.
+- Selection diamond: one alternative module is called, not all branches.
+- Curved arrow: the indicated module calls are repeated.
+- Open-circle marker: data parameter/return; filled-circle marker: control/flag parameter or value. Follow the arrow direction.
 - State-transition diagram: states, events and transitions.
 - State = system condition.
 - Event = trigger that causes a transition.
@@ -2088,8 +2092,10 @@ Mark an objective complete only when you can explain it and answer a new questio
 - [ ] Explain the purpose of a structure chart.
 - [ ] Decompose a problem into modules.
 - [ ] Interpret module hierarchy and relationships.
-- [ ] Interpret parameters passed between modules.
+- [ ] Interpret parameters and return values, including their arrow directions.
+- [ ] Recognise the selection diamond for an either/or module choice.
 - [ ] Explain the curved-arrow repetition notation.
+- [ ] Distinguish data markers from control/flag markers.
 - [ ] Write suitable procedure/function headers from a structure chart.
 - [ ] Derive pseudocode calls from a structure chart.
 - [ ] Explain the purpose of a state-transition diagram.
