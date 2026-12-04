@@ -639,7 +639,7 @@ var PseudocodeParserTests = (function () {
         ast.right.type === "BinaryExpression" && ast.right.operator === "*";
     });
 
-    test("subtraction is left associative", function () {
+    test("standalone-expression subtraction is left associative", function () {
       var ast = PseudocodeParser.parseExpression("A - B - C").ast;
       return ast.operator === "-" && ast.left.type === "BinaryExpression" &&
         ast.left.operator === "-" && ast.right.name === "C";
