@@ -1864,3 +1864,8 @@ Design the Cambridge AS pseudocode workshop specification before implementation.
 - Backup validation harness: **10/10** cases passed. Import-flow harness: **3/3** passed, including confirmation cancellation and proof that invalid data causes zero local deletions/writes. Updated app/sync scripts pass isolated JavaScript syntax compilation.
 - The Vercel project has no environment-variable entries in the read-only project metadata, and the tracked branch does not contain the root `config.js` expected by the CS page. Cloud account sync is therefore not assumed available on the current preview; local progress remains available.
 - No browser QA, merge, deployment, migration or production change.
+
+
+## 2026-12-04 — Objective progress mapping regression fixed
+
+A static comparison found the dashboard's learning-outcome code arrays and `sync.js` `LOC` map had drifted. Hardware's final logic-circuit objective `3.2.5` was missing from sync; CPU's `4.1.9` was missing and `4.2.6` was incorrectly present, shifting objective identity from that point onward. Regenerated LOC from the dashboard's code arrays, added an invariant comment, and copied the corrected `sync.js` to all three active CS branches. Validation now confirms exact arrays for all 62 learning outcomes and a simulated save/restore round trip passes 62/62. The migration remains unapplied; inspect any pre-existing cloud rows before enabling sync in case the old mapping was ever used.
