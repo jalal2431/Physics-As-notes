@@ -319,5 +319,150 @@
 "Because \\(f\\) is increasing, the graphs meet on \\(y=x\\), so solve \\(f(x)=x\\) <b>(M1)</b>: \\(2x^2-4x+2+1=x\\), so \\(2x^2-5x+3=0\\). \\((2x-3)(x-1)=0\\) <b>(M1)</b>, \\(x=1\\) or \\(x=\\tfrac32\\) <b>(A1)</b>. Both are in the domain."
 ]
 ]
+},
+{
+"ch": "cm",
+"title": "Arc, sector and perimeter",
+"q": "A sector of a circle has radius 9 cm and angle 0.8 radians.",
+"parts": [
+[
+"Find the length of the arc.",
+2,
+"\\(s=r\\theta=9\\times0.8=7.2\\) cm <b>(M1 A1)</b>."
+],
+[
+"Find the area of the sector.",
+2,
+"\\(A=\\dfrac12r^2\\theta=\\dfrac12(81)(0.8)=32.4\\) cm² <b>(M1 A1)</b>."
+],
+[
+"Find the perimeter of the sector.",
+2,
+"Perimeter \\(=2r+s=18+7.2=25.2\\) cm <b>(M1 A1)</b>. The two straight edges are radii."
+],
+[
+"A second sector has the same radius and an area of 40.5 cm². Find its angle.",
+2,
+"\\(40.5=\\dfrac12(81)\\theta\\) <b>(M1)</b>, so \\(\\theta=1\\) radian <b>(A1)</b>."
+]
+]
+},
+{
+"ch": "cm",
+"title": "A triangle and a sector",
+"q": "The triangle \\(ABC\\) has \\(AB=AC=8\\) cm and \\(BC=6\\) cm. A circular arc with centre \\(A\\) and radius 8 cm joins \\(B\\) to \\(C\\). Let \\(\\angle BAC=\\theta\\) radians.",
+"parts": [
+[
+"Show that \\(\\theta=0.769\\), correct to 3 significant figures.",
+3,
+"\\(\\cos\\theta=\\dfrac{8^2+8^2-6^2}{2\\times8\\times8}\\) <b>(M1)</b> \\(=\\dfrac{92}{128}=0.71875\\) <b>(A1)</b>. \\(\\theta=\\cos^{-1}(0.71875)=0.7688\\ldots=0.769\\) <b>(A1)</b>. The calculator must be in radian mode, and the unrounded value is kept for later parts."
+],
+[
+"Find the length of the arc \\(BC\\).",
+2,
+"\\(s=8\\times0.7688\\ldots=6.15\\) cm <b>(M1 A1)</b>."
+],
+[
+"Find the area of triangle \\(ABC\\).",
+2,
+"\\(\\dfrac12(8)(8)\\sin\\theta=32\\times0.6953\\ldots=22.2\\) cm² <b>(M1 A1)</b>."
+],
+[
+"Find the area of the region between the chord \\(BC\\) and the arc \\(BC\\).",
+3,
+"Sector \\(=\\dfrac12(64)(0.7688\\ldots)=24.6\\) <b>(M1)</b>. Region \\(=\\) sector \\(-\\) triangle <b>(M1)</b> \\(=24.60-22.25=2.35\\) cm² <b>(A1)</b>."
+],
+[
+"Find the perimeter of this region.",
+2,
+"Arc \\(+\\) chord \\(=6.15+6=12.2\\) cm <b>(M1 A1)</b>. The straight edge is the chord \\(BC\\), not two radii."
+]
+]
+},
+{
+"ch": "cm",
+"title": "Exact values",
+"q": "The points \\(A\\) and \\(B\\) lie on a circle with centre \\(O\\) and radius 6 cm, with \\(\\angle AOB=\\dfrac\\pi3\\) radians.",
+"parts": [
+[
+"Find the exact length of the arc \\(AB\\).",
+1,
+"\\(6\\times\\dfrac\\pi3=2\\pi\\) cm <b>(B1)</b>."
+],
+[
+"Find the exact area of the sector \\(OAB\\).",
+2,
+"\\(\\dfrac12(36)\\dfrac\\pi3=6\\pi\\) cm² <b>(M1 A1)</b>."
+],
+[
+"Show that the area of triangle \\(OAB\\) is \\(9\\sqrt3\\) cm².",
+2,
+"\\(\\dfrac12(6)(6)\\sin\\dfrac\\pi3=18\\times\\dfrac{\\sqrt3}{2}\\) <b>(M1)</b> \\(=9\\sqrt3\\) <b>(A1)</b>. The answer is given, so show the substitution."
+],
+[
+"Find the exact area of the segment between the chord \\(AB\\) and the arc \\(AB\\).",
+2,
+"\\(6\\pi-9\\sqrt3\\) cm² <b>(M1 A1)</b>, which is about 3.26 cm²."
+],
+[
+"Find the perimeter of this segment, giving your answer to 3 significant figures.",
+2,
+"Triangle \\(OAB\\) is equilateral, so the chord is 6. Perimeter \\(=2\\pi+6=12.3\\) cm <b>(M1 A1)</b>."
+]
+]
+},
+{
+"ch": "cm",
+"title": "Tangents and a sector",
+"q": "A circle has centre \\(O\\) and radius 6 cm. The points \\(A\\) and \\(B\\) are on the circle with \\(\\angle AOB=\\dfrac{2\\pi}{3}\\) radians. The tangents at \\(A\\) and \\(B\\) meet at \\(T\\).",
+"parts": [
+[
+"Show that \\(AT=6\\sqrt3\\) cm.",
+3,
+"\\(\\angle OAT=\\dfrac\\pi2\\) because a tangent is perpendicular to the radius <b>(B1)</b>. \\(\\angle AOT=\\dfrac12\\cdot\\dfrac{2\\pi}{3}=\\dfrac\\pi3\\) by symmetry <b>(B1)</b>. \\(AT=6\\tan\\dfrac\\pi3=6\\sqrt3\\) <b>(A1)</b>."
+],
+[
+"Find the exact area of the quadrilateral \\(OATB\\).",
+2,
+"Two right-angled triangles: \\(2\\times\\dfrac12\\times6\\times6\\sqrt3=36\\sqrt3\\) cm² <b>(M1 A1)</b>."
+],
+[
+"Find the exact area of the region bounded by \\(AT\\), \\(BT\\) and the arc \\(AB\\).",
+3,
+"Sector \\(OAB=\\dfrac12(36)\\dfrac{2\\pi}{3}=12\\pi\\) <b>(B1)</b>. Region \\(=\\) quadrilateral \\(-\\) sector <b>(M1)</b> \\(=36\\sqrt3-12\\pi\\) cm² <b>(A1)</b>, about 24.7 cm²."
+],
+[
+"Find the exact perimeter of this region.",
+2,
+"Arc \\(AB=6\\times\\dfrac{2\\pi}{3}=4\\pi\\) and \\(AT+BT=12\\sqrt3\\), so perimeter \\(=(12\\sqrt3+4\\pi)\\) cm <b>(M1 A1)</b>, about 33.4 cm."
+]
+]
+},
+{
+"ch": "cm",
+"title": "A perpendicular from the arc",
+"q": "The sector \\(OAB\\) has centre \\(O\\), radius 10 cm and angle 1.2 radians. The point \\(C\\) is on \\(OB\\) such that \\(AC\\) is perpendicular to \\(OB\\).",
+"parts": [
+[
+"Find the lengths \\(OC\\) and \\(AC\\).",
+3,
+"Triangle \\(OAC\\) is right-angled at \\(C\\) <b>(B1)</b>. \\(OC=10\\cos1.2=3.62\\) cm <b>(M1)</b>. \\(AC=10\\sin1.2=9.32\\) cm <b>(A1)</b>. Radian mode."
+],
+[
+"Find the area of triangle \\(OAC\\).",
+2,
+"\\(\\dfrac12\\times3.6236\\times9.3204=16.9\\) cm² <b>(M1 A1)</b>."
+],
+[
+"Find the area of the region bounded by \\(AC\\), \\(CB\\) and the arc \\(AB\\).",
+2,
+"Sector \\(=\\dfrac12(100)(1.2)=60\\). Region \\(=60-16.9=43.1\\) cm² <b>(M1 A1)</b>."
+],
+[
+"Find the perimeter of this region.",
+3,
+"\\(CB=10-3.6236=6.376\\) <b>(B1)</b>. Arc \\(AB=10\\times1.2=12\\) <b>(B1)</b>. Perimeter \\(=9.320+6.376+12=27.7\\) cm <b>(A1)</b>."
+]
+]
 }
 ]

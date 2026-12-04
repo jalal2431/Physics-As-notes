@@ -1,0 +1,197 @@
+<section class="csec" id="intro">
+<h2>Before you start</h2>
+<p>Degrees are a human invention: someone chose to split a turn into 360 pieces. Radians are what the circle itself suggests. If you measure an angle by how long its arc is <b>compared with the radius</b>, every formula in this chapter collapses to something short. The two results you will use all the time are</p>
+<p style="text-align:center">arc length \(s=r\theta\) and sector area \(A=\tfrac12r^2\theta\),</p>
+<p>and they only work when \(\theta\) is in radians. That is why we learn radians at all.</p>
+<div class="note"><b>What the syllabus asks for.</b> Two skills, numbered 1.4.1 and 1.4.2 on this site: understand the definition of a radian and use the relationship between radians and degrees; and use the formulae for arc length and sector area, including problems that need lengths, angles and areas of triangles. Segments and chords are not named, but they are built from exactly these ingredients, and they appear in exam questions. This chapter treats them as core.</div>
+<p><b>You will need</b> right-angled triangle trigonometry, the sine and cosine rules, and the triangle area \(\tfrac12ab\sin C\). Those are assumed knowledge. <b>Calculator:</b> a scientific calculator in <b>radian mode</b> for radian work (check the screen!). Non-exact answers go to 3 significant figures, angles in degrees to 1 decimal place, and you should not round part-way through.</p>
+<p class="trap"><b>Always ask: what is being asked?</b> Arc length, perimeter and area sound similar and are not. Before you calculate, say in words whether you need a length (cm) or an area (cm²), and draw the shape.</p>
+</section>
+
+<section class="csec" id="radian">
+<h2>1.4.1 What is a radian?</h2>
+<p>Take a circle of radius \(r\). Cut a piece of string exactly as long as the radius and lay it along the edge. The angle at the centre that the string spans is <b>one radian</b>.</p>
+<p>In general, an arc of length \(s\) on a circle of radius \(r\) subtends an angle</p>
+<p style="text-align:center">\(\theta=\dfrac{s}{r}\) radians.</p>
+<p>This is a ratio of two lengths, so a radian is really just a number: it has no "size" attached. That is why the formulas are so clean, and why a radian needs no unit symbol (we usually write "rad" or just give the number). It also means the angle does not depend on the size of the circle: a bigger circle has a longer arc but the same ratio.</p>
+<p>The whole circumference is \(2\pi r\), so a full turn is \(\dfrac{2\pi r}{r}=2\pi\) radians. About 6.28 strings, one radius long, fit around any circle.</p>
+<div class="lab" data-tool="unwrap"><h3>Unwrap the radius</h3>
+<p class="sub">Change the radius, then lay strings (each one radius long) along the circle. Notice what changes with the radius, and what never does. How many strings fill the whole circle?</p>
+<svg id="uw-svg" viewBox="0 0 360 300" role="img" aria-label="A circle with strings the length of the radius laid along its edge"></svg>
+<div class="ctl"><label for="uw-r">radius</label><input id="uw-r" type="range" min="1" max="8" step="0.5" value="4"><output id="uw-ro"></output></div>
+<div class="ctl"><label for="uw-n">strings</label><input id="uw-n" type="range" min="0" max="6.25" step="0.25" value="1"><output id="uw-no"></output></div>
+<div id="uw-out" class="outs" aria-live="polite"></div></div>
+<div class="ex"><div class="exh">Example 1: from arc and radius to angle</div>
+<p>An arc of length 6 cm on a circle of radius 4 cm subtends \(\theta=\dfrac64=1.5\) radians at the centre. An arc of 10 cm on a circle of radius 5 cm subtends \(\dfrac{10}{5}=2\) radians.</p></div>
+<div class="ex"><div class="exh">Example 2: how big is one radian?</div>
+<p>A half-turn is \(\pi\) radians, which is \(180^\circ\). So \(1\text{ radian}=\dfrac{180^\circ}{\pi}=57.2957\ldots^\circ\approx57.3^\circ\). A radian is a bit less than the angle in an equilateral triangle (\(60^\circ\)).</p></div>
+<div class="lab" data-tool="wrap"><h3>Game: wrap the number line</h3>
+<p class="sub">Radians are numbers, so you can place any number on the circle. The start line is on the right, and angles go anticlockwise. Click where you think the target number lands, then press <b>Check</b>. Remember: one radian is about \(57^\circ\), and \(\pi\) is about 3.14, not 180.</p>
+<div class="row"><span class="tag">Target: <b id="wr-target"></b></span><button type="button" class="btn g" id="wr-new">New target</button><span id="wr-score" class="tag" role="status"></span></div>
+<svg id="wr-svg" viewBox="0 0 360 300" role="img" aria-label="A circle; click to place a marker at an angle"></svg>
+<div class="row"><button type="button" class="btn" id="wr-check">Check</button><button type="button" class="btn g" id="wr-hint">Hint</button></div>
+<div id="wr-out" class="outs" aria-live="polite"></div></div>
+</section>
+
+<section class="csec" id="convert">
+<h2>1.4.1 Converting between degrees and radians</h2>
+<p>A half-turn is \(180^\circ\) and also \(\pi\) radians, so</p>
+<p style="text-align:center">\(180^\circ=\pi\) radians.</p>
+<ul><li><b>Degrees to radians:</b> multiply by \(\dfrac{\pi}{180}\).</li>
+<li><b>Radians to degrees:</b> multiply by \(\dfrac{180}{\pi}\).</li></ul>
+<p>Better still, think of the angle as a <b>fraction of a half-turn</b>. \(150^\circ\) is \(\dfrac{150}{180}=\dfrac56\) of a half-turn, so it is \(\dfrac56\pi\). Learn these anchors and the rest follow:</p>
+<div class="tablewrap"><table><tr><th>Degrees</th><td>30</td><td>45</td><td>60</td><td>90</td><td>120</td><td>135</td><td>150</td><td>180</td><td>270</td><td>360</td></tr>
+<tr><th>Radians</th><td>\(\frac\pi6\)</td><td>\(\frac\pi4\)</td><td>\(\frac\pi3\)</td><td>\(\frac\pi2\)</td><td>\(\frac{2\pi}3\)</td><td>\(\frac{3\pi}4\)</td><td>\(\frac{5\pi}6\)</td><td>\(\pi\)</td><td>\(\frac{3\pi}2\)</td><td>\(2\pi\)</td></tr></table></div>
+<p class="trap"><b>\(\pi\) is not 180.</b> \(\pi\) is the number 3.14159…; it is \(\pi\) <b>radians</b> that equals \(180^\circ\). A bare number such as \(\sin 3\) means 3 radians, not 3 degrees. Whenever an angle has no degree sign, it is in radians.</p>
+<div class="lab" data-tool="convert"><h3>Game: convert the angle</h3>
+<p class="sub">Choose the correct conversion. The wrong answers are real slips: the fraction upside down, double or half the right answer, or the leftover part of the half-turn. Build a streak!</p>
+<div id="cv-q"></div><div id="cv-opts" class="optlist"></div><div id="cv-fb" class="outs" aria-live="polite"></div><p id="cv-score" class="tag" role="status"></p></div>
+<div class="ex"><div class="exh">Example 3: degrees to radians</div>
+<p>\(150^\circ=\dfrac{150}{180}\pi=\dfrac{5\pi}{6}\). \(225^\circ=\dfrac{225}{180}\pi=\dfrac{5\pi}{4}\). \(40^\circ=\dfrac{40}{180}\pi=\dfrac{2\pi}{9}\approx0.698\).</p></div>
+<div class="ex"><div class="exh">Example 4: radians to degrees</div>
+<p>\(\dfrac{2\pi}{3}\) radians \(=\dfrac{2}{3}\times180^\circ=120^\circ\). \(\dfrac{7\pi}{6}\) radians \(=210^\circ\). \(1.2\) radians \(=1.2\times\dfrac{180}{\pi}=68.75\ldots\approx68.8^\circ\). Keep exact \(\pi\) forms when the question uses \(\pi\); use the calculator when it gives a plain decimal.</p></div>
+</section>
+
+<section class="csec" id="arc">
+<h2>1.4.2 Arc length</h2>
+<p>The arc is a fraction \(\dfrac{\theta}{2\pi}\) of the whole circumference \(2\pi r\), so</p>
+<p style="text-align:center">\(s=\dfrac{\theta}{2\pi}\times2\pi r=r\theta.\)</p>
+<p>The definition \(\theta=\dfrac sr\), rearranged. Three versions of the same relationship: \(s=r\theta\), \(\theta=\dfrac sr\), \(r=\dfrac s\theta\). Use them to find whichever of the three is missing. <b>\(\theta\) must be in radians.</b> If you are given degrees, convert first.</p>
+<div class="ex"><div class="exh">Example 5: finding an arc length</div>
+<p>\(r=8\) cm, \(\theta=0.75\): \(s=8\times0.75=6\) cm. And \(r=12\) cm, \(\theta=\dfrac{5\pi}{6}\): \(s=12\times\dfrac{5\pi}{6}=10\pi\approx31.4\) cm.</p></div>
+<div class="ex"><div class="exh">Example 6: finding the angle or the radius</div>
+<p>Arc 14 cm, radius 5 cm: \(\theta=\dfrac{14}{5}=2.8\) radians. Arc 9.6 cm, angle 1.2 radians: \(r=\dfrac{9.6}{1.2}=8\) cm.</p></div>
+<div class="ex"><div class="exh">Example 7: the angle is given in degrees</div>
+<p>A sector has radius 10 cm and angle \(72^\circ\). Convert: \(72^\circ=\dfrac{72}{180}\pi=\dfrac{2\pi}{5}\). Then \(s=10\times\dfrac{2\pi}{5}=4\pi\approx12.6\) cm.</p></div>
+</section>
+
+<section class="csec" id="sector">
+<h2>1.4.2 Sector area and perimeter</h2>
+<p>A <b>sector</b> is the slice of a circle between two radii. It is the fraction \(\dfrac{\theta}{2\pi}\) of the full circle area \(\pi r^2\):</p>
+<p style="text-align:center">\(A=\dfrac{\theta}{2\pi}\times\pi r^2=\tfrac12r^2\theta.\)</p>
+<p>Its <b>perimeter</b> goes all the way round the slice: the arc and the <b>two straight radii</b>:</p>
+<p style="text-align:center">perimeter \(=2r+r\theta.\)</p>
+<p>Good size check: when \(\theta=2\pi\) the area formula gives \(\tfrac12r^2(2\pi)=\pi r^2\), the whole circle.</p>
+<div class="lab" data-tool="dash"><h3>Angle dashboard</h3>
+<p class="sub">Slide the angle and the radius. Watch the arc, the area and the fraction of the circle update together. At \(360^\circ\) the arc should be the whole circumference and the area the whole circle. Which of arc length and area grows faster when you double the radius?</p>
+<svg id="da-svg" viewBox="0 0 360 300" role="img" aria-label="A sector with the angle and radius you choose"></svg>
+<div class="ctl"><label for="da-deg">angle (°)</label><input id="da-deg" type="range" min="5" max="360" step="5" value="80"><output id="da-dego"></output></div>
+<div class="ctl"><label for="da-r">radius</label><input id="da-r" type="range" min="1" max="8" step="0.5" value="5"><output id="da-ro"></output></div>
+<div id="da-out" class="outs" aria-live="polite"></div></div>
+<div class="lab" data-tool="guess"><h3>Game: how much of the circle?</h3>
+<p class="sub">Before any calculation, estimate by eye what fraction of the whole circle the shaded sector is. Then see the angle in radians and the arc and area that follow. Good sense-checking catches many wrong answers.</p>
+<svg id="gu-svg" viewBox="0 0 360 300" role="img" aria-label="A shaded sector of a circle"></svg>
+<div id="gu-q"></div><div id="gu-opts" class="optlist"></div><div id="gu-fb" class="outs" aria-live="polite"></div><p id="gu-score" class="tag" role="status"></p></div>
+<div class="ex"><div class="exh">Example 8: area and perimeter</div>
+<p>\(r=6\) cm, \(\theta=1.4\). Area \(=\tfrac12(36)(1.4)=25.2\) cm². Arc \(=6\times1.4=8.4\) cm, so perimeter \(=12+8.4=20.4\) cm.</p></div>
+<div class="ex"><div class="exh">Example 9: finding the angle from the area</div>
+<p>A sector with radius 8 cm has area 40 cm². \(40=\tfrac12(64)\theta=32\theta\), so \(\theta=\dfrac{40}{32}=1.25\) radians.</p></div>
+<div class="ex"><div class="exh">Example 10: starting from the perimeter</div>
+<p>A sector with radius 6 cm has perimeter 30 cm. The arc is \(30-2(6)=18\) cm, so \(\theta=\dfrac{18}{6}=3\) radians. Its area is \(\tfrac12(36)(3)=54\) cm².</p></div>
+</section>
+
+<section class="csec" id="segment">
+<h2>Chords and segments</h2>
+<p>A <b>chord</b> is the straight line between two points on the circle. The region between a chord and its arc is a <b>segment</b>. Do not confuse it with a sector: a sector has two radii and an arc; a segment has a chord and an arc.</p>
+<p>Join the ends of the chord to the centre. This makes an isosceles triangle with two sides of length \(r\) and the angle \(\theta\) between them. Then:</p>
+<div class="tablewrap"><table><tr><th>Quantity</th><th>Formula</th><th>Where it comes from</th></tr>
+<tr><td>Chord</td><td>\(2r\sin\dfrac\theta2\)</td><td>half the isosceles triangle is right-angled; or the cosine rule</td></tr>
+<tr><td>Triangle area</td><td>\(\tfrac12r^2\sin\theta\)</td><td>\(\tfrac12ab\sin C\) with \(a=b=r\)</td></tr>
+<tr><td>Segment area</td><td>\(\tfrac12r^2(\theta-\sin\theta)\)</td><td>sector \(-\) triangle</td></tr>
+<tr><td>Segment perimeter</td><td>\(r\theta+2r\sin\dfrac\theta2\)</td><td>arc \(+\) <b>chord</b> (not two radii)</td></tr></table></div>
+<p>You do not need to memorise these as formulas. Remember the <b>pictures</b>: segment \(=\) sector \(-\) triangle, and perimeter \(=\) arc \(+\) chord. Derive each number from the pieces.</p>
+<p>When \(\theta>\pi\) the triangle lies <b>outside</b> the sector, so \(\sin\theta\) is negative and the formula adds it: the segment is then bigger than the sector.</p>
+<div class="lab" data-tool="segment"><h3>Segment builder</h3>
+<p class="sub">Choose what to show: the sector, the triangle, or the segment that is left. Try \(\theta=180^\circ\) (what happens to the triangle?) and then an angle bigger than \(180^\circ\). Compare the arc with the chord: which is always longer?</p>
+<div class="row"><label>Show <select id="sg-show"><option value="seg">segment (sector − triangle)</option><option value="sec">sector only</option><option value="tri">triangle only</option></select></label></div>
+<svg id="sg-svg" viewBox="0 0 360 300" role="img" aria-label="A sector, its triangle and the segment"></svg>
+<div class="ctl"><label for="sg-deg">angle (°)</label><input id="sg-deg" type="range" min="10" max="350" step="5" value="120"><output id="sg-dego"></output></div>
+<div class="ctl"><label for="sg-r">radius</label><input id="sg-r" type="range" min="1" max="8" step="0.5" value="5"><output id="sg-ro"></output></div>
+<div id="sg-out" class="outs" aria-live="polite"></div></div>
+<div class="lab" data-tool="sorter"><h3>Game: which quantity?</h3>
+<p class="sub">The highlighted part of the picture is what a question is asking for. Choose its name. This is the habit that stops you answering the wrong question.</p>
+<svg id="so-svg" viewBox="0 0 360 300" role="img" aria-label="A circle diagram with one part highlighted"></svg>
+<div id="so-q"></div><div id="so-opts" class="optlist"></div><div id="so-fb" class="outs" aria-live="polite"></div><p id="so-score" class="tag" role="status"></p></div>
+<div class="ex"><div class="exh">Example 11: an exact segment</div>
+<p>\(r=10\), \(\theta=\dfrac\pi3\). The two radii and the chord form an <b>equilateral</b> triangle, so the chord is 10. Sector \(=\tfrac12(100)\dfrac\pi3=\dfrac{50\pi}{3}\). Triangle \(=\tfrac12(100)\sin\dfrac\pi3=25\sqrt3\).</p>
+<p>Segment area \(=\dfrac{50\pi}{3}-25\sqrt3\approx9.06\) cm². Perimeter \(=\dfrac{10\pi}{3}+10\approx20.5\) cm.</p></div>
+<div class="ex"><div class="exh">Example 12: decimals</div>
+<p>\(r=5\), \(\theta=2\) radians (radian mode!). Chord \(=2(5)\sin1=8.41\). Segment area \(=\tfrac12(25)(2-\sin2)=12.5\times1.0907=13.6\) cm². Perimeter \(=5\times2+8.41=18.4\) cm.</p></div>
+<div class="ex"><div class="exh">Example 13: starting from the chord</div>
+<p>A chord of length 12 cm is in a circle of radius 10 cm. Half the chord is 6, so \(\sin\dfrac\theta2=\dfrac{6}{10}=0.6\), \(\dfrac\theta2=\sin^{-1}0.6\), \(\theta=1.287\ldots\approx1.29\) radians.</p>
+<p>Since \(\sin\theta=2(0.6)(0.8)=0.96\), segment area \(=\tfrac12(100)(1.2870-0.96)=16.4\) cm². Perimeter \(=10(1.2870)+12=24.9\) cm.</p></div>
+</section>
+
+<section class="csec" id="composite">
+<h2>Composite shapes</h2>
+<p>Most exam questions are shapes made of sectors, triangles and segments. A reliable method:</p>
+<ol><li><b>Draw it</b> and mark every known length and angle.</li>
+<li><b>Find the angle first.</b> The angle in a triangle (cosine rule, isosceles symmetry, tangent perpendicular to radius) unlocks everything else. Keep it unrounded.</li>
+<li>Split the shape into pieces whose area you can find: sector, triangle, rectangle.</li>
+<li>Add or subtract. Check against a rough estimate.</li>
+<li>For a <b>perimeter</b>, walk around the edge and list each piece of boundary (arc, straight lines) exactly once.</li></ol>
+<div class="ex"><div class="exh">Example 14: a quarter-circle segment</div>
+<p>\(r=6\), \(\theta=\dfrac\pi2\). Sector \(=\tfrac12(36)\dfrac\pi2=9\pi\). Triangle \(=\tfrac12(6)(6)=18\). Segment \(=9\pi-18\approx10.3\) cm². The chord is \(6\sqrt2\), so the perimeter is \(3\pi+6\sqrt2\approx17.9\) cm.</p></div>
+<div class="ex"><div class="exh">Example 15: tangents</div>
+<p>A circle, centre \(O\), radius 6. \(\angle AOB=\dfrac{2\pi}{3}\). Tangents at \(A\) and \(B\) meet at \(T\). A tangent is perpendicular to the radius, so \(\angle OAT=\dfrac\pi2\). By symmetry \(\angle AOT=\dfrac\pi3\), so \(AT=6\tan\dfrac\pi3=6\sqrt3\).</p>
+<p>Quadrilateral \(OATB\) is two right-angled triangles: \(2\times\tfrac12\times6\times6\sqrt3=36\sqrt3\). Sector \(OAB=\tfrac12(36)\dfrac{2\pi}3=12\pi\).</p>
+<p>The region between the tangents and the arc has area \(36\sqrt3-12\pi\approx24.7\) cm² and perimeter \(12\sqrt3+4\pi\approx33.4\) cm (the two tangent lengths plus the arc \(6\times\dfrac{2\pi}{3}=4\pi\)).</p></div>
+<div class="ex"><div class="exh">Example 16: finding the angle first</div>
+<p>Triangle \(ABC\) has \(AB=AC=8\) and \(BC=6\). An arc with centre \(A\) and radius 8 joins \(B\) to \(C\). Find the angle \(\theta=\angle BAC\) with the cosine rule: \(\cos\theta=\dfrac{64+64-36}{128}=0.71875\), so \(\theta=0.7688\ldots\approx0.769\) radians.</p>
+<p>Arc \(=8\theta=6.15\) cm. Sector \(=\tfrac12(64)\theta=24.6\) cm². Triangle \(=\tfrac12(64)\sin\theta=22.2\) cm². The region between the chord and the arc has area \(24.60-22.25=2.35\) cm² and perimeter \(6.15+6=12.2\) cm.</p></div>
+</section>
+
+<section class="csec" id="worked">
+<h2>Worked example: a full exam-style chain</h2>
+<div class="ex"><div class="exh">Example 17</div>
+<p>The sector \(OAB\) has centre \(O\), radius 10 cm and angle 1.2 radians. The point \(C\) is on \(OB\) so that \(AC\) is perpendicular to \(OB\). Find the area and perimeter of the region bounded by \(AC\), \(CB\) and the arc \(AB\).</p>
+<p><b>Draw it.</b> Triangle \(OAC\) is right-angled at \(C\), and angle \(AOC=1.2\).</p>
+<p><b>Lengths.</b> \(OC=10\cos1.2=3.62\) cm and \(AC=10\sin1.2=9.32\) cm. (Radian mode: \(\cos1.2=0.3624\), \(\sin1.2=0.9320\).)</p>
+<p><b>Area.</b> Triangle \(OAC=\tfrac12(3.6236)(9.3204)=16.9\) cm². Sector \(OAB=\tfrac12(100)(1.2)=60\) cm². The region is the sector with the triangle removed: \(60-16.9=43.1\) cm².</p>
+<p><b>Perimeter.</b> Walk round the region: \(AC=9.320\), then \(CB=10-3.6236=6.376\), then the arc \(AB=10\times1.2=12\). Total \(=27.7\) cm.</p>
+<p><b>Check.</b> The region's area (43.1) is less than the sector (60), as it must be. ✓</p></div>
+</section>
+
+<section class="csec" id="traps">
+<h2>Exam traps</h2>
+<ul class="traps">
+<li><b>Degrees in the formulas.</b> \(s=r\theta\) and \(A=\tfrac12r^2\theta\) need radians. Convert first, or use \(\dfrac{\text{angle}}{360}\) fractions of the circle.</li>
+<li><b>Calculator in the wrong mode.</b> \(\sin1\) is 0.841 in radian mode but 0.0175 in degree mode. Look at the display before every calculation.</li>
+<li><b>Forgetting the \(\tfrac12\)</b> in the sector area.</li>
+<li><b>Perimeter of a sector</b> is arc \(+\) <b>two</b> radii, not just the arc.</li>
+<li><b>Perimeter of a segment</b> is arc \(+\) <b>chord</b>, not two radii.</li>
+<li><b>Wrong quantity.</b> Segment area when the question asks for the perimeter (or the other way round). Underline what is asked.</li>
+<li><b>Wrong angle or radius carried forward.</b> Use the radius of <b>this</b> circle and the angle at <b>this</b> centre. When a tangent is involved, an angle may be \(\dfrac\pi2-\theta\), not \(\theta\).</li>
+<li><b>Assuming a right angle</b> without a reason. Say "tangent perpendicular to radius" or "angle in a semicircle".</li>
+<li><b>Rounding too early.</b> Keep the unrounded angle in your calculator memory, round only at the end, and give 3 significant figures (or exact if the question says "exact").</li>
+<li><b>\(\pi=180\).</b> It is \(\pi\) radians that equals \(180^\circ\).</li></ul>
+<div class="lab" data-tool="detective"><h3>Game: mistake detective</h3>
+<p class="sub">Each solution has exactly one wrong line. Click the line you think is wrong, then read why.</p>
+<div id="md-q"></div><div id="md-lines" class="optlist"></div><div id="md-fb" class="outs" aria-live="polite"></div><div class="row"><button type="button" class="btn" id="md-next">Next case</button><span id="md-score" class="tag" role="status"></span></div></div>
+</section>
+
+<section class="csec" id="practice">
+<h2>Practice</h2>
+<h3>Quick checks (multiple choice)</h3>
+<p class="sub">Choose an answer to see whether it is right. Your answers are counted for this chapter on the hub.</p>
+<div id="mcq"></div>
+<div id="mcq-score" class="note" role="status"></div>
+<h3>Structured questions</h3>
+<p class="sub">Original questions in the style of Paper 1. Write your own working first, then open each part. The M, A and B labels are this site's own convention, not an official mark scheme.</p>
+<div id="sqs"></div>
+</section>
+
+<section class="csec" id="cheat">
+<h2>Cheat sheet</h2>
+<div class="cheat">
+<ul>
+<li>Radian: \(\theta=\dfrac sr\), a pure number. \(180^\circ=\pi\) rad, \(360^\circ=2\pi\) rad, \(1\text{ rad}\approx57.3^\circ\).</li>
+<li>Degrees to radians: \(\times\dfrac{\pi}{180}\). Radians to degrees: \(\times\dfrac{180}{\pi}\). Think "fraction of a half-turn".</li>
+<li>Arc \(s=r\theta\). Sector area \(A=\tfrac12r^2\theta\). Sector perimeter \(=2r+r\theta\). (\(\theta\) in radians.)</li>
+<li>Chord \(=2r\sin\dfrac\theta2\). Triangle area \(=\tfrac12r^2\sin\theta\). Segment area \(=\tfrac12r^2(\theta-\sin\theta)\). Segment perimeter \(=r\theta+\) chord.</li>
+<li>Composite shapes: find the angle first (cosine rule, symmetry, tangent \(\perp\) radius), then split into sectors, triangles, segments.</li>
+<li>Check: a sector area is a fraction \(\dfrac{\theta}{2\pi}\) of \(\pi r^2\). A segment is smaller than its sector (for \(\theta&lt;\pi\)). The arc is longer than its chord.</li>
+<li>Radian mode on the calculator. 3 s.f. unless exact is asked. No early rounding.</li>
+</ul></div>
+<div class="row"><span id="bmslot"></span></div>
+</section>

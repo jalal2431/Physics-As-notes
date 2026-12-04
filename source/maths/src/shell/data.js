@@ -23,6 +23,15 @@ const FORMULAS=[
 {ch:'cg',name:'Equation of a circle',eq:'\\((x-a)^2+(y-b)^2=r^2\\)',sym:'(a, b) is the centre and r the radius.',units:'Length units',cond:'r > 0.',use:'Writing a circle from its centre and radius, or reading them off.',mistake:'Writing the radius instead of its square on the right-hand side, or copying the signs of a and b.'},
 {ch:'cg',name:'Circle in expanded form',eq:'\\(x^2+y^2+2gx+2fy+c=0:\\ \\text{centre }(-g,-f),\\ r^2=g^2+f^2-c\\)',sym:'Complete the square in x and in y to see this.',units:'Length units',cond:'g² + f² − c > 0 for a real circle.',use:'Finding the centre and radius from an expanded equation.',mistake:'Forgetting that the number on the right is r², so the radius is its square root.'},
 {ch:'cg',name:'Area of a triangle from coordinates',eq:'\\(\\dfrac12\\left|x_1(y_2-y_3)+x_2(y_3-y_1)+x_3(y_1-y_2)\\right|\\)',sym:'The vertices are (x₁, y₁), (x₂, y₂), (x₃, y₃).',units:'Area units',cond:'None. An area of 0 means the points are collinear.',use:'Area of a triangle formed by tangent, normal and an axis.',mistake:'Leaving out the ½, or the absolute value.'},
+{ch:'cm',name:'Radian measure',eq:'\\(\\theta=\\dfrac{s}{r}\\)',sym:'s is the arc length, r the radius and θ the angle at the centre in radians.',units:'None (a ratio of lengths)',cond:'None.',use:'Defining the radian; finding an angle from an arc and a radius.',mistake:'Treating a radian as a number of degrees, or reading a bare number such as sin 3 as degrees.'},
+{ch:'cm',name:'Degrees and radians',eq:'\\(180^\\circ=\\pi\\text{ rad},\\quad \\times\\dfrac{\\pi}{180}\\ \\text{or}\\ \\times\\dfrac{180}{\\pi}\\)',sym:'Multiply degrees by π/180 to get radians; multiply radians by 180/π to get degrees.',units:'Degrees or radians',cond:'None.',use:'Converting an angle before using the arc and sector formulae.',mistake:'Saying π = 180, or using the factor upside down.'},
+{ch:'cm',name:'Arc length',eq:'\\(s=r\\theta\\)',sym:'s is the arc length, r the radius, θ the angle in radians.',units:'Length units',cond:'θ must be in radians.',use:'Arc length from radius and angle; angle or radius from the arc.',mistake:'Using θ in degrees.'},
+{ch:'cm',name:'Sector area',eq:'\\(A=\\tfrac12r^2\\theta\\)',sym:'A is the area of the sector, r the radius, θ the angle in radians.',units:'Area units',cond:'θ must be in radians.',use:'Area of a sector, or θ and r from a given area.',mistake:'Leaving out the ½.'},
+{ch:'cm',name:'Sector perimeter',eq:'\\(2r+r\\theta\\)',sym:'The two straight radii plus the arc.',units:'Length units',cond:'θ in radians.',use:'Perimeter problems, or finding θ from a given perimeter.',mistake:'Forgetting the two radii.'},
+{ch:'cm',name:'Chord length',eq:'\\(2r\\sin\\dfrac{\\theta}{2}\\)',sym:'The base of the isosceles triangle formed by two radii and the chord.',units:'Length units',cond:'0 < θ < 2π.',use:'Straight edge of a segment; derive it from a right-angled triangle or the cosine rule.',mistake:'Using the arc length, or the angle θ instead of θ/2.'},
+{ch:'cm',name:'Segment area',eq:'\\(\\tfrac12r^2(\\theta-\\sin\\theta)\\)',sym:'Sector area minus the area of the triangle ½r² sin θ.',units:'Area units',cond:'θ in radians. For θ > π the formula still works.',use:'Area between a chord and its arc.',mistake:'Adding the triangle instead of subtracting it.'},
+{ch:'cm',name:'Segment perimeter',eq:'\\(r\\theta+2r\\sin\\dfrac{\\theta}{2}\\)',sym:'The arc plus the chord.',units:'Length units',cond:'θ in radians.',use:'Perimeter of the region between a chord and its arc.',mistake:'Using two radii instead of the chord.'},
+{ch:'cm',name:'Area of a triangle',eq:'\\(\\tfrac12ab\\sin C\\)',sym:'a and b are two sides and C is the angle between them.',units:'Area units',cond:'C is the included angle.',use:'The triangle inside a sector or segment.',mistake:'Using an angle that is not between the two sides.'},
 ];
 const DEFS=[
 {ch:'q',term:'Completing the square',def:'Rewriting ax² + bx + c in the form a(x + p)² + q, where p and q are constants.',note:'The vertex of the graph is then (−p, q).'},
@@ -53,6 +62,14 @@ const DEFS=[
 {ch:'cg',term:'Normal to a curve',def:'The line through a point on the curve that is perpendicular to the tangent at that point.',note:'For a circle, the normal passes through the centre.'},
 {ch:'cg',term:'Radius',def:'The distance from the centre of a circle to any point on it.',note:'In the equation of a circle the number on the right is the radius squared.'},
 {ch:'cg',term:'Point of intersection',def:'A point where two graphs meet. Its coordinates satisfy both equations.',note:'Solve the equations together, then find both coordinates.'},
+{ch:'cm',term:'Radian',def:'The angle at the centre of a circle subtended by an arc equal in length to the radius. In general θ = s/r.',note:'A radian is a ratio of lengths, so it is a pure number. One radian is about 57.3°.'},
+{ch:'cm',term:'Arc',def:'A part of the circumference of a circle.',note:'Arc length is s = rθ with θ in radians.'},
+{ch:'cm',term:'Sector',def:'The region of a circle between two radii and the arc they cut off.',note:'Area ½r²θ; perimeter 2r + rθ.'},
+{ch:'cm',term:'Chord',def:'A straight line segment joining two points on a circle.',note:'Its length is 2r sin(θ/2).'},
+{ch:'cm',term:'Segment',def:'The region between a chord and its arc.',note:'Segment = sector − triangle. Its perimeter is the arc plus the chord.'},
+{ch:'cm',term:'Subtend',def:'An arc subtends an angle at the centre when the radii to its end points form that angle.',note:'The angle subtended is θ = s/r.'},
+{ch:'cm',term:'Minor and major arc',def:'The shorter and the longer of the two arcs between two points on a circle.',note:'Angles greater than π radians belong to a major arc.'},
+{ch:'cm',term:'Full turn',def:'One complete rotation, 360° or 2π radians.',note:'A half-turn is 180° or π radians.'},
 ];
 const REARR={'Completed square form':'x = −b/2a ± √(…) comes from setting the bracket equal to a square root.','Vertex':'Line of symmetry: x = −b/2a.','Quadratic formula':'Derived by completing the square on ax² + bx + c = 0.','Discriminant':'Condition for equal roots: b² = 4ac.'};
 const SOURCES=[

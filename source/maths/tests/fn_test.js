@@ -98,7 +98,7 @@ ok(await m.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)
 ok(await m.evaluate(()=>[...document.querySelectorAll('[data-tool] svg')].every(s=>s.getBoundingClientRect().width<=window.innerWidth)),'tool graphs fit at 390px');
 // hub
 const h=await open('maths/index.html');
-ok(await h.locator('#cards .card.soon').count()===5,'hub: 5 chapters in progress');
+ok(await h.locator('#cards .card.soon').count()===4,'hub: 4 chapters in progress');
 ok(await h.locator('#cards a[href="functions.html"]').count()>=1,'hub: link to the Functions chapter');
 ok(await h.evaluate(()=>FORMULAS.filter(f=>f.ch==='fn').length===8&&DEFS.filter(d=>d.ch==='fn').length===10),'hub: Functions formulas (8) and definitions (10)');
 ok(h._errs.length===0,'hub no js errors '+h._errs);

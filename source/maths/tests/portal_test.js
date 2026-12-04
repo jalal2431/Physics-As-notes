@@ -20,7 +20,7 @@ await p.goto(BASE+'maths/index.html#syllabus');await p.waitForTimeout(300);await
 await p.selectOption('select[data-c="q"][data-i="0"]','done');await p.waitForTimeout(2800);
 ok(B.rowsOf('sam@example.com','maths_objective_progress').length===1,'maths progress saved to maths_ table');
 ok(B.rows.maths_objective_progress.every(r=>r.chapter==='q')&&Object.keys(B.rows).filter(k=>!k.startsWith('maths_')&&k!=='profiles').length===0,'no physics tables touched by maths');
-await p.goto(BASE+'physics/index.html');await p.waitForTimeout(800);
+await p.goto(BASE+'physics/p1-p2.html');await p.waitForTimeout(800);
 ok((await p.textContent('#acctlink')).toLowerCase().includes('sam'),'physics hub knows the same account');
 await p.goto(BASE+'index.html');await p.waitForTimeout(500);
 await p.click('#acct');await p.click('[data-a=out]');await p.waitForTimeout(600);

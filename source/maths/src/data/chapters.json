@@ -229,10 +229,67 @@
   "slug": "circular_measure",
   "title": "Circular measure",
   "blurb": "Radians, arc length and sector area.",
-  "built": false,
+  "built": true,
   "los": [
    "1.4.1 Define a radian and convert between radians and degrees",
    "1.4.2 Use arc length and sector area"
+  ],
+  "page": "circular_measure.html",
+  "secs": [
+   [
+    "radian",
+    "What is a radian? (1.4.1)"
+   ],
+   [
+    "convert",
+    "Degrees and radians (1.4.1)"
+   ],
+   [
+    "arc",
+    "Arc length (1.4.2)"
+   ],
+   [
+    "sector",
+    "Sector area and perimeter (1.4.2)"
+   ],
+   [
+    "segment",
+    "Chords and segments"
+   ],
+   [
+    "composite",
+    "Composite shapes"
+   ],
+   [
+    "worked",
+    "Worked chain"
+   ],
+   [
+    "traps",
+    "Exam traps"
+   ],
+   [
+    "practice",
+    "Practice"
+   ],
+   [
+    "cheat",
+    "Cheat sheet"
+   ]
+  ],
+  "labs": [
+   "unwrap",
+   "wrap",
+   "convert",
+   "dash",
+   "guess",
+   "segment",
+   "sorter",
+   "detective"
+  ],
+  "lomap": [
+   "convert",
+   "arc"
   ]
  },
  {
