@@ -131,3 +131,8 @@ The guide says DATE literals are normally `dd/mm/yyyy`, but an examination quest
 ## 46. Exam-style keyword case lint — 4 December 2026
 
 Added `PseudocodeLexer.lintStyle(source, options)`. It reports non-blocking warnings for non-uppercase reserved keywords, including a diagnostic code, severity, message and source line/column. Normal lexing remains permissive and case-insensitive. Three tests cover lowercase, mixed case and canonical uppercase. The full direct lexer suite now passes 59/59. This does not yet lint indentation, line numbering, monospaced rendering or all exam presentation conventions; those belong to the editor/UI.
+
+
+## 47. Complete EBNF production test traceability — 4 December 2026
+
+Added a 68-row positive/negative test matrix (PR01–PR68) to the parser test plan, matching every named EBNF production in order. Helper productions may be exercised through enclosing constructs but must be identified in test reports. These are planned parser cases, not executed tests. The implementation gate remains closed until the cases are automated or a specific non-independent negative case is justified. The lexer regression suite now passes 59/59 after configurable DATE support and non-blocking keyword-case lint; this is not parser coverage.
