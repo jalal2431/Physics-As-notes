@@ -1,0 +1,117 @@
+# Interprocedural file-lifecycle analysis design
+
+**Status:** Design and acceptance backlog; implementation pending.  
+**Scope:** Cambridge 9618 Paper 2 text-file statements and the active workshop semantic analyser.  
+**Branch:** `cs/pseudocode-workshop`  
+**Evidence source:** Direct probes against the committed parser and semantic analyser on 4 December 2026.
+
+## 1. Why this work is needed
+
+The current analyser performs branch-aware file-state analysis only for the program's top-level statement sequence. It correctly handles sequential top-level OPENFILE, READFILE, WRITEFILE, EOF and CLOSEFILE operations, plus IF/CASE/loop merges. It does not propagate file state through procedure or function calls.
+
+Four reproductions expose the gap:
+
+| Scenario | Current result | Required result |
+|---|---|---|
+| A procedure opens a file; caller then reads and closes it | Caller reports READFILE/CLOSEFILE errors because the callee's OPENFILE is invisible | Accept if the routine definitely opens the same file FOR READ |
+| A procedure opens a file and returns without closing it | No diagnostic at program exit | Diagnose a file left open after the call |
+| Caller opens a file; procedure closes it | Caller reports the file still open at exit | Accept if the callee definitely closes the same file |
+| A function evaluates EOF for a file opened by its caller | No file-state validation is performed inside the function body | Require the file to be definitely open FOR READ at that call site |
+
+These are static-analysis defects, not parser failures. The existing direct suites remain 77/77 lexer, 81/81 parser and 77/77 semantic tests; those tests do not yet cover interprocedural file effects.
+
+## 2. Required semantic model
+
+File lifecycle is a property of the underlying filename, not of the lexical variable name used at each statement. The analysis must preserve the existing conservative state set:
+
+- `CLOSED`
+- `READ`
+- `WRITE`
+- `APPEND`
+- `UNKNOWN` (different or unprovable control-flow states)
+
+A routine call must be analysed against the caller's current file-state map. The callee must not start with an unrelated empty map and must not discard its changes when it returns.
+
+### 2.1 File-identifier binding
+
+Create a call-frame environment that maps a routine's STRING filename parameters to the caller's canonical file key:
+
+- A filename STRING literal maps to its literal key.
+- A STRING variable maps to the caller's variable key.
+- A STRING constant with a known literal value maps to the corresponding literal key.
+- A local STRING variable declared inside a routine receives a frame-qualified key so same-named locals in different routines/calls cannot collide.
+- Global variables retain their global key.
+- A parameter without a provable actual binding maps to an unknown identity; do not silently treat it as a distinct definitely-closed file.
+
+Preserve the existing documented limitation that arbitrary STRING values and aliases cannot be equated unless the analyser has evidence. Do not pretend that two unrelated variable names contain the same path.
+
+### 2.2 Parameter mutation
+
+A filename parameter may be reassigned inside a routine. The implementation must distinguish BYVAL from BYREF:
+
+- Reassigning a BYVAL formal changes the callee's local filename value, not the caller's variable.
+- Reassigning a BYREF formal can change the caller's filename variable. If that variable identifies an open file, report the unsafe reassignment.
+- If the value after reassignment cannot be resolved, widen the relevant identity to UNKNOWN rather than reusing a stale filename key.
+
+### 2.3 Calls and control flow
+
+- Resolve CALL statements to their declared procedure symbols and apply their file effects at that exact call site.
+- Apply function effects when a user-defined function is encountered inside an expression, including nested expressions and RETURN expressions.
+- Preserve sequential statement order: a routine's OPENFILE must affect later caller statements; a routine's CLOSEFILE must affect later caller statements.
+- Analyse IF/CASE branches separately and merge states using the existing conservative rules.
+- Preserve conservative loop handling. Do not assume a loop executes at least once except where the construct's semantics guarantee it; REPEAT executes at least once, but its repeated iterations still need safe handling.
+- Analyse nested routine calls recursively.
+- Detect recursive call cycles. Never recurse indefinitely. Widen affected file identities to UNKNOWN and emit a source-located warning that the call cycle prevents a definite file-state proof.
+- Avoid double-reporting the same primary error when the ordinary semantic pass and file-lifecycle pass both inspect a statement.
+
+## 3. Recommended implementation structure
+
+1. Build a case-insensitive routine lookup from the already collected routine symbols.
+2. Extend `fileKey` / `analyzeFileExpression` / `analyzeFileBlock` to accept an explicit call-frame context (routine symbol, parameter-to-file-key bindings, local frame identity and active call stack).
+3. Add a single `analyzeRoutineFileEffects` entry point that receives the caller's current state and the call-site arguments, creates the frame, and analyses the routine body in order.
+4. Route `ProcedureCall` through that entry point after ordinary signature/type validation.
+5. Detect user-defined `FunctionCall` nodes while traversing expressions and apply their effects before continuing through the containing expression.
+6. Use a call-stack guard and conservative UNKNOWN widening for recursion.
+7. Keep the current top-level branch merge implementation as the common flow-analysis primitive.
+8. Expose separate coverage flags for top-level and routine/interprocedural lifecycle; only set the latter true after the new regression suite passes.
+
+Do not replace the existing semantic type checker or rewrite the parser as part of this change. Do not add runtime file I/O or an interpreter in this stage.
+
+## 4. Acceptance tests to add
+
+The following cases are planned and must be automated before claiming routine-level coverage.
+
+| ID | Source scenario | Expected outcome |
+|---|---|---|
+| FILECALL01 | Procedure opens literal filename FOR READ; caller READFILEs and CLOSEFILEs it | No file-lifecycle error |
+| FILECALL02 | Procedure opens literal filename and returns without CLOSEFILE | Error at program exit |
+| FILECALL03 | Caller opens literal filename; procedure closes it | No open-at-exit error |
+| FILECALL04 | Caller opens FOR READ; procedure READFILEs into a STRING parameter | Accepted |
+| FILECALL05 | Caller opens FOR WRITE; procedure WRITEFILEs STRING data and closes | Accepted |
+| FILECALL06 | Procedure opens file only in one IF branch | Later READFILE cannot be proven safe |
+| FILECALL07 | Both IF branches leave same file in same mode | Later operation accepted |
+| FILECALL08 | Procedure A calls procedure B, which opens the file | State propagates through nested call |
+| FILECALL09 | Procedure called twice opens same file without closing | Second OPENFILE rejected |
+| FILECALL10 | Caller opens file; function calls EOF on the same bound filename | Accepted |
+| FILECALL11 | Function calls EOF when caller has not opened the file | Error |
+| FILECALL12 | Filename parameter is BYREF and is reassigned while its file is open | Unsafe mutation diagnosed |
+| FILECALL13 | Filename parameter is BYVAL and is reassigned locally | Caller binding remains unchanged |
+| FILECALL14 | Two different routines use same local filename-variable name | No cross-routine key collision |
+| FILECALL15 | Recursive procedure call can affect file state | Terminates analysis; state widened to UNKNOWN with warning |
+| FILECALL16 | Procedure opens and closes file internally | Caller sees file as CLOSED |
+| FILECALL17 | Procedure opens file, caller reads it, second procedure closes it | State flows across multiple calls |
+| FILECALL18 | Procedure uses EOF inside an IF expression after opening the file | EOF check uses the current branch state |
+
+## 5. Exit criteria
+
+Routine/interprocedural file lifecycle may be marked implemented only when:
+
+- FILECALL01–FILECALL18 are automated and pass;
+- the original 77 semantic tests continue to pass;
+- the 77 lexer and 81 parser tests remain unchanged and pass;
+- chapter integration is rerun;
+- recursive and uncertain control-flow behaviour is documented;
+- coverage metadata reports routine lifecycle as true only after the above checks;
+- the known filename-value alias limitation remains explicit.
+
+Passing these static checks does not implement or verify actual file contents, WRITE truncation, APPEND persistence, EOF cursor behaviour, or runtime I/O. Those belong to a later virtual-file-system/runtime stage.
