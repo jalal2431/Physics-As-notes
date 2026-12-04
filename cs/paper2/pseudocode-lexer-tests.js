@@ -270,6 +270,21 @@ var PseudocodeLexerTests = (function () {
       ]);
     });
 
+    test("line continuation after STEP suppresses NEWLINE", function () {
+      return tokens("FOR I ← 3 TO 1 STEP\n-1", [
+        "KEYWORD:FOR", "IDENTIFIER:I", "OPERATOR:←", "INTEGER_LITERAL:3",
+        "KEYWORD:TO", "INTEGER_LITERAL:1", "KEYWORD:STEP", "OPERATOR:-",
+        "INTEGER_LITERAL:1", "EOF:null"
+      ]);
+    });
+
+    test("line continuation after RETURNS suppresses NEWLINE", function () {
+      return tokens("FUNCTION F() RETURNS\nINTEGER", [
+        "KEYWORD:FUNCTION", "IDENTIFIER:F", "PUNCTUATION:(", "PUNCTUATION:)",
+        "KEYWORD:RETURNS", "KEYWORD:INTEGER", "EOF:null"
+      ]);
+    });
+
     test("line break after completed statement remains NEWLINE", function () {
       return tokens("A ← 1\nB ← 2", [
         "IDENTIFIER:A", "OPERATOR:←", "INTEGER_LITERAL:1", "NEWLINE:\n",
