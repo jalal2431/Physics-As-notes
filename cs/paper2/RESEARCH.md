@@ -592,3 +592,10 @@ Re-ran workshop direct-source suites: lexer 81/81, parser 123/123, semantic 167/
 ## Section 9 practice answer validation — 4 December 2026
 
 Question 14's flowchart-to-pseudocode answer used Mark without a declaration. Added `DECLARE Mark : INTEGER` and synchronized HTML. The complete pseudocode answers in Questions 5, 8 and 14 were each run through the current parser and semantic analyser: **3/3** passed with zero diagnostics. Exact ordered Markdown/HTML parity for the 24 Section 9 text code fences was also verified, with no duplicate HTML IDs.
+
+
+## Section 11 practice-answer quality pass — 4 December 2026
+
+Corrected contextual gaps in the expression-precedence examples (declared Result), the CASE-range example (declared/input Mark), and the record-function exercise (explicit BinRecord type and Bins[1:2,1:4] array declaration). Question 23's OUTPUT-instead-of-RETURN example remains intentionally incorrect as the exercise asks learners to identify and repair it.
+
+The 20 text pseudocode blocks in the practice set were checked with the current parser and semantic analyser: 19 pass without diagnostics; the sole diagnostic is the deliberate Question 23 function that does not RETURN. Section 11 Markdown/HTML exact ordered text-block parity is 98/98, with no duplicate HTML IDs.
