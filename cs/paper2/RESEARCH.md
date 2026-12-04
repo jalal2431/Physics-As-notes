@@ -495,3 +495,10 @@ Latest direct-source suites on `cs/pseudocode-workshop`: lexer **81/81**, parser
 A deeper control-flow regression pass found and fixed a real edge case in the pseudocode semantic analyser: a function whose REPEAT body returns on every possible path was incorrectly flagged as missing a return. REPEAT executes its body at least once, so the analyser now recognises guaranteed returns through that body. WHILE remains non-guaranteed because it may execute zero times; FOR is likewise not treated as guaranteed. Four new tests cover unconditional REPEAT return, nested IF all-path return inside REPEAT, REPEAT without a return, and a WHILE body containing RETURN.
 
 Latest workshop direct-source suites: lexer **81/81**, parser **123/123**, semantic analyser **161/161** (**365/365** total, zero failures). Isolated JavaScript execution from fetched committed source, not CI. Workshop changes remain on `cs/pseudocode-workshop`; no production merge or deployment.
+
+
+## Insert metadata validation checkpoint — 4 December 2026
+
+A code audit found the active Insert registry silently ignored malformed entries and accepted unsupported scalar names into signatures. The workshop analyser now validates the registry container, function identifier, required fields, scalar return type, and each parameter type/type union before registration. Invalid metadata emits SEM014; guide/core collisions remain SEM013. Six negative tests cover malformed container, invalid return type, unsupported parameter type, empty type union, missing fields, and malformed function names.
+
+Latest workshop direct-source suites: lexer **81/81**, parser **123/123**, semantic analyser **167/167** (**371/371** total, zero failures). This is isolated JavaScript execution, not CI. No production merge/deployment.
