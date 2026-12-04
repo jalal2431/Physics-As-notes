@@ -1,0 +1,33 @@
+"use strict";
+const assert = require("node:assert/strict");
+const Backup = require("./backup.js");
+const KEYS = ["cs-lo", "cs-sec", "cs-sim", "cs-quiz", "cs-hq", "cs-qh", "cs-bm", "cs-notes", "cs-papers", "cs-open", "cs-last", "cs-ws", "cs-wslimit"];
+function storage(seed) {
+  const values = new Map(Object.entries(seed || {}));
+  return { values, getItem(k) { return values.has(k) ? values.get(k) : null; }, setItem(k,v) { values.set(k,String(v)); }, removeItem(k) { values.delete(k); } };
+}
+function run(name, fn) { try { fn(); console.log("PASS " + name); } catch (e) { console.error("FAIL " + name + ": " + e.message); process.exitCode = 1; } }
+run("accepts valid backup", () => assert.equal(Backup.validate({ "cs-lo": { ir: ["done"] }, "cs-qh": [] }, KEYS), true));
+run("rejects non-object backup", () => { assert.equal(Backup.validate([], KEYS), false); assert.equal(Backup.validate(null, KEYS), false); });
+run("rejects unknown keys", () => assert.equal(Backup.validate({ "cs-l0": {} }, KEYS), false));
+run("rejects malformed objective progress", () => assert.equal(Backup.validate({ "cs-lo": { ir: "done" } }, KEYS), false));
+run("rejects malformed quiz history", () => assert.equal(Backup.validate({ "cs-qh": [null] }, KEYS), false));
+run("rejects oversized notes", () => assert.equal(Backup.validate({ "cs-notes": { ir: "x".repeat(20001) } }, KEYS), false));
+run("replaces CS allowlist and clears omitted CS keys", () => {
+  const db = storage({ "cs-lo": '{"ir":["done"]}', "cs-ws": "[]", "maths-progress": "keep" });
+  Backup.replace(db, KEYS, { "cs-notes": { ir: "new note" } });
+  assert.equal(db.getItem("cs-lo"), null); assert.equal(db.getItem("cs-ws"), null);
+  assert.equal(db.getItem("cs-notes"), '{"ir":"new note"}'); assert.equal(db.getItem("maths-progress"), "keep");
+});
+run("restores exact previous state when a write fails", () => {
+  const db = storage({ "cs-lo": '{"ir":["done"]}', "cs-bm": '[{"id":"x"}]', "maths-progress": "keep" });
+  let writes = 0, failing = true; const set = db.setItem;
+  db.setItem = function (k,v) { if (failing && ++writes === 2) { failing = false; throw new Error("simulated quota exceeded"); } set.call(db,k,v); };
+  assert.throws(() => Backup.replace(db, KEYS, { "cs-lo": { ir: ["none"] }, "cs-notes": { ir: "replacement" } }), /previous local progress has been restored/);
+  assert.equal(db.getItem("cs-lo"), '{"ir":["done"]}'); assert.equal(db.getItem("cs-bm"), '[{"id":"x"}]');
+  assert.equal(db.getItem("cs-notes"), null); assert.equal(db.getItem("maths-progress"), "keep");
+});
+run("verifies persisted values before reporting success", () => {
+  const db = storage({}); db.setItem = function () {};
+  assert.throws(() => Backup.replace(db, KEYS, { "cs-notes": { ir: "x" } }), /previous local progress has been restored/);
+});
