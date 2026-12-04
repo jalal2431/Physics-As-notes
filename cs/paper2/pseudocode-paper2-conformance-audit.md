@@ -43,7 +43,7 @@ Section 12 contributes program-development life cycle, program design and testin
 - **A2-only words left unreserved:** RANDOM, SEEK, GETRECORD, PUTRECORD, CLASS, ENDCLASS, PUBLIC, PRIVATE, NEW, INHERITS, SUPER, DEFINE, POINTER and SET. The A2 pointer caret operator is not part of the Paper 2 lexer.
 - **FILE:** kept as an ordinary identifier pending resolution of the syllabus/guide wording mismatch in Section 4.
 
-An automated token-level test now checks the complete 45-word Paper 2 reserved-word inventory, all 17 operators, built-in name classification and A2-word exclusion. The saved lexer suite passes 46/46.
+An automated token-level test now checks the complete 45-word Paper 2 reserved-word inventory, all 17 operators, built-in name classification and A2-word exclusion. The saved lexer suite passes 50/50.
 
 ## 3. Out-of-scope guide material
 
@@ -72,7 +72,7 @@ The guide states keywords are presented in uppercase and identifiers in mixed ca
 ## 6. Existing implementation evidence
 
 - Lexer prototype exists.
-- Saved lexer regression suite: 46/46 passed on direct isolated execution.
+- Saved lexer regression suite: 50/50 passed on direct isolated execution.
 - Static grammar reference scan: 68 productions; the quick scan must account for illustrative A ... Z / a ... z character-class notation and documented semantic aliases.
 - Parser, AST builder, semantic analyser, interpreter, execution worker, editor UI and debugger are not implemented.
 - The 31 end-to-end vectors are acceptance criteria only and have not been executed.
@@ -144,3 +144,8 @@ The pseudocode guide defines the notation; the syllabus defines what Paper 2 can
 8. Add Paper 2 syllabus note audits for bubble sort, linear search, flowcharts, structured English, identifier tables, stepwise refinement, structure charts, state-transition diagrams and Section 12 testing terminology.
 9. Add a non-blocking exam-style style lint for uppercase keywords and mixed-case identifiers; do not mistake visual conventions for case-sensitive identifier lookup.
 10. Recheck every chapter example against the final grammar once the parser exists. The current 224-block scan is heuristic only.
+
+
+## Lexer edge-case regression checkpoint — 4 December 2026
+
+Four additional tests now verify: (1) keyword raw spelling is retained even though the token value is normalized, enabling a future exam-style uppercase warning; (2) mixed-case identifier spelling is preserved; (3) accented identifier characters are rejected; and (4) an exact dd/mm/yyyy DATE token remains distinct from ordinary slash-division sequences. The re-fetched lexer and test suite were executed together: **50/50 passed**. This still does not test parser grammar, type checking or runtime semantics.
