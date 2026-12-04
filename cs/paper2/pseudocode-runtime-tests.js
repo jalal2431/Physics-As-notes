@@ -46,7 +46,10 @@ const invalidDate=run("DECLARE StartDate : DATE\nINPUT StartDate",['29/02/2025']
 assert.equal(invalidDate.ok,false);assert.equal(invalidDate.error.code,'RUNTIME_INPUT_TYPE');
 const invalidInteger=run("DECLARE Count : INTEGER\nINPUT Count",['12.5']);
 assert.equal(invalidInteger.ok,false);assert.equal(invalidInteger.error.code,'RUNTIME_INPUT_TYPE');
-ok("OUTPUT RIGHT(\\"ABC\\", 0)\nOUTPUT RIGHT(\\"ABC\\", 2)\nOUTPUT LCASE('W'), UCASE('h')\nOUTPUT INT(-3.9)",['','BC','wH','-3']);
+ok(`OUTPUT RIGHT("ABC", 0)
+OUTPUT RIGHT("ABC", 2)
+OUTPUT LCASE('W'), UCASE('h')
+OUTPUT INT(-3.9)`,['','BC','wH','-3']);
 const randomValue=run("DECLARE Sample : REAL\nSample ← RAND(5)\nOUTPUT Sample");
 assert.equal(randomValue.ok,true,JSON.stringify(randomValue.error));const randomNumber=Number(randomValue.output[0]);assert.ok(Number.isFinite(randomNumber)&&randomNumber>=0&&randomNumber<5);
 const invalidRandom=run("OUTPUT RAND(-1)");
