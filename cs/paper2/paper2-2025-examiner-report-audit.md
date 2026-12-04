@@ -85,3 +85,10 @@ The May/June 2025 Paper 22 mark scheme states that, due to a series-specific iss
 ## 2023–2024 recurring examiner-report additions — 4 December 2026
 
 The multi-year trend audit in `paper2-examiner-report-trends-2023-2025.md` records additional recurring points from the June 2023 and June 2024 Paper 22 reports: date functions supplied in the Insert, no CALL before function calls, no header/return type in function calls, no language-specific functions absent from the Insert, explicit Boolean comparisons, use of & rather than + for string concatenation, strings are not arrays, precise structure-chart selection notation, initial state-transition arrows and labelled input/output, file identifiers in EOF, and stubs producing known/expected results. These have been added to the relevant chapter notes.
+
+
+## Structure-chart notation follow-up — 4 December 2026
+
+The earlier examiner-report synthesis identified that candidates omitted the selection symbol when a caller invokes **either** one module or another. The chapter now teaches the notation explicitly: rectangles for modules, connectors for call hierarchy, a diamond for selection, a curved arrow for repetition, open-circle directional markers for data parameters/returns, and filled-circle directional markers for control/flag values. The new/updated practice task requires candidates to represent an either/or choice and show parameter and return-value direction.
+
+Evidence cross-check: Cambridge 9618/21/M/J/23 Question 7 and its examiner report; 9618/22/O/N/23 structure-chart mark scheme. The selection diamond represents one selected alternative, not unconditional calls to both modules. Always follow the actual scenario's labels and arrow directions.
