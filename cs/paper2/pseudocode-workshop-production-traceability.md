@@ -348,3 +348,12 @@ Current named test definitions: lexer **83**, parser **128**, semantic analyser 
 ### Semantic-analysis scope confirmation
 
 The analyser remains static-only. The expanded matrix now distinguishes implemented static checks from unimplemented runtime behaviour, including division by zero, numeric overflow, loop execution, BYVAL/BYREF runtime semantics, actual WRITE truncation/APPEND persistence, READFILE cursor advancement, EOF cursor behaviour, INPUT parsing, OUTPUT formatting and execution/debugger UI. The interprocedural file-flow checks do not imply a virtual file system or real file I/O.
+
+
+## Exact named-test appendix refresh after PR04/PR16/PR19 additions — 4 December 2026
+
+Re-ran the source-to-appendix name check after adding the seven regression tests. The appendix now has **68/68 production rows**, **205 test-name references**, and **163 unique referenced test names**. All 205 references resolve to a named test in the current lexer/parser/semantic test sources; zero unmatched references. Repeated references are intentional where one test supports more than one grammar production. All 385 current named test definitions are unique across the three suites.
+
+This appendix is a production-evidence map, not a list of every test in the repository: 222 test names are not separately cited in a production row because many cover semantic, runtime-boundary, style, diagnostics or integration concerns outside a single grammar production. Zero unmatched references means every cited name exists; it does not mean every test is cited or every production is exhaustively covered.
+
+The 7 new cases are explicitly included under PR04, PR16 and PR19. The 14 added test definitions since the last recorded execution remain unexecuted.
