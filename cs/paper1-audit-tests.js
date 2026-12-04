@@ -41,6 +41,14 @@ for (const [file, target] of Object.entries(expected)) {
   checks++;
   assert.equal(structured.length, target.structured, file + " structured-question inventory");
   checks++;
+  const promptText = item => file === "chapter.js" ? item.q : item[0];
+  const normalisePrompt = value => String(value || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  const mcqPrompts = mcq.map(promptText).map(normalisePrompt);
+  assert.equal(new Set(mcqPrompts).size, mcqPrompts.length, file + " duplicate MCQ prompts");
+  checks++;
+  const structuredPrompts = structured.map(promptText).map(normalisePrompt);
+  assert.equal(new Set(structuredPrompts).size, structuredPrompts.length, file + " duplicate structured prompts");
+  checks++;
   if (file === "chapter.js") {
     for (const [index, item] of mcq.entries()) {
       assert.ok(item && typeof item === "object" && !Array.isArray(item), file + " MCQ " + (index + 1) + " object");
