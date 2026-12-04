@@ -841,7 +841,7 @@ NEXT Number
 - The start and end values must evaluate to integers.
 - Both the start and end values are included.
 - If start = end, the loop executes once.
-- If start > end, the loop does not execute.
+- In the basic `FOR ... TO ... NEXT` form (without an explicit STEP), if the start value is greater than the end value, the loop does not execute. When STEP is specified, the counter advances by that increment until it reaches or passes the end value; a negative STEP therefore supports a descending sequence such as 10 TO 1 STEP -1.
 - The loop variable changes automatically; do not manually update it inside the loop unless the question explicitly requires a different design.
 
 ### STEP
