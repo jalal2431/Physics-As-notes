@@ -194,7 +194,7 @@ These are acceptance criteria only. They have not been executed because parser, 
 
 ## Additional conformance gaps found — DATE formats and built-ins
 
-- **Task-specific DATE format:** the guide says dates are normally dd/mm/yyyy but the question may state a format explicitly. The lexer now accepts an explicit `dateFormat` option with six supported numeric patterns: dd/mm/yyyy (default), mm/dd/yyyy, dd-mm-yyyy, mm-dd-yyyy, yyyy-mm-dd and yyyy/mm/dd. The parser/editor must pass the task-stated format; it must not infer locale. Formats outside this explicit set are rejected and require a deliberate extension if encountered in an official exam question.
+- **Task-specific DATE format:** the guide says dates are normally dd/mm/yyyy but the question may state a format explicitly. The lexer now accepts an explicit `dateFormat` option. A format must contain dd, mm and yyyy exactly once, in any order, separated by the same `/`, `-` or `.` character; dd/mm/yyyy is the default. The parser/editor must pass the task-stated format; it must not infer locale. Unsupported shapes are rejected.
 - **Built-in semantics:** SEM36 adds the guide's concrete string-function examples and the rule that LCASE/UCASE return non-applicable characters unchanged. SEM37 flags negative INT behaviour for explicit policy because the guide defines the integer part but illustrates only a positive argument.
 
 
@@ -205,7 +205,7 @@ The 50-case lexer inventory is complete. Remaining work is not more keyword coun
 
 ## Configurable DATE format implementation checkpoint — 4 December 2026
 
-The lexer now accepts `PseudocodeLexer.lex(source, { dateFormat })`. Default remains `dd/mm/yyyy`; supported task-stated patterns are `dd/mm/yyyy`, `mm/dd/yyyy`, `dd-mm-yyyy`, `mm-dd-yyyy`, `yyyy-mm-dd` and `yyyy/mm/dd`. The implementation validates day/month/year in the selected order, including Gregorian leap years, and keeps the configured exact date shape distinct from arithmetic operators. The lexer suite has **56/56 passing** after adding default, alternative-order, alternative-separator, invalid-calendar, unsupported-format and slash-division regression cases. This is a lexer capability only: the future parser/editor must pass the question's explicit format; it must not guess locale. Arbitrary custom patterns are not yet supported.
+The lexer now accepts `PseudocodeLexer.lex(source, { dateFormat })`. Default remains `dd/mm/yyyy`; supported task-stated patterns are `dd/mm/yyyy`, `mm/dd/yyyy`, `dd-mm-yyyy`, `mm-dd-yyyy`, `yyyy-mm-dd` and `yyyy/mm/dd`. The implementation validates day/month/year in the selected order, including Gregorian leap years, and keeps the configured exact date shape distinct from arithmetic operators. The lexer suite has **65/65 passing** after adding component-order, separator, invalid-calendar, unsupported-format and slash-division regression cases. This is a lexer capability only: the future parser/editor must pass the question's explicit format; it must not guess locale. Arbitrary custom patterns are not yet supported.
 
 
 ## Non-blocking style lint checkpoint — 4 December 2026
@@ -216,7 +216,7 @@ Added `PseudocodeLexer.lintStyle(source, options)`. It warns when a reserved key
 ## Production traceability and latest lexer checkpoint — 4 December 2026
 
 - Parser plan Section 13 now maps all 68 named EBNF productions to one positive and one negative planned case (PR01–PR68). This matrix is a test specification, not an executed parser suite.
-- Configurable DATE lexer option supports six explicit numeric formats, defaulting to dd/mm/yyyy. The parser/editor must pass task-stated format; no locale inference.
+- Configurable DATE lexer option supports task-specified numeric formats with dd, mm and yyyy exactly once, in any order, separated by a consistent slash, hyphen or dot; default is dd/mm/yyyy. The parser/editor must pass task-stated format; no locale inference.
 - Non-blocking uppercase keyword lint implemented as `PseudocodeLexer.lintStyle`; diagnostic `STYLE_KEYWORD_UPPERCASE`.
 - Latest lexer suite: **59/59 passing**. Parser/AST/semantic analyser/interpreter remain unimplemented; no parser tests have run.
 
