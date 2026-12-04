@@ -150,7 +150,7 @@ The parser now has targeted negative cases for missing OPENFILE mode/filename, R
 
 Filename-value alias merges are now directly tested for CASE branches that agree and disagree. REPEAT file-flow analysis now models its mandatory first body execution and a possible second iteration; the second iteration is omitted when the UNTIL condition is the literal TRUE. Tests cover stable assignment, open/close across repeats, and possible double-open when the file remains open.
 
-Current direct suites: lexer **77/77**, parser **105/105**, semantic analyser **120/120**. This remains bounded static analysis, not a general loop fixed-point proof or runtime execution.
+Current direct suites: lexer **77/77**, parser **105/105**, semantic analyser **122/122**. This remains bounded static analysis, not a general loop fixed-point proof or runtime execution.
 
 
 ## 11. Branch-sensitive alias state correction — 4 December 2026
@@ -161,3 +161,8 @@ A second-order issue was found during adversarial BYREF testing: mutating a rout
 ## 12. Parser negative-case count refresh — 4 December 2026
 
 The parser suite now has **105/105** passing cases, including leading/doubled procedure-call argument commas, a leading function-call argument comma and bare RETURN rejection. Semantic analyser remains **120/120**; lexer remains **77/77**.
+
+
+## 13. CASE range semantic validation — 4 December 2026
+
+Added two semantic tests for CASE range endpoint type compatibility and lower endpoint not exceeding upper endpoint. Both exercise SEM008. Semantic suite: **122/122**; parser **111/111**; lexer **77/77**. This covers static type/order checks, not runtime branch matching.
