@@ -168,3 +168,25 @@ These refinements follow the 2023–2025 examiner-report trend audit already sto
 
 
 The Section 12 state-transition practice question was also strengthened: its scenario now states the system's initial state and the outputs associated with each event, and the suggested diagram includes the initial arrow plus input/output labels. This makes the worked answer test the full diagram precision identified in the multi-year examiner-report audit.
+
+
+## Deeper content-quality and delivery review — 4 December 2026
+
+A further review moved beyond term presence and checked the correctness of selected worked examples, exam-facing notation and the published HTML versions.
+
+### Content corrections
+
+- **Structure charts (Section 12):** added explicit instruction for module rectangles, call relationships, selection diamonds for alternatives, curved-arrow repetition, and directional parameter/return markers. Open-circle markers are taught as data parameters/returns; filled-circle markers as control/flag values (commonly BOOLEAN). This is grounded in Cambridge Paper 2 structure-chart questions and mark schemes, including 9618/21/M/J/23 and 9618/22/O/N/23. Question 27 was strengthened from a simple hierarchy task to a five-mark task requiring an either/or selection diamond and correctly directed parameter/return arrows.
+- **Queue array convention (Section 10):** clarified that this chapter uses Rear as the index of the most recently added item; the next enqueue advances it before writing. An alternative next-free-position convention is acknowledged, and students are warned not to mix conventions.
+- **HTML/Markdown drift:** synchronized the HTML pages with the Markdown source. This restored the whole-record and whole-array assignment examples, corrected the linked-list insertion/deletion example, corrected REAL initialisation to use REAL literals (0.0), restored INPUT in the nested-IF example, removed a duplicated declaration in the CASE example, displayed the RAND/INT composition as a code example, and synchronized the state-transition labels and structure-chart practice.
+
+### Verification
+
+- Markdown code fences: Section 9 **28**, Section 10 **74**, Section 11 **101**, Section 12 **26**; total **229**.
+- After HTML entity normalization, every Markdown code/diagram block has a matching HTML PRE block: **229/229**.
+- HTML structural scan: no duplicate IDs and no broken in-page anchors in the four chapter pages.
+- Text/pseudocode blocks rechecked with the current parser: **215** total; **171** complete programs, **13** standalone expressions, **3** expression lists, and **28** intentional diagrams, data depictions, templates or incomplete teaching fragments.
+- Direct-source regression suites remain **371/371**: lexer 81/81, parser 123/123, semantic analyser 167/167. This is isolated source execution, not CI.
+- A supplementary semantic pass over the 171 parser-valid program blocks produced expected diagnostics for isolated teaching fragments and intentionally incomplete examples. The only function-return completeness diagnostic corresponds to the deliberately incorrect OUTPUT-instead-of-RETURN example in Question 23. No SEM002 type-compatibility or SEM005 array-bound diagnostics appeared. Because many note examples deliberately omit declarations or show one operation at a time, this pass is not a substitute for contextual review of every example.
+
+This review improves the notes but does not close external teacher review, timed learner testing or browser/accessibility validation.
