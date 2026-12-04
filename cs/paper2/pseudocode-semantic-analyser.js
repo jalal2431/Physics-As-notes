@@ -787,16 +787,28 @@
     return null;
   };
 
-  Analyzer.prototype.setFilenameValue = function (target, value, state, scope, context) {
+  Analyzer.prototype.setFilenameIdentity = function (target, resolved, state, scope, context) {
     if (!target || target.type !== "Identifier") return;
+    var identifierKey = key(target.name);
     var symbol = lookup(scope, target.name);
     if (!symbol || !symbol.type || symbol.type.name !== "STRING" || symbol.kind === "constant") return;
+    if (context && context.aliases && Object.prototype.hasOwnProperty.call(context.aliases, identifierKey)) {
+      if (resolved) context.aliases[identifierKey] = resolved;
+      else delete context.aliases[identifierKey];
+      var outerTarget = context.byRefTargets && context.byRefTargets[identifierKey];
+      if (outerTarget) this.setFilenameIdentity(outerTarget.node, resolved, state, outerTarget.scope, outerTarget.context);
+      return;
+    }
     var valueKey = this.filenameValueKey(target, scope, context);
+    if (resolved) state[valueKey] = resolved;
+    else delete state[valueKey];
+  };
+
+  Analyzer.prototype.setFilenameValue = function (target, value, state, scope, context) {
     var resolved = null;
     if (value && value.type === "Literal" && value.literalType === "STRING") resolved = "L:" + value.value;
     else if (value && value.type === "Identifier") resolved = this.fileKey(value, scope, context, state);
-    if (resolved) state[valueKey] = resolved;
-    else delete state[valueKey];
+    this.setFilenameIdentity(target, resolved, state, scope, context);
   };
 
   Analyzer.prototype.fileState = function (state, fileKey) {
@@ -820,6 +832,7 @@
       (callNode && callNode.span && callNode.span.start ? callNode.span.start.line + ":" + callNode.span.start.column : "0:0");
     var scope = makeScope(this.globalScope);
     var aliases = Object.create(null);
+    var byRefTargets = Object.create(null);
     (routine.parameters || []).forEach(function (parameter, index) {
       this.addSymbol(scope, {
         name: parameter.name,
@@ -829,10 +842,13 @@
       }, routine.declaration);
       if (parameter.type && parameter.type.name === "STRING" && args[index]) {
         aliases[key(parameter.name)] = this.fileKey(args[index], callerScope, callerContext, state);
+        if (parameter.mode === "BYREF" && args[index].type === "Identifier") {
+          byRefTargets[key(parameter.name)] = { node: args[index], scope: callerScope, context: callerContext };
+        }
       }
     }, this);
     this.collectLocalDeclarations(routine.declaration.body || [], scope);
-    return { routine: routine, scope: scope, aliases: aliases, frameId: frameId, callStack: stack };
+    return { routine: routine, scope: scope, aliases: aliases, byRefTargets: byRefTargets, frameId: frameId, callStack: stack };
   };
 
   Analyzer.prototype.analyzeFileRoutineCall = function (name, args, state, callerScope, callerContext, callNode, expectedKind) {
@@ -1010,6 +1026,7 @@
             var isFormal = context && targetSymbol && targetSymbol.kind === "parameter" &&
               Object.prototype.hasOwnProperty.call(context.aliases, targetNameKey);
             fileKey = this.fileKey(node.target, scope, context, state);
+            var assignedFileIdentity = this.fileKey(node.value, scope, context, state);
             if (isFormal && targetSymbol.mode === "BYVAL") {
               delete context.aliases[targetNameKey];
             } else {
@@ -1018,7 +1035,7 @@
               }
               if (isFormal) delete context.aliases[targetNameKey];
             }
-            this.setFilenameValue(node.target, node.value, state, scope, context);
+            this.setFilenameIdentity(node.target, assignedFileIdentity, state, scope, context);
           }
           return;
         case "OutputStatement":
