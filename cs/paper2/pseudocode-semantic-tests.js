@@ -588,6 +588,31 @@
       return hasCode(analyze(source), "SEM011");
     });
 
+    test("nested IF and CASE branches returning on every path satisfy function completeness", function () {
+      var source = "FUNCTION Decide(X : INTEGER, Flag : BOOLEAN) RETURNS INTEGER\nIF Flag THEN\nCASE OF X\n1: RETURN 1\nOTHERWISE: RETURN 2\nENDCASE\nELSE\nRETURN 3\nENDIF\nENDFUNCTION";
+      return !hasCode(analyze(source), "SEM012");
+    });
+
+    test("CASE without OTHERWISE does not prove function return completeness", function () {
+      var source = "FUNCTION Pick(X : INTEGER) RETURNS INTEGER\nCASE OF X\n1: RETURN 1\nENDCASE\nENDFUNCTION";
+      return hasCode(analyze(source), "SEM012");
+    });
+
+    test("CASE with one branch that falls through does not prove completeness", function () {
+      var source = "FUNCTION Pick(X : INTEGER) RETURNS INTEGER\nCASE OF X\n1: RETURN 1\nOTHERWISE: OUTPUT X\nENDCASE\nENDFUNCTION";
+      return hasCode(analyze(source), "SEM012");
+    });
+
+    test("nested IF with a missing ELSE return does not prove completeness", function () {
+      var source = "FUNCTION Decide(Flag : BOOLEAN) RETURNS INTEGER\nIF Flag THEN\nIF Flag THEN\nRETURN 1\nELSE\nOUTPUT 2\nENDIF\nELSE\nRETURN 3\nENDIF\nENDFUNCTION";
+      return hasCode(analyze(source), "SEM012");
+    });
+
+    test("a guaranteed return followed by unreachable statements still proves completeness", function () {
+      var source = "FUNCTION Value() RETURNS INTEGER\nRETURN 7\nOUTPUT 99\nENDFUNCTION";
+      return !hasCode(analyze(source), "SEM012");
+    });
+
     return {
       total: results.length,
       passed: results.filter(function (item) { return item.passed; }).length,
