@@ -501,3 +501,8 @@ These improve negative coverage for the corresponding productions but do not est
 ## 21. Assignable target and aggregate assignment tests — 4 December 2026
 
 Added parser tests for two-dimensional array-element assignment, array-of-record field assignment and whole-array/record identifier targets. Added semantic tests for assignment to CONSTANT rejection, mismatched whole-array element types and accepted array-of-record field assignment. Parser: **101/101**; semantic: **113/113**; lexer: **77/77**.
+
+
+## 22. CASE and REPEAT semantic-flow regressions — 4 December 2026
+
+The semantic suite now has **118/118** passing tests. CASE branch merges are tested for matching and conflicting filename values. REPEAT lifecycle analysis now accounts for its mandatory first iteration and a possible subsequent iteration, with a literal TRUE UNTIL condition stopping the second-iteration path. Lexer/parser/semantic totals: **77/77**, **101/101**, **118/118**.
