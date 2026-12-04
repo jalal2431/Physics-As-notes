@@ -782,7 +782,7 @@ OUTPUT Total</code></pre>
 <h3 id="question-27-construct-a-structure-chart-6">Question 27 — Construct a structure chart [6]</h3>
 <p>A program must:</p>
 <ul><li>read and validate an order;</li><li>calculate the final cost;</li><li>display the result.</li></ul>
-<p><code>ReadOrder</code> supplies <code>OrderTotal : REAL</code> and <code>IsMember : BOOLEAN</code> to Main, and <code>ValidateOrder</code> checks them. Main then calls <code>CalculateFinalCost</code>, passing both values. The function returns <code>FinalCost : REAL</code>, which is passed to <code>DisplayResult</code>.</p>
+<p><code>ReadOrder</code> reads and validates the order. It supplies <code>OrderTotal : REAL</code> and <code>IsMember : BOOLEAN</code> to Main. Main then calls <code>CalculateFinalCost</code>, passing both values. The function returns <code>FinalCost : REAL</code>, which is passed to <code>DisplayResult</code>.</p>
 <p>Inside <code>CalculateFinalCost</code>, the program calls <strong>either</strong> <code>ApplyDiscount</code> or <code>KeepStandardPrice</code>, depending on <code>IsMember</code>. Both alternative modules are functions: each receives <code>OrderTotal : REAL</code> and returns <code>FinalCost : REAL</code>.</p>
 <p>Draw or describe a suitable structure chart. Include the selection symbol and show the direction and type of every parameter/return marker.</p>
 <details>
@@ -790,7 +790,6 @@ OUTPUT Total</code></pre>
 <p>A suitable hierarchy is:</p>
 <pre><code class="language-text">Main
 ├── ReadOrder
-├── ValidateOrder
 ├── CalculateFinalCost
 │   ◇ selection
 │   ├── ApplyDiscount
@@ -798,6 +797,7 @@ OUTPUT Total</code></pre>
 └── DisplayResult</code></pre>
 <p>Show these parameter/return flows:</p>
 <ul>
+<li><code>ReadOrder</code> supplies <code>OrderTotal</code> and <code>IsMember</code> to Main, so show both values returning upwards from ReadOrder to Main using the appropriate markers.</li>
 <li>Main passes <code>OrderTotal</code> down to <code>CalculateFinalCost</code> using an open-circle data marker.</li>
 <li>Main passes <code>IsMember</code> down to <code>CalculateFinalCost</code> using a filled-circle control/flag marker.</li>
 <li><code>CalculateFinalCost</code> returns <code>FinalCost</code> up to Main using an open-circle data marker.</li>
@@ -805,14 +805,13 @@ OUTPUT Total</code></pre>
 <li>The selected alternative returns <code>FinalCost</code> up to <code>CalculateFinalCost</code> using an open-circle data marker.</li>
 <li>Main passes <code>FinalCost</code> down to <code>DisplayResult</code> using an open-circle data marker.</li>
 </ul>
-<p>The diamond means that only one of the two alternatives is called for a particular order. Do not show both alternatives as unconditional sequential calls.</p>
-<p>Marking points:</p>
+<p>The diamond means that only one of the two alternatives is called for a particular order. Do not show both alternatives as unconditional sequential calls. The ReadOrder outputs must also be shown: omitting them would leave the values used by Main unexplained in the chart.</p>
 <ul>
-<li>Main and the required read, validate, calculate and display modules are shown in a clear hierarchy;</li>
+<li>Main and the required read, calculate and display modules are shown in a clear hierarchy;</li>
 <li>ApplyDiscount and KeepStandardPrice are both shown as children of CalculateFinalCost;</li>
-<li>a selection diamond is included to represent the word “either”;</li>
+<li>a selection diamond is included to represent the word <code>either</code>;</li>
 <li>the IsMember control/flag parameter is shown with the correct filled marker and downward direction;</li>
-<li>OrderTotal and FinalCost data markers show the correct direction of transfer;</li>
+<li>OrderTotal and FinalCost data markers show the correct direction of transfer, including the two values returned by ReadOrder;</li>
 <li>the returned FinalCost is passed to DisplayResult.</li>
 </ul>
 </details>
