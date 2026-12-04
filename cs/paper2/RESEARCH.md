@@ -443,3 +443,10 @@ Current direct suites: lexer **77/77**, parser **115/115**, semantic analyser **
 Added three AST-level tests for top-level item dispatch (PR21), named record type references in procedure parameters and function return types (PR24), and multiple independently typed record fields (PR30). Their traceability rows are now direct rather than indirect. PR10, PR11, PR13 and PR16 remain indirect by design because they are scanner/helper internals exercised through complete DATE, STRING and numeric token cases.
 
 Direct committed-source suites: lexer **77/77**, parser **118/118**, semantic analyser **122/122** (**317/317** total, zero failures). Tests were run in an isolated JavaScript runtime, not GitHub Actions. The production traceability matrix remains an evidence map, not an exhaustive Cambridge conformance certificate. No merge, deployment, runtime implementation or production change.
+
+
+## 82. DATE-width and quoted-literal lexical boundaries — 4 December 2026
+
+Four direct lexer regressions now check exact DATE component widths (two-digit day/month, four-digit year) and quote characters used as ordinary content inside the opposite quote-delimited literal type. PR10, PR11 and PR13 now have direct lexical evidence; PR16 remains indirect as a scanner helper exercised through numeric-token tests.
+
+Latest direct-source suites: lexer **81/81**, parser **118/118**, semantic analyser **122/122** (**321/321** total, zero failures). Isolated JavaScript runtime execution only; no CI result. No merge, deployment, runtime implementation or production modification.
