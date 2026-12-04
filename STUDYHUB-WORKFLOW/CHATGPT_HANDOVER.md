@@ -1182,3 +1182,73 @@ A fresh comparison shows that `main` advanced independently by one commit, `7acf
 - Latest workshop CI run 47366437858 was pending at note time. Previous successful run 47365730258 predates the final validation and IPv6 additions; do not treat it as verification of the newest commits.
 - Branches remain separate. Current ahead/behind versus main: Paper 1 172/1, Paper 2 733/1, workshop 848/1, AI handbook 103/1. main has one independent Physics Chapter 4 commit not yet assessed for integration.
 - No merge, rebase, deployment, database mutation, force update or branch deletion. Browser acceptance and real Insert-source integration remain outstanding.
+
+
+## Latest active-work checkpoint — 4 December 2026
+
+### Owner-confirmed hosting and release updates
+
+- Canonical website URL supplied by owner: **https://jalal2431.github.io/StudyHub/** (GitHub Pages project site).
+- Owner made the repository public and selected GitHub Pages publishing from `main`.
+- Owner reports adding the new GitHub Pages redirect URL in Supabase Auth while retaining the old redirect URL. Do not infer that the Supabase Site URL was changed or that the complete redirect allow-list has been verified.
+- Owner confirms Claude's Mathematics Chapter 4 push is now live on the website. Treat that as owner-confirmed; ChatGPT did not deploy or change hosting settings.
+- Vercel remains untouched. No need to disconnect it merely because GitHub Pages is canonical.
+- **Never deploy or update `main` without explicit owner approval.** GitHub Pages publishes from `main`, so any main update is a public release.
+
+### Current development work on `cs/pseudocode-workshop`
+
+Latest verified code commit: `4197fbefb25afc9928e22f47590d29d447e923e7`. A later documentation-only Paper 1 coverage audit file was saved on the same branch at commit `72e2919b78ae34f521aeac72dd4c36964ef8bd08`; it contains updated inventory counts and the latest CI evidence. Re-fetch this file before relying on its saved state in a future session.
+
+**Paper 1 bank inventory**
+- Information representation: 15 MCQs, 13 structured questions, 48 labelled marks.
+- Communication: 26 MCQs, 17 structured questions, 72 labelled marks.
+- Hardware: 30 MCQs, 20 structured questions, 88 labelled marks.
+- Processor Fundamentals: 26 MCQs, 15 structured questions, 67 labelled marks.
+- Total: **97 MCQs, 65 structured questions, 275 labelled practice marks**.
+- `cs/paper1-audit-tests.js` now checks all four current banks, including the object-based question format in `cs/chapter.js`.
+- `cs/paper1/coverage-audit.md` documents the topic map and limits. The current developed chapter banks cover syllabus sections 1–4 only; sections 5–8 remain outstanding.
+
+**Paper 2 semantic analyser**
+- Surplus arguments are now still semantically analysed after an arity mismatch. This prevents unknown identifiers and nested semantic errors in extra arguments from being silently skipped.
+- Added one function-call and one procedure-call regression requiring both the arity diagnostic and undeclared-identifier diagnostic.
+- Current semantic suite: 200 tests; lexer 83; parser 128.
+
+**Sync resilience**
+- Hardened `localRows()` against malformed root objects, chapter collections and malformed nested quiz/history/bookmark/paper records.
+- Hardened startup ID repair so malformed paper entries do not crash initialisation.
+- Preserved numeric-string marks from the paper-record form when converting them to cloud rows.
+- Added `cs/sync-tests.js` with four VM-based tests and included it in `.github/workflows/pseudocode-workshop-tests.yml`.
+
+**Latest verified CI**
+- Workflow run: `47374729908`
+- Commit: `4197fbefb25afc9928e22f47590d29d447e923e7`
+- Lexer: 83/83
+- Parser: 128/128
+- Semantic: 200/200
+- Total pseudocode tests: 411/411
+- Transactional backup tests: passed
+- Local sync resilience tests: 4 passed
+- Paper 1 structural source audit: 174 checks passed
+- Link: https://github.com/jalal2431/StudyHub/actions/runs/47374729908
+
+The immediate predecessor CI run failed because the numeric-string validator regex was over-escaped. The regex was corrected, and the latest complete run passed. Earlier malformed fixture quoting was also corrected before the green head.
+
+### Branch integration state
+
+- Latest observed `main`: `88b61bbf39169798fdbffbbb44c12c283aa76dfa`.
+- `cs/pseudocode-workshop`: 860 ahead / 2 behind main before the later documentation-only commit.
+- `cs/paper2-notes`: 735 ahead / 2 behind main.
+- `cs/notes-quality-upgrade`: 172 ahead / 2 behind main.
+- Do not merge or rebase yet. The two main commits, including the owner-confirmed live Chapter 4 update and hosting documentation state, must be assessed during final integration.
+- The documentation branch `docs/github-pages-hosting` was created separately for the hosting checklist. Reconcile its relevant documentation changes into the chosen integration branch later; do not blindly merge duplicate history.
+
+### Remaining work
+
+1. Complete independent item-by-item examiner review of the 97 MCQs and 65 structured Paper 1 questions. Structural tests do not establish subject correctness.
+2. Add sections 5–8 if full Paper 1 coverage is required; otherwise keep the scope explicitly limited to chapters 1–4.
+3. Continue Paper 2 semantic audit, especially Insert-supplied function metadata. Do not invent signatures; authentic active Insert source material is still required for complete integration verification.
+4. Continue deeper sync retry/concurrency and account-transition review.
+5. Perform browser/mobile acceptance locally where possible. Do not create Vercel previews or Pages deployments.
+6. Reconcile all active branches and the two newer main commits only after the audits are complete, then request owner approval before updating main.
+
+No deployment, preview deployment, merge, rebase, production DB mutation, Supabase setting change, Pages setting change, Vercel setting change, force update or branch deletion was performed by ChatGPT during this work.
