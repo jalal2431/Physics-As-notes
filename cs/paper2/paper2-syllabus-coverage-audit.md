@@ -112,3 +112,10 @@ The isolated Paper 2 semantic analyser now recognises that a REPEAT loop execute
 A further metadata-contract audit added SEM014 validation for malformed active Insert registries and signatures, including invalid names, missing fields, unsupported return/parameter types, and empty type unions. Six negative regression tests pass. Guide/core-function conflicts remain diagnosed separately as SEM013.
 
 Latest workshop direct-source results: lexer **81/81**, parser **123/123**, semantic analyser **167/167** (**371/371** total, zero failures). Isolated execution from fetched committed source, not CI. These are analyser verification results, not evidence that every chapter note or syllabus objective has been independently content-checked.
+
+
+## Objective vocabulary cross-check — 4 December 2026
+
+As a supplementary mechanical check, ran a 79-term vocabulary presence sweep across the four current chapter files against the official Section 9–12 objective inventory and the Paper 2-relevant terminology in the pseudocode guide. All **79/79** selected terms were present in their expected chapter files. The sweep included the named data types, array/search/sort/file/ADT terms, programming constructs and parameter-passing terms, and the lifecycle/design/testing/maintenance vocabulary.
+
+This is only a presence check: it cannot establish that every term is explained correctly, sufficiently or in the right context. The detailed syllabus-to-notes matrix above remains the substantive mapping, and external teacher/learner review remains open.
