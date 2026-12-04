@@ -44,7 +44,7 @@ var PseudocodeParserTests = (function () {
     });
 
     test("constant declaration rejects expression value", function () {
-      return rejected("CONSTANT Bad = 2 + 3", "Expected a literal value");
+      return rejected("CONSTANT Bad = 2 + 3", "single literal");
     });
 
     test("array type supports one and two dimensions", function () {
