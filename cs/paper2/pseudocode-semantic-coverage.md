@@ -9,8 +9,8 @@
 |---|---:|---:|---:|
 | Lexer | 83 | 83/83 passed | 0 |
 | Parser | 128 | 128/128 passed | 0 |
-| Semantic analyser | 186 | 186/186 passed | 0 |
-| **Total** | **397** | **397/397 passed** | **0** |
+| Semantic analyser | 189 | 189/189 passed | 0 |
+| **Total** | **400** | **400/400 passed** | **0** |
 
 The 371/371 result is the last recorded direct execution before the 11 new regression cases were added (and before the later test-label-only cleanup). It is historical evidence, not a pass result for the current 382-case source inventory. The current 11 added cases have not yet been executed. No GitHub Actions run was returned for the latest commits. The Vercel status check on the latest documentation commit reported a build-rate-limit/upgrade failure; it is not a test result.
 
@@ -56,7 +56,7 @@ The 371/371 result is the last recorded direct execution before the 11 new regre
 | SEM36 | String built-in behaviour | Static signatures implemented | Runtime function behaviour |
 | SEM37 | INT negative rounding | Positive type/signature handled | Negative rounding convention and runtime tests |
 | SEM38 | Routine call arity/type compatibility | Static procedure/function checks and explicit BYVAL/BYREF switch regressions implemented | Further mixed-mode argument combinations and runtime copy/reference semantics |
-| SEM39 | Routine/global scope | Static routine-local/global lookup implemented | Shadowing/block-scope convention |
+| SEM39 | Routine/global scope | Tests cover global and routine-local variables/constants, local constant use in ARRAY bounds, local constant isolation between routines and global constant visibility inside routines | Same-name shadowing and nested-block scope policy remain unspecified; do not enforce a guessed rule |
 | SEM40 | Typed INPUT | Assignable target check implemented | Runtime parsing/validation and correction |
 | SEM41 | OUTPUT expression/separator behaviour | Static expression checks implemented | Runtime left-to-right formatting and line endings |
 | SEM42 | Malformed built-in calls | Static arity/type checks implemented | Complete Insert signature catalogue tests |
@@ -370,3 +370,15 @@ Added a semantic regression using literal constants for both array bounds and an
 This validates static constant lookup and integer arithmetic evaluation for ARRAY-bound metadata. It does not extend the constant declaration rule: constants themselves remain literal-only, as required by the guide.
 
 Latest direct CI run: **397/397 passed** (lexer 83/83, parser 128/128, semantic 186/186), workflow run `47349925175`, tested source commit `2879150d12feaee659ea3afbd317181e531b63f0`. All current test definitions have executed successfully.
+
+
+## SEM39 routine-local constant scope — 4 December 2026
+
+Added three tests:
+- A routine-local CONSTANT is visible in its own ARRAY bounds.
+- A routine-local CONSTANT does not leak into another routine.
+- A global CONSTANT is visible inside a routine.
+
+These cases reflect the guide's statement that constants are normally declared at the start of a piece of pseudocode unless restricting their scope. Same-name shadowing and nested-block scope remain unresolved because the guide does not define those conventions. No guessed rule is enforced.
+
+Latest direct CI run: **400/400 passed** (lexer 83/83, parser 128/128, semantic 189/189), run `47350435770`, tested commit `2410109edd9115906ed36b0a7e4dfb32abbf4121`.
