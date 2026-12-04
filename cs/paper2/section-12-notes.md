@@ -1091,18 +1091,24 @@ For the age range 1 to 120:
 - 121 is abnormal;
 - a text value such as "hello" is abnormal if an INTEGER is required.
 
-## 8.4 Extreme/boundary test data
+## 8.4 Extreme and boundary test data
 
-**Extreme or boundary data** tests values at or very close to the limits of an allowed range.
+These terms are related, but they are not identical.
+
+**Extreme test data** uses valid values at the lowest or highest end of the permitted range.
+
+**Boundary test data** checks values at, just inside or just outside a point where the program's acceptance decision changes. Boundary testing checks that the program handles the limit and the values immediately around it correctly.
 
 For a valid age range of 1 to 120:
 
-- 1 is the lower boundary;
-- 120 is the upper boundary;
-- 0 is just below the lower boundary;
-- 121 is just above the upper boundary.
+- 1 is the lowest valid value: it is both extreme and an exact lower-boundary value.
+- 120 is the highest valid value: it is both extreme and an exact upper-boundary value.
+- 2 and 119 are just inside the limits and can be used as boundary-adjacent values.
+- 0 and 121 are just outside the limits. They are abnormal values and are also useful for testing the boundaries.
 
-Boundary testing checks whether the program handles the exact limits correctly.
+**Important overlap:** an exact endpoint can be described as normal because it is valid, and as extreme/boundary because it is at the edge of the permitted range. Cambridge mark schemes may accept more than one of these labels for a valid endpoint. Use the terminology requested by the question, and make sure the expected result is correct.
+
+Do not assume that every theoretically invalid value can occur in the scenario. For example, if a sensor cannot produce a negative reading, a negative number is not suitable test data for that sensor.
 
 ## 8.5 Example test-data table
 
@@ -1112,8 +1118,8 @@ Suppose a program accepts an INTEGER score from 0 to 100 inclusive.
 |---|---:|---|---|
 | Normal | 55 | Accepted | Valid value inside the range |
 | Normal | 83 | Accepted | Another valid value |
-| Boundary | 0 | Accepted | Exact lower limit |
-| Boundary | 100 | Accepted | Exact upper limit |
+| Extreme / boundary | 0 | Accepted | Lowest valid value and exact lower limit |
+| Extreme / boundary | 100 | Accepted | Highest valid value and exact upper limit |
 | Abnormal | -1 | Rejected | Below the permitted range |
 | Abnormal | 101 | Rejected | Above the permitted range |
 | Abnormal | "ABC" | Rejected | Wrong data type |
@@ -1665,6 +1671,8 @@ Give:
 (e) 101.  
 (f) "ABC".
 
+The values 0 and 100 are both valid extreme values and exact boundary values in this example.
+
 </details>
 
 ## Question 19 — Isolate a validation rule [4]
@@ -2059,9 +2067,12 @@ Award credit for relevant suggestions and an explanation linked to how the pract
 
 ## Test data
 
-- Normal: valid typical input.
-- Abnormal: invalid input.
-- Extreme/boundary: values at or close to the limits.
+- Normal: a valid, typical value within the permitted range.
+- Abnormal: invalid input, such as a value outside the permitted range or the wrong type/format.
+- Extreme: the lowest or highest valid value.
+- Boundary: values at, just inside or just outside a validation limit; just-outside values may also be abnormal.
+- Exact valid endpoints can be both extreme and boundary values.
+- Respect the scenario's actual input constraints; do not invent impossible test values.
 - Always state expected results.
 - When testing one rule, isolate that rule.
 
