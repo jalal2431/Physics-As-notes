@@ -5,7 +5,7 @@
 **Status:** Parser prototype implemented; this document remains the test plan and conformance backlog.  
 **Related documents:** `pseudocode-workshop-grammar.md`, `pseudocode-workshop-grammar-coverage.md`, `pseudocode-workshop-test-vectors.md`
 
-This document turns the highest-risk grammar gaps into concrete parser-level tests. The recursive-descent parser prototype is implemented; the latest direct parser suite is 105/105 and the lexer suite is 77/77. The PR01–PR68 table remains a broader planned grammar conformance matrix; not every row is independently automated yet.
+This document turns the highest-risk grammar gaps into concrete parser-level tests. The recursive-descent parser prototype is implemented; the latest direct parser suite is 111/111 and the lexer suite is 77/77. The PR01–PR68 table remains a broader planned grammar conformance matrix; not every row is independently automated yet.
 
 ## 1. Parser test contract
 
@@ -516,3 +516,8 @@ Parameter alias bindings are now stored in the cloned/merged abstract file state
 ## 24. Argument-list and RETURN negative tests — 4 December 2026
 
 Added four parser regressions for leading/doubled procedure argument commas, a leading function argument comma, and RETURN without a value. Parser suite: **105/105**; semantic suite: **120/120**; lexer suite: **77/77**.
+
+
+## 25. Separator and file-target cases — 4 December 2026
+
+Added six parser regressions for comment/blank separators around IF/CASE/loop clauses, CLOSEFILE literal and variable identifiers, READFILE array/record destinations and optional NEXT identifiers. Parser suite: **111/111**. Lexer: **77/77**; semantic analyser: **120/120**.
