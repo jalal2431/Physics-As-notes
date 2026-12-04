@@ -1833,7 +1833,7 @@ Explain one difference between a dry run and a walkthrough.
 
 </details>
 
-## Question 27 — Construct a structure chart [4]
+## Question 27 — Construct a structure chart [5]
 
 A program must:
 - read an order;
@@ -1841,27 +1841,38 @@ A program must:
 - calculate the final cost;
 - display the result.
 
-The calculation module must use a separate module called ApplyDiscount.
+The `CalculateFinalCost` module calls **either** `ApplyDiscount` or `KeepStandardPrice`, depending on whether the customer is a member. Both alternative modules receive `OrderTotal : REAL` and return `FinalCost : REAL`.
 
-Suggest a suitable module hierarchy using a structure chart-style tree.
+Draw or describe a suitable structure chart. Include the selection symbol and show the direction of the parameter and return-value arrows.
 
 <details>
 <summary>Suggested answer and marking guidance</summary>
+
+A suitable hierarchy is:
 
 ```text
 Main
 ├── ReadOrder
 ├── ValidateOrder
 ├── CalculateFinalCost
-│   └── ApplyDiscount
+│   ◇ selection
+│   ├── ApplyDiscount
+│   └── KeepStandardPrice
 └── DisplayResult
 ```
 
+On both alternative-module connections:
+- show an open-circle data-parameter arrow labelled `OrderTotal` pointing down towards the called module;
+- show an open-circle return-value arrow labelled `FinalCost` pointing back up towards `CalculateFinalCost`.
+
+The diamond means that only one of the two alternatives is called for a particular order. Do not show both alternatives as unconditional sequential calls.
+
 Marking points:
-- Main is the top-level module;
-- the four main tasks are represented as separate modules;
-- ApplyDiscount is shown as a submodule of CalculateFinalCost;
-- the hierarchy is clear and the module relationships are correct.
+- Main and the required read, validate, calculate and display modules are shown in a clear hierarchy;
+- ApplyDiscount and KeepStandardPrice are both shown as children of CalculateFinalCost;
+- a selection diamond is included to represent the word “either”;
+- OrderTotal is shown as data passed down to each alternative;
+- FinalCost is shown as a value returned upwards from each alternative.
 
 </details>
 
