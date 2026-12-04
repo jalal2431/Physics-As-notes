@@ -202,7 +202,7 @@ window.addEventListener('hashchange',route);
 const stat=(c,i)=>{const v=(J('cs-lo',{})[c]||[])[i];return ST.some(x=>x[0]===v)?v:'none';};
 function counts(c){const k={none:0,learning:0,practised:0,done:0,revise:0};c.los.forEach((_,i)=>k[stat(c.code,i)]++);return{t:c.los.length,...k};}
 function bar(k){return '<div class="pb" role="img" aria-label="'+k.done+' of '+k.t+' completed">'+['done','practised','learning','revise'].map(s=>'<i class="'+(s==='done'?'d':s==='practised'?'p':s==='learning'?'l':'r')+'" style="width:'+(k[s]/k.t*100)+'%"></i>').join('')+'</div>';}
-function readCount(c){const a=J('cs-sec',{})[c.code];return Array.isArray(a)?a.length:0;}function toolCount(c){return Array.isArray(c.labs)?c.labs.length:0;}
+function readCount(c){const a=J('cs-sec',{})[c.code];return Array.isArray(a)?a.length:0;}function toolCount(c){return Array.isArray(c.labs)?c.labs.length:0;}function toolsUsed(c){const a=J('cs-sim',{})[c.code];return Array.isArray(a)?a.length:0;}
 function renderHome(){
  const all=CH.map(c=>({c,k:counts(c)})),total=all.reduce((s,x)=>s+x.k.t,0),done=all.reduce((s,x)=>s+x.k.done,0),rev=all.reduce((s,x)=>s+x.k.revise,0);
  const q=J('cs-quiz',{}),qa=Object.values(q).reduce((s,x)=>s+(isRecord(x)&&Number.isFinite(x.answered)?x.answered:0),0),qc=Object.values(q).reduce((s,x)=>s+(isRecord(x)&&Number.isFinite(x.correct)?x.correct:0),0);
