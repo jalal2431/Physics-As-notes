@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const read = path => fs.readFileSync(path, 'utf8');
 
+const home = read('index.html');
 const chooser = read('cs/index.html');
 const p1 = read('cs/paper1.html');
 const p1App = read('cs/app.js');
@@ -13,6 +14,7 @@ const sync = read('cs/sync.js');
 
 assert.ok(chooser.includes('href="paper1.html"') && chooser.includes('href="paper2/index.html"'), 'Computer Science entry must offer separate Paper 1 and Paper 2 choices');
 assert.ok(chooser.includes('Choose your paper'), 'Computer Science entry must explain the paper choice');
+assert.ok(home.includes('href="cs/index.html"'), 'Homepage Computer Science card must open the Paper 1 / Paper 2 chooser');
 assert.ok(p1.includes('id="v-syllabus"') && p1.includes('id="v-practice"') && p1.includes('id="v-progress"'), 'Paper 1 must retain the full subject dashboard');
 assert.ok(p1App.includes("function toolCount(c){return Array.isArray(c.labs)?c.labs.length:0;}"), 'Paper 1 chapter cards must count available tools, not previously used tools');
 
@@ -62,6 +64,15 @@ const s9 = read('cs/paper2/section-9.html');
 const s10 = read('cs/paper2/section-10.html');
 const s11 = read('cs/paper2/section-11.html');
 const s12 = read('cs/paper2/section-12.html');
+for (const [page, previous, next] of [
+  [s9, null, 'section-10.html'],
+  [s10, 'section-9.html', 'section-11.html'],
+  [s11, 'section-10.html', 'section-12.html'],
+  [s12, 'section-11.html', null]
+]) {
+  if (previous) assert.ok(page.includes('href="' + previous + '"'), 'Paper 2 section must link to its previous section');
+  if (next) assert.ok(page.includes('href="' + next + '"'), 'Paper 2 section must link to its next section');
+}
 assert.ok(s9.includes('id="ch-flow-svg"') && s9.includes('id="ch-flow-next"'), 'Section 9 must contain a controllable step-through flowchart');
 assert.ok(s10.includes('id="ch-array-index"') && s10.includes('id="ch-sort-next"'), 'Section 10 must contain an array inspector and bubble-sort stepper');
 assert.ok(s11.includes('id="p2-code-input"') && s11.includes('pseudocode-parser.js') && s11.includes('pseudocode-semantic-analyser.js'), 'Section 11 must contain the syntax and semantic checker preview');
