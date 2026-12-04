@@ -1,0 +1,217 @@
+# Paper 2 pseudocode semantic-analysis design
+
+**Status:** Design and acceptance contract only. No semantic analyser is implemented yet.  
+**Scope:** Cambridge 9618 Paper 2, syllabus Sections 9–12 only.  
+**Inputs:** Syntax AST from pseudocode-parser.js plus optional active-examination Insert metadata.  
+**Outputs:** Structured diagnostics and inferred symbol/type information. No code execution.
+
+## 1. Responsibilities and non-responsibilities
+
+The semantic analyser runs after lexing and parsing. It answers questions that grammar alone cannot answer:
+
+- Is an identifier declared and visible in this scope?
+- Is a named type defined?
+- Does an array index have INTEGER type and the correct number of dimensions?
+- Does an assignment use compatible types and compatible whole-array/record shapes?
+- Is a Boolean expression used where a condition is required?
+- Are FOR control variables, bounds and STEP values INTEGER?
+- Do procedure/function calls resolve to the correct routine and parameter interface?
+- Are function return values compatible with RETURNS?
+- Are built-in calls valid under the guide and the active Insert?
+- Are text-file identifiers and operations compatible with their declared types and open modes?
+
+It does **not** execute student code, perform file I/O, generate output, simulate INPUT, or provide a debugger. Those belong to a later bounded runtime and require separate runtime tests.
+
+Never execute student source using eval, Function, or JavaScript compilation.
+
+## 2. Public API contract
+
+Proposed API:
+
+~~~javascript
+PseudocodeSemanticAnalyzer.analyze(ast, options)
+~~~
+
+Options:
+- insertFunctions: optional list of function signatures supplied by the active question's Insert;
+- numericModel: fixed workshop implementation model, not a Cambridge syntax option;
+- sourceName: optional label for diagnostics.
+
+Return:
+- diagnostics: ordered array of { code, severity, message, span, line, column };
+- symbols: read-only summary of declared names and types for editor/debugger use;
+- expressionTypes: optional map from source spans/node identity to inferred type.
+
+The analyser must not mutate the parser AST. Diagnostics should be stable, source-located and deterministic.
+
+## 3. Type model
+
+Core scalar types:
+- INTEGER
+- REAL
+- CHAR
+- STRING
+- BOOLEAN
+- DATE
+
+Composite types:
+- ARRAY: dimension count, lower/upper bounds where known, element type;
+- RECORD: declared record name and ordered field map.
+
+FILE is intentionally unresolved. The syllabus lists FILE in §10.1, but the pseudocode guide's text-file syntax uses a filename STRING literal or STRING variable and gives no FILE-typed declaration form. Do not invent a FILE declaration. File statements can be checked using the documented file-identifier forms while this ambiguity remains flagged.
+
+Named types resolve to declared record types. A user-defined type name must not be silently treated as a scalar type.
+
+## 4. Symbol tables and scopes
+
+Use case-insensitive identifier lookup while preserving original spelling for diagnostics and display. The guide says identifiers are case-insensitive and should be mixed case for presentation.
+
+Program scope:
+- constants;
+- global variables;
+- record type declarations;
+- procedure/function signatures.
+
+Routine scope:
+- parameters;
+- local declarations;
+- routine-local constants where present.
+
+Parameters and local declarations must not leak between routine analyses or calls. Duplicate declarations within the same scope are errors. The exact shadowing policy for a local name matching a global name remains a workshop convention to settle before implementation; do not accidentally rely on JavaScript object-property behaviour.
+
+Routine signatures must be collected before checking call sites so forward calls can be resolved consistently. Whether forward routine definitions are accepted should follow the final language specification and be explicitly tested.
+
+## 5. Constant and bound handling
+
+CONSTANT declarations are literal-only, as required by the guide. Store both the declared type and literal value.
+
+Array bounds:
+- each bound expression must evaluate to INTEGER;
+- the number of dimensions must be one or two;
+- nested ARRAY element types are rejected;
+- fixed bounds and element types determine array shape where statically known;
+- if a bound depends on a value that cannot be resolved statically, retain an unknown shape and defer size compatibility to runtime rather than guessing.
+
+A lower bound greater than its upper bound is invalid. The policy for zero-length arrays must be checked against the guide/examples before finalising.
+
+## 6. Expression type rules
+
+| Expression | Required operand types | Result |
+|---|---|---|
+| INTEGER/REAL literals | — | Literal's own type |
+| CHAR/STRING/BOOLEAN/DATE literals | — | Literal's own type |
+| Unary minus | INTEGER or REAL | Same numeric type |
+| NOT | BOOLEAN | BOOLEAN |
+| AND / OR | BOOLEAN and BOOLEAN | BOOLEAN |
+| +, -, * | Numeric operands | INTEGER when both INTEGER; otherwise REAL |
+| / | Numeric operands | REAL, including INTEGER / INTEGER |
+| DIV / MOD | INTEGER and INTEGER | INTEGER |
+| Relational operators | Compatible comparable scalar types | BOOLEAN |
+| & | STRING and STRING | STRING |
+| Function call | Matching registered signature | Function's declared return type |
+
+Cross-type numeric comparison and mixed INTEGER/REAL arithmetic are workshop semantic decisions that must be documented and tested. No implicit conversion should occur silently.
+
+## 7. Assignment and target rules
+
+- The target must be assignable: variable, array element or record field.
+- Constants and function-call results are not assignable.
+- Scalar assignment requires the same data type unless the active Insert supplies an explicit conversion function and the algorithm calls it.
+- Record assignment requires compatible declared record types.
+- Whole-array assignment requires matching dimension count, compatible bounds/size and element type.
+- Array slices are not assignment targets.
+- Array indexes must be INTEGER and the number of indexes must match the declared dimension count.
+- Field access requires a RECORD value and a field declared in that record.
+
+The semantic analyser should distinguish an unknown identifier, a known non-assignable expression, an unknown field and an index/type mismatch.
+
+## 8. Statement rules
+
+- IF, WHILE and UNTIL conditions must be BOOLEAN.
+- CASE selector and case labels must have compatible types; range endpoints must be compatible and ordered.
+- CASE executes the first matching branch at runtime; static analysis checks label compatibility and final/unique OTHERWISE.
+- FOR control variable, start, end and STEP must be INTEGER. STEP zero is rejected as a workshop safety rule. The repeated identifier after NEXT is optional; if supplied and different, emit a consistency diagnostic rather than a parser error.
+- INPUT targets must be assignable. The runtime later validates entered text against the target type.
+- OUTPUT accepts expressions; display formatting/separator behaviour is a runtime convention.
+- RETURN must occur in a function and its expression must match the declared return type. Every function control-flow path must return a value; procedures do not use function return values.
+- A function cannot have BYREF parameters. BYVAL is the default; BYVAL/BYREF markers continue to following parameters until changed.
+- A procedure call is valid only as a CALL statement; a function call is used as an expression. The guide's no-parentheses zero-argument CALL example is accepted by the parser.
+
+## 9. Function registry: guide plus active Insert
+
+Core guide functions are always registered with their guide signatures:
+- RIGHT(STRING, INTEGER) -> STRING
+- LENGTH(STRING) -> INTEGER
+- MID(STRING, INTEGER, INTEGER) -> STRING
+- LCASE(CHAR) -> CHAR
+- UCASE(CHAR) -> CHAR
+- INT(REAL) -> INTEGER
+- RAND(INTEGER) -> REAL
+- EOF(fileIdentifier) -> BOOLEAN
+
+The active Insert may supply additional functions. Historical examples include IS_NUM, ASC, CHR, DAY, MONTH, YEAR, DAYINDEX, SETDATE, TODAY and LEFT. These are not permanent global built-ins. Only load the functions explicitly present in the current Insert metadata. Validate exact arity, argument types, union types and return type. A function present in an old Insert but absent from the active Insert must be reported as unknown.
+
+Function names remain ordinary identifiers in the lexer/parser; they are not reserved keywords.
+
+## 10. File statement checks
+
+The documented file identifier is a filename STRING literal or a STRING variable. A non-STRING variable or unresolved identifier is invalid.
+
+Static checks can validate:
+- READFILE is used with a file opened FOR READ;
+- WRITEFILE is used with a file opened FOR WRITE or APPEND;
+- CLOSEFILE refers to an open file;
+- EOF receives a valid file identifier.
+
+Actual file existence, line contents, EOF state, truncation, append behaviour and close lifecycle are runtime concerns. No real file access occurs during semantic analysis.
+
+## 11. Numeric implementation model
+
+The lexer/runtime implementation currently uses JavaScript numbers, so the workshop INTEGER model is bounded to safe integers and REAL values must remain finite. These are explicit implementation limits, not Cambridge syntax rules.
+
+- INTEGER must remain a safe integer after arithmetic/input.
+- REAL must remain finite; overflow and NaN are errors.
+- / returns REAL.
+- DIV/MOD negative-operand convention is truncate toward zero with remainder following the dividend; the guide does not define this case, so label it as a workshop convention.
+- RAND(x) returns REAL in [0,x) for positive x, as the guide specifies. Zero/negative argument policy remains a workshop decision.
+- INT returns the integer part. The guide example is positive; negative rounding behaviour remains an explicit convention to settle and test.
+
+## 12. Diagnostic design
+
+Suggested stable diagnostic families:
+- SEM001 unknown identifier;
+- SEM002 duplicate declaration;
+- SEM003 unknown type;
+- SEM004 incompatible assignment;
+- SEM005 invalid array index/dimension/shape;
+- SEM006 unknown record field;
+- SEM007 non-BOOLEAN condition;
+- SEM008 incompatible CASE label/range;
+- SEM009 invalid FOR type/STEP;
+- SEM010 procedure/function resolution or arity;
+- SEM011 parameter mode/assignability;
+- SEM012 function return mismatch or missing return;
+- SEM013 invalid built-in/Insert function call;
+- SEM014 invalid file identifier/mode/lifecycle;
+- SEM015 numeric range/overflow.
+
+Diagnostic codes may be refined, but they must remain deterministic and source-located. Multiple diagnostics should be reported where safe; avoid cascading errors after an unknown type/identifier.
+
+## 13. Implementation phases
+
+1. **Phase A — declarations and types:** record type table, constants, variables, duplicate/unknown identifiers, scalar and named types.
+2. **Phase B — expression inference:** literals, identifiers, field access, array access, unary/binary operators and core built-ins.
+3. **Phase C — statements:** assignment, conditions, CASE labels, FOR types, INPUT targets and OUTPUT expressions.
+4. **Phase D — routines:** signatures, scopes, calls, BYVAL/BYREF, function return types and return-path analysis.
+5. **Phase E — files and Insert functions:** active Insert registry, file identifier types/modes and all built-in signatures.
+6. **Phase F — differential review:** compare diagnostics against SEM01–SEM53, parser production matrix, official guide examples and chapter examples.
+
+Do not start the interpreter/runtime until these semantic phases have executable tests and the FILE declaration ambiguity is explicitly handled.
+
+## 14. Acceptance test source
+
+The acceptance requirements are in pseudocode-workshop-parser-test-plan.md:
+- SEM01–SEM48 cover numeric, arrays, records, loops, CASE, routines, files, core built-ins, DATE, assignment and typed INPUT/OUTPUT.
+- SEM49–SEM53 cover active Insert function registry, historical DATE signatures, union parameter types, additional string/character functions and unknown Insert functions.
+
+These are requirements, not passing tests. No semantic analyser or runtime is implemented at this checkpoint.
