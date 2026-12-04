@@ -498,7 +498,11 @@
         this.addDiagnostic("SEM011", "BYREF argument for parameter '" + parameter.name + "' must be assignable.", argument);
       }
       argType = this.inferExpression(argument, scope);
-      var accepted = parameter.types || [parameter.type];
+      var accepted;
+      if (parameter && parameter.kind === "scalar") accepted = [parameter];
+      else if (parameter && parameter.kind === "record") accepted = [parameter];
+      else if (parameter && parameter.types) accepted = parameter.types;
+      else accepted = [parameter.type];
       var matches = accepted.some(function (expected) { return sameType(expected, argType); });
       if (!matches && !isUnknown(argType)) {
         this.addDiagnostic("SEM010", "Argument " + (i + 1) + " of '" + signature.name + "' must be " + accepted.map(typeLabel).join(" or ") + ", not " + typeLabel(argType) + ".", argument);
@@ -626,12 +630,12 @@
         (node.branches || []).forEach(function (branch) {
           (branch.values || []).forEach(function (value) {
             var lowType = this.inferExpression(value.lower, scope);
-            var highType = this.inferExpression(value.upper, scope);
+            var highType = value.upper ? this.inferExpression(value.upper, scope) : lowType;
             if (!sameType(selectorType, lowType) || !sameType(selectorType, highType)) {
               if (!isUnknown(selectorType) && !isUnknown(lowType) && !isUnknown(highType)) this.addDiagnostic("SEM008", "CASE labels/range endpoints must match the selector type.", value);
             }
             var low = this.constantValue(value.lower, scope);
-            var high = this.constantValue(value.upper, scope);
+            var high = value.upper ? this.constantValue(value.upper, scope) : low;
             if (low !== null && high !== null && low > high) this.addDiagnostic("SEM008", "CASE range lower value cannot exceed its upper value.", value);
           }, this);
           this.analyzeBlock(branch.body, scope, routine);
