@@ -1355,8 +1355,11 @@ After drawing:
 
 - follow every arrow from Start;
 - check both outcomes of every decision;
+- label the outgoing arrows from each decision clearly (for example, Yes and No);
 - confirm every loop can terminate;
 - check that every required output is reached.
+
+**Examiner-report reminder:** a decision diamond without clear Yes/No branch labels can lose a mark even when the intended decision is otherwise recognisable.
 
 ## 9.4 For structured English
 
