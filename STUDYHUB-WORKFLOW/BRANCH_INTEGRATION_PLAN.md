@@ -18,9 +18,9 @@
 
 | Branch | Comparison with main | Contents / current assessment | Integration decision |
 |---|---:|---|---|
-| `cs/notes-quality-upgrade` | 145 ahead / 0 behind | Latest Paper 1 Chapters 1–4 pages, JavaScript, dashboard and styling (14 changed paths). | Preserve as the Paper 1 source branch. All 12 shared Paper 1 source-file blobs have now been checked against `cs/paper2-notes`; they match exactly. |
-| `cs/paper2-notes` | 659 ahead / 0 behind | Paper 2 Sections 9–12 notes, HTML, research and current handover; also carries the Paper 1 source files. | Best current integration base for the CS notes. It has been brought into exact content parity with all 12 Paper 1 source files from `cs/notes-quality-upgrade`. |
-| `cs/pseudocode-workshop` | 763 ahead / 0 behind | Lexer, parser, static semantic analyser, direct test suites, grammar/specification, conformance and traceability documents. | Preserve the workshop-specific implementation and research. Do not merge its older Section 9–12 notes over the newer `cs/paper2-notes` versions. |
+| `cs/notes-quality-upgrade` | 147 ahead / 0 behind | Paper 1 Chapters 1–4 pages, JavaScript, dashboard, styling and shared progress/sync fixes (14 changed paths). | Preserve its full commit history and Paper 1 work. Shared CS source blobs are now identical to the other two product branches. |
+| `cs/paper2-notes` | 664 ahead / 0 behind | Canonical Paper 2 Sections 9–12 notes, HTML, research and current handover; also carries the shared Paper 1 source. | Best current integration base for the CS notes. Its Paper 2 content is the canonical version for integration. |
+| `cs/pseudocode-workshop` | 767 ahead / 0 behind | Workshop lexer, parser, static semantic analyser, tests, grammar/specification, conformance and traceability documents. | Preserve all workshop-specific implementation and history. Its Sections 9–12 notes/HTML now match `cs/paper2-notes` byte-for-byte. |
 | `ai-team/operating-handbook` | 103 ahead / 0 behind | 13 documentation files: archived AI-team records plus the current ChatGPT/Claude workflow, guides and handover. | Preserve and integrate the 12 non-conflicting documents. Its `STUDYHUB-WORKFLOW/CHATGPT_HANDOVER.md` conflicts with the newer Paper 2 handover at the same path and must be reconciled, not blindly overwritten. |
 | `chapter-6-wip` | 1 ahead / 500 behind | Only adds `CH6_PROGRESS.md`, a two-line status note; no application implementation. | Preserve the branch for now; do not merge as application work. |
 
