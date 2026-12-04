@@ -205,7 +205,7 @@ The 50-case lexer inventory is complete. Remaining work is not more keyword coun
 
 ## Configurable DATE format implementation checkpoint — 4 December 2026
 
-The lexer now accepts `PseudocodeLexer.lex(source, { dateFormat })`. Default remains `dd/mm/yyyy`; supported task-stated patterns are `dd/mm/yyyy`, `mm/dd/yyyy`, `dd-mm-yyyy`, `mm-dd-yyyy`, `yyyy-mm-dd` and `yyyy/mm/dd`. The implementation validates day/month/year in the selected order, including Gregorian leap years, and keeps the configured exact date shape distinct from arithmetic operators. The lexer suite has **65/65 passing** after adding component-order, separator, invalid-calendar, unsupported-format and slash-division regression cases. This is a lexer capability only: the future parser/editor must pass the question's explicit format; it must not guess locale. Arbitrary custom patterns are not yet supported.
+The lexer accepts `PseudocodeLexer.lex(source, { dateFormat })`. A valid format contains `dd`, `mm` and `yyyy` exactly once, in any order, separated consistently by `/`, `-` or `.`; the default is `dd/mm/yyyy`. Gregorian calendar validation uses the configured component order. The lexer suite has **65/65 passing** after tests for all three component orders and all three separators, invalid dates, unsupported formats and slash-division ambiguity. The future parser/editor must pass the question's explicit format; it must not guess locale.
 
 
 ## Non-blocking style lint checkpoint — 4 December 2026
@@ -229,3 +229,12 @@ Extended `PseudocodeLexer.lintStyle` to report multi-character identifiers that 
 ## Built-in function style-lint correction — 4 December 2026
 
 The guide presents its built-in functions in uppercase, even though the lexer correctly treats function names as identifiers rather than reserved keywords. The identifier-case linter now exempts exactly RIGHT, LENGTH, MID, LCASE, UCASE, INT, RAND and EOF. They remain IDENTIFIER tokens and can be parsed as function calls. Additional Insert-provided functions can be registered in a future configurable lint list. Regression suite: **63/63 passing**.
+
+
+## Latest consolidated lexer checkpoint — 4 December 2026
+
+- Current direct lexer suite: **65/65 passed** after generalised DATE formats and style diagnostics.
+- DATE formats accept `dd`, `mm`, `yyyy` exactly once in any order, separated by a consistent `/`, `-` or `.`; default is `dd/mm/yyyy`.
+- Style lint emits non-blocking warnings for non-uppercase keywords and all-uppercase/all-lowercase multi-character identifiers. It exempts guide-defined uppercase built-ins RIGHT, LENGTH, MID, LCASE, UCASE, INT, RAND and EOF.
+- The lexer still classifies built-in names as IDENTIFIER tokens. The parser/editor must pass task-specific DATE format explicitly.
+- The 68-production matrix and SEM01–SEM37 remain planned tests only. Parser, AST, semantic analyser and runtime remain unimplemented.
