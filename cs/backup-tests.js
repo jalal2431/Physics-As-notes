@@ -12,6 +12,9 @@ run("rejects non-object backup", () => { assert.equal(Backup.validate([], KEYS),
 run("rejects unknown keys", () => assert.equal(Backup.validate({ "cs-l0": {} }, KEYS), false));
 run("rejects malformed objective progress", () => assert.equal(Backup.validate({ "cs-lo": { ir: "done" } }, KEYS), false));
 run("rejects malformed quiz history", () => assert.equal(Backup.validate({ "cs-qh": [null] }, KEYS), false));
+run("rejects quiz history with malformed missed-question data", () => assert.equal(Backup.validate({ "cs-qh": [{ id: "q1", ch: "ir", score: 1, total: 2, wrong: "q2", at: 1 }] }, KEYS), false));
+run("rejects malformed per-chapter retry records", () => assert.equal(Backup.validate({ "cs-hq": { ir: { attempts: 1, best: 50, wrong: "ir-1" } } }, KEYS), false));
+run("accepts a complete valid quiz history record", () => assert.equal(Backup.validate({ "cs-qh": [{ id: "q1", ch: "ir", score: 1, total: 2, wrong: ["ir-2"], at: 1 }] }, KEYS), true));
 run("rejects oversized notes", () => assert.equal(Backup.validate({ "cs-notes": { ir: "x".repeat(20001) } }, KEYS), false));
 run("rejects oversized nested preference values", () => assert.equal(Backup.validate({ "cs-open": { payload: "x".repeat(20001) } }, KEYS), false));
 run("rejects excessive nesting", () => { let value = "end"; for (let i = 0; i < 12; i++) value = { child: value }; assert.equal(Backup.validate({ "cs-open": value }, KEYS), false); });
