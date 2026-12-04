@@ -161,7 +161,7 @@ This is still static analysis. The 167 chapter programs were parsed and passed t
 
 The routine file-flow pass now stops analysing statements after an unconditional RETURN and after an IF/CASE construct that returns on every path. This prevents unreachable OPENFILE statements after all-path returns from being reported as real file leaks. Added FILECALL19 and FILECALL20; both pass. A one-branch early return that leaves a file open on another path remains conservatively UNKNOWN and produces warnings.
 
-Latest semantic direct suite: **97/97 passed**. Lexer remains 77/77 and parser 81/81.
+Latest semantic direct suite: **110/110 passed**. Lexer remains 77/77 and parser 88/88.
 
 
 ## 9. Filename literal-alias and BYREF write-back analysis — 4 December 2026
@@ -171,3 +171,8 @@ The file-lifecycle pass now tracks statically known STRING filename values in it
 BYVAL filename reassignment now detaches the callee-local binding and records its new local identity. BYREF filename reassignment propagates the updated identity back through caller bindings, including nested BYREF routine calls. Reassignment while the identified file may be open remains diagnosed. Added FILECALL21–FILECALL29 for literal aliases, identifier-to-identifier aliases, branch agreement/disagreement, BYVAL local reassignment and direct/nested BYREF write-back.
 
 **Current direct committed-source regression results:** lexer 77/77, parser 81/81, semantic analyser 106/106. These tests cover static filename identity only; arbitrary computed STRING values, runtime string contents, and aliases whose values cannot be proven remain UNKNOWN/unresolved. This is not a virtual file system or runtime I/O implementation.
+
+
+## 10. Additional semantic edge-case regressions — 4 December 2026
+
+The semantic suite now has **110/110** passing cases. Added checks for reversed constant array bounds, wrong procedure/function call arity, and conservative treatment of computed STRING filename expressions. The latter must not be equated with a literal path unless the analyser can prove that identity. Direct lexer/parser suites: **77/77** and **88/88**.
