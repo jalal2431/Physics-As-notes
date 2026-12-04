@@ -658,6 +658,61 @@ var PseudocodeParser = (function () {
     this.fail("Expected an expression");
   };
 
+  function parseExpressionList(sourceText, options) {
+    var tokens;
+    try {
+      tokens = PseudocodeLexer.lex(sourceText, options);
+    } catch (error) {
+      return {
+        ast: null,
+        diagnostics: [{
+          code: error.code || "LEX_ERROR",
+          severity: "error",
+          message: error.message,
+          line: error.line || 1,
+          column: error.column || 1
+        }]
+      };
+    }
+    try {
+      var parser = new Parser(tokens);
+      var expressions = [];
+      parser.skipNewlines();
+      while (!parser.is("EOF")) {
+        expressions.push(parser.parseExpression());
+        if (!parser.is("EOF") && parser.skipNewlines() === 0) {
+          parser.fail("Expected a line break between standalone expressions");
+        }
+        parser.skipNewlines();
+      }
+      return {
+        ast: {
+          type: "ExpressionList",
+          expressions: expressions,
+          span: expressions.length ? {
+            start: expressions[0].span.start,
+            end: expressions[expressions.length - 1].span.end
+          } : {
+            start: { line: 1, column: 1 },
+            end: { line: 1, column: 1 }
+          }
+        },
+        diagnostics: []
+      };
+    } catch (error) {
+      return {
+        ast: null,
+        diagnostics: [{
+          code: error.code || "PARSE_ERROR",
+          severity: "error",
+          message: error.message,
+          line: error.line || 1,
+          column: error.column || 1
+        }]
+      };
+    }
+  }
+
   function parseExpression(sourceText, options) {
     var tokens;
     try {
@@ -728,5 +783,5 @@ var PseudocodeParser = (function () {
     }
   }
 
-  return { parse: parse, parseExpression: parseExpression };
+  return { parse: parse, parseExpression: parseExpression, parseExpressionList: parseExpressionList };
 }());
