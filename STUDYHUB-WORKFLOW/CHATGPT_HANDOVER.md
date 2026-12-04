@@ -1259,7 +1259,7 @@ No deployment, preview deployment, merge, rebase, production DB mutation, Supaba
 - Latest workshop code commit at the time of this checkpoint: `755ca2fbf88f77aa083fc424b6d0d7697acbfcc4`.
 - The Paper 1 audit now rejects duplicate MCQ prompts, duplicate structured-question prompts and duplicate options within a four-option MCQ. Negative signs are preserved during normalisation to avoid false positives for arithmetic distractors.
 - Latest verified CI: workflow run `47375550879`, **411/411** lexer/parser/semantic tests (83 lexer, 128 parser, 200 semantic), backup suite passed, four sync-state resilience tests passed, and **279 Paper 1 structural checks passed**.
-- Paper 1 inventory: 97 MCQs, 65 structured questions, 275 labelled practice marks across Information Representation, Communication, Hardware and Processor Fundamentals. This is explicitly partial coverage of syllabus sections 1–4; sections 5–8 are not yet developed.
+- Paper 1 inventory: 98 MCQs, 66 structured questions, 278 labelled practice marks across Information Representation, Communication, Hardware and Processor Fundamentals. This is explicitly partial coverage of syllabus sections 1–4; sections 5–8 are not yet developed.
 - The latest Paper 1 coverage audit is saved on `cs/pseudocode-workshop` at `c51b020e122cbb6926a5fee88573ea0b14ca6984`.
 - No application deployment, Pages publication, merge, rebase, Supabase mutation, Vercel setting change, production DB mutation, force update or branch deletion occurred.
 - Main remains at `88b61bbf39169798fdbffbbb44c12c283aa76dfa` and the workshop branch was 864 commits ahead / 2 behind at the latest comparison. Recheck exact ahead/behind values before final integration.
@@ -1295,7 +1295,18 @@ No deployment, preview deployment, merge, rebase, production DB mutation, Supaba
 - Latest complete CI run: https://github.com/jalal2431/StudyHub/actions/runs/47378050780 — success.
   - Lexer 83/83; parser 128/128; semantic 200/200; total 411/411.
   - Backup suite passed (19 tests).
-  - Sync resilience suite passed (now 9 tests).
-  - Paper 1 structural source audit: 279 checks passed.
+  - Sync resilience suite passed (12 tests).
+  - Paper 1 structural source audit: 288 checks passed.
 - Main remains `88b61bbf39169798fdbffbbb44c12c283aa76dfa`. Branch comparisons: workshop 874/2; Paper 2 738/2; notes-quality 172/2; operating-handbook 103/2 (ahead/behind main).
 - No deployment, Pages publication, merge, rebase, production DB mutation, Supabase setting change, Vercel setting change, force update or branch deletion occurred.
+
+
+## Information Representation syllabus coverage follow-up — 4 December 2026
+
+- Cambridge 9618 syllabus 2027–2029 section 1.1 explicitly requires one’s- and two’s-complement representations. The teaching page already explained both, but the bank previously tested two’s complement directly and only showed one’s complement as an intermediate step.
+- Added a direct 8-bit one’s-complement MCQ: −13 is represented as `11110010` (invert `00001101`).
+- Added a 3-mark structured question checking the representation, 8-bit one’s-complement range (−127 to +127), and the distinction between one’s and two’s complement (two zero encodings versus one).
+- Extended `cs/paper1-audit-tests.js` with explicit assertions for the new answer and range.
+- Latest workshop commit: `8c2a7c5aa0dcab46551db6a26031eee14a0c5f83`.
+- Latest CI run: https://github.com/jalal2431/StudyHub/actions/runs/47378622646 — success; 411/411 lexer/parser/semantic, 19 backup, 12 sync, 288 Paper 1 structural checks.
+- Inventory: 98 MCQs, 66 structured questions, 278 labelled practice marks across the four current chapter banks. Syllabus sections 5–8 remain out of scope/not yet developed.

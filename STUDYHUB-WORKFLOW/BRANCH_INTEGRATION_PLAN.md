@@ -367,7 +367,7 @@ A fresh comparison shows that `main` advanced independently by one commit, `7acf
 
 - **Canonical hosting update from owner:** GitHub Pages URL is `https://jalal2431.github.io/StudyHub/`, with publishing source selected as `main`. Owner reports adding the new GitHub Pages redirect URL in Supabase Auth and retaining the previous redirect URL. The exact Site URL and full redirect allow-list have not been independently read back. Owner confirms Claude's Mathematics Chapter 4 push is now live on the site.
 - **Main branch:** latest observed `main` head is `88b61bbf39169798fdbffbbb44c12c283aa76dfa`. The active CS branches are 2 commits behind main; do not merge/rebase yet. The independent main commits include the owner-confirmed Chapter 4 release and the newer hosting documentation state; inspect both during final integration.
-- **Paper 1 source expansion on `cs/pseudocode-workshop`:** current inventory is 97 MCQs, 65 structured questions and 275 labelled practice marks across Information Representation, Communication, Hardware and Processor Fundamentals. Added targeted practice for network interface hardware, WAP/bridge/repeater roles, thick clients, cloud trade-offs, transmission media, PSTN/dedicated/cellular access, RAM/ROM, sensor types, all six logic gates, ALU/CU/IAS, bus roles, VGA and register-transfer notation.
+- **Paper 1 source expansion on `cs/pseudocode-workshop`:** current inventory is 98 MCQs, 66 structured questions and 278 labelled practice marks across Information Representation, Communication, Hardware and Processor Fundamentals. Added targeted practice for network interface hardware, WAP/bridge/repeater roles, thick clients, cloud trade-offs, transmission media, PSTN/dedicated/cellular access, RAM/ROM, sensor types, all six logic gates, ALU/CU/IAS, bus roles, VGA and register-transfer notation.
 - Added `cs/paper1/coverage-audit.md`. It explicitly records that current Paper 1 development covers sections 1–4 only; sections 5–8 are still outstanding, so the project must not be described as full Paper 1 coverage.
 - Extended `cs/paper1-audit-tests.js` to include the object-based Chapter 1 bank in `cs/chapter.js`, as well as the array-based banks. Latest Paper 1 audit: **174 structural checks passed**.
 - **SEM extra-argument analysis:** `cs/paper2/pseudocode-semantic-analyser.js` now semantically inspects surplus arguments after reporting an arity mismatch, so undeclared identifiers or invalid nested expressions in extra arguments are not silently skipped. Added function and procedure regressions. Semantic suite is now 200 tests.
@@ -411,3 +411,13 @@ A fresh comparison shows that `main` advanced independently by one commit, `7acf
 - Latest successful CI: [workflow 47378050780](https://github.com/jalal2431/StudyHub/actions/runs/47378050780). Lexer 83/83, parser 128/128, semantic 200/200 (411/411 total); backup suite passed; sync resilience suite passed; Paper 1 structural audit 279 checks passed.
 - Current branch comparison to `main`: workshop 874 ahead / 2 behind; Paper 2 738 ahead / 2 behind; notes-quality 172 ahead / 2 behind; operating-handbook 103 ahead / 2 behind. `main` remains `88b61bbf39169798fdbffbbb44c12c283aa76dfa`.
 - No merge, rebase, deployment, Pages publication, Supabase change, production DB change, Vercel setting change, force update or branch deletion occurred.
+
+
+## One’s-complement question coverage — 4 December 2026
+
+- Cross-checked Information Representation against Cambridge syllabus 9618 (2027–2029), section 1.1. The teaching page already explained one’s complement and two’s complement, but the practice bank had no direct one’s-complement question.
+- Added a direct 8-bit one’s-complement MCQ for −13 (answer `11110010`) and a 3-mark structured question testing representation, range (−127 to +127) and the distinction from two’s complement.
+- Added explicit source-audit assertions for the answer and range so future edits cannot silently change the targeted key facts.
+- Updated inventory: Information Representation 16 MCQs / 14 structured / 51 marks; all four banks total **98 MCQs / 66 structured / 278 labelled practice marks**.
+- Latest verified CI: workflow `47378622646`, success; 411/411 lexer/parser/semantic tests, 19 backup tests, 12 sync tests and **288 Paper 1 source-audit checks**.
+- Latest workshop commit: `8c2a7c5aa0dcab46551db6a26031eee14a0c5f83`.
