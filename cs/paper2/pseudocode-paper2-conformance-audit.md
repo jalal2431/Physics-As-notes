@@ -59,7 +59,7 @@ The guide states keywords are presented in uppercase and identifiers in mixed ca
 ## 6. Existing implementation evidence
 
 - Lexer prototype exists.
-- Saved lexer regression suite: 42/42 passed on direct isolated execution.
+- Saved lexer regression suite: 46/46 passed on direct isolated execution.
 - Static grammar reference scan: 68 productions; the quick scan must account for illustrative A ... Z / a ... z character-class notation and documented semantic aliases.
 - Parser, AST builder, semantic analyser, interpreter, execution worker, editor UI and debugger are not implemented.
 - The 31 end-to-end vectors are acceptance criteria only and have not been executed.
@@ -69,7 +69,7 @@ The guide states keywords are presented in uppercase and identifiers in mixed ca
 1. Resolve or explicitly retain the FILE terminology question after checking official exam Inserts.
 2. Add an exam-style keyword-case lint while preserving forgiving editor parsing.
 3. Reconcile every grammar production with positive and negative parser tests.
-4. Add token-level tests for the full Paper 2 keyword/operator inventory.
+4. Add token-level tests for the full Paper 2 keyword/operator inventory. (Completed: 46-case lexer suite now includes full keyword/operator inventory, built-in-name classification and A2-word exclusion.)
 5. Implement parser and AST tests before interpreter work.
 6. Implement and test arithmetic, arrays/records, control flow, routines and virtual text files independently.
 7. Compare representative Paper 2 questions, mark schemes and examiner reports against the completed grammar and notes.
