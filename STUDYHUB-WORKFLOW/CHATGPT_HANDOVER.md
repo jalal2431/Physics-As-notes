@@ -1254,3 +1254,16 @@ A fresh comparison shows that `main` advanced independently by one commit, `7acf
 3. Run the final CI after any JavaScript changes and verify the candidate's exact head SHA.
 4. Prepare an integration PR only after the file inventory and main-only change review are complete. A PR is not permission to merge; main update remains a separate explicit release approval.
 
+
+## Final reliability pass checkpoint — 4 December 2026, 22:xx PKT
+
+- Latest tested source branch: `cs/pseudocode-workshop`.
+- Latest successful CI: run `47385836314`, SHA `13a30ed1eed534969dad97a5f95b36e9dc1031fa`.
+- Pseudocode suites: 414/414 (lexer 83, parser 128, semantic 203).
+- Backup: 19 tests. Chapter storage resilience: 24 tests across Chapter 1, Communication, Hardware and Processor Fundamentals. Sync resilience: 12 tests. Paper 1 source/answer audit: 313 checks.
+- Fixed malformed local quiz/retry/history assumptions across all four standalone chapter scripts using record/array normalisers. The Chapter 1-only test was expanded to cover all four pages and verify the normalisers are actually wired into their quiz writes.
+- Clarified CSMA/CD suggested answer to explicitly include a jam signal and random back-off.
+- Expanded Paper 1 answer-key regression checks for bit-rate conversion, IPv4 /24 subnetting, buffer arithmetic, conditional branch/ASCII output, indexed addressing and fetch register-transfer notation.
+- Refreshed `cs/paper1/coverage-audit.md` to cite the official 2027–2029 syllabus update notice and the latest 313-check CI result. Full Paper 1 item-by-item examiner review remains incomplete; sections 5–8 are not included in this partial release.
+- Before PR #21 can be considered final, copy all updated source/test/workflow/audit files from this branch into `release/cs-integration-candidate`, verify its exact head and wait for a full PR workflow pass. Keep PR #21 draft until remaining acceptance checks and owner release approval.
+- Do not merge/update `main` or delete unmerged branches until the release has been reviewed and the owner has explicitly approved the main-branch update. After merge, delete only branches proven to be merged/superseded; preserve unrelated active work branches.
