@@ -473,3 +473,11 @@ Latest direct-source suites: lexer **81/81**, parser **123/123**, semantic analy
 - All five passed; no analyser code change was required.
 - Latest direct-source suites: lexer **81/81**, parser **123/123**, semantic analyser **134/134** (**338/338** total, zero failures). Executed in an isolated JavaScript runtime from fetched committed source; not CI.
 - Semantic coverage and conformance audit refreshed. No production merge/deployment.
+
+
+## Chapter pseudocode fence re-audit — 4 December 2026
+
+- Re-scanned 212 `text`/untagged code fences across Sections 9–12 using the latest workshop lexer/parser.
+- 17 whole-program parse non-passes were all intentional non-program content: five expression-only blocks (all five passed the expression/expression-list parser), six diagrams, five schematic syntax templates, and one deliberately incomplete IF illustration.
+- No malformed complete program example was identified in this scan. This is a syntax check only, not a semantic proof or external approval.
+- Updated `paper2-syllabus-coverage-audit.md` with method and classification. Preserve the earlier documented 183 complete program/expression fence baseline; this scan is a fresh classification check rather than a replacement count.
