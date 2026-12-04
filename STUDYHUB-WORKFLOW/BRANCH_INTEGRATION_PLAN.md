@@ -327,9 +327,21 @@ Updated SEM24/SEM48 coverage and the workshop traceability/research records. PR0
 
 ### Paper 1 audit and retry fixes — 4 December 2026
 
-The Chapter 2–4 content/structure review found 65 MCQs with valid four-option answer data and explanations, plus 47 structured questions (50/70/58 labelled marks across the chapters). Objective/code counts align (15/13/17), anchors and IDs are clean, JS element references resolve, and controls are accessible. Two retry UX/data issues were fixed: communication quiz updates now preserve unanswered old misses, and dashboard retry links for chapters 2–4 now open their actual chapter quiz rather than the Chapter 1-only generic bank. Shared JS parity is restored across all three product branches. CI run `47356941245` passed all CS JS syntax checks and 409/409 pseudocode tests. Refresh live branch counts; do not merge or deploy without owner approval.
+The Chapter 2–4 content/structure review found 65 MCQs with valid four-option answer data and explanations, plus 41 structured questions (Communication 12, Hardware 16, Processor Fundamentals 13; labelled marks 50/70/58). Objective/code counts align (15/13/17), anchors and IDs are clean, JS element references resolve, and controls are accessible. Two retry UX/data issues were fixed: communication quiz updates now preserve unanswered old misses, and dashboard retry links for chapters 2–4 now open their actual chapter quiz rather than the Chapter 1-only generic bank. Shared JS parity is restored across all three product branches. CI run `47356941245` passed all CS JS syntax checks and 409/409 pseudocode tests. Refresh live branch counts; do not merge or deploy without owner approval.
 
 
 ### Insert source availability check — 4 December 2026
 
 The full current Paper 2 branch tree contains 276 paths and no PDFs or exam/Insert source files. Code search did not identify a verified paper-specific Insert signature catalogue. Automatic Insert metadata loading therefore remains blocked on source material; do not guess function availability or signatures. Keep metadata injection explicit and add exact per-paper fixtures only from a real Insert.
+
+
+### Transactional backup and Paper 1 inventory audit — 4 December 2026
+
+- Added a shared `cs/backup.js` helper and `cs/backup-tests.js` across all three active CS branches. Restore now validates the complete allowlist before mutation, snapshots the existing local values, writes and verifies the replacement, and restores the previous values if any write or verification fails. The regression suite covers invalid payloads, unknown keys, malformed progress, oversized notes, successful replacement, quota-style write failure and read-back verification.
+- Added `ASPSync.runLocalTransaction` so a restore is observed as one final local-state change. Intermediate clear/write states are suppressed from the sync observer; the final state is reconciled once, avoiding dirty-queue artefacts from a partially applied restore.
+- Clarified the dashboard wording: clearing local progress does not delete the signed-in account copy, which may sync back. Backup import replaces local state and is queued for cloud sync when signed in.
+- Added `cs/paper1-audit-tests.js` and a CI step that parses the literal chapter question arrays. It checks all MCQ counts, four-option structures, answer indexes, explanations, structured-question counts, mark labels and totals.
+- Corrected the stale Paper 1 inventory statement: the actual source contains **65 MCQs and 41 structured questions**, not 47. Breakdown: Communication 20/12/50 marks; Hardware 25/16/70 marks; Processor Fundamentals 20/13/58 marks.
+- CI run `47359717623` passed JavaScript syntax checks, pseudocode suites **409/409** (83 lexer, 128 parser, 198 semantic), backup restore tests **9/9**, and **115 Paper 1 source-audit checks**. This run used workshop commit `2b73c4d0c442ce5db38193b5f0c59b45e787c218`.
+- Paper-specific Insert metadata remains blocked until verified exam/Insert source files are present. No function signatures have been invented.
+- Browser acceptance remains a separate pending gate. No merge, rebase, deployment, database mutation, force update or branch deletion.
