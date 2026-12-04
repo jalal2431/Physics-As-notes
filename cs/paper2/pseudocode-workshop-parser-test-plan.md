@@ -5,7 +5,7 @@
 **Status:** Parser prototype implemented; this document remains the test plan and conformance backlog.  
 **Related documents:** `pseudocode-workshop-grammar.md`, `pseudocode-workshop-grammar-coverage.md`, `pseudocode-workshop-test-vectors.md`
 
-This document turns the highest-risk grammar gaps into concrete parser-level tests. The recursive-descent parser prototype is implemented; the latest direct parser suite is 111/111 and the lexer suite is 77/77. The PR01–PR68 table remains a broader planned grammar conformance matrix; not every row is independently automated yet.
+This document turns the highest-risk grammar gaps into concrete parser-level tests. The recursive-descent parser prototype is implemented; the latest direct parser suite is 115/115 and the lexer suite is 77/77. The PR01–PR68 table remains a broader planned grammar conformance matrix; not every row is independently automated yet.
 
 ## 1. Parser test contract
 
@@ -521,3 +521,8 @@ Added four parser regressions for leading/doubled procedure argument commas, a l
 ## 25. Separator and file-target cases — 4 December 2026
 
 Added six parser regressions for comment/blank separators around IF/CASE/loop clauses, CLOSEFILE literal and variable identifiers, READFILE array/record destinations and optional NEXT identifiers. Parser suite: **111/111**. Lexer: **77/77**; semantic analyser: **120/120**.
+
+
+## 26. CASE body first-statement line wrapping — 4 December 2026
+
+Added four tests for CASE and OTHERWISE bodies whose first statement appears after a line break, including intervening blank and comment-only lines. Parser suite: **115/115**; lexer: **77/77**; semantic analyser: **122/122**.
