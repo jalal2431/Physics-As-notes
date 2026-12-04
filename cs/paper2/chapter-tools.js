@@ -39,7 +39,8 @@ function initSort(){
 }
 function initTestData(){
  if(!$('ch-test-min'))return;
- function paint(){const min=Number($('ch-test-min').value),max=Number($('ch-test-max').value),v=Number($('ch-test-value').value);let category,why;if(![min,max,v].every(Number.isFinite)||min>max){$('ch-test-output').textContent='Enter valid limits with minimum no greater than maximum.';return;}if(v<min||v>max){category='Abnormal';why='The value is outside the accepted range and should be rejected.';}else if(v===min||v===max){category='Extreme / boundary';why='The value is on an allowed boundary. It checks whether the boundary is handled correctly.';}else{category='Normal';why='The value is within the accepted range and away from the boundaries.';}$('ch-test-output').innerHTML='<b>'+category+' test data</b><br>'+why;}
+ const readNumber=id=>{const raw=$(id).value.trim();return raw===''?NaN:Number(raw);};
+ function paint(){const min=readNumber('ch-test-min'),max=readNumber('ch-test-max'),v=readNumber('ch-test-value');let category,why;if(![min,max,v].every(Number.isFinite)||min>max){$('ch-test-output').textContent='Enter valid limits with minimum no greater than maximum.';return;}if(v<min||v>max){category='Abnormal';why='The value is outside the accepted range and should be rejected.';}else if(v===min||v===max){category='Extreme / boundary';why='The value is on an allowed boundary. It checks whether the boundary is handled correctly.';}else{category='Normal';why='The value is within the accepted range and away from the boundaries.';}$('ch-test-output').textContent=category+' test data — '+why;}
  ['ch-test-min','ch-test-max','ch-test-value'].forEach(id=>$(id).addEventListener('input',()=>{paint();mark('p2s12','test-data-explorer');}));paint();
 }
 initFlow();initArray();initSort();initTestData();
