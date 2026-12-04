@@ -228,3 +228,87 @@ Latest direct-source suites: lexer **81/81**, parser **118/118**, semantic analy
 Latest test source inventory: **81 lexer cases + 123 parser cases + 167 semantic-analyser cases = 371 named direct cases**. The latest recorded execution in `pseudocode-paper2-conformance-audit.md` is 81/81, 123/123 and 167/167 respectively. Earlier 321/321 and 317/317 totals in this traceability document are historical and superseded.
 
 The 68-production map remains an evidence/coverage matrix, not a complete conformance certificate. Some productions are explicitly indirect or partial; the test count must not be used as a substitute for row-by-row review. Static semantic analysis does not execute the program. Runtime execution, virtual files, real I/O, file-content persistence, EOF cursor behaviour, worker, debugger and UI remain unimplemented.
+
+
+## Exact named-test traceability audit — 4 December 2026
+
+This appendix makes the automated evidence discoverable by exact test name. Names below are taken from the committed lexer, parser and semantic test files. “Supporting” means the test exercises part of a production or its surrounding context; it is not a claim that the complete production has an independent positive/negative pair. Semantic tests do not replace parser tests, and runtime-only behaviour remains pending.
+
+| PR | Named automated evidence | Evidence layer |
+|---|---|---|
+| PR01 identifier | `identifier with underscore and digits`; `mixed-case identifier spelling is preserved`; `accented identifier characters are rejected` | Lexer direct |
+| PR02 integerLiteral | `maximum safe INTEGER literal is accepted exactly`; `INTEGER literal beyond safe range is rejected` | Lexer direct |
+| PR03 realLiteral | `REAL without fractional digit is rejected`; `REAL literal overflow is rejected`; `REAL literal underflow is rejected` | Lexer direct |
+| PR04 constantNumericLiteral | `constant declaration accepts negative REAL literal`; `unary minus parses in a general expression` | Parser direct/supporting; INTEGER negative-constant boundary remains a targeted gap |
+| PR05 constantLiteral | `constant declarations accept STRING BOOLEAN CHAR and DATE literals`; `constant declaration rejects expression value` | Parser direct |
+| PR06 charLiteral | `single-character CHAR literal`; `single Unicode code point CHAR literal`; `multi-character CHAR rejected`; `empty CHAR rejected` | Lexer direct |
+| PR07 stringLiteral | `empty STRING literal`; `unterminated STRING rejected`; `STRING literal cannot cross a physical newline` | Lexer direct |
+| PR08 booleanLiteral | `TRUE and FALSE are BOOLEAN_LITERAL tokens`; `constant declarations accept STRING BOOLEAN CHAR and DATE literals` | Lexer/parser direct |
+| PR09 dateLiteral | `valid leap DATE`; `invalid calendar DATE rejected`; `invalid leap DATE rejected`; `year zero DATE rejected`; `century leap DATE is valid in year 2000`; `century non-leap DATE is invalid in year 1900` | Lexer direct |
+| PR10 twoDigits | `DATE requires exactly two day and month digits` | Lexer direct |
+| PR11 fourDigits | `DATE requires exactly four year digits` | Lexer direct |
+| PR12 oneCharacter | `single Unicode code point CHAR literal`; `multi-character CHAR rejected` | Lexer direct |
+| PR13 stringCharacter | `STRING body accepts an apostrophe as ordinary content`; `CHAR body accepts a double quote as its character` | Lexer direct |
+| PR14 literal | `constant declarations accept STRING BOOLEAN CHAR and DATE literals`; `parseExpression accepts a standalone Boolean condition`; `parseExpression accepts a standalone built-in call` | Parser direct/supporting |
+| PR15 letter | `identifier with underscore and digits`; `accented identifier characters are rejected` | Lexer supporting; letter predicate is exercised through complete identifiers |
+| PR16 digit | `maximum safe INTEGER literal is accepted exactly`; `INTEGER literal beyond safe range is rejected`; `REAL without fractional digit is rejected` | Lexer indirect; helper predicate has no standalone test |
+| PR17 comment | `comment is ignored and newline retained`; `comment ends correctly at CR-only newline` | Lexer direct |
+| PR18 newline | `CRLF newline`; `CR-only newline`; `source positions advance across suppressed newlines`; `second-line source position` | Lexer direct |
+| PR19 lineSeparators | `blank and comment-only lines separate statements`; `blank and comment-only lines are accepted between IF clauses`; `blank and comment-only lines are accepted between CASE branches`; `blank and comment-only lines are accepted before loop terminators`; `block terminator must be on a separate line` | Parser direct; broader wrapping combinations remain partial |
+| PR20 program | `empty program is valid`; `unexpected top-level token is rejected with a source location` | Parser direct |
+| PR21 topLevelItem | `top-level dispatcher accepts mixed declarations routines and executable statements` | Parser direct |
+| PR22 constantDeclaration | `constant declaration accepts negative REAL literal`; `constant declarations accept STRING BOOLEAN CHAR and DATE literals`; `constant declaration rejects expression value` | Parser direct |
+| PR23 variableDeclaration | `all six scalar data types parse in declarations`; `variable declaration and scalar type` | Parser direct |
+| PR24 typeReference | `type references resolve syntactically to declared record names in parameters and returns`; `array type supports one and two dimensions` | Parser direct |
+| PR25 scalarType | `all six scalar data types parse in declarations` | Parser direct |
+| PR26 arrayType | `array type supports one and two dimensions`; `array element type cannot be a nested ARRAY`; `three-dimensional arrays are rejected for AS Paper 2`; `array declaration missing OF is rejected` | Parser direct |
+| PR27 arrayElementType | `array element type cannot be a nested ARRAY`; `array of records supports chained field access` | Parser direct/supporting |
+| PR28 bound | `array bounds may use expressions and identifiers`; `array bound expressions must be INTEGER`; `array lower bound greater than upper bound is diagnosed` | Parser + semantic; integer/bound ordering are semantic checks |
+| PR29 recordTypeDeclaration | `record type and fields`; `empty record type is rejected` | Parser direct |
+| PR30 recordFieldDeclaration | `record declaration accepts multiple independently typed fields` | Parser direct |
+| PR31 procedureDefinition | `procedure parameters inherit BYREF and BYVAL modes`; `empty procedure body is rejected`; `procedure parameter missing colon is rejected` | Parser direct |
+| PR32 functionDefinition | `function definition and RETURN statement`; `empty function body is rejected`; `function header missing RETURNS is rejected` | Parser direct |
+| PR33 parameterList | `procedure parameter list rejects a trailing comma`; `procedure parameter list rejects a leading comma`; `procedure parameter list rejects doubled commas` | Parser direct |
+| PR34 parameter | `procedure parameters inherit BYREF and BYVAL modes`; `BYREF mode marker continues to following parameters` | Parser/semantic direct |
+| PR35 procedureCall | `zero-argument procedure call parses`; `guide-style zero-argument CALL without parentheses parses`; `Cambridge guide CASE example with CALL Beep parses verbatim`; `procedure call uses CALL statement` | Parser direct |
+| PR36 functionCall | `function call is an expression, not a procedure statement`; `parseExpression accepts a standalone built-in call`; `procedure cannot be used as an expression` | Parser + semantic |
+| PR37 argumentList | `function call with trailing comma is rejected`; `function argument list rejects doubled commas`; `function call rejects a leading argument comma`; `procedure call rejects a leading argument comma`; `procedure call rejects doubled argument commas` | Parser direct |
+| PR38 returnStatement | `function definition and RETURN statement`; `RETURN without a value is rejected`; `RETURN outside a function is diagnosed` | Parser + semantic |
+| PR39 statementSequence | `IF with nested IF and ELSE parses`; `CASE supports same-line statements, ranges and OTHERWISE`; `blank and comment-only lines separate statements` | Parser direct/supporting |
+| PR40 statement | `top-level dispatcher accepts mixed declarations routines and executable statements`; construct-specific statement tests across PR41–PR56 | Parser broad dispatch/supporting |
+| PR41 assignmentStatement | `assignment parses target and expression`; `two-dimensional array element is an assignable target`; `array-of-record field is an assignable target`; `whole array and record variables parse as assignment targets` | Parser direct |
+| PR42 inputStatement | `INPUT accepts a record field target`; `INPUT missing target is rejected` | Parser direct |
+| PR43 outputStatement | `OUTPUT parses comma-separated expressions`; `OUTPUT with trailing comma is rejected`; `OUTPUT missing expression is rejected` | Parser direct |
+| PR44 ifStatement | `IF with nested IF and ELSE parses`; `IF missing THEN is rejected at the condition boundary`; `missing ENDIF is rejected`; `duplicate ELSE branch is rejected` | Parser direct |
+| PR45 caseStatement | `CASE supports same-line statements, ranges and OTHERWISE`; `CASE missing ENDCASE is rejected`; `Cambridge guide CASE example with CALL Beep parses verbatim` | Parser direct |
+| PR46 caseBranch | `CASE empty branch is rejected`; `CASE branch accepts its first statement on the following line`; `CASE branch accepts blank and comment lines after its label` | Parser direct |
+| PR47 caseValue | `CASE supports same-line statements, ranges and OTHERWISE`; `CASE range endpoints must match the selector type`; `CASE range lower value cannot exceed its upper value` | Parser + semantic |
+| PR48 otherwiseBranch | `OTHERWISE must be the final CASE branch`; `CASE OTHERWISE accepts its first statement on the following line`; `CASE OTHERWISE accepts blank and comment lines after its label` | Parser direct |
+| PR49 forStatement | `FOR loop parses inclusive bounds and STEP`; `FOR accepts NEXT without repeating the identifier`; `mismatched NEXT identifier is preserved for semantic diagnostics`; `missing NEXT is rejected` | Parser direct; execution semantics pending |
+| PR50 repeatStatement | `REPEAT loop parses post-condition`; `REPEAT missing UNTIL is rejected`; `REPEAT UNTIL condition must be BOOLEAN` | Parser + semantic; execution semantics pending |
+| PR51 whileStatement | `WHILE loop parses pre-condition`; `WHILE missing ENDWHILE is rejected`; `WHILE rejects STRING condition` | Parser + semantic; execution semantics pending |
+| PR52 fileStatement | `text-file operations parse literal and variable file identifiers`; file-operation semantic tests FILECALL01–FILECALL29 | Parser dispatch + semantic lifecycle; actual I/O pending |
+| PR53 openFileStatement | `invalid OPENFILE mode is rejected`; `OPENFILE missing FOR mode is rejected`; `OPENFILE missing filename is rejected`; `file operations accept a literal filename`; `file operations accept a declared STRING filename variable` | Parser + semantic |
+| PR54 readFileStatement | `READFILE destination must be an assignable target`; `READFILE missing destination is rejected`; `READFILE accepts array-element and record-field destinations`; `READFILE without an open file is rejected` | Parser + semantic; runtime contents pending |
+| PR55 writeFileStatement | `WRITEFILE parses a string file identifier and expression`; `WRITEFILE missing data expression is rejected`; `WRITEFILE requires STRING data`; `WRITEFILE is accepted in APPEND mode` | Parser + semantic; runtime persistence pending |
+| PR56 closeFileStatement | `CLOSEFILE requires a file identifier`; `CLOSEFILE accepts both literal and variable file identifiers`; `CLOSEFILE without an open file is rejected` | Parser + semantic |
+| PR57 assignable | `assignment parses target and expression`; `array slice assignment is rejected`; `INPUT accepts a record field target`; `array-of-record field is an assignable target` | Parser direct |
+| PR58 arraySubscript | `two-dimensional array access parses two indices`; `three-index array access is rejected for AS Paper 2`; `array access with the wrong dimension count is diagnosed` | Parser + semantic |
+| PR59 fieldAccess | `record type and fields`; `array of records supports chained field access`; `unknown record field is diagnosed`; `nested record fields resolve through multiple levels` | Parser + semantic |
+| PR60 primaryExpression | `parseExpression accepts a standalone field access`; `parseExpression accepts a standalone built-in call`; `function call is an expression, not a procedure statement` | Parser direct/supporting |
+| PR61 unaryExpression | `unary minus parses in a general expression`; `NOT applies to a relational expression before AND`; `NOT without an operand is rejected` | Parser direct |
+| PR62 multiplicative | `multiplication has higher precedence than addition`; `DIV and MOD are left associative at multiplicative precedence` | Parser direct |
+| PR63 additive | `subtraction is left associative`; `standalone-expression subtraction is left associative`; `additive operator without right operand is rejected` | Parser direct |
+| PR64 relational | `chained relational comparisons are rejected`; `unparenthesised chained relational comparisons are rejected`; `mixed INTEGER and REAL relational operands are accepted` | Parser + semantic |
+| PR65 notExpression | `NOT applies to a relational expression before AND`; `NOT binds less tightly than a relational comparison`; `NOT without an operand is rejected` | Parser direct |
+| PR66 andExpression | `AND has higher precedence than OR`; `AND binds more tightly than OR`; `AND and OR without right operands are rejected` | Parser direct |
+| PR67 orExpression | `AND has higher precedence than OR`; `AND binds more tightly than OR`; `AND and OR without right operands are rejected` | Parser direct/supporting |
+| PR68 expression | `parseExpression accepts a standalone Boolean condition`; `parseExpressionList accepts multiple standalone examples`; `missing right operand is rejected with source location`; `unparenthesised chained relational comparisons are rejected` | Parser direct |
+
+### Source-audit observations
+
+1. The test files contain 81 lexer, 123 parser and 167 semantic test calls. Test names are now unique within each suite. Two parser test names and three semantic test names were previously duplicated; names were clarified without changing test bodies or test counts.
+2. PR10, PR11 and PR13 have direct lexer tests for DATE component widths and quoted-literal body rules. PR16's digit helper remains indirect through complete numeric-literal tests; it has no standalone helper test.
+3. The parser is implemented as a recursive-descent `Parser.prototype` method set. Some grammar productions are intentionally implemented inline or through shared methods (for example `functionCall` in primary-expression parsing, `arraySubscript` and `fieldAccess` in assignable/primary parsing, and `caseBranch` in CASE parsing). The absence of a one-to-one method name is not itself a missing implementation; the AST and named test evidence above are the relevant checks.
+4. The named-test map improves auditability but does not convert the matrix into a complete conformance certificate. Partial line-wrapping combinations, independent helper-level tests, and the unresolved FILE terminology remain explicit gates.
+5. The source changes in this audit only renamed duplicate test labels; no parser, lexer or semantic implementation code changed. The existing 81/81, 123/123 and 167/167 execution records are unchanged and were not rerun by those label-only edits. No GitHub Actions run was returned for the label-only commits.
