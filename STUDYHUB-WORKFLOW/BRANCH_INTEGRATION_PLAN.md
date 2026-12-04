@@ -401,3 +401,15 @@ A fresh comparison shows that `main` advanced independently by one commit, `7acf
 - The existing Supabase migration is already recorded as applied version 20261202150726, with eight cs_* tables and RLS. Do not re-run the SQL or alter production data. Owner confirms the GitHub Pages redirect URL was added and the old Vercel redirect retained; do not infer that the Supabase Site URL changed.
 - Pages publishes from main. No merge, rebase, production DB change, Pages publication or deployment is authorised by this preparation work. Obtain explicit owner approval before updating main.
 
+
+## Conflict-free release snapshot — 4 December 2026, 22:xx PKT
+
+A one-commit integration snapshot has now been created on release/cs-integration-candidate, based directly on main at 88b61bbf39169798fdbffbbb44c12c283aa76dfa. Commit e84f952ae2ca37120f00bd5ce23e70ec7bc22a53 overlays exactly the 58 changed paths from the reviewed CS candidate. The branch compares as 1 ahead / 0 behind main, with 58 changed paths.
+
+This avoids the merge conflict reported by the original long-lived branch draft PR #20. PR #20 is closed as superseded; it was not merged. Draft PR #21 is the current review vehicle: https://github.com/jalal2431/StudyHub/pull/21.
+
+The integration snapshot preserves the current main Maths Chapter 4 files and source assets unchanged, and retains the updated Maths chapter count in the portal/About pages. The existing CS migration filename is replaced with version 20261202150726; no SQL was run and no database was changed.
+
+The 16 CS JavaScript files in the release snapshot are byte-for-byte/blob-identical to the source tested by successful workflow 47380430904 at SHA be1a32abb65ad0abaf67c559744d6d457ea90da4. The post-test changes are HTML/navigation/documentation and the integration snapshot. This does not replace browser/mobile acceptance or final examiner review.
+
+The original cs/pseudocode-workshop branch and all older source branches remain untouched. The release snapshot is a single commit for a simpler final diff; the original branch retains the detailed development history. PR #21 remains draft and must not be merged without explicit owner approval because GitHub Pages publishes from main.
