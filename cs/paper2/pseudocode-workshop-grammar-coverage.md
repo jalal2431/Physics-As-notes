@@ -2,9 +2,9 @@
 
 **Branch:** `cs/pseudocode-workshop`  
 **Authority:** Cambridge 9618 Pseudocode Guide for 2027–2029  
-**Purpose:** Prevent parser implementation from beginning while grammar productions or diagnostics are untested.
+**Purpose:** Track parser coverage gaps and prevent premature claims of exhaustive grammar conformance.
 
-This matrix began as a test-planning artefact. A recursive-descent parser now exists and has a 59-case direct regression suite; the lexer has 71 passing tests. The 68-production PR matrix remains a broader planned conformance checklist, not a claim that every production has an independent automated positive/negative pair. The 31 original vectors are not all runtime-executed; chapter parser integration is tracked separately.
+This matrix began as a test-planning artefact. A recursive-descent parser now exists and has a 62-case direct regression suite; the lexer has 71 passing tests. The 68-production PR matrix remains a broader planned conformance checklist, not a claim that every production has an independent automated positive/negative pair. The 31 original vectors are not all runtime-executed; chapter parser integration is tracked separately.
 
 ## Coverage status
 
@@ -154,3 +154,10 @@ Parser explicitly accepts 1D/2D array declarations and one/two-index subscripts,
 Latest direct tests: lexer 71/71 and parser 57/57. Chapter integration remains 167 complete programs, 13 expressions and 3 expression lists parsed from 210 text fences; 27 non-complete examples excluded. Vector pseudocode blocks: 13/13 parsed; expected-output fixture excluded.
 
 - Parser test suite includes all six scalar declaration types and constant literal categories STRING, BOOLEAN, CHAR and DATE; current parser suite 59/59 passing.
+
+
+## Latest guide-example compatibility update — 4 December 2026
+
+- Parser regression suite is now **62/62 passing**; lexer remains **71/71 passing**.
+- Cambridge's formatted CASE example uses `OTHERWISE : CALL Beep` without parentheses, although the general procedure-call template shows parentheses. The parser now accepts `CALL Beep`, `CALL Beep()` and argument-bearing `CALL Name(...)`; no-parentheses form means zero arguments. A direct regression covers the exact CASE example and a second test covers the exact text-file example.
+- The matrix is a backlog, not an implementation claim. Parser tests currently cover many constructs, but PR01–PR68 still needs explicit mapping to automated tests and any non-independent negative case justification.
