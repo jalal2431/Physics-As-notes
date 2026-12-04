@@ -122,12 +122,12 @@
   Analyzer.prototype.installInsertFunctions = function (functions) {
     var self = this;
     if (!Array.isArray(functions)) {
-      this.addDiagnostic("SEM014", "Insert function metadata must be supplied as an array.", null);
+      this.addDiagnostic("SEM015", "Insert function metadata must be supplied as an array.", null);
       return;
     }
     functions.forEach(function (fn, index) {
       function invalid(reason) {
-        self.addDiagnostic("SEM014", "Invalid Insert function metadata at index " + index + ": " + reason, null);
+        self.addDiagnostic("SEM015", "Invalid Insert function metadata at index " + index + ": " + reason, null);
       }
       if (!fn || typeof fn !== "object") {
         invalid("expected a function metadata object.");
