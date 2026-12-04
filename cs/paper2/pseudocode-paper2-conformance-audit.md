@@ -280,3 +280,8 @@ Expanded the semantic acceptance plan from SEM01–SEM37 to **SEM01–SEM48**. A
 ## Parser line-boundary hardening — 4 December 2026
 
 The parser now requires a physical line break before block terminators such as ENDIF, ENDCASE, NEXT, UNTIL, ENDWHILE, ENDPROCEDURE and ENDFUNCTION. CASE branch terminators and OTHERWISE are likewise required on separate lines. This closes a permissive-parse gap where `OUTPUT A ENDIF` could previously be accepted. Added two regressions; parser suite is now **48/48 passing**. Lexer continuation rules now suppress NEWLINE after operators, commas, TO, STEP and RETURNS; lexer suite remains **69/69 passing**.
+
+
+## Array dimensionality boundary — 4 December 2026
+
+The grammar explicitly supports one or two dimensions. The first parser implementation initially accepted arbitrary comma-separated dimensions/indices; this was corrected. It now rejects 3D array declarations and three-index subscripts, with dedicated regression tests. Parser suite: **50/50 passing**; lexer suite: **69/69 passing**. The Paper 2 chapter integration counts remain 167 complete programs, 13 expressions, 3 expression lists and 27 intentionally incomplete/non-source examples.
