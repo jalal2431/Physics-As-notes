@@ -115,3 +115,6 @@ DATE lexer coverage now includes uppercase and mixed-case format tokens, dot sep
 - Design: pseudocode-semantic-analysis-design.md.
 - Requirement status: pseudocode-semantic-coverage.md maps SEM01–SEM53.
 - File lifecycle and runtime execution remain explicitly unimplemented.
+
+
+Top-level file lifecycle static analysis is now included in pseudocode-semantic-analyser.js and covered by pseudocode-semantic-tests.js. Direct suite: **77/77**. Routine/interprocedural file state and runtime file I/O remain pending.
