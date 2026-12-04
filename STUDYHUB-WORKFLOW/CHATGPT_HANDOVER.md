@@ -14,6 +14,14 @@
 - Save durable checkpoints in GitHub so work can resume after a conversation ends.
 - Keep Paper 1, Paper 2 and the workshop isolated; do not merge, deploy or change production without explicit approval.
 
+## Latest resume checkpoint — 4 December 2026, Insert registry audit
+
+- Reconciled SEM49/SEM51/SEM52 evidence against current tests: valid Insert registration, malformed metadata, missing fields, invalid return/parameter types, unions, core override protection, custom LEFT registration and return-type enforcement are already tested. Remaining work is automatic active-Insert metadata loading and full per-paper signature coverage.
+- Current suite remains 405 named tests (83 lexer, 128 parser, 194 semantic), latest CI run **47351363821** passed 405/405. No source/test changes in this documentation pass.
+- Latest branch comparisons with main: Paper 1 150/0, Paper 2 698/0, workshop 819/0, AI handbook 103/0 (ahead/behind).
+- Cambridge syllabus version-label inconsistency is documented (change history says Version 3, cover/update notice say Version 2); guide remains Version 1.
+- No merge, rebase, deletion, force update, deployment, production promotion or database mutation.
+
 ## Latest resume checkpoint — 4 December 2026, 405-case verification
 
 - Added three SEM50 tests for registered `MONTH(DATE) RETURNS INTEGER`: wrong argument type, wrong argument count and return-type assignment checking.
