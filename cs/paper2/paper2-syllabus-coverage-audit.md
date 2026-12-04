@@ -262,3 +262,14 @@ Rechecked exact Markdown/HTML text-code parity across all four chapters:
 - Total: **215/215** text code fences match HTML PRE blocks in exact order after entity decoding.
 
 All four HTML pages also have zero duplicate IDs and zero broken in-page anchors. This verifies the text-code block delivery layer; it does not certify all diagrams, page styling, mobile accessibility, or external teacher approval.
+
+
+## Section 10 contextual data-structure answer checks — 4 December 2026
+
+Four context-dependent practice answers were assembled with the declarations/types supplied by their question or preceding subpart and checked using the current parser and semantic analyser:
+- record-field access using a declared MemberRecord variable;
+- nested traversal of the 6 × 3 Marks array;
+- array-of-record declaration and field assignment for Loans;
+- 2D array-of-record declaration and field assignment for Results.
+
+All **4/4** contextual programs parsed and passed semantic analysis with zero diagnostics. The isolated diagnostics from individual fragments (for example a field assignment without its record declaration, or a WRITEFILE statement without the preceding OPENFILE) are expected when detached from their stated question context; they are not treated as complete-program failures. The standalone bubble-sort, linear-search, file-reading and array-processing answer programs also passed the direct checks performed in this sweep.
