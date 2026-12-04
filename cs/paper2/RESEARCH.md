@@ -1955,3 +1955,13 @@ The workshop remains a lexer, recursive-descent parser, AST and static semantic 
 - Re-fetched the three implementation files and three test files at the tested commit and current branch head; all six blob SHAs are identical. Subsequent changes are documentation-only.
 - PR01–PR68 exact-name appendix remains 68 rows, 205 references, 163 unique referenced names, zero unmatched references. SEM43 tests are semantic evidence and do not change the grammar-production map.
 - Runtime recursion/call-stack behaviour, actual BYVAL/BYREF semantics, file I/O and browser UI remain unimplemented. The successful suite validates lexer/parser/static semantic regressions only.
+
+
+## 2026-12-04 — Constant-bound semantics and 397-case regression pass
+
+- Added SEM33 test proving INTEGER constants and arithmetic expressions can be used in ARRAY bounds, while constant declarations remain literal-only.
+- Current named tests: lexer **83**, parser **128**, semantic analyser **186** (**397 total**); all 397 names are unique.
+- Successful CI run **47349925175**, tested source commit `2879150d12feaee659ea3afbd317181e531b63f0`: lexer 83/83, parser 128/128, semantic 186/186; **397/397 passed, zero failures**.
+- Re-fetched all six implementation/test source files at the tested commit and current branch head; all six blob SHAs match exactly. Later changes are documentation-only.
+- PR01–PR68 appendix remains 68 production rows, 205 references, 163 unique referenced names, zero unmatched references.
+- Static constant-bound analysis is covered; runtime evaluation and broader constant-expression contexts remain separate future work.
