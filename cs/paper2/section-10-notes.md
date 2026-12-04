@@ -2765,15 +2765,51 @@ Write pseudocode to sort the readings into ascending order using bubble sort. Yo
 <details>
 <summary>Suggested answer and marking guidance</summary>
 
-Use the algorithm in Section 4.8. Award marks for:
-- initialising the swap flag and pass counter;
-- using a WHILE-controlled outer loop;
-- resetting the flag before each pass;
-- using a FOR loop with a decreasing upper bound;
-- comparing adjacent readings;
-- swapping both readings and their corresponding identifiers;
-- setting the flag after a swap;
-- stopping when no swaps occur or all required passes are complete.
+The five readings and their corresponding identifiers are already stored in the arrays. Sort them together so that each identifier remains paired with its original reading.
+
+```text
+DECLARE SensorReading : ARRAY[1:5] OF INTEGER
+DECLARE SensorID : ARRAY[1:5] OF STRING
+DECLARE Swapped : BOOLEAN
+DECLARE Pass : INTEGER
+DECLARE Index : INTEGER
+DECLARE TempReading : INTEGER
+DECLARE TempID : STRING
+CONSTANT N = 5
+
+Swapped ← TRUE
+Pass ← 1
+
+WHILE Pass < N AND Swapped = TRUE
+    Swapped ← FALSE
+    FOR Index ← 1 TO N - Pass
+        IF SensorReading[Index] > SensorReading[Index + 1] THEN
+            TempReading ← SensorReading[Index]
+            SensorReading[Index] ← SensorReading[Index + 1]
+            SensorReading[Index + 1] ← TempReading
+
+            TempID ← SensorID[Index]
+            SensorID[Index] ← SensorID[Index + 1]
+            SensorID[Index + 1] ← TempID
+
+            Swapped ← TRUE
+        ENDIF
+    NEXT Index
+    Pass ← Pass + 1
+ENDWHILE
+```
+
+**Marking points:**
+- suitable declarations for both arrays and the working variables;
+- initialise the swap flag and pass counter before the outer loop;
+- use a conditional WHILE outer loop;
+- reset the swap flag before each pass;
+- use a FOR inner loop with the decreasing upper bound N - Pass;
+- compare adjacent readings and swap them when the left value is greater;
+- swap the corresponding identifiers at the same indexes;
+- set the swap flag to TRUE after a swap, then increment Pass so the algorithm stops after a no-swap pass or after the maximum required passes.
+
+The arrays are not re-input in this answer because the question states that the readings and identifiers are already stored. The inner loop stops at N - Pass, ensuring that Index + 1 remains within the array bounds.
 
 </details>
 
