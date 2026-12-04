@@ -350,3 +350,14 @@ The full current Paper 2 branch tree contains 276 paths and no PDFs or exam/Inse
 ### Live branch snapshot after external main update — 4 December 2026
 
 A fresh comparison shows that `main` advanced independently by one commit, `7acf28ecaa80424afedb1d99f29539daf46dbb1a` (Physics Chapter 4: Circular measure). None of the working branches includes that commit yet. Current ahead/behind counts are Paper 1 **164/1**, Paper 2 **723/1**, workshop **839/1**, AI handbook **103/1**. This is an external main-branch change, not a merge performed during this audit. Do not rebase or merge it automatically; assess the Physics-only change during the eventual integration plan.
+
+
+### Continued dashboard and Paper 1 audit — 4 December 2026
+
+- Hardened dashboard reads against malformed localStorage root values and malformed nested quiz/retry records. Invalid status values now fall back to “Not started”; dashboard history/bookmark/paper/worksheet renderers skip malformed entries; quiz retry and completion paths repair malformed chapter records before updating them.
+- Extended backup validation beyond top-level shape: nested quiz/retry record fields, string arrays, finite non-negative counters, bounded strings, total serialized size, nesting depth, collection sizes and prototype-sensitive keys are checked before any localStorage mutation. Added tests for malformed quiz history/retry records, valid history, total-size limits and the explicit warning when rollback cannot be verified.
+- Added one IPv6 MCQ and one 3-mark structured question to Communication after the 2027–2029 syllabus review showed the chapter question bank had no direct IPv6 practice. Inventory is now **66 MCQs, 42 structured questions and 181 labelled structured marks** across Communication 21/13/53, Hardware 25/16/70 and Processor Fundamentals 20/13/58.
+- Shared app.js, backup.js, backup-tests.js, communication.js and paper1-audit-tests.js blob hashes match across all three active CS branches.
+- The latest workshop CI run 47366437858 was still pending when this note was written. Do not describe the latest changes as CI-verified until the run completes. The preceding successful run 47365730258 passed 409/409 pseudocode tests, 14/14 backup tests and 115 Paper 1 audit checks; it predates the IPv6 and final validation additions.
+- Current branch comparisons against main: Paper 1 172/1, Paper 2 733/1, workshop 848/1, AI handbook 103/1 (ahead/behind). The one-behind state is the independent Physics Chapter 4 commit on main; do not merge/rebase automatically.
+- No merge, rebase, deployment, database mutation, force update or branch deletion. Browser acceptance and source-grounded Paper 2 Insert integration remain outstanding.
