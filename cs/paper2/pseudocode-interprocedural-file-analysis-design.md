@@ -131,7 +131,7 @@ Additional return-flow cases FILECALL19–FILECALL20 verify that file operations
 
 The static identity model has been extended beyond independent literal/variable keys. It now stores known literal filename values for STRING variables, propagates aliases through STRING-to-STRING assignments, and merges known values only when all control-flow branches agree. It does not invent a path when branches disagree or a value is computed/unknown.
 
-BYVAL parameter reassignment records a callee-local value without changing the caller. BYREF parameter reassignment writes the new identity back to the caller's variable, including nested BYREF calls. FILECALL21–FILECALL29 cover these cases plus branch alias agreement/disagreement. Latest direct suites: lexer 77/77, parser 101/101, semantic analyser 120/120.
+BYVAL parameter reassignment records a callee-local value without changing the caller. BYREF parameter reassignment writes the new identity back to the caller's variable, including nested BYREF calls. FILECALL21–FILECALL29 cover these cases plus branch alias agreement/disagreement. Latest direct suites: lexer 77/77, parser 105/105, semantic analyser 120/120.
 
 The remaining limitation is dynamic/computed filename values and any path equivalence that cannot be proven from literal or identifier assignment. No real file contents or runtime I/O are modelled.
 
@@ -150,9 +150,14 @@ The parser now has targeted negative cases for missing OPENFILE mode/filename, R
 
 Filename-value alias merges are now directly tested for CASE branches that agree and disagree. REPEAT file-flow analysis now models its mandatory first body execution and a possible second iteration; the second iteration is omitted when the UNTIL condition is the literal TRUE. Tests cover stable assignment, open/close across repeats, and possible double-open when the file remains open.
 
-Current direct suites: lexer **77/77**, parser **101/101**, semantic analyser **120/120**. This remains bounded static analysis, not a general loop fixed-point proof or runtime execution.
+Current direct suites: lexer **77/77**, parser **105/105**, semantic analyser **120/120**. This remains bounded static analysis, not a general loop fixed-point proof or runtime execution.
 
 
 ## 11. Branch-sensitive alias state correction — 4 December 2026
 
 A second-order issue was found during adversarial BYREF testing: mutating a routine's alias map directly could let a change from one IF/CASE branch affect analysis of another branch. The implementation now stores parameter alias bindings in the cloned/merged abstract file state. Nested BYREF write-back updates the caller's alias state in that same branch-specific state. Added direct regression cases for divergent and identical branch outcomes. Semantic suite: **120/120**.
+
+
+## 12. Parser negative-case count refresh — 4 December 2026
+
+The parser suite now has **105/105** passing cases, including leading/doubled procedure-call argument commas, a leading function-call argument comma and bare RETURN rejection. Semantic analyser remains **120/120**; lexer remains **77/77**.
