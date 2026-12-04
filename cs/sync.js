@@ -8,14 +8,14 @@ const LOC={"ir":["1.1.1","1.1.2","1.1.3","1.1.4","1.1.5","1.1.6","1.1.7","1.2.1"
 // numeric three-part objective codes. Map those IDs at the cloud boundary only.
 const P2GROUP={p2s9:1,p2s10:2,p2s11:3,p2s12:4};
 function cloudObjectiveCode(chapter,code){
-  const group=P2GROUP[chapter],m=/^P2-(09|10|11|12)-(\\d{2})$/.exec(code);
-  if(!group||!m||Number(m[1])!==Number(chapter.slice(3)))return code;
-  return '9.'+group+'.'+Number(m[2]);
+  const group=P2GROUP[chapter],parts=String(code).split('-');
+  if(!group||parts.length!==3||parts[0]!=='P2'||parts[1]!==String(Number(chapter.slice(3))).padStart(2,'0')||!/^[0-9]{2}$/.test(parts[2]))return code;
+  return '9.'+group+'.'+Number(parts[2]);
 }
 function localObjectiveCode(chapter,code){
-  const group=P2GROUP[chapter],m=/^9\\.([1-4])\\.(\\d{1,2})$/.exec(code);
-  if(!group||!m||Number(m[1])!==group)return code;
-  return 'P2-'+String(Number(chapter.slice(3))).padStart(2,'0')+'-'+String(Number(m[2])).padStart(2,'0');
+  const group=P2GROUP[chapter],parts=String(code).split('.');
+  if(!group||parts.length!==3||parts[0]!=='9'||Number(parts[1])!==group||!/^[0-9]{1,2}$/.test(parts[2]))return code;
+  return 'P2-'+String(Number(chapter.slice(3))).padStart(2,'0')+'-'+String(Number(parts[2])).padStart(2,'0');
 }
 const CFG=window.ASP_CONFIG||{};
 const SYNC_KEYS=['cs-lo','cs-sec','cs-sim','cs-quiz','cs-hq','cs-qh','cs-bm','cs-notes','cs-papers','cs-open','cs-last','cs-ws','cs-wslimit'];
