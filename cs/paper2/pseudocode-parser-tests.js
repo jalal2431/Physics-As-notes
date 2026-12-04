@@ -301,6 +301,12 @@ var PseudocodeParserTests = (function () {
       return rejected("A[1 TO 5] ← 0", "Expected ']'");
     });
 
+    test("guide-style zero-argument CALL without parentheses parses", function () {
+      var statement = firstStatement("CALL Beep");
+      return statement && statement.type === "ProcedureCall" &&
+        statement.name === "Beep" && statement.arguments.length === 0;
+    });
+
     test("procedure call uses CALL statement", function () {
       var node = firstStatement("CALL Update(A, B)");
       return node.type === "ProcedureCall" && node.arguments.length === 2;
