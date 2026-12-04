@@ -27,6 +27,19 @@ Original[1] ← 7
 Saved ← Original
 Original[1] ← 9
 OUTPUT Saved[1], "|", Original[1]`,['7|9']);
+ok(`DECLARE Source : ARRAY[1:2] OF INTEGER
+DECLARE Destination : ARRAY[0:1] OF INTEGER
+Source[1] ← 4
+Source[2] ← 9
+Destination ← Source
+OUTPUT Destination[0], "|", Destination[1]`,['4|9']);
+ok(`PROCEDURE ChangeFirst(BYVAL Data : ARRAY[0:1] OF INTEGER)
+ Data[0] ← 99
+ENDPROCEDURE
+DECLARE Values : ARRAY[1:2] OF INTEGER
+Values[1] ← 7
+CALL ChangeFirst(Values)
+OUTPUT Values[1]`,['7']);
 ok(`TYPE StudentRecord
  DECLARE Score : INTEGER
 ENDTYPE
