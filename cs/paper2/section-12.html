@@ -187,6 +187,7 @@
 <blockquote><p>An iterative model is suitable because the customer expects requirements to change after seeing early versions. The system can be developed in cycles, and feedback from each version can be used to improve the next one.</p></blockquote>
 <p>A weak answer would be:</p>
 <blockquote><p>Iterative is good because it is flexible.</p></blockquote>
+<p>If asked why different life-cycle models are needed, explain how different constraints (such as stable requirements, changing requirements or rapid prototyping) make different models suitable. Do not merely list generic benefits of having a life cycle.</p>
 <p>The stronger answer connects flexibility to the actual scenario.</p>
 <hr>
 <h2 id="3-structure-charts">3. Structure charts</h2>
@@ -195,6 +196,7 @@
 <p>It shows:</p>
 <ul><li>the overall module hierarchy;</li><li>which modules call or depend on other modules;</li><li>how a large task is decomposed into smaller tasks;</li><li>parameters or data passed between modules;</li><li>repetition where a module is called repeatedly, if shown by the chart&#39;s notation.</li></ul>
 <p>A structure chart is a design tool. It is not a flowchart.</p>
+<p><strong>Exam precision:</strong> if the wording says a module calls either one module or another, show a selection relationship using the correct structure-chart notation. Do not draw both as unconditional sequential calls. Label relationships clearly and show repetition when required.</p>
 <h3 id="32-structure-chart-versus-flowchart">3.2 Structure chart versus flowchart</h3>
 <div class="table-wrap"><table><thead><tr><th scope="col">Structure chart</th><th scope="col">Flowchart</th></tr></thead><tbody><tr><td>Shows module hierarchy and relationships</td><td>Shows the sequence and control flow of an algorithm</td></tr><tr><td>Decomposes a system into sub-tasks</td><td>Shows steps, decisions, loops and inputs/outputs</td></tr><tr><td>Shows module interfaces and parameters</td><td>Shows how the algorithm executes</td></tr><tr><td>A box represents a module</td><td>A symbol represents an algorithm action or decision</td></tr></tbody></table></div>
 <p>Do not draw a flowchart when the question asks for a structure chart.</p>
@@ -283,6 +285,7 @@
 <h3 id="45-constructing-a-state-transition-diagram">4.5 Constructing a state-transition diagram</h3>
 <p>A systematic approach:</p>
 <ol><li>Read the scenario and identify the different conditions the system can be in.</li><li>Name each state using a noun or condition, not an action.</li><li>Identify the events that cause a change.</li><li>Draw an arrow from the current state to the new state.</li><li>Label the arrow with the event.</li><li>Check that the diagram includes all required transitions and does not contain unrelated states or events.</li></ol>
+<p><strong>Exam precision:</strong> include the initial transition arrow when a starting state is specified. Label each transition with the required input/event and output, and place the label close enough to the arrow that its meaning is clear. Represent each distinct state once, even if several transitions lead to it.</p>
 <h4 id="common-state-transition-mistakes">Common state-transition mistakes</h4>
 <ul><li>Naming an action as a state.</li><li>Naming a state as an event.</li><li>Reversing the direction of an arrow.</li><li>Omitting a required transition.</li><li>Adding states that are not relevant to the scenario.</li><li>Repeating an event as if it were a separate state.</li><li>Drawing a flowchart instead of a state-transition diagram.</li></ul>
 <hr>
@@ -390,7 +393,7 @@ NEXT Index</code></pre>
 <ul><li>return a fixed expected value;</li><li>output a message showing that it has been called;</li><li>provide a predictable response so that the rest of the system can be tested.</li></ul>
 <p>Example:</p>
 <p>A program has modules A, B and C. Module B is not ready. A stub for B can return a suitable test value so that A and C can be tested with the expected interaction.</p>
-<p>A stub is not the finished implementation. It is a temporary replacement used to allow testing to continue.</p>
+<p>A stub is not the finished implementation. It is a temporary replacement used to allow testing to continue, and it should produce a known or expected result. Do not confuse stub testing with integration testing.</p>
 <h3 id="67-alpha-testing">6.7 Alpha testing</h3>
 <p><strong>Alpha testing</strong> is testing carried out internally, usually at the developer&#39;s site, before the software is released more widely.</p>
 <p>It may be carried out by:</p>
@@ -438,6 +441,7 @@ NEXT Index</code></pre>
 <p>A test should be chosen for a reason. Random values may fail to test the important conditions.</p>
 <p>The current syllabus names:</p>
 <ul><li>normal data;</li><li>abnormal data;</li><li>extreme/boundary data.</li></ul>
+<p>If asked for test values, give specific values rather than a range. Use the syllabus labels normal, abnormal and extreme/boundary accurately, and respect the scenario&#39;s valid input domain.</p>
 <h3 id="82-normal-test-data">8.2 Normal test data</h3>
 <p><strong>Normal data</strong> is valid input that the program is expected to accept.</p>
 <p>Example: a program accepts an age from 1 to 120.</p>
