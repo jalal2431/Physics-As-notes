@@ -400,6 +400,42 @@ var PseudocodeLexerTests = (function () {
       });
     });
 
+    test("uppercase DATE format tokens are accepted", function () {
+      return tokens("D ← 04/12/2026", [
+        "IDENTIFIER:D", "OPERATOR:←", "DATE_LITERAL:04/12/2026", "EOF:null"
+      ], { dateFormat: "DD/MM/YYYY" });
+    });
+
+    test("mixed-case DATE format tokens are accepted", function () {
+      return tokens("D ← 2026-12-04", [
+        "IDENTIFIER:D", "OPERATOR:←", "DATE_LITERAL:2026-12-04", "EOF:null"
+      ], { dateFormat: "Yyyy-Mm-Dd" });
+    });
+
+    test("dot-separated DATE format is accepted", function () {
+      return tokens("D ← 2026.12.04", [
+        "IDENTIFIER:D", "OPERATOR:←", "DATE_LITERAL:2026.12.04", "EOF:null"
+      ], { dateFormat: "yyyy.mm.dd" });
+    });
+
+    test("inconsistent DATE separators are rejected", function () {
+      try {
+        PseudocodeLexer.lex("D ← 04/12-2026", { dateFormat: "dd/mm-yyyy" });
+        return "Expected inconsistent separator rejection";
+      } catch (error) {
+        return error.message.indexOf("Unsupported DATE format") !== -1;
+      }
+    });
+
+    test("repeated DATE format components are rejected", function () {
+      try {
+        PseudocodeLexer.lex("D ← 04/12/2026", { dateFormat: "dd/mm/dd" });
+        return "Expected repeated component rejection";
+      } catch (error) {
+        return error.message.indexOf("Unsupported DATE format") !== -1;
+      }
+    });
+
     test("configured DATE format validates real calendar dates", function () {
       try {
         PseudocodeLexer.lex("31/04/2026", { dateFormat: "dd/mm/yyyy" });
