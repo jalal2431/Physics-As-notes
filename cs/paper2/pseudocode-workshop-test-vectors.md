@@ -1,7 +1,7 @@
 # StudyHub Pseudocode Workshop — Regression Test Vectors
 
 **Branch:** cs/pseudocode-workshop  
-**Status:** Acceptance-test design (31 end-to-end vectors). The lexer and recursive-descent parser prototypes have 71/71 direct regression tests passing each; semantic analyser, interpreter and UI are not yet implemented.  
+**Status:** Acceptance-test design (31 end-to-end vectors). The lexer and recursive-descent parser prototypes have 72/72 lexer and 80/80 parser direct regression tests passing; semantic analyser, interpreter and UI are not yet implemented.  
 **Authority:** Cambridge 9618 pseudocode guide, 2027–2029.
 
 These are original test cases for the future lexer, parser, interpreter and UI. Expected output follows the workshop display convention: values in one OUTPUT statement are concatenated without automatic separators; each OUTPUT statement creates one line.
@@ -389,3 +389,6 @@ Latest direct test results: lexer 71/71, parser 57/57. All 13 pseudocode source 
 ## Syntax integration checkpoint — 4 December 2026
 
 Re-fetched this vector file and parsed every fenced `~~~text` block using the current syntax parser. There are 14 fenced blocks: 13 are pseudocode source examples and all 13 parse successfully; the remaining block is a tabular expected-output fixture and is intentionally not parsed as source. This verifies syntax acceptance only. Expected outputs, arithmetic semantics, built-in behaviour, file lifecycle and all other runtime assertions remain unexecuted until the semantic analyser/interpreter exists.
+
+
+Latest source syntax suite status: lexer **72/72**, parser **80/80**. The 13/13 pseudocode source-fence parse result remains syntax-only; expected-output fixture and runtime expectations are not executed.
