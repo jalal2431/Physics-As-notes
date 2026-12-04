@@ -165,3 +165,6 @@ Addressed two additional examiner-report points in the notes:
 - **Section 12 state-transition diagrams:** the worked diagram now labels transitions using input/event and resulting output/action where the scenario specifies it. The text explicitly explains the initial arrow from the start marker and keeping labels clearly associated with transitions.
 
 These refinements follow the 2023–2025 examiner-report trend audit already stored in the repository; they do not change the syllabus boundary.
+
+
+The Section 12 state-transition practice question was also strengthened: its scenario now states the system's initial state and the outputs associated with each event, and the suggested diagram includes the initial arrow plus input/output labels. This makes the worked answer test the full diagram precision identified in the multi-year examiner-report audit.
