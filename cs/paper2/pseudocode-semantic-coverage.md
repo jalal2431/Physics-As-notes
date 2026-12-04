@@ -9,8 +9,8 @@
 |---|---:|---:|---:|
 | Lexer | 83 | 81/81 passed | 2 |
 | Parser | 128 | 123/123 passed | 5 |
-| Semantic analyser | 171 | 167/167 passed | 4 |
-| **Total** | **382** | **371/371 passed** | **11** |
+| Semantic analyser | 174 | 167/167 passed | 7 |
+| **Total** | **385** | **371/371 passed** | **14** |
 
 The 371/371 result is the last recorded direct execution before the 11 new regression cases were added (and before the later test-label-only cleanup). It is historical evidence, not a pass result for the current 382-case source inventory. The current 11 added cases have not yet been executed. No GitHub Actions run was returned for the latest commits. The Vercel status check on the latest documentation commit reported a build-rate-limit/upgrade failure; it is not a test result.
 
@@ -18,9 +18,9 @@ The 371/371 result is the last recorded direct execution before the 11 new regre
 
 | ID | Requirement | Current status | Remaining work |
 |---|---|---|---|
-| SEM01 | / returns REAL, including INTEGER operands | Implemented statically | Runtime evaluation |
+| SEM01 | / returns REAL, including INTEGER operands | Static inference returns REAL; tested by acceptance into REAL and rejection when assigned to INTEGER | Runtime evaluation |
 | SEM02 | Division by zero | Pending | Runtime error and no-mutation tests |
-| SEM03 | DIV/MOD with INTEGER operands | Static operand typing implemented | Runtime quotient/remainder tests |
+| SEM03 | DIV/MOD with INTEGER operands | Static INTEGER operand checks and INTEGER result type tested for both operators; REAL operands rejected for DIV and MOD | Runtime quotient/remainder tests |
 | SEM04 | Negative DIV/MOD convention | Convention documented | Runtime tests for signs and zero |
 | SEM05 | INTEGER safe range | Lexer literal range implemented | Runtime arithmetic/input overflow |
 | SEM06 | REAL finite values | Lexer literal validation implemented | Runtime overflow/NaN tests |
@@ -295,3 +295,13 @@ Added four SEM12 static-analysis cases:
 The existing suite already checks a non-INTEGER start bound, zero STEP rejection under the workshop's documented safety rule, and NEXT identifier consistency. These tests exercise the current analyser's explicit SEM009 branches. They do not test actual loop iteration or prove inclusive runtime endpoints.
 
 Current semantic test definitions: 171. The four new SEM12 cases are part of the 11 added-but-not-yet-executed cases recorded in Section 1. Do not mark them passed until an actual direct execution is available.
+
+
+## SEM01 / SEM03 operator-result verification — 4 December 2026
+
+Added three semantic regressions:
+- INTEGER / INTEGER has a REAL result, demonstrated by rejecting assignment to an INTEGER target while the existing REAL-target case remains accepted.
+- DIV and MOD with INTEGER operands produce INTEGER results.
+- MOD rejects a REAL operand, complementing the existing DIV REAL-operand rejection.
+
+These tests directly exercise the analyser's expression-type rules; they do not evaluate numeric values or test divide-by-zero at runtime. Semantic test definitions now total 174. The seven semantic additions in this continuation (four SEM12 and three SEM01/SEM03 cases) have not yet been executed; the 167/167 result remains the last recorded execution baseline.
