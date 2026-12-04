@@ -103,3 +103,12 @@ This is a syntax-only check. It does not prove semantic correctness of every exa
 The isolated pseudocode workshop now has direct semantic regression coverage for nested record fields, array elements containing records, incompatible record assignments, and active examination Insert function metadata. The test set also verifies the eight guide-listed callable functions and their parameter/return contracts, confirms LEFT is only accepted when supplied by the active Insert, checks Insert parameter type unions and return types, and rejects Insert definitions that conflict with guide core functions.
 
 Latest direct-source suites on `cs/pseudocode-workshop`: lexer **81/81**, parser **123/123**, semantic analyser **157/157** (**361/361** total, zero failures). This was isolated direct-source execution, not CI. The Section 11 notes already explain that the current examination Insert is authoritative, that LEFT/date functions may be Insert-supplied, and that historical signatures are not guaranteed in a future paper; no chapter rewrite was necessary for this finding.
+
+
+## Control-flow and Insert metadata verification — 4 December 2026
+
+The isolated Paper 2 semantic analyser now recognises that a REPEAT loop executes its body at least once when checking function return completeness. A REPEAT body whose every path returns satisfies the return requirement; a body without a guaranteed return does not. WHILE and FOR are conservatively not treated as guaranteed-return constructs because they may execute zero times. Four regression tests cover unconditional and conditional REPEAT returns, a REPEAT without a return, and a RETURN inside WHILE.
+
+A further metadata-contract audit added SEM014 validation for malformed active Insert registries and signatures, including invalid names, missing fields, unsupported return/parameter types, and empty type unions. Six negative regression tests pass. Guide/core-function conflicts remain diagnosed separately as SEM013.
+
+Latest workshop direct-source results: lexer **81/81**, parser **123/123**, semantic analyser **167/167** (**371/371** total, zero failures). Isolated execution from fetched committed source, not CI. These are analyser verification results, not evidence that every chapter note or syllabus objective has been independently content-checked.
