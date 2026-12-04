@@ -71,11 +71,9 @@ The guide states keywords are presented in uppercase and identifiers in mixed ca
 
 ## 6. Existing implementation evidence
 
-- Lexer prototype exists.
-- Saved lexer regression suite: 77/77 passed on direct isolated execution.
-- Static grammar reference scan: 68 productions; the quick scan must account for illustrative A ... Z / a ... z character-class notation and documented semantic aliases.
-- Parser and AST builder are implemented with 81/81 direct tests; static semantic analyser is implemented with 95/95 direct tests. Interpreter, virtual file system, execution worker, editor UI and debugger are not implemented.
-- The 31 end-to-end vectors are acceptance criteria only and have not been executed.
+- Lexer, parser/AST builder and static semantic analyser are implemented. Latest direct-source suites: lexer 81/81, parser 123/123 and semantic analyser 167/167 (371/371 total, zero failures). These are isolated source executions, not CI.
+- Static grammar reference scan: 68 named productions; the scan accounts for illustrative A ... Z / a ... z character-class notation and documented semantic aliases. The production traceability matrix distinguishes direct, indirect and partial evidence; the aggregate test count is not proof that every production has an independent positive/negative pair.
+- The 31 end-to-end vectors are acceptance criteria only and have not been executed. Interpreter, virtual file system, actual runtime file I/O, execution worker, editor UI and debugger are not implemented.
 
 ## 7. Required next gates
 
