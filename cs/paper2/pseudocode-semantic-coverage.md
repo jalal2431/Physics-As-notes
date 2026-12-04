@@ -161,7 +161,7 @@ This is still static analysis. The 167 chapter programs were parsed and passed t
 
 The routine file-flow pass now stops analysing statements after an unconditional RETURN and after an IF/CASE construct that returns on every path. This prevents unreachable OPENFILE statements after all-path returns from being reported as real file leaks. Added FILECALL19 and FILECALL20; both pass. A one-branch early return that leaves a file open on another path remains conservatively UNKNOWN and produces warnings.
 
-Latest semantic direct suite: **120/120 passed**. Lexer remains 77/77 and parser 105/105.
+Latest semantic direct suite: **120/120 passed**. Lexer remains 77/77 and parser 111/111.
 
 
 ## 9. Filename literal-alias and BYREF write-back analysis — 4 December 2026
@@ -205,3 +205,8 @@ Current direct suites: lexer **77/77**, parser **105/105**, semantic analyser **
 ## 15. Latest parser-suite count — 4 December 2026
 
 The parser regression suite has since expanded to **105/105**, including leading/doubled procedure argument commas, a leading function argument comma, and rejection of bare RETURN. Semantic suite remains **120/120**; lexer remains **77/77**.
+
+
+## 16. Latest syntax suite count refresh — 4 December 2026
+
+The parser suite now has **111/111** passing tests. The latest six additions cover clause separators, file statement operands/destinations and optional NEXT identifiers. Lexer remains **77/77** and semantic analyser **120/120**.
