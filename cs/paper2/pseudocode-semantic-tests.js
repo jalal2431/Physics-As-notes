@@ -300,6 +300,21 @@
       return hasCode(analyze("PROCEDURE P()\nDECLARE LocalValue : INTEGER\nLocalValue ← 1\nENDPROCEDURE\nPROCEDURE Q()\nOUTPUT LocalValue\nENDPROCEDURE"), "SEM001");
     });
 
+    test("routine-local CONSTANT is visible in its own array bounds", function () {
+      var source = "PROCEDURE P()\nCONSTANT LocalLimit = 5\nDECLARE Values : ARRAY[1:LocalLimit] OF INTEGER\nOUTPUT Values[1]\nENDPROCEDURE\nCALL P()";
+      return noErrors(analyze(source));
+    });
+
+    test("routine-local CONSTANT does not leak into another routine", function () {
+      var source = "PROCEDURE P()\nCONSTANT LocalLimit = 5\nOUTPUT LocalLimit\nENDPROCEDURE\nPROCEDURE Q()\nDECLARE Values : ARRAY[1:LocalLimit] OF INTEGER\nENDPROCEDURE\nCALL P()\nCALL Q()";
+      return hasCode(analyze(source), "SEM001");
+    });
+
+    test("global CONSTANT is visible inside a routine", function () {
+      var source = "CONSTANT GlobalLimit = 5\nPROCEDURE P()\nDECLARE Values : ARRAY[1:GlobalLimit] OF INTEGER\nOUTPUT Values[1]\nENDPROCEDURE\nCALL P()";
+      return noErrors(analyze(source));
+    });
+
     test("array bound expressions must be INTEGER", function () {
       return hasCode(analyze("DECLARE A : ARRAY[1.5:3] OF INTEGER"), "SEM005");
     });
