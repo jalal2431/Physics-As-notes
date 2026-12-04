@@ -52,6 +52,8 @@ jobs:
 
       - name: Run Paper 2 dashboard and interactive tool regression tests
         run: node cs/paper2/dashboard-tests.js
+      - name: Run Section 12 test-data explorer behaviour tests
+        run: node cs/paper2/chapter-tools-tests.js
 
       - name: Run browser pseudocode checker integration sample
         run: node cs/paper2/pseudocode-checker-tests.js
