@@ -623,7 +623,7 @@ The guide's FOR template shows `NEXT <identifier>`, then explicitly describes re
 
 ## Current implementation status — 4 December 2026
 
-The grammar remains a design aid, not a replacement for the official Cambridge guide. The current workshop has an implemented lexer, parser and static semantic analyser. Direct suites now pass: lexer **77/77**, parser **111/111**, semantic analyser **120/120**. Routine/interprocedural file lifecycle is statically analysed, including STRING filename parameter binding, nested calls, BYVAL/BYREF reassignment and recursive-call widening.
+The grammar remains a design aid, not a replacement for the official Cambridge guide. The current workshop has an implemented lexer, parser and static semantic analyser. Direct suites now pass: lexer **77/77**, parser **115/115**, semantic analyser **122/122**. Routine/interprocedural file lifecycle is statically analysed, including STRING filename parameter binding, nested calls, BYVAL/BYREF reassignment and recursive-call widening.
 
 The PR01–PR68 production map remains the authoritative conformance backlog; a passing 111-case parser suite is not proof that every production has an independent positive/negative test. Runtime execution, virtual files, actual I/O, debugger and UI remain unimplemented. The FILE-vs-STRING wording mismatch remains unresolved.
 
@@ -636,3 +636,8 @@ The PR01–PR68 production map remains the authoritative conformance backlog; a 
 - Latest Sections 9–12 text-fence integration: 210 fences = 167 complete programs, 13 standalone expressions, 3 expression lists, and 27 excluded schematic/incomplete/non-source blocks.
 - Additional parser tests cover blank/comment-only separators between IF clauses and CASE branches, loop terminators, literal/variable CLOSEFILE operands, array/record-field READFILE destinations, and optional NEXT identifiers.
 - This remains a workshop implementation; PR01–PR68 still has partial/indirect rows and is not certified exhaustive.
+
+
+## CASE branch line-separator fix — 4 December 2026
+
+The parser now accepts the first statement in a CASE branch or OTHERWISE branch on the line after its colon. Blank lines and comment-only lines between the colon and first statement are also accepted. Four parser regressions cover both branch types. Current direct suites: lexer **77/77**, parser **115/115**, semantic analyser **122/122** (**314/314** total).
