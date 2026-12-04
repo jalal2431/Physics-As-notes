@@ -727,27 +727,27 @@
     });
     
     test("malformed Insert registry container is diagnosed", function () {
-      return hasCode(analyze("OUTPUT 1", { insertFunctions: {} }), "SEM014");
+      return hasCode(analyze("OUTPUT 1", { insertFunctions: {} }), "SEM015");
     });
 
     test("Insert metadata with an invalid return type is rejected", function () {
-      return hasCode(analyze("OUTPUT 1", { insertFunctions: [{ name: "CUSTOM", parameters: [], returnType: "VOID" }] }), "SEM014");
+      return hasCode(analyze("OUTPUT 1", { insertFunctions: [{ name: "CUSTOM", parameters: [], returnType: "VOID" }] }), "SEM015");
     });
 
     test("Insert metadata with an unsupported parameter type is rejected", function () {
-      return hasCode(analyze("OUTPUT 1", { insertFunctions: [{ name: "CUSTOM", parameters: [{ type: "BINARY" }], returnType: "INTEGER" }] }), "SEM014");
+      return hasCode(analyze("OUTPUT 1", { insertFunctions: [{ name: "CUSTOM", parameters: [{ type: "BINARY" }], returnType: "INTEGER" }] }), "SEM015");
     });
 
     test("Insert metadata with an empty parameter type union is rejected", function () {
-      return hasCode(analyze("OUTPUT 1", { insertFunctions: [{ name: "CUSTOM", parameters: [{ types: [] }], returnType: "INTEGER" }] }), "SEM014");
+      return hasCode(analyze("OUTPUT 1", { insertFunctions: [{ name: "CUSTOM", parameters: [{ types: [] }], returnType: "INTEGER" }] }), "SEM015");
     });
 
     test("Insert metadata missing required fields is diagnosed instead of silently ignored", function () {
-      return hasCode(analyze("OUTPUT 1", { insertFunctions: [{ name: "CUSTOM", parameters: [] }] }), "SEM014");
+      return hasCode(analyze("OUTPUT 1", { insertFunctions: [{ name: "CUSTOM", parameters: [] }] }), "SEM015");
     });
 
     test("Insert metadata rejects malformed function names", function () {
-      return hasCode(analyze("OUTPUT 1", { insertFunctions: [{ name: "CUSTOM NAME", parameters: [], returnType: "INTEGER" }] }), "SEM014");
+      return hasCode(analyze("OUTPUT 1", { insertFunctions: [{ name: "CUSTOM NAME", parameters: [], returnType: "INTEGER" }] }), "SEM015");
     });
 
     test("REPEAT body with an unconditional RETURN proves function completeness", function () {
