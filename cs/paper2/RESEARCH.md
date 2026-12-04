@@ -507,3 +507,12 @@ Latest workshop direct-source suites: lexer **81/81**, parser **123/123**, seman
 ## Paper 2 chapter vocabulary sweep — 4 December 2026
 
 Ran a supplementary 79-term presence check across Sections 9–12 notes against the official syllabus objectives and Paper 2-relevant pseudocode terminology. All 79 selected terms appeared in the expected chapter file. This is a mechanical presence check only, not a semantic quality or correctness review. The detailed syllabus coverage matrix and external review requirements remain authoritative.
+
+
+## Deep notes quality review checkpoint — 4 December 2026
+
+The first deep content pass found and corrected: a duplicated `DECLARE Mark : INTEGER` in the Section 11 CASE-range example; four REAL accumulator initialisers that used integer literals (Section 10 row/column/temperature totals and Section 11 product-price total); and a contradictory Section 10 linked-list insertion/deletion trace. The linked-list example now inserts Y between B and the existing X, with correct link updates and verified resulting chains before/after deletion.
+
+A syntax sweep covered all 210 explicit `text` fences: 167 parse as complete programs and 43 are intentional fragments, expressions, templates or diagrams. Ten representative complete contextual programs passed both parser and semantic analysis with no errors. Individual isolated snippets can still produce expected undeclared-identifier/type/file-lifecycle diagnostics because many are intentionally fragments or rely on context; the Function-versus-OUTPUT snippet is intentionally incorrect and asks learners to repair it.
+
+All 103 original practice questions have corresponding suggested-answer details blocks and matching closing tags. These are internal checks only. External teacher/learner review remains pending; FILE declaration syntax remains an open guide/syllabus ambiguity.
