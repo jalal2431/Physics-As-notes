@@ -49,7 +49,7 @@ The 371/371 result is the last recorded direct execution before the 11 new regre
 | SEM29 | File open/read/write/close lifecycle | Branch-aware top-level and routine/interprocedural static mode-flow implemented; FILECALL01–FILECALL29 pass | Runtime lifecycle and actual file I/O |
 | SEM30 | Guide core built-in signatures | Positive and negative type/arity cases cover RIGHT, LENGTH, MID, LCASE/UCASE, INT, RAND and EOF | Runtime function behaviour and any further guide-specific edge cases |
 | SEM31 | RAND range | Signature/type check implemented; guide range documented as [0,x) | Random runtime and boundary tests |
-| SEM32 | Task-stated DATE formats | Lexer/parser option implemented; case-insensitive tokens, consistent / - . separators, any dd/mm/yyyy order | More exam-specific format fixtures |
+| SEM32 | Task-stated DATE formats | Default dd/mm/yyyy and configurable mm/dd/yyyy, yyyy-mm-dd and dd.mm.yyyy formats; uppercase tokens, leap-year/calendar validation, year zero, punctuation and identifier-prefix boundaries tested; parser passes format options through | Additional task-specific formats only when specified by a paper/Insert |
 | SEM33 | CONSTANT literal-only rule | Parser syntax and static symbol typing implemented; INTEGER constants and arithmetic expressions are tested in ARRAY bounds | Additional constant-expression contexts and runtime evaluation |
 | SEM34 | Assignment type compatibility | Tests cover 1D/2D arrays with equal sizes despite different lower bounds, size/type mismatches, same/different record types and arrays of same/different record types | Further nested/dynamic-bound combinations and runtime copy semantics |
 | SEM35 | FILE declaration wording | Explicit unresolved diagnostic implemented | Cambridge clarification; do not invent syntax |
@@ -393,3 +393,8 @@ Added two compatibility regressions:
 Together with existing tests for 1D arrays with different lower bounds but equal size, different sizes, different element types, same/different record types, and arrays of different record types, this directly covers the guide's whole-array assignment rule (same size and data type). Runtime copy semantics remain unimplemented.
 
 Latest direct CI run: **402/402 passed** (lexer 83/83, parser 128/128, semantic 191/191), run `47350799688`, tested source commit `3d984d110143eaeaffbbf4b780d2303deec6053e`.
+
+
+## SEM32 DATE-format evidence reconciliation — 4 December 2026
+
+The earlier “more exam-specific format fixtures” note was stale. Existing lexer/parser suites already cover the default dd/mm/yyyy format, task-configurable mm/dd/yyyy and yyyy-mm-dd formats, dotted dates, uppercase format tokens, valid leap years (including century rules), invalid calendar dates, year zero, punctuation boundaries, identifier-prefix rejection and parser option pass-through. Add further formats only when an actual paper/Insert specifies them.
