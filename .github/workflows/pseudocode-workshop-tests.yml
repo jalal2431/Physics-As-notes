@@ -86,3 +86,6 @@ jobs:
 
       - name: Run transactional backup restore tests
         run: node cs/backup-tests.js
+
+      - name: Run Paper 1 source inventory and answer-data audit
+        run: node cs/paper1-audit-tests.js
