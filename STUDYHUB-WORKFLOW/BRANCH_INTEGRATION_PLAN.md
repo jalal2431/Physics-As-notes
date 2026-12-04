@@ -70,7 +70,7 @@ The current `main/resources.html` is larger and contains the later resource-libr
 
 - Complete the Paper 1 Chapters 1–4 syllabus, examiner-style worked-example and question-answer review.
 - Complete the Paper 2 Sections 9–12 content and mark-point audit, keeping Markdown/HTML parity.
-- Finish the pseudocode workshop conformance review. Current recorded direct-source suites are lexer 81/81, parser 123/123 and semantic analyser 167/167 (371 total); these are not GitHub Actions/CI results. The 68-production matrix and SEM01–SEM53 matrix still contain partial/indirect/pending items. Runtime, virtual files, actual I/O, debugger and UI remain unimplemented.
+- Finish the pseudocode workshop conformance review. The latest direct-source suites were rerun on 4 December 2026: lexer 81/81, parser 123/123 and semantic analyser 167/167 (371/371 total); these are not GitHub Actions/CI results. The 68-production matrix and SEM01–SEM53 matrix still contain partial/indirect/pending items. Runtime, virtual files, actual I/O, debugger and UI remain unimplemented.
 - Keep static source checks distinct from the later browser acceptance pass.
 
 ### 2. Build one integration branch
@@ -99,7 +99,7 @@ The goal is one coherent mainline containing all useful work, not a mechanical m
 - Vercel project: `studyhub`, project ID `prj_dq7DJErSvHCypTnWid7Rj7Wut98S`, Hobby plan.
 - Production deployment is READY on `main` commit `8c084c09bd8a2d575c805c0f8bfde58489512356`.
 - Latest READY preview found for `cs/notes-quality-upgrade`: deployment `dpl_C9Z7Uc2tfS2hqo4jSbnMhqy3yCns`, commit `d8f7a407f58fd17bf9a64d21b9c53fcebf72de8c`, URL `https://studyhub-mvu9hsvnp-jalal2431.vercel.app`, stable branch alias `https://studyhub-git-cs-notes-quality-upgrade-jalal2431.vercel.app`.
-- The branch is **7 commits ahead** of that preview's commit, affecting `cs/communication.js`, `cs/processor-fundamentals.html` and `cs/processor-fundamentals.js`. Therefore this READY preview is stale relative to the latest branch and is not suitable as final acceptance evidence.
+- The branch is **10 commits ahead** of that preview's commit, affecting `cs/communication.js`, `cs/processor-fundamentals.html` and `cs/processor-fundamentals.js`. Therefore this READY preview is stale relative to the latest branch and is not suitable as final acceptance evidence.
 - No browser test was run in this checkpoint. A fresh preview of the final integration branch should be used for later browser QA; do not create or promote a deployment during the current audit phase.
 
 ## Current safety boundary
