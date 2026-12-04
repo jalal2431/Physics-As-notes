@@ -130,7 +130,7 @@ function createRuntime(ast,options){
    case'UCASE':arity(1);if(typeof vals[0]!=='string'||vals[0].length!==1)fail('UCASE requires a CHAR.',node,'RUNTIME_FUNCTION_ARGUMENT');return vals[0].toUpperCase();
    case'INT':arity(1);if(typeof vals[0]!=='number'||!Number.isFinite(vals[0]))fail('INT requires a REAL value.',node,'RUNTIME_FUNCTION_ARGUMENT');return Math.trunc(vals[0]);
    case'RAND':arity(1);if(!Number.isInteger(vals[0])||vals[0]<0)fail('RAND requires a non-negative INTEGER upper bound.',node,'RUNTIME_FUNCTION_ARGUMENT');return Math.random()*vals[0];
-   case'EOF':{arity(1);var h=fileHandle(args[0],e);return h.mode==='READ'&&h.position>=h.lines.length;}
+   case'EOF':{arity(1);var h=fileHandle(args[0],e);if(h.mode!=='READ')fail('EOF can only be used with a file opened in READ mode.',node,'RUNTIME_FILE');return h.position>=h.lines.length;}
    default:{
     var fn=functions[k];if(!fn)fail('Function '+name+' is not defined or supported by this workshop.',node,'RUNTIME_FUNCTION');
     return invoke(fn,vals,args,e,node,true);
@@ -230,7 +230,7 @@ function createRuntime(ast,options){
    case'REAL':if(!/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(s.trim()))fail('Input "'+s+'" is not a valid REAL.',node,'RUNTIME_INPUT_TYPE');return safeNumber(Number(s),node);
    case'BOOLEAN':if(/^TRUE$/i.test(s.trim()))return true;if(/^FALSE$/i.test(s.trim()))return false;fail('Input must be TRUE or FALSE for a BOOLEAN variable.',node,'RUNTIME_INPUT_TYPE');break;
    case'CHAR':if(s.length!==1)fail('Input must contain exactly one character for a CHAR variable.',node,'RUNTIME_INPUT_TYPE');return s;
-   case'DATE':if(!/^\d{2}\/\d{2}\/\d{4}$/.test(s))fail('DATE input must use dd/mm/yyyy.',node,'RUNTIME_INPUT_TYPE');var d=s.split('/').map(Number),dt=new Date(0);dt.setFullYear(d[2],d[1]-1,d[0]);dt.setHours(0,0,0,0);if(dt.getFullYear()!==d[2]||dt.getMonth()!==d[1]-1||dt.getDate()!==d[0])fail('Input is not a valid calendar date.',node,'RUNTIME_INPUT_TYPE');return s;
+   case'DATE':if(!/^\d{2}\/\d{2}\/\d{4}$/.test(s))fail('DATE input must use dd/mm/yyyy.',node,'RUNTIME_INPUT_TYPE');var d=s.split('/').map(Number);if(d[2]<1)fail('DATE year must be at least 0001.',node,'RUNTIME_INPUT_TYPE');var dt=new Date(0);dt.setFullYear(d[2],d[1]-1,d[0]);dt.setHours(0,0,0,0);if(dt.getFullYear()!==d[2]||dt.getMonth()!==d[1]-1||dt.getDate()!==d[0])fail('Input is not a valid calendar date.',node,'RUNTIME_INPUT_TYPE');return s;
    case'STRING':return s;
    default:return s;
   }
