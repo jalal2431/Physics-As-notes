@@ -5,7 +5,7 @@
 **Status:** Parser prototype implemented; this document remains the test plan and conformance backlog.  
 **Related documents:** `pseudocode-workshop-grammar.md`, `pseudocode-workshop-grammar-coverage.md`, `pseudocode-workshop-test-vectors.md`
 
-This document turns the highest-risk grammar gaps into concrete parser-level tests. The recursive-descent parser prototype is implemented; the latest direct parser suite is 62/62 and the lexer suite is 71/71. The PR01–PR68 table remains a broader planned grammar conformance matrix; not every row is independently automated yet.
+This document turns the highest-risk grammar gaps into concrete parser-level tests. The recursive-descent parser prototype is implemented; the latest direct parser suite is 71/71 and the lexer suite is 71/71. The PR01–PR68 table remains a broader planned grammar conformance matrix; not every row is independently automated yet.
 
 ## 1. Parser test contract
 
@@ -409,9 +409,14 @@ Added direct parser tests for all six basic scalar declarations (INTEGER, REAL, 
 
 ## Latest guide-example parser regression — 4 December 2026
 
-The guide's CASE example contains `OTHERWISE : CALL Beep`, with no parentheses. Parser now accepts that exact form while retaining `CALL Beep()` and `CALL P(arguments)`. The exact guide CASE example and complete §9.1 text-file example are automated parser tests. Latest direct suites after this addition: lexer **71/71**, parser **62/62**. The PR01–PR68 matrix remains a broader backlog; this does not mean every production has independent positive and negative automated coverage.
+The guide's CASE example contains `OTHERWISE : CALL Beep`, with no parentheses. Parser now accepts that exact form while retaining `CALL Beep()` and `CALL P(arguments)`. The exact guide CASE example and complete §9.1 text-file example are automated parser tests. Latest direct suites after this addition: lexer **71/71**, parser **71/71**. The PR01–PR68 matrix remains a broader backlog; this does not mean every production has independent positive and negative automated coverage.
 
 
 ## NEXT identifier interpretation — 4 December 2026
 
-The guide prints `NEXT <identifier>` but says repeating the identifier is good practice. The parser therefore requires the `NEXT` keyword but accepts an optional identifier after it. When supplied, it is preserved for semantic/style checking; the parser does not reject a mismatch. Added regressions for bare `NEXT` and mismatched `NEXT J`. Current direct suites after this change: lexer **71/71**, parser **64/64**.
+The guide prints `NEXT <identifier>` but says repeating the identifier is good practice. The parser therefore requires the `NEXT` keyword but accepts an optional identifier after it. When supplied, it is preserved for semantic/style checking; the parser does not reject a mismatch. Added regressions for bare `NEXT` and mismatched `NEXT J`. Current direct suites after this change: lexer **71/71**, parser **71/71**.
+
+
+## Production-to-test traceability
+
+See `pseudocode-workshop-production-traceability.md` for the 68-production implementation/test map. It records direct, indirect and partial coverage; the PR01–PR68 list remains a conformance backlog, not a blanket passing claim. Latest direct suites: lexer **71/71**, parser **71/71**.
