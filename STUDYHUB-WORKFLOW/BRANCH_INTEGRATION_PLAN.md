@@ -458,3 +458,15 @@ A fresh comparison shows that `main` advanced independently by one commit, `7acf
 - Latest CI after code changes: run `47379739881`, success — lexer 83/83, parser 128/128, semantic 202/202 (413 total), backup 19, sync 12, Paper 1 structural audit 290. Later changes were documentation-only.
 - Current branch comparisons: workshop 882 ahead / 2 behind main; Paper 2 742/2; notes-quality 172/2; operating-handbook 103/2. Recheck before final integration.
 - No Pages publication, Vercel deployment, merge, rebase, Supabase setting change, production DB mutation, force update or branch deletion occurred.
+
+
+## WHILE condition side-effect analysis — 4 December 2026
+
+- Further Paper 2 file-flow review found that a WHILE condition is evaluated before each iteration, but the static file-state pass previously analysed only the first evaluation. If the condition called a function with file side effects, later effects could be missed.
+- The analyser now re-evaluates the condition in the post-body state, while retaining the constant-false short-circuit. Added FILECALL32 regression for repeated condition side effects.
+- The preceding two fixes are also retained: FILECALL30 stops after a REPEAT body guaranteed to return; FILECALL31 skips unreachable bodies of literal WHILE FALSE loops.
+- Latest semantic suite: **203/203**. Latest complete CI run `47380430904`: lexer 83/83, parser 128/128, semantic 203/203 (414/414 total), 19 backup tests, 12 sync tests, 290 Paper 1 structural checks. All passed.
+- Latest workshop code commit: `be1a32abb65ad0abaf67c559744d6d457ea90da4`; latest semantic design/coverage documentation commit: `e59bb12460784455c248335de4d5e61ebf68aab0`.
+- Hosting docs on workshop branch were updated at `e3e8bcc606c6d38d57b23b1c180c28eebb3fb646` and `2cbd3426758faf88c836fc0b0f5befe6efd317af`.
+- Current branch comparisons: workshop 884/2; Paper 2 743/2; notes-quality 172/2; operating-handbook 103/2. Main remains `88b61bbf39169798fdbffbbb44c12c283aa76dfa`.
+- No deployment, Pages publication, merge, rebase, production DB mutation, Supabase change, Vercel setting change, force update or branch deletion occurred.

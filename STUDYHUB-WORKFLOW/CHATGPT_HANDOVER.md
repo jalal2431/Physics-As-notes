@@ -1351,3 +1351,19 @@ No deployment, preview deployment, merge, rebase, production DB mutation, Supaba
 - Latest CI: https://github.com/jalal2431/StudyHub/actions/runs/47379739881 — success; lexer 83, parser 128, semantic 202 (413 total), backup 19, sync 12, Paper 1 audit 290. Subsequent edits were documentation-only.
 - Branch comparisons at checkpoint: workshop 882 ahead / 2 behind main; Paper 2 742/2; notes-quality 172/2; operating-handbook 103/2.
 - No deployment, Pages publication, merge, rebase, production DB mutation, Supabase change, Vercel setting change, force update or branch deletion occurred.
+
+
+## Latest Paper 2 static file-flow checkpoint — 4 December 2026
+
+- Fixed repeated WHILE condition analysis: the file-flow pass now re-evaluates the condition in the post-body state to account for user-defined functions called by the condition that have file side effects.
+- Retained REPEAT guaranteed-return termination and literal WHILE FALSE body skipping.
+- New regression FILECALL32 covers repeated WHILE condition side effects. Together with FILECALL30 and FILECALL31, these close the latest identified file-flow control-flow gaps.
+- Latest workshop code commit: `be1a32abb65ad0abaf67c559744d6d457ea90da4`.
+- Latest semantic coverage/design docs commit: `e59bb12460784455c248335de4d5e61ebf68aab0`.
+- Latest complete CI: https://github.com/jalal2431/StudyHub/actions/runs/47380430904 — success.
+  - Lexer 83/83; parser 128/128; semantic 203/203; total 414/414.
+  - Backup 19 tests; sync 12 tests; Paper 1 source audit 290 checks.
+- Hosting docs on workshop branch were refreshed for GitHub Pages: `CLAUDE.md`, `PLATFORM.md`, `source/cs/README.md`, and the top-level note in `cs/paper2/RESEARCH.md`. The owner-confirmed Pages URL is `https://jalal2431.github.io/StudyHub/`; owner added it to Supabase Auth Redirect URLs and retained the old Vercel redirect. Site URL not independently verified.
+- Main-only Maths Chapter 4 and hosting commits have been inspected and must be preserved in final integration. No merge/rebase has occurred.
+- Branch comparisons: workshop 884 ahead / 2 behind main; Paper 2 743/2; notes-quality 172/2; operating-handbook 103/2. Main remains `88b61bbf39169798fdbffbbb44c12c283aa76dfa`.
+- No deployment, Pages publication, merge, rebase, Supabase change, production DB mutation, Vercel setting change, force update or branch deletion occurred.
