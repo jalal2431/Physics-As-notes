@@ -1726,9 +1726,9 @@ The global cross-chapter audit is complete. The next phase is to design the Camb
 | Section 9 — Algorithm design and problem-solving | `section-9-notes.md` | `section-9.html` | 15 | 21 | Coverage and answerability review passed |
 | Section 10 — Data types and structures | `section-10-notes.md` | `section-10.html` | 30 | 51 | Coverage and answerability review passed |
 | Section 11 — Programming | `section-11-notes.md` | `section-11.html` | 26 | 34 | Coverage and answerability review passed |
-| Section 12 — Software development | `section-12-notes.md` | `section-12.html` | 31 | 47 | Coverage and answerability review passed |
+| Section 12 — Software development | `section-12-notes.md` | `section-12.html` | 31 | 49 | Coverage and answerability review passed |
 
-**Total:** 102 original practice questions and 153 syllabus checklist items across the four chapters.
+**Total:** 102 original practice questions and 155 syllabus checklist items across the four chapters.
 
 Latest content references:
 - Section 9 Markdown blob: `ff52e74be24b601ce79fc7ac303af7a21032b5d2`; HTML blob: `faabb5d112fb9e1641547458fea410a7be15e9e0`.
@@ -1803,9 +1803,9 @@ The next task is a final editorial proofread of all four chapters, followed by t
 | Section 9 — Algorithm Design and Problem-solving | `e71ea25e74b2c2001137ba662236d5801054029a` | `f76e5a9e09749f412c14328d463f6fd85c442e61` | 15 | 21 |
 | Section 10 — Data Types and Structures | `7fe52cb7742d269d25e849343ebe38f5df11a5b7` | `2a42934593859bc64f56f101d31747fb71c203a8` | 30 | 51 |
 | Section 11 — Programming | `ebd90fc07948dfb48c8b856936afd0f1a0f01d52` | `6f87a35d65effd7645d47a3899a3f6612dd5472c` | 26 | 34 |
-| Section 12 — Software Development | `c9742e063483ba23554255855b80ebe9f88f0e99` | `9274432fec06ec65e86658fa452bdfefd2018626` | 31 | 47 |
+| Section 12 — Software Development | `c9742e063483ba23554255855b80ebe9f88f0e99` | `9274432fec06ec65e86658fa452bdfefd2018626` | 31 | 49 |
 
-**Combined:** 102 original practice questions, 153 syllabus checklist items, 224 balanced Markdown code blocks, 102 expandable answer sections and 14 Mermaid diagrams.
+**Combined:** 102 original practice questions, 155 syllabus checklist items, 224 balanced Markdown code blocks, 102 expandable answer sections and 14 Mermaid diagrams.
 
 ### 34.2 Cross-chapter scope and consistency checks
 
@@ -1824,7 +1824,7 @@ The next task is a final editorial proofread of all four chapters, followed by t
 - All four HTML pages have one H1, unique IDs, valid in-page navigation, balanced details/summary and pre/code blocks, and valid code-language class markup.
 - The Paper 2 overview links all four chapters; Section 11 links forward to Section 12.
 - Static HTML counts: Section 9 = 28 pre blocks / 4 Mermaid diagrams; Section 10 = 71 / 0; Section 11 = 100 / 3; Section 12 = 25 / 7.
-- The Section 12 page has 31 questions, 47 checklist items, 13 tables and 7 Mermaid diagrams.
+- The Section 12 page has 31 questions, 49 checklist items, 13 tables and 7 Mermaid diagrams.
 - The Paper 2 branch compares 98 commits ahead and 0 behind `cs/notes-quality-upgrade`; the compare lists only the ten `cs/paper2/` files. No Paper 1 or production files were changed.
 
 ### 34.4 Internal quality decision and limitations
@@ -2034,3 +2034,8 @@ The latest source/test inventory remains **405/405 passing** (83 lexer, 128 pars
 - Successful CI run `47355445294` at commit `5709a07eb2a14e25d5e3c85a204751941359b634`: lexer 83/83, parser 128/128, semantic 198/198; **409/409 passed**.
 - All 409 test names are unique. All six implementation/test blobs match the tested commit and current workshop branch head.
 - Function return completeness remains a bounded static path analysis, not full control-flow analysis or runtime execution.
+
+
+## 2026-12-05 — Section 12 checklist inventory reconciliation
+
+The current `section-12-notes.md` contains **49** checklist entries, not 47. The latest four-chapter inventory and combined total above now use 49 for Section 12 and **155** checklist entries overall (21 + 51 + 34 + 49). The 47-item count in the earlier Section 33.4 audit is retained as a historical snapshot of that earlier file state, not the current count. The rendered Section 12 page status has also been synchronised: internal syllabus coverage and notes-only answerability review passed; external teacher, timed-student, live-browser and accessibility acceptance remain pending.
