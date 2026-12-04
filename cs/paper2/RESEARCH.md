@@ -408,3 +408,8 @@ Latest direct suites: lexer **77/77**, parser **101/101**, semantic analyser **1
 Adversarial branch tests identified a potential cross-branch contamination risk when a BYREF filename parameter was reassigned in one branch. The analyser now stores routine parameter alias bindings inside the cloned/merged abstract file state. Nested BYREF write-back is therefore branch-specific. Added tests for one-branch reassignment (uncertain identity) and same-value reassignment across both branches (definite identity).
 
 Latest direct suites: lexer **77/77**, parser **101/101**, semantic analyser **120/120** (298/298 total). This is static analysis only; no computed runtime filename values or real file I/O are implemented.
+
+
+## 77. Argument-list and RETURN parser edge cases — 4 December 2026
+
+Added parser negatives for leading and doubled procedure argument commas, leading function argument comma, and RETURN without a value. Parser suite: **105/105**; lexer: **77/77**; semantic analyser: **120/120** (302/302 total). PR37/PR38 have stronger negative evidence, while the full PR01–PR68 audit remains open.
