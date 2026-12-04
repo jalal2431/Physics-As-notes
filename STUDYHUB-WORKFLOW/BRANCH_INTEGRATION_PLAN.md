@@ -134,3 +134,12 @@ A static comparison found `sync.js`'s positional objective-code map was stale: H
 ### Chapter progress registry audit — 4 December 2026
 
 All configured syllabus section IDs and objective-to-section mappings resolve to HTML IDs. The dashboard's lab registry now matches the actual progress keys recorded by chapter scripts: Information Representation 9/9, Communication 11/11, Hardware 8/8, Processor Fundamentals 11/11. The CPU registry was corrected to include the already-recorded `bus-transfer` activity, so chapter and dashboard tool counts agree.
+
+
+### Source audit continuation — 4 December 2026
+
+- Three product branches now share identical cs/app.js and cs/sync.js blobs. The dormant Hardware fallback list was corrected to include objective 3.2.5; the active explicit mapping already had all 13 Hardware objectives.
+- Sections 9–12 HTML and Markdown notes are now byte-identical between cs/paper2-notes and cs/pseudocode-workshop. The latter retains its separate lexer/parser/semantic-analyser implementation and test assets. Use the cs/paper2-notes versions as canonical Paper 2 content in integration.
+- Fresh source checks: chapter scripts compile; Chapter 2–4 HTML/JS selector references resolve; Communication/Hardware/Processor Fundamentals source is identical across all three CS branches; MCQ structures pass (20 Communication, 25 Hardware, 20 Processor questions); subnet and logic-gate calculations spot-check correctly. Workshop suites pass 371/371 and current Paper 2 notes parse sweep passes 186/186 program/expression cases (170 + 13 + 3), with 28 intentionally excluded fragments.
+- Read-only live Supabase reconciliation: project healthy; CS migration 20261202150726 applied; eight CS tables have RLS and owner-scoped CRUD policies; shared profiles and auth sign-up trigger exist. Direct schema query confirms paper-record columns match the migration and sync payload. No database writes or migration operations were performed.
+- The product branches are still not merged. Browser QA remains deferred until after merge. The AI-team operating-handbook branch is separate documentation scope and should not be merged into the product without a separate explicit scope decision.
