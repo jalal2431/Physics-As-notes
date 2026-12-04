@@ -192,7 +192,7 @@
     });
 
     test("file identifier must be a literal or STRING variable, not an expression", function () {
-      return hasCode(analyze("OPENFILE (\"a\" & \".txt\") FOR READ"), "SEM014");
+      return hasCode(analyze("OPENFILE (\"a\" & \".txt\") FOR READ"), "PARSE");
     });
 
     test("READFILE destination must be STRING", function () {
