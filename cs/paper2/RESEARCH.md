@@ -316,3 +316,8 @@ The lexer already supported configurable component order and separators, but its
 Rechecked the 2027–2029 pseudocode guide's numeric function definition: RAND(x : INTEGER) returns a REAL in the range 0 to x, not including x. For positive x, INT(RAND(x)) therefore produces 0 through x−1. Updated Section 11 with this precise range and kept negative INT behaviour as an explicit workshop convention question.
 
 Reviewed the June 2024 Insert's additional functions: IS_NUM, ASC, CHR, DAY, MONTH, YEAR, DAYINDEX, SETDATE and TODAY. Added them to Section 11 as historical examples only, with a clear warning that the current examination Insert is authoritative and the historical set is not guaranteed in 2027. The 2023/2024 examiner reports' advice to use date functions from the Insert is now reflected in the notes.
+
+
+## 65. Active Insert function registry design — 4 December 2026
+
+The pseudocode guide defines core functions, but past Inserts add question-specific string, character, numeric and DATE functions. Reviewed the June 2024 Insert, which includes IS_NUM, ASC, CHR, DAY, MONTH, YEAR, DAYINDEX, SETDATE and TODAY, alongside the core functions. These must not become permanent reserved words or a global universal function list. The parser already treats function names as identifiers; the semantic analyser must receive the active Insert's function signatures as context and validate arity, argument types and return type. Historical functions absent from the current Insert must be diagnosed as unknown. Added SEM49–SEM53 to the semantic test plan. These are acceptance criteria only; no semantic analyser exists yet.
