@@ -26,7 +26,7 @@ This matrix is a test-planning artefact, not a claim that a parser exists. The 4
 | INPUT | All six scalar types; array/record field target; correction after invalid input | Invalid numeric, CHAR, BOOLEAN and DATE text; non-assignable target; invalid record-field input | T030/T031 design; retry/atomicity and record INPUT need explicit parser/runtime tests |
 | OUTPUT | One and many values; nested expressions; STRING concatenation | Missing expression; invalid expression; unsupported value | T001, T003, T031 partial coverage |
 | IF / ELSE | With and without ELSE; nested IF; compound Boolean conditions | Missing THEN/ENDIF; non-Boolean condition; duplicate ELSE | T005 and T026 partial; nested and malformed cases missing |
-| CASE | Single/multiple values; ranges; inline or next-line first statement; multi-line branch; nested constructs; OTHERWISE | Empty branch; duplicate/non-final OTHERWISE; incompatible selector/range; malformed label; missing ENDCASE | T006 partial; CS01–CS15 in parser test plan; not executed |
+| CASE | Single/multiple values; ranges; inline or next-line first statement; multi-line branch; nested constructs; OTHERWISE | Empty branch; duplicate/non-final OTHERWISE; incompatible selector/range; malformed label; missing ENDCASE | T006 partial; CS01–CS15 in parser test plan; CS11 explicitly rejects empty branches; not executed |
 | FOR / NEXT | Inclusive bounds; positive/negative STEP; nested loops; omitted STEP | Zero STEP; non-integer control/step; mismatched NEXT; wrong-direction zero iterations | T007–T009 and T026 partial; nested-loop tests missing |
 | REPEAT / UNTIL | Body executes at least once; nested loops | Missing UNTIL; non-Boolean condition | T010 partial; parser diagnostics missing |
 | WHILE / ENDWHILE | Zero or multiple iterations; nested loops | Missing ENDWHILE; non-Boolean condition | T010 partial; parser diagnostics missing |
@@ -36,6 +36,12 @@ This matrix is a test-planning artefact, not a claim that a parser exists. The 4
 | Diagnostics and source locations | Lexer/parser/runtime diagnostics with line and column | Missing closing delimiters/block terminators; unexpected tokens | Lexer source-location tests pass; parser/runtime tests not implemented |
 | Runtime limits and isolation | Bounded loops, recursion, arrays, output and virtual files | Limit exceeded; attempts to use non-language runtime capabilities | T028/T029 acceptance designs only; no runtime exists |
 | Debugger and UI | Statement stepping, trace, breakpoints, input pause/resume, reset, keyboard and accessibility | Invalid step state; stale trace; inaccessible controls | T027 acceptance design only; no UI exists |
+
+## Paper 2 scope reconciliation
+
+The 2027–2029 syllabus defines Paper 2 as Sections 9–12. The interpreter grammar covers the syntax needed for Sections 9–11; Section 12 contributes program-development, design and testing/maintenance knowledge rather than additional language keywords. Section 10.4 says candidates are not required to write pseudocode implementations of stacks, queues or linked lists. The full guide also contains A2 material: random-file commands/modes (RANDOM, SEEK, GETRECORD, PUTRECORD), enumerated/pointer/set types, and OOP (CLASS, PUBLIC, PRIVATE, NEW, INHERITS, SUPER). These are excluded from the Paper 2 parser.
+
+**Unresolved FILE wording:** AS syllabus §10.1 lists FILE among pseudocode data types, while guide §2.1 lists six basic types and guide §9.1 defines text-file identifiers as filename STRING literals or STRING variables. The grammar therefore does not currently treat FILE as a declared scalar type; see pseudocode-paper2-conformance-audit.md before calling the scope fully closed.
 
 ## Detailed parser test plan
 
