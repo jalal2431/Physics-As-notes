@@ -318,7 +318,7 @@ Parser regression suite now includes all six scalar declaration types and STRING
 
 ### Guide-example parser compatibility
 
-The official guide's CASE example uses `OTHERWISE : CALL Beep` without parentheses, even though its general call template shows `CALL <identifier>()`. The parser now accepts zero-argument `CALL Name` as well as `CALL Name()` and `CALL Name(arguments)`. Added exact-example regressions for the guide CASE sample and full §9.1 text-file sample. Current direct suites: lexer **71/71**, parser **62/62**.
+The official guide's CASE example uses `OTHERWISE : CALL Beep` without parentheses, even though its general call template shows `CALL <identifier>()`. The parser now accepts zero-argument `CALL Name` as well as `CALL Name()` and `CALL Name(arguments)`. Added exact-example regressions for the guide CASE sample and full §9.1 text-file sample. Current direct suites: lexer **71/71**, parser **71/71**.
 
 ### Remaining implementation boundary
 
@@ -332,4 +332,9 @@ The parser now accepts the exact guide CASE example's `CALL Beep` form without p
 
 ## FOR/NEXT conformance correction — 4 December 2026
 
-The guide's FOR example includes `NEXT <identifier>`, but its explanatory text calls repeating the identifier good practice. The parser now requires `NEXT` but allows the identifier to be omitted. If supplied, the name is preserved for a later semantic/style diagnostic; a mismatch is not rejected by the syntax parser. Tests cover bare NEXT, matching NEXT and mismatched NEXT. Direct suites: lexer **71/71**, parser **64/64**.
+The guide's FOR example includes `NEXT <identifier>`, but its explanatory text calls repeating the identifier good practice. The parser now requires `NEXT` but allows the identifier to be omitted. If supplied, the name is preserved for a later semantic/style diagnostic; a mismatch is not rejected by the syntax parser. Tests cover bare NEXT, matching NEXT and mismatched NEXT. Direct suites: lexer **71/71**, parser **71/71**.
+
+
+## Production traceability checkpoint — 4 December 2026
+
+Added `pseudocode-workshop-production-traceability.md`, mapping all 68 EBNF productions to their implementation methods and current direct/indirect/partial test evidence. It explicitly separates syntax coverage from SEM01–SEM48 semantic/runtime requirements. Latest direct suites: lexer **71/71**, parser **71/71**.
