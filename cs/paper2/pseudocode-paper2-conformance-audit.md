@@ -190,3 +190,9 @@ This verifies code-block count parity only, not byte-for-byte equivalence or vis
 The parser test plan now contains SEM01–SEM35. The new cases explicitly cover: REAL result from /; DIV/MOD conventions; numeric range errors; compatible whole-array assignment and rejected slices; records; FOR inclusive/negative-step behaviour and invalid control values; REPEAT/WHILE execution counts; CASE first-match and final OTHERWISE; BYVAL/BYREF behaviour and mode continuation; immediate RETURN and function return types; WRITE truncation, APPEND preservation, READFILE STRING destination and EOF; exact built-in signatures; RAND edge policy; task-stated DATE formats; constant literal-only and assignment typing; and FILE declaration as blocked pending authoritative syntax clarification.
 
 These are acceptance criteria only. They have not been executed because parser, semantic analyser and interpreter are not implemented.
+
+
+## Additional conformance gaps found — DATE formats and built-ins
+
+- **Task-specific DATE format:** the guide says dates are normally dd/mm/yyyy but the question may state a format explicitly. The current lexer recognises only strict dd/mm/yyyy. A configurable date-format option is required before claiming full conformance for all task-stated formats. SEM32 now records this as an implementation gap; do not claim it is supported yet.
+- **Built-in semantics:** SEM36 adds the guide's concrete string-function examples and the rule that LCASE/UCASE return non-applicable characters unchanged. SEM37 flags negative INT behaviour for explicit policy because the guide defines the integer part but illustrates only a positive argument.
