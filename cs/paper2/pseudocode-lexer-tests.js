@@ -398,6 +398,10 @@ var PseudocodeLexerTests = (function () {
       return PseudocodeLexer.lintStyle("StudentName ← studentCount + i").length === 0;
     });
 
+    test("style lint exempts guide-defined uppercase built-in function names", function () {
+      return PseudocodeLexer.lintStyle("OUTPUT LENGTH(Name), RIGHT(Text, 2), EOF(FileName)").length === 0;
+    });
+
     test("style lint warns for all-uppercase multi-character identifiers", function () {
       var diagnostics = PseudocodeLexer.lintStyle("TOTAL ← 1");
       return diagnostics.length === 1 && diagnostics[0].code === "STYLE_IDENTIFIER_MIXED_CASE";
