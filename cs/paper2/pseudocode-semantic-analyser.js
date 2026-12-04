@@ -384,6 +384,14 @@
         if ((node.indices || []).length !== targetType.dimensions.length) {
           this.addDiagnostic("SEM005", "Array access supplies " + (node.indices || []).length + " index(es), but the array has " + targetType.dimensions.length + " dimension(s).", node);
         }
+        (node.indices || []).forEach(function (index, indexPosition) {
+          var value = this.constantValue(index, scope);
+          var dimension = targetType.dimensions[indexPosition];
+          if (value !== null && dimension && dimension.lower !== null && dimension.upper !== null &&
+              (value < dimension.lower || value > dimension.upper)) {
+            this.addDiagnostic("SEM005", "Constant array index " + value + " is outside the declared bounds " + dimension.lower + " to " + dimension.upper + ".", index);
+          }
+        }, this);
         return this.recordExpressionType(node, targetType.elementType);
       case "FieldAccess":
         targetType = this.inferExpression(node.target, scope);
@@ -427,7 +435,8 @@
         }
         if (["=", "<>", "<", ">", "<=", ">="].indexOf(op) !== -1) {
           if (!isUnknown(left) && !isUnknown(right)) {
-            var comparable = (isNumeric(left) && isNumeric(right)) || sameType(left, right);
+            var comparable = left.kind === "scalar" && right.kind === "scalar" &&
+              ((isNumeric(left) && isNumeric(right)) || sameType(left, right));
             if (!comparable) this.addDiagnostic("SEM007", "Relational operands have incompatible types " + typeLabel(left) + " and " + typeLabel(right) + ".", node);
           }
           return this.recordExpressionType(node, scalar("BOOLEAN"));
@@ -440,11 +449,13 @@
         if (op === "+" || op === "-" || op === "*") {
           if (!isUnknown(left) && !isNumeric(left)) this.addDiagnostic("SEM007", op + " requires numeric operands.", node.left);
           if (!isUnknown(right) && !isNumeric(right)) this.addDiagnostic("SEM007", op + " requires numeric operands.", node.right);
+          if (isUnknown(left) || isUnknown(right) || !isNumeric(left) || !isNumeric(right)) return this.recordExpressionType(node, UNKNOWN);
           return this.recordExpressionType(node, left.name === "REAL" || right.name === "REAL" ? scalar("REAL") : scalar("INTEGER"));
         }
         if (op === "/") {
           if (!isUnknown(left) && !isNumeric(left)) this.addDiagnostic("SEM007", "/ requires numeric operands.", node.left);
           if (!isUnknown(right) && !isNumeric(right)) this.addDiagnostic("SEM007", "/ requires numeric operands.", node.right);
+          if (isUnknown(left) || isUnknown(right) || !isNumeric(left) || !isNumeric(right)) return this.recordExpressionType(node, UNKNOWN);
           return this.recordExpressionType(node, scalar("REAL"));
         }
         this.addDiagnostic("SEM007", "Unsupported binary operator '" + node.operator + "'.", node);
@@ -480,8 +491,7 @@
       var argument = args[i];
       var argType;
       if (parameter.kind === "fileIdentifier") {
-        argType = this.inferExpression(argument, scope);
-        if (!isUnknown(argType) && argType.name !== "STRING") this.addDiagnostic("SEM014", "File identifier must be a STRING literal or STRING variable.", argument);
+        this.checkFileIdentifier(argument, scope);
         continue;
       }
       if (procedureCall && parameter.mode === "BYREF" && !this.isAssignableExpression(argument, scope)) {
@@ -535,8 +545,23 @@
 
   Analyzer.prototype.checkFileIdentifier = function (node, scope) {
     var type = this.inferExpression(node, scope);
-    if (!isUnknown(type) && type.name !== "STRING") {
-      this.addDiagnostic("SEM014", "File identifier must be a STRING literal or STRING variable.", node);
+    if (!node || (node.type !== "Literal" && node.type !== "Identifier")) {
+      this.addDiagnostic("SEM014", "File identifier must be a filename STRING literal or STRING variable.", node);
+      return;
+    }
+    if (node.type === "Literal" && node.literalType !== "STRING") {
+      this.addDiagnostic("SEM014", "File identifier literal must be a STRING.", node);
+      return;
+    }
+    if (node.type === "Identifier") {
+      var symbol = lookup(scope, node.name);
+      if (!symbol || (symbol.kind !== "variable" && symbol.kind !== "constant" && symbol.kind !== "parameter")) {
+        this.addDiagnostic("SEM014", "File identifier variable '" + node.name + "' must be declared.", node);
+        return;
+      }
+      if (!isUnknown(type) && type.name !== "STRING") {
+        this.addDiagnostic("SEM014", "File identifier variable must have type STRING.", node);
+      }
     }
   };
 
@@ -595,6 +620,9 @@
         return;
       case "CaseStatement":
         var selectorType = this.inferExpression(node.selector, scope);
+        if (!isUnknown(selectorType) && selectorType.kind !== "scalar") {
+          this.addDiagnostic("SEM008", "CASE selector must be a scalar value.", node.selector);
+        }
         (node.branches || []).forEach(function (branch) {
           (branch.values || []).forEach(function (value) {
             var lowType = this.inferExpression(value.lower, scope);
@@ -665,20 +693,29 @@
     }, this);
   };
 
-  Analyzer.prototype.returnsOnAllPaths = function (body) {
-    if (!body || body.length === 0) return false;
-    var last = body[body.length - 1];
-    if (last.type === "ReturnStatement") return true;
-    if (last.type === "IfStatement") {
-      return this.returnsOnAllPaths(last.thenBody) && this.returnsOnAllPaths(last.elseBody);
+  Analyzer.prototype.statementAlwaysReturns = function (statement) {
+    if (!statement) return false;
+    if (statement.type === "ReturnStatement") return true;
+    if (statement.type === "IfStatement") {
+      return this.returnsOnAllPaths(statement.thenBody) &&
+        statement.elseBody && statement.elseBody.length > 0 &&
+        this.returnsOnAllPaths(statement.elseBody);
     }
-    if (last.type === "CaseStatement") {
-      if (!last.otherwiseBody || last.otherwiseBody.length === 0) return false;
-      var all = this.returnsOnAllPaths(last.otherwiseBody);
-      (last.branches || []).forEach(function (branch) {
+    if (statement.type === "CaseStatement") {
+      if (!statement.otherwiseBody || statement.otherwiseBody.length === 0) return false;
+      var all = this.returnsOnAllPaths(statement.otherwiseBody);
+      (statement.branches || []).forEach(function (branch) {
         if (!this.returnsOnAllPaths(branch.body)) all = false;
       }, this);
       return all;
+    }
+    return false;
+  };
+
+  Analyzer.prototype.returnsOnAllPaths = function (body) {
+    if (!body || body.length === 0) return false;
+    for (var i = 0; i < body.length; i += 1) {
+      if (this.statementAlwaysReturns(body[i])) return true;
     }
     return false;
   };
@@ -740,9 +777,11 @@
       coverage: {
         declarations: true,
         expressionTypes: true,
-        statements: true,
-        routines: true,
+        statementTypeChecks: true,
+        routineSignaturesAndReturns: true,
+        fileIdentifierTypes: true,
         fileLifecycle: false,
+        fullRuntimeSemantics: false,
         runtimeExecution: false
       }
     };
