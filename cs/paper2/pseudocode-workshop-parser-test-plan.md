@@ -128,7 +128,7 @@ The parser must not use indentation as the sole branch terminator. A CASE branch
 | NB04 | FOR inside WHILE | NEXT closes FOR; ENDWHILE closes WHILE |
 | NB05 | REPEAT inside FOR | UNTIL closes REPEAT; NEXT closes FOR |
 | NB06 | Nested FOR loops with distinct identifiers | Each NEXT matches its corresponding FOR |
-| NB07 | Mismatched NEXT identifier | Reject with both expected and actual identifier in diagnostic |
+| NB07 | Mismatched NEXT identifier | Preserve both names for a semantic/style diagnostic; omission of the optional NEXT identifier is accepted |
 | NB08 | Missing nested terminator | Report the innermost unclosed construct first; avoid misleading cascades |
 | NB09 | ELSE without unmatched IF | Reject |
 | NB10 | ENDCASE/ENDIF/ENDWHILE at top level | Reject as unexpected closing keyword |
@@ -195,7 +195,7 @@ These are not parser grammar tests. They are required semantic/interpreter accep
 | SEM11 | Record assignment/access | Compatible record assignment, valid field, unknown field | Copy compatible record; reject unknown/incompatible field |
 | SEM12 | FOR inclusive bounds | Start=end; start<end; start>end with positive STEP | One, repeated, or zero body executions according to guide |
 | SEM13 | FOR negative STEP | Start greater than end with negative STEP; overshoot | Inclusive sequence; terminate when next increment passes endpoint |
-| SEM14 | FOR invalid values | Non-INTEGER control/bounds/STEP; STEP zero; NEXT identifier mismatch | Reject with a useful diagnostic; zero STEP is a workshop safety rule |
+| SEM14 | FOR invalid values | Non-INTEGER control/bounds/STEP; STEP zero; mismatched NEXT identifier when supplied | Diagnose invalid numeric values; mismatch may be reported as a consistency warning/error; zero STEP is a workshop safety rule; omission of NEXT identifier is allowed |
 | SEM15 | REPEAT | Condition initially TRUE | Body still executes once before condition test |
 | SEM16 | WHILE | Condition initially FALSE | Body executes zero times |
 | SEM17 | CASE first match | Two overlapping labels/ranges in source order | First matching branch only; later matching branches are not executed |
@@ -322,7 +322,7 @@ The current grammar has **68 named productions**. Every production must have at 
 | PR46 | `caseBranch` | 1: OUTPUT "one" | empty branch or missing colon/value |
 | PR47 | `caseValue` | single literal or inclusive literal range | reversed or incompatible range |
 | PR48 | `otherwiseBranch` | OTHERWISE: OUTPUT "other" as final branch | empty, duplicate or non-final OTHERWISE |
-| PR49 | `forStatement` | FOR I ← 1 TO 10 STEP 2 ... NEXT I | non-integer control/bounds, missing NEXT or mismatched identifier |
+| PR49 | `forStatement` | FOR I ← 1 TO 10 STEP 2 ... NEXT or NEXT I | missing NEXT keyword; optional NEXT identifier is parsed when present, and mismatch is deferred to semantic/style diagnostics |
 | PR50 | `repeatStatement` | REPEAT ... UNTIL Done | missing body or UNTIL condition |
 | PR51 | `whileStatement` | WHILE Ready ... ENDWHILE | missing Boolean condition/body/terminator |
 | PR52 | `fileStatement` | any valid text-file operation | unknown file operation |
@@ -410,3 +410,8 @@ Added direct parser tests for all six basic scalar declarations (INTEGER, REAL, 
 ## Latest guide-example parser regression — 4 December 2026
 
 The guide's CASE example contains `OTHERWISE : CALL Beep`, with no parentheses. Parser now accepts that exact form while retaining `CALL Beep()` and `CALL P(arguments)`. The exact guide CASE example and complete §9.1 text-file example are automated parser tests. Latest direct suites after this addition: lexer **71/71**, parser **62/62**. The PR01–PR68 matrix remains a broader backlog; this does not mean every production has independent positive and negative automated coverage.
+
+
+## NEXT identifier interpretation — 4 December 2026
+
+The guide prints `NEXT <identifier>` but says repeating the identifier is good practice. The parser therefore requires the `NEXT` keyword but accepts an optional identifier after it. When supplied, it is preserved for semantic/style checking; the parser does not reject a mismatch. Added regressions for bare `NEXT` and mismatched `NEXT J`. Current direct suites after this change: lexer **71/71**, parser **64/64**.
