@@ -625,3 +625,17 @@ Added guidance for first-record/file-existence scenarios in Section 10 without i
 
 
 Updated the Section 12 state-transition practice question so the scenario supplies an initial state and explicit outputs; the suggested diagram now includes the initial arrow and input/output transition labels.
+
+
+## Consolidated quality checkpoint — 4 December 2026
+
+Latest verified snapshot:
+- Direct-source workshop tests: **371/371 passed** — lexer 81/81, parser 123/123, semantic analyser 167/167. Isolated JavaScript execution from fetched committed sources; not CI.
+- Four chapter files contain **103 original practice questions**; all 103 have matching suggested-answer details blocks and closing tags.
+- **212 explicit `text` fences** were checked by the current parser: 169 parse as complete programs; 43 are intentional expressions, syntax templates, isolated statements or diagrams. No malformed complete program was identified in this sweep.
+- Ten representative contextual complete programs passed semantic analysis with no errors. Four additional assignment checks confirmed that matching whole-record/whole-array assignments pass and mismatched array size/type assignments are rejected.
+- A separate manual trace check confirmed the Section 9 eligibility example outputs 2, the Section 10 bubble sort produces ascending order, paired sensor IDs remain attached to their readings, linear search finds index 4 and safely reports not found, and the delivery-charge example gives 27.75 for a 12.5 kg parcel.
+- A declaration scan found no remaining duplicate DECLARE/CONSTANT identifiers within individual explicit text fences.
+- Notes branch comparison from the previous checkpoint: **31 commits ahead, 0 behind**. Workshop branch: **4 commits ahead, 0 behind**.
+
+Content corrections/additions in this review include duplicate declaration removal, REAL accumulator literal corrections, linked-list link-trace correction, whole-record and whole-array assignment rules, Cambridge pseudocode presentation conventions, stack/circular-queue array traces, file first-record mode guidance, and state-transition initial/input-output labels. The FILE type declaration ambiguity remains explicitly unresolved rather than guessed. External teacher/learner review remains pending. No production merge or deployment.
