@@ -894,7 +894,7 @@
       var args = node.arguments || [];
       args.forEach(function (argument) { this.analyzeFileExpression(argument, state, scope, context); }, this);
       if (key(node.name) === "EOF") {
-        var fileKey = args.length ? this.fileKey(args[0], scope, context) : null;
+        var fileKey = args.length ? this.fileKey(args[0], scope, context, state) : null;
         var mode = fileKey ? this.fileState(state, fileKey) : "UNKNOWN";
         if (mode !== "READ") {
           this.addDiagnostic("SEM014", "EOF can only be used when the identified file is definitely open FOR READ.", node, mode === "UNKNOWN" ? "warning" : "error");
@@ -930,7 +930,7 @@
           return;
         case "ReadFileStatement":
           this.analyzeFileExpression(node.file, state, scope, context);
-          fileKey = this.fileKey(node.file, scope, context);
+          fileKey = this.fileKey(node.file, scope, context, state);
           if (fileKey && this.fileState(state, fileKey) !== "READ") {
             this.addDiagnostic("SEM014", "READFILE requires the file to be definitely open FOR READ.", node);
           }
