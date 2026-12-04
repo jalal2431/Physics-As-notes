@@ -152,3 +152,8 @@
 - Style linter now warns for non-uppercase keywords and all-lowercase/all-uppercase multi-character identifiers (`STYLE_KEYWORD_UPPERCASE`, `STYLE_IDENTIFIER_MIXED_CASE`).
 - PascalCase/camelCase and single-character conventional names are accepted. Warnings are non-blocking; identifiers remain case-insensitive.
 - Re-fetched lexer/tests and executed suite: **62/62 passed**. Latest lexer SHA: `2aafe6c3b3b30fb9cc27b25ac11296dd1c094fcc`; tests SHA: `b2dbb53f9173fe8bc10dc7e6ca593608b64e57b6`.
+
+
+## Built-in style-lint correction — 4 December 2026
+- Exempted the eight guide-defined uppercase function names RIGHT, LENGTH, MID, LCASE, UCASE, INT, RAND and EOF from mixed-case identifier warnings. They remain IDENTIFIER tokens, not keywords.
+- Added regression coverage; current direct lexer suite: **63/63 passed**. Latest lexer SHA: `c719fa33a0cb6fca9899fff595520ca651cbf2f8`; tests SHA: `6390bc83bff4712b7d9770b063719efbff085fe5`.
