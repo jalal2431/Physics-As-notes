@@ -1006,6 +1006,9 @@ Use WHILE when:
 - Placing the output inside a loop when only the final result is required.
 - Initialising a counter or total inside the loop when it should accumulate across repetitions.
 - Failing to initialise a counter or total before the loop.
+- Writing a WHILE loop whose condition never becomes FALSE because no statement updates the relevant value; this can cause an infinite loop.
+- Writing a REPEAT loop whose condition can never become TRUE; check that the body can make progress towards the stopping condition.
+- Using a FOR loop with a STEP in the wrong direction, so the loop executes zero times or does not follow the intended sequence.
 
 ---
 
@@ -1220,6 +1223,8 @@ These are not interchangeable.
 
 A function that calculates a value should normally RETURN it. If it only OUTPUTs the value, the calling program cannot use that value in a further calculation.
 
+Every possible path through a function should produce a value of the declared return type. If an IF or CASE has alternative paths, check that none can reach ENDFUNCTION without returning a value. A RETURN executes immediately, so statements after an unconditional RETURN are not reached.
+
 ### Functions using record data
 
 A function parameter can use a user-defined record type. This is useful when an array element is itself a record: select the required element using its array indices, then pass that record to the function.
@@ -1347,6 +1352,8 @@ After the call, Score becomes 11 because Number refers to the original variable.
 - If several consecutive parameters use the same passing method, the keyword may be written once for that group, as in the Swap example.
 - The argument supplied must be compatible with the parameter's type.
 - The order of arguments must match the order of parameters.
+- A BYREF argument must identify a caller variable that can be updated. Do not pass a literal (such as `10`) or a calculated expression (such as `A + 1`) when the procedure needs a reference to the caller's storage; there is no original variable for the procedure to change.
+- BYVAL is suitable when the subroutine only needs a value, including a literal or calculated expression.
 - Parameters should not be passed BYREF to a function.
 
 ## 11.5 Swap procedure using BYREF
