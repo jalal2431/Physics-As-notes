@@ -1518,6 +1518,18 @@ For an array with capacity 5:
 - each new item is stored above the previous one;
 - the top index changes when items are added or removed.
 
+Example state changes:
+
+| Operation | Stack[1] | Stack[2] | Stack[3] | Top |
+|---|---|---|---|---:|
+| Initially empty | — | — | — | 0 |
+| Push A | A | — | — | 1 |
+| Push B | A | B | — | 2 |
+| Push C | A | B | C | 3 |
+| Pop C | A | B | — | 2 |
+
+The pop removes the item at the current Top, then Top decreases. The remaining stack order is A below B.
+
 Conceptually:
 
 **Push**
@@ -1650,6 +1662,19 @@ A circular queue treats the array as if its final position connects back to its 
 When Front or Rear reaches the last array position, it can wrap around to the first position if space is available.
 
 This allows positions freed by dequeuing to be reused.
+
+Example using a five-element array:
+
+| Operation | Array contents by index 1–5 | Front | Rear |
+|---|---|---:|---:|
+| Initially empty | —, —, —, —, — | 1 | 0 |
+| Enqueue A, B, C | A, B, C, —, — | 1 | 3 |
+| Dequeue A | —, B, C, —, — | 2 | 3 |
+| Enqueue D, E | —, B, C, D, E | 2 | 5 |
+| Dequeue B | —, —, C, D, E | 3 | 5 |
+| Enqueue F (wrap around) | F, —, C, D, E | 3 | 1 |
+
+After the final operation, the logical queue order is C, D, E, F. Rear wraps from index 5 to index 1, reusing the position freed by the earlier dequeue. A simple linear queue would not reuse that position without shifting data; it could appear full when Rear reaches the final index.
 
 The important concepts are:
 - Front identifies the next item to remove.
