@@ -328,3 +328,10 @@ The pseudocode guide defines core functions, but past Inserts add question-speci
 Implemented pseudocode-semantic-analyser.js and a dedicated pseudocode-semantic-tests.js suite. Direct suite: **62/62 passed**. The prototype performs case-insensitive symbol resolution, duplicate declaration checks, scalar/array/record type resolution, constant-aware bounds, array index/dimension and constant-bound checks, record field checks, expression type inference, strict assignment compatibility, Boolean/loop/CASE type checks, routine signatures/calls/BYREF assignability/return type and return-path checks, guide built-in signatures, active Insert function registry, filename STRING literal/variable checks, READFILE STRING destination and WRITEFILE STRING data checks.
 
 Created pseudocode-semantic-analysis-design.md and pseudocode-semantic-coverage.md. SEM01–SEM53 remain a larger acceptance set; the coverage matrix distinguishes static implementation from runtime-pending requirements. No file open-mode lifecycle analyser, virtual file system, interpreter/runtime, debugger or production deployment exists.
+
+
+## 67. Branch-aware top-level file lifecycle analysis — 4 December 2026
+
+Extended the semantic analyser with a virtual static file-state map. It tracks literal filenames and STRING variable identifiers through sequential top-level statements, IF/CASE branch merges and conservative WHILE/FOR/REPEAT loop merges. It checks READFILE requires READ mode, WRITEFILE requires WRITE/APPEND, EOF requires a file definitely open FOR READ, CLOSEFILE requires open state, double-open, files left open at program exit, and filename-variable reassignment while open. File state that differs between branches becomes UNKNOWN; later unsafe operations are rejected or warned.
+
+Added 15 file lifecycle regression cases, bringing the semantic suite to **77/77 passing**. This is static analysis only: no real file I/O, no proof of WRITE truncation/APPEND persistence/EOF cursor behaviour, and no interprocedural file-state analysis inside routines. The coverage matrix now records this distinction.
