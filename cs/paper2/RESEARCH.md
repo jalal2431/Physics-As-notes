@@ -599,3 +599,10 @@ Question 14's flowchart-to-pseudocode answer used Mark without a declaration. Ad
 Corrected contextual gaps in the expression-precedence examples (declared Result), the CASE-range example (declared/input Mark), and the record-function exercise (explicit BinRecord type and Bins[1:2,1:4] array declaration). Question 23's OUTPUT-instead-of-RETURN example remains intentionally incorrect as the exercise asks learners to identify and repair it.
 
 The 20 text pseudocode blocks in the practice set were checked with the current parser and semantic analyser: 19 pass without diagnostics; the sole diagnostic is the deliberate Question 23 function that does not RETURN. Section 11 Markdown/HTML exact ordered text-block parity is 98/98, with no duplicate HTML IDs.
+
+
+## Four-chapter delivery and Section 12 contextual validation — 4 December 2026
+
+Clarified that Section 12 Q21 amends an existing program with declarations already in place, and Q24's Main variables are already declared. Contextual parser/semantic checks of Q9's header/body, Q21's amendment, Q24's function/call, and Q30's complete integrated program all passed: 4/4 with zero diagnostics.
+
+Full text-code parity recheck: Section 9 24/24, Section 10 74/74, Section 11 98/98, Section 12 19/19 — total **215/215** Markdown text fences match HTML PRE blocks in exact order after entity decoding. Four HTML pages have zero duplicate IDs and zero broken in-page anchors. This is not a full accessibility or visual browser review.
