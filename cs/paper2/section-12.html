@@ -472,14 +472,17 @@ NEXT Index</code></pre>
 <ul><li>a value outside the allowed range;</li><li>the wrong data type;</li><li>an invalid format;</li><li>a missing value;</li><li>a value that violates a validation rule.</li></ul>
 <p>For the age range 1 to 120:</p>
 <ul><li>0 is abnormal;</li><li>121 is abnormal;</li><li>a text value such as &quot;hello&quot; is abnormal if an INTEGER is required.</li></ul>
-<h3 id="84-extremeboundary-test-data">8.4 Extreme/boundary test data</h3>
-<p><strong>Extreme or boundary data</strong> tests values at or very close to the limits of an allowed range.</p>
+<h3 id="84-extreme-and-boundary-test-data">8.4 Extreme and boundary test data</h3>
+<p>These terms are related, but they are not identical.</p>
+<p><strong>Extreme test data</strong> uses valid values at the lowest or highest end of the permitted range.</p>
+<p><strong>Boundary test data</strong> checks values at, just inside or just outside a point where the program&#39;s acceptance decision changes. Boundary testing checks that the program handles the limit and the values immediately around it correctly.</p>
 <p>For a valid age range of 1 to 120:</p>
-<ul><li>1 is the lower boundary;</li><li>120 is the upper boundary;</li><li>0 is just below the lower boundary;</li><li>121 is just above the upper boundary.</li></ul>
-<p>Boundary testing checks whether the program handles the exact limits correctly.</p>
+<ul><li>1 is the lowest valid value: it is both extreme and an exact lower-boundary value.</li><li>120 is the highest valid value: it is both extreme and an exact upper-boundary value.</li><li>2 and 119 are just inside the limits and can be used as boundary-adjacent values.</li><li>0 and 121 are just outside the limits. They are abnormal values and are also useful for testing the boundaries.</li></ul>
+<p><strong>Important overlap:</strong> an exact endpoint can be described as normal because it is valid, and as extreme/boundary because it is at the edge of the permitted range. Cambridge mark schemes may accept more than one of these labels for a valid endpoint. Use the terminology requested by the question, and make sure the expected result is correct.</p>
+<p>Do not assume that every theoretically invalid value can occur in the scenario. For example, if a sensor cannot produce a negative reading, a negative number is not suitable test data for that sensor.</p>
 <h3 id="85-example-test-data-table">8.5 Example test-data table</h3>
 <p>Suppose a program accepts an INTEGER score from 0 to 100 inclusive.</p>
-<div class="table-wrap"><table><thead><tr><th scope="col">Test type</th><th scope="col">Test data</th><th scope="col">Expected result</th><th scope="col">Reason</th></tr></thead><tbody><tr><td>Normal</td><td>55</td><td>Accepted</td><td>Valid value inside the range</td></tr><tr><td>Normal</td><td>83</td><td>Accepted</td><td>Another valid value</td></tr><tr><td>Boundary</td><td>0</td><td>Accepted</td><td>Exact lower limit</td></tr><tr><td>Boundary</td><td>100</td><td>Accepted</td><td>Exact upper limit</td></tr><tr><td>Abnormal</td><td>-1</td><td>Rejected</td><td>Below the permitted range</td></tr><tr><td>Abnormal</td><td>101</td><td>Rejected</td><td>Above the permitted range</td></tr><tr><td>Abnormal</td><td>&quot;ABC&quot;</td><td>Rejected</td><td>Wrong data type</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th scope="col">Test type</th><th scope="col">Test data</th><th scope="col">Expected result</th><th scope="col">Reason</th></tr></thead><tbody><tr><td>Normal</td><td>55</td><td>Accepted</td><td>Valid value inside the range</td></tr><tr><td>Normal</td><td>83</td><td>Accepted</td><td>Another valid value</td></tr><tr><td>Extreme / boundary</td><td>0</td><td>Accepted</td><td>Lowest valid value and exact lower limit</td></tr><tr><td>Extreme / boundary</td><td>100</td><td>Accepted</td><td>Highest valid value and exact upper limit</td></tr><tr><td>Abnormal</td><td>-1</td><td>Rejected</td><td>Below the permitted range</td></tr><tr><td>Abnormal</td><td>101</td><td>Rejected</td><td>Above the permitted range</td></tr><tr><td>Abnormal</td><td>&quot;ABC&quot;</td><td>Rejected</td><td>Wrong data type</td></tr></tbody></table></div>
 <p>A test plan should state the expected result, not only the input.</p>
 <h3 id="86-isolating-one-validation-rule">8.6 Isolating one validation rule</h3>
 <p>If a question asks for invalid test data for a particular rule, the test should fail that rule while satisfying the other rules.</p>
@@ -703,6 +706,7 @@ OUTPUT Total</code></pre>
 <details>
 <summary>Suggested answer and marking guidance</summary>
 <p>(a) 55.   (b) 0.   (c) 100.   (d) -1.   (e) 101.   (f) &quot;ABC&quot;.</p>
+<p>The values 0 and 100 are both valid extreme values and exact boundary values in this example.</p>
 </details>
 <h3 id="question-19-isolate-a-validation-rule-4">Question 19 — Isolate a validation rule [4]</h3>
 <p>A password must:</p>
@@ -892,7 +896,7 @@ ENDPROCEDURE</code></pre>
 <h3 id="testing">Testing</h3>
 <div class="table-wrap"><table><thead><tr><th scope="col">Method</th><th scope="col">Key idea</th></tr></thead><tbody><tr><td>Dry run</td><td>Manually trace values</td></tr><tr><td>Walkthrough</td><td>Systematic review of logic</td></tr><tr><td>White-box</td><td>Test internal logic/paths</td></tr><tr><td>Black-box</td><td>Test inputs and outputs</td></tr><tr><td>Integration</td><td>Test combined modules</td></tr><tr><td>Alpha</td><td>Internal testing</td></tr><tr><td>Beta</td><td>External user testing</td></tr><tr><td>Acceptance</td><td>Customer decides whether requirements are met</td></tr><tr><td>Stub</td><td>Dummy replacement module</td></tr></tbody></table></div>
 <h3 id="test-data">Test data</h3>
-<ul><li>Normal: valid typical input.</li><li>Abnormal: invalid input.</li><li>Extreme/boundary: values at or close to the limits.</li><li>Always state expected results.</li><li>When testing one rule, isolate that rule.</li></ul>
+<ul><li>Normal: a valid, typical value within the permitted range.</li><li>Abnormal: invalid input, such as a value outside the permitted range or the wrong type/format.</li><li>Extreme: the lowest or highest valid value.</li><li>Boundary: values at, just inside or just outside a validation limit; just-outside values may also be abnormal.</li><li>Exact valid endpoints can be both extreme and boundary values.</li><li>Respect the scenario&#39;s actual input constraints; do not invent impossible test values.</li><li>Always state expected results.</li><li>When testing one rule, isolate that rule.</li></ul>
 <h3 id="maintenance">Maintenance</h3>
 <ul><li>Corrective: fix faults.</li><li>Adaptive: respond to a changed environment.</li><li>Perfective: improve or enhance the system.</li></ul>
 <hr>
