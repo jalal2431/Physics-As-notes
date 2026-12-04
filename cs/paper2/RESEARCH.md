@@ -101,3 +101,11 @@ Added four regressions for raw keyword spelling preservation (future uppercase s
 Re-fetched all four Section 9–12 Markdown note files and checked every fenced block labelled text, pseudocode or without a language label using the saved lexer. 210 candidate blocks: Section 9 62/62 lexed; Section 10 64/72 (8 exclusions); Section 11 38/39 (1 exclusion); Section 12 36/37 (1 exclusion). Overall **200/210 lexed**. All 10 failures were manually inspected and were non-pseudocode: delimited data examples or ASCII diagrams for stacks/queues/linked lists/structure charts. No pseudocode example was among those failures. This is not parser, type or algorithm verification; fragments can lex without being standalone programs.
 
 The earlier heuristic count of 224 fenced blocks covered all code languages. The current exact 210 count is the subset of text/pseudocode/unspecified fences sent to the lexer. A targeted syllabus-term scan found the expected vocabulary in the relevant Section 9–12 chapters, but term presence does not prove depth or accuracy.
+
+
+## 47. Markdown/HTML parity and current checkpoint — 4 December 2026
+
+- Compared the four Section 9–12 Markdown note files with their paired HTML pages. Fenced code blocks and HTML PRE blocks match exactly by count: S9 28/28, S10 71/71, S11 100/100, S12 25/25 (224 total). This is count parity, not a byte-level or browser-rendering assertion.
+- Current workshop branch checkpoint at the time of this audit: fad0b8ac52ea85a000ceb9324274670ff0b294f5.
+- Current lexer suite: 50/50. Chapter lexer pass: 200/210 text/pseudocode/unspecified fences; ten non-pseudocode diagrams/data examples excluded after manual inspection.
+- Official 2027–2029 base syllabus is Version 1; the December 2025 Version 2 update only clarifies paper routes/calculator use and does not alter the syntax inventory.
