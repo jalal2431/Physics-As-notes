@@ -749,3 +749,21 @@ Official sources:
 - Qualification page: https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-computer-science-9618/
 - Official Version 2 update: https://www.cambridgeinternational.org/Images/747147-2027-2029-syllabus-update.pdf
 - Base syllabus PDF: https://www.cambridgeinternational.org/Images/721397-2027-2029-syllabus.pdf
+
+
+## Continued cross-chapter audit — 4 December 2026
+
+### Paper 2 spot-checks
+- Section 10: manually traced the circular-queue worked sequence (enqueue A/B/C, dequeue A, enqueue D/E, dequeue B, wrap and enqueue F); the final logical order C, D, E, F and Front/Rear indices are consistent. Reviewed overflow/underflow, first enqueue/final dequeue, and the distinction between a rear index pointing at the last item versus the next free position. Re-traced linked-list insertion Question 24: Start 2 -> A(index 2) -> B(index 4) -> C(index 1); insertion at index 3 correctly sets Next[3]=1 and Next[4]=3. The file-search Question 25 checks EOF before READFILE, exits after a match, closes the file, and reports the result.
+- Section 11: rechecked Questions 17–24. Parameter/argument distinction, BYVAL copy semantics, BYREF caller-variable semantics, the two-BYREF swap, OUTPUT versus RETURN, and the integrated array loop are internally consistent. The official-guide constraints remain: BYREF parameters are for procedures, not functions; BYVAL is the default unless specified.
+- Section 12: rechecked test-strategy/test-plan distinction, valid boundary values 0 and 100 for the inclusive 0–100 mark range, abnormal values -1/101 and wrong-type input, isolated validation-rule test, maintenance classifications, and discount amendment. No correction identified in this pass.
+
+### Paper 1 audit continuation
+- Chapter 1 interactive calculations and practice answers spot-checked: base conversion, minimum signed/unsigned bit width, BCD digit encoding, Unicode U+0041 conversion, two's-complement negative values, signed overflow, bitmap pixel-data size, sound sample-size arithmetic, and RLE explanation. No numerical error identified in the reviewed examples. Sound plot control has a minimum of four points, avoiding division by zero in the sample spacing.
+- Chapter 2: verified the IPv4 subnet explorer's network/broadcast/host-range arithmetic and its special-case /31 and /32 code paths. The visible selector currently offers /8, /16 and /24–/30 only, so /31 and /32 branches are defensive code rather than user-selectable options. Confirmed the page explicitly includes the syllabus-required mobile/cell-phone network, modem, PSTN and dedicated-line hardware, and its IP classifier carefully says “outside RFC 1918 private ranges” rather than claiming every such address is publicly routable.
+- Chapter 3: confirmed the sensor table explicitly covers temperature, pressure, infra-red and sound sensors; earlier exact-phrase scans missed “Pressure” because it appears as a table-cell label rather than the phrase “pressure sensor”. The hardware page also covers the named printers, storage, VR headset, buffers and memory types.
+- Chapter 4: compared the corrected assembly instruction table with Cambridge's example instruction set. LDM/LDR/CMP immediate forms use #n; ADD/SUB have separate memory-address and #n/Bn/&n forms; numeric prefixes are explained correctly. The two-pass example's symbol addresses match its displayed source listing.
+
+### Current authority / release boundary
+- Superseding the erroneous Version 3 note: Cambridge's official qualification page and Version 2 update PDF confirm Version 2 (December 2025) is the latest published 2027–2029 syllabus update. See the correction entry above. The base PDF still identifies itself as Version 1; use it together with the official Version 2 update notice.
+- No new code edits or regression runs in this audit pass. No merge, database migration, production change or deployment.
