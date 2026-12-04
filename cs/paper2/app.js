@@ -60,8 +60,8 @@ const TOOL_NAMES={'flowchart-studio':'Flowchart studio','array-inspector':'Array
 const read=()=>get('cs-sec',{}),used=()=>get('cs-sim',{}),statuses=()=>get('cs-lo',{});
 function stateFor(id){const a=statuses()[id]||[];return a;}
 function doneCount(s){return (stateFor(s.id).filter(x=>x==='done').length);}
-function markRead(id,section){const o=read();o[id]=Array.isArray(o[id])?o[id]:[];if(!o[id].includes(section))o[id].push(section);put('cs-sec',o);}
-function markTool(id,tool){const o=used();o[id]=Array.isArray(o[id])?o[id]:[];if(!o[id].includes(tool))o[id].push(tool);put('cs-sim',o);renderProgress();}
+function markRead(id,section){const o=read();o[id]=Array.isArray(o[id])?o[id]:[];if(!o[id].includes(section))o[id].push(section);put('cs-sec',o);renderStats();renderCards();renderProgress();}
+function markTool(id,tool){const o=used();o[id]=Array.isArray(o[id])?o[id]:[];if(!o[id].includes(tool))o[id].push(tool);put('cs-sim',o);renderStats();renderCards();renderProgress();}
 function setStatus(id,index,value){const o=statuses();o[id]=Array.isArray(o[id])?o[id]:[];o[id][index]=value;put('cs-lo',o);renderStats();renderCards();renderRevision();renderProgress();}
 function progress(s){const done=doneCount(s);return {done,total:s.outcomes.length,pct:Math.round(done/s.outcomes.length*100)};}
 function renderStats(){
