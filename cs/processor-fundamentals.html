@@ -120,19 +120,23 @@
 </tbody></table></div>
 <h3>Key instructions from the syllabus example</h3>
 <div class="tablewrap"><table><thead><tr><th>Instruction</th><th>Meaning</th></tr></thead><tbody>
-<tr><td><code>LDM #n</code></td><td>Load the immediate denary/binary/hexadecimal value n into ACC.</td></tr>
-<tr><td><code>LDD address</code></td><td>Load the contents of the given memory address into ACC.</td></tr>
-<tr><td><code>LDI address</code></td><td>Use the contents at the given address as a second address; load the contents of that second address into ACC.</td></tr>
-<tr><td><code>LDX address</code></td><td>Add the contents of IX to the given address; load the contents of the calculated address into ACC.</td></tr>
-<tr><td><code>LDR #n</code></td><td>Load immediate value n into IX.</td></tr>
+<tr><td><code>LDM #n</code></td><td>Immediate addressing: load the denary number n into ACC.</td></tr>
+<tr><td><code>LDD &lt;address&gt;</code></td><td>Direct addressing: load the contents of the given memory address into ACC.</td></tr>
+<tr><td><code>LDI &lt;address&gt;</code></td><td>Indirect addressing: use the contents at the given address as a second address, then load the contents of that second address into ACC.</td></tr>
+<tr><td><code>LDX &lt;address&gt;</code></td><td>Indexed addressing: add the contents of IX to the given address, then load the contents of the calculated address into ACC.</td></tr>
+<tr><td><code>LDR #n</code></td><td>Immediate addressing: load the denary number n into IX.</td></tr>
 <tr><td><code>MOV IX</code></td><td>Copy the contents of ACC into IX.</td></tr>
-<tr><td><code>STO address</code></td><td>Store the contents of ACC at the given memory address.</td></tr>
-<tr><td><code>ADD / SUB</code></td><td>Add to / subtract from the contents of ACC.</td></tr>
-<tr><td><code>INC / DEC register</code></td><td>Add 1 to / subtract 1 from ACC or IX.</td></tr>
-<tr><td><code>JMP address</code></td><td>Jump to the given address.</td></tr>
-<tr><td><code>CMP address / #n</code></td><td>Compare ACC with the contents of a memory address or with immediate value n.</td></tr>
-<tr><td><code>CMI address</code></td><td>Indirect comparison: use the address stored at the given address.</td></tr>
-<tr><td><code>JPE / JPN address</code></td><td>Jump if the previous comparison was true / not true.</td></tr>
+<tr><td><code>STO &lt;address&gt;</code></td><td>Store the contents of ACC at the given memory address.</td></tr>
+<tr><td><code>ADD &lt;address&gt;</code></td><td>Add the contents of the given memory address to ACC.</td></tr>
+<tr><td><code>ADD #n / Bn / &amp;n</code></td><td>Add the immediate value n to ACC. The prefix identifies denary (#), binary (B) or hexadecimal (&amp;).</td></tr>
+<tr><td><code>SUB &lt;address&gt;</code></td><td>Subtract the contents of the given memory address from ACC.</td></tr>
+<tr><td><code>SUB #n / Bn / &amp;n</code></td><td>Subtract the immediate value n from ACC. The prefix identifies denary (#), binary (B) or hexadecimal (&amp;).</td></tr>
+<tr><td><code>INC / DEC &lt;register&gt;</code></td><td>Add 1 to / subtract 1 from the contents of ACC or IX.</td></tr>
+<tr><td><code>JMP &lt;address&gt;</code></td><td>Jump to the given address.</td></tr>
+<tr><td><code>CMP &lt;address&gt;</code></td><td>Compare ACC with the contents of the given memory address.</td></tr>
+<tr><td><code>CMP #n</code></td><td>Compare ACC with the denary number n.</td></tr>
+<tr><td><code>CMI &lt;address&gt;</code></td><td>Indirect comparison: use the address stored at the given address, then compare ACC with the contents of that second address.</td></tr>
+<tr><td><code>JPE / JPN &lt;address&gt;</code></td><td>After a compare instruction, jump if the comparison was true / not true.</td></tr>
 <tr><td><code>IN / OUT</code></td><td>Read a character's ASCII value into ACC / output the character whose ASCII value is in ACC.</td></tr>
 </tbody></table></div>
 </section>
