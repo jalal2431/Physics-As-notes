@@ -213,6 +213,23 @@
       return noErrors(analyze(source, options));
     });
 
+    test("registered Insert DATE function rejects an INTEGER argument", function () {
+      var options = { insertFunctions: [{ name: "MONTH", parameters: [{ type: "DATE" }], returnType: "INTEGER" }] };
+      return hasCode(analyze("OUTPUT MONTH(1)", options), "SEM010");
+    });
+
+    test("registered Insert DATE function rejects incorrect argument count", function () {
+      var source = "DECLARE D : DATE\nOUTPUT MONTH(D, 1)";
+      var options = { insertFunctions: [{ name: "MONTH", parameters: [{ type: "DATE" }], returnType: "INTEGER" }] };
+      return hasCode(analyze(source, options), "SEM010");
+    });
+
+    test("registered Insert DATE function return type is checked on assignment", function () {
+      var source = "DECLARE D : DATE\nDECLARE R : REAL\nR ← MONTH(D)";
+      var options = { insertFunctions: [{ name: "MONTH", parameters: [{ type: "DATE" }], returnType: "INTEGER" }] };
+      return hasCode(analyze(source, options), "SEM004");
+    });
+
     test("historical Insert function is unknown when absent from active Insert", function () {
       return hasCode(analyze("DECLARE D : DATE\nOUTPUT MONTH(D)"), "SEM013");
     });
