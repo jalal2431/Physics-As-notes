@@ -50,7 +50,7 @@ const paper2Anchors = {
 for (const [file, anchor] of Object.entries(paper2Anchors)) {
   const page = read('cs/paper2/' + file);
   assert.ok(page.includes('id="' + anchor + '"'), file + ' must contain the linked practice anchor');
-  assert.ok(paper2Index.includes('href="' + file + '"'), 'Paper 2 dashboard must link to ' + file);
+  assert.ok(paper2App.includes("href:'" + file + "'"), 'Paper 2 dashboard data must link to ' + file);
 }
 
 assert.ok(paper2Index.includes('Draft in progress') && paper2Index.includes('Do not treat this section as final'), 'Section 12 must remain clearly labelled as a draft');
