@@ -438,25 +438,28 @@
     });
 
     test("FILECALL21 STRING filename variable assigned a literal aliases the literal file identity", function () {
-      return noErrors(analyze("DECLARE F : STRING\\nDECLARE Line : STRING\\nF ← \\"a.txt\\"\\nOPENFILE F FOR READ\\nREADFILE \\"a.txt\\", Line\\nCLOSEFILE \\"a.txt\\""));
+      return noErrors(analyze("DECLARE F : STRING\nDECLARE Line : STRING\nF ← \"a.txt\"\nOPENFILE F FOR READ\nREADFILE \"a.txt\", Line\nCLOSEFILE \"a.txt\""));
     });
 
     test("FILECALL22 a literal-opened file can be read and closed through a variable assigned that literal", function () {
-      return noErrors(analyze("DECLARE F : STRING\\nDECLARE Line : STRING\\nF ← \\"a.txt\\"\\nOPENFILE \\"a.txt\\" FOR READ\\nREADFILE F, Line\\nCLOSEFILE F"));
+      return noErrors(analyze("DECLARE F : STRING\nDECLARE Line : STRING\nF ← \"a.txt\"\nOPENFILE \"a.txt\" FOR READ\nREADFILE F, Line\nCLOSEFILE F"));
     });
 
     test("FILECALL23 filename aliases propagate through STRING-to-STRING assignment", function () {
-      return noErrors(analyze("DECLARE F : STRING\\nDECLARE G : STRING\\nDECLARE Line : STRING\\nF ← \\"a.txt\\"\\nG ← F\\nOPENFILE \\"a.txt\\" FOR READ\\nREADFILE G, Line\\nCLOSEFILE G"));
+      return noErrors(analyze("DECLARE F : STRING\nDECLARE G : STRING\nDECLARE Line : STRING\nF ← \"a.txt\"\nG ← F\nOPENFILE \"a.txt\" FOR READ\nREADFILE G, Line\nCLOSEFILE G"));
     });
 
     test("FILECALL24 different branch filename values are not treated as one definite alias", function () {
-      var source = "DECLARE F : STRING\\nDECLARE Line : STRING\\nIF TRUE THEN\\nF ← \\"a.txt\\"\\nELSE\\nF ← \\"b.txt\\"\\nENDIF\\nOPENFILE \\"a.txt\\" FOR READ\\nREADFILE F, Line\\nCLOSEFILE \\"a.txt\\"";
+      var source = "DECLARE F : STRING\nDECLARE Line : STRING\nIF TRUE THEN\nF ← \"a.txt\"\nELSE\nF ← \"b.txt\"\nENDIF\nOPENFILE \"a.txt\" FOR READ\nREADFILE F, Line\nCLOSEFILE \"a.txt\"";
       return hasCode(analyze(source), "SEM014");
     });
 
     test("FILECALL25 changing a filename after opening does not erase the original open-file identity", function () {
-      var source = "DECLARE F : STRING\\nF ← \\"a.txt\\"\\nOPENFILE F FOR READ\\nF ← \\"b.txt\\"\\nCLOSEFILE \\"a.txt\\"";
-      return hasCode(analyze(source), "SEM014") && !hasCode(analyze(source), "SEM014", "File 'a.txt' is still open");
+      var source = "DECLARE F : STRING\nF ← \"a.txt\"\nOPENFILE F FOR READ\nF ← \"b.txt\"\nCLOSEFILE \"a.txt\"";
+      var result = analyze(source);
+      return hasCode(result, "SEM014") && !result.diagnostics.some(function (item) {
+        return item.message.indexOf("File 'a.txt' is still open at the end") !== -1;
+      });
     });
 
     return {
