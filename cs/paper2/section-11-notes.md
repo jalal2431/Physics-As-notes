@@ -1562,7 +1562,7 @@ The function returns the result; the main program decides what to do with it.
 | Using `/` when integer division is required | Division returns REAL | Use DIV for the integer quotient |
 | Using DIV when a decimal result is needed | Fractional part is discarded | Use `/` and a REAL result |
 | Confusing DIV and MOD | One gives quotient, the other remainder | Check what the question asks for |
-| Forgetting parentheses | The expression may be evaluated in an unintended order | Group complex expressions explicitly |
+| Forgetting parentheses | The expression may be evaluated in an unintended order | Group complex expressions explicitly, e.g. `(Num1 + Num2 + Num3) / 3` for an average |
 | Using CALL for a function | Functions return values and are used in expressions | Use the function call directly |
 | Using OUTPUT instead of RETURN | OUTPUT displays; RETURN sends a value back from a function | Use RETURN in the function |
 | Using RETURN in a procedure | Procedures do not return a value | Use OUTPUT or update parameters as required |
@@ -1580,6 +1580,8 @@ The function returns the result; the main program decides what to do with it.
 | Using CALL before a function name | CALL is for procedures; a function returns a value | Use the function directly in an expression or assignment |
 | Adding RETURNS and parameter types to a function call | The header defines the function interface; the call supplies arguments only | Write Result ← FunctionName(Argument1, Argument2) |
 | Using a language-specific method not shown in the Insert | It may not be valid Cambridge pseudocode | Use only guide functions or functions/operators supplied in the Insert |
+| Using `X` as a multiplication symbol | `X` is not the pseudocode multiplication operator | Use `*` |
+| Using `LEFT` when the Insert specifies `MID` | The required function and its parameters are question-specific | Use the exact function name and signature in the Insert |
 | Using + to concatenate strings | + is arithmetic addition | Use & for string concatenation |
 | Using a comma instead of AND in a Boolean condition | Commas separate OUTPUT items, not Boolean tests | Write each comparison explicitly and join with AND |
 | Treating a STRING as an ARRAY | String positions are accessed with string functions | Use MID/LEFT/RIGHT as specified by the guide or Insert |
@@ -1589,6 +1591,66 @@ The function returns the result; the main program decides what to do with it.
 | Putting OTHERWISE before another CASE branch | OTHERWISE must be last | Place it at the end |
 | Forgetting to initialise a flag before a loop | The loop may start or stop incorrectly | Set the flag before the loop |
 | Duplicating long blocks of code | Changes must be made in several places | Consider a procedure or function |
+
+
+
+### Specific traps highlighted in the 2025 Paper 22 examiner report
+
+These examples turn common marking comments into checks you can apply before submitting an answer.
+
+**1. Compare values before joining conditions**
+
+Incorrect:
+```text
+IF Num1 AND Num2 < 0 THEN
+```
+
+Correct, if the intention is to test whether both values are negative:
+```text
+IF Num1 < 0 AND Num2 < 0 THEN
+```
+
+AND joins BOOLEAN expressions, not assignments or OUTPUT items. A numeric variable such as `Num1` is not itself a BOOLEAN condition; write the comparison explicitly.
+
+**2. Do not use EOF as a FOR-loop limit**
+
+Incorrect:
+```text
+FOR Count ← 1 TO EOF("TimeTaken.txt")
+```
+
+EOF returns BOOLEAN, not INTEGER. Open the file in READ mode and use a condition-controlled loop:
+```text
+DECLARE LineOfText : STRING
+OPENFILE "TimeTaken.txt" FOR READ
+WHILE NOT EOF("TimeTaken.txt")
+    READFILE "TimeTaken.txt", LineOfText
+    OUTPUT LineOfText
+ENDWHILE
+CLOSEFILE "TimeTaken.txt"
+```
+
+**3. Do not use LENGTH on an ARRAY**
+
+LENGTH accepts a STRING. It does not return an array's element count. Use the array's declared or question-provided bounds:
+```text
+DECLARE Loyalty : ARRAY[1:100] OF INTEGER
+DECLARE Index : INTEGER
+
+FOR Index ← 1 TO 100
+    OUTPUT Loyalty[Index]
+NEXT Index
+```
+
+**4. Keep 2D indexing and OUTPUT separators correct**
+
+Use one pair of square brackets for a 2D array, with the two indices separated by a comma. Use a comma in OUTPUT to display separate values; use `&` only when joining STRING values. Do not use AND as an OUTPUT separator.
+
+```text
+OUTPUT Loyalty[Index, 1], "has loyalty points above 10"
+```
+
+These are targeted examples from the May/June 2025 Paper 22 examiner report, not a prediction that the same questions will appear again.
 
 ---
 
