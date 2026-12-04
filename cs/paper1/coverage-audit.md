@@ -20,11 +20,11 @@ The syllabus specifies Paper 1 as a 75-mark, 1 hour 30 minute written paper asse
 
 | Chapter bank | Source | MCQs | Structured questions | Labelled structured marks |
 |---|---|---:|---:|---:|
-| Information representation | `cs/chapter.js` | 15 | 13 | 48 |
+| Information representation | `cs/chapter.js` | 16 | 14 | 51 |
 | Communication | `cs/communication.js` | 26 | 17 | 72 |
 | Hardware | `cs/hardware.js` | 30 | 20 | 88 |
 | Processor Fundamentals | `cs/processor-fundamentals.js` | 26 | 15 | 67 |
-| **Total** | 4 source files | **97** | **65** | **275** |
+| **Total** | 4 source files | **98** | **66** | **278** |
 
 The banks contain original StudyHub-authored questions and suggested answers. They are not copied from Cambridge papers.
 
@@ -34,7 +34,7 @@ This is a source-level presence map. A topic being represented by one or more qu
 
 ### 1. Information representation
 
-The Chapter 1 bank includes:
+The Chapter 1 bank includes: one’s- and two’s-complement representations, including a direct one’s-complement MCQ and a structured conversion/range comparison.
 - Binary/denary/hexadecimal conversion, BCD, binary prefixes, signed two's complement, overflow and minimum bit-width calculations.
 - ASCII/extended ASCII/Unicode, bitmap resolution and colour depth, vector objects/properties/drawing lists.
 - Sound sampling rate/resolution, channels and raw data-size calculations.
@@ -97,7 +97,7 @@ Latest CI structural result: **279 Paper 1 source-audit checks passed** on works
 
 ## 5. Remaining review and release work
 
-1. Complete independent item-by-item review of all 97 MCQs and 65 structured questions against the current syllabus and official subject terminology.
+1. Complete independent item-by-item review of all 98 MCQs and 66 structured questions against the current syllabus and official subject terminology.
 2. Check every calculation, answer index, distractor, explanation and suggested marking point; record corrections and unresolved judgement calls.
 3. Check topic balance and command-word variety without treating practice-bank totals as a Cambridge paper blueprint.
 4. Add dedicated question banks for sections 5–8 before describing StudyHub as complete for Paper 1.
