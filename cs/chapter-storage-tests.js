@@ -49,4 +49,19 @@ for (const page of pages) {
     assert.ok(source.includes("normaliseHistoryArray(get('cs-qh',[]))"));
   });
 }
+const syncSource = fs.readFileSync(__dirname + "/sync.js", "utf8");
+const siteLine = syncSource.split(/\r?\n/).find(item => item.startsWith("const SITE="));
+assert.ok(siteLine, "sync.js must define the path-aware Supabase return URL");
+function siteFor(pathname) {
+  const context = { location: { origin: "https://jalal2431.github.io", pathname } };
+  vm.runInNewContext(siteLine + "\nglobalThis.result = SITE();", context);
+  return context.result;
+}
+run("root portal callback stays under the GitHub Pages project path", () => {
+  assert.equal(siteFor("/StudyHub/index.html"), "https://jalal2431.github.io/StudyHub/index.html");
+});
+run("CS chapter callbacks return to the CS hub under the project path", () => {
+  assert.equal(siteFor("/StudyHub/cs/communication.html"), "https://jalal2431.github.io/StudyHub/cs/index.html");
+  assert.equal(siteFor("/StudyHub/cs/processor-fundamentals.html"), "https://jalal2431.github.io/StudyHub/cs/index.html");
+});
 console.log("CHAPTER STORAGE SAFETY: " + tests + " tests completed");
