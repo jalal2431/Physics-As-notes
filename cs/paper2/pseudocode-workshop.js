@@ -69,7 +69,8 @@ function run(){
 }
 $('pw-run').addEventListener('click',run);
 $('pw-test').addEventListener('click',runExampleTests);
-$('pw-load').addEventListener('click',()=>{const name=$('pw-example').value;source.value=examples[name]||examples['Running total'];output.textContent='Example loaded. Add inputs if required, then run it.';showMessage(status,'Ready to run.','');});
+$('pw-load').addEventListener('click',()=>{const name=$('pw-example').value;source.value=examples[name]||examples['Running total'];output.textContent='Example loaded. Add inputs if required, then run it.';testResults.textContent='Example loaded. Run its test cases to check this version.';showMessage(status,'Ready to run.','');});
+source.addEventListener('input',()=>{testResults.textContent='Code changed. Run the example test cases again to check this version.';});
 $('pw-reset').addEventListener('click',()=>{lastResult=null;traceIndex=-1;output.textContent='';diagnostics.textContent='';renderVariables([],[]);renderTrace();$('pw-files-output').textContent='';showMessage(status,'Workspace reset. Your source code is unchanged.','');});
 $('pw-prev').addEventListener('click',()=>selectTrace(Math.max(0,traceIndex-1)));
 $('pw-next').addEventListener('click',()=>selectTrace(Math.min((lastResult.trace||[]).length-1,traceIndex+1)));
