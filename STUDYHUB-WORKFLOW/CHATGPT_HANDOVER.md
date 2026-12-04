@@ -1252,3 +1252,15 @@ The immediate predecessor CI run failed because the numeric-string validator reg
 6. Reconcile all active branches and the two newer main commits only after the audits are complete, then request owner approval before updating main.
 
 No deployment, preview deployment, merge, rebase, production DB mutation, Supabase setting change, Pages setting change, Vercel setting change, force update or branch deletion was performed by ChatGPT during this work.
+
+
+## Follow-up checkpoint — Paper 1 uniqueness audit and sync regression hardening — 4 December 2026
+
+- Latest workshop code commit at the time of this checkpoint: `755ca2fbf88f77aa083fc424b6d0d7697acbfcc4`.
+- The Paper 1 audit now rejects duplicate MCQ prompts, duplicate structured-question prompts and duplicate options within a four-option MCQ. Negative signs are preserved during normalisation to avoid false positives for arithmetic distractors.
+- Latest verified CI: workflow run `47375550879`, **411/411** lexer/parser/semantic tests (83 lexer, 128 parser, 200 semantic), backup suite passed, four sync-state resilience tests passed, and **279 Paper 1 structural checks passed**.
+- Paper 1 inventory: 97 MCQs, 65 structured questions, 275 labelled practice marks across Information Representation, Communication, Hardware and Processor Fundamentals. This is explicitly partial coverage of syllabus sections 1–4; sections 5–8 are not yet developed.
+- The latest Paper 1 coverage audit is saved on `cs/pseudocode-workshop` at `c51b020e122cbb6926a5fee88573ea0b14ca6984`.
+- No application deployment, Pages publication, merge, rebase, Supabase mutation, Vercel setting change, production DB mutation, force update or branch deletion occurred.
+- Main remains at `88b61bbf39169798fdbffbbb44c12c283aa76dfa` and the workshop branch was 864 commits ahead / 2 behind at the latest comparison. Recheck exact ahead/behind values before final integration.
+- Continue independent examiner review, Paper 1 sections 5–8 planning, Paper 2 active Insert source verification, sync concurrency review, and browser/mobile acceptance before proposing integration.

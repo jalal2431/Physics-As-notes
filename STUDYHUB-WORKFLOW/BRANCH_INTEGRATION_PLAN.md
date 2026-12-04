@@ -376,3 +376,12 @@ A fresh comparison shows that `main` advanced independently by one commit, `7acf
 - The failed run on the immediately preceding commit `cc231a6a4dcaeb1add78a1d239579397b0faa82c` exposed an over-escaped digit-validation regex in the new numeric-string handling. It was corrected in `4197fbefb25afc9928e22f47590d29d447e923e7`, and the full workflow passed. The earlier malformed-test-fixture syntax failures were also corrected before the latest green run; no known failing test remains at the verified head.
 - **No deployment, preview deployment, merge, rebase, production DB change, Pages setting change, Supabase setting change, Vercel setting change, force update or branch deletion was performed by ChatGPT.** Continue isolated work. Because Pages publishes from `main`, any merge/push to main is a public release and requires explicit owner approval.
 - Remaining high-priority work: independent item-by-item examiner review of the 97/65 Paper 1 bank; complete Paper 1 sections 5–8 or clearly scope the product as chapters 1–4; continue Paper 2 semantic/Insert integration review using only authentic Insert material; deeper sync retry/concurrency review; browser/mobile acceptance; and final branch reconciliation including the two newer main commits.
+
+
+## Paper 1 audit strengthening — 4 December 2026
+
+- The Paper 1 structural audit now checks duplicate MCQ prompts and duplicate structured-question prompts within each chapter bank.
+- It also verifies that all four options in every MCQ are non-empty and unique after normalisation. The normaliser preserves negative signs so mathematically distinct choices such as `3 + 2` and `−3 + 2` are not treated as duplicates.
+- Latest verified run: **279 Paper 1 source-audit checks passed**, workflow `47375550879`, workshop commit `755ca2fbf88f77aa083fc424b6d0d7697acbfcc4`. The same run passed 411/411 lexer/parser/semantic tests, the transactional backup suite and all four sync-state tests.
+- Coverage inventory remains 97 MCQs, 65 structured questions and 275 labelled practice marks across Chapters 1–4 only. This is still not complete Paper 1 coverage because syllabus sections 5–8 remain outstanding.
+- Updated `cs/paper1/coverage-audit.md` on `cs/pseudocode-workshop` at commit `c51b020e122cbb6926a5fee88573ea0b14ca6984`.
