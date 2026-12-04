@@ -38,6 +38,7 @@ assert.ok(read('cs/paper2/section-11.html').includes('href="workshop.html"'), 'S
 assert.ok(p2.includes('103 original exam-style questions'), 'Paper 2 dashboard must disclose the total original practice bank size');
 assert.ok(p2.includes('<option value="p2">General Paper 2</option>'), 'General Paper 2 attempts must be tagged separately from Paper 1');
 assert.ok(p2App.includes('function isPaper2Attempt(x)') && p2App.includes('&&isPaper2Attempt(x)'), 'Paper 2 attempt log must exclude Paper 1 entries and retain unassigned Paper 2 component entries');
+assert.ok(p2App.includes("x=>x&&x.rev&&isPaper2Attempt(x)") && p2App.includes('filter(isPaper2Attempt).length'), 'Paper 2 revision queue and progress totals must use the same attempt classifier as the log');
 const matcherStart = p2App.indexOf('function isPaper2Attempt(x){');
 const matcherEnd = p2App.indexOf('\n', matcherStart);
 const matcherSource = matcherStart >= 0 ? p2App.slice(matcherStart, matcherEnd) : '';
