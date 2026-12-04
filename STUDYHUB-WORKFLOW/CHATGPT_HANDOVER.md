@@ -961,3 +961,8 @@ The CS migration creates only the eight `cs_*` tables and deliberately does not 
 ### Objective-progress mapping regression fixed — 4 December 2026
 
 A static comparison found `sync.js`'s positional objective-code map was stale: Hardware omitted `3.2.5`; Processor omitted `4.1.9` and included an incorrect `4.2.6`, shifting cloud progress identity for later CPU objectives. Regenerated `LOC` from the dashboard's objective-code arrays and copied the corrected `cs/sync.js` to all three active CS branches. Exact mapping now passes for all 62 learning outcomes, and a simulated save/restore round trip passes 62/62. The CS migration remains unapplied; before enabling cloud sync, inspect for any pre-existing rows written under the old mapping and repair them if necessary.
+
+
+### Chapter progress registry audit — 4 December 2026
+
+All configured syllabus section IDs and objective-to-section mappings resolve to HTML IDs. The dashboard's lab registry now matches the actual progress keys recorded by chapter scripts: Information Representation 9/9, Communication 11/11, Hardware 8/8, Processor Fundamentals 11/11. The CPU registry was corrected to include the already-recorded `bus-transfer` activity, so chapter and dashboard tool counts agree.
