@@ -824,3 +824,12 @@ The CS migration creates only the eight `cs_*` tables and deliberately does not 
 - Isolated tests: backup validator **10/10** cases passed (valid, empty, null legacy values, malformed object/array shapes, malformed nested values and oversized notes). Import-flow harness **3/3** passed (invalid backup makes no changes; cancelled import makes no changes; confirmed valid import replaces only allowed keys and reloads). Updated `cs/app.js` and `cs/sync.js` both pass isolated JavaScript syntax compilation.
 - Synced both files to `cs/paper2-notes` and `cs/pseudocode-workshop`; all three active CS branches are intended to carry identical Paper 1/dashboard source files.
 - No browser test, database migration, merge, deployment or production change. Cloud account sync remains unconfigured until the project owner deliberately supplies config and verifies the shared profile dependency and CS migration.
+
+
+## 2026-12-04 — Critical objective-progress sync mapping correction
+
+- A cross-check of dashboard `CH.codes` against the sync layer's positional `LOC` map found a real defect. Hardware had 13 objectives in the dashboard but only 12 in `LOC`, omitting `3.2.5`. Processor Fundamentals had a shifted code sequence: `4.1.9` was missing and an incorrect `4.2.6` appeared; all CPU objectives from that position onward could be attributed to the wrong code during cloud save/restore.
+- Regenerated the `sync.js` `LOC` map from the dashboard's authoritative code arrays: Hardware now includes `3.2.5`; CPU now uses `4.1.1`–`4.1.9`, `4.2.1`–`4.2.5`, and `4.3.1`–`4.3.3`. Added a source comment that LOC order must remain identical to `app.js` because local progress is positional.
+- Synced the corrected `cs/sync.js` to `cs/notes-quality-upgrade`, `cs/paper2-notes` and `cs/pseudocode-workshop`.
+- Regression check: all four chapters now match exactly (17/17 Information Representation, 15/15 Communication, 13/13 Hardware, 17/17 Processor Fundamentals). A simulated save-to-code and code-to-index restore round trip passed for **62/62 objectives**.
+- The CS migration has not been applied and Vercel cloud configuration is absent. Before enabling sync, verify whether any CS cloud rows already exist; if they do, inspect and repair rows written under the old CPU mapping rather than silently treating them as valid. No cloud data was changed.
