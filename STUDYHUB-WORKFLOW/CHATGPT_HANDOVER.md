@@ -775,3 +775,10 @@ Four context-dependent data-structure answers were tested with their stated surr
 - Section 10 Q31 still parses and passes semantic analysis with zero diagnostics; four independent algorithm traces confirm sorted order and preserved reading/ID pairs.
 - Latest direct workshop suites remain 371/371 (lexer 81/81, parser 123/123, semantic 167/167), zero failures. No workshop code changed in this notes-only pass; this is not CI.
 - Current checkpoint before this handover refresh: 6e977dbff37faa2b0b9811751187a747b76a8f0d.
+
+
+## Section 12 life-cycle model selection checkpoint — 4 December 2026
+
+- Added an explicit distinction between why a development life cycle is used and why different life-cycle models are needed. The latter requires reference to differing project constraints, not generic benefits such as organisation or testing.
+- Revised Q5 so the suggested answer selects Iterative as the primary choice and justifies it from the scenario. RAD is retained as a separately justifiable alternative, not listed as a second unexplained choice.
+- Updated Section 12 Markdown and HTML together. Evidence: June 2025 Paper 22 examiner report notes candidates often answered the general purpose of a life cycle instead of the need for different models.
