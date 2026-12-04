@@ -918,6 +918,61 @@ Do not write only “the second algorithm is faster” without explaining why.
 
 ---
 
+## 4.8 Sorting paired data and using an early-exit loop
+
+Sometimes one array stores a **key value** while another stores information that belongs to that value. For example, SensorReading[Index] may store a reading while SensorID[Index] stores the sensor that produced it.
+
+If the readings are sorted, the identifiers must move with them. Otherwise the final list would associate readings with the wrong sensors.
+
+Example: sort five readings into ascending order, stopping early if a complete pass makes no swaps.
+
+~~~text
+DECLARE SensorReading : ARRAY[1:5] OF INTEGER
+DECLARE SensorID : ARRAY[1:5] OF STRING
+DECLARE Swapped : BOOLEAN
+DECLARE Pass : INTEGER
+DECLARE Index : INTEGER
+DECLARE TempReading : INTEGER
+DECLARE TempID : STRING
+CONSTANT N = 5
+
+Swapped ← TRUE
+Pass ← 1
+
+WHILE Pass < N AND Swapped = TRUE
+    Swapped ← FALSE
+    FOR Index ← 1 TO N - Pass
+        IF SensorReading[Index] > SensorReading[Index + 1] THEN
+            TempReading ← SensorReading[Index]
+            SensorReading[Index] ← SensorReading[Index + 1]
+            SensorReading[Index + 1] ← TempReading
+
+            TempID ← SensorID[Index]
+            SensorID[Index] ← SensorID[Index + 1]
+            SensorID[Index + 1] ← TempID
+
+            Swapped ← TRUE
+        ENDIF
+    NEXT Index
+    Pass ← Pass + 1
+ENDWHILE
+~~~
+
+Why each part matters:
+
+1. The outer WHILE loop allows the algorithm to stop when no swaps occur.
+2. The inner FOR loop compares adjacent elements.
+3. The inner upper bound decreases because the largest values are already in their final positions after each pass.
+4. Swapped is reset before each pass and becomes TRUE only when a swap occurs.
+5. Both SensorReading and SensorID are swapped together, preserving their relationship.
+6. With five elements, the first inner pass ends at index 4, not 5, because Index + 1 must remain valid.
+
+If the task asks for descending order, reverse the comparison. If the task asks for a different number of elements, use the bounds supplied by the question rather than assuming five.
+
+**Examiner-report connection:** the May/June 2025 Paper 22 report described lost marks where candidates used one loop instead of two, chose the wrong outer-loop structure, failed to decrease the inner bound, omitted the stop condition, or swapped the key without swapping its associated identifier. Trace the full data movement, not just the key array.
+
+---
+
 # 5. Searching — linear search
 
 ## 5.1 What is searching?
@@ -1795,6 +1850,9 @@ For a linked list:
 ## 12.3 Bubble sort
 
 - Compare adjacent elements, not random pairs.
+- Use the loop structure requested by the question; an early-exit design may require WHILE outside and FOR inside.
+- Decrease the inner-loop bound after each pass.
+- If values have associated identifiers or records, swap the associated data as well as the key value.
 - Swap only when the comparison condition is true.
 - Use a temporary variable to avoid losing a value.
 - Check the inner loop bound carefully.
@@ -1832,6 +1890,7 @@ For a linked list:
 - Do not confuse the top of a stack with the bottom.
 - A linked list's Start identifies the first node; a null link identifies the end.
 - When describing an array implementation, identify what each array stores and what the index/link variable represents.
+- Apply the ADT to the scenario: describe the actual movement of items and how Top, Front and Rear change, rather than only defining LIFO or FIFO.
 - Do not write full ADT implementation pseudocode as though it is required by the current syllabus.
 
 ---
@@ -2604,6 +2663,31 @@ State:
 
 </details>
 
+## Question 31 — Bubble sort with associated data [8]
+
+A system stores five sensor readings in an INTEGER array called SensorReading. The corresponding sensor identifiers are stored at the same indexes in a STRING array called SensorID.
+
+Write pseudocode to sort the readings into ascending order using bubble sort. Your algorithm must:
+- use a conditional outer loop that stops when a complete pass makes no swaps;
+- use a count-controlled inner loop;
+- reduce the inner-loop upper bound after each pass;
+- keep every sensor identifier paired with its reading.
+
+<details>
+<summary>Suggested answer and marking guidance</summary>
+
+Use the algorithm in Section 4.8. Award marks for:
+- initialising the swap flag and pass counter;
+- using a WHILE-controlled outer loop;
+- resetting the flag before each pass;
+- using a FOR loop with a decreasing upper bound;
+- comparing adjacent readings;
+- swapping both readings and their corresponding identifiers;
+- setting the flag after a swap;
+- stopping when no swaps occur or all required passes are complete.
+
+</details>
+
 # 14. Quick revision sheet
 
 ## Data types
@@ -2634,6 +2718,8 @@ State:
 ## Algorithms
 
 - Bubble sort: compare adjacent values and swap if out of order.
+- Early-exit bubble sort: WHILE-controlled outer loop, FOR-controlled inner loop, decreasing bound and swap flag.
+- When sorting paired arrays, swap the associated identifier/data as well as the key.
 - Ascending bubble sort swaps when left > right.
 - Descending bubble sort swaps when left < right.
 - Linear search: inspect one element at a time until found or all elements checked.
@@ -2700,6 +2786,8 @@ Mark an objective complete only when you can explain it and answer a new questio
 - [ ] Trace a bubble sort.
 - [ ] Write a bubble sort in pseudocode.
 - [ ] Change an ascending bubble sort into descending order.
+- [ ] Use an early-exit swap flag with an outer conditional loop.
+- [ ] Keep associated data arrays aligned when swapping a key value.
 - [ ] Trace a linear search.
 - [ ] Write a linear search in pseudocode.
 - [ ] Handle found and not-found cases correctly.
