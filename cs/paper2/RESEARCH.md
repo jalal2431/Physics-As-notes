@@ -502,3 +502,8 @@ Latest workshop direct-source suites: lexer **81/81**, parser **123/123**, seman
 A code audit found the active Insert registry silently ignored malformed entries and accepted unsupported scalar names into signatures. The workshop analyser now validates the registry container, function identifier, required fields, scalar return type, and each parameter type/type union before registration. Invalid metadata emits SEM014; guide/core collisions remain SEM013. Six negative tests cover malformed container, invalid return type, unsupported parameter type, empty type union, missing fields, and malformed function names.
 
 Latest workshop direct-source suites: lexer **81/81**, parser **123/123**, semantic analyser **167/167** (**371/371** total, zero failures). This is isolated JavaScript execution, not CI. No production merge/deployment.
+
+
+## Paper 2 chapter vocabulary sweep — 4 December 2026
+
+Ran a supplementary 79-term presence check across Sections 9–12 notes against the official syllabus objectives and Paper 2-relevant pseudocode terminology. All 79 selected terms appeared in the expected chapter file. This is a mechanical presence check only, not a semantic quality or correctness review. The detailed syllabus coverage matrix and external review requirements remain authoritative.
