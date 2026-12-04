@@ -488,3 +488,14 @@ The workshop is ready for owner review when:
 - all work is isolated from Paper 1 and production.
 
 **Current state:** specification and grammar are documented; a standalone lexer prototype is implemented and passes 46 regression tests. No parser, interpreter, editor, worker, database change, production integration or deployment has been made.
+
+
+### 3.3 Full Paper 2 skills beyond interpreter syntax
+
+The workshop's study materials and practice bank must also cover Paper 2 syllabus skills that are not language tokens:
+- Section 9: abstraction, decomposition, identifier tables, input-process-output, sequence/selection/iteration, structured English, flowcharts, stepwise refinement and logic statements.
+- Section 10: record use, array bounds/indexing, 1D/2D processing, bubble sort, linear search, text-file purpose/handling, and conceptual ADTs. Stack/queue/linked-list pseudocode implementations are not required by the AS syllabus.
+- Section 11: efficient pseudocode, built-in/library routines, loop selection justification, procedure/function interfaces, parameters/arguments and return values.
+- Section 12: development life cycles, structure charts, state-transition diagrams, syntax/logic/runtime errors, test methods and normal/abnormal/extreme data, test plans and maintenance types.
+
+Do not confuse these syllabus objectives with parser grammar coverage. A complete Paper 2 StudyHub resource needs both.
