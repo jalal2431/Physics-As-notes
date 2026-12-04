@@ -37,10 +37,21 @@ var PseudocodeParserTests = (function () {
         node.dataType.type === "ScalarType" && node.dataType.name === "INTEGER";
     });
 
+    test("all six scalar data types parse in declarations", function () {
+      var ast = parsed("DECLARE A : INTEGER\nDECLARE B : REAL\nDECLARE C : CHAR\nDECLARE D : STRING\nDECLARE E : BOOLEAN\nDECLARE F : DATE");
+      return ast.body.length === 6 && ast.body.map(function (n) { return n.dataType.name; }).join(",") === "INTEGER,REAL,CHAR,STRING,BOOLEAN,DATE";
+    });
+
     test("constant declaration accepts negative REAL literal", function () {
       var node = firstStatement("CONSTANT Rate = -3.5");
       return node.type === "ConstantDeclaration" && node.value.literalType === "REAL" &&
         node.value.value === -3.5;
+    });
+
+    test("constant declarations accept STRING BOOLEAN CHAR and DATE literals", function () {
+      var ast = parsed("CONSTANT A = \"text\"\nCONSTANT B = TRUE\nCONSTANT C = 'Q'\nCONSTANT D = 04/12/2026");
+      return ast.body.length === 4 &&
+        ast.body.map(function (n) { return n.value.literalType; }).join(",") === "STRING,BOOLEAN,CHAR,DATE";
     });
 
     test("constant declaration rejects expression value", function () {
