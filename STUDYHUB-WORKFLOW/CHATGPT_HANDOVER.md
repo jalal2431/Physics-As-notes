@@ -70,13 +70,13 @@
 
 
 ## Full Paper 2 pseudocode/syllabus audit continuation — 4 December 2026
-- Rechecked official guide Version 1 and syllabus Version 1 directly. Paper 2 assesses Sections 9–12; guide §9.2 random files and §10 OOP align to A2 syllabus material and are excluded from the Paper 2 interpreter.
+- Rechecked official guide Version 1 and the syllabus base PDF (Version 1) together with the latest syllabus Version 2 update. Paper 2 assesses Sections 9–12; guide §9.2 random files and §10 OOP align to A2 syllabus material and are excluded from the Paper 2 interpreter.
 - Paper 2 notes/practice must cover abstraction/decomposition, identifier tables, structured English, flowcharts, stepwise refinement, records, arrays, bubble sort, linear search, text files, conceptual ADTs, procedures/functions, software life cycles, structure charts, state-transition diagrams, testing and maintenance.
 - Added detailed syllabus-skill and guide-semantics audit to pseudocode-paper2-conformance-audit.md, plus grammar/spec/coverage updates.
 - Semantic test requirements include / returning REAL, whole-array assignment constraints/no slices, CASE first-match behaviour, FOR inclusive bounds and negative STEP, REPEAT/WHILE semantics, BYREF restrictions and propagation, immediate RETURN, and full text-file mode/EOF behaviour.
 - The AS syllabus §10.1 explicitly lists FILE as a pseudocode data type; guide §9.1 does not show a FILE-typed declaration and instead uses filename string literals or STRING variables. This remains a genuine unresolved specification gap.
 - Latest lexer suite: 46/46 passed. No parser/semantic/runtime test has yet run. Static 224-code-block scan is heuristic only.
-- Base syllabus PDF is Version 1 (September 2024); do not mislabel it Version 2.
+- The base syllabus PDF is labelled Version 1 (September 2024), but the latest syllabus update identifies Version 2 (December 2025); read them together.
 
 
 ## Latest lexer test checkpoint — 4 December 2026
@@ -243,7 +243,7 @@
 
 ## Scalar type and constant parser checkpoint — 4 December 2026
 - Added parser coverage for all six scalar declarations and STRING/BOOLEAN/CHAR/DATE constant literals.
-- Current direct suites: lexer **71/71**, parser **59/59** passed.
+- Current direct suites: lexer **71/71**, parser **62/62** passed.
 
 
 ## Final verified checkpoint — 4 December 2026
@@ -272,3 +272,11 @@
 - Parser now supports `CALL Beep` without parentheses because this exact form appears in the guide's CASE example; it also retains `CALL Beep()` and argument-bearing calls. Exact CASE and text-file examples are covered by parser tests.
 - Latest direct tests: lexer **71/71**, parser **62/62**. Chapter integration from the current four chapter Markdown files: 210 text fences = 167 complete programs + 13 expressions + 3 expression lists + 27 intentionally schematic/incomplete/non-source teaching examples.
 - Parser is syntax-only. Semantic analysis/interpreter/runtime, file lifecycle execution, debugger and UI are not implemented. PR01–PR68 remains the parser coverage backlog; SEM01–SEM48 remain semantic/runtime acceptance requirements.
+
+
+## Final current verification — 4 December 2026
+- Current source hashes: parser `5f5124c8b269f3c1adae8b6ae870a98b68e502fa`; parser tests `afcfd3591108a78c48d9c63f652753a28328b04`; lexer `6a5086b972ad38345c8bab2b0982ecf8c3f37df8`; lexer tests `6bcf03c3e6372145127c4bc653bb9f79871dd05b`.
+- Direct regression suites: lexer **71/71**, parser **62/62**.
+- Repeated all-four-chapter syntax integration after parser changes: 210 text fences = 167 programs + 13 standalone expressions + 3 expression lists + 27 deliberately schematic/incomplete/non-source examples.
+- Exact official guide parser examples tested: nested IF, CASE (including `CALL Beep` without parentheses), FOR loops, procedure BYREF, function, REPEAT, WHILE, record declaration/field access, whole-array assignment, OUTPUT concatenation and the complete text-file example. All 12 tested examples parse.
+- Paper 2 scope remains Sections 9–12 only. Latest syllabus update is Version 2 (December 2025); the linked base syllabus PDF is Version 1. Paper 4 Sections 19–20 and A Level-only guide syntax remain excluded.
