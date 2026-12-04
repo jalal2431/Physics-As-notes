@@ -514,6 +514,28 @@ var PseudocodeParserTests = (function () {
       return rejected("DECLARE A : ARRAY[1:3] OF", "Expected a scalar or record type");
     });
 
+    test("two-dimensional array element is an assignable target", function () {
+      var ast = parsed("DECLARE Grid : ARRAY[1:3, 1:3] OF INTEGER\nDECLARE Row : INTEGER\nDECLARE Column : INTEGER\nGrid[Row, Column] ← 7");
+      var assignment = ast.body[3];
+      return assignment.type === "AssignmentStatement" &&
+        assignment.target.type === "ArrayAccess" &&
+        assignment.target.indices.length === 2;
+    });
+
+    test("array-of-record field is an assignable target", function () {
+      var ast = parsed("TYPE Student\nDECLARE Score : INTEGER\nENDTYPE\nDECLARE Students : ARRAY[1:3] OF Student\nDECLARE I : INTEGER\nStudents[I].Score ← 10");
+      var assignment = ast.body[3];
+      return assignment.type === "AssignmentStatement" &&
+        assignment.target.type === "FieldAccess" &&
+        assignment.target.target.type === "ArrayAccess";
+    });
+
+    test("whole array and record variables parse as assignment targets", function () {
+      var ast = parsed("TYPE R\nDECLARE X : INTEGER\nENDTYPE\nDECLARE A : ARRAY[1:3] OF INTEGER\nDECLARE B : ARRAY[1:3] OF INTEGER\nDECLARE C : R\nDECLARE D : R\nA ← B\nC ← D");
+      return ast.body[6].target.type === "Identifier" &&
+        ast.body[7].target.type === "Identifier";
+    });
+
     return {
       total: results.length,
       passed: results.filter(function (x) { return x.pass; }).length,
