@@ -196,7 +196,25 @@
 <p>It shows:</p>
 <ul><li>the overall module hierarchy;</li><li>which modules call or depend on other modules;</li><li>how a large task is decomposed into smaller tasks;</li><li>parameters or data passed between modules;</li><li>repetition where a module is called repeatedly, if shown by the chart&#39;s notation.</li></ul>
 <p>A structure chart is a design tool. It is not a flowchart.</p>
-<p><strong>Exam precision:</strong> if the wording says a module calls either one module or another, show a selection relationship using the correct structure-chart notation. Do not draw both as unconditional sequential calls. Label relationships clearly and show repetition when required.</p>
+<h4>Reading and drawing structure-chart notation</h4>
+<p>Recent Cambridge Paper 2 questions use specific symbols in addition to the module hierarchy. Learn what each symbol communicates:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Notation</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td>Rectangle</td><td>One module, labelled with its name</td></tr>
+<tr><td>Connecting line</td><td>The parent module calls the connected child module</td></tr>
+<tr><td>Diamond on a branching connection</td><td>Selection: only one of the alternative modules is called, according to a condition</td></tr>
+<tr><td>Curved arrow showing a repeated sequence</td><td>Iteration: the calling module repeats the indicated module call or sequence</td></tr>
+<tr><td>Open-circle arrow on a connection</td><td>A data parameter or returned data value; the arrow shows the direction of transfer</td></tr>
+<tr><td>Filled-circle arrow on a connection</td><td>A control/flag parameter or value, commonly a BOOLEAN value; the arrow shows its direction</td></tr>
+</tbody></table></div>
+<p><strong>Selection is not the same as repetition.</strong> If a question says a module calls <em>either</em> ModuleX or ModuleY, show a selection diamond above the alternatives. Do not draw the two modules as if both are always called. The June 2023 Paper 21 examiner report specifically noted that many candidates omitted this selection symbol.</p>
+<p>Parameter arrows must be labelled with the exact data item named in the question. An arrow pointing down to a child module shows data being passed to it; an arrow pointing back up shows a value being returned to the calling module. A filled marker identifies a control/flag value rather than an ordinary data value.</p>
+<pre><code class="language-text">             [CalculateCost]
+                    |
+                   ◇
+                 /   \
+       [ApplyDiscount] [KeepStandardPrice]</code></pre>
+<p>The diamond means that only one of the two lower modules is selected for a particular call. The rectangles are modules; the connecting lines show the calling relationship. In a full exam answer, also add every parameter/return marker required by the scenario.</p>
+<p><strong>Evidence boundary:</strong> these symbol meanings are based on Cambridge Paper 2 structure-chart questions and their mark schemes (including 9618/21/M/J/23 and 9618/22/O/N/23), not on the pseudocode guide. The exact labels, branches and data directions must always follow the question.</p>
 <h3 id="32-structure-chart-versus-flowchart">3.2 Structure chart versus flowchart</h3>
 <div class="table-wrap"><table><thead><tr><th scope="col">Structure chart</th><th scope="col">Flowchart</th></tr></thead><tbody><tr><td>Shows module hierarchy and relationships</td><td>Shows the sequence and control flow of an algorithm</td></tr><tr><td>Decomposes a system into sub-tasks</td><td>Shows steps, decisions, loops and inputs/outputs</td></tr><tr><td>Shows module interfaces and parameters</td><td>Shows how the algorithm executes</td></tr><tr><td>A box represents a module</td><td>A symbol represents an algorithm action or decision</td></tr></tbody></table></div>
 <p>Do not draw a flowchart when the question asks for a structure chart.</p>
