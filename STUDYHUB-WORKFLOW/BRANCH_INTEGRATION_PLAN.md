@@ -105,3 +105,10 @@ The goal is one coherent mainline containing all useful work, not a mechanical m
 ## Current safety boundary
 
 No branches have been merged, rebased, deleted or force-updated. No Supabase migration, production deployment, promotion, rollback, domain change or Vercel setting change has been made.
+
+
+### Additional Vercel check — Paper 2 branch preview
+
+A Vercel Git integration preview was automatically created for `cs/paper2-notes` at commit `cdf4663ab0a0a953274bd319929c5a97b3db33e3` (deployment `dpl_GWdbUmB631kCU3vmVqpn4CANtjmo`, READY, URL `https://studyhub-fwi9ul8u6-jalal2431.vercel.app`, branch alias `https://studyhub-git-cs-paper2-notes-jalal2431.vercel.app`). The branch is now **9 commits ahead** of that preview, so it is stale relative to current source and must not be used as final QA evidence. This preview was generated automatically by the Git integration; no manual deploy or browser test was performed.
+
+Read-only project inspection found no Vercel environment-variable entries. The CS page requests `../config.js` and the sync layer expects `window.ASP_CONFIG`; no tracked root `config.js` exists on the reviewed branch. Therefore cloud account sync should be treated as **not configured** on these Vercel copies unless a deliberate config-generation mechanism is added. Guest/local progress remains the expected working mode. The CS SQL migration is still unapplied. Vercel SSO protection is enabled for non-custom domains, so preview aliases may require authorized Vercel access.
