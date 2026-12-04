@@ -549,6 +549,14 @@
       return noErrors(analyze(source));
     });
 
+    test("CASE range endpoints must match the selector type", function () {
+      return hasCode(analyze("DECLARE Choice : INTEGER\nCASE OF Choice\n1.5 TO 3.5: OUTPUT 1\nENDCASE"), "SEM008");
+    });
+
+    test("CASE range lower value cannot exceed its upper value", function () {
+      return hasCode(analyze("DECLARE Choice : INTEGER\nCASE OF Choice\n5 TO 2: OUTPUT 1\nENDCASE"), "SEM008");
+    });
+
     return {
       total: results.length,
       passed: results.filter(function (item) { return item.passed; }).length,
