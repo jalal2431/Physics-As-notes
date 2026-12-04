@@ -33,14 +33,18 @@ var PseudocodeLexer = (function () {
     return year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
   }
 
-  var DATE_FORMATS = new Set([
-    "dd/mm/yyyy", "mm/dd/yyyy",
-    "dd-mm-yyyy", "mm-dd-yyyy",
-    "yyyy-mm-dd", "yyyy/mm/dd"
-  ]);
+  function isSupportedDateFormat(format) {
+    if (typeof format !== "string") return false;
+    var parts = format.match(/dd|mm|yyyy/g);
+    if (!parts || parts.length !== 3) return false;
+    if (new Set(parts).size !== 3) return false;
+    var separators = format.replace(/dd|mm|yyyy/g, "");
+    return /^[\\/.-]{2}$/.test(separators);
+  }
 
   function datePattern(format) {
-    return format.replace("dd", "([0-9]{2})")
+    return format.replace(/\\./g, "\\\\.")
+      .replace("dd", "([0-9]{2})")
       .replace("mm", "([0-9]{2})")
       .replace("yyyy", "([0-9]{4})");
   }
@@ -70,7 +74,7 @@ var PseudocodeLexer = (function () {
   function lex(sourceText, options) {
     options = options || {};
     var dateFormat = options.dateFormat || "dd/mm/yyyy";
-    if (!DATE_FORMATS.has(dateFormat)) {
+    if (!isSupportedDateFormat(dateFormat)) {
       throw new Error("Unsupported DATE format '" + dateFormat + "'");
     }
     var source = String(sourceText == null ? "" : sourceText);
