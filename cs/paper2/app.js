@@ -43,7 +43,7 @@ const SECTIONS=[
 'Define and call procedures and functions.',
 'Explain parameters, arguments, return values, BYVAL and BYREF.',
 'Write clear, efficient and structured pseudocode.'
-],tools:['pseudocode-checker']},
+],tools:['pseudocode-checker','pseudocode-workshop']},
 {id:'p2s12',n:12,title:'Software Development',href:'section-12.html',anchor:'12-original-exam-style-practice',desc:'Understand development life cycles, design models, structure charts, state-transition diagrams, testing, debugging and maintenance.',outcomes:[
 'Explain the purpose and stages of a program development life cycle.',
 'Compare Waterfall, Iterative and RAD models and select a suitable model.',
@@ -57,7 +57,7 @@ const SECTIONS=[
 'Explain how test and debugging activities expose and help avoid faults.'
 ],tools:['test-data-explorer'],draft:true}
 ];
-const TOOL_NAMES={'flowchart-studio':'Flowchart studio','array-inspector':'Array inspector','bubble-sort-stepper':'Bubble sort stepper','pseudocode-checker':'Pseudocode syntax checker','test-data-explorer':'Test-data explorer'};
+const TOOL_NAMES={'flowchart-studio':'Flowchart studio','array-inspector':'Array inspector','bubble-sort-stepper':'Bubble sort stepper','pseudocode-checker':'Pseudocode syntax checker','pseudocode-workshop':'Pseudocode workshop','test-data-explorer':'Test-data explorer'};
 const REFERENCE=[
 ['Declarations','DECLARE Identifier : DataType','Declare a variable before using it. Use INTEGER, REAL, CHAR, STRING, BOOLEAN or DATE as appropriate.'],
 ['Assignment','Identifier ← Expression','The arrow assigns the evaluated expression to the variable on the left.'],
@@ -108,7 +108,7 @@ function setStatus(id,index,value){const o=statuses();o[id]=Array.isArray(o[id])
 function progress(s){const done=doneCount(s);return {done,total:s.outcomes.length,pct:Math.round(done/s.outcomes.length*100)};}
 function renderStats(){
  const total=SECTIONS.reduce((n,s)=>n+s.outcomes.length,0),done=SECTIONS.reduce((n,s)=>n+doneCount(s),0),readN=SECTIONS.filter(s=>(read()[s.id]||[]).length>0).length,usedN=SECTIONS.reduce((n,s)=>n+(used()[s.id]||[]).length,0);
- $('p2-stats').innerHTML=[[Math.round(done/total*100)+'%','Syllabus outcomes completed'],[done+' / '+total,'Learning outcomes completed'],[readN+' / 4','Sections opened'],[usedN+' / 5','Interactive tools used']].map(x=>'<div class="stat"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('');
+ $('p2-stats').innerHTML=[[Math.round(done/total*100)+'%','Syllabus outcomes completed'],[done+' / '+total,'Learning outcomes completed'],[readN+' / 4','Sections opened'],[usedN+' / 6','Interactive tools used']].map(x=>'<div class="stat"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('');
 }
 function renderCards(){
  $('p2-cards').innerHTML=SECTIONS.map(s=>{const p=progress(s),r=(read()[s.id]||[]).length,u=(used()[s.id]||[]).length;
