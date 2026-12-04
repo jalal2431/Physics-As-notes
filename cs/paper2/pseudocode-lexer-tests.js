@@ -51,6 +51,47 @@ var PseudocodeLexerTests = (function () {
       ]);
     });
 
+    test("complete Paper 2 keyword inventory", function () {
+      var words = [
+        "DECLARE", "CONSTANT", "TYPE", "ENDTYPE", "ARRAY",
+        "INTEGER", "REAL", "CHAR", "STRING", "BOOLEAN", "DATE",
+        "PROCEDURE", "ENDPROCEDURE", "FUNCTION", "RETURNS", "ENDFUNCTION",
+        "BYVAL", "BYREF", "CALL", "RETURN", "INPUT", "OUTPUT",
+        "IF", "THEN", "ELSE", "ENDIF", "CASE", "OF", "OTHERWISE", "ENDCASE",
+        "FOR", "TO", "STEP", "NEXT", "REPEAT", "UNTIL", "WHILE", "ENDWHILE",
+        "OPENFILE", "READ", "WRITE", "APPEND", "READFILE", "WRITEFILE", "CLOSEFILE"
+      ];
+      var actual = PseudocodeLexer.lex(words.join(" "));
+      return actual.length === words.length + 1 &&
+        words.every(function (word, index) {
+          return actual[index].type === "KEYWORD" && actual[index].value === word;
+        }) && actual[actual.length - 1].type === "EOF";
+    });
+
+    test("complete Paper 2 operator inventory", function () {
+      return tokens("← + - * / DIV MOD > < >= <= = <> AND OR NOT &", [
+        "OPERATOR:←", "OPERATOR:+", "OPERATOR:-", "OPERATOR:*", "OPERATOR:/",
+        "OPERATOR:DIV", "OPERATOR:MOD", "OPERATOR:>", "OPERATOR:<", "OPERATOR:>=",
+        "OPERATOR:<=", "OPERATOR:=", "OPERATOR:<>", "OPERATOR:AND", "OPERATOR:OR",
+        "OPERATOR:NOT", "OPERATOR:&", "EOF:null"
+      ]);
+    });
+
+    test("guide built-in names remain callable identifiers", function () {
+      return tokens("RIGHT LENGTH MID LCASE UCASE INT RAND EOF", [
+        "IDENTIFIER:RIGHT", "IDENTIFIER:LENGTH", "IDENTIFIER:MID", "IDENTIFIER:LCASE",
+        "IDENTIFIER:UCASE", "IDENTIFIER:INT", "IDENTIFIER:RAND", "IDENTIFIER:EOF", "EOF:null"
+      ]);
+    });
+
+    test("A2-only guide words are not reserved by the Paper 2 lexer", function () {
+      return tokens("RANDOM SEEK GETRECORD PUTRECORD CLASS INHERITS SUPER POINTER SET", [
+        "IDENTIFIER:RANDOM", "IDENTIFIER:SEEK", "IDENTIFIER:GETRECORD", "IDENTIFIER:PUTRECORD",
+        "IDENTIFIER:CLASS", "IDENTIFIER:INHERITS", "IDENTIFIER:SUPER", "IDENTIFIER:POINTER",
+        "IDENTIFIER:SET", "EOF:null"
+      ]);
+    });
+
     test("assignment and REAL", function () {
       return tokens("A ← 3.5", [
         "IDENTIFIER:A", "OPERATOR:←", "REAL_LITERAL:3.5", "EOF:null"
