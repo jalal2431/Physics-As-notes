@@ -910,3 +910,20 @@ Official sources:
 - Official syllabus update status: Version 2 (December 2025) is the latest published update per Cambridge's official qualification page and update PDF. The prior Version 3 statement was erroneous and has been explicitly superseded in the research log and this handover.
 - No additional source files edited in this pass; no fresh regression run claimed. No merge, deployment, migration or production change.
 - Next: continue Chapter 2–4 examiner-style question and worked-example audit, then recheck Paper 1 app interactions and cross-subject integration boundaries. Keep release work isolated until audit and deploy prerequisites are complete.
+
+
+## Latest continuation checkpoint — 2026-12-04
+
+Paper 1 Chapter 2–4 exam-practice and interaction review continued on `cs/notes-quality-upgrade`.
+
+- Ch. 2: 20 MCQs and 12 structured answers reviewed; subnetting and streaming worked calculations checked. Interactive topology, network choice, media/hardware, streaming, IPv4 subnet/classifier, DNS and CSMA/CD logic reviewed.
+- Ch. 3: 25 MCQs and 16 structured answers reviewed; buffer capacity worked example checked. Laser, buffer, memory, monitoring/control, logic-gate, truth-table and circuit-selection interactions reviewed.
+- Ch. 4: 20 MCQs and 13 structured answers reviewed; fetch/RTN, interrupt, assembler, addressing, bit-mask/shift and assembly-trace answers checked.
+- Static script-to-HTML ID reference scan: Communication 30/30, Hardware 56/56, Processor 62/62 literal ID references resolve. This does not replace live browser testing.
+- Sync implementation reviewed: guest/local progress path and cloud-table mapping present; cloud sync depends on the CS migration. Verify fast navigation/unload behaviour because `beforeunload` launches an asynchronous flush without guaranteeing completion. Cloud table reads currently use a 5,000-row limit. No migration was applied.
+- No code change in this audit pass; no fresh browser regression or deployment. Keep the two content branches separate until integration readiness is demonstrated. Do not merge, deploy, or apply the migration without explicit user approval.
+
+### Next work
+1. Continue source-level review of Chapter 2–4 syllabus coverage and edge cases, then Chapter 1 consistency.
+2. Audit dashboard interactions and sync state transitions (guest import prompt, account switching, sign-out with pending changes, offline/retry, deletion) and test them in a real browser when an approved preview is available.
+3. Prepare a preview deployment plan separately from production; inspect existing Vercel project settings and root/build configuration before any deployment action.
