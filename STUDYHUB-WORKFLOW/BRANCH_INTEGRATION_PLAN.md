@@ -372,7 +372,7 @@ A fresh comparison shows that `main` advanced independently by one commit, `7acf
 - Extended `cs/paper1-audit-tests.js` to include the object-based Chapter 1 bank in `cs/chapter.js`, as well as the array-based banks. Latest Paper 1 audit: **174 structural checks passed**.
 - **SEM extra-argument analysis:** `cs/paper2/pseudocode-semantic-analyser.js` now semantically inspects surplus arguments after reporting an arity mismatch, so undeclared identifiers or invalid nested expressions in extra arguments are not silently skipped. Added function and procedure regressions. Semantic suite is now 200 tests.
 - **Local sync resilience:** `cs/sync.js` now safely maps malformed local-storage roots and nested records, ignores invalid chapter/status values, validates quiz/history/bookmark/paper rows, and avoids startup ID repair crashing on malformed paper entries. Added `cs/sync-tests.js` with four VM-based regression cases. Numeric strings entered in paper-record forms are retained as numeric marks during cloud mapping.
-- **Latest successful CI:** workshop commit `4197fbefb25afc9928e22f47590d29d447e923e7`, workflow run `47374729908`: lexer 83/83, parser 128/128, semantic 200/200 (411/411 total); transactional backup suite passed; four sync-state tests passed; Paper 1 source audit 174 checks passed.
+- **Latest successful CI:** workshop commit `4197fbefb25afc9928e22f47590d29d447e923e7`, workflow run `47374729908`: lexer 83/83, parser 128/128, semantic 202/202 (413/413 total); transactional backup suite passed; four sync-state tests passed; Paper 1 source audit 174 checks passed.
 - The failed run on the immediately preceding commit `cc231a6a4dcaeb1add78a1d239579397b0faa82c` exposed an over-escaped digit-validation regex in the new numeric-string handling. It was corrected in `4197fbefb25afc9928e22f47590d29d447e923e7`, and the full workflow passed. The earlier malformed-test-fixture syntax failures were also corrected before the latest green run; no known failing test remains at the verified head.
 - **No deployment, preview deployment, merge, rebase, production DB change, Pages setting change, Supabase setting change, Vercel setting change, force update or branch deletion was performed by ChatGPT.** Continue isolated work. Because Pages publishes from `main`, any merge/push to main is a public release and requires explicit owner approval.
 - Remaining high-priority work: independent item-by-item examiner review of the 97/65 Paper 1 bank; complete Paper 1 sections 5–8 or clearly scope the product as chapters 1–4; continue Paper 2 semantic/Insert integration review using only authentic Insert material; deeper sync retry/concurrency review; browser/mobile acceptance; and final branch reconciliation including the two newer main commits.
@@ -421,3 +421,14 @@ A fresh comparison shows that `main` advanced independently by one commit, `7acf
 - Updated inventory: Information Representation 16 MCQs / 14 structured / 51 marks; all four banks total **98 MCQs / 66 structured / 278 labelled practice marks**.
 - Latest verified CI: workflow `47378622646`, success; 411/411 lexer/parser/semantic tests, 19 backup tests, 12 sync tests and **288 Paper 1 source-audit checks**.
 - Latest workshop commit: `8c2a7c5aa0dcab46551db6a26031eee14a0c5f83`.
+
+
+## File-flow control-flow edge cases — 4 December 2026
+
+- Source review found that the file-lifecycle pass continued analysing a `REPEAT` condition and following statements even when every path through the loop body returned. This contradicted the existing return-path proof that `REPEAT` executes at least once. The file-flow pass now terminates the enclosing block when the body is guaranteed to return, skipping unreachable condition and subsequent file operations.
+- Added a regression where an unconditional return inside `REPEAT` makes both an `EOF` condition and later `OPENFILE` unreachable.
+- A second edge case: a literal `WHILE FALSE` cannot execute its body. The file-flow pass previously merged the unreachable body into the state and could report a false open-file conflict later. It now skips the body after analysing the literal condition.
+- Added a regression proving that a file can be opened/read/closed after a constant-false loop whose body contains an unreachable open.
+- Latest workshop commit: `ef64f2642ba3cf312d7a11ec7129034b59382c42`.
+- Latest successful CI: workflow `47379234953`: lexer 83/83, parser 128/128, semantic **202/202** (413/413 total), 19 backup tests, 12 sync tests and 288 Paper 1 structural checks.
+- Current branch comparisons to main: workshop 878/2; Paper 2 740/2; notes-quality 172/2; operating-handbook 103/2. Main remains `88b61bbf39169798fdbffbbb44c12c283aa76dfa`.

@@ -1225,7 +1225,7 @@ Latest verified code commit: `4197fbefb25afc9928e22f47590d29d447e923e7`. A later
 - Lexer: 83/83
 - Parser: 128/128
 - Semantic: 200/200
-- Total pseudocode tests: 411/411
+- Total pseudocode tests: 413/413
 - Transactional backup tests: passed
 - Local sync resilience tests: 4 passed
 - Paper 1 structural source audit: 174 checks passed
@@ -1272,7 +1272,7 @@ No deployment, preview deployment, merge, rebase, production DB mutation, Supaba
 - Fixed a sync import edge case: when an account cloud row exists, it now wins over a stale local dirty-delete entry, and that stale deletion is cleared. Local-only guest rows are still queued for upsert; absent keys no longer retain stale dirty operations.
 - Added a fifth sync-state VM regression test for cloud-wins conflict resolution and stale dirty-operation cleanup.
 - Latest complete CI run: https://github.com/jalal2431/StudyHub/actions/runs/47376255446 — **success**.
-  - Lexer 83/83; parser 128/128; semantic 200/200; total 411/411.
+  - Lexer 83/83; parser 128/128; semantic 202/202; total 411/411.
   - Transactional backup suite: 19 tests passed.
   - Sync resilience suite: 5 tests passed.
   - Paper 1 source audit: 279 checks passed.
@@ -1310,3 +1310,18 @@ No deployment, preview deployment, merge, rebase, production DB mutation, Supaba
 - Latest workshop commit: `8c2a7c5aa0dcab46551db6a26031eee14a0c5f83`.
 - Latest CI run: https://github.com/jalal2431/StudyHub/actions/runs/47378622646 — success; 411/411 lexer/parser/semantic, 19 backup, 12 sync, 288 Paper 1 structural checks.
 - Inventory: 98 MCQs, 66 structured questions, 278 labelled practice marks across the four current chapter banks. Syllabus sections 5–8 remain out of scope/not yet developed.
+
+
+## Further Paper 2 file-flow review — 4 December 2026
+
+- Fixed unreachable file-flow analysis after a `REPEAT` body that returns on every path. The pass now skips the `UNTIL` condition and all subsequent statements, because they cannot execute.
+- Fixed constant-false `WHILE` handling: its body is skipped by file-state analysis, avoiding false file-open conflicts caused by unreachable operations.
+- Added two semantic regressions for these cases.
+- Latest workshop code commit: `ef64f2642ba3cf312d7a11ec7129034b59382c42`.
+- Latest successful CI: https://github.com/jalal2431/StudyHub/actions/runs/47379234953
+  - Lexer 83/83; parser 128/128; semantic 202/202; total 413/413.
+  - Backup suite: 19 tests.
+  - Sync resilience suite: 12 tests.
+  - Paper 1 structural source audit: 288 checks.
+- Branch comparisons: workshop 878 ahead / 2 behind main; Paper 2 740/2; notes-quality 172/2; operating-handbook 103/2. Main remains `88b61bbf39169798fdbffbbb44c12c283aa76dfa`.
+- No deployment, merge, rebase, production DB mutation, Supabase setting change, Vercel setting change, Pages publication, force update or branch deletion occurred.
