@@ -21,6 +21,38 @@ ok('PROCEDURE Swap(BYREF First : INTEGER, Second : INTEGER)\n DECLARE Temp : INT
 ok('FUNCTION Square(Number : INTEGER) RETURNS INTEGER\n RETURN Number * Number\nENDFUNCTION\nDECLARE Answer : INTEGER\nAnswer ← Square(4)\nOUTPUT Answer',['16']);
 ok('DECLARE Values : ARRAY[0:2] OF INTEGER\nValues[0] ← 4\nValues[1] ← 7\nValues[2] ← 9\nOUTPUT Values[0], "|", Values[1], "|", Values[2]',['4|7|9']);
 ok('TYPE StudentRecord\n DECLARE Name : STRING\n DECLARE Score : INTEGER\nENDTYPE\nDECLARE Students : ARRAY[1:2] OF StudentRecord\nStudents[1].Name ← "Amina"\nStudents[1].Score ← 82\nStudents[2].Name ← "Bilal"\nStudents[2].Score ← 76\nOUTPUT Students[2].Name, "|", Students[2].Score',['Bilal|76']);
+ok(`DECLARE Original : ARRAY[1:2] OF INTEGER
+DECLARE Saved : ARRAY[1:2] OF INTEGER
+Original[1] ← 7
+Saved ← Original
+Original[1] ← 9
+OUTPUT Saved[1], "|", Original[1]`,['7|9']);
+ok(`TYPE StudentRecord
+ DECLARE Score : INTEGER
+ENDTYPE
+DECLARE Original : StudentRecord
+DECLARE Saved : StudentRecord
+Original.Score ← 7
+Saved ← Original
+Original.Score ← 9
+OUTPUT Saved.Score, "|", Original.Score`,['7|9']);
+ok(`PROCEDURE ChangeFirst(BYVAL Data : ARRAY[1:2] OF INTEGER)
+ Data[1] ← 99
+ENDPROCEDURE
+DECLARE Values : ARRAY[1:2] OF INTEGER
+Values[1] ← 7
+CALL ChangeFirst(Values)
+OUTPUT Values[1]`,['7']);
+ok(`TYPE StudentRecord
+ DECLARE Score : INTEGER
+ENDTYPE
+PROCEDURE ChangeScore(BYVAL Item : StudentRecord)
+ Item.Score ← 99
+ENDPROCEDURE
+DECLARE Pupil : StudentRecord
+Pupil.Score ← 7
+CALL ChangeScore(Pupil)
+OUTPUT Pupil.Score`,['7']);
 ok('DECLARE Count : INTEGER\nDECLARE Rate : REAL\nDECLARE Initial : CHAR\nDECLARE Name : STRING\nDECLARE Active : BOOLEAN\nDECLARE StartDate : DATE\nINPUT Count\nINPUT Rate\nINPUT Initial\nINPUT Name\nINPUT Active\nINPUT StartDate\nOUTPUT Count, "|", Rate, "|", Initial, "|", Name, "|", Active, "|", StartDate',['12|3.5|Q|Hello|TRUE|04/12/2026'],['12','3.5','Q','Hello','TRUE','04/12/2026']);
 const zeroAst=context.PseudocodeParser.parse('DECLARE A : INTEGER\nA ← 5 / 0\nOUTPUT A').ast;const zero=context.PseudocodeRuntime.create(zeroAst).run();assert.equal(zero.ok,false);assert.equal(zero.error.code,'RUNTIME_DIV_ZERO');
 const boundsAst=context.PseudocodeParser.parse('DECLARE Values : ARRAY[1:3] OF INTEGER\nOUTPUT Values[4]').ast;const bounds=context.PseudocodeRuntime.create(boundsAst).run();assert.equal(bounds.ok,false);assert.equal(bounds.error.code,'RUNTIME_ARRAY_BOUNDS');
