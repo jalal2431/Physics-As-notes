@@ -157,7 +157,26 @@ Add these statement-boundary assertions to the source-span suite:
 - Verify one malformed statement followed by a valid statement either recovers at a safe newline/block boundary or stops with one primary diagnostic. It must never fabricate executable AST nodes from the damaged region.
 - Verify every token consumed by the parser advances the cursor; malformed input must not cause an infinite loop.
 
-## 8. Semantic tests that follow parsing
+## 8. Routine definitions, calls and non-empty bodies
+
+| ID | Source shape | Required outcome |
+|---|---|---|
+| RT01 | Procedure with no parameters and one OUTPUT statement | Accept; AST contains one procedure body statement |
+| RT02 | Procedure with one typed parameter and one assignment | Accept; parameter type and body statement retained |
+| RT03 | Procedure with BYREF on the first parameter and an unmarked following parameter | Accept; parameter-mode continuation is checked semantically |
+| RT04 | Function with no parameters, RETURNS INTEGER and one RETURN | Accept; AST contains return type and return statement |
+| RT05 | Function with typed parameters and RETURN inside nested IF branches | Accept; nested blocks and early RETURN nodes are preserved |
+| RT06 | CALL to a zero-parameter procedure | Accept as a complete statement |
+| RT07 | CALL to a procedure with multiple arguments | Accept syntactically; arity/type checks are semantic |
+| RT08 | Function call inside an assignment or OUTPUT expression | Accept as an expression node, not a statement node |
+| RT09 | Empty PROCEDURE body | Reject: the grammar requires one or more statements |
+| RT10 | Empty FUNCTION body | Reject: the grammar requires one or more statements |
+| RT11 | Bare function call used as a standalone statement | Reject: function calls are expressions, not complete statements |
+| RT12 | CALL used to invoke a declared function | Parse the CALL form, then reject semantically when the target is known to be a function |
+
+Also assert that a missing ENDPROCEDURE/ENDFUNCTION is diagnosed at a useful location and that nested IF/CASE/loop terminators inside a routine do not close the routine itself.
+
+## 9. Semantic tests that follow parsing
 
 These are not parser grammar tests, but the parser/semantic acceptance suite must keep them distinct:
 
@@ -177,7 +196,7 @@ These are not parser grammar tests, but the parser/semantic acceptance suite mus
 14. INTEGER arithmetic and input conversion at the safe-integer boundary; overflow must stop with a source-located diagnostic rather than round.
 15. REAL arithmetic overflow must stop with a numeric-range diagnostic; finite REAL values must remain usable.
 
-## 9. Implementation gate
+## 10. Implementation gate
 
 Do not begin parser implementation until:
 
