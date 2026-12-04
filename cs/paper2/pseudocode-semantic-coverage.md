@@ -9,8 +9,8 @@
 |---|---:|---:|---:|
 | Lexer | 83 | 83/83 passed | 0 |
 | Parser | 128 | 128/128 passed | 0 |
-| Semantic analyser | 189 | 189/189 passed | 0 |
-| **Total** | **400** | **400/400 passed** | **0** |
+| Semantic analyser | 191 | 191/191 passed | 0 |
+| **Total** | **402** | **402/402 passed** | **0** |
 
 The 371/371 result is the last recorded direct execution before the 11 new regression cases were added (and before the later test-label-only cleanup). It is historical evidence, not a pass result for the current 382-case source inventory. The current 11 added cases have not yet been executed. No GitHub Actions run was returned for the latest commits. The Vercel status check on the latest documentation commit reported a build-rate-limit/upgrade failure; it is not a test result.
 
@@ -51,7 +51,7 @@ The 371/371 result is the last recorded direct execution before the 11 new regre
 | SEM31 | RAND range | Signature/type check implemented; guide range documented as [0,x) | Random runtime and boundary tests |
 | SEM32 | Task-stated DATE formats | Lexer/parser option implemented; case-insensitive tokens, consistent / - . separators, any dd/mm/yyyy order | More exam-specific format fixtures |
 | SEM33 | CONSTANT literal-only rule | Parser syntax and static symbol typing implemented; INTEGER constants and arithmetic expressions are tested in ARRAY bounds | Additional constant-expression contexts and runtime evaluation |
-| SEM34 | Assignment type compatibility | Static exact-type checking implemented | Full array/record compatibility matrix |
+| SEM34 | Assignment type compatibility | Tests cover 1D/2D arrays with equal sizes despite different lower bounds, size/type mismatches, same/different record types and arrays of same/different record types | Further nested/dynamic-bound combinations and runtime copy semantics |
 | SEM35 | FILE declaration wording | Explicit unresolved diagnostic implemented | Cambridge clarification; do not invent syntax |
 | SEM36 | String built-in behaviour | Static signatures implemented | Runtime function behaviour |
 | SEM37 | INT negative rounding | Positive type/signature handled | Negative rounding convention and runtime tests |
@@ -382,3 +382,14 @@ Added three tests:
 These cases reflect the guide's statement that constants are normally declared at the start of a piece of pseudocode unless restricting their scope. Same-name shadowing and nested-block scope remain unresolved because the guide does not define those conventions. No guessed rule is enforced.
 
 Latest direct CI run: **400/400 passed** (lexer 83/83, parser 128/128, semantic 189/189), run `47350435770`, tested commit `2410109edd9115906ed36b0a7e4dfb32abbf4121`.
+
+
+## SEM34 array/record assignment matrix — 4 December 2026
+
+Added two compatibility regressions:
+- 2D arrays with equal dimension sizes and element types are assignment-compatible even when their lower bounds differ.
+- Arrays of the same declared record type are assignment-compatible when their lengths match.
+
+Together with existing tests for 1D arrays with different lower bounds but equal size, different sizes, different element types, same/different record types, and arrays of different record types, this directly covers the guide's whole-array assignment rule (same size and data type). Runtime copy semantics remain unimplemented.
+
+Latest direct CI run: **402/402 passed** (lexer 83/83, parser 128/128, semantic 191/191), run `47350799688`, tested source commit `3d984d110143eaeaffbbf4b780d2303deec6053e`.
