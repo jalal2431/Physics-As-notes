@@ -17,6 +17,7 @@ const jget=(k,d)=>{try{const v=ls.get(k);return v==null?d:JSON.parse(v)}catch(e)
 const configured=!!(CFG.SUPABASE_URL&&CFG.SUPABASE_ANON_KEY&&/^https:\/\//.test(CFG.SUPABASE_URL));
 let sb=null,user=null,suppress=false,snap=new Map(),flushing=false,flushTimer=null,retryTimer=null,retryN=0,lastPull=0,booted=false;
 let state={mode:'guest',msg:'',pending:0,lastSaved:null,needsImport:false};
+let cloudVersions=Object.create(null);
 const listeners=new Set();
 function emit(){state.pending=Object.keys(getDirty()).length;listeners.forEach(f=>{try{f(state)}catch(e){}});paintPill();window.dispatchEvent(new CustomEvent('cs-status',{detail:state}));}
 function setState(m,msg){state.mode=m;state.msg=msg||'';emit();}
@@ -27,11 +28,19 @@ function newId(){try{return crypto.randomUUID()}catch(e){return 'id-'+Date.now()
 const isRecord=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
 const asRecord=v=>isRecord(v)?v:{};
 const asArray=v=>Array.isArray(v)?v:[];
+cloudVersions=readCloudVersions();
 const safeInt=v=>Number.isSafeInteger(v)&&v>=0?v:0;
 const safeOptionalInt=v=>{const n=typeof v==='string'&&/^\d+$/.test(v)?Number(v):v;return Number.isSafeInteger(n)&&n>=0?n:null;};
 const safeString=(v,max=20000)=>typeof v==='string'?v.slice(0,max):'';
 const safeStringArray=v=>Array.isArray(v)?v.filter(x=>typeof x==='string'&&x.length<=256).slice(0,5000):[];
 const safeTime=v=>typeof v==='number'&&Number.isFinite(v)&&v>0?v:Date.now();
+function readCloudVersions(){
+  const raw=asRecord(jget('cs-cloud-versions',{})),clean=Object.create(null);
+  Object.keys(raw).forEach(k=>{if(k&&k.length<=512&&Number.isSafeInteger(raw[k])&&raw[k]>0)clean[k]=raw[k];});
+  return clean;
+}
+function saveCloudVersions(){ls.set('cs-cloud-versions',JSON.stringify(cloudVersions));}
+
 function ensureIds(){ // give old past-paper records and bookmarks stable ids
   const L=jget('cs-papers',null);if(Array.isArray(L)){let ch=false;L.forEach((p,i)=>{if(!isRecord(p))return;if(typeof p.id!=='string'||!p.id){p.id=newId();ch=true}if(typeof p.at!=='number'||!Number.isFinite(p.at)||p.at<=0){p.at=Date.now()+i;ch=true}});if(ch)ls.set('cs-papers',JSON.stringify(L));}
 }
@@ -102,8 +111,8 @@ function getDirty(){
     const v=raw[k],prefix=k.split('|',1)[0];
     if(!isRecord(v)||!Number.isSafeInteger(v.ts)||v.ts<0)return;
     if(!['lo','sec','qr','qa','bm','nt','pp','pf'].includes(prefix))return;
-    if(v.op==='up')clean[k]={op:'up',ts:v.ts};
-    else if(v.op==='del'&&TABLES.includes(v.t)&&isRecord(v.row)&&PK[v.t].every(col=>typeof v.row[col]==='string'&&v.row[col].length>0&&v.row[col].length<=256)&&cloudKey(v.t,v.row)===k)clean[k]={op:'del',ts:v.ts,t:v.t,row:v.row};
+    if(v.op==='up')clean[k]={op:'up',ts:v.ts,base:Number.isSafeInteger(v.base)&&v.base>0?v.base:null};
+    else if(v.op==='del'&&TABLES.includes(v.t)&&isRecord(v.row)&&PK[v.t].every(col=>typeof v.row[col]==='string'&&v.row[col].length>0&&v.row[col].length<=256)&&cloudKey(v.t,v.row)===k)clean[k]={op:'del',ts:v.ts,base:Number.isSafeInteger(v.base)&&v.base>0?v.base:null,t:v.t,row:v.row};
   });
   const serialized=JSON.stringify(clean);
   if(ls.get('cs-dirty')!==serialized)ls.set('cs-dirty',serialized);
@@ -113,8 +122,8 @@ const setDirty=d=>ls.set('cs-dirty',JSON.stringify(d));
 function onLocalChange(){
   if(!user||suppress||state.needsImport)return;
   const now=localRows(),d=getDirty();let ch=false;
-  now.forEach((v,k)=>{const o=snap.get(k);if(!o||JSON.stringify(o.row)!==JSON.stringify(v.row)){d[k]={op:'up',ts:Math.max(Date.now(),(d[k]&&d[k].ts||0)+1)};ch=true;}});
-  snap.forEach((v,k)=>{if(!now.has(k)){d[k]={op:'del',ts:Math.max(Date.now(),(d[k]&&d[k].ts||0)+1),t:v.t,row:v.row};ch=true;}});
+  now.forEach((v,k)=>{const o=snap.get(k);if(!o||JSON.stringify(o.row)!==JSON.stringify(v.row)){d[k]={op:'up',ts:Math.max(Date.now(),(d[k]&&d[k].ts||0)+1),base:d[k]?d[k].base:(Number.isSafeInteger(cloudVersions[k])?cloudVersions[k]:null)};ch=true;}});
+  snap.forEach((v,k)=>{if(!now.has(k)){d[k]={op:'del',ts:Math.max(Date.now(),(d[k]&&d[k].ts||0)+1),base:d[k]?d[k].base:(Number.isSafeInteger(cloudVersions[k])?cloudVersions[k]:null),t:v.t,row:v.row};ch=true;}});
   snap=now;
   if(ch){setDirty(d);setState('pending','Saving soon');clearTimeout(flushTimer);flushTimer=setTimeout(flush,1800);}
 }
@@ -155,23 +164,33 @@ async function fetchAll(){
 function cleanRowKeep(t,r){const o={};Object.keys(r).forEach(k=>{if(k!=='user_id'&&k!=='updated_at')o[k]=r[k];});return o;}
 function chooseImportRow(k,cloudRow,localRow,dirty,out){
   if(cloudRow){out.set(k,Object.assign({},cloudRow));delete dirty[k];}
-  else if(localRow){const ts=Date.now();out.set(k,{t:localRow.t,row:localRow.row,ts});dirty[k]={op:'up',ts};}
+  else if(localRow){const ts=Date.now();out.set(k,{t:localRow.t,row:localRow.row,ts});dirty[k]={op:'up',ts,base:null};}
   else delete dirty[k];
 }
+function resolveDirtyRow(k,cloudRow,localRow,dirtyEntry,dirty,out,versions){
+  const hasBase=Number.isSafeInteger(dirtyEntry.base)&&dirtyEntry.base>0;
+  const cloudChanged=!!cloudRow&&(!hasBase||!localRow||cloudRow.ts!==dirtyEntry.base);
+  if(cloudChanged){out.set(k,cloudRow);delete dirty[k];versions[k]=cloudRow.ts;return 'cloud';}
+  if(cloudRow&&hasBase)versions[k]=dirtyEntry.base;
+  else if(!cloudRow&&dirtyEntry.op==='del')delete versions[k];
+  if(dirtyEntry.op==='up'&&localRow)out.set(k,{t:localRow.t,row:localRow.row,ts:dirtyEntry.ts});
+  return 'local';
+}
 async function pull(importMode){
-  const cloud=await fetchAll();const local=localRows();const dirty=getDirty();const out=new Map();let kept=0;
+  const cloud=await fetchAll();const local=localRows();const dirty=getDirty();const out=new Map();const versions=Object.assign(Object.create(null),cloudVersions);
   const keys=new Set([...cloud.keys(),...local.keys()]);
   keys.forEach(k=>{const c=cloud.get(k),l=local.get(k),d=dirty[k];
-    if(importMode){chooseImportRow(k,c,l,dirty,out);return;}
-    if(d){
-      if(c&&c.ts>d.ts){out.set(k,c);delete dirty[k];}
-      else{kept++;if(d.op==='up'&&l)out.set(k,{t:l.t,row:l.row,ts:d.ts});}
-    }else if(c)out.set(k,c);
+    if(importMode){chooseImportRow(k,c,l,dirty,out);if(c)versions[k]=c.ts;else delete versions[k];return;}
+    if(d)resolveDirtyRow(k,c,l,d,dirty,out,versions);
+    else if(c){out.set(k,c);versions[k]=c.ts;}
+    else delete versions[k];
   });
   Object.keys(dirty).forEach(k=>{if(!keys.has(k))delete dirty[k];});
-  // deletions made on this device but not yet sent stay deleted: nothing to add to `out`
+  // Client and database clocks are not comparable. Dirty entries carry the last
+  // server version observed when the local edit began; only a changed server
+  // version can win a conflict.
   const before=SYNC_KEYS.map(k=>ls.get(k)).join('|');
-  applyRows(out);setDirty(dirty);
+  applyRows(out);setDirty(dirty);cloudVersions=versions;saveCloudVersions();
   const changed=before!==SYNC_KEYS.map(k=>ls.get(k)).join('|');
   lastPull=Date.now();
   return changed;}
@@ -185,9 +204,10 @@ async function flush(){
   try{
     for(const t of Object.keys(ups)){
       const rows=ups[t].map(x=>{const r=x.row;if(t==='quiz_attempts'||t==='paper_records'||t==='bookmarks'){/* keep created/taken stamps */}return r;});
-      for(let i=0;i<rows.length;i+=200){const {error}=await sb.from(TN(t)).upsert(rows.slice(i,i+200),{onConflict:['user_id'].concat(PK[t]).join(',')});if(error)throw error;}
+      for(let i=0;i<rows.length;i+=200){const {data,error}=await sb.from(TN(t)).upsert(rows.slice(i,i+200),{onConflict:['user_id'].concat(PK[t]).join(',')}).select();if(error)throw error;(data||[]).forEach(row=>{const k=cloudKey(t,row),ts=Date.parse(row.updated_at);if(k&&Number.isFinite(ts)&&ts>0)cloudVersions[k]=ts;});}
     }
-    for(const x of dels){let q=sb.from(TN(x.t)).delete().eq('user_id',user.id);PK[x.t].forEach(c=>{q=q.eq(c,x.row[c]);});const {error}=await q;if(error)throw error;}
+    for(const x of dels){let q=sb.from(TN(x.t)).delete().eq('user_id',user.id);PK[x.t].forEach(c=>{q=q.eq(c,x.row[c]);});const {error}=await q;if(error)throw error;delete cloudVersions[x.k];}
+    saveCloudVersions();
     const cur=getDirty();keys.forEach(k=>{if(cur[k]&&cur[k].ts===d[k].ts)delete cur[k];});setDirty(cur);
     retryN=0;state.lastSaved=Date.now();setState(Object.keys(cur).length?'pending':'saved');
     if(Object.keys(cur).length){clearTimeout(flushTimer);flushTimer=setTimeout(flush,1500);}
@@ -256,7 +276,7 @@ const ASP=window.ASPSync={
     if(!user)return;requireCloud();for(const t of TABLES){const {error}=await sb.from(TN(t)).delete().eq('user_id',user.id);if(error)throw new Error(friendly(error));}
     suppress=true;clearLocal();suppress=false;ls.set('cs-owner',user.id);snap=new Map();state.lastSaved=Date.now();setState('saved');window.dispatchEvent(new CustomEvent('cs-synced',{detail:{changed:true}}));},
   id:newId,ensureIds,
-  _test:{localRows,getDirty,chooseImportRow,applyRows}
+  _test:{localRows,getDirty,chooseImportRow,applyRows,resolveDirtyRow}
 };
 
 /* ---------- status pill ---------- */

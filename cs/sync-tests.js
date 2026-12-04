@@ -112,6 +112,44 @@ run("startup ID repair ignores malformed paper entries", () => {
 
 
 
+
+run("dirty local rows are not discarded merely because the server clock is ahead", () => {
+  const x = createSync({});
+  const dirty = { "nt|ir": { op: "up", ts: 1000, base: 5000 } };
+  const out = new Map(), versions = Object.create(null);
+  const cloud = { t: "notes", row: { chapter: "ir", body: "older cloud value" }, ts: 5000 };
+  const local = { t: "notes", row: { chapter: "ir", body: "new local value" } };
+  const result = x.api._test.resolveDirtyRow("nt|ir", cloud, local, dirty["nt|ir"], dirty, out, versions);
+  assert.equal(result, "local");
+  assert.equal(out.get("nt|ir").row.body, "new local value");
+  assert.equal(dirty["nt|ir"].op, "up");
+  assert.equal(versions["nt|ir"], 5000);
+});
+
+run("a genuinely newer cloud row wins over a dirty local row", () => {
+  const x = createSync({});
+  const dirty = { "nt|ir": { op: "up", ts: 9000, base: 5000 } };
+  const out = new Map(), versions = Object.create(null);
+  const cloud = { t: "notes", row: { chapter: "ir", body: "new cloud value" }, ts: 6000 };
+  const local = { t: "notes", row: { chapter: "ir", body: "stale local value" } };
+  const result = x.api._test.resolveDirtyRow("nt|ir", cloud, local, dirty["nt|ir"], dirty, out, versions);
+  assert.equal(result, "cloud");
+  assert.equal(out.get("nt|ir").row.body, "new cloud value");
+  assert.equal(dirty["nt|ir"], undefined);
+  assert.equal(versions["nt|ir"], 6000);
+});
+
+run("an unknown cloud baseline does not let an untracked local edit overwrite an account row", () => {
+  const x = createSync({});
+  const dirty = { "nt|ir": { op: "up", ts: 9000, base: null } };
+  const out = new Map(), versions = Object.create(null);
+  const cloud = { t: "notes", row: { chapter: "ir", body: "account value" }, ts: 6000 };
+  const local = { t: "notes", row: { chapter: "ir", body: "untracked local value" } };
+  x.api._test.resolveDirtyRow("nt|ir", cloud, local, dirty["nt|ir"], dirty, out, versions);
+  assert.equal(out.get("nt|ir").row.body, "account value");
+  assert.equal(dirty["nt|ir"], undefined);
+});
+
 run("cloud restore serializes preferences once and clears absent preference keys", () => {
   const x = createSync({ "cs-ws": JSON.stringify([{ topic: "old worksheet" }]) });
   const rows = new Map([
