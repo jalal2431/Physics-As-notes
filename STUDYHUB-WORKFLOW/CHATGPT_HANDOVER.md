@@ -204,3 +204,12 @@
 - Current lexer suite remains 65/65 passing. Lexer SHA: 120834a53e5210d29d8c6924ea910e389015adea; test SHA: 1eb9162eceaa51d0a2e84d5d501882d7405c461e.
 - Current workshop branch head before this handover update: ea02b0b251f31d5168c1ff3ea7f8947952b7e268.
 - Current notes branch head before this handover update: ed8faafeadc1c415bfd28cb5e9f54b7b59f27622.
+
+
+## Parser implementation checkpoint — 4 December 2026
+- Added `pseudocode-parser.js` and `pseudocode-parser-tests.js` on the isolated workshop branch.
+- Parser API: `parse`, `parseExpression`, `parseExpressionList`; AST nodes include one-based, end-exclusive spans; syntax/lex errors return structured diagnostics.
+- Parser tests: **46/46 passed**. Lexer tests after continuation-line support: **69/69 passed**.
+- Parser integration across chapter notes: 167 complete programs, 13 standalone expressions, 3 expression lists parsed out of 210 text fences; remaining 27 inspected as 11 data/diagram examples, 15 templates/incomplete fragments and one intentionally invalid constant expression.
+- All 13 pseudocode source blocks in end-to-end vector file parse; the one other fenced block is expected output, not source. No interpreter execution has occurred.
+- Semantic analyser, runtime/interpreter, debugger, UI and actual output comparison remain future work. PR01–PR68 and SEM01–SEM48 remain coverage backlogs, not all individually executed.
