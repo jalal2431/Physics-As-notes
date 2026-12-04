@@ -1,13 +1,93 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Paper 2 — StudyHub Computer Science</title><meta name="description" content="Cambridge 9618 Paper 2 notes and learning resources."><link rel="stylesheet" href="../cs.css"></head>
-<body><a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="wrap"><div class="bar"><a class="brand" href="../index.html"><i></i>AS Computer Science</a><span class="tag">9618 · Paper 2</span></div></div></header>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AS Computer Science · Paper 2 Hub | StudyHub</title>
+<meta name="description" content="Cambridge AS Computer Science 9618 Paper 2 dashboard with syllabus tracking, interactive algorithm and data-structure tools, original practice and progress.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../cs.css">
+<style>
+.p2-tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:1rem;margin-top:1rem}
+.toolbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem;min-width:0}
+.toolbox h3{margin:.2rem 0 .45rem}.toolbox p{color:var(--mut);font-size:.9rem}
+.toolctrl{display:flex;gap:.6rem;flex-wrap:wrap;align-items:end;margin:.7rem 0}
+.toolctrl label{display:grid;gap:.25rem;font-size:.82rem;color:var(--mut);flex:1;min-width:115px}
+.toolctrl input,.toolctrl select{width:100%}
+.flow-stage{display:grid;grid-template-columns:1fr;gap:.6rem;margin:.8rem 0}
+.flow-stage svg{width:100%;height:auto;background:#091810;border:1px solid var(--line);border-radius:12px}
+.flow-node{fill:#12251c;stroke:#315c41;stroke-width:2}.flow-node.active{fill:#245c38;stroke:#a3e635;stroke-width:3}
+.flow-label{fill:#e9f5ed;font:600 12px Inter,sans-serif;text-anchor:middle}
+.flow-small{fill:#a4bcae;font:11px Inter,sans-serif;text-anchor:middle}
+.flow-link{stroke:#4ade80;stroke-width:2;fill:none}
+.tool-output{padding:.7rem .8rem;border-radius:10px;background:#091810;border:1px solid var(--line);min-height:2.8rem;font-size:.9rem}
+.array-cells{display:flex;gap:.4rem;flex-wrap:wrap;margin:.8rem 0}
+.array-cell{display:grid;gap:.15rem;min-width:48px;text-align:center;padding:.55rem .35rem;background:#091810;border:1px solid var(--line);border-radius:9px}
+.array-cell b{font:700 1.05rem 'JetBrains Mono',monospace}.array-cell small{color:var(--mut);font-size:.7rem}
+.array-cell.selected{border-color:var(--ac2);background:#24432b}
+.array-cell.swap{border-color:#fbbf24;background:#3a2c13}
+.p2-lo{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:.7rem;align-items:center;padding:.7rem .2rem;border-bottom:1px solid var(--line)}
+.p2-lo label{font-size:.86rem}.p2-lo select{width:100%}
+.p2-sec{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:.7rem 0;overflow:hidden}
+.p2-sec>summary{padding:.9rem 1rem;cursor:pointer;display:flex;justify-content:space-between;gap:.7rem;flex-wrap:wrap;font-weight:700}
+.p2-sec .inside{padding:.1rem 1rem .8rem}
+.p2-practice{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.8rem}
+.p2-practice .card{display:flex;flex-direction:column}
+.p2-practice .card a{margin-top:auto}
+@media(max-width:560px){.p2-lo{grid-template-columns:1fr}.p2-lo select{max-width:100%}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<div class="bar"><a class="brand" href="../index.html"><i></i>AS Computer Science · Paper 2</a><a class="btn g" href="../paper1.html">Paper 1</a><a class="btn g" id="acctlink" href="../paper1.html#account">Account</a><div class="sw"><input id="p2search" type="search" placeholder="Search objectives, topics and tools" aria-label="Search Paper 2" autocomplete="off"></div></div>
+<nav class="tabs" aria-label="Paper 2 navigation">
+<a href="#home" data-view="home" class="on">Dashboard</a><a href="#syllabus" data-view="syllabus">Syllabus tracker</a><a href="#tools" data-view="tools">Interactive tools</a><a href="#practice" data-view="practice">Practice</a><a href="#revise" data-view="revise">Revise</a><a href="#progress" data-view="progress">Progress &amp; backup</a><a href="#help" data-view="help">Help</a>
+</nav></div></header>
 <main class="wrap" id="main" tabindex="-1">
-<header class="hero"><div><div class="eyebrow">Cambridge International · 9618</div><h1>Paper 2 — Fundamental Problem-solving and Programming Skills</h1><p>Study algorithms, data structures, Cambridge pseudocode and software development. Sections 9–11 have passed internal syllabus and notes-only answerability checks; Section 12 remains a first teaching draft.</p><p class="sub">AS Level · 2 hours · 75 marks · Sections 9–12</p></div><div class="hero-art"><svg viewBox="0 0 420 220" role="img" aria-label="Four connected stages of problem-solving"><g fill="#10251c" stroke="#4ade80" stroke-width="2"><rect x="12" y="80" width="85" height="60" rx="12"/><rect x="118" y="80" width="85" height="60" rx="12"/><rect x="224" y="80" width="85" height="60" rx="12"/><rect x="330" y="80" width="78" height="60" rx="12"/></g><g fill="#d1fae5" font-family="Inter,sans-serif" font-size="11" text-anchor="middle"><text x="54" y="105">DESIGN</text><text x="54" y="120">Algorithm</text><text x="160" y="105">DATA</text><text x="160" y="120">Structures</text><text x="266" y="105">CODE</text><text x="266" y="120">Pseudocode</text><text x="369" y="105">TEST</text><text x="369" y="120">Systems</text></g><g stroke="#a3e635" stroke-width="2" fill="none"><path d="M97 110 H118 M203 110 H224 M309 110 H330"/></g></svg></div></header>
-<section class="panel" style="padding:1.2rem;margin:1rem 0"><div class="eyebrow">Available chapter</div><h2>Section 9 — Algorithm Design and Problem-solving</h2><p>Abstraction, decomposition, algorithms, identifiers, IPO, sequence/selection/iteration, structured English, flowcharts, pseudocode, stepwise refinement and logic.</p><p><a class="btn" href="section-9.html">Open Section 9 notes →</a></p><p class="sub">Internal syllabus coverage and notes-only answerability checks passed. Browser-level visual and keyboard acceptance remains pending.</p></section>
-<section class="panel" style="padding:1.2rem;margin:1rem 0"><div class="eyebrow">Available chapter</div><h2>Section 10 — Data Types and Structures</h2><p>Data types, records, 1D/2D arrays, bubble sort, linear search, text files and abstract data types.</p><p><a class="btn" href="section-10.html">Open Section 10 notes →</a></p><p class="sub">Internal syllabus coverage and notes-only answerability checks passed. The current syllabus does not require ADT implementation pseudocode or AS binary search.</p></section>
-<section class="panel" style="padding:1.2rem;margin:1rem 0"><div class="eyebrow">Available chapter</div><h2>Section 11 — Programming</h2><p>Declarations, constants, expressions, input/output, selection, loops, procedures, functions and BYVAL/BYREF.</p><p><a class="btn" href="section-11.html">Open Section 11 notes →</a></p><p class="sub">Internal syllabus coverage and notes-only answerability checks passed. Check the examination Insert for the exact built-in function signatures.</p></section>
-<section class="panel" style="padding:1.2rem;margin:1rem 0"><div class="eyebrow">Draft in progress</div><h2>Section 12 — Software Development</h2><p>Life cycle models, structure charts, state-transition diagrams, errors, testing, test data and maintenance.</p><p><a class="btn" href="section-12.html">Open Section 12 draft →</a></p><p class="sub">First teaching draft. Content is still being checked against the current syllabus, saved mark-scheme evidence and representative question styles. Do not treat this section as final.</p></section>
-<section class="panel" style="padding:1.2rem"><h2>Pseudocode analysis status</h2><p>The lexer, parser and static semantic analyser have been implemented and regression-tested. They are currently developer/test components, not an interactive browser editor. Runtime execution and automatic loading of an examination Insert function catalogue are not included in this release. The notes and chapter practice remain usable independently.</p></section>
-</main><footer class="wrap"><span>StudyHub · Independent student project · Not affiliated with Cambridge International.</span></footer></body></html>
+<section class="view on" id="v-home">
+<header class="hero"><div><div class="eyebrow">Cambridge International · 9618 · AS Level</div><h1>Paper 2</h1><p>From problem analysis to working algorithms. Learn how to design a solution, choose and process data structures, write Cambridge pseudocode, test programs and explain software development.</p><p class="sub">Syllabus 2027–2029 · 2 hours · 75 marks · Sections 9–12</p><div id="p2-sync" class="status" role="status">Checking progress sync…</div><p class="sub">Use the syllabus tracker to monitor what you can do, not just what you have read. Open a learning tool, work through an example, then attempt original exam-style questions.</p></div>
+<div class="hero-art"><svg viewBox="0 0 460 220" role="img" aria-label="Algorithm workflow from problem to tested program"><g fill="#10251c" stroke="#4ade80" stroke-width="2"><rect x="10" y="75" width="94" height="70" rx="12"/><rect x="128" y="75" width="94" height="70" rx="12"/><rect x="246" y="75" width="94" height="70" rx="12"/><rect x="364" y="75" width="86" height="70" rx="12"/></g><g fill="#d1fae5" font-family="Inter,sans-serif" font-size="11" text-anchor="middle"><text x="57" y="103">ANALYSE</text><text x="57" y="119">Problem</text><text x="175" y="103">DESIGN</text><text x="175" y="119">Algorithm</text><text x="293" y="103">PROGRAM</text><text x="293" y="119">Pseudocode</text><text x="407" y="103">TEST</text><text x="407" y="119">Evidence</text></g><g stroke="#a3e635" stroke-width="2" fill="none"><path d="M104 110 H128 M222 110 H246 M340 110 H364"/></g><g fill="#a4bcae" font-family="JetBrains Mono,monospace" font-size="11"><text x="18" y="42">INPUT → PROCESS → OUTPUT</text><text x="18" y="184">DESIGN · TRACE · DEBUG · IMPROVE</text></g></svg></div></header>
+<div class="stats" id="p2-stats"></div>
+<div class="section"><div class="row" style="justify-content:space-between"><div><h2>Paper 2 sections</h2><p class="sub">Four syllabus sections, taught as connected skills. Section 12 is still a first teaching draft.</p></div><a class="btn g" href="../paper1.html">Switch to Paper 1 →</a></div><div class="grid" id="p2-cards"></div></div>
+<div class="section"><h2>Start learning actively</h2><p class="sub">Use the visual tools to change values, inspect what happens and connect the diagram to the algorithm.</p><div class="grid">
+<article class="card"><div class="n">SECTION 9 · ALGORITHM DESIGN</div><h3>Flowchart studio</h3><p>Change the input, decision threshold and comparison. Step through the flowchart and watch the selected path update.</p><a class="btn" href="#tools" data-view="tools">Open interactive tool</a></article>
+<article class="card"><div class="n">SECTION 10 · DATA STRUCTURES</div><h3>Array and sorting lab</h3><p>Edit array values, inspect an index, and step through bubble sort one comparison at a time.</p><a class="btn" href="#tools" data-view="tools">Open interactive tool</a></article>
+<article class="card"><div class="n">SECTION 11 · PROGRAMMING</div><h3>Pseudocode workshop</h3><p>The browser editor and safe execution engine are not published yet. The tested lexer, parser and semantic analyser are only the foundation; this is still being built.</p><span class="tag">In development · not yet available</span></article>
+</div></div>
+</section>
+<section class="view" id="v-syllabus"><h2>Paper 2 syllabus tracker</h2><p class="sub">41 StudyHub learning outcomes mapped to Cambridge Sections 9–12. The labels below are StudyHub tracking IDs, not Cambridge-issued sub-objective numbers. Mark an outcome completed only when you can explain or apply it without relying on the notes.</p><div class="note">The internal syllabus-to-notes audit maps all 41 outcomes to the current chapter drafts and 103 original practice questions. External teacher review and timed learner validation are still outstanding.</div><div id="p2-syllabus"></div></section>
+<section class="view" id="v-tools"><h2>Interactive learning tools</h2><p class="sub">Change the inputs and explore the result. Each tool is designed to make the underlying algorithm visible rather than show a fixed diagram.</p>
+<div class="p2-tools">
+<article class="toolbox"><div class="eyebrow">Section 9 · Selection</div><h3>Flowchart studio</h3><p>Change the mark, pass threshold and comparison rule. Step through the algorithm to see which branch is followed.</p>
+<div class="toolctrl"><label>Student mark<input id="flow-mark" type="number" min="0" max="100" value="62"></label><label>Pass threshold<input id="flow-threshold" type="number" min="0" max="100" value="50"></label><label>Comparison<select id="flow-op"><option value=">=">At least (≥)</option><option value=">">Greater than (&gt;)</option></select></label></div>
+<div class="flow-stage"><svg id="flow-svg" viewBox="0 0 360 440" role="img" aria-label="Interactive flowchart for deciding whether a student passes"></svg><div class="tool-output" id="flow-output" aria-live="polite">Change the inputs, then run the algorithm.</div></div>
+<div class="row"><button class="btn" id="flow-run" type="button">Run algorithm</button><button class="btn g" id="flow-next" type="button" disabled>Next step</button><button class="btn g" id="flow-reset" type="button">Reset</button></div><p class="sub" id="flow-code">INPUT Mark<br>IF Mark ≥ 50 THEN<br>&nbsp;&nbsp;OUTPUT "Pass"<br>ELSE<br>&nbsp;&nbsp;OUTPUT "Refer"<br>ENDIF</p></article>
+<article class="toolbox"><div class="eyebrow">Section 10 · Arrays</div><h3>Array inspector</h3><p>Edit the array and move the index. See how an array index identifies one element.</p>
+<div class="toolctrl"><label>Array values (comma-separated)<input id="array-values" value="12, 7, 19, 4, 15"></label></div>
+<div id="array-cells" class="array-cells" aria-live="polite"></div>
+<div class="toolctrl"><label>Current index<input id="array-index" type="range" min="0" max="4" value="0"></label></div>
+<div class="tool-output" id="array-output" aria-live="polite"></div>
+<div class="row"><button class="btn g" id="array-first" type="button">First element</button><button class="btn g" id="array-last" type="button">Last element</button></div>
+</article>
+<article class="toolbox"><div class="eyebrow">Section 10 · Sorting</div><h3>Bubble sort stepper</h3><p>Watch adjacent values being compared. A swap occurs only when the pair is in the wrong order.</p>
+<div class="toolctrl"><label>Starting values<input id="sort-values" value="8, 3, 6, 2, 5"></label></div>
+<div id="sort-cells" class="array-cells" aria-live="polite"></div>
+<div class="tool-output" id="sort-output" aria-live="polite">Press Next comparison to begin.</div>
+<div class="row"><button class="btn" id="sort-next" type="button">Next comparison</button><button class="btn g" id="sort-reset" type="button">Reset sort</button></div>
+</article>
+</div>
+</section>
+<section class="view" id="v-practice"><h2>Original Paper 2 practice</h2><p class="sub">The current chapter drafts contain 103 original exam-style questions across Sections 9–12. These are StudyHub questions, not Cambridge past-paper questions.</p><div class="p2-practice" id="p2-practice"></div></section>
+<section class="view" id="v-revise"><h2>Revision queue</h2><p class="sub">Built from objectives you mark “Needs revision”. Work through the linked section, then update the objective status when ready.</p><div id="p2-revision"></div></section>
+<section class="view" id="v-progress"><h2>Progress and backup</h2><p class="sub">Paper 2 progress is stored under the Computer Science subject keys and is included in the Computer Science backup.</p><div class="stats" id="p2-progress-stats"></div><div class="panel"><h3>Sections and interactive tools</h3><div id="p2-progress-table"></div></div><div class="panel section"><h3>Backup</h3><p class="sub">Export your Computer Science progress (Paper 1 and Paper 2) before changing devices. Import replaces the local Computer Science progress only.</p><div class="row"><button class="btn" id="p2-export" type="button">Export CS backup</button><label class="btn g" for="p2-import">Import CS backup</label><input id="p2-import" type="file" accept="application/json,.json" hidden></div><p id="p2-backup-msg" class="sub" role="status"></p></div></section>
+<section class="view" id="v-help"><h2>How to use Paper 2</h2><div class="panel"><ol><li>Start with the section overview and read the learning outcomes.</li><li>Use the interactive tools to change values and trace what happens.</li><li>Read the worked examples and note the reason behind each step.</li><li>Attempt original practice without looking at the solution first.</li><li>Mark outcomes as completed only when you can apply them independently.</li><li>Use the revision queue to revisit weak areas.</li></ol><p>Section 12 is a draft. The pseudocode workshop is not yet available; it will be linked here only after its interpreter, diagnostics and browser tests pass.</p><a class="btn g" href="../paper1.html">Return to Paper 1 dashboard</a></div></section>
+</main>
+<footer class="wrap" style="padding:1.5rem 0;color:var(--mut);font-size:.8rem">StudyHub · Cambridge 9618 Paper 2 · Independent student project · Not affiliated with Cambridge International.</footer>
+<script defer src="../../config.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script defer src="../sync.js"></script>
+<script defer src="../backup.js"></script>
+<script defer src="app.js"></script>
+<script defer src="../../platform/switcher.js"></script>
+</body></html>
