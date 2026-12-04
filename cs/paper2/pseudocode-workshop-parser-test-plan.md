@@ -533,3 +533,10 @@ Added four tests for CASE and OTHERWISE bodies whose first statement appears aft
 Three parser tests now directly exercise production-level dispatch and type-declaration edges: mixed top-level declarations/routines/statements (PR21), named record type references in procedure parameters and function return types (PR24), and multiple independently typed fields in a record declaration (PR30). These assertions inspect AST node kinds, declared type names and field ordering rather than merely checking that parsing succeeds.
 
 Latest direct-source suites: lexer **77/77**, parser **118/118**, semantic analyser **122/122**. The PR01–PR68 map still has four helper-level lexical rows (PR10, PR11, PR13, PR16) classified as indirect for a documented reason; the remaining matrix must continue to distinguish direct, indirect and partial evidence.
+
+
+## DATE-width and quoted-literal lexer regressions — 4 December 2026
+
+Added four direct lexical tests covering exact DATE component widths (two-digit day/month and four-digit year) and quote characters that are ordinary content in the opposite quote-delimited literal type (apostrophe in STRING, double quote in CHAR). PR10, PR11 and PR13 now have direct lexical evidence. PR16 remains indirect as a helper predicate tested through complete numeric-token cases.
+
+Latest direct-source suites: lexer **81/81**, parser **118/118**, semantic analyser **122/122** (**321/321** total, zero failures). These tests were run in an isolated JavaScript runtime from fetched committed source; no CI result is claimed.
