@@ -261,7 +261,7 @@
     });
 
     test("EOF accepts a STRING filename literal", function () {
-      return noErrors(analyze("OUTPUT EOF(\"a.txt\")"));
+      return noErrors(analyze("OPENFILE \"a.txt\" FOR READ\nOUTPUT EOF(\"a.txt\")\nCLOSEFILE \"a.txt\""));
     });
 
     test("EOF rejects a non-STRING argument", function () {
