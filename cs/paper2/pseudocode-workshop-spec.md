@@ -529,3 +529,8 @@ The FOR syntax accepts `NEXT` with or without the optional repeated control-vari
 ### 3.5 Insert-supplied built-in function environment
 
 The semantic analyser must combine the guide's core built-in functions with the additional function signatures supplied by the active examination Insert. Insert functions are question/series context, not permanent reserved words or universal built-ins. The parser treats function names as ordinary identifiers followed by an argument list. Semantic analysis resolves each call against the active function registry and checks arity, argument types and return type. Historical functions such as IS_NUM, ASC, CHR, DAY, MONTH, YEAR, DAYINDEX, SETDATE and TODAY are examples only; they must be available only when the active Insert supplies them. Unknown historical functions absent from the current Insert must be diagnosed.
+
+
+### 3.6 Static semantic analyser prototype status
+
+A static analyser now exists at pseudocode-semantic-analyser.js. It consumes the parser AST and optional active Insert function signatures; it does not execute source. Current direct suite: **62/62**. Implemented checks include declarations/types, expression typing, assignments, conditions, arrays/records, routine calls/parameters/returns and file identifier/data types. File lifecycle analysis and all runtime execution remain out of scope at this stage. The per-requirement status is in pseudocode-semantic-coverage.md.
