@@ -273,3 +273,16 @@ Four context-dependent practice answers were assembled with the declarations/typ
 - 2D array-of-record declaration and field assignment for Results.
 
 All **4/4** contextual programs parsed and passed semantic analysis with zero diagnostics. The isolated diagnostics from individual fragments (for example a field assignment without its record declaration, or a WRITEFILE statement without the preceding OPENFILE) are expected when detached from their stated question context; they are not treated as complete-program failures. The standalone bubble-sort, linear-search, file-reading and array-processing answer programs also passed the direct checks performed in this sweep.
+
+
+## Integrated source and workshop regression audit — 5 December 2026
+
+The current Paper 2 dashboard, Sections 9–12 and standalone workshop were checked together after the workshop test-case and progress-tracking changes.
+
+- The four chapter Markdown sources contain **103** original question headings (15 + 31 + 26 + 31).
+- The four rendered chapter HTML pages contain **636** IDs in total, with **zero duplicate IDs**.
+- All **48** same-page anchor references checked across the four chapters resolve to an existing ID.
+- The Paper 2 dashboard, four chapter pages and standalone workshop contain **zero missing local href/src resources** when resolved against the current repository tree.
+- GitHub Actions regression run **47446449306** passed all 15 project checks, including syntax validation, navigation, dashboard/tools, Section 12 explorer, checker, interpreter, workshop examples, lexer/parser/semantic suites, backup/restore, storage resilience, sync resilience and the Paper 1 inventory audit. Tested commit: `6383e591b42390d6210d81602d89086429fed3ea`.
+
+These are source and automated regression checks, not live browser acceptance. Browser/mobile/keyboard testing and external teacher review remain release gates. Section 12 remains a teaching draft until external review and a timed learner trial are completed.
