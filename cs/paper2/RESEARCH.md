@@ -297,3 +297,10 @@ The 2024 report reinforces complete block terminators, exact Insert signatures, 
 - Parser is syntax-only. No semantic analyser, interpreter/runtime, file execution, debugger, worker or production deployment exists.
 - SEM01–SEM48 remain planned semantic/runtime acceptance requirements. PR01–PR68 has a separate implementation/test traceability matrix, not an exhaustive-pass claim.
 - No GitHub Actions/CI run or browser visual acceptance is claimed.
+
+
+## 62. Final Paper 2 scope clarification and saved state — 4 December 2026
+
+The linked-list chapter wording was tightened to prevent confusion with the A Level POINTER data type: Paper 2's linked-list implementation uses parallel Data/Next arrays and an INTEGER Start index. This is an array index/reference convention, not pointer declaration syntax. Updated both Section 10 Markdown and HTML, and added the clarification to the syllabus coverage and examiner-trend audits.
+
+Current verified state remains: 103 practice questions across four chapters; 212 fenced text examples (169 programs, 13 expressions, 3 expression lists, 27 schematic/incomplete/non-source blocks); 13/13 pseudocode source examples in the workshop vector file parse; lexer 72/72 and parser 80/80; 68 grammar productions with no unresolved lower-case references after documented aliases/lexical classes. No semantic analyser/interpreter/runtime or CI/browser acceptance is claimed.
