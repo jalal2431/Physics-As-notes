@@ -1254,3 +1254,18 @@ A fresh comparison shows that `main` advanced independently by one commit, `7acf
 3. Run the final CI after any JavaScript changes and verify the candidate's exact head SHA.
 4. Prepare an integration PR only after the file inventory and main-only change review are complete. A PR is not permission to merge; main update remains a separate explicit release approval.
 
+
+## Latest release snapshot checkpoint — 4 December 2026, 22:xx PKT
+
+- Current review branch: release/cs-integration-candidate.
+- Snapshot commit: e84f952ae2ca37120f00bd5ce23e70ec7bc22a53, parent main 88b61bbf39169798fdbffbbb44c12c283aa76dfa.
+- Comparison: 1 ahead / 0 behind main, 58 changed paths.
+- Current draft PR: #21 — https://github.com/jalal2431/StudyHub/pull/21.
+- The earlier conflicting PR #20 was closed as superseded; no merge occurred.
+- This is a one-commit integration snapshot of the 58 changed paths from cs/pseudocode-workshop. The original development branch remains untouched with its full history.
+- Verified that all 16 CS JavaScript files in the snapshot have exactly the same Git blob SHAs as the source tree tested by successful CI run 47380430904 at be1a32abb65ad0abaf67c559744d6d457ea90da4. The remaining changes since that CI run are HTML/navigation/documentation and integration packaging.
+- Current main's Maths Chapter 4 files and source assets remain present and unchanged. The portal/About page retains the updated “Chapters 1 to 4 of 8” Maths status while also describing the available CS coverage.
+- Existing CS migration file is renamed to version 20261202150726, which is the already-applied version. No database action was performed.
+- PR #21 is draft. Do not merge it, update main, or publish Pages without explicit owner approval.
+
+Outstanding quality gates remain: targeted Paper 1 examiner-style content review; browser/mobile, keyboard and responsive acceptance; real CS sign-in/save/reload/cross-device acceptance; final PR diff review and CI/status check. Paper 1 sections 5–8, interactive pseudocode editing/runtime, and automatic active Insert metadata loading are not part of this partial release.
