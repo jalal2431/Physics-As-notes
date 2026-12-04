@@ -1671,16 +1671,18 @@ State the result of:
 
 ## Question 5 — Expression evaluation [3]
 
-Evaluate:
+Evaluate these expressions:
+
+Treat each code block as an expression, not a complete assignment statement.
 
 ```text
-Result ← 5 + 3 * 4
+5 + 3 * 4
 ```
 
 Then evaluate:
 
 ```text
-Result ← (5 + 3) * 4
+(5 + 3) * 4
 ```
 
 Explain why the results differ.
@@ -1828,6 +1830,10 @@ Write a CASE statement.
 <summary>Suggested answer and marking guidance</summary>
 
 ```text
+DECLARE Mark : INTEGER
+
+INPUT Mark
+
 CASE OF Mark
     0 TO 39 : OUTPUT "Below pass"
     40 TO 59 : OUTPUT "Pass"
@@ -2143,7 +2149,7 @@ Limit ← GetMaximumAttempts()
 
 ## Question 26 — Function using a record [5]
 
-A 2D array `Bins` stores elements of type BinRecord. Each record contains:
+A 2D array `Bins` stores elements of type BinRecord, declared as `ARRAY[1:2,1:4] OF BinRecord`. Each record contains:
 - Active : BOOLEAN
 - StockLevel : INTEGER
 
@@ -2157,6 +2163,13 @@ A function must return TRUE if the selected bin is active and its stock level is
 <summary>Suggested answer and marking guidance</summary>
 
 ```text
+TYPE BinRecord
+    DECLARE Active : BOOLEAN
+    DECLARE StockLevel : INTEGER
+ENDTYPE
+
+DECLARE Bins : ARRAY[1:2,1:4] OF BinRecord
+
 FUNCTION NeedsRestock(Item : BinRecord, Minimum : INTEGER) RETURNS BOOLEAN
     RETURN Item.Active = TRUE AND Item.StockLevel < Minimum
 ENDFUNCTION
