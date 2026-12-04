@@ -24,3 +24,12 @@ AS syllabus §10.1 lists INTEGER, REAL, CHAR, STRING, BOOLEAN, DATE, ARRAY and F
 - Re-fetched the saved lexer and regression suite and executed them together: 42/42 passed.
 - Static EBNF scan: 68 productions. The quick scanner's only unresolved hits are the illustrative character-class endpoints a and z in the letter production; semantic aliases and lexical character classes are documented separately. This is not parser execution.
 - Parser, AST, semantic analyser, interpreter, UI and debugger remain unimplemented; the 31 end-to-end vectors remain unexecuted acceptance criteria.
+## 41. Complete Paper 2 lexer inventory regression — 4 December 2026
+
+Added four direct lexer regression tests:
+- Complete Paper 2 keyword inventory: all declared/control-flow/routine/text-file keywords are recognised as KEYWORD tokens.
+- Complete Paper 2 operator inventory: assignment, arithmetic, DIV/MOD, comparisons, Boolean operators and string concatenation are recognised as OPERATOR tokens.
+- Guide built-in names (RIGHT, LENGTH, MID, LCASE, UCASE, INT, RAND, EOF) remain ordinary callable identifiers rather than reserved statement keywords.
+- A2-only guide words (RANDOM, SEEK, GETRECORD, PUTRECORD, CLASS, INHERITS, SUPER, POINTER, SET) remain unreserved in the Paper 2 lexer.
+
+Re-fetched the saved lexer and test files from GitHub and executed them together: **46/46 tests passed**. This is a direct isolated execution, not a CI run. Static EBNF scan remains 68 unique productions with zero unresolved references after accounting for documented aliases and the letter character-class notation.
