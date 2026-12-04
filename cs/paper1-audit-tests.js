@@ -4,6 +4,7 @@ const fs = require("node:fs");
 const vm = require("node:vm");
 
 const expected = {
+  "chapter.js": { mcq: 15, structured: 13, marks: 48 },
   "communication.js": { mcq: 26, structured: 16, marks: 68 },
   "hardware.js": { mcq: 30, structured: 20, marks: 88 },
   "processor-fundamentals.js": { mcq: 26, structured: 15, marks: 67 }
@@ -40,6 +41,30 @@ for (const [file, target] of Object.entries(expected)) {
   checks++;
   assert.equal(structured.length, target.structured, file + " structured-question inventory");
   checks++;
+  if (file === "chapter.js") {
+    for (const [index, item] of mcq.entries()) {
+      assert.ok(item && typeof item === "object" && !Array.isArray(item), file + " MCQ " + (index + 1) + " object");
+      assert.ok(typeof item.q === "string" && item.q.trim().length > 0);
+      assert.ok(Array.isArray(item.o) && item.o.length === 4, file + " MCQ " + (index + 1) + " must have four options");
+      assert.ok(item.o.every(option => typeof option === "string" && option.trim().length > 0));
+      assert.ok(Number.isInteger(item.a) && item.a >= 0 && item.a <= 3, file + " MCQ " + (index + 1) + " answer index");
+      assert.ok(typeof item.e === "string" && item.e.trim().length > 0, file + " MCQ " + (index + 1) + " explanation");
+      checks++;
+    }
+    let marks = 0;
+    for (const [index, item] of structured.entries()) {
+      assert.ok(item && typeof item === "object" && !Array.isArray(item), file + " structured question " + (index + 1) + " object");
+      assert.ok(typeof item.q === "string" && item.q.trim().length > 0);
+      assert.ok(Number.isInteger(item.m) && item.m > 0, file + " structured question " + (index + 1) + " marks");
+      assert.ok(typeof item.a === "string" && item.a.trim().length > 0, file + " structured question " + (index + 1) + " answer");
+      marks += item.m;
+      checks++;
+    }
+    assert.equal(marks, target.marks, file + " structured mark total");
+    checks++;
+    console.log("PASS " + file + ": " + mcq.length + " MCQs, " + structured.length + " structured questions, " + marks + " marks");
+    continue;
+  }
   for (const [index, item] of mcq.entries()) {
     assert.equal(item.length, 4, file + " MCQ " + (index + 1) + " field count");
     assert.equal(typeof item[0], "string");
