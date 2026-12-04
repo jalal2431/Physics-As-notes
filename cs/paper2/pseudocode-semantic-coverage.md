@@ -121,3 +121,18 @@ Top-level file lifecycle regression suite is included in the semantic tests. Lat
 
 
 **File-identifier correlation limitation:** top-level lifecycle tracking keys filename literals and STRING variable names separately. The analyser does not currently prove that a variable and a literal (or two variables) contain the same path. Use a consistent identifier form within a file lifecycle until string-value alias analysis is implemented.
+
+## 6. Routine/interprocedural file-lifecycle gap — 4 December 2026
+
+A direct probe against the committed parser/analyser confirmed that file state currently does not propagate through procedure or function calls. Reproduced cases:
+- a procedure's OPENFILE is invisible to a later caller READFILE/CLOSEFILE;
+- a procedure can return with a file still open and the top-level exit check does not see it;
+- a procedure's CLOSEFILE is invisible to the caller's exit-state check;
+- EOF inside a function body is not validated against the caller's open-file state.
+
+The detailed design and FILECALL01–FILECALL18 acceptance matrix are in `pseudocode-interprocedural-file-analysis-design.md`.
+
+**Status:** routine/interprocedural file lifecycle is not implemented. The `coverage.routineFileLifecycle` flag must remain false. Do not describe the existing 77/77 semantic suite as covering routine file effects.
+
+The next implementation must preserve caller state, bind STRING filename parameters to caller file identities, qualify local file-variable identities by call frame, process user-defined function calls inside expressions, and conservatively widen recursive/uncertain call paths to UNKNOWN. Runtime file I/O remains a separate future stage.
+
