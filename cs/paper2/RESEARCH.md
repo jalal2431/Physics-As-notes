@@ -249,3 +249,12 @@ Added eight parser regressions for blank/comment-only separators, malformed para
 ## Paper mapping correction — 4 December 2026
 
 Correction to the earlier summary: Paper 3 assesses syllabus Sections **13–20**, not 13–18. Paper 4 Practical assesses Sections **19–20**, which are also included in Paper 3's A Level content. Paper 2 remains Sections 9–12 only. The Paper 2 resource therefore excludes all Sections 13–20, including the OOP syntax in pseudocode guide §10. This correction is grounded in the official syllabus assessment overview.
+
+
+## 59. May/June 2025 Paper 22 examiner-report audit — 4 December 2026
+
+Reviewed the May/June 2025 9618/22 Principal Examiner Report and compared its observations with the four Paper 2 chapters. The report highlights scenario-first algorithm design; complete ENDPROCEDURE/ENDFUNCTION/ENDIF/ENDWHILE terminators; exact Insert function/operator signatures (including RAND, INT, LEFT and MID); one-pair 2D array indexing; file mode and filename correctness in OPENFILE/EOF/CLOSEFILE; reserved keywords not being used as identifiers; correct OUTPUT commas/ampersands; literal filename versus identifier; OUTPUT versus RETURN; and passing parameters rather than prompting inside a subroutine.
+
+Further topic-specific findings: use WHILE for EOF-controlled file reading (EOF is BOOLEAN, not a FOR bound); LENGTH is a STRING function, not an array-length operation; stepwise refinement is a design activity, not a dry run; test-data answers require specific values and correct normal/abnormal/extreme/boundary terminology; a stub replaces an unfinished module rather than testing the whole program; adaptive maintenance differs from corrective/perfective; state-transition diagrams should not duplicate a state for repeated next-state outcomes; stack/queue answers must describe scenario-specific data movement and pointer updates; and bubble-sort variants may require an outer WHILE, inner FOR, decreasing inner bound, early termination and swapping associated data arrays together.
+
+Implemented note improvements in Sections 9–12, including a new early-exit paired-data bubble-sort example and original Question 31. Added the standalone audit `paper2-2025-examiner-report-audit.md`. The 2025 mark scheme contains a series-specific issue: full marks were awarded for Q1(a)(ii) and Q1(b)(ii), so those parts should not be used as ordinary performance-calibration questions.
