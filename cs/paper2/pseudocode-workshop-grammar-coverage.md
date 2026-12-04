@@ -94,3 +94,8 @@ Latest lexer regression additions (50/50): raw keyword spelling preservation for
 ## Chapter-wide lexer integration check
 
 The current Section 9–12 Markdown notes were re-fetched and 210 candidate fenced text/pseudocode/unspecified-language blocks were checked with the lexer: **200 accepted, 10 excluded**. All 10 exclusions were manually confirmed as data delimiter samples or ASCII structure/ADT diagrams, not pseudocode. This is a lexer check only; parser acceptance and semantic correctness remain unverified.
+
+
+## Expanded semantic acceptance plan
+
+The parser conformance plan now defines SEM01–SEM35 for guide-derived semantics and runtime behaviour: arithmetic result/range rules, array and record assignment, array slice rejection, loop boundaries, CASE first-match behaviour, parameter passing and RETURN, text-file modes/EOF, built-in signatures, task-specific DATE formats, constant/type checking, and the unresolved FILE declaration question. These are planned acceptance cases, not executed tests; no semantic runtime exists yet.
