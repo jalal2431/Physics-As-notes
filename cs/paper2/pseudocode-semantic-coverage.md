@@ -9,8 +9,8 @@
 |---|---:|---:|---:|
 | Lexer | 83 | 83/83 passed | 0 |
 | Parser | 128 | 128/128 passed | 0 |
-| Semantic analyser | 191 | 191/191 passed | 0 |
-| **Total** | **402** | **402/402 passed** | **0** |
+| Semantic analyser | 194 | 194/194 passed | 0 |
+| **Total** | **405** | **405/405 passed** | **0** |
 
 The 371/371 result is the last recorded direct execution before the 11 new regression cases were added (and before the later test-label-only cleanup). It is historical evidence, not a pass result for the current 382-case source inventory. The current 11 added cases have not yet been executed. No GitHub Actions run was returned for the latest commits. The Vercel status check on the latest documentation commit reported a build-rate-limit/upgrade failure; it is not a test result.
 
@@ -67,7 +67,7 @@ The 371/371 result is the last recorded direct execution before the 11 new regre
 | SEM47 | String concatenation | Static STRING-only & check implemented | Runtime concatenation behaviour |
 | SEM48 | Function return completeness | Static IF/CASE path analysis implemented | More complex control-flow analysis |
 | SEM49 | Active Insert function registry | Implemented through analyze options | Load from real exam Insert metadata |
-| SEM50 | Historical DATE function signatures | Registry supports supplied signatures; MONTH tested | Add fixtures for all listed signatures |
+| SEM50 | Historical DATE function signatures | Registered MONTH tests cover valid DATE input, wrong argument type/arity rejection and INTEGER return-type assignment checking | Fixtures for any additional actual paper/Insert signatures |
 | SEM51 | Union parameter types | Implemented and tested with IS_NUM CHAR/STRING | Additional union combinations |
 | SEM52 | Additional string/character functions | Dynamic registry supports them | Exact current Insert signatures per paper |
 | SEM53 | Unknown historical function absent from active Insert | Implemented and tested | Load-time UX for active Insert |
@@ -403,3 +403,16 @@ The earlier “more exam-specific format fixtures” note was stale. Existing le
 ## SEM08 / SEM11 existing evidence reconciliation — 4 December 2026
 
 The previous pending notes were stale. Existing semantic tests already reject whole-array assignments with different sizes, element types and record types. Record tests already cover multiple nested field levels, unknown fields, duplicate fields, arrays of records and compatible/incompatible declared record types. Runtime assignment/copy behaviour and untested dynamic-bound combinations remain separate.
+
+
+## SEM50 Insert-supplied DATE function signature evidence — 4 December 2026
+
+Added three tests for the registered `MONTH(DATE) RETURNS INTEGER` Insert signature:
+- correct DATE input remains accepted (existing positive case);
+- INTEGER input is rejected;
+- incorrect argument count is rejected;
+- the registered INTEGER return type is enforced when assigning to a REAL target.
+
+The dynamic Insert registry is still supplied through analyser options; loading metadata directly from an active exam Insert remains a separate integration task. Add further historical function fixtures only when grounded in an actual paper/Insert.
+
+Latest direct CI run: **405/405 passed** (lexer 83/83, parser 128/128, semantic 194/194), workflow run `47351363821`, tested source commit `611fe6c0f1b1a0c4273a64257b8cb5c29ea3342b`. All six implementation/test blobs match the current branch head and all 405 test names are unique.
