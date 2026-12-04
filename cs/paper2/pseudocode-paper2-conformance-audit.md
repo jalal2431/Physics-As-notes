@@ -194,10 +194,15 @@ These are acceptance criteria only. They have not been executed because parser, 
 
 ## Additional conformance gaps found — DATE formats and built-ins
 
-- **Task-specific DATE format:** the guide says dates are normally dd/mm/yyyy but the question may state a format explicitly. The current lexer recognises only strict dd/mm/yyyy. A configurable date-format option is required before claiming full conformance for all task-stated formats. SEM32 now records this as an implementation gap; do not claim it is supported yet.
+- **Task-specific DATE format:** the guide says dates are normally dd/mm/yyyy but the question may state a format explicitly. The lexer now accepts an explicit `dateFormat` option with six supported numeric patterns: dd/mm/yyyy (default), mm/dd/yyyy, dd-mm-yyyy, mm-dd-yyyy, yyyy-mm-dd and yyyy/mm/dd. The parser/editor must pass the task-stated format; it must not infer locale. Formats outside this explicit set are rejected and require a deliberate extension if encountered in an official exam question.
 - **Built-in semantics:** SEM36 adds the guide's concrete string-function examples and the rule that LCASE/UCASE return non-applicable characters unchanged. SEM37 flags negative INT behaviour for explicit policy because the guide defines the integer part but illustrates only a positive argument.
 
 
 ## Final audit actions and current blockers — 4 December 2026
 
 The 50-case lexer inventory is complete. Remaining work is not more keyword counting: implement the parser and execute positive/negative cases for every grammar production; execute SEM01–SEM37; add configurable DATE literal formats (the current lexer supports only dd/mm/yyyy); resolve the syllabus FILE type/declaration mismatch without inventing syntax; add the exam-style case lint; and complete a deeper accuracy review of the Paper 2 notes' algorithm and software-development content. The 37 SEM cases are planned acceptance tests, not passing tests. The parser, AST, semantic analyser and interpreter remain unimplemented.
+
+
+## Configurable DATE format implementation checkpoint — 4 December 2026
+
+The lexer now accepts `PseudocodeLexer.lex(source, { dateFormat })`. Default remains `dd/mm/yyyy`; supported task-stated patterns are `dd/mm/yyyy`, `mm/dd/yyyy`, `dd-mm-yyyy`, `mm-dd-yyyy`, `yyyy-mm-dd` and `yyyy/mm/dd`. The implementation validates day/month/year in the selected order, including Gregorian leap years, and keeps the configured exact date shape distinct from arithmetic operators. The lexer suite has **56/56 passing** after adding default, alternative-order, alternative-separator, invalid-calendar, unsupported-format and slash-division regression cases. This is a lexer capability only: the future parser/editor must pass the question's explicit format; it must not guess locale. Arbitrary custom patterns are not yet supported.
