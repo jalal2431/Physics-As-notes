@@ -413,3 +413,12 @@ PR01–PR68 appendix remains 68 production rows, 205 references, 163 unique refe
 Added direct tests for 2D arrays with equal dimension sizes but different lower bounds, and arrays of the same declared record type. Together with existing 1D/2D, size, element-type and record-identity cases, the static compatibility matrix now covers the guide's rule that whole-array assignment requires matching size and data type.
 
 Current test inventory: lexer **83**, parser **128**, semantic **191** (**402 total**). Successful CI run **47350799688**, source commit `3d984d110143eaeaffbbf4b780d2303deec6053e`: **402/402 passed, zero failures**. PR01–PR68 appendix remains 68 production rows, 205 references, 163 unique referenced names, zero unmatched references.
+
+
+## Latest SEM50 Insert-signature and CI refresh — 4 December 2026
+
+Added three static tests around the registered `MONTH(DATE) RETURNS INTEGER` signature: reject an INTEGER argument, reject an extra argument, and enforce the registered INTEGER return type during assignment checking.
+
+Current named tests: lexer **83**, parser **128**, semantic **194** (**405 total**); all 405 names are unique. Successful CI run **47351363821**, tested source commit `611fe6c0f1b1a0c4273a64257b8cb5c29ea3342b`: **405/405 passed, zero failures**. All six lexer/parser/semantic implementation and test blobs match between the tested commit and current branch head.
+
+The PR01–PR68 appendix remains 68 production rows, 205 exact test-name references, 163 unique referenced names, zero unmatched references. The three SEM50 tests are semantic evidence and do not alter grammar-production references. Runtime date-function evaluation and automatic loading of active Insert metadata remain unimplemented.
