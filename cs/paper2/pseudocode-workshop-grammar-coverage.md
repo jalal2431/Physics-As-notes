@@ -110,3 +110,11 @@ The current semantic plan contains SEM01–SEM37. All remain planned and unexecu
 ## DATE-format coverage
 
 Lexer-level coverage now includes the default `dd/mm/yyyy` and explicitly configured `mm/dd/yyyy`, `dd-mm-yyyy`, `mm-dd-yyyy`, `yyyy-mm-dd` and `yyyy/mm/dd` patterns. The caller must supply the task-stated `dateFormat`; no locale inference is permitted. Calendar validation is tested. Parser/editor propagation of task context remains pending.
+
+
+## Presentation-style coverage
+
+- Uppercase keyword convention: implemented as a non-blocking lexer style diagnostic (`STYLE_KEYWORD_UPPERCASE`) with line/column. Parsing remains case-insensitive.
+- Mixed-case identifier spelling: original spelling preserved by lexer; identifier identity remains a later symbol-table concern.
+- Indentation, line numbering, monospaced type and editor visualisation remain UI/presentation requirements, not lexer features.
+- Current direct lexer suite: 59/59 passing; no parser/UI test exists.
