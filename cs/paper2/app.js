@@ -155,8 +155,8 @@ function renderRevision(){const items=[];SECTIONS.forEach(s=>s.outcomes.forEach(
  $('p2-revision').innerHTML=items.length?'<ul>'+items.join('')+'</ul>':'<div class="empty">Nothing in your revision queue yet. Mark an outcome “Needs revision” or flag a past-paper attempt.</div>';
 }
 function renderProgress(){
- const total=SECTIONS.reduce((n,s)=>n+s.outcomes.length,0),done=SECTIONS.reduce((n,s)=>n+doneCount(s),0),readN=SECTIONS.filter(s=>(read()[s.id]||[]).length>0).length,toolN=SECTIONS.reduce((n,s)=>n+(used()[s.id]||[]).length,0);
- $('p2-progress-stats').innerHTML=[[done+' / '+total,'Learning outcomes completed'],[readN+' / 4','Sections opened'],[toolN+' / 5','Interactive tools used']].map(x=>'<div class="stat"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('');
+ const total=SECTIONS.reduce((n,s)=>n+s.outcomes.length,0),done=SECTIONS.reduce((n,s)=>n+doneCount(s),0),readN=SECTIONS.filter(s=>(read()[s.id]||[]).length>0).length,toolN=SECTIONS.reduce((n,s)=>n+(used()[s.id]||[]).length,0),paperN=get('cs-papers',[]).filter(x=>x&&String(x.ch||'').startsWith('p2')).length,bookmarkN=get('cs-bm',[]).filter(x=>x&&String(x.id||'').startsWith('p2')).length;
+ $('p2-progress-stats').innerHTML=[[done+' / '+total,'Learning outcomes completed'],[readN+' / 4','Sections opened'],[toolN+' / 5','Interactive tools used'],[paperN,'Past-paper attempts'],[bookmarkN,'Bookmarks']].map(x=>'<div class="stat"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('');
  $('p2-progress-table').innerHTML='<div style="overflow-x:auto"><table><thead><tr><th>Section</th><th>Objectives</th><th>Read</th><th>Tools available</th><th>Tools used</th></tr></thead><tbody>'+SECTIONS.map(s=>'<tr><td>'+s.n+'. '+esc(s.title)+(s.draft?' · Draft':'')+'</td><td>'+doneCount(s)+' / '+s.outcomes.length+'</td><td>'+(read()[s.id]||[]).length+'</td><td>'+s.tools.length+'</td><td>'+(used()[s.id]||[]).length+'</td></tr>').join('')+'</tbody></table></div>';
 }
 function renderAll(){renderStats();renderCards();renderSyllabus();renderReference();renderDefinitions();renderWorksheets();renderPractice();renderPapers();renderBookmarks();renderRevision();renderProgress();renderAccount();syncPill();}
