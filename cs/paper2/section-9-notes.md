@@ -1772,6 +1772,8 @@ flowchart TD
 <summary>Suggested answer and marking guidance</summary>
 
 ```text
+DECLARE Mark : INTEGER
+
 INPUT Mark
 IF Mark >= 50 THEN
     OUTPUT "Pass"
