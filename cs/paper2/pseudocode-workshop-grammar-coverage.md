@@ -39,6 +39,8 @@ This matrix is a test-planning artefact, not a claim that a parser exists. The 4
 
 A dedicated lexer test now checks every keyword and operator in the Paper 2 inventory, verifies guide built-in names remain callable identifiers, and ensures A2-only guide words are not reserved by the AS lexer. This is token-level coverage, not parser or runtime conformance.
 
+Routine definition and call tests RT01–RT12 have been added to the parser test plan. They cover mandatory non-empty routine bodies, typed parameters, parameter-mode continuation, procedure calls, function expressions and empty-body rejection. These are planned tests, not executed tests.
+
 ## Paper 2 scope reconciliation
 
 The 2027–2029 syllabus defines Paper 2 as Sections 9–12. The interpreter grammar covers the syntax needed for Sections 9–11; Section 12 contributes program-development, design and testing/maintenance knowledge rather than additional language keywords. Section 10.4 says candidates are not required to write pseudocode implementations of stacks, queues or linked lists. The full guide also contains A2 material: random-file commands/modes (RANDOM, SEEK, GETRECORD, PUTRECORD), enumerated/pointer/set types, and OOP (CLASS, PUBLIC, PRIVATE, NEW, INHERITS, SUPER). These are excluded from the Paper 2 parser.
