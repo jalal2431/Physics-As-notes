@@ -1,4 +1,5 @@
 name: Pseudocode workshop regression tests
+# Runtime acceptance suite expanded
 
 on:
   push:
