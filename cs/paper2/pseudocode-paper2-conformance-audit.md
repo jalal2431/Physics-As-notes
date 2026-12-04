@@ -84,7 +84,6 @@ The guide states keywords are presented in uppercase and identifiers in mixed ca
 5. Specify a bounded virtual file system before implementing runtime file semantics.
 6. Implement arithmetic, arrays/records, control flow and routines in separately tested runtime stages.
 7. Keep Paper 4/A2 syntax excluded unless explicitly requested as a separate feature.
-8. Keep all Paper 4/A2 syntax excluded unless explicitly requested as a separate feature.
 
 ## 8. Routine-body grammar audit
 
