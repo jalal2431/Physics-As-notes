@@ -77,3 +77,10 @@
 - The AS syllabus §10.1 explicitly lists FILE as a pseudocode data type; guide §9.1 does not show a FILE-typed declaration and instead uses filename string literals or STRING variables. This remains a genuine unresolved specification gap.
 - Latest lexer suite: 46/46 passed. No parser/semantic/runtime test has yet run. Static 224-code-block scan is heuristic only.
 - Base syllabus PDF is Version 1 (September 2024); do not mislabel it Version 2.
+
+
+## Latest lexer test checkpoint — 4 December 2026
+- Added four edge-case lexer regressions: preserve raw keyword spelling for exam-style case lint, preserve mixed-case identifier spelling, reject accented identifiers, and distinguish strict DATE tokens from slash-division sequences.
+- Re-fetched saved lexer and test files and executed them together: **50/50 passed**.
+- Static EBNF consistency scan: 68 productions, zero unresolved references after accounting for documented semantic aliases and A–Z/a–z character-range notation.
+- This is lexer-only verification; parser, AST, semantic analyser, interpreter and UI remain unimplemented. No parser or runtime pass is claimed.
