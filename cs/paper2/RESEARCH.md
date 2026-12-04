@@ -225,3 +225,8 @@ The guide's CASE example includes `OTHERWISE : CALL Beep` without parentheses. P
 ## 54. FOR/NEXT optional identifier correction — 4 December 2026
 
 A detailed reread of guide §7.1 found that the displayed template includes `NEXT <identifier>`, but the prose says repeating the identifier is good practice. Requiring the identifier was stricter than that prose. Parser now accepts `NEXT` and `NEXT I`; if an identifier is supplied it is retained in the AST for future consistency diagnostics. Added two parser tests for omitted and mismatched identifiers. Current suites: lexer **71/71**, parser **64/64**. This is syntax parsing only; FOR type/range/step execution semantics remain unimplemented.
+
+
+## 55. Parser test expansion and production traceability — 4 December 2026
+
+Added seven parser regressions for general unary minus, empty parentheses, trailing parameter comma, CASE selector form, final OTHERWISE, READFILE assignability and CLOSEFILE identifier requirements. After correcting two test expectations to match the parser's actual source-located diagnostics, the direct suites re-fetched and executed at **lexer 71/71** and **parser 71/71**. Added `pseudocode-workshop-production-traceability.md`, a 68-row mapping from every grammar production to implementation and current test evidence. It distinguishes direct/indirect/partial syntax coverage and leaves SEM01–SEM48 as a separate semantic/runtime gate.
