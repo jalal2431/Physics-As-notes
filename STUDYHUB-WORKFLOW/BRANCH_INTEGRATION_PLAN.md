@@ -124,3 +124,8 @@ The CS migration creates only the eight `cs_*` tables and deliberately does not 
 - The account view now hides sign-up/sign-in forms when cloud sync is unconfigured or the Supabase client library is unavailable; it explains local-only saving and links to Progress & backup. `sync.js` auth/account methods now guard against a null client with a clear error.
 - Backup import validates the known progress-key object/array shapes and note lengths before deleting any existing progress. Isolated checks passed: validator **10/10**; import-flow harness **3/3** (invalid backup leaves data untouched, cancelled import leaves data untouched, valid confirmed backup writes only allowed keys). `cs/app.js` and `cs/sync.js` syntax compilation passed.
 - This is a source-level/harness result, not browser QA. The Vercel copy remains local-only until cloud config and the shared Supabase profile/migration dependencies are deliberately verified.
+
+
+### Objective-progress mapping regression fixed — 4 December 2026
+
+A static comparison found `sync.js`'s positional objective-code map was stale: Hardware omitted `3.2.5`; Processor omitted `4.1.9` and included an incorrect `4.2.6`, shifting cloud progress identity for later CPU objectives. Regenerated `LOC` from the dashboard's objective-code arrays and copied the corrected `cs/sync.js` to all three active CS branches. Exact mapping now passes for all 62 learning outcomes, and a simulated save/restore round trip passes 62/62. The CS migration remains unapplied; before enabling cloud sync, inspect for any pre-existing rows written under the old mapping and repair them if necessary.
