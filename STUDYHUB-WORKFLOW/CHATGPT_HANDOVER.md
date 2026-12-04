@@ -292,3 +292,11 @@
 - Expanded parser suite to **71/71 passing**; lexer remains **71/71 passing**. Parser test SHA `2712b2eaa37157f8910d4928258c71c7c136d6b6`; parser SHA `33a6253341c6b456f17b973ca53481bd6f9a356d`.
 - Grammar EBNF static reference scan: 68 productions, zero unresolved references after accounting for documented semantic aliases and lexical character classes.
 - The 68-row PR map is a traceability/backlog document, not a claim that every grammar production has independent automated positive and negative tests. SEM01–SEM48 remain unexecuted semantic/runtime requirements.
+
+
+## Full guide sample verification — 4 December 2026
+- Re-ran the direct regression suites from committed sources: lexer **71/71**, parser **71/71**.
+- Independently parsed **12/12** representative official Paper 2 guide examples: arrays, records, nested IF, CASE (including no-parentheses `CALL Beep`), FOR, BYREF procedure, function/RETURN, REPEAT, WHILE, text files, concatenation and constants.
+- Lexer inventory independently checked: 45 reserved Paper 2 keywords; five word operators; eight guide built-in names remain identifiers; TRUE/FALSE are Boolean literal tokens. A2-only guide words remain unreserved.
+- Current workshop branch head at this checkpoint: `953cf23580caffd25b46d46c88ecca60c0c67403`. Current parser SHA `33a6253341c6b456f17b973ca53481bd6f9a356d`, parser tests SHA `2712b2eaa37157f8910d4928258c71c7c136d6b6`; lexer SHA `6a5086b972ad38345c8bab2b0982ecf8c3f37df8`, lexer tests SHA `6bcf03c3e6372145127c4bc653bb9f79871dd05b`.
+- The 68-production traceability map is committed as `cs/paper2/pseudocode-workshop-production-traceability.md`. It does not replace the SEM01–SEM48 semantic/runtime gate.
