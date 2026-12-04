@@ -1,0 +1,107 @@
+# StudyHub — Branch Integration and Consolidation Plan
+
+**Prepared:** 4 December 2026  
+**Repository:** `jalal2431/StudyHub`  
+**Production baseline:** `main` at `8c084c09bd8a2d575c805c0f8bfde58489512356`  
+**Purpose:** Preserve all useful work while consolidating the repository into one reviewed, maintainable mainline. This is an inventory and plan only; no branch has been merged, rebased, deleted or force-updated.
+
+## Principles
+
+1. Do not merge every branch head mechanically. Several branches are older snapshots of files that have since been improved or merged into `main`.
+2. Preserve every remote branch and commit history until the owner explicitly approves cleanup.
+3. Consolidate the best verified content, not the newest-looking branch name or the largest commit count.
+4. Keep one canonical integration branch for the final reviewed state. Use pull requests or an equivalent reviewable commit sequence into `main`.
+5. Do not merge, deploy, promote, apply Supabase migrations, change project settings or delete branches until the quality gates and owner approval are satisfied.
+6. Keep the browser acceptance pass for the later stage, as requested. Source/static checks and browser QA must be reported separately.
+
+## Active work branches
+
+| Branch | Comparison with main | Contents / current assessment | Integration decision |
+|---|---:|---|---|
+| `cs/notes-quality-upgrade` | 118 ahead / 0 behind | Latest Paper 1 Chapters 1–4 pages, JavaScript, dashboard and styling (11 changed paths). | Preserve as the Paper 1 source branch. All 11 changed file blobs have now been checked against `cs/paper2-notes`; they match exactly. |
+| `cs/paper2-notes` | 585 ahead / 0 behind | Paper 2 Sections 9–12 notes, HTML, research and current handover; also carries the Paper 1 source files. | Best current integration base for the CS notes. It has been brought into exact content parity with all 11 Paper 1 source files from `cs/notes-quality-upgrade`. |
+| `cs/pseudocode-workshop` | 691 ahead / 0 behind | Lexer, parser, static semantic analyser, direct test suites, grammar/specification, conformance and traceability documents. | Preserve the workshop-specific implementation and research. Do not merge its older Section 9–12 notes over the newer `cs/paper2-notes` versions. |
+| `ai-team/operating-handbook` | 103 ahead / 0 behind | 13 documentation files: archived AI-team records plus the current ChatGPT/Claude workflow, guides and handover. | Preserve and integrate the 12 non-conflicting documents. Its `STUDYHUB-WORKFLOW/CHATGPT_HANDOVER.md` conflicts with the newer Paper 2 handover at the same path and must be reconciled, not blindly overwritten. |
+| `chapter-6-wip` | 1 ahead / 500 behind | Only adds `CH6_PROGRESS.md`, a two-line status note; no application implementation. | Preserve the branch for now; do not merge as application work. |
+
+## Older or superseded branches
+
+| Branch | Comparison with main | Finding | Decision |
+|---|---:|---|---|
+| `build-computer-science-foundation` | 30 ahead / 483 behind | Early CS foundation snapshot (8 paths), superseded by later CS notes branches. | Do not merge the old snapshot wholesale; verify any unique file before final consolidation. |
+| `cs/chapter-2-and-inline-labs` | 8 ahead / 482 behind | Early Communication/inline-lab snapshot. | Superseded by `cs/notes-quality-upgrade`; preserve history, do not merge separately. |
+| `cs/chapter-3-hardware` | 11 ahead / 480 behind | Early Hardware snapshot. | Superseded by `cs/notes-quality-upgrade`; preserve history, do not merge separately. |
+| `cs/chapter-4-processor-fundamentals` | 5 ahead / 479 behind | Early Processor Fundamentals snapshot. | Superseded by `cs/notes-quality-upgrade`; preserve history, do not merge separately. |
+| `ai-team/phase-0-foundation` | 1 ahead / 247 behind | Earlier version of `STUDYHUB-AI/README.md`; superseded by the later operating handbook and current workflow. | Do not merge over `ai-team/operating-handbook`. |
+
+## Work already represented in main
+
+The following branches currently have no unique commits ahead of `main`, or their content is already represented by later mainline files. Do not merge them again merely to make the branch list shorter.
+
+| Branch | Comparison with main | Finding |
+|---|---:|---|
+| `physics/p3-phase-3-force-equilibrium` | 0 ahead / 251 behind | Already in main history. |
+| `physics/p3-practical-phase-0` | 0 ahead / 434 behind | Already in main history. |
+| `physics/p3-practical-phase-1` | 0 ahead / 435 behind | Already in main history. |
+| `physics/p3-resistance-wire-lab` | 0 ahead / 437 behind | Already in main history. |
+| `physics/p3-spring-oscillation-lab` | 0 ahead / 436 behind | Already in main history. |
+| `physics/p4-open-laboratory` | 0 ahead / 4 behind | Already in main history. |
+| `platform` | 0 ahead / 499 behind | No unique commits ahead of main. |
+| `jalal2431-patch-1` | 0 ahead / 482 behind | No unique commits ahead of main. |
+
+## Resource and privacy branches — main is newer
+
+The current `main/resources.html` is larger and contains the later resource-library implementation and the direct Physics with Talha resource-page URL. Several branches contain older versions of the same file or older resource ordering. The resource feature/fix branches also contain Maths files that are already present in main.
+
+| Branch | Comparison with main | Finding / decision |
+|---|---:|---|
+| `feat/resource-hub` | 1 ahead / 492 behind | Older resource page; main contains the later library. |
+| `feat/resource-library-upgrade` | 2 ahead / 491 behind | Older resource page; main contains later styling/content. |
+| `fix/resource-library-filtering-tests` | 3 ahead / 490 behind | Main already contains the Maths files from this work and a later resource page. |
+| `fix/resource-links-audit` | 1 ahead / 487 behind | Main already contains the Maths work; its resource page is older. |
+| `fix/resource-provider-links` | 1 ahead / 489 behind | Uses the provider homepage instead of the deeper AS Physics resource page; main has the better destination. Do not merge. |
+| `resources/talha-as-level-direct-link` | 1 ahead / 485 behind | Older resource catalogue snapshot; main already has the direct resource-page URL and later catalogue. |
+| `add-pmt-caie-resources` | 2 ahead / 484 behind | The fetched `resources.html` blob is identical to main; no distinct content change was found in the compared file. |
+| `privacy/remove-phone-number` | 1 ahead / 486 behind | Despite the branch name, its only compared change is stale Maths progress text (2/8 instead of main's 3/8). It does not implement a phone-number removal. Do not merge. |
+
+## Required consolidation sequence
+
+### 1. Finish source/content audits
+
+- Complete the Paper 1 Chapters 1–4 syllabus, examiner-style worked-example and question-answer review.
+- Complete the Paper 2 Sections 9–12 content and mark-point audit, keeping Markdown/HTML parity.
+- Finish the pseudocode workshop conformance review. Current recorded direct-source suites are lexer 81/81, parser 123/123 and semantic analyser 167/167 (371 total); these are not GitHub Actions/CI results. The 68-production matrix and SEM01–SEM53 matrix still contain partial/indirect/pending items. Runtime, virtual files, actual I/O, debugger and UI remain unimplemented.
+- Keep static source checks distinct from the later browser acceptance pass.
+
+### 2. Build one integration branch
+
+Recommended base: `cs/paper2-notes`, because it contains the latest Paper 2 notes and is now byte-for-byte aligned with the 11 Paper 1 source files on `cs/notes-quality-upgrade`.
+
+Bring across the 17 workshop-specific implementation/design/test files from `cs/pseudocode-workshop`. Preserve its larger workshop research log separately (for example as `cs/paper2/PSEUDOCODE_WORKSHOP_RESEARCH.md`) rather than overwriting the newer Paper 2 `cs/paper2/RESEARCH.md`. Reconcile the two handover documents; do not let the older AI-team handover overwrite the current Paper 2 handover.
+
+Integrate the 12 non-conflicting AI workflow/archive files from `ai-team/operating-handbook`. Preserve the older 205 KB handover as a dated archive if its historical detail is useful, while maintaining one concise current handover at `STUDYHUB-WORKFLOW/CHATGPT_HANDOVER.md`.
+
+### 3. Validate the integration branch
+
+- Compare the integrated tree with `main`; review every changed path and every deletion/rename.
+- Re-run JavaScript syntax checks, pseudocode direct suites, chapter integration, duplicate-ID/anchor/static DOM checks, and all available project tests.
+- Verify the Supabase migration is present and documented, but do not apply it. Cloud account sync depends on it; guest/local progress is separate.
+- Inspect Vercel build configuration and the exact integration-branch preview. Do not treat an older preview as testing the current integration branch.
+- Perform the real-browser visual, responsive, keyboard and interactive acceptance pass later, as requested.
+- Produce a final merge report with passed, failed, blocked and untested checks.
+
+### 4. Merge to main only after approval
+
+The goal is one coherent mainline containing all useful work, not a mechanical merge of every stale branch. Keep old remote branches as recovery references until the owner approves any deletion. Do not deploy/promote production or apply database changes as part of the merge unless separately approved.
+
+## Vercel status snapshot — read-only inspection, 4 December 2026
+
+- Vercel project: `studyhub`, project ID `prj_dq7DJErSvHCypTnWid7Rj7Wut98S`, Hobby plan.
+- Production deployment is READY on `main` commit `8c084c09bd8a2d575c805c0f8bfde58489512356`.
+- Latest READY preview found for `cs/notes-quality-upgrade`: deployment `dpl_C9Z7Uc2tfS2hqo4jSbnMhqy3yCns`, commit `d8f7a407f58fd17bf9a64d21b9c53fcebf72de8c`, URL `https://studyhub-mvu9hsvnp-jalal2431.vercel.app`, stable branch alias `https://studyhub-git-cs-notes-quality-upgrade-jalal2431.vercel.app`.
+- The branch is **7 commits ahead** of that preview's commit, affecting `cs/communication.js`, `cs/processor-fundamentals.html` and `cs/processor-fundamentals.js`. Therefore this READY preview is stale relative to the latest branch and is not suitable as final acceptance evidence.
+- No browser test was run in this checkpoint. A fresh preview of the final integration branch should be used for later browser QA; do not create or promote a deployment during the current audit phase.
+
+## Current safety boundary
+
+No branches have been merged, rebased, deleted or force-updated. No Supabase migration, production deployment, promotion, rollback, domain change or Vercel setting change has been made.
