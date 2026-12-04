@@ -44,7 +44,7 @@ function run(){
  renderVariables(result.variables,result.variables);renderTrace();
  const filesOut=$('pw-files-output');filesOut.textContent='';const saved=result.files||{};Object.keys(saved).forEach(name=>{const p=document.createElement('p');p.textContent=name+': '+saved[name].join('\n');filesOut.appendChild(p);});
  if(!Object.keys(saved).length)filesOut.textContent='No virtual files were created or changed.';
- try{const o=JSON.parse(localStorage.getItem('cs-sim')||'{}');o.p2s11=Array.isArray(o.p2s11)?o.p2s11:[];['pseudocode-checker','pseudocode-runtime'].forEach(k=>{if(!o.p2s11.includes(k))o.p2s11.push(k);});localStorage.setItem('cs-sim',JSON.stringify(o));window.dispatchEvent(new Event('p2-tool-used'));}catch(e){}
+ try{const o=JSON.parse(localStorage.getItem('cs-sim')||'{}');o.p2s11=Array.isArray(o.p2s11)?o.p2s11:[];if(!o.p2s11.includes('pseudocode-workshop'))o.p2s11.push('pseudocode-workshop');localStorage.setItem('cs-sim',JSON.stringify(o));window.dispatchEvent(new Event('p2-tool-used'));}catch(e){}
 }
 $('pw-run').addEventListener('click',run);
 $('pw-load').addEventListener('click',()=>{const name=$('pw-example').value;source.value=examples[name]||examples['Running total'];output.textContent='Example loaded. Add inputs if required, then run it.';showMessage(status,'Ready to run.','');});
