@@ -32,9 +32,9 @@ assert.equal(readFile.ok,true,JSON.stringify(readFile.error));assert.deepEqual(A
 const emptyFile=run("OPENFILE \"Empty.txt\" FOR READ\nIF EOF(\"Empty.txt\") THEN\n OUTPUT \"Empty\"\nENDIF\nCLOSEFILE \"Empty.txt\"",[],{'Empty.txt':[]});
 assert.equal(emptyFile.ok,true,JSON.stringify(emptyFile.error));assert.deepEqual(Array.from(emptyFile.output),['Empty']);
 const appendFile=run("OPENFILE \"Log.txt\" FOR APPEND\nWRITEFILE \"Log.txt\", \"third\"\nCLOSEFILE \"Log.txt\"",[],{'Log.txt':['first','second']});
-assert.equal(appendFile.ok,true,JSON.stringify(appendFile.error));assert.deepEqual(Array.from(appendFile.files.LOG),['first','second','third']);
+assert.equal(appendFile.ok,true,JSON.stringify(appendFile.error));assert.deepEqual(Array.from(appendFile.files['LOG.TXT']),['first','second','third']);
 const overwriteFile=run("OPENFILE \"Log.txt\" FOR WRITE\nWRITEFILE \"Log.txt\", \"replacement\"\nCLOSEFILE \"Log.txt\"",[],{'Log.txt':['old','content']});
-assert.equal(overwriteFile.ok,true,JSON.stringify(overwriteFile.error));assert.deepEqual(Array.from(overwriteFile.files.LOG),['replacement']);
+assert.equal(overwriteFile.ok,true,JSON.stringify(overwriteFile.error));assert.deepEqual(Array.from(overwriteFile.files['LOG.TXT']),['replacement']);
 const missingFile=run("OPENFILE \"Missing.txt\" FOR READ");
 assert.equal(missingFile.ok,false);assert.equal(missingFile.error.code,'RUNTIME_FILE');
 const eofFile=run("DECLARE Line : STRING\nOPENFILE \"Input.txt\" FOR READ\nREADFILE \"Input.txt\", Line\nREADFILE \"Input.txt\", Line\nCLOSEFILE \"Input.txt\"",[],{'Input.txt':['only one']});
