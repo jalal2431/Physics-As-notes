@@ -516,3 +516,8 @@ These policies are separate from grammar syntax. Any implementation-specific rul
 ### AS array dimensionality limit
 
 The parser accepts one-dimensional and two-dimensional arrays only. It rejects 3D array declarations and three-index accesses because Paper 2 syllabus Section 10.2 specifies 1D and 2D arrays. This keeps the workshop from drifting into unsupported general-purpose syntax.
+
+
+### 3.4 Paper 2-only boundary
+
+Paper 2 covers syllabus Sections 9–12. The combined Cambridge pseudocode guide also contains A Level syntax; this product intentionally excludes guide §9.2 random files, guide §10 OOP, and the enumerated/pointer/set constructs in guide §4 because those map to A Level syllabus Sections 13 and 20, not Paper 2. Retain AS record syntax, text-file handling in guide §9.1, and conceptual ADT coverage. Stack/queue/linked-list pseudocode implementation is not required by AS §10.4. Paper 4's Sections 19–20 are outside this Paper 2 workshop.
