@@ -39,12 +39,10 @@ var PseudocodeLexer = (function () {
   ]);
 
   function datePattern(format) {
-    return format.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\$&")
-      .replace("dd", "(\\\\d{2})")
-      .replace("mm", "(\\\\d{2})")
-      .replace("yyyy", "(\\\\d{4})");
+    return format.replace("dd", "([0-9]{2})")
+      .replace("mm", "([0-9]{2})")
+      .replace("yyyy", "([0-9]{4})");
   }
-
   function isValidDate(raw, format) {
     var match = raw.match(new RegExp("^" + datePattern(format) + "$"));
     if (!match) return false;
