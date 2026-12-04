@@ -385,3 +385,15 @@ A fresh comparison shows that `main` advanced independently by one commit, `7acf
 - Latest verified run: **279 Paper 1 source-audit checks passed**, workflow `47375550879`, workshop commit `755ca2fbf88f77aa083fc424b6d0d7697acbfcc4`. The same run passed 411/411 lexer/parser/semantic tests, the transactional backup suite and all four sync-state tests.
 - Coverage inventory remains 97 MCQs, 65 structured questions and 275 labelled practice marks across Chapters 1–4 only. This is still not complete Paper 1 coverage because syllabus sections 5–8 remain outstanding.
 - Updated `cs/paper1/coverage-audit.md` on `cs/pseudocode-workshop` at commit `c51b020e122cbb6926a5fee88573ea0b14ca6984`.
+
+
+## Sync conflict-resolution follow-up — 4 December 2026
+
+- A source review found a guest-import edge case: in `pull(importMode)`, when an account already had a cloud row, the cloud row was selected but a stale local dirty-delete entry could remain. The subsequent flush could then delete the account row, contradicting the documented cloud-wins-on-collision rule.
+- Added `chooseImportRow` to make the import resolution explicit: cloud row wins and stale dirty operation is cleared; local-only row is queued for upsert; a key absent from both sides has no stale dirty operation.
+- Added a fifth VM-based sync regression test covering cloud-wins over a stale delete, local-only guest import and removal of stale absent keys.
+- Latest workshop code commit: `c6e7ab03e0ab0ec970f2164092ba17dd4a4509c9`.
+- Latest complete CI: workflow `47376255446`, success. Lexer 83/83, parser 128/128, semantic 200/200 (411/411 total); 19 backup tests passed; 5 sync resilience tests passed; 279 Paper 1 source-audit checks passed.
+- The official-guide/active-Insert boundary and surplus-argument analysis were documented on the workshop branch in `pseudocode-semantic-coverage.md` and `pseudocode-semantic-analysis-design.md` at commit `99cfe3c748637bfff1a691eb233b970b452a04ee`.
+- Current branch comparison at this checkpoint: `cs/pseudocode-workshop` 866 ahead / 2 behind `main`; `cs/paper2-notes` 737 ahead / 2 behind; `cs/notes-quality-upgrade` 172 ahead / 2 behind. `main` remains `88b61bbf39169798fdbffbbb44c12c283aa76dfa`.
+- No merge, rebase, deployment, Pages publication, Supabase setting change, production DB change, Vercel setting change, force update or branch deletion occurred.

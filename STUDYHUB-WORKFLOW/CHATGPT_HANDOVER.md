@@ -1264,3 +1264,20 @@ No deployment, preview deployment, merge, rebase, production DB mutation, Supaba
 - No application deployment, Pages publication, merge, rebase, Supabase mutation, Vercel setting change, production DB mutation, force update or branch deletion occurred.
 - Main remains at `88b61bbf39169798fdbffbbb44c12c283aa76dfa` and the workshop branch was 864 commits ahead / 2 behind at the latest comparison. Recheck exact ahead/behind values before final integration.
 - Continue independent examiner review, Paper 1 sections 5–8 planning, Paper 2 active Insert source verification, sync concurrency review, and browser/mobile acceptance before proposing integration.
+
+
+## Follow-up checkpoint — guest-import conflict fix — 4 December 2026
+
+- Latest workshop code commit: `c6e7ab03e0ab0ec970f2164092ba17dd4a4509c9`.
+- Fixed a sync import edge case: when an account cloud row exists, it now wins over a stale local dirty-delete entry, and that stale deletion is cleared. Local-only guest rows are still queued for upsert; absent keys no longer retain stale dirty operations.
+- Added a fifth sync-state VM regression test for cloud-wins conflict resolution and stale dirty-operation cleanup.
+- Latest complete CI run: https://github.com/jalal2431/StudyHub/actions/runs/47376255446 — **success**.
+  - Lexer 83/83; parser 128/128; semantic 200/200; total 411/411.
+  - Transactional backup suite: 19 tests passed.
+  - Sync resilience suite: 5 tests passed.
+  - Paper 1 source audit: 279 checks passed.
+- The immediately preceding full green baseline was commit `755ca2fbf88f77aa083fc424b6d0d7697acbfcc4`. The current import fix was included in the successful run above.
+- Official guide and Insert boundary documentation was added on the workshop branch at `99cfe3c748637bfff1a691eb233b970b452a04ee`: the core registry exactly matches the 2027–2029 guide (RIGHT, LENGTH, MID, LCASE, UCASE, INT, RAND, EOF); additional functions must come from authentic active-Insert metadata. No authenticated current Insert source is checked into the repo.
+- The semantic analyser also now validates surplus arguments after an arity mismatch; both function and procedure regressions are included.
+- Current branch comparison: workshop 866 ahead / 2 behind main; Paper 2 branch 737 ahead / 2 behind; notes-quality branch 172 ahead / 2 behind. Main remains `88b61bbf39169798fdbffbbb44c12c283aa76dfa`.
+- No deployment, merge, rebase, Supabase setting change, production DB mutation, Vercel setting change, force update or branch deletion occurred. Keep work isolated until all audits are complete and the owner approves the public release.
