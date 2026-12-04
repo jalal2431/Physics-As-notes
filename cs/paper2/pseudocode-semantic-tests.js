@@ -514,6 +514,16 @@
       return noErrors(analyze(source));
     });
 
+    test("CASE branches that assign the same filename preserve the alias", function () {
+      var source = "DECLARE Choice : INTEGER\nDECLARE F : STRING\nDECLARE Line : STRING\nCASE OF Choice\n1: F ← \"a.txt\"\nOTHERWISE: F ← \"a.txt\"\nENDCASE\nOPENFILE \"a.txt\" FOR READ\nREADFILE F, Line\nCLOSEFILE F";
+      return noErrors(analyze(source));
+    });
+
+    test("CASE branches with different filename values discard the alias", function () {
+      var source = "DECLARE Choice : INTEGER\nDECLARE F : STRING\nDECLARE Line : STRING\nCASE OF Choice\n1: F ← \"a.txt\"\nOTHERWISE: F ← \"b.txt\"\nENDCASE\nOPENFILE \"a.txt\" FOR READ\nREADFILE F, Line\nCLOSEFILE \"a.txt\"";
+      return hasCode(analyze(source), "SEM014");
+    });
+
     return {
       total: results.length,
       passed: results.filter(function (item) { return item.passed; }).length,
