@@ -712,3 +712,13 @@ Continued the Paper 2 answer-quality audit on `cs/paper2-notes`, starting from c
 - Section 12: re-audited integration testing, stubs, alpha, beta and acceptance testing. Existing coverage already distinguishes module-interface testing, temporary replacement modules, internal alpha testing, external beta testing and customer/user acceptance; no change was justified.
 - Markdown and matching HTML pages updated together for Sections 10 and 11. Section 12 unchanged.
 - This is a notes-only pass. Workshop source and the 371/371 direct-source baseline were not rerun or changed. No production changes, merges or deployments.
+
+
+### Validation — ADT and programming edge-case continuation (4 December 2026)
+
+- Re-fetched all four Paper 2 Markdown/HTML chapter pairs after the edits.
+- Ordered Markdown text-fence / HTML PRE parity, excluding Mermaid diagram PRE blocks: Section 9 **24/24**, Section 10 **75/75**, Section 11 **98/98**, Section 12 **19/19**. Every block matches in exact order.
+- Duplicate HTML IDs: **0** across Sections 9–12. Broken in-page anchors: **0**.
+- The Section 10 and Section 11 additions are prose-only; no pseudocode examples or workshop source were changed.
+- No fresh workshop regression run was performed. The latest recorded direct-source baseline remains **371/371** (lexer 81/81, parser 123/123, semantic analyser 167/167); not CI.
+- Section 12 was reviewed but not modified. No production changes, merges or deployments.
