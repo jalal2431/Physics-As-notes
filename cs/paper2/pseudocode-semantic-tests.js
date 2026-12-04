@@ -240,6 +240,16 @@
       return hasCode(analyze(source), "SEM011");
     });
 
+    test("BYVAL marker switches following parameters back to value mode", function () {
+      var source = "PROCEDURE P(BYREF A : INTEGER, BYVAL B : INTEGER, C : INTEGER)\nA ← A + B + C\nENDPROCEDURE\nDECLARE X : INTEGER\nCALL P(X, 2, 3)";
+      return noErrors(analyze(source));
+    });
+
+    test("BYREF marker continues after a BYVAL-to-BYREF switch", function () {
+      var source = "PROCEDURE P(BYVAL A : INTEGER, BYREF B : INTEGER, C : INTEGER)\nA ← A + B + C\nENDPROCEDURE\nDECLARE X : INTEGER\nCALL P(1, X, 2)";
+      return hasCode(analyze(source), "SEM011");
+    });
+
     test("file operations accept a literal filename", function () {
       return noErrors(analyze("DECLARE Line : STRING\nOPENFILE \"a.txt\" FOR READ\nREADFILE \"a.txt\", Line\nCLOSEFILE \"a.txt\""));
     });
