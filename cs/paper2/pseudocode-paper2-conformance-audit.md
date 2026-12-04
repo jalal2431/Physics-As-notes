@@ -303,3 +303,23 @@ Added parser tests for expression-valued array bounds, 2D subscripts, empty func
 ## Scalar-type and constant-literal parser checks — 4 December 2026
 
 Parser regression suite now includes all six scalar declaration types and STRING/BOOLEAN/CHAR/DATE constants, in addition to negative numeric constants and expression-valued constant rejection. Latest direct suites: lexer **71/71**, parser **59/59** passed.
+
+
+## Latest authoritative scope and parser audit — 4 December 2026
+
+### Controlling Cambridge sources and paper boundaries
+
+- The 2027–2029 pseudocode guide is Version 1 (September 2024). Its Paper 2-relevant material is guide §§1–3, the record subset of §4, §§5–8 and §9.1 text files.
+- The 2027–2029 syllabus has a December 2025 Version 2 update. Cambridge's update says the change clarifies which papers are taken for each level and calculator use on page 11. The publicly linked base subject-content PDF is labelled Version 1; use it together with the Version 2 update, not as a claim that Version 1 is the latest complete syllabus status.
+- Paper 2 assesses syllabus Sections 9–12. Paper 3 assesses Sections 13–18. Paper 4 assesses Sections 19–20. This workshop must not add Paper 4-only language such as OOP classes, constructors, inheritance, PUBLIC/PRIVATE, or SUPER. Guide §10 OOP corresponds to syllabus §20; exclude it from Paper 2.
+- Guide §9.2 random-file syntax corresponds to A Level file organisation/access in syllabus §13.2 and is not Paper 2. Enumerated, pointer and set syntax from guide §4 correspond to A Level user-defined types in syllabus §13.1 and are not Paper 2. The record form in guide §4 is required by AS §10.1 and stays included.
+- ADT stack, queue and linked-list concepts remain in Paper 2 syllabus §10.4, but Cambridge explicitly says candidates are not required to write pseudocode for these structures. Keep conceptual use, operations and array implementation in the notes; do not add their implementations to the pseudocode interpreter.
+- Paper 2 candidates write pseudocode, not programming-language code. The syllabus says Paper 2 assesses §§9–12 and candidates are not required to write programming code; the exam Insert supplies pseudocode built-in functions and operators. Teach the guide conventions and provided signatures, but do not require memorisation of every supplied Insert function.
+
+### Guide-example parser compatibility
+
+The official guide's CASE example uses `OTHERWISE : CALL Beep` without parentheses, even though its general call template shows `CALL <identifier>()`. The parser now accepts zero-argument `CALL Name` as well as `CALL Name()` and `CALL Name(arguments)`. Added exact-example regressions for the guide CASE sample and full §9.1 text-file sample. Current direct suites: lexer **71/71**, parser **62/62**.
+
+### Remaining implementation boundary
+
+The recursive-descent parser exists and produces syntax ASTs/diagnostics. It is not a semantic analyser or interpreter. Type checking, procedure resolution/arity, loop control-variable typing, array assignment compatibility, built-in argument signatures, file lifecycle and runtime execution remain in SEM01–SEM48 and are not passing runtime tests. PR01–PR68 remains a grammar conformance backlog, not proof of complete production-by-production automated coverage.
