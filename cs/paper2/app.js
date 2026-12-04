@@ -62,7 +62,7 @@ function stateFor(id){const a=statuses()[id]||[];return a;}
 function doneCount(s){return (stateFor(s.id).filter(x=>x==='done').length);}
 function markRead(id,section){const o=read();o[id]=Array.isArray(o[id])?o[id]:[];if(!o[id].includes(section))o[id].push(section);put('cs-sec',o);}
 function markTool(id,tool){const o=used();o[id]=Array.isArray(o[id])?o[id]:[];if(!o[id].includes(tool))o[id].push(tool);put('cs-sim',o);renderProgress();}
-function setStatus(id,index,value){const o=statuses();o[id]=Array.isArray(o[id])?o[id]:[];o[id][index]=value;put('cs-lo',o);renderAll();}
+function setStatus(id,index,value){const o=statuses();o[id]=Array.isArray(o[id])?o[id]:[];o[id][index]=value;put('cs-lo',o);renderStats();renderCards();renderRevision();renderProgress();}
 function progress(s){const done=doneCount(s);return {done,total:s.outcomes.length,pct:Math.round(done/s.outcomes.length*100)};}
 function renderStats(){
  const total=SECTIONS.reduce((n,s)=>n+s.outcomes.length,0),done=SECTIONS.reduce((n,s)=>n+doneCount(s),0),readN=SECTIONS.filter(s=>(read()[s.id]||[]).length>0).length,usedN=SECTIONS.reduce((n,s)=>n+(used()[s.id]||[]).length,0);
@@ -94,8 +94,7 @@ function renderAll(){renderStats();renderCards();renderSyllabus();renderPractice
 function syncPill(){const box=$('p2-sync');if(!box)return;const A=window.ASPSync;if(!A){box.textContent='Local progress is available. Account sync service is loading.';return;}const s=A.state();box.textContent=s.mode==='cloud'?'Account sync active · '+(s.pending||0)+' pending changes':s.mode==='syncing'?'Synchronising your Computer Science progress…':s.mode==='error'?'Cloud sync needs attention · '+(s.msg||'Local progress remains saved'):'Progress saves on this device. Sign in from Account to enable cross-device sync.';}
 function showView(name){const allowed=['home','syllabus','tools','practice','revise','progress','help'];if(!allowed.includes(name))name='home';document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+name));document.querySelectorAll('nav.tabs [data-view]').forEach(a=>a.classList.toggle('on',a.dataset.view===name));history.replaceState(null,'','#'+name);if(name==='syllabus')renderSyllabus();if(name==='progress')renderProgress();window.scrollTo({top:0,behavior:'instant'});}
 document.querySelectorAll('[data-view]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();showView(el.dataset.view);}));
-document.querySelectorAll('nav.tabs a[data-view]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();showView(el.dataset.view);}));
-document.querySelectorAll('[data-open-section]').forEach(el=>el.addEventListener('click',()=>{const s=SECTIONS.find(x=>x.id===el.dataset.openSection);if(s)markRead(s.id,'overview');}));
+['p2-cards','p2-practice'].forEach(id=>$(id).addEventListener('click',e=>{const a=e.target.closest('[data-open-section]');if(a){const s=SECTIONS.find(x=>x.id===a.dataset.openSection);if(s)markRead(s.id,'overview');}}));
 
 /* Search across section cards and syllabus objective text. */
 $('p2search').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();document.querySelectorAll('[data-section-card]').forEach(card=>{const s=SECTIONS.find(x=>x.id===card.dataset.sectionCard);card.hidden=!!q&&!([s.title,s.desc,...s.outcomes].join(' ').toLowerCase().includes(q));});if(q){showView('home');document.querySelectorAll('[data-section-card]').forEach(card=>{const s=SECTIONS.find(x=>x.id===card.dataset.sectionCard);card.hidden=!([s.title,s.desc,...s.outcomes].join(' ').toLowerCase().includes(q));});}});
@@ -130,8 +129,8 @@ $('flow-reset').addEventListener('click',()=>{flowStep=-1;flowResult=null;render
 
 /* Array inspector */
 function arrayValues(){return $('array-values').value.split(',').map(x=>Number(x.trim())).filter(Number.isFinite).slice(0,20);}
-function renderArray(){const a=arrayValues();if(!a.length){$('array-cells').innerHTML='';$('array-output').textContent='Enter at least one numeric array element.';return;}const i=Math.max(0,Math.min(a.length-1,Number($('array-index').value)||0));$('array-index').max=String(a.length-1);$('array-index').value=String(i);$('array-cells').innerHTML=a.map((v,j)=>'<div class="array-cell '+(j===i?'selected':'')+'"><small>Index '+j+'</small><b>'+v+'</b></div>').join('');$('array-output').textContent='Array['+i+'] = '+a[i]+' · '+a.length+' element'+(a.length===1?'':'s')+' · valid indexes 0 to '+(a.length-1)+'.';markTool('p2s10','array-inspector');}
-$('array-values').addEventListener('input',renderArray);$('array-index').addEventListener('input',renderArray);
+function renderArray(){const a=arrayValues();if(!a.length){$('array-cells').innerHTML='';$('array-output').textContent='Enter at least one numeric array element.';return;}const i=Math.max(0,Math.min(a.length-1,Number($('array-index').value)||0));$('array-index').max=String(a.length-1);$('array-index').value=String(i);$('array-cells').innerHTML=a.map((v,j)=>'<div class="array-cell '+(j===i?'selected':'')+'"><small>Index '+j+'</small><b>'+v+'</b></div>').join('');$('array-output').textContent='Array['+i+'] = '+a[i]+' · '+a.length+' element'+(a.length===1?'':'s')+' · valid indexes 0 to '+(a.length-1)+'.';}
+$('array-values').addEventListener('input',()=>{renderArray();markTool('p2s10','array-inspector');});$('array-index').addEventListener('input',()=>{renderArray();markTool('p2s10','array-inspector');});
 $('array-first').addEventListener('click',()=>{$('array-index').value='0';renderArray();});
 $('array-last').addEventListener('click',()=>{$('array-index').value=String(Math.max(0,arrayValues().length-1));renderArray();});
 
