@@ -414,6 +414,37 @@ It shows:
 
 A structure chart is a design tool. It is not a flowchart.
 
+### Reading and drawing structure-chart notation
+
+Recent Cambridge Paper 2 questions use specific symbols in addition to the module hierarchy. Learn what each symbol communicates:
+
+| Notation | Meaning |
+|---|---|
+| Rectangle | One module, labelled with its name |
+| Connecting line | The parent module calls the connected child module |
+| Diamond on a branching connection | Selection: only one of the alternative modules is called, according to a condition |
+| Curved arrow showing a repeated sequence | Iteration: the calling module repeats the indicated module call or sequence |
+| Open-circle arrow on a connection | A data parameter or returned data value; the arrow shows the direction of transfer |
+| Filled-circle arrow on a connection | A control/flag parameter or value, commonly a BOOLEAN value; the arrow shows its direction |
+
+**Selection is not the same as repetition.** If a question says a module calls *either* ModuleX or ModuleY, show a selection diamond above the alternatives. Do not draw the two modules as if both are always called. Cambridge's June 2023 Paper 21 examiner report specifically noted that many candidates omitted this selection symbol.
+
+Parameter arrows must be labelled with the exact data item named in the question. An arrow pointing down to a child module shows data being passed to it; an arrow pointing back up shows a value being returned to the calling module. A filled marker identifies a control/flag value rather than an ordinary data value.
+
+A simplified selection example is:
+
+```text
+             [CalculateCost]
+                    |
+                   ◇
+                 /   \
+       [ApplyDiscount] [KeepStandardPrice]
+```
+
+The diamond means that only one of the two lower modules is selected for a particular call. The rectangles are modules; the connecting lines show the calling relationship. In a full exam answer, also add every parameter/return marker required by the scenario.
+
+**Evidence boundary:** the symbol meanings above are based on Cambridge Paper 2 structure-chart questions and their mark schemes (including 9618/21/M/J/23 and 9618/22/O/N/23), not on the pseudocode guide. The exact labels, branches and data directions must always follow the question.
+
 ## 3.2 Structure chart versus flowchart
 
 | Structure chart | Flowchart |
