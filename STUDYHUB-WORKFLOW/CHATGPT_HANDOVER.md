@@ -1155,3 +1155,14 @@ All configured syllabus section IDs and objective-to-section mappings resolve to
 ## Insert-source availability check — 4 December 2026
 
 Inspected the complete repository tree at the current Paper 2 branch (276 paths; tree response not truncated): there are no PDFs and no filenames indicating a 9618 Paper 2 Insert or exam-paper source. Repository code search did not surface an actual paper-specific Insert signature catalogue. Therefore SEM49/SEM52 auto-loading and a per-paper catalogue remain blocked on verified source material. Do not infer `LEFT`, `MONTH` or any other historical function as universally available; retain the tested metadata-injection API and only add fixtures when a real paper/Insert source is supplied.
+
+
+## Transactional backup and Paper 1 audit — 4 December 2026
+
+- Fixed the backup-restore data-loss risk: restore now validates before mutation, snapshots the existing CS localStorage allowlist, verifies every write, and rolls back to the exact prior values if a write fails. Added nine automated backup tests, including simulated quota failure.
+- Cloud sync now batches a restore as one state transition, so the observer does not queue intermediate clear/write states. The final restored state is reconciled once.
+- Clarified that the dashboard's reset is local-only; a signed-in account copy is retained and may sync back. Import replaces local state and queues the final state for cloud sync.
+- Reconciled the Paper 1 source inventory: 65 MCQs and **41** structured questions (12 Communication, 16 Hardware, 13 Processor Fundamentals), with labelled marks 50/70/58. The previous 47-question figure was incorrect and is superseded.
+- Added an automated source audit: all MCQ options, indexes and explanations; structured answers and mark labels; exact counts and mark totals. CI run `47359717623` passed 409/409 pseudocode tests, 9/9 backup tests and 115 Paper 1 audit checks, plus JavaScript syntax checks.
+- The three active CS branches retain separate histories. Shared dashboard, sync, backup and HTML files were synchronized; Paper 1 audit test parity was aligned.
+- No merge, rebase, deployment, database mutation or branch deletion. Browser acceptance and verified Insert-source integration remain outstanding.
