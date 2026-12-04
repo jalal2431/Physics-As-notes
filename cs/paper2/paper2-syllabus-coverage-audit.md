@@ -246,3 +246,19 @@ A semantic sweep of the 20 text pseudocode blocks in the Section 11 original pra
 Corrected the first pair into complete assignments with INTEGER Result declarations; added an INTEGER Mark declaration and INPUT to the CASE-range answer; and made the BinRecord definition and 2D Bins declaration explicit, with bounds that include the requested Bins[2,4] call. The deliberately incorrect OUTPUT-instead-of-RETURN function in Question 23 remains intentionally invalid and is used to teach the error.
 
 Re-ran all 20 practice text blocks through the current parser and semantic analyser: **19/20** produced zero diagnostics; the only diagnostic was the expected function-return completeness error in the deliberately incorrect Question 23 example. Section 11 HTML parity: **98/98** Markdown text fences match HTML PRE blocks in exact order after entity decoding; no duplicate HTML IDs found.
+
+
+## Section 12 contextual program and four-chapter delivery checks — 4 December 2026
+
+Clarified the existing-program context in Question 21 by stating the declarations/types already present for Quantity, UnitPrice, Total and IsMember. Clarified the caller context in Question 24 by stating that Main already declares Total, Count and Average. These questions ask for amendments, headers and calls rather than complete standalone programs, so the context is now explicit.
+
+Four contextual checks were run using the current parser and semantic analyser: Question 9's function header with a representative body, Question 21's amended calculation with the stated declarations, Question 24's function/call with Main declarations, and the complete Question 30 module integration program. All **4/4** passed with zero parse or semantic diagnostics.
+
+Rechecked exact Markdown/HTML text-code parity across all four chapters:
+- Section 9: **24/24**
+- Section 10: **74/74**
+- Section 11: **98/98**
+- Section 12: **19/19**
+- Total: **215/215** text code fences match HTML PRE blocks in exact order after entity decoding.
+
+All four HTML pages also have zero duplicate IDs and zero broken in-page anchors. This verifies the text-code block delivery layer; it does not certify all diagrams, page styling, mobile accessibility, or external teacher approval.
