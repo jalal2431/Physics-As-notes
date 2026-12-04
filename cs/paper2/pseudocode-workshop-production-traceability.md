@@ -106,3 +106,12 @@ The parser suite now has 80 passing cases and the lexer suite 72 passing cases. 
 
 
 DATE lexer coverage now includes uppercase and mixed-case format tokens, dot separators, inconsistent-separator rejection and repeated-component rejection. Parser option propagation is tested. Latest direct suites: lexer **77/77**, parser **81/81**.
+
+
+## Semantic analyser source traceability — 4 December 2026
+
+- Implementation: pseudocode-semantic-analyser.js.
+- Direct tests: pseudocode-semantic-tests.js, **62/62** passing.
+- Design: pseudocode-semantic-analysis-design.md.
+- Requirement status: pseudocode-semantic-coverage.md maps SEM01–SEM53.
+- File lifecycle and runtime execution remain explicitly unimplemented.
