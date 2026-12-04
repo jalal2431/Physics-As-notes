@@ -107,7 +107,7 @@ Not implemented:
 
 ## 5. Next implementation gates
 
-1. Add file mode/lifecycle analysis with branch-aware state tracking.
+1. Extend file-state analysis into routines and interprocedural calls.
 2. Expand return-path analysis and test nested CASE/IF paths.
 3. Add complete core and active-Insert signature fixtures.
 4. Resolve shadowing and nested declaration scope conventions.
@@ -118,3 +118,6 @@ No production deployment or CI run is claimed.
 
 
 Top-level file lifecycle regression suite is included in the semantic tests. Latest direct semantic suite: **77/77 passed**. File I/O remains simulated only by static state analysis; no actual file is opened or read.
+
+
+**File-identifier correlation limitation:** top-level lifecycle tracking keys filename literals and STRING variable names separately. The analyser does not currently prove that a variable and a literal (or two variables) contain the same path. Use a consistent identifier form within a file lifecycle until string-value alias analysis is implemented.
