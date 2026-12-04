@@ -452,3 +452,10 @@ These cases are planned, not implemented or passing. The active Insert is part o
 The first static semantic analyser prototype is implemented in pseudocode-semantic-analyser.js. Its dedicated suite pseudocode-semantic-tests.js currently has **62/62 direct tests passing**. Coverage includes declarations, scalar/array/record typing, expression operators, assignments, conditions, loops, CASE label compatibility, routine signatures/calls/returns, BYREF assignability, active Insert function signatures, file identifier forms and STRING-only READFILE/WRITEFILE targets.
 
 This does not mean SEM01–SEM53 are all complete. See pseudocode-semantic-coverage.md for each acceptance requirement's implemented/partial/pending status. File lifecycle and all runtime behaviour remain pending.
+
+
+## 14. Top-level file lifecycle static analysis — 4 December 2026
+
+The semantic analyser now tracks top-level file state through sequential statements, IF/CASE merges and conservative loop merges. It rejects READFILE without a definitely READ-open file, WRITEFILE without WRITE/APPEND mode, EOF unless definitely READ-open, CLOSEFILE unless definitely open, double-open and files left open at program exit. It warns/rejects when branches leave inconsistent state and prevents filename-variable reassignment while open. Dedicated cases were added to pseudocode-semantic-tests.js. Direct semantic suite: **77/77 passed**.
+
+Limitations: file lifecycle inside procedures/functions is not analysed interprocedurally; actual file contents, WRITE truncation, APPEND persistence, EOF cursor state and runtime I/O are not implemented. See pseudocode-semantic-coverage.md.
