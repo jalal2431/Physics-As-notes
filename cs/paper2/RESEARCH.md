@@ -516,3 +516,10 @@ The first deep content pass found and corrected: a duplicated `DECLARE Mark : IN
 A syntax sweep covered all 210 explicit `text` fences: 167 parse as complete programs and 43 are intentional fragments, expressions, templates or diagrams. Ten representative complete contextual programs passed both parser and semantic analysis with no errors. Individual isolated snippets can still produce expected undeclared-identifier/type/file-lifecycle diagnostics because many are intentionally fragments or rely on context; the Function-versus-OUTPUT snippet is intentionally incorrect and asks learners to repair it.
 
 All 103 original practice questions have corresponding suggested-answer details blocks and matching closing tags. These are internal checks only. External teacher/learner review remains pending; FILE declaration syntax remains an open guide/syllabus ambiguity.
+
+
+## Whole-record and whole-array assignment coverage — 4 December 2026
+
+Added Section 10 explanations for whole-record assignment between variables of the same record type and whole-array assignment when arrays have the same number of elements and same element type. The notes distinguish whole-array assignment from unsupported slice syntax. Existing semantic regression tests cover compatible/incompatible whole-array assignments and same/different record types. Targeted contextual checks confirm valid examples pass and invalid array size/type combinations are rejected.
+
+The updated syntax sweep covers 212 explicit text fences: 169 complete programs parse; 43 non-passes are intentional expressions/templates/diagrams/fragments. No malformed complete program was identified in this sweep.
