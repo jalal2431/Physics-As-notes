@@ -55,6 +55,8 @@ for (const [file, target] of Object.entries(expected)) {
       assert.ok(typeof item.q === "string" && item.q.trim().length > 0);
       assert.ok(Array.isArray(item.o) && item.o.length === 4, file + " MCQ " + (index + 1) + " must have four options");
       assert.ok(item.o.every(option => typeof option === "string" && option.trim().length > 0));
+      assert.equal(new Set(item.o.map(normalisePrompt)).size, 4, file + " MCQ " + (index + 1) + " duplicate options");
+      checks++;
       assert.ok(Number.isInteger(item.a) && item.a >= 0 && item.a <= 3, file + " MCQ " + (index + 1) + " answer index");
       assert.ok(typeof item.e === "string" && item.e.trim().length > 0, file + " MCQ " + (index + 1) + " explanation");
       checks++;
@@ -79,6 +81,8 @@ for (const [file, target] of Object.entries(expected)) {
     assert.ok(item[0].trim().length > 0);
     assert.ok(Array.isArray(item[1]) && item[1].length === 4, file + " MCQ " + (index + 1) + " must have four options");
     assert.ok(item[1].every(option => typeof option === "string" && option.trim().length > 0));
+    assert.equal(new Set(item[1].map(normalisePrompt)).size, 4, file + " MCQ " + (index + 1) + " duplicate options");
+    checks++;
     assert.ok(Number.isInteger(item[2]) && item[2] >= 0 && item[2] <= 3, file + " MCQ " + (index + 1) + " answer index");
     assert.ok(typeof item[3] === "string" && item[3].trim().length > 0, file + " MCQ " + (index + 1) + " explanation");
     checks++;
