@@ -1991,3 +1991,12 @@ Official sources: 2027–2029 syllabus PDF (change-history page 48); 2027–2029
 - Cambridge source refresh: the current 2027–2029 syllabus PDF's change-history page identifies Version 3 (October 2026), whose only stated change is a page-43 weblink. Its cover and the separate update notice still say Version 2, so this is recorded as a metadata inconsistency. The 2027–2029 Pseudocode Guide remains Version 1 (September 2024).
 - PR19 line-wrap tests are implementation robustness tests; the guide only says continuation lines should align and are not numbered, not which exact break positions are allowed.
 - The successful suite remains static lexer/parser/semantic regression testing, not actual runtime execution, file I/O, debugger, browser or accessibility acceptance.
+
+
+## 2026-12-04 — Array/record compatibility matrix and 402-case pass
+
+- Added SEM34 tests for 2D arrays with matching dimension sizes but different lower bounds, and whole-array assignment between arrays of the same declared record type.
+- Together with existing 1D array equal-size/different-lower-bound acceptance, size mismatch rejection, element-type mismatch rejection, same/different record type assignment and arrays of different record types, the static compatibility matrix now directly reflects the guide's whole-array assignment rule (same size and data type).
+- Current named test inventory: lexer **83**, parser **128**, semantic analyser **191** (**402 total**); all 402 names are unique.
+- Successful CI run **47350799688**, tested source commit `3d984d110143eaeaffbbf4b780d2303deec6053e`: lexer 83/83, parser 128/128, semantic 191/191; **402/402 passed, zero failures**.
+- Runtime copying of arrays/records remains unimplemented. The test suite validates static compatibility only.
