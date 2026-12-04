@@ -814,3 +814,16 @@ Four context-dependent data-structure answers were tested with their stated surr
 - Workshop source unchanged. Latest complete direct-source regression baseline remains 371/371 (lexer 81/81, parser 123/123, semantic 167/167); not rerun in this notes-only pass and not CI.
 - Research log updated in `cs/paper2/RESEARCH.md`.
 - No production changes, merges or deployments. External teacher review and timed learner testing remain open.
+
+
+## Latest continuation checkpoint — ADT and subroutine answer audit (4 December 2026)
+
+- Section 10 Q21 (5 marks): clarified record, array-of-records and queue selection; explicitly justified FIFO using arrival order; added a dot-notation year-group update and five-point marking guidance.
+- Section 11 Q17 (3 marks): clarified parameter, argument and the relationship between them at the call.
+- Section 11 Q20/Q21: strengthened BYVAL versus BYREF explanations, including local and caller variable values and copy/reference semantics.
+- Section 11 Q22: added five-mark checkpoints for the BYREF swap procedure; one BYREF keyword applies to the subsequent parameter in the same parameter list when it has the same passing method.
+- Section 11 Q23: clarified OUTPUT versus RETURN and added four-mark correction checkpoints.
+- Markdown and HTML synchronized.
+- Final ordered Markdown/HTML code-block parity: S9 24/24, S10 75/75, S11 98/98, S12 19/19. Mermaid excluded. Zero duplicate IDs and zero broken in-page anchors across all four HTML pages.
+- Workshop source unchanged; regression suite not rerun. Latest recorded direct-source baseline remains 371/371.
+- Research log updated. No production changes, merges or deployments. Teacher review and timed learner testing remain open.
