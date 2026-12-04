@@ -530,15 +530,16 @@ If a function expects a STRING, do not pass an INTEGER unless the question expli
 
 The official guide includes examples such as:
 
-| Function | Purpose |
-|---|---|
-| `LENGTH(StringValue)` | Returns the number of characters in a string |
-| `MID(StringValue, Start, Count)` | Extracts a specified number of characters from a string |
-| `RIGHT(StringValue, Count)` | Extracts characters from the right-hand end of a string |
-| `LCASE(Character)` | Returns the lower-case equivalent of a CHAR |
-| `UCASE(Character)` | Returns the upper-case equivalent of a CHAR |
-| `INT(RealValue)` | Returns the integer part of a REAL value |
-| `RAND(Maximum)` | Returns a random REAL value from 0 up to, but not including, the supplied maximum |
+| Function signature | Return type | Purpose |
+|---|---|---|
+| `LENGTH(ThisString : STRING)` | INTEGER | Returns the number of characters in a string |
+| `MID(ThisString : STRING, Start : INTEGER, Count : INTEGER)` | STRING | Extracts the requested number of characters starting at the specified position |
+| `RIGHT(ThisString : STRING, Count : INTEGER)` | STRING | Extracts characters from the right-hand end of a string |
+| `LCASE(ThisChar : CHAR)` | CHAR | Returns the lower-case equivalent; a non-uppercase alphabetic character is unchanged |
+| `UCASE(ThisChar : CHAR)` | CHAR | Returns the upper-case equivalent; a non-lowercase alphabetic character is unchanged |
+| `INT(Value : REAL)` | INTEGER | Returns the integer part of a REAL value; it does not round |
+| `RAND(Maximum : INTEGER)` | REAL | Returns a random REAL value from 0 inclusive to Maximum exclusive |
+| `EOF(FileIdentifier)` | BOOLEAN | Returns TRUE when no more lines remain to be read, including for an empty file opened in READ mode |
 
 The examination Insert is authoritative. It may provide additional functions or a different signature for a question.
 
