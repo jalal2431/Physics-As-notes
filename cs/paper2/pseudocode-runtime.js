@@ -160,14 +160,16 @@ function createRuntime(ast,options){
  }
  function tick(node,e){
   steps++;if(steps>maxSteps)fail('Execution stopped at the '+maxSteps+'-step safety limit. Check for an infinite or unexpectedly large loop.',node,'RUNTIME_STEP_LIMIT');
-  trace.push({step:steps,line:node&&node.span&&node.span.start?node.span.start.line:1,statement:node.type,variables:snapshot(e)});
+  var event={step:steps,line:node&&node.span&&node.span.start?node.span.start.line:1,statement:node.type,beforeVariables:snapshot(e),variables:null};
+  trace.push(event);return event;
  }
  function executeStatements(list,e){
   for(var i=0;i<list.length;i++)executeStatement(list[i],e);
  }
  function executeStatement(n,e){
-  tick(n,e);
-  switch(n.type){
+  var event=tick(n,e);
+  try{
+   switch(n.type){
    case'VariableDeclaration':{var t=typeOfNode(n.dataType,e);define(e,n.name,cell(defaultValue(t,n),t));return;}
    case'ConstantDeclaration':{var ct={kind:'scalar',name:n.value.literalType};define(e,n.name,cell(n.value.value,ct,true));return;}
    case'AssignmentStatement':assign(n.target,evaluate(n.value,e),e,n);return;
@@ -208,8 +210,9 @@ function createRuntime(ast,options){
    case'ReadFileStatement':{var rh=fileHandle(n.file,e);if(rh.mode!=='READ')fail('The file must be open in READ mode.',n,'RUNTIME_FILE');if(rh.position>=rh.lines.length)fail('READFILE cannot read beyond EOF.',n,'RUNTIME_EOF');assign(n.target,rh.lines[rh.position++],e,n);return;}
    case'WriteFileStatement':{var wh=fileHandle(n.file,e);if(wh.mode!=='WRITE'&&wh.mode!=='APPEND')fail('The file must be open in WRITE or APPEND mode.',n,'RUNTIME_FILE');if(wh.lines.length>=5000)fail('Virtual file exceeded the 5000-line safety limit.',n,'RUNTIME_FILE_LIMIT');wh.lines.push(format(evaluate(n.value,e)));return;}
    case'CloseFileStatement':{var ch=fileHandle(n.file,e);files[key(ch.name)]=ch.lines;delete handles[key(ch.name)];return;}
-   default:fail('Unsupported statement node '+n.type+'.',n,'RUNTIME_AST');
-  }
+    default:fail('Unsupported statement node '+n.type+'.',n,'RUNTIME_AST');
+   }
+  }finally{event.variables=snapshot(e);}
  }
  function convertInput(raw,t,node){
   var s=String(raw);
