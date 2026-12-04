@@ -212,8 +212,10 @@ These are not parser grammar tests. They are required semantic/interpreter accep
 | SEM28 | EOF | Empty file, last line consumed, and more lines remaining | TRUE for empty/no-more-lines; FALSE while a line remains |
 | SEM29 | File lifecycle | Operation before OPENFILE, conflicting open mode, operation after CLOSEFILE | Reject invalid lifecycle use |
 | SEM30 | Built-in signatures | RIGHT, LENGTH, MID, LCASE, UCASE, INT, RAND, EOF | Enforce exact argument count/types and return types listed in the official guide |
+| SEM36 | String built-in behaviour | RIGHT("ABCDEFGH",3); LENGTH("Happy Days"); MID("ABCDEFGH",2,3); LCASE('W'); UCASE('h'); non-letter CHAR input | Return "FGH", 10, "BCD", 'w', 'H'; LCASE/UCASE leave non-applicable characters unchanged |
+| SEM37 | INT negative value | INT(-27.5415) | Record as an open semantics check: guide defines integer part and shows a positive example only; do not silently assume negative rounding behaviour without documenting the workshop convention |
 | SEM31 | RAND boundary | Positive, zero and negative integer argument | Positive argument returns REAL in [0,x); zero/negative behaviour is not specified by guide and must be documented as workshop validation policy |
-| SEM32 | DATE format | Default dd/mm/yyyy and an explicitly task-stated alternative format | Default is supported; task-specific formats must be configured rather than silently parsed using the wrong locale |
+| SEM32 | DATE format | Default dd/mm/yyyy and an explicitly task-stated alternative format | Default is supported; task-specific formats must be configured rather than silently parsed using the wrong locale; current lexer supports only default format, so this is an implementation gap |
 | SEM33 | Constant literals | Each literal family; negative numeric; expression/identifier on RHS | Accept literal-only values; reject expressions, identifiers and repeated signs |
 | SEM34 | Assignment typing | Same type, incompatible scalar types, record/array values | Accept only type-compatible assignments; any permitted widening must be explicitly specified |
 | SEM35 | FILE type wording | Attempt a FILE declaration | Blocked pending clarification: AS syllabus §10.1 lists FILE, but guide §9.1 shows only filename string literals or STRING variables and gives no FILE declaration syntax. Do not invent a form. |
