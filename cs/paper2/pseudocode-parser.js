@@ -658,6 +658,42 @@ var PseudocodeParser = (function () {
     this.fail("Expected an expression");
   };
 
+  function parseExpression(sourceText, options) {
+    var tokens;
+    try {
+      tokens = PseudocodeLexer.lex(sourceText, options);
+    } catch (error) {
+      return {
+        ast: null,
+        diagnostics: [{
+          code: error.code || "LEX_ERROR",
+          severity: "error",
+          message: error.message,
+          line: error.line || 1,
+          column: error.column || 1
+        }]
+      };
+    }
+    try {
+      var parser = new Parser(tokens);
+      var ast = parser.parseExpression();
+      parser.skipNewlines();
+      if (!parser.is("EOF")) parser.fail("Unexpected token after expression");
+      return { ast: ast, diagnostics: [] };
+    } catch (error) {
+      return {
+        ast: null,
+        diagnostics: [{
+          code: error.code || "PARSE_ERROR",
+          severity: "error",
+          message: error.message,
+          line: error.line || 1,
+          column: error.column || 1
+        }]
+      };
+    }
+  }
+
   function parse(sourceText, options) {
     var tokens;
     try {
@@ -692,5 +728,5 @@ var PseudocodeParser = (function () {
     }
   }
 
-  return { parse: parse };
+  return { parse: parse, parseExpression: parseExpression };
 }());
