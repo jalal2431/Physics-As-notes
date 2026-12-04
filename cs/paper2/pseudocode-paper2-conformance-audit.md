@@ -211,3 +211,11 @@ The lexer now accepts `PseudocodeLexer.lex(source, { dateFormat })`. Default rem
 ## Non-blocking style lint checkpoint — 4 December 2026
 
 Added `PseudocodeLexer.lintStyle(source, options)`. It warns when a reserved keyword is not uppercase, reports a stable diagnostic code and source location, and does not block lexical parsing. This preserves forgiving editor behaviour while teaching the guide's exam presentation convention. Direct lexer regression suite after DATE and style-lint additions: **59/59 passed**. The linter currently checks keyword casing only; indentation, line numbers and monospaced display are editor/presentation concerns and are not claimed as implemented.
+
+
+## Production traceability and latest lexer checkpoint — 4 December 2026
+
+- Parser plan Section 13 now maps all 68 named EBNF productions to one positive and one negative planned case (PR01–PR68). This matrix is a test specification, not an executed parser suite.
+- Configurable DATE lexer option supports six explicit numeric formats, defaulting to dd/mm/yyyy. The parser/editor must pass task-stated format; no locale inference.
+- Non-blocking uppercase keyword lint implemented as `PseudocodeLexer.lintStyle`; diagnostic `STYLE_KEYWORD_UPPERCASE`.
+- Latest lexer suite: **59/59 passing**. Parser/AST/semantic analyser/interpreter remain unimplemented; no parser tests have run.
