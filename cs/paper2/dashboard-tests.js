@@ -15,11 +15,11 @@ assert.ok(chooser.includes('Choose your paper'), 'Computer Science entry must ex
 assert.ok(p1.includes('id="v-syllabus"') && p1.includes('id="v-practice"') && p1.includes('id="v-progress"'), 'Paper 1 must retain the full subject dashboard');
 assert.ok(p1App.includes("function toolCount(c){return Array.isArray(c.labs)?c.labs.length:0;}"), 'Paper 1 chapter cards must count available tools, not previously used tools');
 
-const p2Tabs = ['Dashboard', 'Syllabus tracker', 'Interactive tools', 'Practice', 'Revise', 'Progress &amp; backup'];
+const p2Tabs = ['Dashboard', 'Syllabus tracker', 'Pseudocode reference', 'Definitions', 'Interactive tools', 'Practice', 'Worksheets', 'Past papers', 'Revise', 'Bookmarks', 'Progress &amp; backup', 'Account'];
 for (const label of p2Tabs) assert.ok(p2.includes(label), 'Paper 2 dashboard missing tab: ' + label);
 for (const path of ['section-9.html','section-10.html','section-11.html','section-12.html']) {
   assert.ok(fs.existsSync('cs/paper2/' + path), 'Missing Paper 2 section page: ' + path);
-  assert.ok(p2.includes(path), 'Paper 2 dashboard must link to ' + path);
+  assert.ok(p2App.includes("href:'" + path + "'"), 'Paper 2 dashboard data must link to ' + path);
 }
 const ids = [...sync.matchAll(/P2-(?:09|10|11|12)-\d{2}/g)].map(x => x[0]);
 assert.equal(new Set(ids).size, 41, 'Paper 2 sync map must contain 41 unique learning-outcome IDs');
