@@ -206,3 +206,8 @@ The 50-case lexer inventory is complete. Remaining work is not more keyword coun
 ## Configurable DATE format implementation checkpoint — 4 December 2026
 
 The lexer now accepts `PseudocodeLexer.lex(source, { dateFormat })`. Default remains `dd/mm/yyyy`; supported task-stated patterns are `dd/mm/yyyy`, `mm/dd/yyyy`, `dd-mm-yyyy`, `mm-dd-yyyy`, `yyyy-mm-dd` and `yyyy/mm/dd`. The implementation validates day/month/year in the selected order, including Gregorian leap years, and keeps the configured exact date shape distinct from arithmetic operators. The lexer suite has **56/56 passing** after adding default, alternative-order, alternative-separator, invalid-calendar, unsupported-format and slash-division regression cases. This is a lexer capability only: the future parser/editor must pass the question's explicit format; it must not guess locale. Arbitrary custom patterns are not yet supported.
+
+
+## Non-blocking style lint checkpoint — 4 December 2026
+
+Added `PseudocodeLexer.lintStyle(source, options)`. It warns when a reserved keyword is not uppercase, reports a stable diagnostic code and source location, and does not block lexical parsing. This preserves forgiving editor behaviour while teaching the guide's exam presentation convention. Direct lexer regression suite after DATE and style-lint additions: **59/59 passed**. The linter currently checks keyword casing only; indentation, line numbers and monospaced display are editor/presentation concerns and are not claimed as implemented.
