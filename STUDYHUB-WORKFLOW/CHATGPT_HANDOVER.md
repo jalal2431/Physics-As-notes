@@ -14,6 +14,16 @@
 - Save durable checkpoints in GitHub so work can resume after a conversation ends.
 - Keep Paper 1, Paper 2 and the workshop isolated; do not merge, deploy or change production without explicit approval.
 
+## Latest resume checkpoint — 4 December 2026, 397-case verification
+
+- Latest semantic regression expansion adds SEM33 integer-constant arithmetic in ARRAY bounds.
+- Current named test definitions: lexer 83, parser 128, semantic 186 (**397 total**), all names unique.
+- Successful CI run **47349925175**, tested source commit `2879150d12feaee659ea3afbd317181e531b63f0`: **397/397 passed, zero failures** (83/83 lexer, 128/128 parser, 186/186 semantic).
+- Verified all six implementation/test blobs (lexer, parser, semantic analyser and their three suites) are identical between the tested commit and current workshop branch head; later commits changed docs only.
+- PR01–PR68 appendix remains 68 rows, 205 exact references, 163 unique referenced names, zero unmatched.
+- Latest branch comparisons with main: Paper 1 150/0, Paper 2 686/0, workshop 802/0, AI handbook 103/0 (ahead/behind).
+- Remaining: continue SEM34/39/43/48 and Insert-signature evidence review; keep unresolved scope convention explicit. Browser/runtime/file-I/O acceptance remains separate. No merge/deploy/production mutation.
+
 ## Latest resume checkpoint — 4 December 2026, successful pseudocode CI
 
 - Branch-scoped GitHub Actions workflow added on `cs/pseudocode-workshop` at `.github/workflows/pseudocode-workshop-tests.yml`; action versions refreshed to `checkout@v7.0.1` and `setup-node@v7.2.0`.
