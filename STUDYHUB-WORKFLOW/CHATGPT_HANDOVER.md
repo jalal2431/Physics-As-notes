@@ -579,3 +579,10 @@ This strengthens PR37/PR38 negative evidence but does not complete PR01–PR68. 
 The isolated pseudocode workshop now has direct semantic regression coverage for nested record fields, array elements containing records, incompatible record assignments, and active examination Insert function metadata. The test set also verifies the eight guide-listed callable functions and their parameter/return contracts, confirms LEFT is only accepted when supplied by the active Insert, checks Insert parameter type unions and return types, and rejects Insert definitions that conflict with guide core functions.
 
 Latest direct-source suites on `cs/pseudocode-workshop`: lexer **81/81**, parser **123/123**, semantic analyser **157/157** (**361/361** total, zero failures). This was isolated direct-source execution, not CI. The Section 11 notes already explain that the current examination Insert is authoritative, that LEFT/date functions may be Insert-supplied, and that historical signatures are not guaranteed in a future paper; no chapter rewrite was necessary for this finding.
+
+
+## Repeat-loop return-path semantic fix — 4 December 2026
+
+A deeper control-flow regression pass found and fixed a real edge case in the pseudocode semantic analyser: a function whose REPEAT body returns on every possible path was incorrectly flagged as missing a return. REPEAT executes its body at least once, so the analyser now recognises guaranteed returns through that body. WHILE remains non-guaranteed because it may execute zero times; FOR is likewise not treated as guaranteed. Four new tests cover unconditional REPEAT return, nested IF all-path return inside REPEAT, REPEAT without a return, and a WHILE body containing RETURN.
+
+Latest workshop direct-source suites: lexer **81/81**, parser **123/123**, semantic analyser **161/161** (**365/365** total, zero failures). Isolated JavaScript execution from fetched committed source, not CI. Workshop changes remain on `cs/pseudocode-workshop`; no production merge or deployment.
