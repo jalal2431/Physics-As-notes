@@ -725,3 +725,8 @@ All four chapters now pass exact ordered Markdown text-fence to HTML PRE parity:
 - Total 215/215
 
 No duplicate HTML IDs or broken in-page anchors in any of the four pages. This is text-block/anchor validation, not a visual browser/accessibility review. Latest semantic workshop test baseline remains 371/371; isolated source tests, not CI.
+
+
+## Section 10 contextual checks — 4 December 2026
+
+Four context-dependent data-structure answers were tested with their stated surrounding declarations/types: record-field access, nested 2D-array traversal, array-of-record assignment, and 2D-array-of-record field assignment. All 4/4 passed parser and semantic analysis with zero diagnostics. Detached fragments such as one field assignment or a single file command can produce expected context diagnostics and must not be mistaken for malformed complete programs. Standalone bubble-sort, linear-search, file-reading and array-processing examples passed the focused checks.
