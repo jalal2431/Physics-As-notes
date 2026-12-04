@@ -1,7 +1,7 @@
 # StudyHub Pseudocode Workshop — Regression Test Vectors
 
 **Branch:** cs/pseudocode-workshop  
-**Status:** Acceptance-test design (31 end-to-end vectors). The lexer prototype has 69 passing regression tests and the first parser prototype has 46 passing parser regression tests; semantic analyser, interpreter and UI are not yet implemented.  
+**Status:** Acceptance-test design (31 end-to-end vectors). The lexer prototype has 71 passing regression tests and the first parser prototype has 46 passing parser regression tests; semantic analyser, interpreter and UI are not yet implemented.  
 **Authority:** Cambridge 9618 pseudocode guide, 2027–2029.
 
 These are original test cases for the future lexer, parser, interpreter and UI. Expected output follows the workshop display convention: values in one OUTPUT statement are concatenated without automatic separators; each OUTPUT statement creates one line.
@@ -381,3 +381,6 @@ Expected output: 12|3.5|Q|Hello|TRUE|04/12/2026. Each input is validated against
 ## Parser-only integration status — 4 December 2026
 
 The 13 pseudocode source blocks in this file were parsed successfully by the initial parser. One additional fenced block is expected output text and is not source code. This is parser syntax validation only; expected outputs have not been executed or compared because the interpreter does not exist.
+
+
+Latest direct test results: lexer 71/71, parser 57/57. All 13 pseudocode source blocks in this vector document parse; the fourteenth fenced block is expected-output fixture data and is not source code.
