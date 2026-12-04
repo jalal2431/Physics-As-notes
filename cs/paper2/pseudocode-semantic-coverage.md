@@ -162,3 +162,12 @@ This is still static analysis. The 167 chapter programs were parsed and passed t
 The routine file-flow pass now stops analysing statements after an unconditional RETURN and after an IF/CASE construct that returns on every path. This prevents unreachable OPENFILE statements after all-path returns from being reported as real file leaks. Added FILECALL19 and FILECALL20; both pass. A one-branch early return that leaves a file open on another path remains conservatively UNKNOWN and produces warnings.
 
 Latest semantic direct suite: **97/97 passed**. Lexer remains 77/77 and parser 81/81.
+
+
+## 9. Filename literal-alias and BYREF write-back analysis — 4 December 2026
+
+The file-lifecycle pass now tracks statically known STRING filename values in its abstract state. Assignments from STRING literals and from other STRING identifiers can establish an alias to the same literal file identity. Branch merges retain an alias only when every branch agrees; differing or unknown values discard the alias instead of choosing one path. This enables mixed forms such as assigning `F ← "a.txt"`, opening `F`, and reading/closing through the literal (or the reverse) without treating them as unrelated files.
+
+BYVAL filename reassignment now detaches the callee-local binding and records its new local identity. BYREF filename reassignment propagates the updated identity back through caller bindings, including nested BYREF routine calls. Reassignment while the identified file may be open remains diagnosed. Added FILECALL21–FILECALL29 for literal aliases, identifier-to-identifier aliases, branch agreement/disagreement, BYVAL local reassignment and direct/nested BYREF write-back.
+
+**Current direct committed-source regression results:** lexer 77/77, parser 81/81, semantic analyser 106/106. These tests cover static filename identity only; arbitrary computed STRING values, runtime string contents, and aliases whose values cannot be proven remain UNKNOWN/unresolved. This is not a virtual file system or runtime I/O implementation.
