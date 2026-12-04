@@ -220,3 +220,10 @@ Added tests for CASE range endpoint type agreement with the selector and for low
 ## 18. CASE branch line-separator regression — 4 December 2026
 
 Fixed CASE branch parsing to accept its first statement on the line following the colon, including blank/comment-only lines, for both ordinary branches and OTHERWISE. Added four parser tests. Current suites: lexer **77/77**, parser **115/115**, semantic analyser **122/122**.
+
+
+## Expression and routine semantic regression update — 4 December 2026
+
+Added seven direct semantic tests: IF, WHILE and UNTIL conditions must be BOOLEAN; mixed INTEGER/REAL relational operands are accepted; function RETURN values must match declared return types; function arguments must match parameter types; and BYREF procedure arguments must be assignable variables. These tests exercise existing checks; no implementation defect was exposed, so no analyser code change was necessary.
+
+Latest direct-source suites: lexer **81/81**, parser **123/123**, semantic analyser **129/129** (**333/333** total, zero failures). Executed in an isolated JavaScript runtime from fetched committed source, not CI.
