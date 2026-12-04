@@ -16,24 +16,31 @@
 
 ## Current resume state — 4 December 2026 (supersedes older chronological status bullets below)
 
-### Latest independently verified workshop state
-- Active isolated branch: `cs/pseudocode-workshop`, latest verified head `761b8a978964572220f4c36555e3a48cba521bbf`. Paper 2 notes/research branch: `cs/paper2-notes`, latest verified head before this handover refresh `fd9438689517308ff54c85f00df274ebe366d30a`.
-- Re-fetched and directly executed committed source/test files after the implementation: lexer **77/77**, parser **81/81**, semantic analyser **97/97** (255/255 total). This is direct execution in an isolated JavaScript runtime, not GitHub Actions/CI.
-- Re-ran parser integration against all four current Markdown chapter drafts on `cs/paper2-notes`: 210 `text` fences; 167 complete programs parsed, 13 standalone expressions parsed, 3 expression lists parsed, and 27 other text/code blocks excluded as diagrams/data/templates/non-source examples. The exclusions are not parser failures.
-- The 167 complete chapter programs were also passed through semantic analysis. Many are intentionally context fragments without their surrounding declarations, so undeclared-identifier diagnostics are expected for those fragments and must not be counted as note defects. This is not a chapter-wide semantic correctness pass.
-- Implemented: lexer, recursive-descent syntax parser, AST/diagnostics, static semantic analyser, top-level file lifecycle and routine/interprocedural file lifecycle.
-- Routine file analysis now propagates caller state through procedures and user-defined functions in expressions; maps STRING filename parameters to caller file identities; qualifies routine locals; handles BYVAL/BYREF filename reassignment; processes nested calls/branch merges; and widens recursive call paths to UNKNOWN with a warning. FILECALL01–FILECALL20 are automated and passing. File-flow analysis stops after direct RETURN and IF/CASE constructs that return on every path, preventing false leak reports from unreachable file statements. `coverage.routineFileLifecycle` is true. Latest workshop status and scope are recorded in Section 68 of `cs/paper2/RESEARCH.md`.
-- Still unimplemented: virtual file system, actual file contents/I/O, WRITE truncation, APPEND persistence, EOF cursor behaviour, interpreter/runtime, execution worker, debugger and execution UI.
-- Parser PR01–PR68 remains a broader conformance matrix; do not claim every production has an independent positive/negative automated test.
-- The FILE-vs-STRING filename specification wording mismatch remains unresolved. Do not invent a FILE-typed declaration.
-- The direct test runs are not a CI result. No production deployment or merge has been made.
+### Latest verified state — quality-first consolidation phase (4 December 2026)
+
+- **Quality is the priority.** Continue detailed content, source, conformance and consistency audits; do not rush to merge. The user has deferred browser acceptance tests until the later stage.
+- **Paper 1 source:** `cs/notes-quality-upgrade`. Its 11 changed CS source files have been compared blob-for-blob with the corresponding files on `cs/paper2-notes`; all 11 now match exactly. This includes the corrected Chapter 4 instruction table and the accompanying explanation of `#`, `B` and `&` numeric prefixes.
+- **Paper 2 notes:** `cs/paper2-notes` is the current content/integration base. It contains the latest Section 9–12 notes, HTML, research log and handover.
+- **Pseudocode workshop:** `cs/pseudocode-workshop` contains the 17 workshop-specific source/design/test files. Its older Paper 2 chapter notes must not overwrite the newer versions on `cs/paper2-notes`. Workshop research logs also need a deliberate reconciliation so neither research history is lost.
+- **Recorded direct-source tests:** lexer 81/81, parser 123/123 and static semantic analyser 167/167 (371 total) in the latest execution record in the workshop conformance audit. Current committed test sources contain 81, 123 and 167 named cases respectively. This turn inspected the committed source/counts and documentation; it did not rerun the suites. These are not GitHub Actions/CI results.
+- **Chapter integration record:** latest saved extraction is 210 text fences: 167 complete programs, 13 standalone expressions, 3 expression lists and 27 excluded diagrams/data/templates/non-source blocks. This is the recorded prior run, not a fresh run in this turn.
+- **Conformance boundary:** PR01–PR68 and SEM01–SEM53 are evidence/acceptance matrices, not blanket completion claims. Some rows remain indirect/partial/pending. The workshop has a lexer, parser and static semantic analyser; no interpreter, virtual file system, actual file I/O, execution worker, debugger or execution UI.
+- **Specification issue:** the AS syllabus lists FILE as a data type, while the guide's demonstrated text-file syntax uses a filename STRING literal or STRING variable. This remains unresolved; do not invent a FILE declaration.
+- **Syllabus version:** the latest official 2027–2029 syllabus update found is Version 2 (December 2025), not Version 3. Use the base syllabus plus the official Version 2 update notice.
+- **Paper 1 content audit:** Chapters 2–4 exam-practice and worked examples were reviewed (Ch. 2: 20 MCQs/12 structured; Ch. 3: 25/16; Ch. 4: 20/13). Key subnetting, streaming, buffer, assembly trace and addressing examples were checked. Static script-to-HTML references resolved 30/30, 56/56 and 62/62. No live browser testing was performed.
+- **Sync source review:** guest/local progress and account cloud-sync paths are present. Cloud sync depends on the CS migration, which has not been applied. The asynchronous `beforeunload` flush is not guaranteed to complete; cloud reads currently cap each table query at 5,000 rows. Keep these as later acceptance checks.
+- **Vercel snapshot (read-only):** project `studyhub` is on the Hobby plan. Production is READY on `main` commit `8c084c09bd8a2d575c805c0f8bfde58489512356`. Latest READY preview found for `cs/notes-quality-upgrade` is deployment `dpl_C9Z7Uc2tfS2hqo4jSbnMhqy3yCns`, commit `d8f7a407f58fd17bf9a64d21b9c53fcebf72de8c`, URL https://studyhub-mvu9hsvnp-jalal2431.vercel.app, branch alias https://studyhub-git-cs-notes-quality-upgrade-jalal2431.vercel.app. The branch is 7 commits ahead of that preview, so the READY preview is stale and is not final acceptance evidence. No deployment was created in this turn.
+- **Branch inventory:** see [BRANCH_INTEGRATION_PLAN.md](BRANCH_INTEGRATION_PLAN.md) for all 26 branches, their comparison status and the proposed consolidation sequence. Several chapter/resource/physics branches are older or already represented in main; do not merge them blindly.
+- No merge, rebase, branch deletion, force-update, database migration, production deployment, promotion, rollback or Vercel settings change has been made.
 
 ### Immediate next actions
-1. Continue expanding parser conformance against PR01–PR68 and test exact Cambridge guide examples plus every complete chapter pseudocode example.
-2. Audit semantic analyser edge cases beyond FILECALL01–FILECALL20: parameter aliasing, recursion with file state already open, nested function side effects, and flow through early RETURN/other terminating control flow. Add regressions for any confirmed gaps.
-3. Complete the Paper 2 notes research/mark-scheme cross-audit on `cs/paper2-notes`; preserve research-first workflow and validate all Sections 9–12 syllabus objectives.
-4. Keep runtime design separate. Before implementation, specify a bounded virtual file system and runtime semantics for WRITE, APPEND, READFILE, EOF, INPUT/OUTPUT and numeric edge cases.
-5. Re-run all direct suites and chapter integration after changes. Keep Paper 1 frozen and do not merge, deploy, alter production, add cloud execution or change databases.
+
+1. Continue the Paper 1 Chapters 1–4 syllabus and examiner-style worked-example audit; resolve any genuine content defects with paired-page consistency checks.
+2. Continue the Paper 2 Sections 9–12 answer-quality and marking-point audit; preserve Markdown/HTML parity.
+3. Finish the pseudocode workshop row-by-row conformance review, update all status documents so historical counts are clearly labelled, and rerun direct suites when a suitable local execution path is available.
+4. Reconcile the Paper 2 and workshop research logs and prepare a single integration branch only after the content/source audits are complete.
+5. Perform browser acceptance later on a fresh preview of the final integration branch. The old READY preview is stale.
+6. Produce a final change inventory and validation report before asking for final merge approval.
 
 ## Paper 2 notes status
 
