@@ -72,6 +72,18 @@ for (const [file, target] of Object.entries(expected)) {
     }
     assert.equal(marks, target.marks, file + " structured mark total");
     checks++;
+    if (file === "chapter.js") {
+      const oneComplement = mcq.find(item => /one’s-complement representation/.test(item.q));
+      assert.ok(oneComplement, "Chapter 1 includes a direct one’s-complement MCQ");
+      assert.equal(oneComplement.o[oneComplement.a], "11110010", "8-bit one’s-complement answer for −13");
+      assert.match(oneComplement.e, /invert every bit/i);
+      checks += 3;
+      const signedQuestion = structured.find(item => /8-bit system uses one’s complement/.test(item.q));
+      assert.ok(signedQuestion, "Chapter 1 includes a structured one’s-complement question");
+      assert.match(signedQuestion.a, /11110010/);
+      assert.match(signedQuestion.a, /−127 to \+127/);
+      checks += 3;
+    }
     console.log("PASS " + file + ": " + mcq.length + " MCQs, " + structured.length + " structured questions, " + marks + " marks");
     continue;
   }
