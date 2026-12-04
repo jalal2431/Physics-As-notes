@@ -395,3 +395,6 @@ Latest source syntax suite status: lexer **72/72**, parser **80/80**. The 13/13 
 
 
 DATE option integration now also accepts uppercase and mixed-case format tokens when the task explicitly specifies them. Latest direct suites: lexer **77/77**, parser **81/81**; the existing 13/13 vector parse result is unchanged.
+
+
+Semantic analyser regression source: pseudocode-semantic-tests.js, **62/62** direct tests passing. This suite is separate from the parser test vectors and does not establish runtime correctness.
