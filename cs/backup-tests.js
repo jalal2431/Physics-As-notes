@@ -18,6 +18,10 @@ run("rejects excessive nesting", () => { let value = "end"; for (let i = 0; i < 
 run("rejects oversized collections", () => assert.equal(Backup.validate({ "cs-ws": Array.from({ length: 5001 }, () => ({})) }, KEYS), false));
 run("rejects non-finite numbers", () => assert.equal(Backup.validate({ "cs-wslimit": NaN }, KEYS), false));
 run("rejects prototype-sensitive object keys", () => assert.equal(Backup.validate(JSON.parse('{"cs-open":{"__proto__":{"polluted":true}}}'), KEYS), false));
+run("rejects a backup that exceeds the total size budget", () => {
+  const large = {}; for (let i = 0; i < 100; i++) large["field" + i] = "x".repeat(20000);
+  assert.equal(Backup.validate({ "cs-open": large }, KEYS), false);
+});
 run("replaces CS allowlist and clears omitted CS keys", () => {
   const db = storage({ "cs-lo": '{"ir":["done"]}', "cs-ws": "[]", "maths-progress": "keep" });
   Backup.replace(db, KEYS, { "cs-notes": { ir: "new note" } });
@@ -31,6 +35,16 @@ run("restores exact previous state when a write fails", () => {
   assert.throws(() => Backup.replace(db, KEYS, { "cs-lo": { ir: ["none"] }, "cs-notes": { ir: "replacement" } }), /previous local progress has been restored/);
   assert.equal(db.getItem("cs-lo"), '{"ir":["done"]}'); assert.equal(db.getItem("cs-bm"), '[{"id":"x"}]');
   assert.equal(db.getItem("cs-notes"), null); assert.equal(db.getItem("maths-progress"), "keep");
+});
+run("reports an explicit critical error when rollback cannot be verified", () => {
+  const db = storage({ "cs-lo": '{"ir":["done"]}' });
+  const set = db.setItem; let firstFailure = false;
+  db.setItem = function (k, v) {
+    if (k === "cs-notes" && !firstFailure) { firstFailure = true; throw new Error("simulated write failure"); }
+    if (firstFailure && k === "cs-lo") throw new Error("simulated rollback failure");
+    set.call(db, k, v);
+  };
+  assert.throws(() => Backup.replace(db, KEYS, { "cs-notes": { ir: "replacement" } }), /automatic rollback could not be verified/);
 });
 run("verifies persisted values before reporting success", () => {
   const db = storage({}); db.setItem = function () {};
