@@ -65,6 +65,8 @@ const workshopSource = read('cs/paper2/pseudocode-workshop.js');
 const runtimeSource = read('cs/paper2/pseudocode-runtime.js');
 assert.ok(workshopSource.includes("o.p2s11.push('pseudocode-workshop')") && !workshopSource.includes("'pseudocode-runtime'"), 'Running the workshop must count as one available tool, not create a seventh phantom tool');
 assert.ok(workshopSource.includes('renderVariables(result.initialVariables||[],result.variables||[])'), 'Workshop variable panel must compare initial and final snapshots');
+assert.ok(workshopSource.includes('function markWorkshopUsed()') && workshopSource.includes('markWorkshopUsed();'), 'Running programs and example tests must record pseudocode workshop use through the shared progress helper');
+assert.ok(workshopSource.includes("testResults.textContent='';renderVariables([],[]);renderTrace()"), 'Reset results must also clear stale example test feedback');
 assert.ok(runtimeSource.includes('initialVariables:initialVariables'), 'Runtime must expose initial variable snapshots on both success and failure');
 assert.ok(workshopSource.includes("button.className='pw-trace-select'") && workshopSource.includes("button.type='button'") && workshopSource.includes("button.addEventListener('click'"), 'Execution trace events must use native keyboard-operable buttons');
 assert.ok(workshopSource.includes('selectTrace(i,true)') && workshopSource.includes('buttons[i].focus()'), 'Selecting a trace event must restore focus to the selected native button');
