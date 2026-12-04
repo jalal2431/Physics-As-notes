@@ -37,7 +37,7 @@
 @media(max-width:640px){#notes-content{margin-inline:.15rem}#notes-content pre{font-size:.78rem;padding:.75rem}#notes-content table{font-size:.82rem}}
 </style>
 </head>
-<body data-p2-section="p2s12" data-objective-count="10" data-tool-count="0">
+<body data-p2-section="p2s12" data-objective-count="10" data-tool-count="1">
 <a class="skip" href="#main">Skip to notes</a>
 <header class="top"><div class="wrap">
 <div class="bar"><a class="brand" href="index.html"><i></i>AS Computer Science · Paper 2</a><a class="btn g" href="index.html">← Paper 2 overview</a><a class="btn g" href="../paper1.html">Paper 1 dashboard</a><a class="btn g" href="section-11.html">← Section 11</a><span class="tag">9618 · Section 12</span><span class="draft-status">First teaching draft · under audit</span></div>
@@ -56,6 +56,7 @@
 <p>Section 12 explains how software is planned, designed, tested, improved and maintained.</p>
 <p>By the end of this chapter, you should be able to:</p>
 <ol><li>Explain the purpose of a program development life cycle.</li><li>Describe the Waterfall, Iterative and Rapid Application Development (RAD) models.</li><li>Compare the benefits and drawbacks of each model.</li><li>Identify and explain the analysis, design, coding, testing and maintenance stages.</li><li>Use structure charts to decompose a problem into modules.</li><li>Interpret and construct structure charts, including selection, iteration, and parameter/return notation.</li><li>Derive procedure/function headers and suitable pseudocode from a structure chart.</li><li>Explain the purpose of state-transition diagrams.</li><li>Identify states, events and transitions in a state-transition diagram.</li><li>Identify and correct syntax, logic and run-time errors.</li><li>Explain and select suitable testing methods.</li><li>Explain the purpose and likely contents of a test strategy and test plan.</li><li>Choose normal, abnormal and extreme/boundary test data.</li><li>Explain corrective, adaptive and perfective maintenance.</li><li>Analyse an existing program and amend it to improve its functionality.</li></ol>
+<section class="p2-lab" id="interactive-lab"><div class="eyebrow">Interactive tool · Section 12</div><h2>Test-data explorer</h2><p>Set the valid input range and test a value. The tool distinguishes normal data, allowed boundary values (extreme data) and values outside the valid range (abnormal data).</p><div class="p2-toolctrl"><label>Minimum accepted value<input id="ch-test-min" type="number" value="1"></label><label>Maximum accepted value<input id="ch-test-max" type="number" value="100"></label><label>Test value<input id="ch-test-value" type="number" value="50"></label></div><div id="ch-test-output" class="p2-tool-output" aria-live="polite"></div></section>
 <hr>
 <h2 id="1-program-development-life-cycle">1. Program development life cycle</h2>
 <h3 id="11-what-is-a-program-development-life-cycle">1.1 What is a program development life cycle?</h3>
@@ -921,4 +922,5 @@ ENDPROCEDURE</code></pre>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid){mermaid.initialize({startOnLoad:true,theme:'dark',securityLevel:'strict'});}</script>
 <script defer src="../../config.js"></script><script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script defer src="../sync.js"></script><script defer src="chapter-progress.js"></script><script defer src="../../platform/switcher.js"></script>
+<script defer src="chapter-tools.js"></script>
 </body></html>
