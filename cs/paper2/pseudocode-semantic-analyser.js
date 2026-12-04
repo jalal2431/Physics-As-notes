@@ -1,0 +1,759 @@
+(function (root) {
+  "use strict";
+
+  var SCALAR_TYPES = ["INTEGER", "REAL", "CHAR", "STRING", "BOOLEAN", "DATE"];
+  var UNKNOWN = { kind: "unknown", name: "UNKNOWN" };
+
+  function key(name) {
+    return String(name || "").toUpperCase();
+  }
+
+  function scalar(name) {
+    return { kind: "scalar", name: key(name) };
+  }
+
+  function typeLabel(type) {
+    if (!type || type.kind === "unknown") return "unknown type";
+    if (type.kind === "scalar") return type.name;
+    if (type.kind === "record") return type.name;
+    if (type.kind === "array") return "ARRAY OF " + typeLabel(type.elementType);
+    return "unknown type";
+  }
+
+  function isUnknown(type) {
+    return !type || type.kind === "unknown";
+  }
+
+  function isNumeric(type) {
+    return !!type && type.kind === "scalar" && (type.name === "INTEGER" || type.name === "REAL");
+  }
+
+  function sameType(a, b) {
+    if (isUnknown(a) || isUnknown(b)) return true;
+    if (a.kind !== b.kind) return false;
+    if (a.kind === "scalar") return a.name === b.name;
+    if (a.kind === "record") return key(a.name) === key(b.name);
+    if (a.kind === "array") {
+      if (a.dimensions.length !== b.dimensions.length) return false;
+      if (!sameType(a.elementType, b.elementType)) return false;
+      for (var i = 0; i < a.dimensions.length; i += 1) {
+        var ad = a.dimensions[i];
+        var bd = b.dimensions[i];
+        if (ad.size !== null && bd.size !== null && ad.size !== bd.size) return false;
+      }
+      return true;
+    }
+    return false;
+  }
+
+  function makeScope(parent) {
+    return { parent: parent || null, symbols: Object.create(null) };
+  }
+
+  function lookup(scope, name) {
+    var k = key(name);
+    var current = scope;
+    while (current) {
+      if (Object.prototype.hasOwnProperty.call(current.symbols, k)) return current.symbols[k];
+      current = current.parent;
+    }
+    return null;
+  }
+
+  function Analyzer(ast, options) {
+    this.ast = ast;
+    this.options = options || {};
+    this.diagnostics = [];
+    this.expressionTypes = [];
+    this.globalScope = makeScope(null);
+    this.recordNames = Object.create(null);
+    this.recordTypes = Object.create(null);
+    this.routines = [];
+    this.currentScope = this.globalScope;
+    this.currentRoutine = null;
+    this.functionRegistry = Object.create(null);
+    this.installCoreFunctions();
+    this.installInsertFunctions(this.options.insertFunctions || []);
+  }
+
+  Analyzer.prototype.addDiagnostic = function (code, message, node, severity) {
+    var span = node && node.span ? node.span : null;
+    var start = span && span.start ? span.start : null;
+    this.diagnostics.push({
+      code: code,
+      severity: severity || "error",
+      message: message,
+      span: span,
+      line: start ? start.line : null,
+      column: start ? start.column : null
+    });
+  };
+
+  Analyzer.prototype.addSymbol = function (scope, symbol, node) {
+    var k = key(symbol.name);
+    if (Object.prototype.hasOwnProperty.call(scope.symbols, k)) {
+      this.addDiagnostic("SEM002", "Duplicate declaration of '" + symbol.name + "' (identifier lookup is case-insensitive).", node);
+      return false;
+    }
+    scope.symbols[k] = symbol;
+    return true;
+  };
+
+  Analyzer.prototype.installCoreFunctions = function () {
+    var self = this;
+    function add(name, params, result) {
+      self.functionRegistry[key(name)] = { name: name, parameters: params, returnType: scalar(result), source: "guide" };
+    }
+    add("RIGHT", [scalar("STRING"), scalar("INTEGER")], "STRING");
+    add("LENGTH", [scalar("STRING")], "INTEGER");
+    add("MID", [scalar("STRING"), scalar("INTEGER"), scalar("INTEGER")], "STRING");
+    add("LCASE", [scalar("CHAR")], "CHAR");
+    add("UCASE", [scalar("CHAR")], "CHAR");
+    add("INT", [scalar("REAL")], "INTEGER");
+    add("RAND", [scalar("INTEGER")], "REAL");
+    self.functionRegistry.EOF = {
+      name: "EOF",
+      parameters: [{ kind: "fileIdentifier" }],
+      returnType: scalar("BOOLEAN"),
+      source: "guide"
+    };
+  };
+
+  Analyzer.prototype.installInsertFunctions = function (functions) {
+    var self = this;
+    (functions || []).forEach(function (fn) {
+      if (!fn || !fn.name || !Array.isArray(fn.parameters) || !fn.returnType) return;
+      var k = key(fn.name);
+      if (self.functionRegistry[k]) {
+        self.addDiagnostic("SEM013", "Insert function '" + fn.name + "' conflicts with an existing guide/Insert function signature.", null);
+        return;
+      }
+      var params = fn.parameters.map(function (parameter) {
+        if (parameter && parameter.kind === "fileIdentifier") return { kind: "fileIdentifier" };
+        var types = parameter && (parameter.types || parameter.type);
+        if (!Array.isArray(types)) types = [types];
+        return { types: types.map(function (name) { return scalar(name); }) };
+      });
+      self.functionRegistry[k] = {
+        name: fn.name,
+        parameters: params,
+        returnType: scalar(fn.returnType),
+        source: "insert"
+      };
+    });
+  };
+
+  Analyzer.prototype.resolveType = function (node, scope) {
+    if (!node) return UNKNOWN;
+    if (node.type === "ScalarType") {
+      if (SCALAR_TYPES.indexOf(key(node.name)) === -1) {
+        this.addDiagnostic("SEM003", "Unsupported scalar type '" + node.name + "'.", node);
+        return UNKNOWN;
+      }
+      return scalar(node.name);
+    }
+    if (node.type === "NamedType") {
+      var name = key(node.name);
+      if (name === "FILE") {
+        this.addDiagnostic("SEM003", "FILE is listed in the AS syllabus, but the pseudocode guide does not define a FILE-typed declaration form. Use the documented filename STRING literal/variable form; do not assume DECLARE X : FILE.", node);
+        return UNKNOWN;
+      }
+      if (!this.recordTypes[name]) {
+        this.addDiagnostic("SEM003", "Unknown record type '" + node.name + "'.", node);
+        return UNKNOWN;
+      }
+      return this.recordTypes[name];
+    }
+    if (node.type === "ArrayType") {
+      var dimensions = [];
+      var self = this;
+      (node.dimensions || []).forEach(function (dimension) {
+        var lowerType = self.inferExpression(dimension.lower, scope);
+        var upperType = self.inferExpression(dimension.upper, scope);
+        if (!isUnknown(lowerType) && lowerType.name !== "INTEGER") {
+          self.addDiagnostic("SEM005", "Array lower bound must have type INTEGER.", dimension.lower);
+        }
+        if (!isUnknown(upperType) && upperType.name !== "INTEGER") {
+          self.addDiagnostic("SEM005", "Array upper bound must have type INTEGER.", dimension.upper);
+        }
+        var lower = self.constantValue(dimension.lower, scope);
+        var upper = self.constantValue(dimension.upper, scope);
+        if (lower !== null && upper !== null && lower > upper) {
+          self.addDiagnostic("SEM005", "Array lower bound cannot be greater than its upper bound.", dimension.lower);
+        }
+        dimensions.push({
+          lower: lower,
+          upper: upper,
+          size: lower !== null && upper !== null ? upper - lower + 1 : null
+        });
+      });
+      var elementType = this.resolveType(node.elementType, scope);
+      if (elementType.kind === "array") {
+        this.addDiagnostic("SEM005", "Nested arrays are not supported in Paper 2.", node.elementType);
+        return UNKNOWN;
+      }
+      return { kind: "array", dimensions: dimensions, elementType: elementType };
+    }
+    this.addDiagnostic("SEM003", "Unrecognised type declaration.", node);
+    return UNKNOWN;
+  };
+
+  Analyzer.prototype.constantValue = function (node, scope) {
+    if (!node) return null;
+    if (node.type === "Literal" && node.literalType === "INTEGER") return node.value;
+    if (node.type === "Identifier") {
+      var symbol = lookup(scope, node.name);
+      if (symbol && symbol.kind === "constant" && symbol.constantValueType === "INTEGER") return symbol.value;
+    }
+    if (node.type === "ParenthesizedExpression") return this.constantValue(node.expression, scope);
+    if (node.type === "UnaryExpression" && node.operator === "-") {
+      var inner = this.constantValue(node.operand, scope);
+      return inner === null ? null : -inner;
+    }
+    if (node.type === "BinaryExpression") {
+      var left = this.constantValue(node.left, scope);
+      var right = this.constantValue(node.right, scope);
+      if (left === null || right === null) return null;
+      if (node.operator === "+") return left + right;
+      if (node.operator === "-") return left - right;
+      if (node.operator === "*") return left * right;
+      if (node.operator === "DIV" && right !== 0) return Math.trunc(left / right);
+      if (node.operator === "MOD" && right !== 0) return left - Math.trunc(left / right) * right;
+    }
+    return null;
+  };
+
+  Analyzer.prototype.collectRecordNames = function (body) {
+    var self = this;
+    body.forEach(function (item) {
+      if (item.type !== "RecordTypeDeclaration") return;
+      var k = key(item.name);
+      if (self.recordNames[k]) {
+        self.addDiagnostic("SEM002", "Duplicate record type '" + item.name + "'.", item);
+      } else {
+        self.recordNames[k] = item;
+        self.recordTypes[k] = { kind: "record", name: item.name, fields: Object.create(null) };
+      }
+    });
+  };
+
+  Analyzer.prototype.collectConstants = function (body, scope) {
+    var self = this;
+    body.forEach(function (item) {
+      if (item.type !== "ConstantDeclaration") return;
+      var value = item.value;
+      var type = value && value.literalType ? scalar(value.literalType) : UNKNOWN;
+      self.addSymbol(scope, {
+        name: item.name,
+        kind: "constant",
+        type: type,
+        value: value ? value.value : null,
+        constantValueType: value ? value.literalType : null
+      }, item);
+    });
+  };
+
+  Analyzer.prototype.resolveRecordFields = function (body) {
+    var self = this;
+    body.forEach(function (item) {
+      if (item.type !== "RecordTypeDeclaration") return;
+      var record = self.recordTypes[key(item.name)];
+      if (!record) return;
+      (item.fields || []).forEach(function (field) {
+        var k = key(field.name);
+        if (Object.prototype.hasOwnProperty.call(record.fields, k)) {
+          self.addDiagnostic("SEM002", "Duplicate field '" + field.name + "' in record '" + item.name + "'.", field);
+          return;
+        }
+        record.fields[k] = self.resolveType(field.dataType, self.globalScope);
+      });
+    });
+  };
+
+  Analyzer.prototype.collectGlobalVariables = function (body) {
+    var self = this;
+    body.forEach(function (item) {
+      if (item.type !== "VariableDeclaration") return;
+      var type = self.resolveType(item.dataType, self.globalScope);
+      self.addSymbol(self.globalScope, { name: item.name, kind: "variable", type: type }, item);
+    });
+  };
+
+  Analyzer.prototype.collectRoutineSignatures = function (body) {
+    var self = this;
+    body.forEach(function (item) {
+      if (item.type !== "ProcedureDeclaration" && item.type !== "FunctionDeclaration") return;
+      var isFunction = item.type === "FunctionDeclaration";
+      var params = (item.parameters || []).map(function (parameter) {
+        var type = self.resolveType(parameter.dataType, self.globalScope);
+        if (isFunction && parameter.mode === "BYREF") {
+          self.addDiagnostic("SEM011", "Function parameters cannot use BYREF.", parameter);
+        }
+        return { name: parameter.name, type: type, mode: parameter.mode || "BYVAL" };
+      });
+      var returnType = isFunction ? self.resolveType(item.returnType, self.globalScope) : null;
+      var symbol = {
+        name: item.name,
+        kind: isFunction ? "function" : "procedure",
+        parameters: params,
+        returnType: returnType,
+        declaration: item
+      };
+      if (self.addSymbol(self.globalScope, symbol, item)) self.routines.push(symbol);
+    });
+  };
+
+  Analyzer.prototype.collectLocalDeclarations = function (body, scope) {
+    var self = this;
+    function visit(statements) {
+      (statements || []).forEach(function (item) {
+        if (item.type === "VariableDeclaration") {
+          self.addSymbol(scope, { name: item.name, kind: "variable", type: self.resolveType(item.dataType, scope) }, item);
+        } else if (item.type === "ConstantDeclaration") {
+          var value = item.value;
+          self.addSymbol(scope, {
+            name: item.name,
+            kind: "constant",
+            type: value && value.literalType ? scalar(value.literalType) : UNKNOWN,
+            value: value ? value.value : null,
+            constantValueType: value ? value.literalType : null
+          }, item);
+        } else if (item.type === "IfStatement") {
+          visit(item.thenBody); visit(item.elseBody);
+        } else if (item.type === "CaseStatement") {
+          (item.branches || []).forEach(function (branch) { visit(branch.body); });
+          visit(item.otherwiseBody);
+        } else if (item.type === "ForStatement" || item.type === "WhileStatement" || item.type === "RepeatStatement") {
+          visit(item.body);
+        }
+      });
+    }
+    visit(body);
+  };
+
+  Analyzer.prototype.lookupType = function (scope, name, node) {
+    var symbol = lookup(scope, name);
+    if (!symbol) {
+      this.addDiagnostic("SEM001", "Identifier '" + name + "' has not been declared.", node);
+      return UNKNOWN;
+    }
+    if (symbol.kind === "procedure" || symbol.kind === "function") {
+      this.addDiagnostic("SEM001", "Routine name '" + name + "' must be used with a valid call.", node);
+      return UNKNOWN;
+    }
+    return symbol.type || UNKNOWN;
+  };
+
+  Analyzer.prototype.recordExpressionType = function (node, type) {
+    if (node && node.span) this.expressionTypes.push({ span: node.span, type: typeLabel(type) });
+    return type;
+  };
+
+  Analyzer.prototype.inferExpression = function (node, scope) {
+    if (!node) return UNKNOWN;
+    var left, right, type, symbol, targetType, args;
+    switch (node.type) {
+      case "Literal":
+        return this.recordExpressionType(node, scalar(node.literalType));
+      case "Identifier":
+        symbol = lookup(scope, node.name);
+        if (!symbol) {
+          this.addDiagnostic("SEM001", "Identifier '" + node.name + "' has not been declared.", node);
+          return this.recordExpressionType(node, UNKNOWN);
+        }
+        if (symbol.kind === "procedure" || symbol.kind === "function") {
+          this.addDiagnostic("SEM001", "Routine name '" + node.name + "' must be used with a valid call.", node);
+          return this.recordExpressionType(node, UNKNOWN);
+        }
+        return this.recordExpressionType(node, symbol.type || UNKNOWN);
+      case "ParenthesizedExpression":
+        return this.recordExpressionType(node, this.inferExpression(node.expression, scope));
+      case "ArrayAccess":
+        targetType = this.inferExpression(node.target, scope);
+        (node.indices || []).forEach(function (index) {
+          var indexType = this.inferExpression(index, scope);
+          if (!isUnknown(indexType) && indexType.name !== "INTEGER") {
+            this.addDiagnostic("SEM005", "Array indexes must have type INTEGER.", index);
+          }
+        }, this);
+        if (isUnknown(targetType)) return this.recordExpressionType(node, UNKNOWN);
+        if (targetType.kind !== "array") {
+          this.addDiagnostic("SEM005", "Subscripted expression is not an ARRAY.", node.target);
+          return this.recordExpressionType(node, UNKNOWN);
+        }
+        if ((node.indices || []).length !== targetType.dimensions.length) {
+          this.addDiagnostic("SEM005", "Array access supplies " + (node.indices || []).length + " index(es), but the array has " + targetType.dimensions.length + " dimension(s).", node);
+        }
+        return this.recordExpressionType(node, targetType.elementType);
+      case "FieldAccess":
+        targetType = this.inferExpression(node.target, scope);
+        if (isUnknown(targetType)) return this.recordExpressionType(node, UNKNOWN);
+        if (targetType.kind !== "record") {
+          this.addDiagnostic("SEM006", "Field access requires a RECORD value, not " + typeLabel(targetType) + ".", node);
+          return this.recordExpressionType(node, UNKNOWN);
+        }
+        var fieldType = targetType.fields[key(node.field.name)];
+        if (!fieldType) {
+          this.addDiagnostic("SEM006", "Record '" + targetType.name + "' has no field named '" + node.field.name + "'.", node.field);
+          return this.recordExpressionType(node, UNKNOWN);
+        }
+        return this.recordExpressionType(node, fieldType);
+      case "FunctionCall":
+        return this.recordExpressionType(node, this.checkFunctionCall(node.name, node.arguments || [], node, scope));
+      case "UnaryExpression":
+        type = this.inferExpression(node.operand, scope);
+        if (node.operator === "NOT") {
+          if (!isUnknown(type) && type.name !== "BOOLEAN") this.addDiagnostic("SEM007", "NOT requires a BOOLEAN operand.", node.operand);
+          return this.recordExpressionType(node, scalar("BOOLEAN"));
+        }
+        if (node.operator === "-") {
+          if (!isUnknown(type) && !isNumeric(type)) this.addDiagnostic("SEM007", "Unary minus requires an INTEGER or REAL operand.", node.operand);
+          return this.recordExpressionType(node, type);
+        }
+        return this.recordExpressionType(node, UNKNOWN);
+      case "BinaryExpression":
+        left = this.inferExpression(node.left, scope);
+        right = this.inferExpression(node.right, scope);
+        var op = key(node.operator);
+        if (op === "AND" || op === "OR") {
+          if (!isUnknown(left) && left.name !== "BOOLEAN") this.addDiagnostic("SEM007", op + " requires BOOLEAN operands.", node.left);
+          if (!isUnknown(right) && right.name !== "BOOLEAN") this.addDiagnostic("SEM007", op + " requires BOOLEAN operands.", node.right);
+          return this.recordExpressionType(node, scalar("BOOLEAN"));
+        }
+        if (op === "&") {
+          if (!isUnknown(left) && left.name !== "STRING") this.addDiagnostic("SEM007", "String concatenation & requires STRING operands.", node.left);
+          if (!isUnknown(right) && right.name !== "STRING") this.addDiagnostic("SEM007", "String concatenation & requires STRING operands.", node.right);
+          return this.recordExpressionType(node, scalar("STRING"));
+        }
+        if (["=", "<>", "<", ">", "<=", ">="].indexOf(op) !== -1) {
+          if (!isUnknown(left) && !isUnknown(right)) {
+            var comparable = (isNumeric(left) && isNumeric(right)) || sameType(left, right);
+            if (!comparable) this.addDiagnostic("SEM007", "Relational operands have incompatible types " + typeLabel(left) + " and " + typeLabel(right) + ".", node);
+          }
+          return this.recordExpressionType(node, scalar("BOOLEAN"));
+        }
+        if (op === "DIV" || op === "MOD") {
+          if (!isUnknown(left) && left.name !== "INTEGER") this.addDiagnostic("SEM007", op + " requires INTEGER operands.", node.left);
+          if (!isUnknown(right) && right.name !== "INTEGER") this.addDiagnostic("SEM007", op + " requires INTEGER operands.", node.right);
+          return this.recordExpressionType(node, scalar("INTEGER"));
+        }
+        if (op === "+" || op === "-" || op === "*") {
+          if (!isUnknown(left) && !isNumeric(left)) this.addDiagnostic("SEM007", op + " requires numeric operands.", node.left);
+          if (!isUnknown(right) && !isNumeric(right)) this.addDiagnostic("SEM007", op + " requires numeric operands.", node.right);
+          return this.recordExpressionType(node, left.name === "REAL" || right.name === "REAL" ? scalar("REAL") : scalar("INTEGER"));
+        }
+        if (op === "/") {
+          if (!isUnknown(left) && !isNumeric(left)) this.addDiagnostic("SEM007", "/ requires numeric operands.", node.left);
+          if (!isUnknown(right) && !isNumeric(right)) this.addDiagnostic("SEM007", "/ requires numeric operands.", node.right);
+          return this.recordExpressionType(node, scalar("REAL"));
+        }
+        this.addDiagnostic("SEM007", "Unsupported binary operator '" + node.operator + "'.", node);
+        return this.recordExpressionType(node, UNKNOWN);
+      default:
+        this.addDiagnostic("SEM007", "Unsupported expression node '" + node.type + "'.", node);
+        return this.recordExpressionType(node, UNKNOWN);
+    }
+  };
+
+  Analyzer.prototype.checkFunctionCall = function (name, args, node, scope) {
+    var k = key(name);
+    var symbol = lookup(scope, name);
+    var signature = this.functionRegistry[k];
+    if (!signature && symbol && symbol.kind === "function") signature = symbol;
+    if (!signature) {
+      if (symbol && symbol.kind === "procedure") this.addDiagnostic("SEM010", "Procedure '" + name + "' cannot be used as an expression.", node);
+      else this.addDiagnostic("SEM013", "Unknown function '" + name + "'. Check the guide and the active examination Insert.", node);
+      args.forEach(function (arg) { this.inferExpression(arg, scope); }, this);
+      return UNKNOWN;
+    }
+    this.checkArguments(signature, args, node, scope, false);
+    return signature.returnType || UNKNOWN;
+  };
+
+  Analyzer.prototype.checkArguments = function (signature, args, node, scope, procedureCall) {
+    var params = signature.parameters || [];
+    if (args.length !== params.length) {
+      this.addDiagnostic("SEM010", "Call to '" + signature.name + "' supplies " + args.length + " argument(s); " + params.length + " required.", node);
+    }
+    for (var i = 0; i < Math.min(args.length, params.length); i += 1) {
+      var parameter = params[i];
+      var argument = args[i];
+      var argType;
+      if (parameter.kind === "fileIdentifier") {
+        argType = this.inferExpression(argument, scope);
+        if (!isUnknown(argType) && argType.name !== "STRING") this.addDiagnostic("SEM014", "File identifier must be a STRING literal or STRING variable.", argument);
+        continue;
+      }
+      if (procedureCall && parameter.mode === "BYREF" && !this.isAssignableExpression(argument, scope)) {
+        this.addDiagnostic("SEM011", "BYREF argument for parameter '" + parameter.name + "' must be assignable.", argument);
+      }
+      argType = this.inferExpression(argument, scope);
+      var accepted = parameter.types || [parameter.type];
+      var matches = accepted.some(function (expected) { return sameType(expected, argType); });
+      if (!matches && !isUnknown(argType)) {
+        this.addDiagnostic("SEM010", "Argument " + (i + 1) + " of '" + signature.name + "' must be " + accepted.map(typeLabel).join(" or ") + ", not " + typeLabel(argType) + ".", argument);
+      }
+    }
+  };
+
+  Analyzer.prototype.isAssignableExpression = function (node, scope) {
+    if (!node) return false;
+    if (node.type === "Identifier") {
+      var symbol = lookup(scope, node.name);
+      return !!symbol && (symbol.kind === "variable" || symbol.kind === "parameter");
+    }
+    if (node.type === "ArrayAccess" || node.type === "FieldAccess") {
+      return this.isAssignableExpression(node.target, scope);
+    }
+    return false;
+  };
+
+  Analyzer.prototype.resolveAssignable = function (node, scope) {
+    if (!node) return UNKNOWN;
+    if (node.type === "Identifier") {
+      var symbol = lookup(scope, node.name);
+      if (!symbol) {
+        this.addDiagnostic("SEM001", "Identifier '" + node.name + "' has not been declared.", node);
+        return UNKNOWN;
+      }
+      if (symbol.kind !== "variable" && symbol.kind !== "parameter") {
+        this.addDiagnostic("SEM004", "'" + node.name + "' is not an assignable variable.", node);
+        return UNKNOWN;
+      }
+      return symbol.type || UNKNOWN;
+    }
+    if (node.type === "ArrayAccess" || node.type === "FieldAccess") {
+      if (!this.isAssignableExpression(node, scope)) {
+        this.addDiagnostic("SEM004", "Assignment target is not assignable.", node);
+        return UNKNOWN;
+      }
+      return this.inferExpression(node, scope);
+    }
+    this.addDiagnostic("SEM004", "Expression is not an assignable target.", node);
+    return UNKNOWN;
+  };
+
+  Analyzer.prototype.checkFileIdentifier = function (node, scope) {
+    var type = this.inferExpression(node, scope);
+    if (!isUnknown(type) && type.name !== "STRING") {
+      this.addDiagnostic("SEM014", "File identifier must be a STRING literal or STRING variable.", node);
+    }
+  };
+
+  Analyzer.prototype.analyzeStatement = function (node, scope, routine) {
+    if (!node) return;
+    var type, targetType, valueType;
+    switch (node.type) {
+      case "VariableDeclaration":
+      case "ConstantDeclaration":
+      case "RecordTypeDeclaration":
+      case "ProcedureDeclaration":
+      case "FunctionDeclaration":
+        return;
+      case "AssignmentStatement":
+        targetType = this.resolveAssignable(node.target, scope);
+        valueType = this.inferExpression(node.value, scope);
+        if (!sameType(targetType, valueType) && !isUnknown(targetType) && !isUnknown(valueType)) {
+          this.addDiagnostic("SEM004", "Cannot assign " + typeLabel(valueType) + " to " + typeLabel(targetType) + "; the guide requires the same data type.", node);
+        }
+        return;
+      case "InputStatement":
+        this.resolveAssignable(node.target, scope);
+        return;
+      case "OutputStatement":
+        (node.values || []).forEach(function (value) { this.inferExpression(value, scope); }, this);
+        return;
+      case "IfStatement":
+        type = this.inferExpression(node.condition, scope);
+        if (!isUnknown(type) && type.name !== "BOOLEAN") this.addDiagnostic("SEM007", "IF condition must have type BOOLEAN.", node.condition);
+        this.analyzeBlock(node.thenBody, scope, routine);
+        this.analyzeBlock(node.elseBody, scope, routine);
+        return;
+      case "WhileStatement":
+        type = this.inferExpression(node.condition, scope);
+        if (!isUnknown(type) && type.name !== "BOOLEAN") this.addDiagnostic("SEM007", "WHILE condition must have type BOOLEAN.", node.condition);
+        this.analyzeBlock(node.body, scope, routine);
+        return;
+      case "RepeatStatement":
+        this.analyzeBlock(node.body, scope, routine);
+        type = this.inferExpression(node.condition, scope);
+        if (!isUnknown(type) && type.name !== "BOOLEAN") this.addDiagnostic("SEM007", "UNTIL condition must have type BOOLEAN.", node.condition);
+        return;
+      case "ForStatement":
+        targetType = this.resolveAssignable(typeof node.variable === "string" ? { type: "Identifier", name: node.variable, span: node.span } : node.variable, scope);
+        if (!isUnknown(targetType) && targetType.name !== "INTEGER") this.addDiagnostic("SEM009", "FOR control variable must be an INTEGER variable.", node);
+        [node.start, node.end, node.step].forEach(function (expr) {
+          if (!expr) return;
+          var exprType = this.inferExpression(expr, scope);
+          if (!isUnknown(exprType) && exprType.name !== "INTEGER") this.addDiagnostic("SEM009", "FOR start, end and STEP values must be INTEGER.", expr);
+        }, this);
+        if (node.step && this.constantValue(node.step, scope) === 0) this.addDiagnostic("SEM009", "FOR STEP cannot be zero (workshop safety rule).", node.step);
+        if (node.nextIdentifier && key(node.nextIdentifier) !== key(typeof node.variable === "string" ? node.variable : node.variable.name)) {
+          this.addDiagnostic("SEM009", "NEXT identifier does not match the FOR control variable.", node, "warning");
+        }
+        this.analyzeBlock(node.body, scope, routine);
+        return;
+      case "CaseStatement":
+        var selectorType = this.inferExpression(node.selector, scope);
+        (node.branches || []).forEach(function (branch) {
+          (branch.values || []).forEach(function (value) {
+            var lowType = this.inferExpression(value.lower, scope);
+            var highType = this.inferExpression(value.upper, scope);
+            if (!sameType(selectorType, lowType) || !sameType(selectorType, highType)) {
+              if (!isUnknown(selectorType) && !isUnknown(lowType) && !isUnknown(highType)) this.addDiagnostic("SEM008", "CASE labels/range endpoints must match the selector type.", value);
+            }
+            var low = this.constantValue(value.lower, scope);
+            var high = this.constantValue(value.upper, scope);
+            if (low !== null && high !== null && low > high) this.addDiagnostic("SEM008", "CASE range lower value cannot exceed its upper value.", value);
+          }, this);
+          this.analyzeBlock(branch.body, scope, routine);
+        }, this);
+        this.analyzeBlock(node.otherwiseBody, scope, routine);
+        return;
+      case "ProcedureCall":
+        this.checkProcedureCall(node, scope);
+        return;
+      case "ReturnStatement":
+        if (!routine || routine.kind !== "function") {
+          this.addDiagnostic("SEM012", "RETURN is valid only inside a FUNCTION.", node);
+          if (node.value) this.inferExpression(node.value, scope);
+          return;
+        }
+        valueType = this.inferExpression(node.value, scope);
+        if (!sameType(routine.returnType, valueType) && !isUnknown(routine.returnType) && !isUnknown(valueType)) {
+          this.addDiagnostic("SEM012", "RETURN value must be " + typeLabel(routine.returnType) + ", not " + typeLabel(valueType) + ".", node.value || node);
+        }
+        return;
+      case "OpenFileStatement":
+        this.checkFileIdentifier(node.file, scope);
+        return;
+      case "ReadFileStatement":
+        this.checkFileIdentifier(node.file, scope);
+        targetType = this.resolveAssignable(node.target, scope);
+        if (!isUnknown(targetType) && targetType.name !== "STRING") this.addDiagnostic("SEM014", "READFILE destination must be a STRING variable.", node.target);
+        return;
+      case "WriteFileStatement":
+        this.checkFileIdentifier(node.file, scope);
+        this.inferExpression(node.value, scope);
+        return;
+      case "CloseFileStatement":
+        this.checkFileIdentifier(node.file, scope);
+        return;
+      default:
+        this.addDiagnostic("SEM007", "Unsupported statement node '" + node.type + "'.", node);
+    }
+  };
+
+  Analyzer.prototype.checkProcedureCall = function (node, scope) {
+    var symbol = lookup(scope, node.name);
+    if (!symbol) {
+      this.addDiagnostic("SEM010", "Procedure '" + node.name + "' has not been declared.", node);
+      (node.arguments || []).forEach(function (arg) { this.inferExpression(arg, scope); }, this);
+      return;
+    }
+    if (symbol.kind !== "procedure") {
+      this.addDiagnostic("SEM010", "'" + node.name + "' is not a procedure and cannot be used with CALL.", node);
+      (node.arguments || []).forEach(function (arg) { this.inferExpression(arg, scope); }, this);
+      return;
+    }
+    this.checkArguments(symbol, node.arguments || [], node, scope, true);
+  };
+
+  Analyzer.prototype.analyzeBlock = function (body, scope, routine) {
+    (body || []).forEach(function (statement) {
+      this.analyzeStatement(statement, scope, routine);
+    }, this);
+  };
+
+  Analyzer.prototype.returnsOnAllPaths = function (body) {
+    if (!body || body.length === 0) return false;
+    var last = body[body.length - 1];
+    if (last.type === "ReturnStatement") return true;
+    if (last.type === "IfStatement") {
+      return this.returnsOnAllPaths(last.thenBody) && this.returnsOnAllPaths(last.elseBody);
+    }
+    if (last.type === "CaseStatement") {
+      if (!last.otherwiseBody || last.otherwiseBody.length === 0) return false;
+      var all = this.returnsOnAllPaths(last.otherwiseBody);
+      (last.branches || []).forEach(function (branch) {
+        if (!this.returnsOnAllPaths(branch.body)) all = false;
+      }, this);
+      return all;
+    }
+    return false;
+  };
+
+  Analyzer.prototype.analyzeRoutine = function (routineSymbol) {
+    var declaration = routineSymbol.declaration;
+    var scope = makeScope(this.globalScope);
+    (routineSymbol.parameters || []).forEach(function (parameter) {
+      this.addSymbol(scope, {
+        name: parameter.name,
+        kind: "parameter",
+        type: parameter.type,
+        mode: parameter.mode
+      }, declaration);
+    }, this);
+    this.collectLocalDeclarations(declaration.body || [], scope);
+    var previousScope = this.currentScope;
+    var previousRoutine = this.currentRoutine;
+    this.currentScope = scope;
+    this.currentRoutine = routineSymbol;
+    this.analyzeBlock(declaration.body || [], scope, routineSymbol);
+    if (routineSymbol.kind === "function" && !this.returnsOnAllPaths(declaration.body || [])) {
+      this.addDiagnostic("SEM012", "FUNCTION '" + routineSymbol.name + "' does not return a value on every control-flow path.", declaration);
+    }
+    this.currentScope = previousScope;
+    this.currentRoutine = previousRoutine;
+  };
+
+  Analyzer.prototype.run = function () {
+    if (!this.ast || this.ast.type !== "Program") {
+      this.addDiagnostic("SEM000", "Semantic analysis requires a Program AST.", this.ast);
+      return this.result();
+    }
+    var body = this.ast.body || [];
+    this.collectRecordNames(body);
+    this.collectConstants(body, this.globalScope);
+    this.resolveRecordFields(body);
+    this.collectGlobalVariables(body);
+    this.collectRoutineSignatures(body);
+    this.analyzeBlock(body, this.globalScope, null);
+    this.routines.forEach(function (routine) { this.analyzeRoutine(routine); }, this);
+    return this.result();
+  };
+
+  Analyzer.prototype.result = function () {
+    var globalSymbols = [];
+    Object.keys(this.globalScope.symbols).forEach(function (k) {
+      var symbol = this.globalScope.symbols[k];
+      globalSymbols.push({
+        name: symbol.name,
+        kind: symbol.kind,
+        type: typeLabel(symbol.type || symbol.returnType || UNKNOWN)
+      });
+    }, this);
+    return {
+      diagnostics: this.diagnostics,
+      symbols: globalSymbols,
+      expressionTypes: this.expressionTypes,
+      coverage: {
+        declarations: true,
+        expressionTypes: true,
+        statements: true,
+        routines: true,
+        fileLifecycle: false,
+        runtimeExecution: false
+      }
+    };
+  };
+
+  function analyze(ast, options) {
+    return new Analyzer(ast, options).run();
+  }
+
+  root.PseudocodeSemanticAnalyzer = {
+    analyze: analyze,
+    typeLabel: typeLabel
+  };
+})(typeof globalThis !== "undefined" ? globalThis : this);
