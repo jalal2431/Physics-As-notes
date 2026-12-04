@@ -4,6 +4,7 @@ name: Pseudocode workshop regression tests
 on:
   push:
     branches:
+      - main
       - cs/pseudocode-workshop
       - redesign/cs-subject-experience
     paths:
