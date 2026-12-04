@@ -1673,16 +1673,16 @@ State the result of:
 
 Evaluate these expressions:
 
-Treat each code block as an expression, not a complete assignment statement.
-
 ```text
-5 + 3 * 4
+DECLARE Result : INTEGER
+Result ← 5 + 3 * 4
 ```
 
 Then evaluate:
 
 ```text
-(5 + 3) * 4
+DECLARE Result : INTEGER
+Result ← (5 + 3) * 4
 ```
 
 Explain why the results differ.
