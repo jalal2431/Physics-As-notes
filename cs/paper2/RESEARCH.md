@@ -1874,3 +1874,12 @@ A static comparison found the dashboard's learning-outcome code arrays and `sync
 ## 2026-12-04 — Chapter progress registry cross-check
 
 Compared dashboard lab registries with actual `markTool()` calls. Information Representation (generic `toolFor` map) 9/9, Communication 11/11, Hardware 8/8, Processor Fundamentals 10/11 before correction. Added the missing `bus-transfer` tool to the CPU dashboard list; all four registries now exactly match recorded tool IDs (9/9, 11/11, 8/8, 11/11). All section IDs and all 62 objective-to-section mappings resolve to HTML IDs. No browser QA.
+
+
+## 2026-12-04 — Canonical Paper 2 content and live environment correction
+
+- Synced Sections 9–12 Markdown notes and HTML from cs/paper2-notes, the branch carrying the latest audited content. All eight files now have identical blob SHAs across the Paper 2 notes and pseudocode workshop branches. The workshop implementation, grammar, tests and traceability documents were preserved.
+- Fresh isolated test run: lexer 81/81, parser 123/123, semantic analyser 167/167. Fresh parse sweep: 214 current text fences; 170 complete programs, 13 expressions and 3 expression lists parse, with 28 intentional non-program/data/diagram/template fragments excluded.
+- Corrected stale environment statements from earlier checkpoints. Root config.js is present on main and all three CS branches. Read-only Supabase checks show project ACTIVE_HEALTHY, migration 20261202150726 cs_tables applied, eight cs_* tables with RLS and four owner-scoped policies per table, plus the shared profiles table and auth sign-up trigger. Direct SQL metadata confirms the cs_paper_records fields marks_obtained and marks_total match the migration and sync payload. No migration or database writes were performed.
+- No browser QA, merge, deployment or production setting change. Browser testing remains scheduled after the eventual merge.
+- This entry supersedes earlier statements in this branch's history claiming the root config was absent or the CS migration unapplied.
