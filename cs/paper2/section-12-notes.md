@@ -22,7 +22,7 @@ By the end of this chapter, you should be able to:
 3. Compare the benefits and drawbacks of each model.
 4. Identify and explain the analysis, design, coding, testing and maintenance stages.
 5. Use structure charts to decompose a problem into modules.
-6. Interpret the relationships and parameters shown on a structure chart.
+6. Interpret and construct structure charts, including selection, iteration, and parameter/return notation.
 7. Derive procedure/function headers and suitable pseudocode from a structure chart.
 8. Explain the purpose of state-transition diagrams.
 9. Identify states, events and transitions in a state-transition diagram.
@@ -367,7 +367,7 @@ It may be suitable when:
 
 ## 2.5 Choosing a life cycle model
 
-A suitable model depends on the project.
+A suitable model depends on the project. Different projects have different constraints, so no single life cycle model is best for every project.
 
 Consider:
 - how stable the requirements are;
@@ -397,6 +397,8 @@ A weak answer would be:
 
 The stronger answer connects flexibility to the actual scenario.
 
+**Common exam trap:** if asked why different development life cycles are needed, explain how project constraints differ (for example, stable or changing requirements, the need for rapid prototypes, available user involvement, risk, budget or timescale). Do not answer only with generic benefits of having a life cycle, such as organising work or supporting testing.
+
 ---
 
 # 3. Structure charts
@@ -413,6 +415,37 @@ It shows:
 - repetition where a module is called repeatedly, if shown by the chart's notation.
 
 A structure chart is a design tool. It is not a flowchart.
+
+### Reading and drawing structure-chart notation
+
+Recent Cambridge Paper 2 questions use specific symbols in addition to the module hierarchy. Learn what each symbol communicates:
+
+| Notation | Meaning |
+|---|---|
+| Rectangle | One module, labelled with its name |
+| Connecting line | The parent module calls the connected child module |
+| Diamond on a branching connection | Selection: only one of the alternative modules is called, according to a condition |
+| Curved arrow showing a repeated sequence | Iteration: the calling module repeats the indicated module call or sequence |
+| Open-circle arrow on a connection | A data parameter or returned data value; the arrow shows the direction of transfer |
+| Filled-circle arrow on a connection | A control/flag parameter or value, commonly a BOOLEAN value; the arrow shows its direction |
+
+**Selection is not the same as repetition.** If a question says a module calls *either* ModuleX or ModuleY, show a selection diamond above the alternatives. Do not draw the two modules as if both are always called. Cambridge's June 2023 Paper 21 examiner report specifically noted that many candidates omitted this selection symbol.
+
+Parameter arrows must be labelled with the exact data item named in the question. An arrow pointing down to a child module shows data being passed to it; an arrow pointing back up shows a value being returned to the calling module. A filled marker identifies a control/flag value rather than an ordinary data value.
+
+A simplified selection example is:
+
+```text
+             [CalculateCost]
+                    |
+                   ◇
+                 /   \
+       [ApplyDiscount] [KeepStandardPrice]
+```
+
+The diamond means that only one of the two lower modules is selected for a particular call. The rectangles are modules; the connecting lines show the calling relationship. In a full exam answer, also add every parameter/return marker required by the scenario.
+
+**Evidence boundary:** the symbol meanings above are based on Cambridge Paper 2 structure-chart questions and their mark schemes (including 9618/21/M/J/23 and 9618/22/O/N/23), not on the pseudocode guide. The exact labels, branches and data directions must always follow the question.
 
 ## 3.2 Structure chart versus flowchart
 
@@ -598,13 +631,13 @@ Do not label an event as a state.
 ```mermaid
 stateDiagram-v2
     [*] --> Available
-    Available --> OnLoan: Book borrowed
-    OnLoan --> Available: Book returned on time
-    OnLoan --> Overdue: Due date reached
-    Overdue --> Available: Book returned
+    Available --> OnLoan: Borrow request / Loan confirmed
+    OnLoan --> Available: Return on time / Loan closed
+    OnLoan --> Overdue: Due date reached / Mark overdue
+    Overdue --> Available: Return book / Loan closed
 ```
 
-The arrows show the direction of the transition. The label on each arrow identifies the event that causes the change.
+The initial arrow from the start marker identifies the system's starting state. Each later arrow shows the direction of a transition. The label gives the input or event that triggers the transition and, where the scenario specifies it, the resulting output or system action. Keep the label close to its arrow and use the input/output format requested by the question.
 
 ## 4.4 Reading a state-transition diagram
 
@@ -985,6 +1018,14 @@ It may include:
 
 A test plan makes the tests repeatable and allows actual results to be compared with expected results.
 
+**Important timing distinction:**
+- Before testing, define the test data and the expected result from the specification.
+- When the program is run, record the actual result.
+- Compare actual with expected and record Pass or Fail.
+- If a fault is corrected, repeat the relevant tests (regression testing) and update the recorded results.
+
+Do not invent an actual result before the test has been performed. An expected result is what *should* happen; an actual result is what *did* happen.
+
 ## 7.3 Strategy versus plan
 
 | Test strategy | Test plan |
@@ -1060,18 +1101,24 @@ For the age range 1 to 120:
 - 121 is abnormal;
 - a text value such as "hello" is abnormal if an INTEGER is required.
 
-## 8.4 Extreme/boundary test data
+## 8.4 Extreme and boundary test data
 
-**Extreme or boundary data** tests values at or very close to the limits of an allowed range.
+These terms are related, but they are not identical.
+
+**Extreme test data** uses valid values at the lowest or highest end of the permitted range.
+
+**Boundary test data** checks values at, just inside or just outside a point where the program's acceptance decision changes. Boundary testing checks that the program handles the limit and the values immediately around it correctly.
 
 For a valid age range of 1 to 120:
 
-- 1 is the lower boundary;
-- 120 is the upper boundary;
-- 0 is just below the lower boundary;
-- 121 is just above the upper boundary.
+- 1 is the lowest valid value: it is both extreme and an exact lower-boundary value.
+- 120 is the highest valid value: it is both extreme and an exact upper-boundary value.
+- 2 and 119 are just inside the limits and can be used as boundary-adjacent values.
+- 0 and 121 are just outside the limits. They are abnormal values and are also useful for testing the boundaries.
 
-Boundary testing checks whether the program handles the exact limits correctly.
+**Important overlap:** an exact endpoint can be described as normal because it is valid, and as extreme/boundary because it is at the edge of the permitted range. Cambridge mark schemes may accept more than one of these labels for a valid endpoint. Use the terminology requested by the question, and make sure the expected result is correct.
+
+Do not assume that every theoretically invalid value can occur in the scenario. For example, if a sensor cannot produce a negative reading, a negative number is not suitable test data for that sensor.
 
 ## 8.5 Example test-data table
 
@@ -1081,8 +1128,8 @@ Suppose a program accepts an INTEGER score from 0 to 100 inclusive.
 |---|---:|---|---|
 | Normal | 55 | Accepted | Valid value inside the range |
 | Normal | 83 | Accepted | Another valid value |
-| Boundary | 0 | Accepted | Exact lower limit |
-| Boundary | 100 | Accepted | Exact upper limit |
+| Extreme / boundary | 0 | Accepted | Lowest valid value and exact lower limit |
+| Extreme / boundary | 100 | Accepted | Highest valid value and exact upper limit |
 | Abnormal | -1 | Rejected | Below the permitted range |
 | Abnormal | 101 | Rejected | Above the permitted range |
 | Abnormal | "ABC" | Rejected | Wrong data type |
@@ -1265,6 +1312,7 @@ Even if the new feature works, the change may have affected another part of the 
 - Adapting software to new hardware or an operating system is maintenance.
 - Customer acceptance testing is not the same as beta testing.
 - When comparing models, connect each advantage or disadvantage to the scenario.
+- If asked why different life-cycle models are needed, explain how different constraints (such as stable requirements, changing requirements or rapid prototyping) make different models suitable. Do not merely list generic benefits of having a life cycle.
 
 ## 11.2 Structure charts
 
@@ -1272,7 +1320,9 @@ Even if the new feature works, the change may have affected another part of the 
 - Use meaningful module names.
 - Include parameters and data types where required.
 - Match procedure/function headers to the chart.
+- Use a selection diamond when the caller chooses one of several alternative modules.
 - Interpret the curved arrow as repetition where that notation is shown.
+- Follow open-circle data and filled-circle control/flag markers, including arrow direction.
 - Do not invent parameters or modules not supported by the chart or scenario.
 
 ## 11.3 State-transition diagrams
@@ -1282,6 +1332,7 @@ Even if the new feature works, the change may have affected another part of the 
 - Follow the arrow direction.
 - Include all required transitions.
 - Do not add irrelevant states or events.
+- Represent each distinct state once; several events or table rows may lead to the same next state. Do not duplicate a state merely to make every transition row look separate.
 
 ## 11.4 Testing
 
@@ -1290,17 +1341,23 @@ Even if the new feature works, the change may have affected another part of the 
 - White-box testing examines internal logic; black-box testing checks input/output against requirements.
 - Integration testing checks modules working together.
 - A stub is a dummy replacement module, not the finished module.
+- A stub stands in for an unfinished module so the calling module can be tested; it should produce a known or expected result.
+- It is not itself a test of the whole program. Do not confuse stub testing with integration testing. Do not confuse stub testing with integration testing.
 - Alpha testing is internal; beta testing uses selected external users; acceptance testing is the customer's decision.
 - A test strategy is high-level; a test plan contains specific tests and results.
 - Do not only name a testing method; explain what it checks and why it is suitable for the scenario.
 - Test data must be chosen to test the required rule.
+- If asked for test values, give specific values rather than a range.
+- Use the technical labels normal, abnormal and extreme/boundary accurately; words such as low, high or limit do not replace the syllabus terminology.
+- Respect the scenario's constraints. If a sensor cannot read a negative value, a negative test input is not a valid test of that sensor's accepted range.
 - When testing one validation rule, avoid violating several other rules at the same time.
 
 ## 11.5 Maintenance
 
 - Corrective = fix a fault.
-- Adaptive = respond to a changed environment.
+- Adaptive = respond to a changed environment or requirement.
 - Perfective = improve or enhance the system.
+- Do not call a bug fix adaptive or a requested feature perfective unless the scenario supports that classification.
 - Explain the reason for the change, not just the category name.
 
 ---
@@ -1390,16 +1447,11 @@ Choose a suitable life cycle model and justify your answer.
 <details>
 <summary>Suggested answer and marking guidance</summary>
 
-An Iterative model or RAD may be suitable.
+One suitable choice is the **Iterative model**. It produces working versions in repeated cycles, so the customer can review each version and give feedback. That feedback can be used to refine the requirements and improve the next version.
 
-- Iterative development produces versions that can be reviewed and improved.
-- User feedback can be used to refine requirements and later versions.
+RAD could also be justified if the answer focuses on its rapid prototypes, time-limited development cycles and intensive user involvement, which allow the customer to evaluate features quickly.
 
-For RAD:
-- rapid prototypes allow the customer to evaluate features quickly;
-- frequent user involvement helps refine requirements.
-
-A full answer should connect the model's characteristics to the customer's uncertainty and desire to review working versions.
+In an examination, choose one model and justify it using the scenario. Do not simply list two models without explaining why the chosen model fits.
 
 </details>
 
@@ -1410,9 +1462,9 @@ Give two differences between Iterative development and RAD.
 <details>
 <summary>Suggested answer and marking guidance</summary>
 
-- Iterative development uses repeated cycles to refine a system; RAD places particular emphasis on rapid prototypes and time-limited development.
-- RAD normally involves very frequent user feedback and rapid delivery; iterative development may use feedback at the end of each development cycle.
-- RAD often makes deliberate use of reusable components and rapid-development tools.
+- Iterative development is a broad approach that builds and refines a system through repeated cycles; RAD is a more specifically organised approach centred on rapid development and delivery.
+- RAD places particular emphasis on rapid prototyping, time-boxed development and intensive user involvement. Iterative development also uses feedback, so do not claim that feedback belongs only to RAD.
+- RAD may make deliberate use of reusable components and rapid-development tools to shorten development time; these are not defining requirements of every iterative process.
 
 </details>
 
@@ -1426,9 +1478,9 @@ Explain the purpose of a structure chart and give two types of information it ca
 A structure chart shows how a problem is decomposed into modules and how the modules relate.
 
 It can show:
-- module hierarchy;
-- which modules call other modules;
-- parameters or data passed between modules;
+- module hierarchy and which modules call other modules;
+- selection relationships, where one of several alternative modules is chosen;
+- parameters and return values, including their direction;
 - repeated module calls where the notation indicates repetition.
 
 </details>
@@ -1521,9 +1573,11 @@ For each situation, identify the error type and give a suitable correction.
 <details>
 <summary>Suggested answer and marking guidance</summary>
 
-(a) Syntax error — add the missing `ENDIF` to close the IF statement.  
-(b) Logic error — change the divisor to `Count`, after ensuring `Count` is greater than zero.  
-(c) Run-time error — change the loop bounds to match the declared array bounds, 1 to 5.
+(a) **Syntax error.** The IF structure is incomplete because its required closing keyword is missing. Add `ENDIF` to close the IF statement.
+
+(b) **Logic error.** The program can execute, but the average is calculated incorrectly because `Count + 1` is not the number of values. Divide by `Count` instead, after ensuring `Count` is greater than zero.
+
+(c) **Run-time error.** The loop attempts to access index 0, which is outside the declared array bounds of 1 to 5. Change the loop to use indices 1 to 5.
 
 </details>
 
@@ -1598,7 +1652,7 @@ Explain the difference between a test strategy and a test plan.
 <summary>Suggested answer and marking guidance</summary>
 
 - A test strategy is the high-level overall approach to testing, including scope, methods, responsibilities and resources.
-- A test plan contains specific test cases, data, expected results, actual results and pass/fail outcomes.
+- A test plan records the specific test cases, test data and expected results; after each test is run, the actual result is recorded and compared with the expected result to mark Pass or Fail.
 
 </details>
 
@@ -1623,6 +1677,8 @@ Give:
 (d) -1.  
 (e) 101.  
 (f) "ABC".
+
+The values 0 and 100 are both valid extreme values and exact boundary values in this example.
 
 </details>
 
@@ -1666,7 +1722,7 @@ Identify the maintenance type and explain each example.
 
 ## Question 21 — Amend an existing program [5]
 
-An existing program calculates the total cost:
+An existing program calculates the total cost. Assume `Quantity : INTEGER`, `UnitPrice : REAL`, `Total : REAL` and `IsMember : BOOLEAN` have already been declared:
 
 ```text
 Total ← Quantity * UnitPrice
@@ -1738,7 +1794,7 @@ A structure chart shows a Main module calling:
 - CalculateAverage;
 - DisplayAverage.
 
-CalculateAverage receives Total (REAL) and Count (INTEGER), and returns a REAL value.
+CalculateAverage receives Total (REAL) and Count (INTEGER), and returns a REAL value. Assume Main has already declared `Total : REAL`, `Count : INTEGER` and `Average : REAL`.
 
 (a) Write a suitable function header for CalculateAverage. [2]  
 (b) Write a suitable call in Main that stores the returned value in Average. [1]  
@@ -1794,44 +1850,60 @@ Explain one difference between a dry run and a walkthrough.
 
 </details>
 
-## Question 27 — Construct a structure chart [4]
+## Question 27 — Construct a structure chart [6]
 
 A program must:
-- read an order;
-- validate the order;
+- read and validate an order;
 - calculate the final cost;
 - display the result.
 
-The calculation module must use a separate module called ApplyDiscount.
+`ReadOrder` reads and validates the order. It supplies `OrderTotal : REAL` and `IsMember : BOOLEAN` to Main. Main then calls `CalculateFinalCost`, passing both values. The function returns `FinalCost : REAL`, which is passed to `DisplayResult`.
 
-Suggest a suitable module hierarchy using a structure chart-style tree.
+Inside `CalculateFinalCost`, the program calls **either** `ApplyDiscount` or `KeepStandardPrice`, depending on `IsMember`. Both alternative modules are functions: each receives `OrderTotal : REAL` and returns `FinalCost : REAL`.
+
+Draw or describe a suitable structure chart. Include the selection symbol and show the direction and type of every parameter/return marker.
 
 <details>
 <summary>Suggested answer and marking guidance</summary>
 
+A suitable hierarchy is:
+
 ```text
 Main
 ├── ReadOrder
-├── ValidateOrder
 ├── CalculateFinalCost
-│   └── ApplyDiscount
+│   ◇ selection
+│   ├── ApplyDiscount
+│   └── KeepStandardPrice
 └── DisplayResult
 ```
 
+Show these parameter/return flows:
+- `ReadOrder` supplies `OrderTotal` and `IsMember` to Main, so show both values returning upwards from ReadOrder to Main using the appropriate markers.
+- Main passes `OrderTotal` down to `CalculateFinalCost` using an open-circle data marker.
+- Main passes `IsMember` down to `CalculateFinalCost` using a filled-circle control/flag marker.
+- `CalculateFinalCost` returns `FinalCost` up to Main using an open-circle data marker.
+- `CalculateFinalCost` passes `OrderTotal` down to either alternative module using an open-circle data marker.
+- The selected alternative returns `FinalCost` up to `CalculateFinalCost` using an open-circle data marker.
+- Main passes `FinalCost` down to `DisplayResult` using an open-circle data marker.
+
+The diamond means that only one of the two alternatives is called for a particular order. Do not show both alternatives as unconditional sequential calls. The ReadOrder outputs must also be shown: omitting them would leave the values used by Main unexplained in the chart.
+
 Marking points:
-- Main is the top-level module;
-- the four main tasks are represented as separate modules;
-- ApplyDiscount is shown as a submodule of CalculateFinalCost;
-- the hierarchy is clear and the module relationships are correct.
+- Main and the required read, calculate and display modules are shown in a clear hierarchy;
+- ApplyDiscount and KeepStandardPrice are both shown as children of CalculateFinalCost;
+- a selection diamond is included to represent the word `either`;
+- the IsMember control/flag parameter is shown with the correct filled marker and downward direction;
+- OrderTotal and FinalCost data markers show the correct direction of transfer, including the two values returned by ReadOrder;
+- the returned FinalCost is passed to DisplayResult.
 
 </details>
 
-
 ## Question 28 — Construct a state-transition diagram [4]
 
-A door-control system has two states: Locked and Unlocked.
-- Entering the correct code changes the system from Locked to Unlocked.
-- Pressing the lock button changes the system from Unlocked to Locked.
+A door-control system starts in the Locked state and has two states: Locked and Unlocked.
+- Entering the correct code unlocks the door and changes the state from Locked to Unlocked.
+- Pressing the lock button locks the door and changes the state from Unlocked to Locked.
 
 Draw or describe the state-transition diagram.
 
@@ -1841,15 +1913,16 @@ Draw or describe the state-transition diagram.
 ```mermaid
 stateDiagram-v2
     [*] --> Locked
-    Locked --> Unlocked: Correct code entered
-    Unlocked --> Locked: Lock button pressed
+    Locked --> Unlocked: Correct code entered / Door unlocked
+    Unlocked --> Locked: Lock button pressed / Door locked
 ```
 
 Marking points:
 - both states are included;
+- the initial arrow identifies Locked as the starting state;
 - the transition from Locked to Unlocked is correct;
 - the transition from Unlocked to Locked is correct;
-- each arrow is labelled with the correct event.
+- each transition is labelled with the correct input/event and resulting output/action.
 
 </details>
 
@@ -1971,8 +2044,10 @@ Award credit for relevant suggestions and an explanation linked to how the pract
 
 ## Design diagrams
 
-- Structure chart: module hierarchy, relationships and parameters.
-- Curved arrow in the relevant structure-chart notation: repetition of module calls.
+- Structure chart: module hierarchy, parent/child calls, parameters and return values.
+- Selection diamond: one alternative module is called, not all branches.
+- Curved arrow: the indicated module calls are repeated.
+- Open-circle marker: data parameter/return; filled-circle marker: control/flag parameter or value. Follow the arrow direction.
 - State-transition diagram: states, events and transitions.
 - State = system condition.
 - Event = trigger that causes a transition.
@@ -1999,9 +2074,12 @@ Award credit for relevant suggestions and an explanation linked to how the pract
 
 ## Test data
 
-- Normal: valid typical input.
-- Abnormal: invalid input.
-- Extreme/boundary: values at or close to the limits.
+- Normal: a valid, typical value within the permitted range.
+- Abnormal: invalid input, such as a value outside the permitted range or the wrong type/format.
+- Extreme: the lowest or highest valid value.
+- Boundary: values at, just inside or just outside a validation limit; just-outside values may also be abnormal.
+- Exact valid endpoints can be both extreme and boundary values.
+- Respect the scenario's actual input constraints; do not invent impossible test values.
 - Always state expected results.
 - When testing one rule, isolate that rule.
 
@@ -2037,8 +2115,10 @@ Mark an objective complete only when you can explain it and answer a new questio
 - [ ] Explain the purpose of a structure chart.
 - [ ] Decompose a problem into modules.
 - [ ] Interpret module hierarchy and relationships.
-- [ ] Interpret parameters passed between modules.
+- [ ] Interpret parameters and return values, including their arrow directions.
+- [ ] Recognise the selection diamond for an either/or module choice.
 - [ ] Explain the curved-arrow repetition notation.
+- [ ] Distinguish data markers from control/flag markers.
 - [ ] Write suitable procedure/function headers from a structure chart.
 - [ ] Derive pseudocode calls from a structure chart.
 - [ ] Explain the purpose of a state-transition diagram.
@@ -2085,3 +2165,10 @@ Mark an objective complete only when you can explain it and answer a new questio
 - The distinction between test strategy and test plan is taught from the syllabus requirement and standard testing practice; the saved recent-paper sample did not contain a complete direct test-strategy/test-plan question.
 - The 2025 Paper 22 mark scheme's curved-arrow structure-chart notation indicates repeated module calls in the order shown.
 - Detailed past-paper evidence and examiner-report limitations are preserved in `cs/paper2/RESEARCH.md`, Sections 25–26.
+
+
+### Examiner-report diagram precision
+
+For structure charts, if the wording says a module calls **either** one module or another, show the selection relationship using the appropriate structure-chart notation; do not draw both as unconditional sequential calls. Label module relationships clearly and show repetition when a module is called repeatedly.
+
+For state-transition diagrams, include the initial transition arrow when a starting state is specified. Label each transition with the required input/event and output, and position the label close enough to the arrow that its meaning is unambiguous. Represent each distinct state once, even if several transitions lead to it.
