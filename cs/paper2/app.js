@@ -42,7 +42,7 @@ const SECTIONS=[
 'Define and call procedures and functions.',
 'Explain parameters, arguments, return values, BYVAL and BYREF.',
 'Write clear, efficient and structured pseudocode.'
-],tools:[]},
+],tools:['pseudocode-checker']},
 {id:'p2s12',n:12,title:'Software Development',href:'section-12.html',anchor:'12-original-exam-style-practice',desc:'Understand development life cycles, design models, structure charts, state-transition diagrams, testing, debugging and maintenance.',outcomes:[
 'Explain the purpose and stages of a program development life cycle.',
 'Compare Waterfall, Iterative and RAD models and select a suitable model.',
@@ -54,7 +54,7 @@ const SECTIONS=[
 'Choose normal, abnormal and extreme test data for stated validation rules.',
 'Explain corrective, adaptive and perfective maintenance and regression testing.',
 'Explain how test and debugging activities expose and help avoid faults.'
-],tools:[],draft:true}
+],tools:['test-data-explorer'],draft:true}
 ];
 const TOOL_NAMES={'flowchart-studio':'Flowchart studio','array-inspector':'Array inspector','bubble-sort-stepper':'Bubble sort stepper'};
 const read=()=>get('cs-sec',{}),used=()=>get('cs-sim',{}),statuses=()=>get('cs-lo',{});
@@ -66,7 +66,7 @@ function setStatus(id,index,value){const o=statuses();o[id]=Array.isArray(o[id])
 function progress(s){const done=doneCount(s);return {done,total:s.outcomes.length,pct:Math.round(done/s.outcomes.length*100)};}
 function renderStats(){
  const total=SECTIONS.reduce((n,s)=>n+s.outcomes.length,0),done=SECTIONS.reduce((n,s)=>n+doneCount(s),0),readN=SECTIONS.filter(s=>(read()[s.id]||[]).length>0).length,usedN=SECTIONS.reduce((n,s)=>n+(used()[s.id]||[]).length,0);
- $('p2-stats').innerHTML=[[Math.round(done/total*100)+'%','Syllabus outcomes completed'],[done+' / '+total,'Learning outcomes completed'],[readN+' / 4','Sections opened'],[usedN+' / 3','Interactive tools used']].map(x=>'<div class="stat"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('');
+ $('p2-stats').innerHTML=[[Math.round(done/total*100)+'%','Syllabus outcomes completed'],[done+' / '+total,'Learning outcomes completed'],[readN+' / 4','Sections opened'],[usedN+' / 5','Interactive tools used']].map(x=>'<div class="stat"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('');
 }
 function renderCards(){
  $('p2-cards').innerHTML=SECTIONS.map(s=>{const p=progress(s),r=(read()[s.id]||[]).length,u=(used()[s.id]||[]).length;
@@ -87,7 +87,7 @@ function renderRevision(){
 }
 function renderProgress(){
  const total=SECTIONS.reduce((n,s)=>n+s.outcomes.length,0),done=SECTIONS.reduce((n,s)=>n+doneCount(s),0),readN=SECTIONS.filter(s=>(read()[s.id]||[]).length>0).length,toolN=SECTIONS.reduce((n,s)=>n+(used()[s.id]||[]).length,0);
- $('p2-progress-stats').innerHTML=[[done+' / '+total,'Learning outcomes completed'],[readN+' / 4','Sections opened'],[toolN+' / 3','Interactive tools used']].map(x=>'<div class="stat"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('');
+ $('p2-progress-stats').innerHTML=[[done+' / '+total,'Learning outcomes completed'],[readN+' / 4','Sections opened'],[toolN+' / 5','Interactive tools used']].map(x=>'<div class="stat"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('');
  $('p2-progress-table').innerHTML='<div style="overflow-x:auto"><table><thead><tr><th>Section</th><th>Objectives</th><th>Read</th><th>Tools available</th><th>Tools used</th></tr></thead><tbody>'+SECTIONS.map(s=>'<tr><td>'+s.n+'. '+esc(s.title)+(s.draft?' · Draft':'')+'</td><td>'+doneCount(s)+' / '+s.outcomes.length+'</td><td>'+(read()[s.id]||[]).length+'</td><td>'+s.tools.length+'</td><td>'+(used()[s.id]||[]).length+'</td></tr>').join('')+'</tbody></table></div>';
 }
 function renderAll(){renderStats();renderCards();renderSyllabus();renderPractice();renderRevision();renderProgress();syncPill();}
