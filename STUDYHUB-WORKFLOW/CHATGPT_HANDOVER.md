@@ -750,3 +750,13 @@ Four context-dependent data-structure answers were tested with their stated surr
 - Section 10 exact ordered Markdown/HTML parity: **75/75** text fences and PRE blocks; zero duplicate IDs; zero broken anchors.
 - Re-fetched full workshop suites: lexer 81/81, parser 123/123, semantic 167/167 = **371/371** direct-source tests, zero failures. Not CI.
 - Current branch head after this checkpoint: `a62bafaede4c12aaade72abcf9b7d04d499b0bb1`.
+
+
+## Latest continuation checkpoint — 4 December 2026 (Sections 9 and 12)
+
+- Section 9: added an explicit exam reminder to label the Yes/No arrows leaving each decision diamond. The June 2024 Paper 21 examiner report records missing decision-branch labels as a common mark-loss pattern. Existing flowchart practice diagrams were checked and already include branch labels.
+- Section 12: refined the Iterative-versus-RAD comparison. The earlier wording risked implying that iterative development only gathers feedback at cycle-end; the corrected answer states that both approaches can use feedback and distinguishes RAD through rapid prototyping, time-boxing, intensive user involvement and potential reuse/rapid-development tools.
+- Updated the Markdown and HTML pages for both chapters.
+- Rechecked all four chapter text blocks (excluding Mermaid diagrams): S9 24/24, S10 75/75, S11 98/98, S12 19/19; exact ordered parity. Zero duplicate HTML IDs and zero broken in-page anchors.
+- The paired-array bubble-sort correction remains parser/semantic clean, with four independent input traces passing. Workshop suites remain lexer 81/81, parser 123/123, semantic 167/167 = 371/371 direct-source tests, not CI.
+- No production merge/deployment. Continue the remaining manual answer audit, then update checkpoints and run a final all-chapter validation.
