@@ -388,3 +388,10 @@
 - Static coverage: declarations, scalar/array/record types, expression inference, assignments, conditions, loops/CASE typing, procedure/function signatures/calls/BYREF/returns, guide and active Insert function registry, file identifier types, READFILE STRING target and WRITEFILE STRING data.
 - Added pseudocode-semantic-analysis-design.md and pseudocode-semantic-coverage.md; SEM01–SEM53 status is mapped individually.
 - File open-mode lifecycle, virtual file system, runtime INPUT/OUTPUT, numeric runtime behaviour, interpreter, debugger and worker remain unimplemented. Do not claim full semantic conformance.
+
+
+## Branch-aware file lifecycle semantic checkpoint — 4 December 2026
+- Semantic analyser now tracks top-level file states through sequential statements, IF/CASE merges and conservative loop merges.
+- Checks READFILE requires READ, WRITEFILE requires WRITE/APPEND, EOF requires READ-open, CLOSEFILE requires open, plus double-open, unclosed-at-exit and filename-variable reassignment while open.
+- Semantic direct suite: **77/77 passed**.
+- File lifecycle inside procedures/functions and real file I/O remain unimplemented. WRITE truncation, APPEND persistence and EOF cursor behaviour are runtime requirements, not verified by static analysis.
