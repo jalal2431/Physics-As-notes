@@ -213,3 +213,10 @@
 - Parser integration across chapter notes: 167 complete programs, 13 standalone expressions, 3 expression lists parsed out of 210 text fences; remaining 27 inspected as 11 data/diagram examples, 15 templates/incomplete fragments and one intentionally invalid constant expression.
 - All 13 pseudocode source blocks in end-to-end vector file parse; the one other fenced block is expected output, not source. No interpreter execution has occurred.
 - Semantic analyser, runtime/interpreter, debugger, UI and actual output comparison remain future work. PR01–PR68 and SEM01–SEM48 remain coverage backlogs, not all individually executed.
+
+
+## Parser boundary hardening checkpoint — 4 December 2026
+- Parser now enforces a line break before block terminators and CASE branch boundaries; this prevents accepting same-line forms such as `OUTPUT A ENDIF`.
+- Parser tests: **48/48 passed**. Lexer tests: **69/69 passed**.
+- Parser API includes `parse`, `parseExpression`, `parseExpressionList`; AST includes explicit parenthesized-expression nodes.
+- Lexer line continuation is suppressed after operators, commas, TO, STEP and RETURNS; ordinary statement line breaks remain NEWLINE tokens.
