@@ -4,7 +4,7 @@
 **Authority:** Cambridge 9618 Pseudocode Guide for 2027–2029  
 **Purpose:** Track parser coverage gaps and prevent premature claims of exhaustive grammar conformance.
 
-This matrix began as a test-planning artefact. The recursive-descent parser has an 88-case direct regression suite; the lexer has 77 passing tests; the static semantic analyser has 110 passing tests. The 68-production PR matrix remains a broader conformance checklist, not a claim that every production has an independent automated positive/negative pair. The 68-production PR matrix remains a broader planned conformance checklist, not a claim that every production has an independent automated positive/negative pair. The 31 original vectors are not all runtime-executed; chapter parser integration is tracked separately.
+This matrix began as a test-planning artefact. The recursive-descent parser has an 98-case direct regression suite; the lexer has 77 passing tests; the static semantic analyser has 110 passing tests. The 68-production PR matrix remains a broader conformance checklist, not a claim that every production has an independent automated positive/negative pair. The 68-production PR matrix remains a broader planned conformance checklist, not a claim that every production has an independent automated positive/negative pair. The 31 original vectors are not all runtime-executed; chapter parser integration is tracked separately.
 
 ## Coverage status
 
@@ -220,3 +220,10 @@ Current direct suites: lexer 77/77, parser 81/81, semantic analyser 106/106. Thi
 Parser suite: **88/88**. New parser negatives cover unexpected top-level tokens, missing ARRAY OF, empty records, missing IF THEN, duplicate ELSE, missing REPEAT UNTIL, and missing WHILE ENDWHILE. Semantic suite: **110/110**, including reversed array bounds, wrong routine-call arity, and the rule that computed STRING filename expressions are not assigned guessed literal identities. Lexer: **77/77**.
 
 The PR01–PR68 matrix is still a backlog/evidence map. The new cases strengthen selected rows but do not imply complete independent positive/negative coverage for all 68 productions.
+
+
+## Additional malformed-statement negatives — 4 December 2026
+
+Parser suite: **98/98**. Ten new negative tests cover missing OPENFILE mode/filename, missing READFILE destination, missing WRITEFILE expression, missing CASE terminator, missing function RETURNS, malformed procedure parameter declaration, missing INPUT target, missing OUTPUT expression and missing ARRAY element type. These strengthen selected rows PR26, PR31, PR32, PR42, PR43, PR45 and PR52–PR55. Lexer remains **77/77**, semantic analyser **110/110**.
+
+The production matrix still records partial/indirect coverage honestly; no exhaustive PR01–PR68 claim is made.
