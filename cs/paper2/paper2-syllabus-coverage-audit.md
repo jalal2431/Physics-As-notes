@@ -119,3 +119,18 @@ Latest workshop direct-source results: lexer **81/81**, parser **123/123**, sema
 As a supplementary mechanical check, ran a 79-term vocabulary presence sweep across the four current chapter files against the official Section 9–12 objective inventory and the Paper 2-relevant terminology in the pseudocode guide. All **79/79** selected terms were present in their expected chapter files. The sweep included the named data types, array/search/sort/file/ADT terms, programming constructs and parameter-passing terms, and the lifecycle/design/testing/maintenance vocabulary.
 
 This is only a presence check: it cannot establish that every term is explained correctly, sufficiently or in the right context. The detailed syllabus-to-notes matrix above remains the substantive mapping, and external teacher/learner review remains open.
+
+
+## Deep content-quality pass — first corrections — 4 December 2026
+
+A deeper review of worked examples and contextual pseudocode found and corrected three classes of substantive notes defects:
+
+1. **Duplicate declaration:** removed a repeated `DECLARE Mark : INTEGER` in the Section 11 CASE-range example.
+2. **REAL accumulator initialisation:** changed integer literal initialisers to REAL literals in the Section 10 row-total, column-total and temperature-total examples, and the Section 11 integrated product-price example. This follows the pseudocode guide's same-data-type assignment rule.
+3. **Linked-list worked-example contradiction:** the previous Section 10 insertion example contradicted its own array table: it described B linking directly to C even though the table showed B → X → C. Rewrote the insertion as adding Y between B and the existing X, and corrected deletion to reconnect B directly to X. Independently traced the resulting links: after insertion A → B → Y → X → C; after deleting Y, A → B → X → C.
+
+The pseudocode parser was applied to all **210 explicitly `text`-tagged fences** in the four chapters. It accepted 167 as complete programs; the remaining 43 are intentional expressions, syntax templates, isolated statements or diagrams rather than malformed complete programs. Contextual semantic checks were then run on ten representative complete programs covering the integrated eligibility algorithm, records/arrays of records, row totals, bubble sort, paired-data early exit, linear search, text-file copying, function calls, BYREF swapping and the delivery-charge function. All **10/10** parsed and produced no semantic errors.
+
+The standalone semantic sweep of individual fences still produces expected diagnostics for fragments that rely on declarations/types in surrounding prose or separate blocks, and for the deliberately incorrect Function-versus-OUTPUT exercise. Those are not counted as defects. All four chapter question sets were also structurally checked: **103 questions**, each with a matching suggested-answer details block and closing tag (Section 9: 15; Section 10: 31; Section 11: 26; Section 12: 31).
+
+These are internal quality checks, not Cambridge endorsement or external teacher validation. The FILE data-type syntax ambiguity remains explicitly flagged.
