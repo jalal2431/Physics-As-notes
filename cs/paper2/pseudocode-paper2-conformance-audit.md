@@ -328,3 +328,8 @@ The recursive-descent parser exists and produces syntax ASTs/diagnostics. It is 
 ## Guide example follow-up — 4 December 2026
 
 The parser now accepts the exact guide CASE example's `CALL Beep` form without parentheses, in addition to `CALL Beep()` and argument-bearing calls. This resolves a concrete mismatch between the guide's general procedure-call template and its CASE example. Exact parser tests cover the full CASE example and the full text-file example. Current direct tests: lexer **71/71**, parser **62/62**. The recursive-descent parser exists; semantic analysis and execution remain unimplemented.
+
+
+## FOR/NEXT conformance correction — 4 December 2026
+
+The guide's FOR example includes `NEXT <identifier>`, but its explanatory text calls repeating the identifier good practice. The parser now requires `NEXT` but allows the identifier to be omitted. If supplied, the name is preserved for a later semantic/style diagnostic; a mismatch is not rejected by the syntax parser. Tests cover bare NEXT, matching NEXT and mismatched NEXT. Direct suites: lexer **71/71**, parser **64/64**.
