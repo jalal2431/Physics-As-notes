@@ -422,3 +422,10 @@ Added six parser tests for clause separators, file-operation targets and optiona
 Re-ran Sections 9–12: 210 text fences = 167 complete programs, 13 expressions, 3 expression lists and 27 schematic/incomplete/non-source blocks. All 183 actual source program/expression fences parse. The 27 excluded blocks are teaching templates, diagrams, data structures or incomplete code fragments, not parser regressions. This replaces the earlier 212-fence count from the previous extraction method.
 
 PR01–PR68 remains an open evidence map. No CI, merge, deployment, runtime execution or production modification is claimed.
+
+
+## 79. CASE range semantic validation — 4 December 2026
+
+Added SEM008 regressions for CASE range endpoint type agreement and lower endpoint not exceeding upper endpoint. PR47's static range type/order validation is now directly tested; runtime CASE matching is still not implemented. Latest direct suites: lexer **77/77**, parser **111/111**, semantic analyser **122/122** (310/310 total).
+
+The latest chapter parser integration remains 210 text fences (167 programs, 13 expressions, 3 expression lists, 27 excluded schematic/incomplete/non-source blocks). No CI, merge, deployment or production modification is claimed.
