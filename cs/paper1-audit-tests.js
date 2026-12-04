@@ -42,7 +42,7 @@ for (const [file, target] of Object.entries(expected)) {
   assert.equal(structured.length, target.structured, file + " structured-question inventory");
   checks++;
   const promptText = item => file === "chapter.js" ? item.q : item[0];
-  const normalisePrompt = value => String(value || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  const normalisePrompt = value => String(value || "").toLowerCase().replace(/[−–]/g, "-").replace(/[^a-z0-9-]+/g, " ").trim();
   const mcqPrompts = mcq.map(promptText).map(normalisePrompt);
   assert.equal(new Set(mcqPrompts).size, mcqPrompts.length, file + " duplicate MCQ prompts");
   checks++;
