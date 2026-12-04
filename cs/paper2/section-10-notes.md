@@ -1842,6 +1842,7 @@ For a linked list:
 - Calculate the number of elements using upper bound − lower bound + 1.
 - State the lower and upper bounds clearly.
 - Use the correct number of indices.
+- Use one pair of square brackets with comma-separated indices, e.g. Data[Row, Column]; do not use double brackets or parentheses.
 - Use nested loops for a full 2D traversal.
 - Initialise counters and totals before processing.
 - Check that the loop limits do not skip the first or final element.
@@ -1876,7 +1877,8 @@ For a linked list:
 - Use a STRING variable for a line read from a text file.
 - Test EOF before reading the next line.
 - Read each line once.
-- Close every file after use.
+- Close every file after use, including before reopening the same file in a different mode.
+- Include the file identifier in every EOF and CLOSEFILE statement.
 - Remember that WRITE replaces existing contents; APPEND preserves them.
 - If a line contains multiple fields, identify how they are separated.
 - Explain delimiter collision if a data field may contain the chosen separator.
