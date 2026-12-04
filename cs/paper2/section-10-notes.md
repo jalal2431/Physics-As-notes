@@ -1289,6 +1289,17 @@ CLOSEFILE "Students.txt"
 
 APPEND preserves the existing lines and adds the new data after them.
 
+### Choosing a mode when the file may be empty or not yet exist
+
+Read the scenario carefully before choosing the first write operation:
+
+- If an existing file contains data that must be preserved, use APPEND.
+- If the task is to create a new file or deliberately replace all previous contents, WRITE is appropriate.
+- If the file may or may not already exist, do not assume that APPEND alone handles every case. Follow the existence check or file-creation method stated in the question or supplied Insert. Do not invent a file-existence function that has not been provided.
+- After reading an existing file to decide what to do, close it before reopening it in another mode.
+
+The key is to preserve existing records when required and avoid accidentally erasing them with WRITE.
+
 ## 6.10 Copying or processing a text file
 
 Example: read each line from an input file and write it to an output file.
