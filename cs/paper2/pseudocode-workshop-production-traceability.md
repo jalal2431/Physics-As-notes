@@ -7,7 +7,7 @@
 
 - Grammar: 68 named productions.
 - Lexer suite: 77/77 passing.
-- Parser suite: 88/88 passing.
+- Parser suite: 98/98 passing.
 - Static semantic suite: 110/110 passing (tracked separately from grammar production coverage).
 - Four-chapter syntax integration: 212 text fences = 169 complete programs, 13 standalone expressions, 3 expression lists, and 27 deliberately schematic/incomplete/non-source teaching blocks.
 - The parser is syntax-only. This matrix does not prove type correctness, runtime behaviour, algorithm correctness or full Paper 2 syllabus coverage.
@@ -47,8 +47,8 @@
 | PR28 | `bound` | Parser expression parsing for bounds | expression and identifier bounds parse; integer-only constraint is semantic | Direct syntax test; semantic pending |
 | PR29 | `recordTypeDeclaration` | Parser parseRecordTypeDeclaration | record type and fields parse; empty record rejected | Direct parser tests |
 | PR30 | `recordFieldDeclaration` | Record field declaration loop | record field declarations parse | Indirect parser test |
-| PR31 | `procedureDefinition` | Parser parseProcedureDefinition | non-empty procedure; empty body rejected; parameter modes | Direct parser tests |
-| PR32 | `functionDefinition` | Parser parseFunctionDefinition | function return type and RETURN; empty body rejected | Direct parser tests |
+| PR31 | `procedureDefinition` | Parser parseProcedureDefinition | non-empty procedure; empty body and malformed parameter colon rejected; parameter modes | Direct parser tests |
+| PR32 | `functionDefinition` | Parser parseFunctionDefinition | function return type and RETURN; empty body and missing RETURNS rejected | Direct parser tests |
 | PR33 | `parameterList` | Parser parseParameterList | mode continuation; trailing comma rejected | Direct parser tests |
 | PR34 | `parameter` | Parser parameter loop | BYVAL/BYREF/default mode representation | Direct parser test |
 | PR35 | `procedureCall` | Parser parseProcedureCall | CALL P, CALL P(), CALL P(args), exact guide CALL Beep | Direct parser tests |
@@ -58,10 +58,10 @@
 | PR39 | `statementSequence` | Parser parseStatementSequence | multi-statement blocks and newline/terminator checks | Direct/indirect parser tests |
 | PR40 | `statement` | Parser parseStatement dispatch | all statement families used across suite | Broad indirect coverage |
 | PR41 | `assignmentStatement` | Parser parseAssignmentStatement | target/expression assignment; array slice rejected | Direct parser tests |
-| PR42 | `inputStatement` | Parser parseInputStatement | INPUT accepts record field target | Direct parser test |
-| PR43 | `outputStatement` | Parser parseOutputStatement | comma-separated values; trailing comma rejected | Direct parser tests |
+| PR42 | `inputStatement` | Parser parseInputStatement | INPUT accepts record field target; missing target rejected | Direct parser tests |
+| PR43 | `outputStatement` | Parser parseOutputStatement | comma-separated values; trailing comma and missing expression rejected | Direct parser tests |
 | PR44 | `ifStatement` | Parser parseIfStatement | nested IF/ELSE; missing THEN/ENDIF and duplicate ELSE rejected | Direct parser tests |
-| PR45 | `caseStatement` | Parser parseCaseStatement | same-line statements, ranges, OTHERWISE, guide CASE example | Direct parser tests |
+| PR45 | `caseStatement` | Parser parseCaseStatement | same-line statements, ranges, OTHERWISE, guide CASE example; missing ENDCASE rejected | Direct parser tests |
 | PR46 | `caseBranch` | CASE branch loop | same-line statement and empty branch rejection | Direct parser tests |
 | PR47 | `caseValue` | Parser parseCaseValue | single labels and inclusive ranges | Direct parser test; range typing semantic pending |
 | PR48 | `otherwiseBranch` | OTHERWISE body handling | OTHERWISE must be final; non-final branch rejected | Direct parser test |
@@ -69,9 +69,9 @@
 | PR50 | `repeatStatement` | Parser parseRepeatStatement | REPEAT/UNTIL syntax; missing UNTIL rejected | Direct parser tests; at-least-once runtime behaviour pending |
 | PR51 | `whileStatement` | Parser parseWhileStatement | WHILE/ENDWHILE syntax; missing ENDWHILE rejected | Direct parser tests; pre-condition execution pending |
 | PR52 | `fileStatement` | Parser file-statement dispatch | text-file operations; invalid OPENFILE mode | Direct/indirect parser tests |
-| PR53 | `openFileStatement` | Parser parseOpenFileStatement | string literal and variable file identifiers; mode validation | Direct parser tests |
-| PR54 | `readFileStatement` | Parser parseReadFileStatement | full guide file example; non-assignable destination rejected | Direct parser tests |
-| PR55 | `writeFileStatement` | Parser parseWriteFileStatement | WRITEFILE file identifier and expression | Direct parser test |
+| PR53 | `openFileStatement` | Parser parseOpenFileStatement | string literal and variable file identifiers; invalid/missing mode and missing filename rejected | Direct parser tests |
+| PR54 | `readFileStatement` | Parser parseReadFileStatement | full guide file example; non-assignable and missing destinations rejected | Direct parser tests |
+| PR55 | `writeFileStatement` | Parser parseWriteFileStatement | WRITEFILE file identifier and expression; missing data expression rejected | Direct parser tests |
 | PR56 | `closeFileStatement` | Parser parseCloseFileStatement | missing file identifier rejected | Direct parser test |
 | PR57 | `assignable` | Parser parseAssignable | record field, array-of-record field, slice assignment rejection | Direct parser tests |
 | PR58 | `arraySubscript` | Array access parsing | 2D access; 3D access rejected | Direct parser tests |
@@ -124,7 +124,7 @@ Top-level file lifecycle static analysis is now included in pseudocode-semantic-
 ## Latest verified checkpoint — 4 December 2026
 
 - Lexer: **77/77** direct tests passing.
-- Parser: **88/88** direct tests passing.
+- Parser: **98/98** direct tests passing.
 - Semantic analyser: **110/110** direct tests passing, including FILECALL01–FILECALL29 for routine/interprocedural file lifecycle and filename identity.
 - Four-chapter parser integration rerun: 212 text fences = 169 complete programs, 13 standalone expressions, 3 expression lists and 27 excluded non-source/incomplete blocks.
 - These results do not establish exhaustive PR01–PR68 coverage. The map remains conservative: direct, indirect and partial statuses are distinct, and untested production-level positive/negative cases remain backlog.
@@ -148,9 +148,16 @@ Chapter integration currently stands at 212 text fences: 169 complete programs, 
 - Lexer: **77/77**.
 - Parser: **88/88**.
 - Semantic analyser: **110/110**.
-- Total: **275/275** direct tests.
+- Total: **285/285** direct tests.
 - Four-chapter integration: 212 text fences = 169 complete programs, 13 expressions, 3 expression lists, 27 excluded non-source/incomplete blocks.
 - New parser negatives cover unexpected top-level input, missing ARRAY OF, empty record, missing IF THEN, duplicate ELSE, missing REPEAT UNTIL and missing WHILE ENDWHILE.
 - New semantic cases cover reversed array bounds, routine-call arity, and conservative handling of computed STRING filename values.
 - PR01–PR68 remains a conformance backlog; selected rows have stronger negative evidence, but not every production has a separate independent positive/negative pair.
 - No CI result, production merge, deployment or runtime execution is claimed.
+
+
+## Additional malformed-statement regression update — 4 December 2026
+
+Added ten parser negatives covering missing OPENFILE mode, missing OPENFILE filename, missing READFILE destination, missing WRITEFILE expression, missing CASE terminator, missing function RETURNS, malformed procedure parameter colon, missing INPUT target, missing OUTPUT expression and missing ARRAY element type. This improves negative evidence for PR26, PR31, PR32, PR42, PR43, PR45, PR52–PR55. Current direct suites: lexer **77/77**, parser **98/98**, semantic analyser **110/110** (**285/285** total).
+
+The PR01–PR68 matrix remains partial where its row explicitly says partial or indirect; this test expansion does not convert the entire matrix into a conformance certificate.
