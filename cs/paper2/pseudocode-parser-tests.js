@@ -633,6 +633,36 @@ var PseudocodeParserTests = (function () {
         ast.body[0].fields.map(function (field) { return field.name; }).join(",") === "Name,Age,Active";
     });
 
+    test("multiplication binds more tightly than addition", function () {
+      var ast = PseudocodeParser.parseExpression("A + B * C").ast;
+      return ast.type === "BinaryExpression" && ast.operator === "+" &&
+        ast.right.type === "BinaryExpression" && ast.right.operator === "*";
+    });
+
+    test("subtraction is left associative", function () {
+      var ast = PseudocodeParser.parseExpression("A - B - C").ast;
+      return ast.operator === "-" && ast.left.type === "BinaryExpression" &&
+        ast.left.operator === "-" && ast.right.name === "C";
+    });
+
+    test("NOT binds less tightly than a relational comparison", function () {
+      var ast = PseudocodeParser.parseExpression("NOT A = B").ast;
+      return ast.type === "UnaryExpression" && ast.operator === "NOT" &&
+        ast.operand.type === "BinaryExpression" && ast.operand.operator === "=";
+    });
+
+    test("AND binds more tightly than OR", function () {
+      var ast = PseudocodeParser.parseExpression("A OR B AND C").ast;
+      return ast.operator === "OR" && ast.right.type === "BinaryExpression" &&
+        ast.right.operator === "AND";
+    });
+
+    test("unparenthesised chained relational comparisons are rejected", function () {
+      var result = PseudocodeParser.parseExpression("A < B < C");
+      return result.ast === null && result.diagnostics.length === 1 &&
+        result.diagnostics[0].message.indexOf("Chained relational comparisons") !== -1;
+    });
+
     return {
       total: results.length,
       passed: results.filter(function (x) { return x.pass; }).length,
