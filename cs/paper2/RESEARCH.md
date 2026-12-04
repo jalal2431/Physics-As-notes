@@ -39,3 +39,18 @@ Re-fetched the saved lexer and test files from GitHub and executed them together
 - The lexer test suite now checks all 45 Paper 2 reserved words, all 17 operators, callable built-in names and unreserved A2 terms including ENDCLASS, PUBLIC, PRIVATE, NEW and DEFINE.
 - Final direct isolated lexer run after these additions: **46/46 passed**. Static EBNF scan: 68 unique productions; no unresolved references after treating A…Z / a…z as character-class range notation.
 - Controlling source versions verified from Cambridge's current qualification page: 2027–2029 pseudocode guide Version 1 (September 2024); syllabus update Version 2 (December 2025). The update clarifies paper routes/calculator use and does not change the pseudocode feature inventory.
+
+## 42. Routine body grammar consistency and Paper 2 notes alignment — 4 December 2026
+
+### Grammar correction
+- The procedureDefinition and functionDefinition productions previously made statementSequence optional, permitting empty routine bodies. The official guide's notation requires statement(s), so both productions now require a non-empty statementSequence.
+- Added RT01–RT12 to the parser conformance plan for procedure/function headers, parameters, calls, function expressions, empty-body rejection and nested terminators. These are specifications, not executed parser tests.
+- Updated the grammar coverage matrix and product specification. Static EBNF scan: 68 unique productions and zero unresolved references after accounting for semantic aliases and letter-range notation.
+
+### Paper 2 notes consistency
+- Section 10 notes now distinguish the guide's six basic scalar types from the syllabus §10.1 wording that also lists ARRAY and FILE. The FILE declaration ambiguity is explained rather than silently ignored.
+- Section 11's built-in-function reference now includes the complete guide-listed set, including EOF, with parameter and return types. Markdown and HTML versions were updated together.
+- Section 10 ADT notes continue to explain stack, queue and linked-list operations/array representations while explicitly stating that candidates are not required to write pseudocode implementing those structures.
+
+### Verification
+- Re-fetched and executed the lexer and regression suite: 46/46 passed. No parser tests have been executed because no parser exists.
