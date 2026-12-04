@@ -247,7 +247,7 @@
 
 
 ## Final verified checkpoint — 4 December 2026
-- Workshop branch head at verification: `4354aa18d7a0f...` (exact SHA recorded in GitHub branch history).
+- Workshop branch head at verification: `4354aa18f8027a0c6f62324fea647efbe72ff44a` (exact SHA recorded in GitHub branch history).
 - Notes branch head before this handover update: `f29ce6001c7abbe286ffcba321712be884e054cc`.
 - Lexer file SHA `6a5086b972ad38345c8bab2b0982ecf8c3f37df8`; lexer tests SHA `6bcf03c3e6372145127c4bc653bb9f79871dd05b`; **71/71 passed**.
 - Parser file SHA `5baaa19d0a7d4aa2807c218953502f9fcbbc4078`; parser tests SHA `4f8e1ea4d47685eb0df0b583494318d6af154a69`; **59/59 passed**.
