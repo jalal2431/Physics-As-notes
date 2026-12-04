@@ -135,7 +135,12 @@ var PseudocodeLexer = (function () {
         } else {
           advance();
         }
-        if (delimiterDepth === 0) {
+        var previousToken = tokens[tokens.length - 1];
+        var continuedAfterOperator = previousToken && previousToken.type === "OPERATOR";
+        var continuedAfterComma = previousToken && previousToken.type === "PUNCTUATION" && previousToken.value === ",";
+        var continuedAfterKeyword = previousToken && previousToken.type === "KEYWORD" &&
+          ["TO", "STEP", "RETURNS"].indexOf(previousToken.value) !== -1;
+        if (delimiterDepth === 0 && !continuedAfterOperator && !continuedAfterComma && !continuedAfterKeyword) {
           add("NEWLINE", "\n", "\n", nlLine, nlColumn);
         }
         continue;
