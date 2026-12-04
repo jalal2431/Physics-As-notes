@@ -121,3 +121,8 @@ Expanded `pseudocode-workshop-parser-test-plan.md` with SEM01–SEM35 covering g
 - Rechecked guide §2.2: DATE literals normally use dd/mm/yyyy, but the task may state a different format. Current lexer only recognises strict dd/mm/yyyy. Grammar/spec now explicitly record configurable task-specific date format support as a gap; parser plan SEM32 tests it. Do not claim full conformance until implemented.
 - Added SEM36 for exact guide string built-in examples (RIGHT, LENGTH, MID, LCASE, UCASE) and unchanged non-applicable characters. Added SEM37 for negative INT semantics, which need an explicit documented convention because the guide's example is positive only.
 - These are planned semantic tests; parser/runtime do not exist.
+
+
+## 45. Configurable task-stated DATE formats — 4 December 2026
+
+The guide says DATE literals are normally `dd/mm/yyyy`, but an examination question may state a different format. The lexer previously hard-coded only the default. It now exposes `PseudocodeLexer.lex(source, { dateFormat })`, defaults to `dd/mm/yyyy`, and supports six explicit numeric patterns: `dd/mm/yyyy`, `mm/dd/yyyy`, `dd-mm-yyyy`, `mm-dd-yyyy`, `yyyy-mm-dd`, `yyyy/mm/dd`. The configured pattern determines component order and exact separators; calendar validity is checked with Gregorian leap-year rules. No locale inference is permitted. Unsupported patterns fail explicitly. Regression suite after this change: 56/56 direct tests pass. Parser/editor propagation of task-stated format remains future work; no parser exists yet.
