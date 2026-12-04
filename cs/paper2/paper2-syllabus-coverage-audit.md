@@ -145,3 +145,14 @@ The deeper guide comparison identified two useful assignment rules that were not
 The notes distinguish whole-array assignment from array-slice syntax, which the guide does not use. The workshop semantic analyser already has positive/negative regression tests for compatible/incompatible whole-array assignments and same/different record-type assignments. Four contextual checks were also run against the new examples: same-type record assignment and compatible array assignment pass; different-size and different-element-type array assignments are rejected.
 
 After adding the two new code examples, the parser sweep covers **212 explicit text fences**: **169** parse as complete programs; **43** are intentionally schematic fragments, expressions, templates or diagrams. No malformed complete program was identified in this sweep.
+
+
+## Pseudocode presentation and ADT trace improvements — 4 December 2026
+
+Added the official guide's practical presentation conventions to Section 9: uppercase keywords, mixed-case identifiers, identifier character/starting-letter rules, case-insensitive identifiers, consistent indentation, and `//` comments. This supplements the syntax guide without turning formatting into a substitute for correct block terminators.
+
+Strengthened Section 10's ADT explanations with concrete array-state traces for:
+- stack push/pop operations using a Top index;
+- a circular queue using Front and Rear, including wrap-around to reuse a freed array position.
+
+The new examples remain explanatory tables rather than ADT implementation pseudocode, preserving the explicit syllabus boundary that candidates are not required to write pseudocode for stack, queue or linked-list structures.
