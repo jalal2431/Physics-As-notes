@@ -91,3 +91,9 @@ The guide states keywords are presented in uppercase and identifiers in mixed ca
 ## 8. Routine-body grammar audit
 
 A final syntax pass found that the draft grammar allowed empty procedure and function bodies, while the guide describes each body as containing statement(s). Both productions now require a non-empty statementSequence. The parser test plan adds RT01–RT12 for routine definitions, parameter modes, procedure/function calls, expression use, and rejection of empty routine bodies. These are planned parser cases only; no parser exists yet.
+
+## 9. Paper 2 chapter pseudocode sample scan
+
+A heuristic scan of fenced code examples in the four Paper 2 chapter Markdown files covered 224 code blocks and approximately 1,362 code lines (Section 9: 28 blocks; Section 10: 71; Section 11: 100; Section 12: 25). No matches were found for common non-Cambridge or out-of-scope patterns checked: WHILE ... DO, BYVALUE, ELSEIF, prompt arguments embedded in INPUT, multiple identifiers in one DECLARE, RANDOM-file syntax, OOP declarations, or DECLARE ... : FILE.
+
+This is a targeted static pattern scan, not a full parse or proof that every example is semantically correct. The workshop parser does not yet exist. Manual and automated parser validation remains a future gate.
