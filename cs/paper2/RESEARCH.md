@@ -10,7 +10,7 @@ GitHub Pages publishes from `main`. Keep all current work isolated; do not merge
 **Exam target:** May/June 2027, Administrative Zone 4  
 **Syllabus authority:** 2027–2029 syllabus, latest update version 2 (December 2025; rechecked 4 December 2026)  
 **Project branch:** `cs/paper2-notes`  
-**Status:** Overall Paper 2 research gate closed; Sections 9–12 chapter drafts and global internal audit complete; pseudocode workshop design is the next phase.
+**Status:** Paper 2 Sections 9–12 chapter drafts and global internal audit are complete. The pseudocode workshop is now implemented on isolated development branches: lexer 83/83, parser 128/128 and static semantic analysis 203/203 pass. Full runtime execution, authentic active-Insert catalogue integration and browser/mobile acceptance remain outstanding.
 
 ## 1. Project boundary and phases
 
@@ -26,6 +26,8 @@ This is a separate Paper 2 workstream. Paper 1 remains active in parallel: the c
 
 ### Phase 2 — pseudocode workshop (deferred until Phase 1 notes are complete)
 Plan an original, responsive, fast, browser-based Cambridge pseudocode learning environment. The idea is inspired by the learning problem solved by Pseudocode Pro, not a request to copy its source code or interface.
+
+**Current implementation status:** This phase is underway and has progressed beyond the original planning stage. The lexer, parser, static semantic analyser and file-lifecycle analysis are implemented and regression-tested on `cs/pseudocode-workshop`. The workshop is not yet merged into the live site; runtime execution, real active-Insert metadata loading, browser acceptance and final integration remain open.
 
 Potential features to investigate and prioritise only where useful:
 - Cambridge 9618 pseudocode editor with syntax-aware validation and helpful, location-specific errors.
