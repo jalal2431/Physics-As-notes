@@ -260,15 +260,17 @@ function createRuntime(ast,options){
   }
  }
  function execute(){
+  var initialVariables=[];
   try{
    if(!ast||ast.type!=='Program')fail('A parsed Program AST is required.');
    ast.body.forEach(n=>{if(n.type==='RecordTypeDeclaration')types[key(n.name)]=n;if(n.type==='ProcedureDeclaration')procedures[key(n.name)]=n;if(n.type==='FunctionDeclaration')functions[key(n.name)]=n;});
    ast.body.forEach(n=>{if(n.type==='VariableDeclaration'||n.type==='ConstantDeclaration')executeStatement(n,global);});
+   initialVariables=snapshot(global);
    ast.body.forEach(n=>{if(['RecordTypeDeclaration','ProcedureDeclaration','FunctionDeclaration','VariableDeclaration','ConstantDeclaration'].indexOf(n.type)===-1)executeStatement(n,global);});
    Object.keys(handles).forEach(k=>{files[k]=handles[k].lines;});
-   return {ok:true,output:output.slice(),trace:trace.slice(),variables:snapshot(global),files:clone(files),steps:steps,inputsUsed:inputIndex};
+   return {ok:true,output:output.slice(),trace:trace.slice(),initialVariables:initialVariables,variables:snapshot(global),files:clone(files),steps:steps,inputsUsed:inputIndex};
   }catch(error){
-   return {ok:false,output:output.slice(),trace:trace.slice(),variables:snapshot(global),files:clone(files),steps:steps,inputsUsed:inputIndex,error:{code:error.code||'RUNTIME_ERROR',message:error.message||String(error),line:error.line||1,column:error.column||1}};
+   return {ok:false,output:output.slice(),trace:trace.slice(),initialVariables:initialVariables,variables:snapshot(global),files:clone(files),steps:steps,inputsUsed:inputIndex,error:{code:error.code||'RUNTIME_ERROR',message:error.message||String(error),line:error.line||1,column:error.column||1}};
   }
  }
  return {run:execute};
