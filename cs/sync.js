@@ -202,6 +202,13 @@ const ASP=window.ASPSync={
   async getName(){if(!user)return'';requireCloud();const {data}=await sb.from('profiles').select('display_name').eq('id',user.id).maybeSingle();return data&&data.display_name||'';},
   async signOut(force){if(!user)return;requireCloud();clearTimeout(flushTimer);try{await flush();}catch(e){}if(!force&&state.mode==='error'&&localRows().size)throw new Error('Cloud sync has not completed. Your CS progress is still on this device. Apply the CS database migration, sync successfully, and export a backup before signing out.');if(!force&&Object.keys(getDirty()).length)throw new Error('unsynced');await sb.auth.signOut();user=null;clearLocal();ls.del('cs-owner');setState('guest');window.dispatchEvent(new CustomEvent('cs-synced',{detail:{changed:true}}));},
   syncNow:()=>user?syncNow(false):Promise.resolve(),
+  runLocalTransaction(fn){
+    if(typeof fn!=='function')throw new Error('A local transaction callback is required.');
+    const was=suppress,prior=snap;
+    suppress=true;
+    try{return fn();}
+    finally{suppress=was;snap=prior;onLocalChange();}
+  },
   async deleteMyData(){ // removes every saved row from the cloud and clears this device
     if(!user)return;requireCloud();for(const t of TABLES){const {error}=await sb.from(TN(t)).delete().eq('user_id',user.id);if(error)throw new Error(friendly(error));}
     suppress=true;clearLocal();suppress=false;ls.set('cs-owner',user.id);snap=new Map();state.lastSaved=Date.now();setState('saved');window.dispatchEvent(new CustomEvent('cs-synced',{detail:{changed:true}}));},
