@@ -9,7 +9,7 @@
 - Lexer suite: **81/81** latest recorded direct tests.
 - Parser suite: **123/123** latest recorded direct tests.
 - Static semantic suite: **167/167** latest recorded direct tests (tracked separately from grammar production coverage).
-- Four-chapter syntax integration: latest recorded extraction is 210 text fences = 167 complete programs, 13 standalone expressions, 3 expression lists, and 27 deliberately schematic/incomplete/non-source teaching blocks.
+- Four-chapter syntax integration: latest recorded extraction is 214 text fences = 170 complete programs, 13 standalone expressions, 3 expression lists, and 28 deliberately schematic/incomplete/non-source teaching blocks.
 - The parser is syntax-only. This matrix does not prove type correctness, runtime behaviour, algorithm correctness or full Paper 2 syllabus coverage.
 - “Direct” means a named test specifically exercises the production or its central construct. “Indirect” means the production is exercised through a containing production. “Partial” means at least one important positive/negative path remains to be added.
 
