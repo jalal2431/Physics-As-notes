@@ -58,7 +58,7 @@ The intended supported subset covers the pseudocode required across Paper 2 Sect
 
 **Fundamentals**
 - Identifiers, comments (`//`), declarations and constants.
-- `INTEGER`, `REAL`, `CHAR`, `STRING`, `BOOLEAN`, `DATE`.
+- `INTEGER`, `REAL`, `CHAR`, `STRING`, `BOOLEAN`, `DATE`. The AS syllabus §10.1 also lists ARRAY and FILE in its pseudocode data-type parenthesis; ARRAY is implemented as a structural type, while FILE's declaration status is unresolved because the guide's text-file syntax uses a filename literal or STRING variable and shows no FILE variable declaration. Do not present this mismatch as settled.
 - Keywords are uppercase; identifiers use mixed case, are case-insensitive, begin with a letter and contain only letters, digits or underscores. Reserved keywords cannot be identifiers.
 - Integer literals use denary notation. REAL literals contain at least one digit on each side of the decimal point. CHAR literals use single quotes; STRING literals use double quotes and may be empty. BOOLEAN literals are `TRUE` and `FALSE`.
 - DATE values are valid calendar dates, normally written `dd/mm/yyyy`; the task's stated date format must be followed and the value should be treated explicitly as DATE.
@@ -68,7 +68,7 @@ The intended supported subset covers the pseudocode required across Paper 2 Sect
 - Arithmetic, relational and Boolean expressions.
 - `DIV`, `MOD`, string concatenation using `&`.
 - `INPUT` and `OUTPUT`; INPUT accepts a variable/assignable target, while OUTPUT accepts one or more comma-separated values.
-- Parentheses and Cambridge operator precedence.
+- Parentheses and the guide-defined arithmetic precedence; the guide does not fully define logical precedence, so the workshop's explicit logical-precedence convention is documented separately and examples should use parentheses for clarity.
 
 **Selection**
 - `IF ... THEN ... ENDIF`.
