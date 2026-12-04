@@ -1782,6 +1782,22 @@ To delete a node:
 
 The node is removed from the chain by changing the links.
 
+### Special cases: beginning, end and empty list
+
+The general insertion/deletion rules need a small adjustment at the ends of the list:
+
+| Situation | Link/reference change | Result |
+|---|---|---|
+| Insert at the beginning | Set the new node's Next link to the old Start, then set Start to the new node's index | The new node becomes the first node |
+| Delete the first node | Set Start to the link stored in the current first node | The second node becomes the first |
+| Delete the final node | Set the previous node's Next link to 0 | The previous node becomes the final node |
+| Insert into an empty list | Set the new node's Next link to 0 and set Start to its index | The new node is the only node |
+| Delete the only node | Set Start to 0 | The list becomes empty |
+
+For example, if `Start = 3` and `Next[3] = 5`, deleting the first node changes Start to 5. If the list contains only one node at index 3, deleting it changes Start to 0. In both cases, the removed array position may be reused if the implementation keeps track of free nodes.
+
+These cases are important because there is no previous node when deleting the first node, and no following node when deleting the last node. Always update Start or the final link as appropriate.
+
 ## 10.5 Implementing a linked list using arrays
 
 A linked list can be represented using two parallel arrays:
