@@ -23,7 +23,7 @@ function renderVariables(before,after){
 function renderTrace(){
  trace.textContent='';const head=document.createElement('tr');['Step','Line','Statement'].forEach(v=>{const th=document.createElement('th');th.textContent=v;head.appendChild(th);});trace.appendChild(head);
  const rows=lastResult&&lastResult.trace||[];
- rows.forEach((r,i)=>{const tr=document.createElement('tr');if(i===traceIndex)tr.className='current';[r.step,r.line,r.statement].forEach(v=>{const td=document.createElement('td');td.textContent=String(v);tr.appendChild(td);});tr.addEventListener('click',()=>selectTrace(i));trace.appendChild(tr);});
+ rows.forEach((r,i)=>{const tr=document.createElement('tr');if(i===traceIndex)tr.className='current';tr.tabIndex=0;tr.setAttribute('role','button');tr.setAttribute('aria-label','Review trace event '+r.step+', line '+r.line+': '+r.statement);[r.step,r.line,r.statement].forEach(v=>{const td=document.createElement('td');td.textContent=String(v);tr.appendChild(td);});tr.addEventListener('click',()=>selectTrace(i));tr.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectTrace(i);}});trace.appendChild(tr);});
  $('pw-trace-position').textContent=rows.length?('Trace event '+(traceIndex+1)+' of '+rows.length):'Run a program to create a trace.';
  $('pw-prev').disabled=traceIndex<=0;$('pw-next').disabled=traceIndex<0||traceIndex>=rows.length-1;
  if(rows[traceIndex])renderVariables(rows[traceIndex].beforeVariables,rows[traceIndex].variables);
