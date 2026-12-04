@@ -295,6 +295,17 @@ For example, `Student.YearGroup` means the YearGroup field belonging to the Stud
 
 Do not use an array index unless the record is actually stored in an array.
 
+### Assigning one record to another
+
+Two variables declared using the same record type can be assigned as complete records. The assignment copies the record's field values.
+
+```text
+DECLARE StudentCopy : StudentRecord
+StudentCopy ← Student
+```
+
+Both variables must have the same record type. Use dot notation when only selected fields need to be changed; use whole-record assignment when the complete record should be copied.
+
 ## 2.4 Reading data into a record
 
 Suppose a program must obtain details for one student.
@@ -544,6 +555,19 @@ NEXT Index
 ```
 
 Do not try to assign a whole range of array elements using a statement such as `Marks[1 TO 30] ← 0`. The pseudocode guide requires individual elements to be assigned, normally using a loop.
+
+### Assigning one complete array to another
+
+The pseudocode guide also allows one whole array to be assigned to another, provided both arrays have the same number of elements and the same element data type.
+
+```text
+DECLARE Marks : ARRAY[1:5] OF INTEGER
+DECLARE SavedMarks : ARRAY[1:5] OF INTEGER
+
+SavedMarks ← Marks
+```
+
+This copies the complete array. It is different from assigning a range of elements using slice notation, which is not part of the guide's pseudocode. If the arrays do not have matching sizes and element types, do not use whole-array assignment; process individual elements with a loop when that is appropriate.
 
 ## 3.4 Traversing a one-dimensional array
 
