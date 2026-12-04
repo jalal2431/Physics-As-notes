@@ -2078,3 +2078,9 @@ The current `section-12-notes.md` contains **49** checklist entries, not 47. The
 - Added regression cases for comparisons across year boundaries in both directions, a user-defined function returning DATE, and rejection of an invalid DATE assignment. Existing leap-day, invalid-date, year-0001 and year-0000 cases remain.
 - The official guide defines DATE as a valid calendar date and separately defines relational operators. Chronological ordering is the runtime's interpretation for comparing two DATE values, not a separately quoted worked example from the guide.
 - Successful GitHub Actions run **#258** at code head `7f9dd0b2b490122eb7e8dc0cff1f44ada435423a`: all workflow steps passed, including runtime acceptance, dashboard and Section 12 tests, and 414/414 lexer/parser/semantic assertions.
+
+
+## 2026-12-05 — DATE comparison coverage across composite values
+
+- Extended chronological DATE comparison regression coverage beyond scalar variables and user-defined DATE-returning functions to DATE array elements and DATE fields inside records. All four expression forms now pass cross-year ordering tests.
+- Successful GitHub Actions run **#261** at code head `9dce9cd2c90bbc265231a775953129518211ca60`: all workflow steps passed, including the runtime suite with the new array/record cases, Section 12 behaviour, dashboard regression and 414/414 lexer/parser/semantic assertions.
