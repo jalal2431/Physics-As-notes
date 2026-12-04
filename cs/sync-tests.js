@@ -43,7 +43,7 @@ run("maps valid local progress into canonical sync rows", () => {
     "cs-qh": JSON.stringify([{ id: "attempt-1", ch: "ir", score: 1, total: 2, wrong: ["ir-q02"], at: 1000 }]),
     "cs-bm": JSON.stringify([{ id: "bm-1", label: "Binary prefixes" }]),
     "cs-notes": JSON.stringify({ ir: "My revision notes" }),
-    "cs-papers": JSON.stringify([{ id: "paper-1", paper: "P1", session: "M/J", q: "1", ch: "ir", mo: 2, mt: 3, at: 1000 }]),
+    "cs-papers": JSON.stringify([{ id: "paper-1", paper: "P1", session: "M/J", q: "1", ch: "ir", mo: "2", mt: "3", at: 1000 }]),
     "cs-open": JSON.stringify(["intro"]), "cs-last": JSON.stringify("ir"),
     "cs-ws": JSON.stringify([{ topic: "Teacher worksheet" }]), "cs-wslimit": "10"
   });
@@ -55,6 +55,7 @@ run("maps valid local progress into canonical sync rows", () => {
   assert.deepEqual(Array.from(rows.get("qa|attempt-1").row.wrong_ids), ["ir-q02"]);
   assert.equal(rows.get("bm|bm-1").row.label, "Binary prefixes");
   assert.equal(rows.get("nt|ir").row.body, "My revision notes");
+  assert.equal(rows.get("pp|paper-1").row.marks_obtained, 2);
   assert.equal(rows.get("pp|paper-1").row.marks_total, 3);
   assert.equal(rows.get("pf|last").row.value, "ir");
 });
