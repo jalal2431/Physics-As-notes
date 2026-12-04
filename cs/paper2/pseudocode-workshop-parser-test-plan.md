@@ -278,7 +278,7 @@ The current grammar has **68 named productions**. Every production must have at 
 | PR14 | `literal` | integer, real, CHAR or supported DATE literal | operator-only or identifier-only token |
 | PR15 | `letter` | A or z | digit or punctuation as identifier start |
 | PR16 | `digit` | 0 or 9 | alphabetic character in numeric literal |
-| PR17 | `comment` | // comment followed by newline | unterminated delimiter is not a comment form |
+| PR17 | `comment` | // comment followed by newline or EOF | a single `/` is division, not a comment start |
 | PR18 | `newline` | LF, CRLF or CR | missing line boundary between line statements |
 | PR19 | `lineSeparators` | one or more NEWLINE tokens | zero separators where grammar requires a new line |
 | PR20 | `program` | empty program or valid top-level statement | malformed/incomplete top-level construct |
