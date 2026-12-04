@@ -40,7 +40,7 @@ The Chapter 1 bank includes: one’s- and two’s-complement representations, in
 - Sound sampling rate/resolution, channels and raw data-size calculations.
 - Lossy/lossless compression and RLE.
 
-Evidence is present in the 15 MCQs and 13 structured questions in `cs/chapter.js`. The interactive chapter tools and its practice bank are separate from the three array-based chapter banks.
+Evidence is present in the 16 MCQs and 14 structured questions in `cs/chapter.js`. The interactive chapter tools and its practice bank are separate from the three array-based chapter banks.
 
 ### 2. Communication
 
@@ -91,7 +91,7 @@ The latest additions strengthen explicit ALU/CU/IAS, bus, VGA and general-purpos
 
 For Chapter 1, the audit handles its object-based MCQ/structured format; the other three banks use their existing array-based format.
 
-Latest CI structural result: **279 Paper 1 source-audit checks passed** on workshop commit `755ca2fbf88f77aa083fc424b6d0d7697acbfcc4`, workflow run `47375550879`. The same run passed 411/411 lexer, parser and semantic tests, the transactional backup tests, and four local sync-state resilience tests.
+Latest explicit CI structural count: **290 Paper 1 source-audit checks passed** on workflow run `47380430904`, tested source SHA `be1a32abb65ad0abaf67c559744d6d457ea90da4`. That run also passed 83/83 lexer, 128/128 parser and 203/203 semantic tests (414/414 combined), 19 transactional backup tests and 12 local sync-state resilience tests. The later PR regression run `47383731634` also completed successfully against the release snapshot.
 
 **Important:** these checks validate source structure and inventory, not subject correctness. They cannot prove that the selected MCQ answer is right, that every distractor is unambiguous, that each suggested marking point deserves the stated mark, or that the question demand is appropriate for the current syllabus. Those require item-by-item examiner-style review.
 
