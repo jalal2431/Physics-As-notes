@@ -7,9 +7,9 @@
 
 | Layer | Direct tests | Result |
 |---|---:|---:|
-| Lexer | 77 | 77 passed |
-| Parser | 81 | 81 passed |
-| Semantic analyser | 97 | 97 passed |
+| Lexer | 81 | 81 passed |
+| Parser | 123 | 123 passed |
+| Semantic analyser | 129 | 129 passed |
 
 Tests were executed directly against the current source files. This is not a claim that GitHub Actions/CI ran.
 
@@ -45,7 +45,7 @@ Tests were executed directly against the current source files. This is not a cla
 | SEM26 | APPEND preserves existing lines | Top-level APPEND mode is statically accepted for WRITEFILE | Runtime persistence/append semantics and virtual file-system tests |
 | SEM27 | READFILE destination is STRING | Static STRING target and top-level READ mode checks implemented | Runtime line reading and routine/interprocedural file state |
 | SEM28 | EOF empty/no-remaining-line behaviour | Function signature, STRING file identifier and top-level READ-open state checks implemented | Runtime file cursor behaviour |
-| SEM29 | File open/read/write/close lifecycle | Branch-aware top-level and routine/interprocedural static mode-flow implemented; FILECALL01–FILECALL20 pass | Runtime lifecycle and actual file I/O |
+| SEM29 | File open/read/write/close lifecycle | Branch-aware top-level and routine/interprocedural static mode-flow implemented; FILECALL01–FILECALL29 pass | Runtime lifecycle and actual file I/O |
 | SEM30 | Guide core built-in signatures | Static registry implemented | Complete argument edge-case tests |
 | SEM31 | RAND range | Signature/type check implemented; guide range documented as [0,x) | Random runtime and boundary tests |
 | SEM32 | Task-stated DATE formats | Lexer/parser option implemented; case-insensitive tokens, consistent / - . separators, any dd/mm/yyyy order | More exam-specific format fixtures |
@@ -88,10 +88,9 @@ Options include insertFunctions, an array of active Insert signatures. Example:
 
 Guide functions are always present. Additional functions exist only when supplied in the active Insert metadata. Historical functions are not a universal global built-in list.
 
-Current static coverage includes declarations, scalar/array/record types, expression typing, assignments, conditions, loops, CASE label compatibility, routine signatures/calls/returns, BYREF assignability, file identifier types, WRITEFILE STRING data, and branch-aware top-level file open/mode/close tracking.
+Current static coverage includes declarations, scalar/array/record types, expression typing, assignments, BOOLEAN conditions, loops, CASE label compatibility, routine signatures/calls/returns, BYREF assignability, file identifier types, WRITEFILE STRING data, and branch-aware top-level plus routine/interprocedural file open/mode/close tracking.
 
 Not implemented:
-- interprocedural file open-mode lifecycle analysis inside procedures/functions;
 - virtual file system or real file I/O;
 - execution, INPUT/OUTPUT runtime, debugger or worker;
 - runtime numeric overflow and arithmetic;
@@ -227,3 +226,8 @@ Fixed CASE branch parsing to accept its first statement on the line following th
 Added seven direct semantic tests: IF, WHILE and UNTIL conditions must be BOOLEAN; mixed INTEGER/REAL relational operands are accepted; function RETURN values must match declared return types; function arguments must match parameter types; and BYREF procedure arguments must be assignable variables. These tests exercise existing checks; no implementation defect was exposed, so no analyser code change was necessary.
 
 Latest direct-source suites: lexer **81/81**, parser **123/123**, semantic analyser **129/129** (**333/333** total, zero failures). Executed in an isolated JavaScript runtime from fetched committed source, not CI.
+
+
+## Latest semantic verification — 4 December 2026
+
+The current direct suites are lexer **81/81**, parser **123/123**, semantic analyser **129/129** (**333/333** total). Seven new semantic regressions verify BOOLEAN IF/WHILE/UNTIL conditions, mixed INTEGER/REAL relational comparisons, function return-type matching, function argument-type matching, and BYREF actual-argument assignability. The new cases passed against the existing analyser; no code change was needed. Tests were executed in an isolated JavaScript runtime from fetched committed source, not CI.
