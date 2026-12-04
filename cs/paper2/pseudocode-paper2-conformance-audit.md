@@ -418,3 +418,10 @@ Added 19 semantic regressions across two batches:
 The current analyser passed all new cases without implementation changes. Latest direct-source test totals: lexer **81/81**, parser **123/123**, semantic analyser **153/153** (**357/357** total, zero failures). Tests were executed in an isolated JavaScript runtime from fetched committed source, not CI.
 
 Important Insert metadata contract: each ordinary parameter is currently represented as `{ type: "STRING" }` (or `{ types: ["INTEGER", "REAL"] }` for an accepted type union); `returnType` is a scalar type name. File identifiers use `{ kind: "fileIdentifier" }`. This metadata schema should be documented at the call site and validated before production use.
+
+
+## Active Insert metadata edge-case verification — 4 December 2026
+
+Added four more regressions: accepted parameter type unions, rejection outside a union, enforcement of an Insert function's return type at the assignment site, and prevention of an active Insert entry from silently replacing a guide core function. All four pass without analyser code changes.
+
+Cumulative new coverage in this record/Insert audit: **23 tests**. Latest direct-source totals: lexer **81/81**, parser **123/123**, semantic analyser **157/157** (**361/361** total, zero failures). This is isolated direct-source execution, not CI.
