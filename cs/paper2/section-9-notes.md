@@ -701,6 +701,23 @@ For this chapter, recognise these common forms:
 
 The official Cambridge pseudocode guide and examination Insert control exact syntax and available built-in functions. Detailed syntax, declarations, types, operators, procedures and functions are taught in Chapter 3.
 
+### Cambridge pseudocode presentation conventions
+
+Use the guide's presentation style when writing answers:
+
+| Feature | Cambridge convention |
+|---|---|
+| Keywords | Write in UPPER CASE, e.g. `IF`, `WHILE`, `PROCEDURE` |
+| Identifiers | Use mixed case, e.g. `TotalToPay` or `NumberOfPlayers` |
+| Identifier characters | Use letters, digits and underscore; the first character must be a letter |
+| Identifier case | Identifiers are case-insensitive, so `Count` and `COUNT` refer to the same identifier |
+| Indentation | Indent statements inside a block consistently (normally three spaces) |
+| Comments | Begin each comment line with `//`; the comment continues to the end of that line |
+
+Do not use a reserved keyword as an identifier. Choose names that explain the value or purpose of a module. A conventional single-letter name such as `i` may be suitable for an array index when its role is clear.
+
+Indentation is not a substitute for block terminators: use the required `ENDIF`, `ENDCASE`, `NEXT`, `ENDWHILE`, `ENDPROCEDURE` or `ENDFUNCTION` as appropriate. Comments explain the algorithm but are not executable statements.
+
 ### Pseudocode quality checklist
 
 - Are all required inputs obtained?
