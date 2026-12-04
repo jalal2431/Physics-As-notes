@@ -60,3 +60,32 @@ Re-fetched the saved lexer and test files from GitHub and executed them together
 - Scanned fenced code examples in Sections 9–12 notes: 224 code blocks, approximately 1,362 code lines.
 - No matches for selected out-of-scope/non-Cambridge forms: WHILE ... DO, BYVALUE, ELSEIF, prompt arguments embedded in INPUT, multiple identifiers in one DECLARE, RANDOM-file syntax, OOP declarations or DECLARE ... : FILE.
 - This is a heuristic pattern scan only, not parser execution or a complete semantic proof. Lexer remains 46/46; parser/interpreter remain unimplemented.
+
+
+## 44. Full Paper 2 skills and official guide semantic cross-check — 4 December 2026
+
+### Official sources rechecked
+- Cambridge 9618 2027–2029 Pseudocode Guide, Version 1 (September 2024): sections 1–9.1 contain Paper 2-relevant conventions and syntax; sections 9.2 random files and 10 OOP are A2 material.
+- Cambridge 9618 2027–2029 syllabus, Version 1 (September 2024): Paper 2 assesses Sections 9–12. AS Section 10.1 explicitly lists INTEGER, REAL, CHAR, STRING, BOOLEAN, DATE, ARRAY and FILE in its pseudocode data-type parenthesis; Section 10.4 says stack/queue/linked-list pseudocode implementation is not required.
+- The qualification page links the 2027–2029 syllabus, update and guide; the base syllabus PDF identifies Version 1. Do not label the base syllabus Version 2.
+
+### Paper 2 coverage clarified
+The grammar is only one layer. Notes/practice must also cover Section 9 abstraction, decomposition, identifier tables, structured English, flowcharts and stepwise refinement; Section 10 records, array bounds, 1D/2D arrays, bubble sort, linear search, text files and conceptual ADTs; Section 11 programming constructs, procedures/functions and efficient pseudocode; Section 12 life cycles, structure charts, state-transition diagrams, testing and maintenance.
+
+### Guide-derived semantic requirements
+- / always returns REAL even for integer operands.
+- Whole-array assignment requires same size and element type; slice assignment is not allowed.
+- CASE branches execute in order, first match only; OTHERWISE is final.
+- FOR bounds/control/STEP are INTEGER; bounds inclusive; negative STEP allowed; NEXT identifier should match.
+- REPEAT executes at least once; WHILE may execute zero times.
+- RETURN exits a function immediately; BYREF not permitted for function parameters; BYVAL default and mode marker can continue across parameters.
+- Text file WRITE creates/truncates; APPEND preserves and adds; READFILE destination is STRING; EOF is TRUE for empty file/no remaining lines.
+- Built-in signatures: RIGHT(STRING,INTEGER)->STRING; LENGTH(STRING)->INTEGER; MID(STRING,INTEGER,INTEGER)->STRING; LCASE(CHAR)->CHAR; UCASE(CHAR)->CHAR; INT(REAL)->INTEGER; RAND(INTEGER)->REAL; EOF(fileIdentifier)->BOOLEAN.
+- These semantic rules need parser/runtime tests; lexer token success alone cannot prove them.
+
+### Verification and limitations
+- Re-fetched latest lexer and tests; direct execution: 46/46 passed.
+- Grammar has 68 productions; parser remains unimplemented.
+- The 224 code-block scan is heuristic; no parser has checked those examples.
+- FILE remains unresolved: syllabus names it as a pseudocode data type, guide text-file syntax uses filename STRING literals or STRING variables and does not show FILE-typed declaration syntax. Do not silently drop or invent that syntax.
+- No parser, AST, semantic analyser, interpreter, worker, UI, or production deployment has been implemented.
