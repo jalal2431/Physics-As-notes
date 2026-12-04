@@ -13,6 +13,11 @@ run("rejects unknown keys", () => assert.equal(Backup.validate({ "cs-l0": {} }, 
 run("rejects malformed objective progress", () => assert.equal(Backup.validate({ "cs-lo": { ir: "done" } }, KEYS), false));
 run("rejects malformed quiz history", () => assert.equal(Backup.validate({ "cs-qh": [null] }, KEYS), false));
 run("rejects oversized notes", () => assert.equal(Backup.validate({ "cs-notes": { ir: "x".repeat(20001) } }, KEYS), false));
+run("rejects oversized nested preference values", () => assert.equal(Backup.validate({ "cs-open": { payload: "x".repeat(20001) } }, KEYS), false));
+run("rejects excessive nesting", () => { let value = "end"; for (let i = 0; i < 12; i++) value = { child: value }; assert.equal(Backup.validate({ "cs-open": value }, KEYS), false); });
+run("rejects oversized collections", () => assert.equal(Backup.validate({ "cs-ws": Array.from({ length: 5001 }, () => ({})) }, KEYS), false));
+run("rejects non-finite numbers", () => assert.equal(Backup.validate({ "cs-wslimit": NaN }, KEYS), false));
+run("rejects prototype-sensitive object keys", () => assert.equal(Backup.validate(JSON.parse('{"cs-open":{"__proto__":{"polluted":true}}}'), KEYS), false));
 run("replaces CS allowlist and clears omitted CS keys", () => {
   const db = storage({ "cs-lo": '{"ir":["done"]}', "cs-ws": "[]", "maths-progress": "keep" });
   Backup.replace(db, KEYS, { "cs-notes": { ir: "new note" } });
