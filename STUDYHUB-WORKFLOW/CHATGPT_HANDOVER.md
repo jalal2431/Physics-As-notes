@@ -847,3 +847,13 @@ Four context-dependent data-structure answers were tested with their stated surr
 - All four chapter pages re-fetched and checked: exact ordered text-block parity S9 24/24, S10 75/75, S11 98/98, S12 19/19 (Mermaid excluded); zero duplicate IDs and zero broken in-page anchors.
 - No pseudocode workshop source changed and no new 371/371 run is claimed. Existing recorded direct-source baseline remains 371/371, not CI.
 - No production changes, merges or deployments.
+
+
+## 4 December 2026 — latest continuation: FOR STEP correction
+
+- Paper 2 branch: `cs/paper2-notes`.
+- Corrected a Section 11 FOR-loop rule that had been stated too broadly. The no-STEP form does not execute when start > end; an explicit negative STEP supports descending sequences, as shown by Cambridge's guide §7.1.
+- Updated Section 11 Markdown and HTML together. Official source: 2027–2029 pseudocode guide, §7.1, PDF p. 20: https://www.cambridgeinternational.org/Images/721401-2027-2029-pseudocode-guide.pdf.
+- Revalidated all four chapter pairs: S9 24/24, S10 75/75, S11 98/98, S12 19/19 ordered code blocks match; Mermaid excluded; zero duplicate IDs and zero broken anchors.
+- No workshop source changed; no new regression run is claimed. Existing recorded direct-source baseline remains 371/371, not CI.
+- No merge, production change or deployment. Next: continue Section 10–12 question-level audit, then map and audit Paper 1 Chapters 1–4 branches before any release preparation.
