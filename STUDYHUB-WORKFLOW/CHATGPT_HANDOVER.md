@@ -1325,3 +1325,11 @@ These are separate unfinished workstreams and should remain until separately rev
 - Targeted answer-key regression checks now include Chapter 1 binary/denary/hex/BCD, signed ranges, Unicode, sampling and bitmap/audio size calculations; Communication bit-rate/subnetting/CSMA-CD; Hardware buffer arithmetic; Processor branch/indexed traces and fetch register-transfer notation.
 - Latest successful CI: run `47387287405`, SHA `2396cb40a2d2a6c6ca795f306c9efc50c90538ce`: pseudocode 414/414; backup 19; chapter storage/redirect 26; sync 12; Paper 1 audit 341.
 - Still not claimed: independent examiner approval of every distractor/mark allocation, browser/mobile/keyboard acceptance, or live Supabase sign-up/reset/save/reload/cross-device acceptance.
+
+## Final tree and repository inventory — 4 December 2026
+
+- The current release candidate contains all **258 files** present on the CS development branch; there are no source-branch-only paths.
+- All **17 CS JavaScript files** are blob-identical between the development branch and the release candidate.
+- All other shared paths outside the Maths folders are also identical. The only tree differences are 14 Maths files where the candidate deliberately preserves the newer current-main Maths Chapter 4 work and its source/data/tests.
+- Repository inventory at this checkpoint: **29 branches**, **one open PR (#21)**. PRs #1–#20 are closed; #1–#9 and #11–#19 merged, #10 and #20 closed without merge.
+- The post-release cleanup plan leaves main plus three unrelated unfinished branches (`ai-team/operating-handbook`, `ai-team/phase-0-foundation`, `chapter-6-wip`). Merged/superseded/no-diff branches are queued for deletion after the approved release, not before it.
