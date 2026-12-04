@@ -172,7 +172,7 @@ window.addEventListener('beforeunload',()=>{if(user&&Object.keys(getDirty()).len
 
 /* ---------- public API ---------- */
 const SITE=()=>location.origin+location.pathname.replace(/[^/]*$/,'')+'index.html';
-function requireCloud(){if(!configured||!sb)throw new Error('Cloud sign-in is not configured on this copy. Your progress remains saved locally.');}
+function requireCloud(){if(!configured)throw new Error('Cloud sign-in is not configured on this copy. Your progress remains saved locally.');if(!sb)throw new Error('The cloud library could not load. Your progress remains saved locally; check your connection and reload.');}
 const ASP=window.ASPSync={
   configured,onImportPrompt:null,refreshHint:false,
   state:()=>state,user:()=>user,
