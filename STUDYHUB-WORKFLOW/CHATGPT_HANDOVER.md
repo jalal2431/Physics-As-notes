@@ -1166,3 +1166,8 @@ Inspected the complete repository tree at the current Paper 2 branch (276 paths;
 - Added an automated source audit: all MCQ options, indexes and explanations; structured answers and mark labels; exact counts and mark totals. CI run `47359717623` passed 409/409 pseudocode tests, 9/9 backup tests and 115 Paper 1 audit checks, plus JavaScript syntax checks.
 - The three active CS branches retain separate histories. Shared dashboard, sync, backup and HTML files were synchronized; Paper 1 audit test parity was aligned.
 - No merge, rebase, deployment, database mutation or branch deletion. Browser acceptance and verified Insert-source integration remain outstanding.
+
+
+### Live branch snapshot after external main update — 4 December 2026
+
+A fresh comparison shows that `main` advanced independently by one commit, `7acf28ecaa80424afedb1d99f29539daf46dbb1a` (Physics Chapter 4: Circular measure). None of the working branches includes that commit yet. Current ahead/behind counts are Paper 1 **164/1**, Paper 2 **723/1**, workshop **839/1**, AI handbook **103/1**. This is an external main-branch change, not a merge performed during this audit. Do not rebase or merge it automatically; assess the Physics-only change during the eventual integration plan.
