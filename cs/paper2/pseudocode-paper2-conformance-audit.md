@@ -166,3 +166,20 @@ A new static integration check extracted every fenced Markdown block labelled te
 All ten failures were manually inspected and are not pseudocode: Section 10 contains two delimited/encrypted data-line examples and six stack/queue/linked-list diagrams; Section 11 contains a structure-chart tree; Section 12 contains a structure-chart tree. No actual pseudocode example was identified among the failures. This is a lexer-only integration check: it does not establish grammar acceptance, type correctness or algorithmic correctness. It also does not mean every one of the 200 lexed blocks is a complete standalone program; many are fragments.
 
 The Markdown chapter files were re-fetched from the current notes branch. A separate targeted vocabulary scan also found the expected Section 9–12 syllabus terms in their relevant chapters, but word presence is not a depth/accuracy review. The 224-block historical scan count includes additional fenced blocks in other languages; the 210 count above is the exact subset passed to the pseudocode lexer.
+
+
+## Markdown/HTML chapter rendering parity — 4 December 2026
+
+The four Markdown chapter files and their paired HTML pages were re-fetched and their code-block counts compared. Every fenced Markdown block has a corresponding HTML PRE block:
+
+| Chapter | Markdown fenced blocks | HTML PRE blocks | Result |
+|---|---:|---:|---|
+| Section 9 | 28 | 28 | Match |
+| Section 10 | 71 | 71 | Match |
+| Section 11 | 100 | 100 | Match |
+| Section 12 | 25 | 25 | Match |
+| **Total** | **224** | **224** | **Match** |
+
+This verifies code-block count parity only, not byte-for-byte equivalence or visual/browser rendering. Heading counts differ because the quick comparison counted only HTML h1–h3 while Markdown includes deeper heading levels.
+
+**Workshop branch checkpoint at this audit:** fad0b8ac52ea85a000ceb9324274670ff0b294f5. **Lexer suite:** 50/50 direct tests passed. **Chapter lexer integration:** 200/210 candidate text/pseudocode fences accepted; all ten failures manually classified as non-pseudocode diagrams/data examples.
