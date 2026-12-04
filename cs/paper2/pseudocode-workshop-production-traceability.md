@@ -6,10 +6,10 @@
 ## Current verified baseline
 
 - Grammar: 68 named productions.
-- Lexer suite: 77/77 passing.
-- Parser suite: 105/105 passing.
-- Static semantic suite: 120/120 passing (tracked separately from grammar production coverage).
-- Four-chapter syntax integration: 210 text fences = 167 complete programs, 13 standalone expressions, 3 expression lists, and 27 deliberately schematic/incomplete/non-source teaching blocks.
+- Lexer suite: **81/81** latest recorded direct tests.
+- Parser suite: **123/123** latest recorded direct tests.
+- Static semantic suite: **167/167** latest recorded direct tests (tracked separately from grammar production coverage).
+- Four-chapter syntax integration: latest recorded extraction is 210 text fences = 167 complete programs, 13 standalone expressions, 3 expression lists, and 27 deliberately schematic/incomplete/non-source teaching blocks.
 - The parser is syntax-only. This matrix does not prove type correctness, runtime behaviour, algorithm correctness or full Paper 2 syllabus coverage.
 - “Direct” means a named test specifically exercises the production or its central construct. “Indirect” means the production is exercised through a containing production. “Partial” means at least one important positive/negative path remains to be added.
 
