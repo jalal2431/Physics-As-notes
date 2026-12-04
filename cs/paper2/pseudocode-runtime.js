@@ -5,7 +5,7 @@
 (function(root){
 'use strict';
 function key(s){return String(s||'').toUpperCase();}
-function clone(v){if(v===null||typeof v!=='object')return v;if(Array.isArray(v))return v.map(clone);if(v.kind==='array')return v;if(v.kind==='record')return v;var o={};Object.keys(v).forEach(k=>o[k]=clone(v[k]));return o;}
+function clone(v){if(v===null||typeof v!=='object')return v;if(Array.isArray(v))return v.map(clone);var o=Object.create(Object.getPrototypeOf(v)===null?null:Object.prototype);Object.keys(v).forEach(k=>o[k]=clone(v[k]));return o;}
 function RuntimeError(message,node,code){this.name='PseudocodeRuntimeError';this.message=message;this.code=code||'RUNTIME_ERROR';this.line=node&&node.span&&node.span.start?node.span.start.line:1;this.column=node&&node.span&&node.span.start?node.span.start.column:1;}
 RuntimeError.prototype=Object.create(Error.prototype);RuntimeError.prototype.constructor=RuntimeError;
 function env(parent){return {parent:parent||null,cells:Object.create(null)};}
@@ -107,7 +107,7 @@ function createRuntime(ast,options){
   if(t==='BOOLEAN'&&typeof value!=='boolean')fail('A BOOLEAN variable requires TRUE or FALSE.',node||target,'RUNTIME_TYPE');
   if(t==='CHAR'&&(typeof value!=='string'||value.length!==1))fail('A CHAR variable requires exactly one character.',node||target,'RUNTIME_TYPE');
   if(t==='STRING'&&typeof value!=='string')fail('A STRING variable requires text.',node||target,'RUNTIME_TYPE');
-  c.value=value;
+  c.value=clone(value);
  }
  function fileName(node,e){var v=node.type==='Literal'?node.value:evaluate(node,e);if(typeof v!=='string'||!v)fail('A text-file identifier must resolve to a non-empty STRING.',node,'RUNTIME_FILE');return v;}
  function fileHandle(node,e){var n=fileName(node,e),h=handles[key(n)];if(!h)fail('File '+n+' is not open.',node,'RUNTIME_FILE');return h;}
