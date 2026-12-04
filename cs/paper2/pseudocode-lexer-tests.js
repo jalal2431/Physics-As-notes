@@ -220,6 +220,16 @@ var PseudocodeLexerTests = (function () {
       return throws("''", "exactly one character", 1, 1);
     });
 
+    test("STRING literal cannot cross a physical newline", function () {
+      try {
+        PseudocodeLexer.lex('"hello\nworld"');
+        return "Expected newline-crossing STRING rejection";
+      } catch (error) {
+        return error.name === "PseudocodeLexError" &&
+          error.message.indexOf("Unterminated STRING") !== -1;
+      }
+    });
+
     test("unterminated STRING rejected", function () {
       return throws('"hello', "Unterminated STRING", 1, 1);
     });
