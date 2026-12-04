@@ -35,6 +35,7 @@ function scalarDefault(t){switch(key(t)){case'INTEGER':case'REAL':return 0;case'
 function cell(value,type,constant){return {value:value,type:type||{kind:'scalar',name:'UNKNOWN'},constant:!!constant};}
 function format(v){if(v===true)return'TRUE';if(v===false)return'FALSE';if(v===null||v===undefined)return'';if(typeof v==='number'&&!Number.isFinite(v))return String(v);return String(v);}
 function safeNumber(n,node){if(!Number.isFinite(n)||Math.abs(n)>Number.MAX_SAFE_INTEGER)throw new RuntimeError('The numeric result is outside the supported range.',node,'RUNTIME_NUMERIC_RANGE');return n;}
+function dateOrder(value){if(typeof value!=='string')return null;var p=value.split('/');if(p.length!==3||p[0].length!==2||p[1].length!==2||p[2].length!==4||!p.every(x=>/^[0-9]+$/.test(x)))return null;var day=Number(p[0]),month=Number(p[1]),year=Number(p[2]);if(year<1)return null;var d=new Date(0);d.setUTCFullYear(year,month-1,day);d.setUTCHours(0,0,0,0);if(d.getUTCFullYear()!==year||d.getUTCMonth()!==month-1||d.getUTCDate()!==day)return null;return year*10000+month*100+day;}
 function createRuntime(ast,options){
  options=options||{};
  var maxSteps=Math.min(50000,Math.max(100,Number(options.maxSteps)||10000));
@@ -59,6 +60,7 @@ function createRuntime(ast,options){
     var op=String(node.operator).toUpperCase(),a=evaluate(node.left,e);
     if(op==='AND'&&!a)return false;if(op==='OR'&&a)return true;
     var b=evaluate(node.right,e);
+    if(['=','<>','<','>','<=','>='].indexOf(op)!==-1){var leftCell=expressionCell(node.left,e),rightCell=expressionCell(node.right,e);if(leftCell&&rightCell&&leftCell.type&&rightCell.type&&leftCell.type.name==='DATE'&&rightCell.type.name==='DATE'){var leftDate=dateOrder(a),rightDate=dateOrder(b);if(leftDate===null||rightDate===null)fail('DATE values must be valid calendar dates before comparison.',node,'RUNTIME_DATE');switch(op){case'=':return leftDate===rightDate;case'<>':return leftDate!==rightDate;case'<':return leftDate<rightDate;case'>':return leftDate>rightDate;case'<=':return leftDate<=rightDate;case'>=':return leftDate>=rightDate;}}}
     switch(op){
      case'+':return safeNumber(Number(a)+Number(b),node);
      case'-':return safeNumber(Number(a)-Number(b),node);
@@ -119,6 +121,7 @@ function createRuntime(ast,options){
   }
   fail('Invalid assignment target.',target,'RUNTIME_TARGET');
  }
+ function expressionCell(node,e){if(!node)return null;if(node.type==='ParenthesizedExpression')return expressionCell(node.expression,e);if(node.type==='Identifier'||node.type==='ArrayAccess'||node.type==='FieldAccess')return getCell(node,e);return null;}
  function assign(target,value,e,node){
   var c=getCell(target,e);if(c.constant)fail('A CONSTANT cannot be changed.',node||target,'RUNTIME_CONSTANT');
   var t=c.type&&c.type.name;
@@ -127,6 +130,7 @@ function createRuntime(ast,options){
   if(t==='BOOLEAN'&&typeof value!=='boolean')fail('A BOOLEAN variable requires TRUE or FALSE.',node||target,'RUNTIME_TYPE');
   if(t==='CHAR'&&(typeof value!=='string'||value.length!==1))fail('A CHAR variable requires exactly one character.',node||target,'RUNTIME_TYPE');
   if(t==='STRING'&&typeof value!=='string')fail('A STRING variable requires text.',node||target,'RUNTIME_TYPE');
+  if(t==='DATE'&&value!==null&&dateOrder(value)===null)fail('A DATE variable requires a valid calendar date in dd/mm/yyyy form.',node||target,'RUNTIME_TYPE');
   c.value=copyValue(value,c.type);
  }
  function fileName(node,e){var v=node.type==='Literal'?node.value:evaluate(node,e);if(typeof v!=='string'||!v)fail('A text-file identifier must resolve to a non-empty STRING.',node,'RUNTIME_FILE');return v;}
@@ -250,7 +254,7 @@ function createRuntime(ast,options){
    case'REAL':if(!/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(s.trim()))fail('Input "'+s+'" is not a valid REAL.',node,'RUNTIME_INPUT_TYPE');return safeNumber(Number(s),node);
    case'BOOLEAN':if(/^TRUE$/i.test(s.trim()))return true;if(/^FALSE$/i.test(s.trim()))return false;fail('Input must be TRUE or FALSE for a BOOLEAN variable.',node,'RUNTIME_INPUT_TYPE');break;
    case'CHAR':if(s.length!==1)fail('Input must contain exactly one character for a CHAR variable.',node,'RUNTIME_INPUT_TYPE');return s;
-   case'DATE':if(!/^\d{2}\/\d{2}\/\d{4}$/.test(s))fail('DATE input must use dd/mm/yyyy.',node,'RUNTIME_INPUT_TYPE');var d=s.split('/').map(Number);if(d[2]<1)fail('DATE year must be at least 0001.',node,'RUNTIME_INPUT_TYPE');var dt=new Date(0);dt.setFullYear(d[2],d[1]-1,d[0]);dt.setHours(0,0,0,0);if(dt.getFullYear()!==d[2]||dt.getMonth()!==d[1]-1||dt.getDate()!==d[0])fail('Input is not a valid calendar date.',node,'RUNTIME_INPUT_TYPE');return s;
+   case'DATE':if(dateOrder(s)===null)fail('DATE input must be a valid calendar date in dd/mm/yyyy form.',node,'RUNTIME_INPUT_TYPE');return s;
    case'STRING':return s;
    default:return s;
   }
