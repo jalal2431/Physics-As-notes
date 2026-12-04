@@ -1978,3 +1978,16 @@ A fresh check of the official Cambridge 2027–2029 documents found a version-la
 - For SEM39, the guide says constants are normally declared at the start unless it is desirable to restrict their scope. It does not state a general same-name local/global variable shadowing or nested-block scope policy. Keep that convention unresolved; do not enforce a guessed shadowing rule.
 
 Official sources: 2027–2029 syllabus PDF (change-history page 48); 2027–2029 Pseudocode Guide for Teachers (Version 1, cover and Section 1.4).
+
+
+## 2026-12-04 — Routine-local constant scope and 400-case regression pass
+
+- Added three SEM39 tests: routine-local CONSTANT is visible in its own ARRAY bounds; it does not leak into another routine; a global CONSTANT is visible inside a routine.
+- Current named tests: lexer **83**, parser **128**, semantic analyser **189** (**400 total**); all 400 names are unique.
+- Successful CI run **47350435770**, tested source commit `2410109edd9115906ed36b0a7e4dfb32abbf4121`: lexer 83/83, parser 128/128, semantic 189/189; **400/400 passed, zero failures**.
+- Re-fetched all six lexer/parser/semantic implementation and test files at the tested commit and current branch head; all six blob SHAs match exactly. Later commits changed documentation only.
+- SEM39 now documents routine-local/global variable and constant lookup. Same-name shadowing and nested-block scope remain unresolved because the official guide does not define those policies; no guessed rule is enforced.
+- The PR01–PR68 appendix remains 68 production rows, 205 exact references, 163 unique referenced names, zero unmatched references.
+- Cambridge source refresh: the current 2027–2029 syllabus PDF's change-history page identifies Version 3 (October 2026), whose only stated change is a page-43 weblink. Its cover and the separate update notice still say Version 2, so this is recorded as a metadata inconsistency. The 2027–2029 Pseudocode Guide remains Version 1 (September 2024).
+- PR19 line-wrap tests are implementation robustness tests; the guide only says continuation lines should align and are not numbered, not which exact break positions are allowed.
+- The successful suite remains static lexer/parser/semantic regression testing, not actual runtime execution, file I/O, debugger, browser or accessibility acceptance.
