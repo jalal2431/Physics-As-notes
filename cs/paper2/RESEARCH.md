@@ -2069,3 +2069,12 @@ The current `section-12-notes.md` contains **49** checklist entries, not 47. The
 - Successful GitHub Actions run **#249** at code head `50b886a3121a382bb2d1fed25a43c413cfa231bc`: all workflow steps passed, including dashboard classifier assertions, Section 12 behaviour, pseudocode checker/runtime and 414/414 lexer/parser/semantic assertions.
 - PR #23 remains a draft and is not published. Current branch comparison: 143 commits ahead of `main`, 0 behind, 29 changed files. Root `index.html`, production database, hosting and deployment configuration remain untouched.
 - Source-level keyboard controls are implemented, but live mobile/browser acceptance, screen-reader testing, teacher review and timed student trial remain outstanding.
+
+
+## 2026-12-05 — DATE runtime comparison correction
+
+- Source review found that the semantic analyser permits relational comparisons between same-typed DATE expressions, while the runtime had been comparing their `dd/mm/yyyy` strings lexicographically. That produced incorrect ordering across month/year boundaries.
+- Added calendar-date normalization to a sortable `YYYYMMDD` value for DATE-to-DATE relational operators. The runtime validates DATE input and assignment with the same calendar-date rule; variable, array-element, record-field and user-defined DATE-returning function operands can expose their DATE type to the comparison path.
+- Added regression cases for comparisons across year boundaries in both directions, a user-defined function returning DATE, and rejection of an invalid DATE assignment. Existing leap-day, invalid-date, year-0001 and year-0000 cases remain.
+- The official guide defines DATE as a valid calendar date and separately defines relational operators. Chronological ordering is the runtime's interpretation for comparing two DATE values, not a separately quoted worked example from the guide.
+- Successful GitHub Actions run **#258** at code head `7f9dd0b2b490122eb7e8dc0cff1f44ada435423a`: all workflow steps passed, including runtime acceptance, dashboard and Section 12 tests, and 414/414 lexer/parser/semantic assertions.
