@@ -1,6 +1,6 @@
 # Interprocedural file-lifecycle analysis design
 
-**Status:** Implemented on 4 December 2026; FILECALL01–FILECALL18 pass in the direct semantic suite.  
+**Status:** Implemented on 4 December 2026; FILECALL01–FILECALL20 pass in the direct semantic suite.  
 **Scope:** Cambridge 9618 Paper 2 text-file statements and the active workshop semantic analyser.  
 **Branch:** `cs/pseudocode-workshop`  
 **Evidence source:** Direct probes against the committed parser and semantic analyser on 4 December 2026.
@@ -122,3 +122,6 @@ Passing these static checks does not implement or verify actual file contents, W
 The design has been implemented in `pseudocode-semantic-analyser.js`. The analyser now creates a routine call frame, binds STRING filename parameters to caller file identities, qualifies local STRING variables, and runs procedure/function file statements against the caller's current state. It also handles user-defined function calls inside expressions, BYVAL/BYREF filename reassignment, nested calls and recursive-call widening.
 
 All FILECALL01–FILECALL18 regression cases pass. The full direct suites currently pass: lexer 77/77, parser 81/81 and semantic analyser 95/95. This does not implement a virtual file system or runtime I/O; those remain later work.
+
+
+Additional return-flow cases FILECALL19–FILECALL20 verify that file operations after an IF/CASE which returns on every path are unreachable and do not create false file-leak diagnostics. The analyser stops processing a block after a direct RETURN or a construct that returns on all paths. One-branch early returns continue to merge conservatively.
