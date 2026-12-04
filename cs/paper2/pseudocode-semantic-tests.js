@@ -582,6 +582,11 @@
       return noErrors(analyze(source));
     });
 
+    test("FILECALL31 WHILE FALSE does not change file state", function () {
+      var source = "DECLARE Line : STRING\nWHILE FALSE\nOPENFILE \"a.txt\" FOR READ\nENDWHILE\nOPENFILE \"a.txt\" FOR READ\nREADFILE \"a.txt\", Line\nCLOSEFILE \"a.txt\"";
+      return noErrors(analyze(source));
+    });
+
 
     test("array lower bound greater than upper bound is diagnosed", function () {
       return hasCode(analyze("DECLARE A : ARRAY[3:1] OF INTEGER"), "SEM005");

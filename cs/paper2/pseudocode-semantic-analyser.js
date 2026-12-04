@@ -1039,6 +1039,8 @@
           return;
         case "WhileStatement":
           this.analyzeFileExpression(node.condition, state, scope, context);
+          if (node.condition && node.condition.type === "Literal" &&
+              node.condition.literalType === "BOOLEAN" && node.condition.value === false) return;
           nextState = this.cloneFileState(state);
           this.analyzeFileBlock(node.body, nextState, scope, context);
           this.replaceFileState(state, this.mergeFileStates([state, nextState], node));
