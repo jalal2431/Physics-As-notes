@@ -324,6 +324,27 @@ var PseudocodeLexerTests = (function () {
       return throws("0." + "0".repeat(400) + "1", "too small to represent", 1, 1);
     });
 
+    test("keyword raw spelling is preserved for exam-style case lint", function () {
+      var token = PseudocodeLexer.lex("declare")[0];
+      return token.type === "KEYWORD" && token.value === "DECLARE" && token.raw === "declare";
+    });
+
+    test("mixed-case identifier spelling is preserved", function () {
+      var token = PseudocodeLexer.lex("StudentName_2")[0];
+      return token.type === "IDENTIFIER" && token.value === "StudentName_2" && token.raw === "StudentName_2";
+    });
+
+    test("accented identifier characters are rejected", function () {
+      return throws("Café", "Unexpected character", 1, 4);
+    });
+
+    test("DATE literal and slash-division sequences remain distinct", function () {
+      return tokens("04/12/2026 A / B / C", [
+        "DATE_LITERAL:04/12/2026", "IDENTIFIER:A", "OPERATOR:/",
+        "IDENTIFIER:B", "OPERATOR:/", "IDENTIFIER:C", "EOF:null"
+      ]);
+    });
+
     return {
       total: results.length,
       passed: results.filter(function (result) { return result.pass; }).length,
