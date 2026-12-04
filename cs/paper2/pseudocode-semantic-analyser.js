@@ -1057,7 +1057,7 @@
         routineSignaturesAndReturns: true,
         fileIdentifierTypes: true,
         topLevelFileLifecycle: true,
-        routineFileLifecycle: false,
+        routineFileLifecycle: true,
         fullRuntimeSemantics: false,
         runtimeExecution: false
       }
