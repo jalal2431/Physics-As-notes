@@ -37,16 +37,16 @@
 | PR18 | `newline` | Lexer newline normalisation | LF/CRLF/CR and source-position tests | Direct lexical tests |
 | PR19 | `lineSeparators` | Parser newline-aware statement sequences | blank/comment separators between statements, IF/CASE clauses and loop terminators; CASE branch/OTHERWISE first statement may follow colon on next line | Direct parser tests; broader line-wrapping still subject to grammar audit |
 | PR20 | `program` | Parser parseProgram | empty program; unexpected top-level token rejected; chapter integration | Direct parser/integration tests |
-| PR21 | `topLevelItem` | Parser parseTopLevelItem | declarations, routines and executable statements | Indirect parser tests |
+| PR21 | `topLevelItem` | Parser parseTopLevelItem | declarations, routines and executable statements | Direct: mixed top-level declaration/routine/statement dispatch test |
 | PR22 | `constantDeclaration` | Parser parseConstantDeclaration | literal constants accepted; expression constants rejected | Direct parser tests |
 | PR23 | `variableDeclaration` | Parser parseVariableDeclaration | all six scalar types parse | Direct parser tests |
-| PR24 | `typeReference` | Parser parseTypeReference | scalar, array and declared-record types | Indirect parser tests |
+| PR24 | `typeReference` | Parser parseTypeReference | scalar, array and declared-record types | Direct: named record type references in routine parameters and function return types; scalar/array cases also covered |
 | PR25 | `scalarType` | Parser scalar type branch | all six scalar types parse | Direct parser tests |
 | PR26 | `arrayType` | Parser parseArrayType | 1D/2D arrays; missing OF, nested and 3D arrays rejected | Direct parser tests; reversed bounds are a separate semantic check |
 | PR27 | `arrayElementType` | Parser parseArrayElementType | scalar/record element forms; nested ARRAY rejected | Direct/indirect parser tests |
 | PR28 | `bound` | Parser expression parsing for bounds | expression and identifier bounds parse; integer-only constraint is semantic | Direct syntax test; semantic pending |
 | PR29 | `recordTypeDeclaration` | Parser parseRecordTypeDeclaration | record type and fields parse; empty record rejected | Direct parser tests |
-| PR30 | `recordFieldDeclaration` | Record field declaration loop | record field declarations parse | Indirect parser test |
+| PR30 | `recordFieldDeclaration` | Record field declaration loop | record field declarations parse | Direct: multiple independently typed record fields in one declaration |
 | PR31 | `procedureDefinition` | Parser parseProcedureDefinition | non-empty procedure; empty body and malformed parameter colon rejected; parameter modes | Direct parser tests |
 | PR32 | `functionDefinition` | Parser parseFunctionDefinition | function return type and RETURN; empty body and missing RETURNS rejected | Direct parser tests |
 | PR33 | `parameterList` | Parser parseParameterList | mode continuation; trailing comma rejected | Direct parser tests |
@@ -204,3 +204,13 @@ Added semantic regressions proving CASE range endpoints must match the selector 
 Fixed a parser/grammar mismatch: CASE branch and OTHERWISE bodies may begin on the line after the colon, as specified by the workshop grammar. The parser now skips newline tokens before parsing the first body statement. Added four regressions covering next-line statements and blank/comment lines for both branch types.
 
 Current direct suites: lexer **77/77**, parser **115/115**, semantic analyser **122/122** (**314/314** total). PR19 now has direct evidence for these wrapped CASE clauses; this does not certify every possible multiline expression layout.
+
+
+## Direct production evidence refinement — 4 December 2026
+
+Added three named parser tests to strengthen the formerly indirect rows:
+- PR21: one program exercises the top-level dispatcher across a record declaration, procedure, function, variable declaration and executable OUTPUT statement.
+- PR24: declared record types are parsed in procedure parameter and function return positions, asserting the AST uses NamedType and preserves the declared name.
+- PR30: a record with three independently typed fields is parsed and its field sequence asserted.
+
+The parser suite now passes **118/118**. Lexer remains **77/77** and semantic analyser **122/122**. PR10, PR11, PR13 and PR16 remain intentionally classified as indirect because twoDigits, fourDigits, stringCharacter and digit are lexical helper predicates/scanner internals rather than independent source-level productions; their behavior is exercised through complete DATE, STRING and numeric-token cases. This is an explicit testability qualification, not a missing user-facing syntax feature. Total direct suites: **317/317**.
