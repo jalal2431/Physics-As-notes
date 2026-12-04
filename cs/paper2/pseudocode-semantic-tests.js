@@ -557,11 +557,11 @@
       return hasCode(analyze("DECLARE Choice : INTEGER\nCASE OF Choice\n5 TO 2: OUTPUT 1\nENDCASE"), "SEM008");
     });
 
-    test("IF condition must be BOOLEAN", function () {
+    test("IF non-BOOLEAN condition retains SEM007 after range checks", function () {
       return hasCode(analyze("IF 1 THEN\nOUTPUT 1\nENDIF"), "SEM007");
     });
 
-    test("WHILE condition must be BOOLEAN", function () {
+    test("WHILE rejects STRING condition", function () {
       return hasCode(analyze("WHILE \"ready\"\nOUTPUT 1\nENDWHILE"), "SEM007");
     });
 
