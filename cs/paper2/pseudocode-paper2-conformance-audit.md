@@ -338,3 +338,8 @@ The guide's FOR example includes `NEXT <identifier>`, but its explanatory text c
 ## Production traceability checkpoint — 4 December 2026
 
 Added `pseudocode-workshop-production-traceability.md`, mapping all 68 EBNF productions to their implementation methods and current direct/indirect/partial test evidence. It explicitly separates syntax coverage from SEM01–SEM48 semantic/runtime requirements. Latest direct suites: lexer **71/71**, parser **71/71**.
+
+
+## Latest malformed-input test checkpoint — 4 December 2026
+
+Expanded the parser suite with malformed separator/argument/parameter lists, invalid assignment targets, missing field identifiers and missing unary/logical/arithmetic operands. Added a lexer regression for STRING literals crossing physical newlines. Current direct tests: lexer **72/72**, parser **80/80**. These are syntax/lexical tests only; SEM01–SEM48 remain unexecuted semantic/runtime acceptance requirements.
