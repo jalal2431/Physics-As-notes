@@ -857,3 +857,12 @@ Four context-dependent data-structure answers were tested with their stated surr
 - Revalidated all four chapter pairs: S9 24/24, S10 75/75, S11 98/98, S12 19/19 ordered code blocks match; Mermaid excluded; zero duplicate IDs and zero broken anchors.
 - No workshop source changed; no new regression run is claimed. Existing recorded direct-source baseline remains 371/371, not CI.
 - No merge, production change or deployment. Next: continue Section 10–12 question-level audit, then map and audit Paper 1 Chapters 1–4 branches before any release preparation.
+
+
+## Paper 1 branch discovery — 4 December 2026 (audit pending)
+
+- Identified `cs/notes-quality-upgrade` at branch head `cdd19925b84c4f606a2a3a8e0ee6199e4dce637e` as the strongest candidate for the cumulative Paper 1 Chapters 1–4 work.
+- That branch contains the enhanced `cs/index.html` plus all four chapter pages: `cs/information-representation.html` (Chapter 1), `cs/communication.html` (Chapter 2), `cs/hardware.html` (Chapter 3), and `cs/processor-fundamentals.html` (Chapter 4). It also contains the supporting `cs/app.js`, `cs/chapter.js`, `cs/cs.css`, `cs/sync.js`, and the Chapter 2–4 scripts `communication.js`, `hardware.js`, and `processor-fundamentals.js`.
+- Compared with `main`, the five main HTML files have different blob SHAs on `cs/notes-quality-upgrade`; main therefore does not currently contain these exact enhanced versions. The individual `cs/chapter-2-and-inline-labs`, `cs/chapter-3-hardware`, and `cs/chapter-4-processor-fundamentals` branches are older/intermediate candidates; the Chapter 4 branch's five HTML SHAs match main, while `cs/notes-quality-upgrade` contains the cumulative enhanced versions.
+- This is branch discovery only, not a content audit or merge-readiness decision. Still to inspect: the branch's exact commit history/diff against main, all four chapters against the current 2027–2029 syllabus and source evidence, page navigation, scripts, local progress behaviour, Supabase migration requirements, and interaction/accessibility behaviour.
+- Do not merge or deploy this branch yet. Keep the Paper 1 review isolated while finishing the current Paper 2 audit.
