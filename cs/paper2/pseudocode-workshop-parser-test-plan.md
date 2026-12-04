@@ -2,7 +2,7 @@
 
 **Branch:** `cs/pseudocode-workshop`  
 **Authority:** Cambridge International AS & A Level Computer Science 9618 Pseudocode Guide, 2027–2029  
-**Status:** Test specification only. No parser or AST implementation exists.  
+**Status:** Parser prototype implemented; this document remains the test plan and conformance backlog.  
 **Related documents:** `pseudocode-workshop-grammar.md`, `pseudocode-workshop-grammar-coverage.md`, `pseudocode-workshop-test-vectors.md`
 
 This document turns the highest-risk grammar gaps into concrete parser-level tests. The recursive-descent parser prototype is implemented; the latest direct parser suite is 59/59 and the lexer suite is 71/71. The PR01–PR68 table remains a broader planned grammar conformance matrix; not every row is independently automated yet.
@@ -308,7 +308,7 @@ The current grammar has **68 named productions**. Every production must have at 
 | PR32 | `functionDefinition` | FUNCTION F() RETURNS INTEGER with RETURN | empty body or missing return/ENDFUNCTION |
 | PR33 | `parameterList` | A : INTEGER, BYREF B : REAL | leading/trailing/doubled comma |
 | PR34 | `parameter` | BYVAL A : INTEGER or B : STRING | missing identifier/type or invalid mode |
-| PR35 | `procedureCall` | CALL P() or CALL P(A) | missing procedure identifier/parenthesis |
+| PR35 | `procedureCall` | CALL P, CALL P() or CALL P(A) | missing procedure identifier; malformed or incomplete parenthesised arguments |
 | PR36 | `functionCall` | F() or F(A) in expression | call missing closing parenthesis |
 | PR37 | `argumentList` | A, B + 1 | leading/trailing/doubled comma |
 | PR38 | `returnStatement` | RETURN Result | RETURN with no expression |
@@ -405,3 +405,8 @@ Re-fetched the committed sources and ran both saved suites together: lexer **71/
 ## Scalar type and constant-literal parser coverage — 4 December 2026
 
 Added direct parser tests for all six basic scalar declarations (INTEGER, REAL, CHAR, STRING, BOOLEAN, DATE) and CONSTANT values across STRING, BOOLEAN, CHAR and DATE, in addition to negative INTEGER/REAL constant coverage. Parser suite now **59/59 passing**; lexer suite **71/71 passing**.
+
+
+## Latest guide-example parser regression — 4 December 2026
+
+The guide's CASE example contains `OTHERWISE : CALL Beep`, with no parentheses. Parser now accepts that exact form while retaining `CALL Beep()` and `CALL P(arguments)`. The exact guide CASE example and complete §9.1 text-file example are automated parser tests. Latest direct suites after this addition: lexer **71/71**, parser **62/62**. The PR01–PR68 matrix remains a broader backlog; this does not mean every production has independent positive and negative automated coverage.
