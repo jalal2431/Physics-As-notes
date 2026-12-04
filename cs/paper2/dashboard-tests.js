@@ -35,6 +35,8 @@ assert.ok(p2App.includes("usedN+' / 6'"), 'Paper 2 dashboard must report the cor
 assert.ok(p2App.includes("toolN+' / 6'"), 'Paper 2 progress summary must use the same six-tool total');
 assert.ok(p2App.includes("$('array-first').addEventListener('click',()=>{$('array-index').value='0';renderArray();markTool('p2s10','array-inspector');});") && p2App.includes("$('array-last').addEventListener('click',()=>{$('array-index').value=String(Math.max(0,arrayValues().length-1));renderArray();markTool('p2s10','array-inspector');});"), 'Array first/last controls must count as tool use');
 assert.ok(fs.existsSync('cs/paper2/workshop.html'), 'Student-facing pseudocode workshop page must be published');
+assert.ok(read('cs/paper2/workshop.html').includes('id="pw-test"') && read('cs/paper2/workshop.html').includes('pseudocode-test-cases.js'), 'Workshop must expose the local example test runner');
+assert.ok(read('cs/paper2/pseudocode-workshop.js').includes('runExampleTests') && read('cs/paper2/pseudocode-workshop.js').includes('updateExampleMeta'), 'Workshop must report example difficulty and run selected test cases');
 assert.ok(p2.includes('href="workshop.html"'), 'Paper 2 navigation must expose the pseudocode workshop');
 assert.ok(p2.includes('Use the pseudocode workshop to write, run and trace complete programs.'), 'Paper 2 help must accurately describe the published pseudocode workshop');
 assert.ok(!p2.includes('The pseudocode workshop is not yet available'), 'Paper 2 help must not describe the published workshop as unavailable');
