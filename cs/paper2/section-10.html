@@ -145,6 +145,11 @@ ENDTYPE</code></pre>
 <p>To create a variable of that record type:</p>
 <pre><code class="language-text">DECLARE Student : StudentRecord</code></pre>
 <p>Now <code>Student</code> can hold one complete student record.</p>
+<h4>Assigning one record to another</h4>
+<p>Two variables declared using the same record type can be assigned as complete records. The assignment copies the record's field values.</p>
+<pre><code class="language-text">DECLARE StudentCopy : StudentRecord
+StudentCopy ← Student</code></pre>
+<p>Both variables must have the same record type. Use dot notation when only selected fields need to be changed; use whole-record assignment when the complete record should be copied.</p>
 <h3 id="23-accessing-record-fields-dot-notation">2.3 Accessing record fields — dot notation</h3>
 <p>Individual fields are accessed using a dot between the record identifier and the field name.</p>
 <p>Examples:</p>
@@ -282,6 +287,13 @@ FOR Index ← 1 TO 30
     Marks[Index] ← 0
 NEXT Index</code></pre>
 <p>Do not try to assign a whole range of array elements using a statement such as <code>Marks[1 TO 30] ← 0</code>. The pseudocode guide requires individual elements to be assigned, normally using a loop.</p>
+<h4>Assigning one complete array to another</h4>
+<p>The pseudocode guide also allows one whole array to be assigned to another, provided both arrays have the same number of elements and the same element data type.</p>
+<pre><code class="language-text">DECLARE Marks : ARRAY[1:5] OF INTEGER
+DECLARE SavedMarks : ARRAY[1:5] OF INTEGER
+
+SavedMarks ← Marks</code></pre>
+<p>This copies the complete array. It is different from assigning a range of elements using slice notation, which is not part of the guide's pseudocode. If the arrays do not have matching sizes and element types, do not use whole-array assignment; process individual elements with a loop when that is appropriate.</p>
 <h3 id="34-traversing-a-one-dimensional-array">3.4 Traversing a one-dimensional array</h3>
 <p><strong>Traversing</strong> an array means visiting its elements in sequence.</p>
 <p>Example: output every value in a 5-element array.</p>
@@ -855,18 +867,18 @@ Index 3: A → Index 5: B → Index 2: X → Index 1: C → NULL (0)</code></pre
 <ul><li>Start = 3 means the first node is at array index 3.</li><li>Next[3] = 5 means the node after A is at index 5.</li><li>Next[5] = 2 means the node after B is at index 2.</li><li>Next[2] = 1 means the node after X is at index 1.</li><li>Next[1] = 0 means there is no next node.</li></ul>
 <p>The value 0 is being used as a special null-link marker in this example. It is not a real node index.</p>
 <h4 id="inserting-a-node-into-the-example">Inserting a node into the example</h4>
-<p>Suppose a new node X is stored at index 4 and must be inserted between B and C.</p>
+<p>Suppose a new node Y is stored at the free array index 4 and must be inserted between B and the existing node X.</p>
 <p>Before insertion:</p>
-<ul><li>Next[5] = 1, so B links directly to C.</li></ul>
+<ul><li>Next[5] = 2, so B links directly to X.</li></ul>
 <p>After insertion:</p>
-<ul><li>Data[4] = X.</li><li>Next[4] = 1, so X links to C.</li><li>Next[5] = 4, so B now links to X.</li></ul>
+<ul><li>Data[4] = Y.</li><li>Next[4] = 2, so Y links to X.</li><li>Next[5] = 4, so B now links to Y.</li></ul>
 <p>The new chain is:</p>
-<pre><code class="language-text">A → B → X → C → NULL</code></pre>
+<pre><code class="language-text">A → B → Y → X → C → NULL</code></pre>
 <h4 id="deleting-a-node-from-the-example">Deleting a node from the example</h4>
-<p>To delete X:</p>
-<ul><li>change the link from B so that it points directly to C;</li><li>the node at index 4 is no longer part of the list and can be marked as free.</li></ul>
+<p>To delete the newly inserted node Y:</p>
+<ul><li>change the link from B so that it points directly to X (Next[5] ← 2);</li><li>the node at index 4 is no longer part of the list and can be marked as free.</li></ul>
 <p>The chain becomes:</p>
-<pre><code class="language-text">A → B → C → NULL</code></pre>
+<pre><code class="language-text">A → B → X → C → NULL</code></pre>
 <h4 id="important-linked-list-terms">Important linked-list terms</h4>
 <div class="table-wrap"><table><thead><tr><th scope="col">Term</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td>Node</td><td>One item in the linked list</td></tr><tr><td>Data field</td><td>Stores the node&#39;s actual value</td></tr><tr><td>Link / Next field</td><td>Stores the location of the next node</td></tr><tr><td>Start</td><td>Identifies the first node</td></tr><tr><td>NULL</td><td>Indicates that there is no next node</td></tr><tr><td>Free node</td><td>An array position not currently used by the list</td></tr></tbody></table></div>
 <p><strong>Syllabus boundary:</strong> understand how the arrays represent nodes and links and how add/edit/delete operations change the structure. You are not required to write pseudocode implementing the linked list.</p>
@@ -1249,7 +1261,7 @@ DECLARE Index : INTEGER
 DECLARE HotCount : INTEGER
 DECLARE Total : REAL
 
-Total ← 0
+Total ← 0.0
 HotCount ← 0
 
 FOR Index ← 1 TO 10
