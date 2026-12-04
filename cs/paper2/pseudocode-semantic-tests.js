@@ -272,12 +272,22 @@
       return noErrors(analyze("DECLARE A : ARRAY[1:3] OF INTEGER\nDECLARE B : ARRAY[4:6] OF INTEGER\nA ← B"));
     });
 
+    test("2D array assignment accepts matching dimension sizes with different lower bounds", function () {
+      var source = "DECLARE A : ARRAY[1:2, 1:3] OF INTEGER\nDECLARE B : ARRAY[0:1, 4:6] OF INTEGER\nA ← B";
+      return noErrors(analyze(source));
+    });
+
     test("array assignment rejects different sizes", function () {
       return hasCode(analyze("DECLARE A : ARRAY[1:3] OF INTEGER\nDECLARE B : ARRAY[1:4] OF INTEGER\nA ← B"), "SEM004");
     });
 
     test("record assignment accepts the same declared record type", function () {
       return noErrors(analyze("TYPE R\nDECLARE X : INTEGER\nENDTYPE\nDECLARE A : R\nDECLARE B : R\nA ← B"));
+    });
+
+    test("arrays of the same declared record type accept whole-array assignment", function () {
+      var source = "TYPE R\nDECLARE X : INTEGER\nENDTYPE\nDECLARE A : ARRAY[1:2] OF R\nDECLARE B : ARRAY[3:4] OF R\nA ← B";
+      return noErrors(analyze(source));
     });
 
     test("record assignment rejects a different record type", function () {
