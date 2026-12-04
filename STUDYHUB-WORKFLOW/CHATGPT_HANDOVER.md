@@ -699,3 +699,8 @@ Section 10 now explains how an array-based circular queue must distinguish full 
 Found and corrected a Markdown/HTML ordering mismatch: the whole-record assignment example was in a different position in HTML. Section 10 now passes focused exact-order parity: 74 Markdown text fences match 74 HTML PRE blocks after entity decoding; zero duplicate HTML IDs. New queue and linked-list explanations are synchronized.
 
 Latest workshop tests re-run from fetched committed source: lexer 81/81, parser 123/123, semantic 167/167 = 371/371, zero failures. Isolated execution, not CI. No production merge/deployment.
+
+
+## Latest checkpoint — Section 9 answer completeness — 4 December 2026
+
+Found and corrected an undeclared `Mark` in the Section 9 Question 14 flowchart-to-pseudocode suggested answer. Added `DECLARE Mark : INTEGER` and synchronized the HTML. Re-ran the complete pseudocode answers in Questions 5, 8 and 14 through the current parser and semantic analyser: all 3 passed with zero diagnostics. Section 9 has 24 Markdown text fences matching 24 HTML PRE blocks in exact order; no duplicate HTML IDs.
