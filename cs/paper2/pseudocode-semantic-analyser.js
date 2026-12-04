@@ -723,6 +723,12 @@
       }, this);
       return all;
     }
+    // REPEAT executes its body at least once. If every path through that
+    // first execution returns from the function, the loop condition is never
+    // reached and the function's return requirement is satisfied.
+    if (statement.type === "RepeatStatement") {
+      return this.returnsOnAllPaths(statement.body);
+    }
     return false;
   };
 
