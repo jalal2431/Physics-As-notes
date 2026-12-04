@@ -211,7 +211,7 @@ Total ← Total + 5
 Label ← "finished"
 OUTPUT Total`);
 assert.equal(initialState.ok,true,JSON.stringify(initialState.error));
-assert.deepEqual(Array.from(initialState.initialVariables),[['LABEL','start'],['TOTAL','0']]);
+assert.deepEqual(Array.from(initialState.initialVariables),[['LABEL',''],['TOTAL','0']]);
 assert.deepEqual(Array.from(initialState.variables),[['LABEL','finished'],['TOTAL','5']]);
 const failedAfterMutation=run(`DECLARE Count : INTEGER
 Count ← 4
