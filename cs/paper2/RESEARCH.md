@@ -239,3 +239,8 @@ Added seven parser regressions for general unary minus, empty parentheses, trail
 - Rechecked exported lexer inventory: 45 Paper 2 reserved keywords; five word operators (DIV, MOD, AND, OR, NOT); eight guide built-in function names remain ordinary identifiers for function-call parsing; TRUE/FALSE are BOOLEAN_LITERAL tokens. The existing regression suite also verifies A Level-only words are not reserved by the Paper 2 lexer.
 - Four-chapter syntax integration remains 210 text fences: 167 complete programs, 13 expressions, 3 expression lists, 27 schematic/incomplete/non-source examples excluded after inspection.
 - No semantic analyser/interpreter exists. Successful parsing is not proof of algorithm correctness, type compatibility, file behaviour or runtime output.
+
+
+## 58. Latest parser/lexer regression checkpoint — 4 December 2026
+
+Added eight parser regressions for blank/comment-only separators, malformed parameter and argument lists, function-call assignment-target rejection, missing field identifiers, and missing unary/logical/arithmetic operands. Added a lexer regression confirming STRING literals cannot cross physical newlines. Re-fetched and directly executed committed suites: lexer **72/72**, parser **80/80**, no failures. The 14 fenced blocks in the workshop vector file comprise 13 source examples, all of which parse, plus one expected-output fixture that is not source. The four chapter files remain 210 fences: 167 programs, 13 expressions, 3 expression lists and 27 schematic/incomplete/non-source blocks.
