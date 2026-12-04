@@ -1648,9 +1648,9 @@ A **linked list** is a collection of nodes. Each node stores:
 
 The link identifies where the next node is located.
 
-A linked list normally has a start pointer or start reference that identifies the first node.
+A linked list conceptually has a start reference that identifies the first node. In the Paper 2 array implementation, Start stores an INTEGER array index, not an A Level POINTER data type.
 
-The final node has a null link because there is no next node.
+The final node has a null/end link because there is no next node. In the worked array example below, 0 is used as the end marker; it is not a real node index.
 
 Unlike an ordinary array traversal, the next item is found by following the link stored in the current node.
 
@@ -1746,7 +1746,7 @@ Here:
 - Next[2] = 1 means the node after X is at index 1.
 - Next[1] = 0 means there is no next node.
 
-The value 0 is being used as a special null-link marker in this example. It is not a real node index.
+The value 0 is being used as a special null-link marker in this example. It is not a real node index. This is an array index convention, not pointer declaration syntax.
 
 ### Inserting a node into the example
 
