@@ -927,3 +927,12 @@ A fresh check of the official Cambridge 2027–2029 documents found a version-la
 - For SEM39, the guide says constants are normally declared at the start unless it is desirable to restrict their scope. It does not state a general same-name local/global variable shadowing or nested-block scope policy. Keep that convention unresolved; do not enforce a guessed shadowing rule.
 
 Official sources: 2027–2029 syllabus PDF (change-history page 48); 2027–2029 Pseudocode Guide for Teachers (Version 1, cover and Section 1.4).
+
+
+## 2026-12-04 — Latest pseudocode workshop regression checkpoint
+
+The workshop branch's current direct CI suite is **402/402 passing**: lexer 83/83, parser 128/128, semantic analyser 191/191. Workflow run `47350799688` tested source commit `3d984d110143eaeaffbbf4b780d2303deec6053e`; all six lexer/parser/semantic implementation and test blobs were re-fetched at that commit and the current workshop branch head and match exactly. The current named test inventory is 402, with all names unique.
+
+Recent static semantic additions cover core built-in arity/type edges, BYVAL/BYREF marker switching, forward routine calls, constant expressions in array bounds, routine-local/global constant scope, and the 1D/2D array/record assignment matrix. The PR01–PR68 appendix remains 68 productions, 205 references, 163 unique referenced names, zero unmatched references.
+
+Actual interpreter execution, physical/virtual file I/O, runtime parameter copy/reference behaviour, debugger/stepper and browser acceptance remain unimplemented. No merge, deployment, production promotion or database mutation was performed.
