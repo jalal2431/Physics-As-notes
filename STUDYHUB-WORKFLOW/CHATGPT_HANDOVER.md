@@ -1118,3 +1118,14 @@ All configured syllabus section IDs and objective-to-section mappings resolve to
 - Live Supabase status is read-only verified: project healthy, migration applied, eight CS tables and owner-scoped RLS policies present; direct schema query matches sync payload. No database writes/migration/deployment occurred.
 - Browser testing is still deferred until after the eventual merge. No merge has been performed. The AI-team branch is documentation-only; its STUDYHUB-WORKFLOW README and CLAUDE_GUIDE describe the current independent ChatGPT/Claude workflow, while its STUDYHUB-AI folder is explicitly archived. Its 3 December handover contains stale CS checkpoint statements and must not overwrite this 4 December handover during integration. Merge current workflow docs selectively and preserve the archived folder as historical reference if the owner approves.
 - Next source audits: finish Paper 1 Chapter 1–4 examiner-style review, review remaining dashboard backup/progress edge cases and workshop SEM/PR partial rows, then finalize a conflict-aware merge plan. Do not merge/deploy until owner approval.
+## Latest resume checkpoint — 4 December 2026, end-of-session snapshot
+
+- Current workshop test inventory: **405** unique tests (83 lexer, 128 parser, 194 semantic). Successful CI run `47351363821` passed **405/405** at source commit `611fe6c0f1b1a0c4273a64257b8cb5c29ea3342b`; all six implementation/test blobs match the current workshop branch.
+- PR01–PR68 traceability: 68 production rows, 205 exact references, 163 unique referenced tests, zero unmatched.
+- Paper 1: 4/4 dashboard objective lists match chapter scripts (62 outcomes), lab/tool registries match, shared source files synchronized across all three product branches. Communication objective wording was corrected.
+- Research history: the workshop branch's cumulative `RESEARCH.md` is preserved verbatim as `RESEARCH_WORKSHOP_SNAPSHOT_2026-12-04.md` on the Paper 2 branch; canonical Paper 2 `RESEARCH.md` was not overwritten.
+- Cambridge source note: syllabus PDF change history says Version 3 (Oct 2026) with only a page-43 hyperlink update, while cover/update notice still show Version 2; guide remains Version 1. PR19 line-wrap cases are documented as implementation robustness, not explicit grammar mandates.
+- Latest branch comparison before this checkpoint: Paper 1 150/0, Paper 2 700/0, workshop 819/0, AI handbook 103/0. This checkpoint adds two Paper 2 commits; expected post-checkpoint Paper 2 count is 702 ahead / 0 behind.
+- Next: continue SEM48/50/52 evidence review; integrate active Insert metadata only from verified paper-specific sources; finish remaining Paper 1 spot checks; prepare merge order only after audits. Browser acceptance remains deferred.
+- No merge, rebase, force update, deletion, deployment, production promotion or database mutation.
+
