@@ -531,7 +531,7 @@ var PseudocodeParser = (function () {
     var target = this.node("Identifier", { name: start.value }, start, start);
     while (true) {
       if (this.is("PUNCTUATION", "[")) {
-        var subStart = this.consume();
+        this.consume();
         var indices = [this.parseExpression()];
         if (this.is("PUNCTUATION", ",")) {
           this.consume();
@@ -571,7 +571,6 @@ var PseudocodeParser = (function () {
   Parser.prototype.parseOrExpression = function () {
     var left = this.parseAndExpression();
     while (this.is("OPERATOR", "OR")) {
-      var start = this.tokens[this.index - 1];
       var op = this.consume().value;
       left = this.binary(op, left, this.parseAndExpression());
     }
@@ -580,7 +579,6 @@ var PseudocodeParser = (function () {
   Parser.prototype.parseAndExpression = function () {
     var left = this.parseNotExpression();
     while (this.is("OPERATOR", "AND")) {
-      var start = this.tokens[this.index - 1];
       var op = this.consume().value;
       left = this.binary(op, left, this.parseNotExpression());
     }
