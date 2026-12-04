@@ -111,6 +111,22 @@ run("startup ID repair ignores malformed paper entries", () => {
 });
 
 
+
+run("cloud restore serializes preferences once and clears absent preference keys", () => {
+  const x = createSync({ "cs-ws": JSON.stringify([{ topic: "old worksheet" }]) });
+  const rows = new Map([
+    ["pf|opened", { t: "preferences", row: { key: "opened", value: ["ir", "com"] } }],
+    ["pf|last", { t: "preferences", row: { key: "last", value: "ir" } }],
+    ["pf|worksheet_limit", { t: "preferences", row: { key: "worksheet_limit", value: 20 } }]
+  ]);
+  x.api._test.applyRows(rows);
+  assert.equal(x.storage.getItem("cs-open"), JSON.stringify(["ir", "com"]));
+  assert.equal(x.storage.getItem("cs-last"), JSON.stringify("ir"));
+  assert.equal(x.storage.getItem("cs-wslimit"), "20");
+  assert.equal(x.storage.getItem("cs-ws"), null);
+  assert.deepEqual(Array.from(x.api._test.localRows().get("pf|opened").row.value), ["ir", "com"]);
+});
+
 run("cloud restore rolls back all local keys when a storage write fails", () => {
   const x = createSync({
     "cs-lo": JSON.stringify({ ir: ["learning"] }),
