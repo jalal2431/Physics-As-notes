@@ -354,6 +354,80 @@
       return noErrors(result) && !hasWarning(result, "SEM009");
     });
 
+
+    test("FILECALL01 procedure OPENFILE state reaches caller READFILE and CLOSEFILE", function () {
+      return noErrors(analyze("PROCEDURE OpenInput()\nOPENFILE \"a.txt\" FOR READ\nENDPROCEDURE\nDECLARE Line : STRING\nCALL OpenInput()\nREADFILE \"a.txt\", Line\nCLOSEFILE \"a.txt\""));
+    });
+
+    test("FILECALL02 procedure leaving a file open is diagnosed at program exit", function () {
+      return hasCode(analyze("PROCEDURE OpenInput()\nOPENFILE \"a.txt\" FOR READ\nENDPROCEDURE\nCALL OpenInput()"), "SEM014");
+    });
+
+    test("FILECALL03 procedure CLOSEFILE state reaches caller", function () {
+      return noErrors(analyze("PROCEDURE CloseInput()\nCLOSEFILE \"a.txt\"\nENDPROCEDURE\nOPENFILE \"a.txt\" FOR READ\nCALL CloseInput()"));
+    });
+
+    test("FILECALL04 filename and READFILE target parameters bind to caller", function () {
+      return noErrors(analyze("PROCEDURE ReadLine(BYVAL F : STRING, BYREF Line : STRING)\nREADFILE F, Line\nENDPROCEDURE\nDECLARE Line : STRING\nOPENFILE \"a.txt\" FOR READ\nCALL ReadLine(\"a.txt\", Line)\nCLOSEFILE \"a.txt\""));
+    });
+
+    test("FILECALL05 WRITEFILE in a called procedure respects caller WRITE mode", function () {
+      return noErrors(analyze("PROCEDURE WriteLine(BYVAL F : STRING)\nWRITEFILE F, \"hello\"\nENDPROCEDURE\nOPENFILE \"a.txt\" FOR WRITE\nCALL WriteLine(\"a.txt\")\nCLOSEFILE \"a.txt\""));
+    });
+
+    test("FILECALL06 conditional open in a routine is not treated as definite", function () {
+      return hasCode(analyze("PROCEDURE MaybeOpen(BYVAL F : STRING)\nIF TRUE THEN\nOPENFILE F FOR READ\nELSE\nOUTPUT 1\nENDIF\nENDPROCEDURE\nDECLARE Line : STRING\nCALL MaybeOpen(\"a.txt\")\nREADFILE \"a.txt\", Line"), "SEM014");
+    });
+
+    test("FILECALL07 matching IF branch file states merge safely in a routine", function () {
+      return noErrors(analyze("PROCEDURE OpenEither(BYVAL F : STRING)\nIF TRUE THEN\nOPENFILE F FOR READ\nELSE\nOPENFILE F FOR READ\nENDIF\nENDPROCEDURE\nDECLARE Line : STRING\nCALL OpenEither(\"a.txt\")\nREADFILE \"a.txt\", Line\nCLOSEFILE \"a.txt\""));
+    });
+
+    test("FILECALL08 nested procedure calls propagate file state", function () {
+      return noErrors(analyze("PROCEDURE Inner(BYVAL F : STRING)\nOPENFILE F FOR READ\nENDPROCEDURE\nPROCEDURE Outer(BYVAL G : STRING)\nCALL Inner(G)\nENDPROCEDURE\nDECLARE Line : STRING\nCALL Outer(\"a.txt\")\nREADFILE \"a.txt\", Line\nCLOSEFILE \"a.txt\""));
+    });
+
+    test("FILECALL09 repeated routine OPENFILE is rejected", function () {
+      return hasCode(analyze("PROCEDURE OpenAgain()\nOPENFILE \"a.txt\" FOR READ\nENDPROCEDURE\nCALL OpenAgain()\nCALL OpenAgain()\nCLOSEFILE \"a.txt\""), "SEM014");
+    });
+
+    test("FILECALL10 function EOF uses the caller's open file state", function () {
+      return noErrors(analyze("FUNCTION More(BYVAL F : STRING) RETURNS BOOLEAN\nRETURN EOF(F)\nENDFUNCTION\nOPENFILE \"a.txt\" FOR READ\nOUTPUT More(\"a.txt\")\nCLOSEFILE \"a.txt\""));
+    });
+
+    test("FILECALL11 function EOF without an open caller file is rejected", function () {
+      return hasCode(analyze("FUNCTION More(BYVAL F : STRING) RETURNS BOOLEAN\nRETURN EOF(F)\nENDFUNCTION\nOUTPUT More(\"a.txt\")"), "SEM014");
+    });
+
+    test("FILECALL12 BYREF filename parameter cannot be reassigned while open", function () {
+      return hasCode(analyze("PROCEDURE Change(BYREF F : STRING)\nF ← \"b.txt\"\nENDPROCEDURE\nDECLARE F : STRING\nF ← \"a.txt\"\nOPENFILE F FOR READ\nCALL Change(F)\nCLOSEFILE F"), "SEM014");
+    });
+
+    test("FILECALL13 BYVAL filename reassignment does not mutate caller binding", function () {
+      return noErrors(analyze("PROCEDURE Change(BYVAL F : STRING)\nF ← \"b.txt\"\nENDPROCEDURE\nDECLARE Line : STRING\nOPENFILE \"a.txt\" FOR READ\nCALL Change(\"a.txt\")\nREADFILE \"a.txt\", Line\nCLOSEFILE \"a.txt\""));
+    });
+
+    test("FILECALL14 same-named locals in different routines have distinct file identities", function () {
+      return noErrors(analyze("PROCEDURE First()\nDECLARE F : STRING\nF ← \"a.txt\"\nOPENFILE F FOR READ\nCLOSEFILE F\nENDPROCEDURE\nPROCEDURE Second()\nDECLARE F : STRING\nF ← \"b.txt\"\nOPENFILE F FOR READ\nCLOSEFILE F\nENDPROCEDURE\nCALL First()\nCALL Second()"));
+    });
+
+    test("FILECALL15 recursive routine calls terminate with an UNKNOWN-state warning", function () {
+      var result = analyze("PROCEDURE Recurse()\nCALL Recurse()\nENDPROCEDURE\nCALL Recurse()");
+      return noErrors(result) && hasWarning(result, "SEM014");
+    });
+
+    test("FILECALL16 file opened and closed entirely inside a routine leaves caller closed", function () {
+      return noErrors(analyze("PROCEDURE LocalFile()\nOPENFILE \"a.txt\" FOR READ\nCLOSEFILE \"a.txt\"\nENDPROCEDURE\nCALL LocalFile()"));
+    });
+
+    test("FILECALL17 file state flows across multiple routine calls", function () {
+      return noErrors(analyze("PROCEDURE OpenInputRoutine()\nOPENFILE \"a.txt\" FOR READ\nENDPROCEDURE\nPROCEDURE CloseInputRoutine()\nCLOSEFILE \"a.txt\"\nENDPROCEDURE\nDECLARE Line : STRING\nCALL OpenInputRoutine()\nREADFILE \"a.txt\", Line\nCALL CloseInputRoutine()"));
+    });
+
+    test("FILECALL18 EOF inside a routine IF condition uses the current file state", function () {
+      return noErrors(analyze("PROCEDURE CheckEOF(BYVAL F : STRING)\nIF EOF(F) THEN\nOUTPUT TRUE\nELSE\nOUTPUT FALSE\nENDIF\nENDPROCEDURE\nOPENFILE \"a.txt\" FOR READ\nCALL CheckEOF(\"a.txt\")\nCLOSEFILE \"a.txt\""));
+    });
+
     return {
       total: results.length,
       passed: results.filter(function (item) { return item.passed; }).length,
