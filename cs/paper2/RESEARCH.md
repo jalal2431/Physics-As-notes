@@ -1907,3 +1907,30 @@ Compared dashboard lab registries with actual `markTool()` calls. Information Re
 ## 2026-12-04 — Correction: include tilde-fenced pseudocode blocks
 
 The earlier 214-block parser sweep counted triple-backtick fences but missed tilde-fenced text examples. Re-running both fence styles against the current Markdown and HTML gives 222/222 text code blocks in exact order, plus 14/14 Mermaid diagrams. The parser classifies 175 complete programs, 13 standalone expressions and 3 expression lists as parseable (191 total); 31 remaining blocks are intentionally non-source templates, data, diagrams, incomplete fragments or deliberately invalid teaching examples. All 191 included cases parse successfully. This supersedes the earlier 214 / 170-program / 28-excluded checkpoint counts.
+
+
+## 2026-12-04 — Grammar/semantic coverage closure and first automated 385-case run
+
+### Regression additions
+- Added PR04 negative INTEGER constant parser test.
+- Added PR16 ASCII digit boundary tests: `0` and `9` are INTEGER token starts; Arabic-Indic `٣` and full-width `３` are rejected. The private digit helper remains unexported.
+- Added four PR19 parser tests for assignment continuation after the assignment operator, multiline ARRAY bounds, multiline procedure parameters and multiline built-in arguments.
+- Added SEM12/SEM13 tests for FOR control-variable, start/end-bound and STEP types, plus negative INTEGER STEP acceptance.
+- Added SEM01/SEM03 tests proving INTEGER / INTEGER yields REAL, DIV/MOD with INTEGER operands yield INTEGER, and MOD rejects REAL operands.
+- Corrected the assignment-continuation parser test to inspect the second AST statement after the declaration; the initial version accidentally inspected the declaration node.
+
+### Exact traceability and semantic matrix
+- PR01–PR68 exact-name appendix: 68/68 production rows, 205 test-name references, 163 unique referenced names, zero unmatched references. Repeated references are intentional. All 385 named tests are unique; the appendix is an evidence map rather than a list of every test.
+- Corrected SEM09's stale TODO: parser suite already has `array slice assignment is rejected`.
+- Added explicit SEM12 evidence and strengthened SEM01/SEM03 result-type evidence.
+- Corrected SEM25/SEM26/SEM28 wording to describe existing routine/interprocedural static file-state propagation. Actual file reads/writes, truncation, append persistence, cursor movement and EOF runtime behaviour remain unimplemented.
+
+### Automated execution
+- Added branch-scoped `.github/workflows/pseudocode-workshop-tests.yml`, using `actions/checkout@v7.0.1` and `actions/setup-node@v7.2.0`, Node.js 20.20.2 and no third-party test dependencies.
+- First run failed because the parser test inspected the wrong AST statement and the runner assumed every suite exposed `failed` as an array. Both issues were fixed.
+- Successful run: workflow run **47348907907**, job `regression`, source commit `c25e28c643cd180deab3e892fe9a1694a18ce433`, conclusion **success**. Lexer **83/83**, parser **128/128**, semantic analyser **174/174**; **385/385 passed, zero failures**.
+- The latest source/test files remain unchanged after the tested commit; subsequent commits updated documentation only. The current 385/385 result therefore applies to the current source/test inventory.
+- This is direct regression execution in GitHub Actions, not browser QA or runtime interpreter/file-I/O testing.
+
+### Remaining boundaries
+The workshop remains a lexer, recursive-descent parser, AST and static semantic analyser with traceability and regression tests. Actual pseudocode execution, virtual/physical file I/O, input/output runtime, stepping/debugger, variable watch, editor/UI and browser acceptance remain future work. No merge, deployment, production promotion or database mutation was performed.
