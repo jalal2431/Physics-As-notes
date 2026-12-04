@@ -686,3 +686,18 @@ Continued the Section 9 and Section 12 practice-answer review, focusing on wheth
 - Final ordered Markdown-to-HTML code-block parity (both backtick and tilde fences; Mermaid diagrams excluded): Section 9 **24/24**, Section 10 **75/75**, Section 11 **98/98**, Section 12 **19/19**. All four HTML pages have zero duplicate IDs and zero broken in-page anchors.
 - No pseudocode workshop source changed. The latest full direct-source regression baseline remains **371/371** (lexer 81/81, parser 123/123, semantic analyser 167/167); it was not rerun during this notes-only answer audit and is not CI.
 - No production changes, merges or deployments. External teacher review and timed learner testing remain open.
+
+
+## Further ADT and subroutine answer audit — 4 December 2026
+
+Reviewed Section 10 Questions 17–21 and Section 11 Questions 17, 20–23 for mark-allocation visibility and scenario-specific explanation.
+
+- Section 10 Q21 (5 marks): expanded the structure-choice answer to explain the record, array-of-records and queue choices, explicitly connect FIFO to arrival order, and show a dot-notation update for the selected student's year group. Added a five-point marking guide to make the intended credit explicit.
+- Section 11 Q17 (3 marks): made the formal parameter versus supplied argument distinction explicit and added the relationship between them at the procedure call.
+- Section 11 Q20/Q21 (4 marks each): clarified BYVAL copy semantics versus BYREF reference semantics, including the resulting caller-variable values and why the original variable does or does not change.
+- Section 11 Q22 (5 marks): added explicit marking checkpoints for the BYREF swap procedure. Confirmed the single BYREF keyword applies to the following same-mode parameter in the header under the 2027–2029 pseudocode guide.
+- Section 11 Q23 (4 marks): clarified why OUTPUT does not satisfy a function's return contract and added explicit correction/marking checkpoints.
+- Updated matching Markdown and HTML files together.
+- Final ordered Markdown/HTML code-block parity (backtick and tilde fences; Mermaid excluded): S9 24/24, S10 75/75, S11 98/98, S12 19/19. All four HTML pages have zero duplicate IDs and zero broken in-page anchors.
+- No pseudocode workshop source changed; no claim of a new workshop regression run. The latest recorded direct-source baseline remains 371/371.
+- No production changes, merges or deployments. Teacher review and timed learner testing remain open.
