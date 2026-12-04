@@ -711,3 +711,17 @@ Found and corrected an undeclared `Mark` in the Section 9 Question 14 flowchart-
 Section 11 practice examples were semantically checked in context. Fixed undeclared Result variables in both precedence examples, added declaration/input for Mark in the CASE-range example, and made the BinRecord type plus Bins array declaration explicit for the record-function exercise. The intentionally incorrect Question 23 function still uses OUTPUT instead of RETURN and correctly triggers the expected missing-return diagnostic.
 
 Results: 19 of 20 practice text blocks pass parsing and semantic analysis without diagnostics; one intentional negative example is correctly flagged. Section 11 Markdown/HTML parity: 98/98 text fences match HTML PRE blocks in exact order; no duplicate HTML IDs.
+
+
+## Latest checkpoint — four-chapter delivery verification — 4 December 2026
+
+Section 12 Question 21 now states that the existing program variables are already declared; Question 24 states that Main has declarations for Total, Count and Average. Contextual checks for Q9, Q21, Q24 and the full Q30 integration program pass parser and semantic analysis: 4/4, zero diagnostics.
+
+All four chapters now pass exact ordered Markdown text-fence to HTML PRE parity:
+- Section 9 24/24
+- Section 10 74/74
+- Section 11 98/98
+- Section 12 19/19
+- Total 215/215
+
+No duplicate HTML IDs or broken in-page anchors in any of the four pages. This is text-block/anchor validation, not a visual browser/accessibility review. Latest semantic workshop test baseline remains 371/371; isolated source tests, not CI.
