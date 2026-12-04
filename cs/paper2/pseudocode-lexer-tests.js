@@ -546,6 +546,29 @@ var PseudocodeLexerTests = (function () {
       ]);
     });
 
+    test("DATE requires exactly two day and month digits", function () {
+      var result = PseudocodeLexer.lex("4/12/2026 04/2/2026");
+      return result[0].type === "INTEGER_LITERAL" &&
+        result.some(function (token) { return token.type === "DATE_LITERAL"; }) === false;
+    });
+
+    test("DATE requires exactly four year digits", function () {
+      var result = PseudocodeLexer.lex("04/12/20260");
+      return result.every(function (token) { return token.type !== "DATE_LITERAL"; });
+    });
+
+    test("STRING body accepts an apostrophe as ordinary content", function () {
+      return tokens('OUTPUT "student\'s record"', [
+        "KEYWORD:OUTPUT", "STRING_LITERAL:student's record", "EOF:null"
+      ]);
+    });
+
+    test("CHAR body accepts a double quote as its character", function () {
+      return tokens("OUTPUT '\"'", [
+        "KEYWORD:OUTPUT", 'CHAR_LITERAL:"', "EOF:null"
+      ]);
+    });
+
     return {
       total: results.length,
       passed: results.filter(function (result) { return result.pass; }).length,
