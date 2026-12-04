@@ -474,6 +474,46 @@ var PseudocodeParserTests = (function () {
       return rejected("WHILE TRUE\nOUTPUT 1", "Expected keyword ENDWHILE");
     });
 
+    test("OPENFILE missing FOR mode is rejected", function () {
+      return rejected("OPENFILE \"a.txt\"", "Expected keyword FOR");
+    });
+
+    test("OPENFILE missing filename is rejected", function () {
+      return rejected("OPENFILE FOR READ", "Expected identifier");
+    });
+
+    test("READFILE missing destination is rejected", function () {
+      return rejected("READFILE \"a.txt\"", "Expected ','");
+    });
+
+    test("WRITEFILE missing data expression is rejected", function () {
+      return rejected("WRITEFILE \"a.txt\",", "Expected an expression");
+    });
+
+    test("CASE missing ENDCASE is rejected", function () {
+      return rejected("CASE OF X\n1: OUTPUT 1\n", "Expected a statement");
+    });
+
+    test("function header missing RETURNS is rejected", function () {
+      return rejected("FUNCTION F() INTEGER\nRETURN 1\nENDFUNCTION", "Expected keyword RETURNS");
+    });
+
+    test("procedure parameter missing colon is rejected", function () {
+      return rejected("PROCEDURE P(X INTEGER)\nOUTPUT X\nENDPROCEDURE", "Expected ':'");
+    });
+
+    test("INPUT missing target is rejected", function () {
+      return rejected("INPUT", "Expected identifier");
+    });
+
+    test("OUTPUT missing expression is rejected", function () {
+      return rejected("OUTPUT", "Expected an expression");
+    });
+
+    test("array declaration missing element type is rejected", function () {
+      return rejected("DECLARE A : ARRAY[1:3] OF", "Expected a scalar or record type");
+    });
+
     return {
       total: results.length,
       passed: results.filter(function (x) { return x.pass; }).length,
