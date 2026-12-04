@@ -254,3 +254,14 @@ When a known function or procedure is called with more arguments than its signat
 ## Active Insert source boundary
 
 The core function registry is grounded in the Cambridge 2027–2029 pseudocode guide: RIGHT, LENGTH, MID, LCASE, UCASE, INT, RAND and EOF. The syllabus says functions not in the guide are provided in the examination Insert, and string manipulation functions are always provided. Do not promote historical examples (for example LEFT or MONTH) to global built-ins. Additional signatures are loaded only from explicit active-Insert metadata. No authenticated current Insert source is checked into the repository, so automatic extraction remains outstanding.
+
+
+## Loop-condition file-state effects — 4 December 2026
+
+The file-lifecycle analysis now accounts for three additional control-flow cases:
+
+1. A REPEAT body that returns on every path terminates the enclosing block; the UNTIL expression and later statements are unreachable.
+2. A literal WHILE FALSE condition prevents its body from executing, so the body is not merged into the reachable file state.
+3. A WHILE condition is evaluated again in the post-body state. This matters when the condition calls a user-defined function with file side effects; treating it as a one-time expression could miss a second OPENFILE or other repeated effect.
+
+Regressions FILECALL30–FILECALL32 cover these behaviours. The semantic suite passes 203/203, and workflow `47380430904` passed all 414 configured lexer/parser/semantic tests plus the backup, sync and Paper 1 audits. This remains a static approximation; it is not runtime execution or real file I/O.

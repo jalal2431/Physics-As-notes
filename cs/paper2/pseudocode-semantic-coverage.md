@@ -469,3 +469,13 @@ A source-level audit found that `checkArguments` reported an arity mismatch but 
 The analyser now reports the arity mismatch and still calls `inferExpression` for each surplus argument. Added function-call and procedure-call regressions require both the arity diagnostic and the undeclared-identifier diagnostic. The semantic suite is now **200/200**; latest CI run `47375550879` passed the complete 411-test lexer/parser/semantic suite and the other configured regression steps.
 
 This improves static checking of malformed calls. It does not replace the outstanding active-Insert catalogue integration or runtime evaluation.
+
+
+## Loop-condition and unreachable file-flow corrections — 4 December 2026
+
+- **REPEAT guaranteed return:** the file-lifecycle pass now stops after a REPEAT body whose every path returns. It does not analyse the unreachable UNTIL condition or later statements.
+- **Constant-false WHILE:** a literal `WHILE FALSE` skips the body in file-state analysis; unreachable OPENFILE operations no longer contaminate the state merge.
+- **Repeated WHILE condition:** after analysing one possible loop body, the file-flow pass re-evaluates the WHILE condition in the post-body state. This catches file side effects from functions called by the condition on later iterations.
+- Added regressions FILECALL30–FILECALL32 for all three cases.
+- Latest semantic suite: **203/203**. Latest complete CI: workflow `47380430904`, success; lexer 83/83, parser 128/128, semantic 203/203 (414/414 total), 19 backup tests, 12 sync tests, 290 Paper 1 source-audit checks.
+- These remain static, conservative file-state checks. They do not execute programs or perform actual file I/O.
