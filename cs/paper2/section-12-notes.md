@@ -1835,17 +1835,18 @@ Explain one difference between a dry run and a walkthrough.
 
 </details>
 
-## Question 27 — Construct a structure chart [5]
+## Question 27 — Construct a structure chart [6]
 
 A program must:
-- read an order;
-- validate the order;
+- read and validate an order;
 - calculate the final cost;
 - display the result.
 
-The `CalculateFinalCost` module calls **either** `ApplyDiscount` or `KeepStandardPrice`, depending on whether the customer is a member. Both alternative modules receive `OrderTotal : REAL` and return `FinalCost : REAL`.
+`Main` calls `CalculateFinalCost`, passing `OrderTotal : REAL` and `IsMember : BOOLEAN`. The function returns `FinalCost : REAL`, which is then passed to `DisplayResult`.
 
-Draw or describe a suitable structure chart. Include the selection symbol and show the direction of the parameter and return-value arrows.
+Inside `CalculateFinalCost`, the program calls **either** `ApplyDiscount` or `KeepStandardPrice`, depending on `IsMember`. Both alternative modules receive `OrderTotal : REAL` and return `FinalCost : REAL`.
+
+Draw or describe a suitable structure chart. Include the selection symbol and show the direction and type of every parameter/return marker.
 
 <details>
 <summary>Suggested answer and marking guidance</summary>
@@ -1863,9 +1864,13 @@ Main
 └── DisplayResult
 ```
 
-On both alternative-module connections:
-- show an open-circle data-parameter arrow labelled `OrderTotal` pointing down towards the called module;
-- show an open-circle return-value arrow labelled `FinalCost` pointing back up towards `CalculateFinalCost`.
+Show these parameter/return flows:
+- Main passes `OrderTotal` down to `CalculateFinalCost` using an open-circle data marker.
+- Main passes `IsMember` down to `CalculateFinalCost` using a filled-circle control/flag marker.
+- `CalculateFinalCost` returns `FinalCost` up to Main using an open-circle data marker.
+- `CalculateFinalCost` passes `OrderTotal` down to either alternative module using an open-circle data marker.
+- The selected alternative returns `FinalCost` up to `CalculateFinalCost` using an open-circle data marker.
+- Main passes `FinalCost` down to `DisplayResult` using an open-circle data marker.
 
 The diamond means that only one of the two alternatives is called for a particular order. Do not show both alternatives as unconditional sequential calls.
 
@@ -1873,8 +1878,9 @@ Marking points:
 - Main and the required read, validate, calculate and display modules are shown in a clear hierarchy;
 - ApplyDiscount and KeepStandardPrice are both shown as children of CalculateFinalCost;
 - a selection diamond is included to represent the word “either”;
-- OrderTotal is shown as data passed down to each alternative;
-- FinalCost is shown as a value returned upwards from each alternative.
+- the IsMember control/flag parameter is shown with the correct filled marker and downward direction;
+- OrderTotal and FinalCost data markers show the correct direction of transfer;
+- the returned FinalCost is passed to DisplayResult.
 
 </details>
 
