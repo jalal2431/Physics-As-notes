@@ -442,6 +442,9 @@ NEXT Index</code></pre>
 <p>It may include:</p>
 <ul><li>test case or test identifier;</li><li>requirement or feature being tested;</li><li>test data/input;</li><li>expected result;</li><li>actual result;</li><li>pass/fail outcome;</li><li>tester or date;</li><li>notes about faults found and retesting.</li></ul>
 <p>A test plan makes the tests repeatable and allows actual results to be compared with expected results.</p>
+<p><strong>Important timing distinction:</strong></p>
+<ul><li>Before testing, define the test data and the expected result from the specification.</li><li>When the program is run, record the actual result.</li><li>Compare actual with expected and record Pass or Fail.</li><li>If a fault is corrected, repeat the relevant tests (regression testing) and update the recorded results.</li></ul>
+<p>Do not invent an actual result before the test has been performed. An expected result is what <em>should</em> happen; an actual result is what <em>did</em> happen.</p>
 <h3 id="73-strategy-versus-plan">7.3 Strategy versus plan</h3>
 <div class="table-wrap"><table><thead><tr><th scope="col">Test strategy</th><th scope="col">Test plan</th></tr></thead><tbody><tr><td>Overall approach</td><td>Specific test cases</td></tr><tr><td>High-level</td><td>Detailed</td></tr><tr><td>Explains what areas and methods will be tested and how testing is organised</td><td>Records test data, expected results, actual results and pass/fail outcomes</td></tr><tr><td>May identify roles, resources, environment and priorities</td><td>May identify test IDs, inputs, outputs, tester and date</td></tr></tbody></table></div>
 <h4 id="example">Example</h4>
