@@ -280,3 +280,8 @@
 - Repeated all-four-chapter syntax integration after parser changes: 210 text fences = 167 programs + 13 standalone expressions + 3 expression lists + 27 deliberately schematic/incomplete/non-source examples.
 - Exact official guide parser examples tested: nested IF, CASE (including `CALL Beep` without parentheses), FOR loops, procedure BYREF, function, REPEAT, WHILE, record declaration/field access, whole-array assignment, OUTPUT concatenation and the complete text-file example. All 12 tested examples parse.
 - Paper 2 scope remains Sections 9–12 only. Latest syllabus update is Version 2 (December 2025); the linked base syllabus PDF is Version 1. Paper 4 Sections 19–20 and A Level-only guide syntax remain excluded.
+
+
+## FOR/NEXT optional identifier checkpoint — 4 December 2026
+- Guide §7.1 describes repeating the FOR control identifier after NEXT as good practice. Parser now accepts bare `NEXT` and `NEXT I`; supplied names are retained for later semantic/style checking. Missing the NEXT keyword remains an error.
+- Added tests for bare NEXT and mismatched NEXT name. Current direct suites: lexer **71/71**, parser **64/64**. Semantic checking/runtime remain outstanding.
