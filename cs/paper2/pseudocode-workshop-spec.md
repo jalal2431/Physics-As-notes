@@ -3,7 +3,7 @@
 **Project:** StudyHub · Cambridge International AS & A Level Computer Science 9618  
 **Target:** AS Paper 2, syllabus 2027–2029  
 **Design branch:** `cs/pseudocode-workshop`  
-**Status:** Specification draft — lexer and initial recursive-descent parser prototypes exist; lexer 77/77 and parser 81/81 direct tests pass; semantic analyser, interpreter and UI remain unimplemented  
+**Status:** Specification draft — lexer (81/81), recursive-descent parser (123/123) and static semantic analyser (167/167 latest recorded) prototypes exist. Interpreter, virtual file system, runtime I/O and UI remain unimplemented  
 **Research authority:** `cs/paper2/RESEARCH.md`, especially Sections 1–18, 25–26 and 33–34  
 **Official syntax authority:** [Cambridge 9618 Pseudocode Guide for Teachers (2027–2029)](https://www.cambridgeinternational.org/Images/721401-2027-2029-pseudocode-guide.pdf)  
 **Official syllabus:** [Cambridge 9618 syllabus (2027–2029)](https://www.cambridgeinternational.org/Images/721397-2027-2029-syllabus.pdf)  
@@ -533,9 +533,9 @@ The semantic analyser must combine the guide's core built-in functions with the 
 
 ### 3.6 Static semantic analyser prototype status
 
-A static analyser now exists at pseudocode-semantic-analyser.js. It consumes the parser AST and optional active Insert function signatures; it does not execute source. Current direct suite: **62/62**. Implemented checks include declarations/types, expression typing, assignments, conditions, arrays/records, routine calls/parameters/returns and file identifier/data types. File lifecycle analysis and all runtime execution remain out of scope at this stage. The per-requirement status is in pseudocode-semantic-coverage.md.
+A static analyser exists at pseudocode-semantic-analyser.js. It consumes the parser AST and optional active Insert function signatures; it does not execute source. The latest recorded direct semantic suite is **167/167**. Implemented checks include declarations/types, expression typing, assignments, conditions, arrays/records, routine calls/parameters/returns, active Insert metadata validation and top-level plus routine/interprocedural file-lifecycle analysis. Runtime execution remains out of scope. The per-requirement status is in pseudocode-semantic-coverage.md.
 
 
 ### 3.7 Top-level file lifecycle static checks
 
-The static semantic analyser tracks top-level file identifiers through sequential code, IF/CASE path merges and conservative loop merges. READFILE requires READ mode; WRITEFILE requires WRITE or APPEND; EOF requires READ; CLOSEFILE requires an open file; double-open and unclosed-at-exit states are diagnosed. Filename variables cannot be reassigned while open. This does not execute file operations or verify file contents. File state inside routines and interprocedural file passing remain unimplemented.
+The static semantic analyser tracks top-level file identifiers through sequential code, IF/CASE path merges and conservative loop merges. READFILE requires READ mode; WRITEFILE requires WRITE or APPEND; EOF requires READ; CLOSEFILE requires an open file; double-open and unclosed-at-exit states are diagnosed. Filename variables cannot be reassigned while open. This does not execute file operations or verify file contents. Routine/interprocedural file passing is now statically analysed; actual file contents and runtime behaviour remain unimplemented.
