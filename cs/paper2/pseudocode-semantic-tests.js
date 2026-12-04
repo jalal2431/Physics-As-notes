@@ -280,6 +280,71 @@
       return hasCode(analyze("REPEAT\nOUTPUT 1\nUNTIL 1"), "SEM007");
     });
 
+    test("READFILE without an open file is rejected", function () {
+      return hasCode(analyze("DECLARE Line : STRING\nREADFILE \"a.txt\", Line"), "SEM014");
+    });
+
+    test("READFILE requires READ mode", function () {
+      return hasCode(analyze("DECLARE Line : STRING\nOPENFILE \"a.txt\" FOR WRITE\nREADFILE \"a.txt\", Line\nCLOSEFILE \"a.txt\""), "SEM014");
+    });
+
+    test("WRITEFILE is accepted in APPEND mode", function () {
+      return noErrors(analyze("OPENFILE \"a.txt\" FOR APPEND\nWRITEFILE \"a.txt\", \"line\"\nCLOSEFILE \"a.txt\""));
+    });
+
+    test("WRITEFILE is rejected in READ mode", function () {
+      return hasCode(analyze("OPENFILE \"a.txt\" FOR READ\nWRITEFILE \"a.txt\", \"line\"\nCLOSEFILE \"a.txt\""), "SEM014");
+    });
+
+    test("CLOSEFILE without an open file is rejected", function () {
+      return hasCode(analyze("CLOSEFILE \"a.txt\""), "SEM014");
+    });
+
+    test("opening an already-open file is rejected", function () {
+      return hasCode(analyze("OPENFILE \"a.txt\" FOR READ\nOPENFILE \"a.txt\" FOR READ\nCLOSEFILE \"a.txt\""), "SEM014");
+    });
+
+    test("program must close files before exit", function () {
+      return hasCode(analyze("OPENFILE \"a.txt\" FOR READ"), "SEM014");
+    });
+
+    test("EOF is accepted while a file is open FOR READ", function () {
+      return noErrors(analyze("OPENFILE \"a.txt\" FOR READ\nOUTPUT EOF(\"a.txt\")\nCLOSEFILE \"a.txt\""));
+    });
+
+    test("EOF before OPENFILE is rejected", function () {
+      return hasCode(analyze("OUTPUT EOF(\"a.txt\")"), "SEM014");
+    });
+
+    test("EOF is rejected for a file open FOR WRITE", function () {
+      return hasCode(analyze("OPENFILE \"a.txt\" FOR WRITE\nOUTPUT EOF(\"a.txt\")\nCLOSEFILE \"a.txt\""), "SEM014");
+    });
+
+    test("IF branches that both open the same file in READ mode merge safely", function () {
+      var source = "DECLARE F : STRING\nDECLARE Line : STRING\nIF TRUE THEN\nOPENFILE F FOR READ\nELSE\nOPENFILE F FOR READ\nENDIF\nREADFILE F, Line\nCLOSEFILE F";
+      return noErrors(analyze(source));
+    });
+
+    test("file open in only one IF branch is uncertain after the branch", function () {
+      var source = "DECLARE F : STRING\nDECLARE Line : STRING\nIF TRUE THEN\nOPENFILE F FOR READ\nELSE\nOUTPUT 1\nENDIF\nREADFILE F, Line";
+      return hasCode(analyze(source), "SEM014");
+    });
+
+    test("both IF branches that open and close a file leave it closed", function () {
+      var source = "IF TRUE THEN\nOPENFILE \"a.txt\" FOR READ\nCLOSEFILE \"a.txt\"\nELSE\nOPENFILE \"a.txt\" FOR READ\nCLOSEFILE \"a.txt\"\nENDIF\nOPENFILE \"a.txt\" FOR READ\nCLOSEFILE \"a.txt\"";
+      return noErrors(analyze(source));
+    });
+
+    test("WHILE loop that opens and closes a file preserves closed state", function () {
+      var source = "WHILE FALSE\nOPENFILE \"a.txt\" FOR READ\nCLOSEFILE \"a.txt\"\nENDWHILE\nOPENFILE \"a.txt\" FOR READ\nCLOSEFILE \"a.txt\"";
+      return noErrors(analyze(source));
+    });
+
+    test("filename variable cannot be reassigned while its file is open", function () {
+      var source = "DECLARE F : STRING\nF ← \"a.txt\"\nOPENFILE F FOR READ\nF ← \"b.txt\"\nCLOSEFILE F";
+      return hasCode(analyze(source), "SEM014");
+    });
+
     test("CASE selector must be scalar", function () {
       return hasCode(analyze("TYPE R\nDECLARE X : INTEGER\nENDTYPE\nDECLARE Item : R\nCASE OF Item\n1 : OUTPUT 1\nENDCASE"), "SEM008");
     });
