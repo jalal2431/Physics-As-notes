@@ -533,3 +533,6 @@ Section 9 now explicitly teaches the guide's presentation conventions: uppercase
 ## Examiner-report precision follow-up — 4 December 2026
 
 Section 10 now distinguishes first-file creation/replacement from appending to an existing file, with a warning not to invent file-existence functions. Section 12 now explains the initial state arrow and labels transitions with the triggering input/event and resulting output/action where specified. These changes address recurring observations recorded in the 2023–2025 examiner-report trend audit.
+
+
+The Section 12 state-transition diagram practice question now specifies the initial state and the output associated with each event; its answer includes the initial arrow and input/output labels, matching the examiner-report precision guidance.
