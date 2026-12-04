@@ -73,7 +73,7 @@ run("Paper 2 objective IDs round-trip through the existing cloud code constraint
   assert.equal(p2Rows.length, 41, "all 41 Paper 2 objectives are included");
   for (const [key, value] of p2Rows) {
     const { chapter, objective_code } = value.row;
-    assert.match(objective_code, /^[1-9]\\.[0-9]{1,2}\\.[0-9]{1,2}$/, "cloud code satisfies the existing database constraint");
+    assert.match(objective_code, /^[1-9][.][0-9]{1,2}[.][0-9]{1,2}$/, "cloud code satisfies the existing database constraint");
     assert.equal(x.api._test.cloudKey("objective_progress", value.row), key, "cloud rows map back to their local stable IDs");
   }
   x.api._test.applyRows(new Map(p2Rows.map(([key, value]) => [key, value])));
