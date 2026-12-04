@@ -456,3 +456,13 @@
 - This improves selected PR26, PR31, PR32, PR42, PR43, PR45 and PR52–PR55 rows. PR01–PR68 remains a broader partial/indirect conformance backlog.
 - Four-chapter parser integration remains 212 fences: 169 programs, 13 expressions, 3 expression lists, 27 exclusions. These chapter files were not changed during this parser test-only update.
 - No CI run, merge, deployment, runtime execution or production change is claimed.
+
+
+## Section 16 — Aggregate assignment and assignable-target checkpoint — 4 December 2026
+
+- Added parser regressions for 2D array-element assignment, array-of-record field assignment, and whole-array/record identifier assignment targets.
+- Added semantic regressions for assignment to CONSTANT, incompatible whole-array element types, and array-of-record field assignment.
+- Current direct committed-source suites: lexer **77/77**, parser **101/101**, semantic analyser **113/113** (**291/291** total).
+- This strengthens PR41/PR57 and aggregate semantic coverage. PR01–PR68 remains an open conformance matrix.
+- Current chapter integration remains 212 fences: 169 programs, 13 expressions, 3 expression lists and 27 excluded blocks. The chapter files have not changed since the last integration run.
+- No CI run, merge, deployment, runtime execution or production change is claimed.
