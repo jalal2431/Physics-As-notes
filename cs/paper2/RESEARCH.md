@@ -557,3 +557,10 @@ Next: continue a section-by-section manual check of each worked solution and pra
 ## Semantic diagnostic namespace correction — 4 December 2026
 
 A final review caught that SEM014 was already used for file-identifier and file-lifecycle diagnostics. The Insert metadata validator initially reused that code, which would have made unrelated errors ambiguous. It now emits **SEM015**; SEM014 remains reserved for file-related checks. Six Insert metadata regression tests were updated and pass, while the existing file tests continue to assert SEM014. Full direct-source suites remain **371/371** (81 lexer, 123 parser, 167 semantic), with zero failures; isolated execution, not CI.
+
+
+## Section 9 practice-answer completeness — 4 December 2026
+
+Manual review of the Section 9 practice set found three pseudocode answers that omitted declarations: the seven-day temperature counter, the five-number total, and the flowchart-to-pseudocode pass/fail example. Added complete declarations and appropriate types. REAL totals now initialise with 0.0. The three revised programs pass the current parser and semantic analyser with no diagnostics.
+
+Section 12 structure-chart selection, iteration and parameter/return markers are now reflected in the learning objectives, Question 7 answer, quick revision and mastery checklist. Markdown/HTML block parity and anchor checks remain clean.
