@@ -701,3 +701,14 @@ Reviewed Section 10 Questions 17–21 and Section 11 Questions 17, 20–23 for m
 - Final ordered Markdown/HTML code-block parity (backtick and tilde fences; Mermaid excluded): S9 24/24, S10 75/75, S11 98/98, S12 19/19. All four HTML pages have zero duplicate IDs and zero broken in-page anchors.
 - No pseudocode workshop source changed; no claim of a new workshop regression run. The latest recorded direct-source baseline remains 371/371.
 - No production changes, merges or deployments. Teacher review and timed learner testing remain open.
+
+
+## 4 December 2026 — ADT, loop and subroutine edge-case continuation
+
+Continued the Paper 2 answer-quality audit on `cs/paper2-notes`, starting from checkpoint `5139a3e42c6a9d27fa049ff7b16ceb2d4b0121c0`.
+
+- Section 10: added explicit queue overflow/underflow and empty-to-nonempty / nonempty-to-empty transition checks, including the need to follow the question's Front/Rear and full/empty convention. Circular wrap-around remains conceptual; no ADT implementation pseudocode is required. Existing notes already cover stack overflow/underflow, circular queue state disambiguation, linked-list insertion/deletion at the head and tail, insertion into an empty list, and deletion of the only node.
+- Section 11: added loop-progress warnings for WHILE/REPEAT and wrong-direction FOR STEP; clarified that every function execution path must return a compatible value; added the semantic distinction that BYREF needs an actual caller variable to reference, whereas BYVAL can receive a value/expression. The official guide's explicit rules remain controlling: unspecified passing defaults to BYVAL, same-mode parameter keywords need not be repeated, and functions must not have BYREF parameters.
+- Section 12: re-audited integration testing, stubs, alpha, beta and acceptance testing. Existing coverage already distinguishes module-interface testing, temporary replacement modules, internal alpha testing, external beta testing and customer/user acceptance; no change was justified.
+- Markdown and matching HTML pages updated together for Sections 10 and 11. Section 12 unchanged.
+- This is a notes-only pass. Workshop source and the 371/371 direct-source baseline were not rerun or changed. No production changes, merges or deployments.
