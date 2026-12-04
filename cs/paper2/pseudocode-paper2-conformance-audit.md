@@ -395,3 +395,10 @@ Latest direct-source suites: lexer **81/81**, parser **118/118**, semantic analy
 Added seven direct semantic tests: IF, WHILE and UNTIL conditions must be BOOLEAN; mixed INTEGER/REAL relational operands are accepted; function RETURN values must match declared return types; function arguments must match parameter types; and BYREF procedure arguments must be assignable variables. These tests exercise existing checks; no implementation defect was exposed, so no analyser code change was necessary.
 
 Latest direct-source suites: lexer **81/81**, parser **123/123**, semantic analyser **129/129** (**333/333** total, zero failures). Executed in an isolated JavaScript runtime from fetched committed source, not CI.
+
+
+## Function return-path regression update — 4 December 2026
+
+Added five direct tests for nested IF/CASE structures where all branches return, CASE without OTHERWISE, a CASE branch that falls through, nested IF with a missing ELSE return, and a guaranteed RETURN followed by unreachable statements. All five pass against the current analyser; no implementation defect was found.
+
+Latest direct-source suites: lexer **81/81**, parser **123/123**, semantic analyser **134/134** (**338/338** total, zero failures). Executed in an isolated JavaScript runtime from fetched committed source, not CI.
