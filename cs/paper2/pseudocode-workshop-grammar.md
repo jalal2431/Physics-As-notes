@@ -580,10 +580,8 @@ Before parser implementation, turn every rule above into tests, verify every gra
 | 9.1 — Text-file handling | 5, 7, 8.4 | READ/WRITE/APPEND, READFILE, WRITEFILE, EOF and CLOSEFILE |
 | 9.2 — Random-file handling | Excluded | A2 file organisation/access; not required for Paper 2 |
 | 10 — Object-oriented programming | Excluded | A2 methods, properties, constructors and inheritance; not required for Paper 2 |
-| 9.2 — Random-file handling | Excluded | A2 scope, not AS Paper 2 |
-| 10 — Object-oriented programming | Excluded | A2 scope, not AS Paper 2 |
 
-The syllabus boundary is checked against the 2027–2029 9618 syllabus, not older versions. Paper 2 is Sections 9–12; Sections 12.1–12.3 include software-development life cycle, program design and testing/maintenance knowledge, but do not add new pseudocode keywords to this interpreter. The current AS syllabus explicitly states that candidates are not required to write pseudocode for stack, queue or linked-list implementations. The syllabus §10.1 / guide §2.1 FILE terminology discrepancy is tracked above and in pseudocode-paper2-conformance-audit.md.
+The syllabus boundary is checked against the 2027–2029 9618 syllabus, not older versions. Paper 2 is Sections 9–12. Section 9 also requires algorithm design from structured English/flowcharts, identifier tables and stepwise refinement; Section 10 includes records, 1D/2D arrays, bubble sort, linear search and text files; Section 11 requires programming constructs and structured programming; Section 12 adds life-cycle, design, testing and maintenance knowledge. These skill requirements must be covered in the Paper 2 notes and algorithm practice even where they do not introduce new parser tokens. The syllabus §10.1 lists FILE among pseudocode data types, but the guide's text-file syntax only demonstrates a filename literal or STRING variable; this remains an explicit unresolved syntax issue. The current AS syllabus explicitly states that candidates are not required to write pseudocode for stack, queue or linked-list implementations. The syllabus §10.1 / guide §2.1 FILE terminology discrepancy is tracked above and in pseudocode-paper2-conformance-audit.md.
 
 ## 13. Manual validation against the completed chapter notes
 
