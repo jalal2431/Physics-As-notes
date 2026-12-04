@@ -65,6 +65,18 @@ var PseudocodeParserTests = (function () {
       return rejected("OUTPUT A[1, 2, 3]", "Only one-dimensional and two-dimensional array subscripts");
     });
 
+    test("array bounds may use expressions and identifiers", function () {
+      var node = firstStatement("DECLARE A : ARRAY[LowerBound:UpperBound + 1] OF INTEGER");
+      return node.dataType.type === "ArrayType" &&
+        node.dataType.dimensions[0].lower.name === "LowerBound" &&
+        node.dataType.dimensions[0].upper.operator === "+";
+    });
+
+    test("two-dimensional array access parses two indices", function () {
+      var node = firstStatement("OUTPUT Grid[Row, Column]");
+      return node.values[0].type === "ArrayAccess" && node.values[0].indices.length === 2;
+    });
+
     test("record type and fields", function () {
       var ast = parsed("TYPE Student\nDECLARE Name : STRING\nDECLARE Score : INTEGER\nENDTYPE");
       return ast.body[0].type === "RecordTypeDeclaration" &&
@@ -81,6 +93,10 @@ var PseudocodeParserTests = (function () {
       var node = firstStatement("FUNCTION Square(N : INTEGER) RETURNS INTEGER\nRETURN N * N\nENDFUNCTION");
       return node.type === "FunctionDeclaration" && node.returnType.name === "INTEGER" &&
         node.body[0].type === "ReturnStatement";
+    });
+
+    test("empty function body is rejected", function () {
+      return rejected("FUNCTION F() RETURNS INTEGER\nENDFUNCTION", "body must contain");
     });
 
     test("empty procedure body is rejected", function () {
@@ -142,6 +158,21 @@ var PseudocodeParserTests = (function () {
       var ast = parsed("OPENFILE \"in.txt\" FOR READ\nREADFILE \"in.txt\", Line\nCLOSEFILE FileName");
       return ast.body.length === 3 && ast.body[0].type === "OpenFileStatement" &&
         ast.body[1].type === "ReadFileStatement" && ast.body[2].file.name === "FileName";
+    });
+
+    test("zero-argument procedure call parses", function () {
+      var node = firstStatement("CALL Refresh()");
+      return node.type === "ProcedureCall" && node.arguments.length === 0;
+    });
+
+    test("WRITEFILE parses a string file identifier and expression", function () {
+      var node = firstStatement("WRITEFILE \"out.txt\", LineOfText");
+      return node.type === "WriteFileStatement" &&
+        node.file.literalType === "STRING" && node.value.name === "LineOfText";
+    });
+
+    test("invalid OPENFILE mode is rejected", function () {
+      return rejected("OPENFILE FileName FOR RANDOM", "Expected READ, WRITE or APPEND");
     });
 
     test("function call is an expression, not a procedure statement", function () {
