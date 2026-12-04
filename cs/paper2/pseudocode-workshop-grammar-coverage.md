@@ -89,3 +89,8 @@ These are required parser/semantic/runtime tests; current lexer tests cannot pro
 
 
 Latest lexer regression additions (50/50): raw keyword spelling preservation for exam-style lint, mixed-case identifier preservation, rejection of accented identifier characters, and explicit DATE-token versus slash-division distinction. These are lexer-only tests; parser and semantic conformance remain untested until those components exist.
+
+
+## Chapter-wide lexer integration check
+
+The current Section 9–12 Markdown notes were re-fetched and 210 candidate fenced text/pseudocode/unspecified-language blocks were checked with the lexer: **200 accepted, 10 excluded**. All 10 exclusions were manually confirmed as data delimiter samples or ASCII structure/ADT diagrams, not pseudocode. This is a lexer check only; parser acceptance and semantic correctness remain unverified.
