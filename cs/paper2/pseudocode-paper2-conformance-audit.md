@@ -358,3 +358,8 @@ The guide's eight core functions are not the entire set of possible exam functio
 ## Semantic-analysis implementation checkpoint — 4 December 2026
 
 A first static semantic analyser prototype now exists with 62/62 direct tests passing. It performs declaration/type resolution, expression inference, assignment compatibility, array/record checks, condition/loop/CASE checks, routine signature/call/return checks, active Insert function resolution and file identifier/data type checks. It does not execute code or track file open-mode lifecycle. See pseudocode-semantic-analysis-design.md and pseudocode-semantic-coverage.md. The full SEM01–SEM53 acceptance set is not complete.
+
+
+## Top-level file lifecycle static-analysis update — 4 December 2026
+
+The semantic prototype now checks top-level OPENFILE/READFILE/WRITEFILE/EOF/CLOSEFILE state, including branch/loop merges, double-open, missing open mode, unclosed files at exit and filename-variable reassignment while open. It does not track file state inside routines or perform real I/O. Direct semantic suite: **77/77**.
