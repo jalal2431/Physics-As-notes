@@ -661,3 +661,15 @@ A final review against the June 2025 Paper 22 examiner report found two answer-p
 ### Final chapter parity after life-cycle answer refinement — 4 December 2026
 
 Re-fetched all four chapter Markdown/HTML pairs after the latest Section 12 changes. Ordered text-code block parity remains exact: Section 9 **24/24**, Section 10 **75/75**, Section 11 **98/98**, Section 12 **19/19** (Mermaid blocks excluded). No duplicate IDs or broken in-page anchors. Section 12 Q5's selected Iterative answer and RAD alternative are synchronized in both formats. No pseudocode source changed in this refinement; the previously recorded 371/371 direct workshop tests remain applicable to the unchanged workshop source.
+
+
+## Test-plan execution-state precision review — 4 December 2026
+
+Section 12 testing notes were refined to distinguish the planned and observed parts of a test plan. Before execution, test data and expected results are specified independently from the program, using the requirements/specification. When the test is run, the actual result is recorded, compared with the expected result, and marked Pass/Fail. If a fault is fixed, relevant tests are repeated as regression tests and results updated. Added an explicit warning not to invent actual results before a test has been run. Updated Section 12 Markdown and HTML together.
+
+Cross-checks during this pass:
+- Re-read official 2027–2029 syllabus §12.3: the requirement is to understand the need for a test strategy and test plan and their likely contents, plus choose normal, abnormal and extreme/boundary data. It does not prescribe one rigid template. Official source: https://www.cambridgeinternational.org/Images/721397-2027-2029-syllabus.pdf (PDF pp. 30–31).
+- Re-read the official 2027–2029 pseudocode guide §8.3 and §9.1: the BYREF grouping used in Section 11 Q22 and Section 12 Q30 is valid (the keyword need not be repeated for consecutive parameters passed by the same method); file identifiers may be literal strings or STRING variables, and EOF takes the file identifier. Official source: https://www.cambridgeinternational.org/Images/721401-2027-2029-pseudocode-guide.pdf (PDF pp. 24–25).
+- Section 12 Q30 structure-chart-derived pseudocode parses successfully and semantic analysis returns zero diagnostics.
+- Four-chapter Markdown/HTML parity after the latest edit (Mermaid diagram PRE blocks excluded): Section 9 24/24, Section 10 75/75, Section 11 98/98, Section 12 19/19; exact ordered matches. All four pages have zero duplicate IDs and zero broken in-page anchors.
+- No pseudocode workshop source changed. The last complete direct-source regression run remains 371/371 (lexer 81/81, parser 123/123, semantic 167/167); not CI.
