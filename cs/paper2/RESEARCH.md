@@ -2017,3 +2017,12 @@ Official sources: 2027–2029 syllabus PDF (change-history page 48); 2027–2029
 A source-to-test review found that the semantic matrix understated existing SEM49/SEM51/SEM52 evidence. The current suite already tests valid Insert function registration; malformed registry containers/names; missing required metadata; invalid return types; unsupported/empty parameter unions; protection against replacing core functions; custom LEFT registration; accepted/rejected union arguments; and active Insert return-type checking. The remaining gap is integration with actual paper data: automatically load the active exam Insert metadata and validate the complete per-paper signature catalogue.
 
 The latest source/test inventory remains **405/405 passing** (83 lexer, 128 parser, 194 semantic; run `47351363821`). No source or test changes were made in this documentation reconciliation.
+
+
+## 2026-12-04 — Function return-path edge audit and 409-case CI pass
+
+- Expanded SEM48/SEM24 evidence with four tests: unconditional RETURN inside REPEAT satisfies completeness; a conditional REPEAT path that can fall through does not; RETURN inside WHILE does not prove completeness; and RETURN inside FOR does not prove completeness.
+- The first run failed only because the new FOR fixture used `<-` instead of Cambridge's `←` assignment arrow. The fixture was corrected; no analyser implementation change was required.
+- Successful CI run `47355445294` at commit `5709a07eb2a14e25d5e3c85a204751941359b634`: lexer 83/83, parser 128/128, semantic 198/198; **409/409 passed**.
+- All 409 test names are unique. All six implementation/test blobs match the tested commit and current workshop branch head.
+- Function return completeness remains a bounded static path analysis, not full control-flow analysis or runtime execution.
