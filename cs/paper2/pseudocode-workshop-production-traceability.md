@@ -6,8 +6,8 @@
 ## Current verified baseline
 
 - Grammar: 68 named productions.
-- Lexer suite: 71/71 passing.
-- Parser suite: 71/71 passing.
+- Lexer suite: 72/72 passing.
+- Parser suite: 80/80 passing.
 - Four-chapter syntax integration: 210 text fences = 167 complete programs, 13 standalone expressions, 3 expression lists, and 27 deliberately schematic/incomplete/non-source teaching blocks.
 - The parser is syntax-only. This matrix does not prove type correctness, runtime behaviour, algorithm correctness or full Paper 2 syllabus coverage.
 - “Direct” means a named test specifically exercises the production or its central construct. “Indirect” means the production is exercised through a containing production. “Partial” means at least one important positive/negative path remains to be added.
@@ -98,3 +98,8 @@ No SEM case is claimed as passing runtime behaviour because no semantic analyser
 3. Add parser tests for malformed parameter/argument lists, malformed file statements and any uncovered CASE/loop edge.
 4. Keep semantic/runtime tests separate from syntax tests and do not mark them complete until executable.
 5. Re-run chapter integration after every parser change and manually inspect any newly rejected complete pseudocode example.
+
+
+## Latest test update — 4 December 2026
+
+The parser suite now has 80 passing cases and the lexer suite 72 passing cases. Recent additions target blank/comment-only separators, malformed parameter/argument lists, non-assignable targets, missing field identifiers, missing expression operands and newline-crossing STRING literals. The traceability map remains conservative: some helper productions are exercised indirectly, and semantic/runtime cases are not part of these parser/lexer counts.
