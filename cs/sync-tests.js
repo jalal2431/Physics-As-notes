@@ -128,3 +128,24 @@ run("guest import preserves cloud rows and clears stale local deletions", () => 
   x.api._test.chooseImportRow("notes|hw", null, null, dirty, out);
   assert.equal(dirty["notes|hw"], undefined);
 });
+
+run("dirty queue drops malformed roots and invalid operations before use", () => {
+  const malformed = createSync({ "cs-dirty": JSON.stringify("not-an-object") });
+  assert.equal(Object.keys(malformed.api._test.getDirty()).length, 0);
+  assert.equal(malformed.storage.getItem("cs-dirty"), "{}");
+
+  const valid = createSync({ "cs-dirty": JSON.stringify({
+    "lo|ir|1.1.1": { op: "up", ts: 100 },
+    "nt|ir": { op: "del", ts: 101, t: "notes", row: { chapter: "ir" } },
+    "nt|com": { op: "del", ts: 102, t: "notes", row: { chapter: "ir" } },
+    "bad|key": { op: "up", ts: 103 },
+    "qr|ir|chapter": { op: "remove", ts: 104 }
+  }) });
+  const dirty = valid.api._test.getDirty();
+  assert.equal(dirty["lo|ir|1.1.1"].op, "up");
+  assert.equal(dirty["nt|ir"].op, "del");
+  assert.equal(dirty["nt|com"], undefined);
+  assert.equal(dirty["bad|key"], undefined);
+  assert.equal(dirty["qr|ir|chapter"], undefined);
+  assert.equal(JSON.parse(valid.storage.getItem("cs-dirty"))["nt|ir"].t, "notes");
+});

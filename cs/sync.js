@@ -85,7 +85,20 @@ function applyRows(map){ // rebuild local keys from merged rows
 }
 
 /* ---------- dirty list (unsynced changes) ---------- */
-const getDirty=()=>jget('cs-dirty',{})||{};
+function getDirty(){
+  const raw=jget('cs-dirty',{}),clean=Object.create(null);
+  if(isRecord(raw))Object.keys(raw).forEach(k=>{
+    if(!k||k.length>512||['__proto__','prototype','constructor'].includes(k))return;
+    const v=raw[k],prefix=k.split('|',1)[0];
+    if(!isRecord(v)||!Number.isSafeInteger(v.ts)||v.ts<0)return;
+    if(!['lo','sec','qr','qa','bm','nt','pp','pf'].includes(prefix))return;
+    if(v.op==='up')clean[k]={op:'up',ts:v.ts};
+    else if(v.op==='del'&&TABLES.includes(v.t)&&isRecord(v.row)&&PK[v.t].every(col=>typeof v.row[col]==='string'&&v.row[col].length>0&&v.row[col].length<=256)&&cloudKey(v.t,v.row)===k)clean[k]={op:'del',ts:v.ts,t:v.t,row:v.row};
+  });
+  const serialized=JSON.stringify(clean);
+  if(ls.get('cs-dirty')!==serialized)ls.set('cs-dirty',serialized);
+  return clean;
+}
 const setDirty=d=>ls.set('cs-dirty',JSON.stringify(d));
 function onLocalChange(){
   if(!user||suppress||state.needsImport)return;
