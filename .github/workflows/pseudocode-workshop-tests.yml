@@ -1,0 +1,74 @@
+name: Pseudocode workshop regression tests
+
+on:
+  push:
+    branches:
+      - cs/pseudocode-workshop
+    paths:
+      - "cs/paper2/pseudocode-*.js"
+      - ".github/workflows/pseudocode-workshop-tests.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "cs/paper2/pseudocode-*.js"
+      - ".github/workflows/pseudocode-workshop-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pseudocode-workshop-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Run lexer, parser and semantic regression suites
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat \
+            cs/paper2/pseudocode-lexer.js \
+            cs/paper2/pseudocode-parser.js \
+            cs/paper2/pseudocode-semantic-analyser.js \
+            cs/paper2/pseudocode-lexer-tests.js \
+            cs/paper2/pseudocode-parser-tests.js \
+            cs/paper2/pseudocode-semantic-tests.js \
+            > /tmp/pseudocode-workshop-tests.js
+
+          cat >> /tmp/pseudocode-workshop-tests.js <<'NODE'
+          const suites = [
+            ["lexer", PseudocodeLexerTests.run()],
+            ["parser", PseudocodeParserTests.run(PseudocodeParser)],
+            ["semantic", PseudocodeSemanticTests.run(PseudocodeParser, PseudocodeSemanticAnalyzer)]
+          ];
+
+          let total = 0;
+          let passed = 0;
+          let failed = 0;
+          for (const [name, result] of suites) {
+            console.log(name + ": " + result.passed + "/" + result.total);
+            total += result.total;
+            passed += result.passed;
+            failed += result.failed.length;
+            for (const item of result.failed) {
+              console.error(name + " FAILED: " + item.name + " — " + (item.detail || "no detail"));
+            }
+          }
+          console.log("TOTAL: " + passed + "/" + total + " passed; " + failed + " failed");
+          if (failed > 0) process.exitCode = 1;
+          NODE
+
+          node /tmp/pseudocode-workshop-tests.js
