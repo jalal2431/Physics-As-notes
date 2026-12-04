@@ -945,3 +945,8 @@ The workshop regression inventory now contains lexer 83, parser 128 and semantic
 Recent additions include SEM34 1D/2D array and record assignment compatibility, SEM39 routine-local/global constant scope, SEM32 DATE format evidence reconciliation, and SEM50 registered Insert DATE function argument/return-type checks. The PR01–PR68 appendix remains 68 production rows, 205 references, 163 unique referenced names, zero unmatched references.
 
 The successful CI run validates lexer/parser/static semantic regression tests only. Actual pseudocode execution, file I/O, runtime parameter semantics, debugger, browser and accessibility acceptance remain future work.
+
+
+## 2026-12-04 — Active Insert registry coverage reconciliation
+
+The workshop's SEM49/SEM51/SEM52 matrix was updated to reflect existing tests for valid Insert function registration, malformed registry metadata, missing fields, invalid return types, parameter unions, core-function replacement protection, custom LEFT registration, accepted/rejected union arguments and return-type checking. The outstanding integration task is to load the actual active exam Insert metadata automatically and verify the full per-paper signature catalogue. The latest direct CI result remains **405/405 passing** (run `47351363821`); no source/test files changed in this documentation pass.
