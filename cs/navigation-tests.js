@@ -7,6 +7,7 @@ const chooser = read('cs/index.html');
 const hub = read('cs/paper1.html');
 const app = read('cs/app.js');
 const paper2Index = read('cs/paper2/index.html');
+const paper2App = read('cs/paper2/app.js');
 
 assert.ok(chooser.includes('href="paper1.html"') && chooser.includes('href="paper2/index.html"'), 'Computer Science entry must offer explicit Paper 1 and Paper 2 choices');
 assert.ok(chooser.includes('Choose your paper'), 'Computer Science entry must identify the paper-selection step');
@@ -22,7 +23,7 @@ for (const [, value, attrs] of options) {
 
 assert.ok(hub.includes('id="v-syllabus"') && hub.includes('id="v-practice"') && hub.includes('id="v-progress"'), 'Paper 1 dashboard must retain its subject workflow');
 for (const file of ['section-9.html', 'section-10.html', 'section-11.html', 'section-12.html']) {
-  assert.ok(paper2Index.includes('href="' + file + '"'), 'Paper 2 dashboard must link to ' + file);
+  assert.ok(paper2App.includes("href:'" + file + "'"), 'Paper 2 dashboard data must link to ' + file);
 }
 
 const destinations = {
