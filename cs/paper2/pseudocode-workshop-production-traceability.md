@@ -6,9 +6,9 @@
 ## Current verified baseline
 
 - Grammar: 68 named productions.
-- Lexer suite: **81/81** latest recorded direct tests.
-- Parser suite: **123/123** latest recorded direct tests.
-- Static semantic suite: **167/167** latest recorded direct tests (tracked separately from grammar production coverage).
+- Lexer suite: **83/83** latest recorded CI tests.
+- Parser suite: **128/128** latest recorded CI tests.
+- Static semantic suite: **198/198** latest recorded CI tests (tracked separately from grammar production coverage).
 - Four-chapter syntax integration: latest recorded extraction is 214 text fences = 170 complete programs, 13 standalone expressions, 3 expression lists, and 28 deliberately schematic/incomplete/non-source teaching blocks.
 - The parser is syntax-only. This matrix does not prove type correctness, runtime behaviour, algorithm correctness or full Paper 2 syllabus coverage.
 - “Direct” means a named test specifically exercises the production or its central construct. “Indirect” means the production is exercised through a containing production. “Partial” means at least one important positive/negative path remains to be added.
@@ -422,3 +422,10 @@ Added three static tests around the registered `MONTH(DATE) RETURNS INTEGER` sig
 Current named tests: lexer **83**, parser **128**, semantic **194** (**405 total**); all 405 names are unique. Successful CI run **47351363821**, tested source commit `611fe6c0f1b1a0c4273a64257b8cb5c29ea3342b`: **405/405 passed, zero failures**. All six lexer/parser/semantic implementation and test blobs match between the tested commit and current branch head.
 
 The PR01–PR68 appendix remains 68 production rows, 205 exact test-name references, 163 unique referenced names, zero unmatched references. The three SEM50 tests are semantic evidence and do not alter grammar-production references. Runtime date-function evaluation and automatic loading of active Insert metadata remain unimplemented.
+
+
+## Latest SEM48 return-path and full-suite verification — 4 December 2026
+
+Four semantic tests now exercise REPEAT's guaranteed first iteration and the non-guaranteed execution of WHILE/FOR loops when checking function return completeness. The initial FOR fixture used a non-Cambridge arrow and failed; correcting it to `←` produced a clean CI pass.
+
+Latest successful run `47355445294` at source commit `5709a07eb2a14e25d5e3c85a204751941359b634`: lexer 83/83, parser 128/128, semantic 198/198; **409/409 passed, zero failures**. All 409 test names are unique, and all six implementation/test blobs match between the tested commit and current branch head. The PR01–PR68 appendix remains 68 production rows, 205 exact references, 163 unique referenced names, zero unmatched references; the new SEM48 tests do not change grammar-production mapping.
