@@ -353,3 +353,12 @@ The 68-production PR01–PR68 parser matrix remains a conformance backlog; 81 pa
 During adversarial testing, a false-positive file-leak diagnostic was found when an IF/CASE returned on every path but an unreachable OPENFILE followed it. The file-flow analyser now stops processing after direct RETURN and after IF/CASE constructs that return on every path. Added FILECALL19–FILECALL20; both pass. A one-branch early return continues to merge conservatively with the path that proceeds.
 
 Latest direct suites: lexer **77/77**, parser **81/81**, semantic analyser **97/97** (255/255 total). This remains static analysis; runtime I/O and the virtual file system are not implemented.
+
+
+## 70. Filename identity alias and BYREF write-back audit — 4 December 2026
+
+The separate `cs/pseudocode-workshop` branch now tracks statically known STRING filename values in its file-lifecycle abstract state. A variable assigned a STRING literal is correlated with that literal's file identity; STRING-to-STRING assignment propagates the known identity. IF/CASE merges retain a filename alias only when all branches agree. Differing branch values discard the alias rather than assuming one path.
+
+BYVAL filename reassignment now detaches and updates the callee-local binding. BYREF filename reassignment propagates the new known identity back to the caller, including nested BYREF calls. Reassignment while a file may be open is still diagnosed. Added FILECALL21–FILECALL29 to cover literal aliases, identifier aliases, branch agreement/disagreement, BYVAL local reassignment, and direct/nested BYREF write-back.
+
+Direct execution of the committed source fetched from GitHub: lexer **77/77**, parser **81/81**, semantic analyser **106/106** (264/264 total). This was an isolated direct JS test run, not a GitHub Actions/CI result. The remaining limitation is arbitrary computed/runtime STRING values and unproven path equivalence. No virtual file system, file contents, actual I/O, interpreter, worker or debugger is implemented. Production branch remains untouched; no merge or deployment was performed.
