@@ -131,3 +131,6 @@ Each slice must include executable positive and negative tests before moving to 
 ## Line continuation
 
 The lexer suppresses physical line breaks after an operator, a comma, or the continuation keywords TO, STEP and RETURNS. This allows a statement/expression to continue onto the next physical line without requiring parentheses. A line break after a completed statement remains a NEWLINE token. This is a targeted readability rule; it must be tested against Cambridge examples and must not merge independent statements.
+
+
+The parser rejects more than two array dimensions and more than two indices in one array subscript. This is deliberate AS Paper 2 scope enforcement, not a generic parser limitation.
