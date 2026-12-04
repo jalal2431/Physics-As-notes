@@ -327,3 +327,24 @@ The PR04 missing boundary case is now directly represented by a named parser tes
 The parser and lexer test sources now contain 128 and 83 named cases respectively; semantic remains 167, for 378 total test definitions. **The seven added cases have not yet been executed in this checkpoint.** The previously recorded 371/371 pass is historical evidence only and must not be represented as a fresh pass for the expanded suites. No GitHub Actions run was returned for the two test commits.
 
 The new line-wrapping tests cover four concrete parser-level constructs, but do not establish exhaustive multiline formatting conformance. Remaining PR19 review should derive further cases from the guide grammar and representative mark schemes rather than inventing unsupported formatting rules.
+
+
+## Semantic matrix and regression audit continuation — 4 December 2026
+
+### Newly added source-level cases
+
+- **PR04:** negative INTEGER constant declaration now has its own named parser test; negative REAL and general unary-minus tests remain separate.
+- **PR16:** public tokenizer boundary tests accept ASCII `0` and `9`, and reject Arabic-Indic `٣` and full-width `３`. The private helper remains unexported.
+- **PR19:** parser-level tests now cover line continuation after the assignment operator, multiline ARRAY bounds, multiline procedure parameters and multiline built-in arguments. Existing IF-condition, CASE-clause, comma, TO, STEP and RETURNS continuation tests remain.
+- **SEM01/SEM03:** division of INTEGER operands is verified as REAL by rejecting assignment to an INTEGER target; DIV and MOD with INTEGER operands are verified to yield INTEGER; MOD with a REAL operand is rejected.
+- **SEM12/SEM13:** static FOR checks now have explicit cases for control-variable, start-bound, end-bound and STEP types, plus acceptance of a negative INTEGER STEP. Runtime iteration remains unimplemented.
+- **SEM09:** the coverage matrix's old request for a slice-assignment test was stale; the parser suite already contains `array slice assignment is rejected`.
+- **SEM25/SEM26/SEM28:** the semantic coverage matrix was corrected to describe existing routine/interprocedural static file-state analysis, not only top-level flow.
+
+### Current source inventory and execution boundary
+
+Current named test definitions: lexer **83**, parser **128**, semantic analyser **174** (**385 total**). The last recorded direct execution baseline is lexer 81/81, parser 123/123 and semantic 167/167 (**371 total**). Fourteen additional cases have been added since that execution baseline (2 lexer, 5 parser, 7 semantic) and remain **unexecuted**. No fresh 385-case pass is claimed. No GitHub Actions workflow run was returned for the new test commits; the Vercel build-rate-limit status is unrelated to test execution.
+
+### Semantic-analysis scope confirmation
+
+The analyser remains static-only. The expanded matrix now distinguishes implemented static checks from unimplemented runtime behaviour, including division by zero, numeric overflow, loop execution, BYVAL/BYREF runtime semantics, actual WRITE truncation/APPEND persistence, READFILE cursor advancement, EOF cursor behaviour, INPUT parsing, OUTPUT formatting and execution/debugger UI. The interprocedural file-flow checks do not imply a virtual file system or real file I/O.
