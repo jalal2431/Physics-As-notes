@@ -199,7 +199,7 @@ Current direct suites: lexer **77/77**, parser **105/105**, semantic analyser **
 
 Routine STRING parameter aliases now live in the branch-merged abstract file state rather than a mutable call-context object. This prevents a BYREF filename reassignment in one IF/CASE branch from leaking into another branch during analysis. Caller write-back also remains branch-sensitive through nested BYREF calls. Added tests where one branch changes the filename and the other does not (identity must become uncertain), and where both branches change it to the same literal (identity remains definite).
 
-Current direct suites: lexer **77/77**, parser **105/105**, semantic analyser **120/120**. The alias state remains static and only tracks identities proven by literal/identifier assignments.
+Current direct suites: lexer **77/77**, parser **105/105**, semantic analyser **122/122**. The alias state remains static and only tracks identities proven by literal/identifier assignments.
 
 
 ## 15. Latest parser-suite count — 4 December 2026
@@ -214,4 +214,9 @@ The parser suite now has **111/111** passing tests. The latest six additions cov
 
 ## 17. CASE range semantic validation — 4 December 2026
 
-Added tests for CASE range endpoint type agreement with the selector and for lower-to-upper ordering. Both are checked by SEM008. Current suites: lexer **77/77**, parser **111/111**, semantic analyser **122/122**.
+Added tests for CASE range endpoint type agreement with the selector and for lower-to-upper ordering. Both are checked by SEM008. Current suites: lexer **77/77**, parser **115/115**, semantic analyser **122/122**.
+
+
+## 18. CASE branch line-separator regression — 4 December 2026
+
+Fixed CASE branch parsing to accept its first statement on the line following the colon, including blank/comment-only lines, for both ordinary branches and OTHERWISE. Added four parser tests. Current suites: lexer **77/77**, parser **115/115**, semantic analyser **122/122**.
