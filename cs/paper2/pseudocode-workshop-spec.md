@@ -84,7 +84,7 @@ The intended supported subset covers the pseudocode required across Paper 2 Sect
 - `WHILE ... ENDWHILE` (condition checked before the body).
 
 **Structured programming**
-- Procedures and procedure calls using `CALL`.
+- Procedures and procedure calls using `CALL`. Procedure and function bodies contain one or more statements; empty routine bodies are rejected.
 - Functions, return types and `RETURN`.
 - Parameters and arguments.
 - `BYVAL` and `BYREF`; BYVAL is the default.
