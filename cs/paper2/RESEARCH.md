@@ -94,3 +94,10 @@ The grammar is only one layer. Notes/practice must also cover Section 9 abstract
 ## 45. Lexer edge-case regression checkpoint — 4 December 2026
 
 Added four regressions for raw keyword spelling preservation (future uppercase style lint), mixed-case identifier preservation, accented identifier rejection, and DATE-versus-slash-division token distinction. Re-fetched lexer/tests and directly executed the complete suite: **50/50 passed**. Static EBNF scan: 68 productions, zero unresolved references after accounting for the documented semantic aliases and A–Z/a–z character-range notation. No parser/runtime tests have run.
+
+
+## 46. Chapter-wide lexer integration check — 4 December 2026
+
+Re-fetched all four Section 9–12 Markdown note files and checked every fenced block labelled text, pseudocode or without a language label using the saved lexer. 210 candidate blocks: Section 9 62/62 lexed; Section 10 64/72 (8 exclusions); Section 11 38/39 (1 exclusion); Section 12 36/37 (1 exclusion). Overall **200/210 lexed**. All 10 failures were manually inspected and were non-pseudocode: delimited data examples or ASCII diagrams for stacks/queues/linked lists/structure charts. No pseudocode example was among those failures. This is not parser, type or algorithm verification; fragments can lex without being standalone programs.
+
+The earlier heuristic count of 224 fenced blocks covered all code languages. The current exact 210 count is the subset of text/pseudocode/unspecified fences sent to the lexer. A targeted syllabus-term scan found the expected vocabulary in the relevant Section 9–12 chapters, but term presence does not prove depth or accuracy.
