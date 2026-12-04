@@ -1702,7 +1702,17 @@ When Front and Rear wrap around, the index values can meet again. Depending on t
 - maintaining an explicit full/empty flag;
 - reserving one array position so that the full state is distinguishable from the empty state.
 
-Do not assume that `Front = Rear` always means full or always means empty. Read the convention given in the question and keep it consistent throughout the trace. This is a representation concept; you are not required to write queue-implementation pseudocode.
+Do not assume that `Front = Rear` always means full or always means empty. Read the convention given in the question and keep it consistent throughout the trace.
+
+### Queue overflow, underflow and empty-state transitions
+
+- **Overflow:** attempting to enqueue when the queue is full. The item must not overwrite an occupied position.
+- **Underflow:** attempting to dequeue when the queue is empty. There is no front item to remove.
+- **First enqueue:** when an empty queue receives its first item, the implementation must establish both Front and Rear consistently so that both identify that item under the convention being used.
+- **Final dequeue:** when the last item is removed, the queue must be recognised as empty. Reset or update Front, Rear, a count, or a state flag according to the stated implementation convention.
+- **Circular wrap-around:** after a dequeue creates a free position, a later enqueue may reuse it when the circular queue is not full. Do not confuse a wrapped index with an automatic full or empty state.
+
+These are boundary-state checks, not implementation pseudocode. If a question gives a particular empty/full convention, follow that convention rather than importing a different one.
 
 
 **Syllabus boundary:** understand the array implementation and how Front/Rear change. You are not required to write pseudocode implementing the queue structure.
