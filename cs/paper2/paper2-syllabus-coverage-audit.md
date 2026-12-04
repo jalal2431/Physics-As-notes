@@ -204,3 +204,14 @@ Section 12's structure-chart selection/parameter notation has also been propagat
 Question 27 is now a six-mark complete structure-chart interface exercise. It specifies the values supplied by ReadOrder, the BOOLEAN IsMember control flag, the OrderTotal data parameter, the either/or selection, the return from the selected alternative, the function return to Main, and the value passed to DisplayResult. The answer identifies filled-circle control/flag and open-circle data/return markers with their directions.
 
 Final checks after all edits: **371/371** direct-source tests; **215** text/pseudocode fences classified as 171 complete programs, 13 expressions, 3 expression lists and 28 intentional non-source blocks; **229/229** Markdown/HTML code and diagram blocks matched; no duplicate IDs or broken in-page anchors. Three completed Section 9 pseudocode answers pass parser and semantic analysis without diagnostics. These checks do not replace external teacher review or timed learner testing.
+
+
+## Structure-chart interface consistency correction — 4 December 2026
+
+A final audit of the six-mark Section 12 Question 27 found that the scenario said ReadOrder supplied OrderTotal and IsMember to Main, but the suggested hierarchy omitted the corresponding return markers. It also included a ValidateOrder child without specifying any parameters or returned result. This left the chart interface incomplete.
+
+Corrected the exercise so ReadOrder both reads and validates the order, then returns OrderTotal and IsMember to Main. Removed the underspecified ValidateOrder module. The answer now explicitly requires both ReadOrder output arrows, Main's input arrows to CalculateFinalCost, the IsMember control marker, the either/or selection diamond, both alternative-function returns, CalculateFinalCost's return to Main, and Main's pass of FinalCost to DisplayResult. Updated the HTML counterpart in the same change.
+
+This aligns the exercise with the mark-scheme emphasis on correctly interconnected modules, all and only required parameters, and the selection diamond. The June 2023 examiner report specifically notes that candidates often missed the diamond when the question said "either". The exact marker labels and directions remain scenario-dependent; the pseudocode guide itself does not define structure-chart symbols.
+
+Focused post-edit check: Section 12 contains 19 `text` fences and 7 Mermaid diagrams; its HTML has 19 matching PRE blocks and one SVG diagram. The revised Question 27 scenario, hierarchy, ReadOrder return-flow instruction and marking guidance are present in both Markdown and HTML. A full all-block parity re-run is not claimed by this focused check.
