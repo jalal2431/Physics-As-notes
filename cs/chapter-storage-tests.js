@@ -14,13 +14,13 @@ for (const name of names) {
     const ch = source[i];
     if (quote) {
       if (escaped) escaped = false;
-      else if (ch === "\\\\") escaped = true;
+      else if (ch === "\\") escaped = true;
       else if (ch === quote) quote = null;
       continue;
     }
     if (ch === "'" || ch === '"' || ch === "`") { quote = ch; continue; }
     if (ch === "{") depth++;
-    if (ch === "}" && --depth === 0) { end = i + 1; break; }
+    if (ch === "}") { depth--; if (depth === 0) { end = i + 1; break; } }
   }
   assert.ok(end > start, "Could not extract " + name);
   extracted.push(source.slice(start, end));
