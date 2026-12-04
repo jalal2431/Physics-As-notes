@@ -629,3 +629,13 @@ Source evidence: Cambridge 9618 June 2024 Principal Examiner Report for Teachers
 - Rechecked Section 10 Markdown/HTML code-block parity after the edit: **75/75** text fences match the 75 HTML PRE blocks in exact order after entity decoding. No duplicate HTML IDs or broken in-page anchors.
 - Re-fetched and directly executed the complete workshop regression suites: lexer **81/81**, parser **123/123**, semantic analyser **167/167** — **371/371** total, zero failures. This is direct-source execution, not GitHub Actions/CI.
 - Latest notes-branch checkpoint after this work: `a62bafaede4c12aaade72abcf9b7d04d499b0bb1`. No production merge/deployment.
+
+
+## Section 9 flowchart and Section 12 life-cycle comparison precision — 4 December 2026
+
+A further answer-quality review produced two small but justified refinements:
+
+1. Section 9 exam technique now explicitly tells candidates to label each decision's outgoing flowchart arrows (for example, Yes/No). This is supported by the June 2024 Paper 21 examiner report, which records missing Yes/No labels from a decision diamond as a common error (official report PDF, Paper 21 Question 2(a), pp. 17–18): https://www.cambridgeinternational.org/Images/673617-june-2024-examiner-report.pdf. Existing practice diagrams already contain branch labels; the new reminder makes the marking risk explicit.
+2. Section 12 Question 6's Iterative-versus-RAD comparison was refined to avoid implying that iterative development only receives user feedback at the end of a cycle. Both approaches can use feedback; RAD is distinguished by its stronger emphasis on rapid prototyping, time-boxed development, intensive user involvement and potentially reuse/rapid-development tools. The question's answer remains scenario-aware and does not claim RAD is unrelated to iterative development.
+
+Updated both Markdown and HTML for Sections 9 and 12. Full four-chapter text-block parity after excluding Mermaid diagram PRE blocks: Section 9 **24/24**, Section 10 **75/75**, Section 11 **98/98**, Section 12 **19/19**; all match in exact order after entity decoding. All four HTML pages have zero duplicate IDs and zero broken in-page anchors. This is a text-block/anchor consistency check, not a full visual/accessibility audit.
