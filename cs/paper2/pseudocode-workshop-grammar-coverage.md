@@ -186,3 +186,8 @@ The configurable DATE format option now normalises format tokens to lowercase be
 ## Insert-supplied function registry gap
 
 The notes now teach that the Insert may provide functions beyond the guide's core set, including date functions. The parser already accepts these as ordinary function calls. The future semantic analyser must load the active Insert signatures, enforce their exact argument and return types, and must not assume that historical functions are available in every paper. SEM49–SEM53 document these requirements; none are implemented or passing yet.
+
+
+## Static semantic analyser prototype
+
+The first semantic analyser prototype is implemented and has **62/62 direct regression tests passing**. It checks declarations, scalar/array/record types, expression operators, assignments, conditions, FOR/CASE typing, procedure/function signatures/calls/returns, BYREF assignability, active Insert function registry and file identifier/data types. This is separate from parser grammar coverage. File lifecycle and runtime semantics remain pending; see pseudocode-semantic-coverage.md.
