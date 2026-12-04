@@ -436,3 +436,10 @@ The latest chapter parser integration remains 210 text fences (167 programs, 13 
 A parser/grammar mismatch was fixed: the first statement after a CASE branch label or OTHERWISE colon may appear on the following line. The parser now skips newline tokens before reading that first statement. Four regression tests cover ordinary branch and OTHERWISE next-line bodies, with and without intervening blank/comment-only lines.
 
 Current direct suites: lexer **77/77**, parser **115/115**, semantic analyser **122/122** (314/314 total). PR19's CASE line-wrapping coverage is improved; this does not claim general multiline expression support. No CI, merge, deployment or production change.
+
+
+## 81. Direct parser production evidence refinement — 4 December 2026
+
+Added three AST-level tests for top-level item dispatch (PR21), named record type references in procedure parameters and function return types (PR24), and multiple independently typed record fields (PR30). Their traceability rows are now direct rather than indirect. PR10, PR11, PR13 and PR16 remain indirect by design because they are scanner/helper internals exercised through complete DATE, STRING and numeric token cases.
+
+Direct committed-source suites: lexer **77/77**, parser **118/118**, semantic analyser **122/122** (**317/317** total, zero failures). Tests were run in an isolated JavaScript runtime, not GitHub Actions. The production traceability matrix remains an evidence map, not an exhaustive Cambridge conformance certificate. No merge, deployment, runtime implementation or production change.
