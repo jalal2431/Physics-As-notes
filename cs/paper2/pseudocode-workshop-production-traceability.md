@@ -7,7 +7,7 @@
 
 - Grammar: 68 named productions.
 - Lexer suite: 77/77 passing.
-- Parser suite: 101/101 passing.
+- Parser suite: 105/105 passing.
 - Static semantic suite: 110/110 passing (tracked separately from grammar production coverage).
 - Four-chapter syntax integration: 212 text fences = 169 complete programs, 13 standalone expressions, 3 expression lists, and 27 deliberately schematic/incomplete/non-source teaching blocks.
 - The parser is syntax-only. This matrix does not prove type correctness, runtime behaviour, algorithm correctness or full Paper 2 syllabus coverage.
@@ -53,8 +53,8 @@
 | PR34 | `parameter` | Parser parameter loop | BYVAL/BYREF/default mode representation | Direct parser test |
 | PR35 | `procedureCall` | Parser parseProcedureCall | CALL P, CALL P(), CALL P(args), exact guide CALL Beep | Direct parser tests |
 | PR36 | `functionCall` | Parser primary-expression call branch | function call in expression; standalone built-in call | Direct parser tests |
-| PR37 | `argumentList` | Parser parseArgumentList | trailing argument comma rejected | Direct parser test; more malformed variants useful |
-| PR38 | `returnStatement` | Parser parseReturnStatement | function definition and RETURN | Direct parser test; return path/type semantic pending |
+| PR37 | `argumentList` | Parser parseArgumentList | trailing, leading and doubled function/procedure argument commas rejected | Direct parser tests |
+| PR38 | `returnStatement` | Parser parseReturnStatement | function definition and RETURN; bare RETURN without value rejected | Direct parser tests; return path/type semantic separate |
 | PR39 | `statementSequence` | Parser parseStatementSequence | multi-statement blocks and newline/terminator checks | Direct/indirect parser tests |
 | PR40 | `statement` | Parser parseStatement dispatch | all statement families used across suite | Broad indirect coverage |
 | PR41 | `assignmentStatement` | Parser parseAssignmentStatement | scalar/whole aggregate assignment; 2D array and array-of-record field targets; array slice rejected | Direct parser tests |
@@ -124,7 +124,7 @@ Top-level file lifecycle static analysis is now included in pseudocode-semantic-
 ## Latest verified checkpoint — 4 December 2026
 
 - Lexer: **77/77** direct tests passing.
-- Parser: **101/101** direct tests passing.
+- Parser: **105/105** direct tests passing.
 - Semantic analyser: **120/120** direct tests passing, including FILECALL01–FILECALL29 for routine/interprocedural file lifecycle and filename identity.
 - Four-chapter parser integration rerun: 212 text fences = 169 complete programs, 13 standalone expressions, 3 expression lists and 27 excluded non-source/incomplete blocks.
 - These results do not establish exhaustive PR01–PR68 coverage. The map remains conservative: direct, indirect and partial statuses are distinct, and untested production-level positive/negative cases remain backlog.
@@ -148,7 +148,7 @@ Chapter integration currently stands at 212 text fences: 169 complete programs, 
 - Lexer: **77/77**.
 - Parser: **88/88**.
 - Semantic analyser: **110/110**.
-- Total: **298/298** direct tests.
+- Total: **302/302** direct tests.
 - Four-chapter integration: 212 text fences = 169 complete programs, 13 expressions, 3 expression lists, 27 excluded non-source/incomplete blocks.
 - New parser negatives cover unexpected top-level input, missing ARRAY OF, empty record, missing IF THEN, duplicate ELSE, missing REPEAT UNTIL and missing WHILE ENDWHILE.
 - New semantic cases cover reversed array bounds, routine-call arity, and conservative handling of computed STRING filename values.
@@ -180,3 +180,8 @@ Added CASE alias-merge tests for agreeing and disagreeing branch values. REPEAT 
 Routine parameter alias bindings are now stored in the abstract file state, so branch cloning/merging applies to BYREF filename changes as well as open-file modes and local filename values. This fixes cross-branch alias leakage. Added two tests for one-branch reassignment (must become uncertain) and matching reassignment on both branches (remains definite).
 
 Latest direct suites: lexer **77/77**, parser **101/101**, semantic analyser **120/120** (**298/298** total). This is static analysis; arbitrary computed STRING values remain unresolved.
+
+
+## Argument-list and RETURN negative cases — 4 December 2026
+
+Added four parser tests for leading and doubled procedure-call argument commas, leading function-call argument comma, and RETURN without a value. PR37 now has direct trailing/leading/doubled comma rejection coverage; PR38 has direct missing-value rejection. Current direct suites: lexer **77/77**, parser **105/105**, semantic analyser **120/120** (**302/302** total).
