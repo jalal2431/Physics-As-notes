@@ -63,7 +63,7 @@
 | PR44 | `ifStatement` | Parser parseIfStatement | nested IF/ELSE; missing THEN/ENDIF and duplicate ELSE rejected | Direct parser tests |
 | PR45 | `caseStatement` | Parser parseCaseStatement | same-line statements, ranges, OTHERWISE, guide CASE example; missing ENDCASE rejected | Direct parser tests |
 | PR46 | `caseBranch` | CASE branch loop | same-line statement and empty branch rejection | Direct parser tests |
-| PR47 | `caseValue` | Parser parseCaseValue | single labels and inclusive ranges | Direct parser test; range typing semantic pending |
+| PR47 | `caseValue` | Parser parseCaseValue | single labels and inclusive ranges | Direct parser test; SEM008 tests verify selector/range type and lower-to-upper ordering |
 | PR48 | `otherwiseBranch` | OTHERWISE body handling | OTHERWISE must be final; non-final branch rejected | Direct parser test |
 | PR49 | `forStatement` | Parser parseForStatement | STEP, bare NEXT, NEXT identifier, missing NEXT | Direct parser tests; loop execution semantics pending |
 | PR50 | `repeatStatement` | Parser parseRepeatStatement | REPEAT/UNTIL syntax; missing UNTIL rejected | Direct parser tests; at-least-once runtime behaviour pending |
@@ -192,3 +192,8 @@ Added four parser tests for leading and doubled procedure-call argument commas, 
 Added six parser tests for blank/comment-only separators between IF clauses and CASE branches, blank/comment separators before loop terminators, CLOSEFILE literal and variable operands, READFILE array-element and record-field destinations, and optional NEXT identifier preservation. Current direct suites: lexer **77/77**, parser **111/111**, semantic analyser **120/120**.
 
 Re-ran the current Sections 9–12 text fences: 210 total = 167 complete programs, 13 standalone expressions, 3 expression lists and 27 schematic/incomplete/non-source blocks. All 183 complete programs/expressions parse; the 27 excluded blocks are not candidate source programs. This supersedes the earlier 212-fence count from the prior extraction method. PR01–PR68 remains a partial/indirect conformance matrix.
+
+
+## CASE range semantic validation — 4 December 2026
+
+Added semantic regressions proving CASE range endpoints must match the selector type and the lower endpoint cannot exceed the upper endpoint. PR47's range typing/order semantic gap is now directly tested in the workshop analyser (SEM008). Current direct suites: lexer **77/77**, parser **111/111**, semantic analyser **122/122** (**310/310** total). This is static validation, not CASE runtime matching.
