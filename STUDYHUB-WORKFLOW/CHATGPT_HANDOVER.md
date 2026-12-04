@@ -187,3 +187,10 @@
 - Lexer SHA: `120834a53e5210d29d8c6924ea910e389015adea`.
 - Lexer tests SHA: `1eb9162eceaa51d0a2e84d5d501882d7405c461e`.
 - Direct lexer tests: 65/65 passing. Parser/semantic tests are planned, not executed.
+
+
+## Semantic test plan expanded — 4 December 2026
+- Semantic acceptance plan expanded to **SEM01–SEM48**.
+- Added tests for routine argument compatibility/scope, typed INPUT recovery, OUTPUT conventions, built-in errors, procedure/function call context, file identifier typing, CASE selector compatibility, arithmetic types, string concatenation and return completeness.
+- Explicit implementation conventions: no implicit scalar assignment conversion; DIV/MOD require INTEGER operands; `&` accepts STRING & STRING only, no implicit coercion. Do not present these implementation policies as additional Cambridge syntax.
+- All SEM cases are planned only; parser/runtime remain unimplemented.
