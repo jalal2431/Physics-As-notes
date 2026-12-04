@@ -129,3 +129,6 @@ Top-level file lifecycle static analysis is now included in pseudocode-semantic-
 - Four-chapter parser integration rerun: 210 text fences = 167 complete programs, 13 standalone expressions, 3 expression lists and 27 excluded non-source/incomplete blocks.
 - These results do not establish exhaustive PR01–PR68 coverage. The map remains conservative: direct, indirect and partial statuses are distinct, and untested production-level positive/negative cases remain backlog.
 - Runtime, virtual files, real I/O, debugger and execution UI remain unimplemented.
+
+
+Return-flow regression update: the semantic suite now has **97/97** passing cases, including FILECALL19–FILECALL20 for stopping file-state analysis after guaranteed IF/CASE/RETURN paths. Parser/lexer counts remain 81/77.
