@@ -382,6 +382,7 @@ var PseudocodeParser = (function () {
       var branchStart = this.current();
       var value = this.parseCaseValue();
       this.expectPunctuation(":");
+      this.skipNewlines();
       var body = [this.parseStatement()];
       while (true) {
         var newlines = this.skipNewlines();
@@ -398,6 +399,7 @@ var PseudocodeParser = (function () {
     if (this.is("KEYWORD", "OTHERWISE")) {
       this.consume();
       this.expectPunctuation(":");
+      this.skipNewlines();
       otherwiseBody = [this.parseStatement()];
       while (true) {
         var otherNewlines = this.skipNewlines();
