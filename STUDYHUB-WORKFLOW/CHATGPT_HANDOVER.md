@@ -1150,3 +1150,8 @@ All configured syllabus section IDs and objective-to-section mappings resolve to
 - Shared files `app.js`, `communication.js`, `sync.js`, `chapter.js`, `hardware.js`, and `processor-fundamentals.js` are byte-identical across all three active CS branches after synchronization.
 - Workshop CI run `47356941245` passed: Node syntax checks across every `cs/**/*.js` source plus pseudocode regression suites **409/409** (83 lexer, 128 parser, 198 semantic). The workflow now triggers on shared CS JavaScript changes as well as pseudocode files.
 - Last live branch comparison before this checkpoint: Paper 1 150/0, Paper 2 705/0, workshop 824/0, AI handbook 103/0 (ahead/behind). Refresh after this documentation update. No merge, deployment, database mutation or production promotion.
+
+
+## Insert-source availability check — 4 December 2026
+
+Inspected the complete repository tree at the current Paper 2 branch (276 paths; tree response not truncated): there are no PDFs and no filenames indicating a 9618 Paper 2 Insert or exam-paper source. Repository code search did not surface an actual paper-specific Insert signature catalogue. Therefore SEM49/SEM52 auto-loading and a per-paper catalogue remain blocked on verified source material. Do not infer `LEFT`, `MONTH` or any other historical function as universally available; retain the tested metadata-injection API and only add fixtures when a real paper/Insert source is supplied.
