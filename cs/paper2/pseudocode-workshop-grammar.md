@@ -607,3 +607,5 @@ The grammar's canonical DATE example remains `dd/mm/yyyy`. Where a question expl
 Cambridge examples present keywords in uppercase. The lexer remains case-insensitive for a forgiving editor, but `PseudocodeLexer.lintStyle(source, options)` returns non-blocking `STYLE_KEYWORD_UPPERCASE` warnings for keyword spellings whose original source form is not uppercase. Do not turn this convention into a parse error. Preserve the original token `raw` spelling and identifier spelling for display.
 
 - The style linter also reports `STYLE_IDENTIFIER_MIXED_CASE` for multi-character identifiers that are entirely uppercase or entirely lowercase. It accepts names containing both cases and exempts one-character conventional identifiers. This warning never changes identifier identity or parsing.
+
+- The style linter exempts the guide-defined uppercase function names `RIGHT`, `LENGTH`, `MID`, `LCASE`, `UCASE`, `INT`, `RAND` and `EOF` from identifier-case warnings. They remain ordinary identifier tokens for function-call parsing. Any additional function supplied in an exam Insert should be registered by the caller if it requires a style exemption.
