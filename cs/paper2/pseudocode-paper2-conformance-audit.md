@@ -238,3 +238,26 @@ The guide presents its built-in functions in uppercase, even though the lexer co
 - Style lint emits non-blocking warnings for non-uppercase keywords and all-uppercase/all-lowercase multi-character identifiers. It exempts guide-defined uppercase built-ins RIGHT, LENGTH, MID, LCASE, UCASE, INT, RAND and EOF.
 - The lexer still classifies built-in names as IDENTIFIER tokens. The parser/editor must pass task-specific DATE format explicitly.
 - The 68-production matrix and SEM01–SEM37 remain planned tests only. Parser, AST, semantic analyser and runtime remain unimplemented.
+
+
+## Section 9–12 notes inventory cross-check — 4 December 2026
+
+The four current chapter Markdown files were re-fetched and their headings, practice sections and fenced blocks counted:
+
+| Paper 2 section | Main coverage | Original exam-style practice questions | Fenced code/diagram blocks |
+|---|---|---:|---:|
+| 9 — Algorithm Design and Problem-solving | Computational thinking, algorithms, identifiers/tables, IPO, constructs, structured English, flowcharts, pseudocode, stepwise refinement, logic | 15 | 28 |
+| 10 — Data Types and Structures | Six scalar types, records, 1D/2D arrays, bubble sort, linear search, text files, stack/queue/linked-list ADTs | 30 | 71 |
+| 11 — Programming | Declarations, constants, assignment, operators, IO, built-ins, selection, loops, procedures/functions, BYVAL/BYREF, efficient pseudocode | 26 | 100 |
+| 12 — Software Development | Life cycles, structure charts, state-transition diagrams, errors/debugging, testing methods, test plans/data, maintenance | 31 | 25 |
+| **Total** | **All Paper 2 Sections 9–12** | **102** | **224** |
+
+The 224 blocks match the paired HTML PRE-block counts in the earlier rendering-parity check. A fresh lexer integration run covered 210 fenced `text` blocks: **200/210 accepted**. All ten failures were manually classified as non-pseudocode material: eight data/ADT illustrations in Section 10 and two structure-chart illustrations in Section 12. Sections 9 and 11 had no text-fence lexer failures. This establishes lexical compatibility of the candidate snippets only, not parser acceptance, type correctness, algorithm correctness or visual browser rendering.
+
+## Latest static grammar and lexer verification
+
+- 68 named EBNF productions across five EBNF blocks.
+- Production traceability matrix: 68 rows, PR01–PR68, each with a positive and negative planned case.
+- Static lower-case reference scan: no unresolved grammar nonterminals after accounting for documented semantic aliases; only `a` and `z` appear as illustrative endpoints in the `letter` character-range notation.
+- Lexer regression suite: **65/65 passing**.
+- Parser, AST, semantic analyser and interpreter remain unimplemented; parser and semantic cases remain planned only.
