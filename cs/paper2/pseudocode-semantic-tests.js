@@ -462,6 +462,16 @@
       });
     });
 
+    test("FILECALL26 BYVAL filename reassignment establishes a callee-local literal identity", function () {
+      var source = "PROCEDURE Switch(BYVAL F : STRING)\nDECLARE Line : STRING\nF ← \"b.txt\"\nOPENFILE F FOR READ\nREADFILE F, Line\nCLOSEFILE F\nENDPROCEDURE\nOPENFILE \"a.txt\" FOR READ\nCALL Switch(\"a.txt\")\nCLOSEFILE \"a.txt\"";
+      return noErrors(analyze(source));
+    });
+
+    test("FILECALL27 identical filename assignments on both branches preserve a known alias", function () {
+      var source = "DECLARE F : STRING\nDECLARE Line : STRING\nIF TRUE THEN\nF ← \"a.txt\"\nELSE\nF ← \"a.txt\"\nENDIF\nOPENFILE \"a.txt\" FOR READ\nREADFILE F, Line\nCLOSEFILE F";
+      return noErrors(analyze(source));
+    });
+
     return {
       total: results.length,
       passed: results.filter(function (item) { return item.passed; }).length,
