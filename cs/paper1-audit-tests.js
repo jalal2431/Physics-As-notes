@@ -88,7 +88,8 @@ for (const [file, target] of Object.entries(expected)) {
       const groups = structured.find(item => /Classify each instruction into one of the five syllabus groups/.test(item[0]));
       assert.ok(groups, "Processor bank includes direct instruction-group classification");
       assert.match(groups[1], /LDD 300: data movement/i);
-      assert.match(groups[1], /JPE 10: conditional instruction/i);
+      assert.match(groups[0], /JMP 10, JPE 20/);
+      assert.match(groups[1], /JMP 10 and JPE 20: unconditional and conditional instructions/i);
       const leftShift = structured.find(item => /logical left shift by one place/.test(item[0]));
       assert.ok(leftShift, "Processor bank includes left-shift practice");
       assert.match(leftShift[1], /01100010/);
