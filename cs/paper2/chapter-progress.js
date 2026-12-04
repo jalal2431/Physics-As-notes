@@ -11,9 +11,10 @@ function paint(){
  const pct=total?Math.round(done/total*100):0;
  const bar=el('p2-chapter-bar');if(bar)bar.style.width=pct+'%';
  const summary=el('p2-chapter-summary');if(summary)summary.textContent=done+' / '+total+' learning outcomes completed · '+(opened?'Section opened and marked read':'Not yet marked as read')+' · '+usedCount+' / '+tools+' interactive tools used';
- const btn=el('p2-chapter-mark');if(btn){btn.textContent=opened?'✓ Section marked as read':'Mark this section as read';btn.setAttribute('aria-pressed',String(opened));}
+ const btn=el('p2-chapter-mark');if(btn){btn.textContent=opened?'✓ Section marked as read':'Mark this section as read';btn.setAttribute('aria-pressed',String(opened));}const bm=el('p2-chapter-bookmark');if(bm){const saved=(JSON.parse(localStorage.getItem('cs-bm')||'[]')||[]).some(x=>x&&x.id===section+'-overview');bm.textContent=saved?'★ Bookmarked':'☆ Bookmark this section';bm.setAttribute('aria-pressed',String(saved));}
 }
 const btn=el('p2-chapter-mark');
 if(btn)btn.addEventListener('click',()=>{const o=read();o[section]=Array.isArray(o[section])?o[section]:[];if(!o[section].includes('overview'))o[section].push('overview');localStorage.setItem('cs-sec',JSON.stringify(o));paint();});
+const bookmark=el('p2-chapter-bookmark');if(bookmark)bookmark.addEventListener('click',()=>{let list=[];try{list=JSON.parse(localStorage.getItem('cs-bm')||'[]');}catch(e){}list=Array.isArray(list)?list:[];const id=section+'-overview',i=list.findIndex(x=>x&&x.id===id);if(i>=0)list.splice(i,1);else list.push({id,label:'Paper 2 · Section '+section.slice(-2)+' · '+(body.dataset.sectionTitle||''),at:Date.now()});localStorage.setItem('cs-bm',JSON.stringify(list));paint();window.dispatchEvent(new Event('p2-bookmark-change'));});
 window.addEventListener('storage',paint);window.addEventListener('cs-status',paint);window.addEventListener('p2-tool-used',paint);paint();
 })();
