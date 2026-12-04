@@ -39,7 +39,7 @@ var PseudocodeLexer = (function () {
     if (!parts || parts.length !== 3) return false;
     if (new Set(parts).size !== 3) return false;
     var separators = format.replace(/dd|mm|yyyy/g, "");
-    return /^[\\/.-]{2}$/.test(separators);
+    return separators.length === 2 && separators[0] === separators[1] && (separators[0] === "/" || separators[0] === "-" || separators[0] === ".");
   }
 
   function datePattern(format) {
