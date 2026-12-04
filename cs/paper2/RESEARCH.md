@@ -54,3 +54,9 @@ Re-fetched the saved lexer and test files from GitHub and executed them together
 
 ### Verification
 - Re-fetched and executed the lexer and regression suite: 46/46 passed. No parser tests have been executed because no parser exists.
+
+## 43. Paper 2 chapter pseudocode example syntax scan — 4 December 2026
+
+- Scanned fenced code examples in Sections 9–12 notes: 224 code blocks, approximately 1,362 code lines.
+- No matches for selected out-of-scope/non-Cambridge forms: WHILE ... DO, BYVALUE, ELSEIF, prompt arguments embedded in INPUT, multiple identifiers in one DECLARE, RANDOM-file syntax, OOP declarations or DECLARE ... : FILE.
+- This is a heuristic pattern scan only, not parser execution or a complete semantic proof. Lexer remains 46/46; parser/interpreter remain unimplemented.
