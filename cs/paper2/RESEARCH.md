@@ -1869,3 +1869,8 @@ Design the Cambridge AS pseudocode workshop specification before implementation.
 ## 2026-12-04 — Objective progress mapping regression fixed
 
 A static comparison found the dashboard's learning-outcome code arrays and `sync.js` `LOC` map had drifted. Hardware's final logic-circuit objective `3.2.5` was missing from sync; CPU's `4.1.9` was missing and `4.2.6` was incorrectly present, shifting objective identity from that point onward. Regenerated LOC from the dashboard's code arrays, added an invariant comment, and copied the corrected `sync.js` to all three active CS branches. Validation now confirms exact arrays for all 62 learning outcomes and a simulated save/restore round trip passes 62/62. The migration remains unapplied; inspect any pre-existing cloud rows before enabling sync in case the old mapping was ever used.
+
+
+## 2026-12-04 — Chapter progress registry cross-check
+
+Compared dashboard lab registries with actual `markTool()` calls. Information Representation (generic `toolFor` map) 9/9, Communication 11/11, Hardware 8/8, Processor Fundamentals 10/11 before correction. Added the missing `bus-transfer` tool to the CPU dashboard list; all four registries now exactly match recorded tool IDs (9/9, 11/11, 8/8, 11/11). All section IDs and all 62 objective-to-section mappings resolve to HTML IDs. No browser QA.
