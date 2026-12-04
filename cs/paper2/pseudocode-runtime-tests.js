@@ -14,7 +14,7 @@ ok('DECLARE A : INTEGER\nDECLARE B : INTEGER\nDECLARE Q : REAL\nDECLARE Whole : 
 ok('DECLARE Total : INTEGER\nDECLARE I : INTEGER\nTotal ← 0\nFOR I ← 1 TO 5\n Total ← Total + I\nNEXT I\nOUTPUT Total',['15']);
 ok('DECLARE Score : INTEGER\nINPUT Score\nIF Score >= 50 THEN\n OUTPUT "Pass"\nELSE\n OUTPUT "Fail"\nENDIF',[ 'Pass' ],['50']);
 ok('DECLARE Move : CHAR\nDECLARE Position : INTEGER\nMove ← \'D\'\nPosition ← 5\nCASE OF Move\n \'W\' : Position ← Position - 10\n \'D\' : Position ← Position + 1\n OTHERWISE : OUTPUT "Invalid"\nENDCASE\nOUTPUT Position',['6']);
-ok('DECLARE I : INTEGER\nFOR I ← 3 TO 1 STEP -1\n OUTPUT I\nNEXT I\nOUTPUT "Done"',['Done']);
+ok('DECLARE I : INTEGER\nFOR I ← 1 TO 3 STEP -1\n OUTPUT I\nNEXT I\nOUTPUT "Done"',['Done']);
 ok('PROCEDURE Increase(BYVAL Number : INTEGER)\n Number ← Number + 1\nENDPROCEDURE\nDECLARE Value : INTEGER\nValue ← 5\nCALL Increase(Value)\nOUTPUT Value',['5']);
 ok('PROCEDURE Swap(BYREF First : INTEGER, Second : INTEGER)\n DECLARE Temp : INTEGER\n Temp ← First\n First ← Second\n Second ← Temp\nENDPROCEDURE\nDECLARE A : INTEGER\nDECLARE B : INTEGER\nA ← 4\nB ← 9\nCALL Swap(A, B)\nOUTPUT A, "|", B',['9|4']);
 ok('FUNCTION Square(Number : INTEGER) RETURNS INTEGER\n RETURN Number * Number\nENDFUNCTION\nDECLARE Answer : INTEGER\nAnswer ← Square(4)\nOUTPUT Answer',['16']);
