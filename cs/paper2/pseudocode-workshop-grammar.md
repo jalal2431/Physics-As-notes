@@ -2,7 +2,7 @@
 
 **Parent specification:** `pseudocode-workshop-spec.md`  
 **Authority:** Cambridge 9618 Pseudocode Guide for Teachers, 2027–2029  
-**Status:** Design draft — lexer prototype and 50-case lexer regression suite exist; parser and interpreter are not yet implemented. Original concrete test vectors are in `pseudocode-workshop-test-vectors.md`.  
+**Status:** Grammar design draft — lexer and recursive-descent parser prototypes exist; latest direct suites: lexer 71/71 and parser 59/59; semantic analyser/interpreter are not implemented. Original concrete test vectors are in `pseudocode-workshop-test-vectors.md`.  
 **Target:** Paper 2 AS subset, Sections 9–12
 
 This document converts the official pseudocode conventions into an implementation-oriented grammar. It is a design aid, not a replacement for the Cambridge guide. Any syntax not explicitly required by the AS syllabus is excluded unless a later documented decision adds it.
@@ -20,7 +20,7 @@ This document converts the official pseudocode conventions into an implementatio
 - Integer and REAL numeric literals.
 - CHAR literals delimited by single quotes.
 - STRING literals delimited by double quotes; the empty string is valid.
-- DATE literals default to `dd/mm/yyyy` and must be calendar-valid. The guide says the question may state the format explicitly; support for non-default task-stated formats therefore requires a configurable date-format lexer/parser setting. The current lexer only recognises the default form, so this remains an implementation gap.
+- DATE literals default to `dd/mm/yyyy` and must be calendar-valid. The guide says the question may state the format explicitly; support for non-default task-stated formats therefore requires a configurable date-format lexer/parser setting. The lexer now accepts an explicit `dateFormat` option: `dd`, `mm` and `yyyy` exactly once in any order, separated consistently by `/`, `-` or `.`. The default is `dd/mm/yyyy`; the parser passes options through to the lexer. Arbitrary date formats outside that pattern are not supported.
 - Operators and punctuation.
 - Newline/statement-boundary tokens.
 - Comments beginning with `//` and continuing to the end of the line.
@@ -44,7 +44,7 @@ This document converts the official pseudocode conventions into an implementatio
 | BOOLEAN | `TRUE` or `FALSE` | Logical value |
 | DATE | `dd/mm/yyyy`, e.g. `04/12/2026` | Must be a valid calendar date |
 
-The exam question may state a date format explicitly. The runtime must follow that format and retain DATE as a distinct type rather than treating it as arbitrary text. Current lexer limitation: only strict `dd/mm/yyyy` literals are tokenised; add a configured format option before claiming full DATE-format conformance. The parser must still disambiguate date tokens from slash-division expressions.
+The exam question may state a date format explicitly. The runtime must follow that format and retain DATE as a distinct type rather than treating it as arbitrary text. Current lexer accepts the default `dd/mm/yyyy` and explicit task-stated formats with `dd`, `mm` and `yyyy` exactly once in any order and one consistent `/`, `-` or `.` separator. `PseudocodeParser.parse(source, { dateFormat })` passes the option through. The task must state the format; locale is never inferred. The parser must still disambiguate date tokens from slash-division expressions.
 
 ### 1.4 Newlines and comments
 
