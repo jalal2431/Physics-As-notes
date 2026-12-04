@@ -428,6 +428,15 @@
       return noErrors(analyze("PROCEDURE CheckEOF(BYVAL F : STRING)\nIF EOF(F) THEN\nOUTPUT TRUE\nELSE\nOUTPUT FALSE\nENDIF\nENDPROCEDURE\nOPENFILE \"a.txt\" FOR READ\nCALL CheckEOF(\"a.txt\")\nCLOSEFILE \"a.txt\""));
     });
 
+
+    test("FILECALL19 file statements after an IF that returns on every path are unreachable", function () {
+      return noErrors(analyze("FUNCTION Done() RETURNS BOOLEAN\nIF TRUE THEN\nRETURN TRUE\nELSE\nRETURN FALSE\nENDIF\nOPENFILE \"unreachable.txt\" FOR READ\nENDFUNCTION\nOUTPUT Done()"));
+    });
+
+    test("FILECALL20 file statements after a CASE that returns on every path are unreachable", function () {
+      return noErrors(analyze("FUNCTION Done(X : INTEGER) RETURNS BOOLEAN\nCASE OF X\n1: RETURN TRUE\nOTHERWISE: RETURN FALSE\nENDCASE\nOPENFILE \"unreachable-case.txt\" FOR READ\nENDFUNCTION\nOUTPUT Done(1)"));
+    });
+
     return {
       total: results.length,
       passed: results.filter(function (item) { return item.passed; }).length,
