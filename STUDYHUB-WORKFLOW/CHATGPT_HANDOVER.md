@@ -782,3 +782,10 @@ Four context-dependent data-structure answers were tested with their stated surr
 - Added an explicit distinction between why a development life cycle is used and why different life-cycle models are needed. The latter requires reference to differing project constraints, not generic benefits such as organisation or testing.
 - Revised Q5 so the suggested answer selects Iterative as the primary choice and justifies it from the scenario. RAD is retained as a separately justifiable alternative, not listed as a second unexplained choice.
 - Updated Section 12 Markdown and HTML together. Evidence: June 2025 Paper 22 examiner report notes candidates often answered the general purpose of a life cycle instead of the need for different models.
+
+
+### Post-life-cycle-refinement verification
+- Section 12 Q5 now selects Iterative as the model answer and explains when RAD could also be justified; Markdown and HTML content match.
+- Rechecked all four chapters after the latest edit: ordered text-code parity S9 24/24, S10 75/75, S11 98/98, S12 19/19; zero duplicate IDs and broken anchors.
+- No pseudocode workshop source changed in this refinement. The most recent full direct-source test run remains 371/371 (not CI).
+- Latest branch head before this checkpoint refresh: 9ed48a40b2c3d8e49fc93772089aca3eb518137d.
