@@ -191,3 +191,6 @@ The notes now teach that the Insert may provide functions beyond the guide's cor
 ## Static semantic analyser prototype
 
 The first semantic analyser prototype is implemented and has **62/62 direct regression tests passing**. It checks declarations, scalar/array/record types, expression operators, assignments, conditions, FOR/CASE typing, procedure/function signatures/calls/returns, BYREF assignability, active Insert function registry and file identifier/data types. This is separate from parser grammar coverage. File lifecycle and runtime semantics remain pending; see pseudocode-semantic-coverage.md.
+
+
+Top-level file lifecycle is now statically checked through sequential flow, branch merges and conservative loop merges. Semantic direct suite is **77/77**. File lifecycle inside routines and actual file I/O remain unimplemented.
