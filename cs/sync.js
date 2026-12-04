@@ -2,7 +2,8 @@
    Works without any backend: when config.js has no keys, or the library cannot load,
    everything stays in this browser exactly as before. */
 (function(){'use strict';
-const LOC={"ir":["1.1.1","1.1.2","1.1.3","1.1.4","1.1.5","1.1.6","1.1.7","1.2.1","1.2.2","1.2.3","1.2.4","1.2.5","1.2.6","1.2.7","1.3.1","1.3.2","1.3.3"],"com":["2.1.1","2.1.2","2.1.3","2.1.4","2.1.5","2.1.6","2.1.7","2.1.8","2.1.9","2.1.10","2.1.11","2.1.12","2.1.13","2.1.14","2.1.15"],"hw":["3.1.1","3.1.2","3.1.3","3.1.4","3.1.5","3.1.6","3.1.7","3.1.8","3.2.1","3.2.2","3.2.3","3.2.4"],"cpu":["4.1.1","4.1.2","4.1.3","4.1.4","4.1.5","4.1.6","4.1.7","4.1.8","4.2.1","4.2.2","4.2.3","4.2.4","4.2.5","4.2.6","4.3.1","4.3.2","4.3.3"]};
+// Keep this order exactly aligned with the dashboard CH.codes arrays in app.js; local progress is stored by index.
+const LOC={"ir":["1.1.1","1.1.2","1.1.3","1.1.4","1.1.5","1.1.6","1.1.7","1.2.1","1.2.2","1.2.3","1.2.4","1.2.5","1.2.6","1.2.7","1.3.1","1.3.2","1.3.3"],"com":["2.1.1","2.1.2","2.1.3","2.1.4","2.1.5","2.1.6","2.1.7","2.1.8","2.1.9","2.1.10","2.1.11","2.1.12","2.1.13","2.1.14","2.1.15"],"hw":["3.1.1","3.1.2","3.1.3","3.1.4","3.1.5","3.1.6","3.1.7","3.1.8","3.2.1","3.2.2","3.2.3","3.2.4","3.2.5"],"cpu":["4.1.1","4.1.2","4.1.3","4.1.4","4.1.5","4.1.6","4.1.7","4.1.8","4.1.9","4.2.1","4.2.2","4.2.3","4.2.4","4.2.5","4.3.1","4.3.2","4.3.3"]};
 const CFG=window.ASP_CONFIG||{};
 const SYNC_KEYS=['cs-lo','cs-sec','cs-sim','cs-quiz','cs-hq','cs-qh','cs-bm','cs-notes','cs-papers','cs-open','cs-last','cs-ws','cs-wslimit'];
 const CHAPS=Object.keys(LOC);
@@ -16,6 +17,7 @@ const jget=(k,d)=>{try{const v=ls.get(k);return v==null?d:JSON.parse(v)}catch(e)
 const configured=!!(CFG.SUPABASE_URL&&CFG.SUPABASE_ANON_KEY&&/^https:\/\//.test(CFG.SUPABASE_URL));
 let sb=null,user=null,suppress=false,snap=new Map(),flushing=false,flushTimer=null,retryTimer=null,retryN=0,lastPull=0,booted=false;
 let state={mode:'guest',msg:'',pending:0,lastSaved:null,needsImport:false};
+let cloudVersions=Object.create(null);
 const listeners=new Set();
 function emit(){state.pending=Object.keys(getDirty()).length;listeners.forEach(f=>{try{f(state)}catch(e){}});paintPill();window.dispatchEvent(new CustomEvent('cs-status',{detail:state}));}
 function setState(m,msg){state.mode=m;state.msg=msg||'';emit();}
@@ -23,20 +25,43 @@ function setState(m,msg){state.mode=m;state.msg=msg||'';emit();}
 /* ---------- canonical rows ---------- */
 const iso=t=>new Date(t).toISOString();
 function newId(){try{return crypto.randomUUID()}catch(e){return 'id-'+Date.now().toString(36)+Math.random().toString(36).slice(2,10)}}
+const isRecord=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
+const asRecord=v=>isRecord(v)?v:{};
+const asArray=v=>Array.isArray(v)?v:[];
+cloudVersions=readCloudVersions();
+const safeInt=v=>Number.isSafeInteger(v)&&v>=0?v:0;
+const safeOptionalInt=v=>{const n=typeof v==='string'&&/^\d+$/.test(v)?Number(v):v;return Number.isSafeInteger(n)&&n>=0?n:null;};
+const safeString=(v,max=20000)=>typeof v==='string'?v.slice(0,max):'';
+const safeStringArray=v=>Array.isArray(v)?v.filter(x=>typeof x==='string'&&x.length<=256).slice(0,5000):[];
+const safeTime=v=>typeof v==='number'&&Number.isFinite(v)&&v>0?v:Date.now();
+function readCloudVersions(){
+  const raw=asRecord(jget('cs-cloud-versions',{})),clean=Object.create(null);
+  Object.keys(raw).forEach(k=>{if(k&&k.length<=512&&typeof raw[k]==='string'&&raw[k].length<=64)clean[k]=raw[k];});
+  return clean;
+}
+function saveCloudVersions(){ls.set('cs-cloud-versions',JSON.stringify(cloudVersions));}
+
 function ensureIds(){ // give old past-paper records and bookmarks stable ids
-  const L=jget('cs-papers',null);if(Array.isArray(L)){let ch=false;L.forEach((p,i)=>{if(!p.id){p.id=newId();ch=true}if(!p.at){p.at=Date.now()+i;ch=true}});if(ch)ls.set('cs-papers',JSON.stringify(L));}
+  const L=jget('cs-papers',null);if(Array.isArray(L)){let ch=false;L.forEach((p,i)=>{if(!isRecord(p))return;if(typeof p.id!=='string'||!p.id){p.id=newId();ch=true}if(typeof p.at!=='number'||!Number.isFinite(p.at)||p.at<=0){p.at=Date.now()+i;ch=true}});if(ch)ls.set('cs-papers',JSON.stringify(L));}
 }
 function localRows(){
   const m=new Map();const add=(k,t,row)=>m.set(k,{t,row});
-  const lo=jget('cs-lo',{});CHAPS.forEach(c=>{(lo[c]||[]).forEach((st,i)=>{const code=LOC[c][i];if(code&&st&&st!=='none')add('lo|'+c+'|'+code,'objective_progress',{chapter:c,objective_code:code,status:st});});});
-  [['cs-sec','read'],['cs-sim','tool']].forEach(([key,kind])=>{const o=jget(key,{});CHAPS.forEach(c=>{(o[c]||[]).forEach(id=>add('sec|'+c+'|'+id+'|'+kind,'section_progress',{chapter:c,section_id:String(id),kind}));});});
-  const q=jget('cs-quiz',{});CHAPS.forEach(c=>{const v=q[c];if(v&&(v.answered||v.total))add('qr|'+c+'|chapter','quiz_results',{chapter:c,source:'chapter',answered:v.answered|0,correct:v.correct|0,total:v.total|0,attempts:0,best:null,last:null,wrong_ids:[]});});
-  const h=jget('cs-hq',{});CHAPS.forEach(c=>{const v=h[c];if(v&&v.attempts)add('qr|'+c+'|hub','quiz_results',{chapter:c,source:'hub',answered:0,correct:0,total:0,attempts:v.attempts|0,best:v.best==null?null:v.best|0,last:v.last==null?null:String(v.last).slice(0,12),wrong_ids:v.wrong||[]});});
-  (jget('cs-qh',[])||[]).forEach(a=>{if(a&&a.id)add('qa|'+a.id,'quiz_attempts',{id:String(a.id),chapter:a.ch,score:a.score|0,total:a.total|0,wrong_ids:a.wrong||[],taken_at:iso(a.at||Date.now())});});
-  (jget('cs-bm',[])||[]).forEach(b=>{if(b&&b.id)add('bm|'+b.id,'bookmarks',{item_id:String(b.id),label:String(b.label||b.id).slice(0,200)});});
-  const n=jget('cs-notes',{});CHAPS.forEach(c=>{if(n[c]&&String(n[c]).trim())add('nt|'+c,'notes',{chapter:c,body:String(n[c]).slice(0,20000)});});
-  (jget('cs-papers',[])||[]).forEach(p=>{if(p&&p.id)add('pp|'+p.id,'paper_records',{id:String(p.id),paper:p.paper||'',session:p.session||'',question:p.q||'',chapter:p.ch||null,objective_code:p.obj||null,marks_obtained:(p.mo===undefined||p.mo===null||p.mo==='')?null:(p.mo|0),marks_total:(p.mt===undefined||p.mt===null||p.mt==='')?null:(p.mt|0),needs_revision:!!p.rev,notes:p.notes||'',created_at:iso(p.at||Date.now())});});
-  Object.entries(PREF).forEach(([k,pk])=>{const v=jget(k,undefined);if(v!==undefined&&v!==null)add('pf|'+pk,'preferences',{key:pk,value:v});});
+  const lo=asRecord(jget('cs-lo',{})),validStatuses=new Set(['learning','practised','done','revise']);
+  CHAPS.forEach(c=>{asArray(lo[c]).forEach((st,i)=>{const code=LOC[c][i];if(code&&validStatuses.has(st))add('lo|'+c+'|'+code,'objective_progress',{chapter:c,objective_code:code,status:st});});});
+  [['cs-sec','read'],['cs-sim','tool']].forEach(([key,kind])=>{const o=asRecord(jget(key,{}));CHAPS.forEach(c=>{asArray(o[c]).forEach(id=>{if(typeof id==='string'&&id.length<=128)add('sec|'+c+'|'+id+'|'+kind,'section_progress',{chapter:c,section_id:id,kind});});});});
+  const q=asRecord(jget('cs-quiz',{}));CHAPS.forEach(c=>{const v=q[c];if(isRecord(v)){const answered=safeInt(v.answered),correct=safeInt(v.correct),total=safeInt(v.total);if(answered||correct||total)add('qr|'+c+'|chapter','quiz_results',{chapter:c,source:'chapter',answered,correct,total,attempts:0,best:null,last:null,wrong_ids:[]});}});
+  const h=asRecord(jget('cs-hq',{}));CHAPS.forEach(c=>{const v=h[c];if(isRecord(v)){const attempts=safeInt(v.attempts),best=safeInt(v.best),last=safeString(v.last,12),wrong=safeStringArray(v.wrong);if(attempts||best||last||wrong.length)add('qr|'+c+'|hub','quiz_results',{chapter:c,source:'hub',answered:0,correct:0,total:0,attempts,best,last:last||null,wrong_ids:wrong});}});
+  asArray(jget('cs-qh',[])).forEach(a=>{if(isRecord(a)&&typeof a.id==='string'&&a.id&&CHAPS.includes(a.ch)){const total=safeInt(a.total),score=Math.min(safeInt(a.score),total);if(total>0)add('qa|'+a.id,'quiz_attempts',{id:a.id,chapter:a.ch,score,total,wrong_ids:safeStringArray(a.wrong),taken_at:iso(safeTime(a.at))});}});
+  asArray(jget('cs-bm',[])).forEach(b=>{if(isRecord(b)&&typeof b.id==='string'&&b.id)add('bm|'+b.id,'bookmarks',{item_id:b.id,label:safeString(b.label,200)||b.id.slice(0,200)});});
+  const n=asRecord(jget('cs-notes',{}));CHAPS.forEach(c=>{if(typeof n[c]==='string'&&n[c].trim())add('nt|'+c,'notes',{chapter:c,body:n[c].slice(0,20000)});});
+  asArray(jget('cs-papers',[])).forEach(p=>{if(isRecord(p)&&typeof p.id==='string'&&p.id)add('pp|'+p.id,'paper_records',{id:p.id,paper:safeString(p.paper,120),session:safeString(p.session,80),question:safeString(p.q,80),chapter:CHAPS.includes(p.ch)?p.ch:null,objective_code:safeString(p.obj,32)||null,marks_obtained:safeOptionalInt(p.mo),marks_total:safeOptionalInt(p.mt),needs_revision:!!p.rev,notes:safeString(p.notes,1000),created_at:iso(safeTime(p.at))});});
+  Object.entries(PREF).forEach(([k,pk])=>{const v=jget(k,undefined);if(v===undefined||v===null)return;let value;
+    if(pk==='opened')value=safeStringArray(v);
+    else if(pk==='last')value=typeof v==='string'&&CHAPS.includes(v)?v:null;
+    else if(pk==='worksheets')value=Array.isArray(v)?v.filter(isRecord).slice(0,5000):null;
+    else if(pk==='worksheet_limit')value=safeOptionalInt(v);
+    if(value!==undefined&&value!==null)add('pf|'+pk,'preferences',{key:pk,value});
+  });
   return m;
 }
 function cloudKey(t,r){switch(t){
@@ -58,24 +83,47 @@ function applyRows(map){ // rebuild local keys from merged rows
     else if(t==='paper_records')pp.push({id:row.id,paper:row.paper||'',session:row.session||'',q:row.question||'',ch:row.chapter||'',obj:row.objective_code||'',mo:row.marks_obtained==null?'':row.marks_obtained,mt:row.marks_total==null?'':row.marks_total,rev:!!row.needs_revision,notes:row.notes||'',at:Date.parse(row.created_at)||ts});
     else if(t==='preferences')pf[row.key]=row.value;
   });
-  suppress=true;
+  const desired=new Map();
+  const w=(k,v)=>desired.set(k,JSON.stringify(v));
+  w('cs-lo',lo);w('cs-sec',sec);w('cs-sim',sim);w('cs-quiz',qz);w('cs-hq',hq);
+  qh.sort((a,b)=>a.at-b.at);w('cs-qh',qh);bm.sort((a,b)=>a.at-b.at);w('cs-bm',bm);w('cs-notes',nt);pp.sort((a,b)=>a.at-b.at);w('cs-papers',pp);
+  Object.entries(PREF).forEach(([k,pk])=>{if(pk in pf)desired.set(k,JSON.stringify(pf[pk]));else desired.set(k,null);});
+  const previous=new Map(SYNC_KEYS.map(k=>[k,ls.get(k)]));
+  const wasSuppress=suppress;suppress=true;
   try{
-    const w=(k,v)=>{const s=JSON.stringify(v);if(ls.get(k)!==s)ls.set(k,s);};
-    w('cs-lo',lo);w('cs-sec',sec);w('cs-sim',sim);w('cs-quiz',qz);w('cs-hq',hq);
-    qh.sort((a,b)=>a.at-b.at);w('cs-qh',qh);bm.sort((a,b)=>a.at-b.at);w('cs-bm',bm);w('cs-notes',nt);pp.sort((a,b)=>a.at-b.at);w('cs-papers',pp);
-    Object.entries(PREF).forEach(([k,pk])=>{if(pk in pf)w(k,pf[pk]);else ls.del(k);});
-  }finally{suppress=false;}
+    desired.forEach((value,k)=>{if(value===null)rawRemove.call(localStorage,k);else rawSet.call(localStorage,k,value);});
+    desired.forEach((value,k)=>{if(ls.get(k)!==value)throw new Error('Storage verification failed for '+k+'.');});
+  }catch(error){
+    let rollbackError=null;
+    previous.forEach((value,k)=>{try{if(value===null)rawRemove.call(localStorage,k);else rawSet.call(localStorage,k,value);}catch(e){rollbackError=e;}});
+    previous.forEach((value,k)=>{if(ls.get(k)!==value)rollbackError=rollbackError||new Error('Rollback verification failed for '+k+'.');});
+    if(rollbackError)throw new Error('CRITICAL: Cloud progress could not be safely restored to this browser, and rollback could not be verified. Do not close this page. Export or copy any progress still visible before trying again.');
+    throw new Error('Cloud progress could not be applied to this browser. Your previous local progress was restored; check available browser storage and try again.');
+  }finally{suppress=wasSuppress;}
   snap=localRows();
 }
 
 /* ---------- dirty list (unsynced changes) ---------- */
-const getDirty=()=>jget('cs-dirty',{})||{};
+function getDirty(){
+  const raw=jget('cs-dirty',{}),clean=Object.create(null);
+  if(isRecord(raw))Object.keys(raw).forEach(k=>{
+    if(!k||k.length>512||['__proto__','prototype','constructor'].includes(k))return;
+    const v=raw[k],prefix=k.split('|',1)[0];
+    if(!isRecord(v)||!Number.isSafeInteger(v.ts)||v.ts<0)return;
+    if(!['lo','sec','qr','qa','bm','nt','pp','pf'].includes(prefix))return;
+    if(v.op==='up')clean[k]={op:'up',ts:v.ts,base:typeof v.base==='string'&&v.base.length<=64?v.base:null};
+    else if(v.op==='del'&&TABLES.includes(v.t)&&isRecord(v.row)&&PK[v.t].every(col=>typeof v.row[col]==='string'&&v.row[col].length>0&&v.row[col].length<=256)&&cloudKey(v.t,v.row)===k)clean[k]={op:'del',ts:v.ts,base:typeof v.base==='string'&&v.base.length<=64?v.base:null,t:v.t,row:v.row};
+  });
+  const serialized=JSON.stringify(clean);
+  if(ls.get('cs-dirty')!==serialized)ls.set('cs-dirty',serialized);
+  return clean;
+}
 const setDirty=d=>ls.set('cs-dirty',JSON.stringify(d));
 function onLocalChange(){
   if(!user||suppress||state.needsImport)return;
-  const now=localRows(),d=getDirty(),t=Date.now();let ch=false;
-  now.forEach((v,k)=>{const o=snap.get(k);if(!o||JSON.stringify(o.row)!==JSON.stringify(v.row)){d[k]={op:'up',ts:t};ch=true;}});
-  snap.forEach((v,k)=>{if(!now.has(k)){d[k]={op:'del',ts:t,t:v.t,row:v.row};ch=true;}});
+  const now=localRows(),d=getDirty();let ch=false;
+  now.forEach((v,k)=>{const o=snap.get(k);if(!o||JSON.stringify(o.row)!==JSON.stringify(v.row)){d[k]={op:'up',ts:Math.max(Date.now(),(d[k]&&d[k].ts||0)+1),base:d[k]?d[k].base:(typeof cloudVersions[k]==='string'?cloudVersions[k]:null)};ch=true;}});
+  snap.forEach((v,k)=>{if(!now.has(k)){d[k]={op:'del',ts:Math.max(Date.now(),(d[k]&&d[k].ts||0)+1),base:d[k]?d[k].base:(typeof cloudVersions[k]==='string'?cloudVersions[k]:null),t:v.t,row:v.row};ch=true;}});
   snap=now;
   if(ch){setDirty(d);setState('pending','Saving soon');clearTimeout(flushTimer);flushTimer=setTimeout(flush,1800);}
 }
@@ -95,25 +143,55 @@ function friendly(err){const m=(err&&(err.message||err.error_description||''))+'
   if(/session|jwt|not authenticated|expired/i.test(m))return 'Your login has expired. Please log in again.';
   return m||'Something went wrong. Please try again.';}
 async function fetchAll(){
-  const cloud=new Map();
-  const res=await Promise.all(TABLES.map(t=>sb.from(TN(t)).select('*').limit(5000)));
-  res.forEach((r,i)=>{if(r.error)throw r.error;r.data.forEach(row=>{const t=TABLES[i];const k=cloudKey(t,row);cloud.set(k,{t,row:cleanRowKeep(t,row),ts:Date.parse(row.updated_at)||0,at:Date.parse(row.created_at||row.taken_at||'')||0});});});
-  return cloud;}
+  const cloud=new Map(),pageSize=1000;
+  // Supabase/PostgREST may cap a response below the requested row count. Fetch
+  // stable, primary-key-ordered pages so older records are never silently omitted.
+  for(const t of TABLES){
+    let offset=0;
+    while(true){
+      let query=sb.from(TN(t)).select('*').order('user_id',{ascending:true});
+      PK[t].forEach(column=>{query=query.order(column,{ascending:true});});
+      const {data,error}=await query.range(offset,offset+pageSize-1);
+      if(error)throw error;
+      if(!Array.isArray(data))throw new Error('The cloud library returned an invalid response for '+TN(t)+'.');
+      data.forEach(row=>{const k=cloudKey(t,row);cloud.set(k,{t,row:cleanRowKeep(t,row),ts:Date.parse(row.updated_at)||0,version:typeof row.updated_at==='string'?row.updated_at:null,at:Date.parse(row.created_at||row.taken_at||'')||0});});
+      if(data.length<pageSize)break;
+      offset+=pageSize;
+    }
+  }
+  return cloud;
+}
 function cleanRowKeep(t,r){const o={};Object.keys(r).forEach(k=>{if(k!=='user_id'&&k!=='updated_at')o[k]=r[k];});return o;}
+function chooseImportRow(k,cloudRow,localRow,dirty,out){
+  if(cloudRow){out.set(k,Object.assign({},cloudRow));delete dirty[k];}
+  else if(localRow){const ts=Date.now();out.set(k,{t:localRow.t,row:localRow.row,ts});dirty[k]={op:'up',ts,base:null};}
+  else delete dirty[k];
+}
+function resolveDirtyRow(k,cloudRow,localRow,dirtyEntry,dirty,out,versions){
+  const hasBase=typeof dirtyEntry.base==='string'&&dirtyEntry.base.length>0;
+  const cloudChanged=!!cloudRow&&(!hasBase||!localRow||cloudRow.version!==dirtyEntry.base);
+  if(cloudChanged){out.set(k,cloudRow);delete dirty[k];versions[k]=cloudRow.version;return 'cloud';}
+  if(cloudRow&&hasBase)versions[k]=dirtyEntry.base;
+  else if(!cloudRow&&dirtyEntry.op==='del')delete versions[k];
+  if(dirtyEntry.op==='up'&&localRow)out.set(k,{t:localRow.t,row:localRow.row,ts:dirtyEntry.ts});
+  return 'local';
+}
 async function pull(importMode){
-  const cloud=await fetchAll();const local=localRows();const dirty=getDirty();const out=new Map();let kept=0;
+  const cloud=await fetchAll();const local=localRows();const dirty=getDirty();const out=new Map();const versions=Object.assign(Object.create(null),cloudVersions);
   const keys=new Set([...cloud.keys(),...local.keys()]);
   keys.forEach(k=>{const c=cloud.get(k),l=local.get(k),d=dirty[k];
-    if(importMode){if(c)out.set(k,Object.assign({},c));else if(l){out.set(k,{t:l.t,row:l.row,ts:Date.now()});dirty[k]={op:'up',ts:Date.now()};}return;}
-    if(d){
-      if(c&&c.ts>d.ts){out.set(k,c);delete dirty[k];}
-      else{kept++;if(d.op==='up'&&l)out.set(k,{t:l.t,row:l.row,ts:d.ts});}
-    }else if(c)out.set(k,c);
+    if(importMode){chooseImportRow(k,c,l,dirty,out);if(c)versions[k]=c.version;else delete versions[k];return;}
+    if(d)resolveDirtyRow(k,c,l,d,dirty,out,versions);
+    else if(c){out.set(k,c);versions[k]=c.version;}
+    else delete versions[k];
   });
-  Object.keys(dirty).forEach(k=>{if(!keys.has(k))delete dirty[k];});
-  // deletions made on this device but not yet sent stay deleted: nothing to add to `out`
+  Object.keys(dirty).forEach(k=>{if(!keys.has(k)){delete dirty[k];delete versions[k];}});
+  Object.keys(versions).forEach(k=>{if(!keys.has(k))delete versions[k];});
+  // Client and database clocks are not comparable. Dirty entries carry the last
+  // server version observed when the local edit began; only a changed server
+  // version can win a conflict.
   const before=SYNC_KEYS.map(k=>ls.get(k)).join('|');
-  applyRows(out);setDirty(dirty);
+  applyRows(out);setDirty(dirty);cloudVersions=versions;saveCloudVersions();
   const changed=before!==SYNC_KEYS.map(k=>ls.get(k)).join('|');
   lastPull=Date.now();
   return changed;}
@@ -127,9 +205,10 @@ async function flush(){
   try{
     for(const t of Object.keys(ups)){
       const rows=ups[t].map(x=>{const r=x.row;if(t==='quiz_attempts'||t==='paper_records'||t==='bookmarks'){/* keep created/taken stamps */}return r;});
-      for(let i=0;i<rows.length;i+=200){const {error}=await sb.from(TN(t)).upsert(rows.slice(i,i+200),{onConflict:['user_id'].concat(PK[t]).join(',')});if(error)throw error;}
+      for(let i=0;i<rows.length;i+=200){const batch=rows.slice(i,i+200);const {data,error}=await sb.from(TN(t)).upsert(batch,{onConflict:['user_id'].concat(PK[t]).join(',')}).select();if(error)throw error;if(!Array.isArray(data)||data.length!==batch.length||data.some(row=>typeof row.updated_at!=='string'||row.updated_at.length>64))throw new Error('The cloud save did not return complete server-version metadata. Your changes remain queued on this device and will be retried.');data.forEach(row=>{const k=cloudKey(t,row);if(k)cloudVersions[k]=row.updated_at;});}
     }
-    for(const x of dels){let q=sb.from(TN(x.t)).delete().eq('user_id',user.id);PK[x.t].forEach(c=>{q=q.eq(c,x.row[c]);});const {error}=await q;if(error)throw error;}
+    for(const x of dels){let q=sb.from(TN(x.t)).delete().eq('user_id',user.id);PK[x.t].forEach(c=>{q=q.eq(c,x.row[c]);});const {error}=await q;if(error)throw error;delete cloudVersions[x.k];}
+    saveCloudVersions();
     const cur=getDirty();keys.forEach(k=>{if(cur[k]&&cur[k].ts===d[k].ts)delete cur[k];});setDirty(cur);
     retryN=0;state.lastSaved=Date.now();setState(Object.keys(cur).length?'pending':'saved');
     if(Object.keys(cur).length){clearTimeout(flushTimer);flushTimer=setTimeout(flush,1500);}
@@ -140,7 +219,7 @@ async function flush(){
 }
 
 /* ---------- session handling ---------- */
-function clearLocal(){suppress=true;try{Object.keys(localStorage).filter(k=>k.indexOf('cs-')===0).forEach(k=>ls.del(k));}catch(e){}finally{suppress=false;}snap=new Map();}
+function clearLocal(){suppress=true;try{Object.keys(localStorage).filter(k=>k.indexOf('cs-')===0).forEach(k=>ls.del(k));}catch(e){}finally{suppress=false;}snap=new Map();cloudVersions=Object.create(null);}
 function hasGuestData(){return localRows().size>0;}
 async function onSession(session){
   const u=session&&session.user;
@@ -150,6 +229,7 @@ async function onSession(session){
   ensureIds();
   const owner=ls.get('cs-owner');
   if(owner&&owner!==u.id){clearLocal();}   // a different student used this browser before: never mix accounts
+  else if(owner===u.id){onLocalChange();}   // capture edits made before the restored session callback arrived
   if(!owner&&hasGuestData()){state.needsImport=true;snap=localRows();setState('guest-data','Choose whether to import the progress saved on this device.');const ask=ASP.onImportPrompt||window.ASP_onImport;if(!ask)return;
     const yes=await ask(localRows().size);state.needsImport=false;
     if(yes)return syncNow(true,u.id);clearLocal();}
@@ -172,24 +252,32 @@ window.addEventListener('beforeunload',()=>{if(user&&Object.keys(getDirty()).len
 
 /* ---------- public API ---------- */
 const SITE=()=>location.origin+location.pathname.replace(/[^/]*$/,'')+'index.html';
+function requireCloud(){if(!configured)throw new Error('Cloud sign-in is not configured on this copy. Your progress remains saved locally.');if(!sb)throw new Error('The cloud library could not load. Your progress remains saved locally; check your connection and reload.');}
 const ASP=window.ASPSync={
   configured,onImportPrompt:null,refreshHint:false,
   state:()=>state,user:()=>user,
   subscribe(f){listeners.add(f);f(state);return()=>listeners.delete(f);},
-  async signUp(email,password,name){const {data,error}=await sb.auth.signUp({email,password,options:{data:{display_name:name||''},emailRedirectTo:SITE()}});if(error)throw new Error(friendly(error));return {needsConfirm:!data.session};},
-  async signIn(email,password){const {error}=await sb.auth.signInWithPassword({email,password});if(error)throw new Error(friendly(error));},
-  async resetPassword(email){const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:SITE()});if(error)throw new Error(friendly(error));},
-  async setPassword(pw){const {error}=await sb.auth.updateUser({password:pw});if(error)throw new Error(friendly(error));},
-  async setEmail(email){const {error}=await sb.auth.updateUser({email},{emailRedirectTo:SITE()});if(error)throw new Error(friendly(error));},
-  async setName(name){const {error}=await sb.from('profiles').update({display_name:name||null,updated_at:iso(Date.now())}).eq('id',user.id);if(error)throw new Error(friendly(error));await sb.auth.updateUser({data:{display_name:name||''}});state.name=name;emit();},
-  async getName(){if(!user)return'';const {data}=await sb.from('profiles').select('display_name').eq('id',user.id).maybeSingle();return data&&data.display_name||'';},
-  async signOut(force){clearTimeout(flushTimer);try{await flush();}catch(e){}if(!force&&state.mode==='error'&&localRows().size)throw new Error('Cloud sync has not completed. Your CS progress is still on this device. Apply the CS database migration, sync successfully, and export a backup before signing out.');if(!force&&Object.keys(getDirty()).length)throw new Error('unsynced');await sb.auth.signOut();user=null;clearLocal();ls.del('cs-owner');setState('guest');window.dispatchEvent(new CustomEvent('cs-synced',{detail:{changed:true}}));},
+  async signUp(email,password,name){requireCloud();const {data,error}=await sb.auth.signUp({email,password,options:{data:{display_name:name||''},emailRedirectTo:SITE()}});if(error)throw new Error(friendly(error));return {needsConfirm:!data.session};},
+  async signIn(email,password){requireCloud();const {error}=await sb.auth.signInWithPassword({email,password});if(error)throw new Error(friendly(error));},
+  async resetPassword(email){requireCloud();const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:SITE()});if(error)throw new Error(friendly(error));},
+  async setPassword(pw){requireCloud();const {error}=await sb.auth.updateUser({password:pw});if(error)throw new Error(friendly(error));},
+  async setEmail(email){requireCloud();const {error}=await sb.auth.updateUser({email},{emailRedirectTo:SITE()});if(error)throw new Error(friendly(error));},
+  async setName(name){requireCloud();const {error}=await sb.from('profiles').update({display_name:name||null,updated_at:iso(Date.now())}).eq('id',user.id);if(error)throw new Error(friendly(error));await sb.auth.updateUser({data:{display_name:name||''}});state.name=name;emit();},
+  async getName(){if(!user)return'';requireCloud();const {data}=await sb.from('profiles').select('display_name').eq('id',user.id).maybeSingle();return data&&data.display_name||'';},
+  async signOut(force){if(!user)return;requireCloud();clearTimeout(flushTimer);try{await flush();}catch(e){}if(!force&&state.mode==='error'&&localRows().size)throw new Error('Cloud sync has not completed. Your CS progress is still on this device. Apply the CS database migration, sync successfully, and export a backup before signing out.');if(!force&&Object.keys(getDirty()).length)throw new Error('unsynced');await sb.auth.signOut();user=null;clearLocal();ls.del('cs-owner');setState('guest');window.dispatchEvent(new CustomEvent('cs-synced',{detail:{changed:true}}));},
   syncNow:()=>user?syncNow(false):Promise.resolve(),
+  runLocalTransaction(fn){
+    if(typeof fn!=='function')throw new Error('A local transaction callback is required.');
+    const was=suppress,prior=snap;
+    suppress=true;
+    try{return fn();}
+    finally{suppress=was;snap=prior;onLocalChange();}
+  },
   async deleteMyData(){ // removes every saved row from the cloud and clears this device
-    if(!user)return;for(const t of TABLES){const {error}=await sb.from(TN(t)).delete().eq('user_id',user.id);if(error)throw new Error(friendly(error));}
+    if(!user)return;requireCloud();for(const t of TABLES){const {error}=await sb.from(TN(t)).delete().eq('user_id',user.id);if(error)throw new Error(friendly(error));}
     suppress=true;clearLocal();suppress=false;ls.set('cs-owner',user.id);snap=new Map();state.lastSaved=Date.now();setState('saved');window.dispatchEvent(new CustomEvent('cs-synced',{detail:{changed:true}}));},
   id:newId,ensureIds,
-  _test:{localRows,getDirty}
+  _test:{localRows,getDirty,chooseImportRow,applyRows,resolveDirtyRow}
 };
 
 /* ---------- status pill ---------- */

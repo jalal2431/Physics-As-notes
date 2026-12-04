@@ -1,0 +1,1378 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Section 10 — Data Types and Structures | StudyHub</title>
+<meta name="description" content="Cambridge 9618 Paper 2 Section 10 notes covering data types, records, arrays, bubble sort, linear search, text files and abstract data types.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../cs.css">
+<style>
+.paper2-nav{display:flex;gap:.45rem;overflow-x:auto;padding:.55rem 0;scrollbar-width:thin}
+.paper2-nav a{white-space:nowrap;text-decoration:none;color:var(--mut);padding:.42rem .72rem;border:1px solid var(--line);border-radius:999px;font-size:.82rem}
+.paper2-nav a:hover{color:var(--fg);background:var(--card2)}
+.draft-status{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line);background:var(--card2);padding:.35rem .7rem;border-radius:999px;font-size:.78rem;color:var(--mut)}
+#notes-content{max-width:920px;margin:1.2rem auto 4rem}
+#notes-content h2{font-size:clamp(1.4rem,3vw,1.85rem);margin:2.3rem 0 .8rem;padding-top:.4rem;border-top:1px solid var(--line)}
+#notes-content h3{font-size:1.12rem;margin:1.45rem 0 .5rem;color:var(--ac)}
+#notes-content h4{font-size:1rem;margin:1rem 0 .4rem;color:var(--fg)}
+#notes-content p{max-width:82ch;margin:.65rem 0}
+#notes-content ul,#notes-content ol{padding-left:1.55rem;margin:.65rem 0 1rem}
+#notes-content li{margin:.28rem 0}
+#notes-content blockquote{border-left:3px solid var(--ac);background:var(--card);padding:.7rem 1rem;margin:1rem 0;border-radius:0 12px 12px 0}
+#notes-content pre{white-space:pre;overflow:auto;background:#06100b;border:1px solid var(--line);border-radius:12px;padding:1rem;font:.86rem/1.55 'JetBrains Mono',monospace;margin:1rem 0}
+#notes-content code{font-family:'JetBrains Mono',monospace;font-size:.9em}
+#notes-content p code,#notes-content li code,#notes-content td code{background:var(--card2);padding:.1rem .28rem;border-radius:5px}
+#notes-content .table-wrap{overflow-x:auto;margin:1rem 0}
+#notes-content table{width:100%;border-collapse:collapse;font-size:.92rem}
+#notes-content th,#notes-content td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top}
+#notes-content th{background:var(--card2);color:var(--fg)}
+#notes-content details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.75rem 1rem;margin:1rem 0}
+#notes-content summary{cursor:pointer;color:var(--ac);font-weight:600}
+#notes-content details[open] summary{margin-bottom:.75rem}
+#notes-content hr{border:0;border-top:1px solid var(--line);margin:2rem 0}
+#notes-content .check-item{list-style:none;margin-left:-1rem}
+#notes-content .check-symbol{display:inline-block;color:var(--ac);font:600 1rem JetBrains Mono,monospace;margin-right:.45rem}
+@media(max-width:640px){#notes-content{margin-inline:.15rem}#notes-content pre{font-size:.78rem;padding:.75rem}#notes-content table{font-size:.82rem}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to notes</a>
+<header class="top"><div class="wrap">
+<div class="bar"><a class="brand" href="index.html"><i></i>AS Computer Science · Paper 2</a><a class="btn g" href="index.html">← Paper 2 overview</a><a class="btn g" href="section-9.html">← Section 9</a><span class="tag">9618 · Section 10</span><span class="draft-status">Internal audit passed · browser acceptance pending</span></div>
+<nav class="paper2-nav" aria-label="Section 10 navigation">
+<a href="#1-data-types">Data types</a><a href="#2-records">Records</a><a href="#3-arrays">Arrays</a><a href="#4-sorting-bubble-sort">Bubble sort</a><a href="#5-searching-linear-search">Linear search</a><a href="#6-files">Files</a><a href="#7-abstract-data-types-adts">ADTs</a><a href="#8-stack">Stack</a><a href="#9-queue">Queue</a><a href="#10-linked-list">Linked list</a><a href="#13-original-exam-style-practice">Practice</a><a href="#15-syllabus-coverage-checklist">Checklist</a>
+</nav></div></header>
+<main class="wrap" id="main" tabindex="-1">
+<header class="hero"><div><div class="eyebrow">Cambridge International · 9618 · Paper 2</div><h1>Data Types and Structures</h1><p>Learn how to choose suitable data types, group related fields in records, process arrays, sort and search data, handle text files and use abstract data types.</p><p class="sub">Paper 2 · Section 10 · Syllabus 2027–2029</p><div class="row"><span class="tag">10.1 Data types and records</span><span class="tag">10.2 Arrays</span><span class="tag">10.3 Files</span><span class="tag">10.4 ADTs</span></div></div><div class="hero-art"><svg viewBox="0 0 420 220" role="img" aria-label="Array grid with indexed records and linked nodes"><g fill="#10251c" stroke="#4ade80" stroke-width="2"><rect x="20" y="35" width="65" height="48" rx="7"/><rect x="90" y="35" width="65" height="48" rx="7"/><rect x="160" y="35" width="65" height="48" rx="7"/><rect x="230" y="35" width="65" height="48" rx="7"/><rect x="300" y="35" width="65" height="48" rx="7"/></g><g fill="#d1fae5" font-family="Inter,sans-serif" font-size="13" text-anchor="middle"><text x="52" y="64">1</text><text x="122" y="64">2</text><text x="192" y="64">3</text><text x="262" y="64">4</text><text x="332" y="64">5</text></g><g stroke="#a3e635" stroke-width="2" fill="none"><path d="M52 105 V132 H122 V105 M122 132 H192 V105 M192 132 H262 V105 M262 132 H332 V105"/><path d="M85 170 H145 M215 170 H275"/></g><g fill="#10251c" stroke="#a3e635" stroke-width="2"><rect x="25" y="150" width="60" height="40" rx="8"/><rect x="145" y="150" width="70" height="40" rx="8"/><rect x="275" y="150" width="70" height="40" rx="8"/></g><g fill="#d1fae5" font-family="Inter,sans-serif" font-size="11" text-anchor="middle"><text x="55" y="174">DATA</text><text x="180" y="174">NEXT</text><text x="310" y="174">START</text></g></svg></div></header>
+<div class="panel" style="padding:1rem"><b>Chapter status:</b> Internal syllabus coverage and notes-only answerability checks passed. External teacher review, timed student trial and browser-level acceptance remain outstanding.</div>
+<article id="notes-content">
+<h2 id="section-10-data-types-and-structures">Section 10 — Data Types and Structures</h2>
+<h3 id="paper-2-chapter-2-cambridge-international-as-a-level-computer-science-9618">Paper 2 Chapter 2 · Cambridge International AS &amp; A Level Computer Science 9618</h3>
+<p><strong>Exam target:</strong> May/June 2027   <strong>Syllabus:</strong> 2027–2029 (latest published update: Version 2, December 2025)   <strong>Status:</strong> First teaching draft — awaiting coverage and notes-only answerability audit   <strong>Research source:</strong> <code>cs/paper2/RESEARCH.md</code>, Sections 1–18, 23–26 and 29   <strong>Pseudocode authority:</strong> Cambridge 9618 Pseudocode Guide for Teachers, Version 1, September 2024, for examinations in 2027–2029.</p>
+<blockquote><p>These are original teaching notes aligned to the current syllabus. Examples and practice questions are newly written. The notes use Cambridge&#39;s published pseudocode conventions but do not reproduce examination questions or mark schemes.</p></blockquote>
+<hr>
+<h3 id="what-this-chapter-teaches">What this chapter teaches</h3>
+<p>By the end of Section 10, you should be able to:</p>
+<ol><li>Select and use suitable data types for a problem.</li><li>Explain why a record is useful for storing related data of different types under one identifier.</li><li>Define a record and read from or write to its fields.</li><li>Explain array terminology, including index, lower bound and upper bound.</li><li>Choose between one-dimensional and two-dimensional arrays.</li><li>Declare, initialise, access, traverse and process 1D and 2D arrays.</li><li>Trace and write a bubble sort.</li><li>Trace and write a linear search.</li><li>Explain why files are needed.</li><li>Write pseudocode to read and write text files containing one or more lines.</li><li>Explain the purpose and features of stacks, queues and linked lists.</li><li>Use and describe adding, editing and deleting data in these ADTs.</li><li>Describe how stacks, queues and linked lists can be implemented using arrays.</li></ol>
+<p><strong>Important scope boundaries</strong></p>
+<ul><li>The current 2027–2029 AS syllabus explicitly names <strong>bubble sort</strong> and <strong>linear search</strong>. Binary search and insertion sort are A Level topics, not Section 10 AS requirements.</li><li>The syllabus explicitly says candidates are <strong>not required to write pseudocode for stack, queue or linked-list structures</strong>. You must understand their features, use, operations and array implementations, but do not spend time memorising full implementation pseudocode for these ADTs.</li><li>The official examination Insert provides functions that are not required to be memorised. Learn how to read a function&#39;s name, parameters and returned value from the Insert and apply it correctly.</li></ul>
+<hr>
+<h2 id="1-data-types">1. Data types</h2>
+<h3 id="11-what-is-a-data-type">1.1 What is a data type?</h3>
+<p>A <strong>data type</strong> specifies the kind of value that a variable or data item can hold and the operations that are appropriate for it.</p>
+<p>Choosing the correct data type matters because the program must store the information accurately and perform suitable operations on it.</p>
+<p>For example:</p>
+<ul><li>A student&#39;s number of books is a whole number, so INTEGER is suitable.</li><li>A temperature may contain a fractional part, so REAL is suitable.</li><li>A single grade letter is one character, so CHAR is suitable.</li><li>A student&#39;s full name contains several characters, so STRING is suitable.</li><li>Whether a payment has been received is a TRUE/FALSE value, so BOOLEAN is suitable.</li><li>A date of birth is a calendar date, so DATE is suitable.</li></ul>
+<h3 id="12-the-six-basic-scalar-data-types">1.2 The six basic scalar data types</h3>
+<p>The pseudocode guide identifies six basic scalar data types: INTEGER, REAL, CHAR, STRING, BOOLEAN and DATE.</p>
+<p><strong>Important syllabus wording:</strong> AS syllabus §10.1 also lists ARRAY and FILE in its parenthetical list of pseudocode data types. ARRAY is a structured type rather than a scalar type. For FILE, follow the concrete text-file syntax in the pseudocode guide: a file identifier is a filename string literal or a STRING variable, and the guide does not show a declaration such as <code>DECLARE FileHandle : FILE</code>. This is a terminology difference between the syllabus list and the guide's examples; do not invent a FILE variable declaration unless an examination question explicitly supplies one.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Pseudocode type</th><th scope="col">What it stores</th><th scope="col">Example</th><th scope="col">Typical use</th></tr></thead><tbody><tr><td>INTEGER</td><td>Whole numbers, with no fractional part</td><td><code>-4</code>, <code>0</code>, <code>27</code></td><td>Counters, quantities, array indices</td></tr><tr><td>REAL</td><td>Numbers that may contain a fractional part</td><td><code>4.7</code>, <code>0.3</code>, <code>-4.0</code></td><td>Measurements, averages, prices</td></tr><tr><td>CHAR</td><td>One character</td><td><code>&#39;A&#39;</code>, <code>&#39;7&#39;</code>, <code>&#39;!&#39;</code></td><td>A single grade letter or symbol</td></tr><tr><td>STRING</td><td>A sequence of zero or more characters</td><td><code>&quot;Jalal&quot;</code>, <code>&quot;A12&quot;</code>, <code>&quot;&quot;</code></td><td>Names, addresses, codes, sentences</td></tr><tr><td>BOOLEAN</td><td>One of two logical values</td><td><code>TRUE</code>, <code>FALSE</code></td><td>Flags, conditions, status values</td></tr><tr><td>DATE</td><td>A valid calendar date</td><td><code>04/12/2026</code></td><td>Birth date, booking date, due date</td></tr></tbody></table></div>
+<h4 id="integer">INTEGER</h4>
+<p>An INTEGER stores a whole number. It does not store a fractional part.</p>
+<p>Examples:</p>
+<ul><li><code>12</code></li><li><code>0</code></li><li><code>-8</code></li></ul>
+<p>Suitable uses include:</p>
+<ul><li>number of students;</li><li>number of items in stock;</li><li>loop counters;</li><li>array indices;</li><li>number of attempts.</li></ul>
+<p>If a calculation produces a fractional value, INTEGER may not be suitable unless the problem specifically requires a whole-number result.</p>
+<h4 id="real">REAL</h4>
+<p>A REAL stores a number that may contain a fractional part.</p>
+<p>Examples:</p>
+<ul><li><code>4.7</code></li><li><code>0.3</code></li><li><code>-4.0</code></li><li><code>0.0</code></li></ul>
+<p><strong>Cambridge literal rule:</strong> a REAL literal has at least one digit on both sides of the decimal point. Write <code>0.5</code>, not <code>.5</code>; write <code>4.0</code>, not <code>4.</code>.</p>
+<p>Suitable uses include:</p>
+<ul><li>temperature;</li><li>distance;</li><li>mass;</li><li>average marks;</li><li>measurements and calculated values.</li></ul>
+<p>Do not use INTEGER when the problem needs decimal accuracy.</p>
+<h4 id="char">CHAR</h4>
+<p>A CHAR stores exactly one character.</p>
+<p>Examples:</p>
+<ul><li><code>&#39;A&#39;</code></li><li><code>&#39;x&#39;</code></li><li><code>&#39;7&#39;</code></li><li><code>&#39;@&#39;</code></li></ul>
+<p>A CHAR literal is enclosed in <strong>single quotation marks</strong>.</p>
+<p>A digit stored as CHAR is a character, not a numeric value. For example, <code>&#39;7&#39;</code> is not the same data type as INTEGER <code>7</code>.</p>
+<h4 id="string">STRING</h4>
+<p>A STRING stores a sequence of zero or more characters.</p>
+<p>Examples:</p>
+<ul><li><code>&quot;Computer Science&quot;</code></li><li><code>&quot;AB1234&quot;</code></li><li><code>&quot;2027&quot;</code></li><li><code>&quot;&quot;</code> (the empty string)</li></ul>
+<p>A STRING literal is enclosed in <strong>double quotation marks</strong>.</p>
+<p>A string may contain letters, digits, spaces and symbols. An identifier such as a membership number is often stored as STRING if it is a code rather than a quantity used in calculations.</p>
+<h4 id="char-versus-string">CHAR versus STRING</h4>
+<p>This distinction is frequently tested.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Value</th><th scope="col">Suitable type</th><th scope="col">Reason</th></tr></thead><tbody><tr><td><code>&#39;Q&#39;</code></td><td>CHAR</td><td>Exactly one character</td></tr><tr><td><code>&quot;Q&quot;</code></td><td>STRING</td><td>A string containing one character</td></tr><tr><td><code>&quot;Jalal ud din&quot;</code></td><td>STRING</td><td>Multiple characters and spaces</td></tr><tr><td><code>&#39;8&#39;</code></td><td>CHAR</td><td>One character, not a number for arithmetic</td></tr><tr><td><code>&quot;00814&quot;</code></td><td>STRING</td><td>A code where leading zeros must be preserved</td></tr><tr><td><code>814</code></td><td>INTEGER</td><td>A whole number used numerically</td></tr></tbody></table></div>
+<p>A STRING can contain one character, but a CHAR cannot contain a whole word.</p>
+<h4 id="boolean">BOOLEAN</h4>
+<p>A BOOLEAN stores one of two values:</p>
+<ul><li><code>TRUE</code></li><li><code>FALSE</code></li></ul>
+<p>Examples:</p>
+<ul><li><code>IsRegistered</code></li><li><code>PaymentReceived</code></li><li><code>IsAvailable</code></li><li><code>HasPassed</code></li></ul>
+<p>A BOOLEAN is useful for a condition or status. Do not store a yes/no state as a STRING unless the problem requires text.</p>
+<h4 id="date">DATE</h4>
+<p>A DATE stores a valid calendar date.</p>
+<p>Examples:</p>
+<ul><li>date of birth;</li><li>order date;</li><li>return date;</li><li>appointment date.</li></ul>
+<p>The pseudocode guide normally shows dates in <code>dd/mm/yyyy</code> format, but it recommends stating the format explicitly because date conventions vary.</p>
+<p>A date is not automatically a STRING just because it is displayed using digits and separators. Choose DATE when the item represents a calendar date and date operations are needed.</p>
+<h3 id="13-choosing-a-suitable-data-type">1.3 Choosing a suitable data type</h3>
+<p>Ask what the data represents and what the program must do with it.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Scenario</th><th scope="col">Suitable type</th><th scope="col">Why</th></tr></thead><tbody><tr><td>Number of books borrowed</td><td>INTEGER</td><td>It is a whole-number count</td></tr><tr><td>Average book rating</td><td>REAL</td><td>It may contain a decimal</td></tr><tr><td>First letter of a surname</td><td>CHAR</td><td>It is one character</td></tr><tr><td>Student&#39;s full name</td><td>STRING</td><td>It contains multiple characters</td></tr><tr><td>Whether a book is currently on loan</td><td>BOOLEAN</td><td>It is a true/false state</td></tr><tr><td>Date a book is due</td><td>DATE</td><td>It represents a calendar date</td></tr><tr><td>A sequence of 30 student names</td><td>ARRAY OF STRING</td><td>It stores multiple values of the same type</td></tr><tr><td>A text file identifier</td><td>FILE / file identifier</td><td>It refers to a file used by file operations</td></tr></tbody></table></div>
+<h4 id="common-data-type-selection-mistakes">Common data-type selection mistakes</h4>
+<ul><li>Choosing CHAR for a full name.</li><li>Choosing INTEGER for a value that may contain decimals.</li><li>Choosing REAL for a count that must be a whole number.</li><li>Choosing INTEGER for an ID code that may contain leading zeros or letters.</li><li>Choosing STRING for a true/false status.</li><li>Treating a digit character such as <code>&#39;4&#39;</code> as an INTEGER.</li><li>Forgetting that DATE is a separate type.</li><li>Writing a REAL literal without a digit on both sides of the decimal point.</li></ul>
+<hr>
+<h2 id="2-records">2. Records</h2>
+<h3 id="21-what-is-a-record">2.1 What is a record?</h3>
+<p>A <strong>record</strong> is a data structure that groups related data items, which may have different data types, under one identifier.</p>
+<p>Each individual item in a record is called a <strong>field</strong>.</p>
+<p>For example, one student record might contain:</p>
+<ul><li>StudentID — STRING</li><li>FirstName — STRING</li><li>DateOfBirth — DATE</li><li>YearGroup — INTEGER</li><li>HasPaid — BOOLEAN</li></ul>
+<p>These fields describe one student. They are stored together under one record identifier.</p>
+<h4 id="why-use-a-record">Why use a record?</h4>
+<p>A record is useful when several different pieces of information belong to the same entity.</p>
+<p>Without a record, a program might need separate arrays for student IDs, names, dates of birth, year groups and payment status. The program would have to ensure that the same index in every array refers to the same student.</p>
+<p>A record groups those fields together, so each student can be treated as one organised data item.</p>
+<h4 id="record-versus-array">Record versus array</h4>
+<div class="table-wrap"><table><thead><tr><th scope="col">Record</th><th scope="col">Array</th></tr></thead><tbody><tr><td>Groups related fields that may have different data types</td><td>Stores multiple elements of the same data type</td></tr><tr><td>Fields are accessed by field name</td><td>Elements are accessed by index</td></tr><tr><td>Example: one student&#39;s ID, name and date of birth</td><td>Example: 30 student IDs</td></tr><tr><td>Uses dot notation for fields</td><td>Uses square brackets for indices</td></tr></tbody></table></div>
+<p>A record can itself be stored as an element of an array. This is called an array of records.</p>
+<h3 id="22-defining-a-record-in-cambridge-pseudocode">2.2 Defining a record in Cambridge pseudocode</h3>
+<p>The official pseudocode guide defines a record type using <code>TYPE</code>, field declarations and <code>ENDTYPE</code>.</p>
+<p>Example:</p>
+<pre><code class="language-text">TYPE StudentRecord
+    DECLARE StudentID : STRING
+    DECLARE FirstName : STRING
+    DECLARE DateOfBirth : DATE
+    DECLARE YearGroup : INTEGER
+    DECLARE HasPaid : BOOLEAN
+ENDTYPE</code></pre>
+<p>This defines a new data type called <code>StudentRecord</code>. It does not, by itself, create a student variable.</p>
+<p>To create a variable of that record type:</p>
+<pre><code class="language-text">DECLARE Student : StudentRecord</code></pre>
+<p>Now <code>Student</code> can hold one complete student record.</p>
+
+<h3 id="23-accessing-record-fields-dot-notation">2.3 Accessing record fields — dot notation</h3>
+<p>Individual fields are accessed using a dot between the record identifier and the field name.</p>
+<p>Examples:</p>
+<pre><code class="language-text">Student.StudentID ← &quot;S1042&quot;
+Student.FirstName ← &quot;Amina&quot;
+Student.DateOfBirth ← 18/06/2009
+Student.YearGroup ← 12
+Student.HasPaid ← TRUE</code></pre>
+<p>The general form is:</p>
+<pre><code class="language-text">RecordIdentifier.FieldName</code></pre>
+<p>For example, <code>Student.YearGroup</code> means the YearGroup field belonging to the Student record.</p>
+<p>Do not use an array index unless the record is actually stored in an array.</p>
+<h4>Assigning one record to another</h4>
+<p>Two variables declared using the same record type can be assigned as complete records. The assignment copies the record's field values.</p>
+<pre><code class="language-text">DECLARE StudentCopy : StudentRecord
+StudentCopy ← Student</code></pre>
+<p>Both variables must have the same record type. Use dot notation when only selected fields need to be changed; use whole-record assignment when the complete record should be copied.</p>
+<p>For example, <code>Student.YearGroup</code> means the YearGroup field belonging to the Student record.</p>
+<p>Do not use an array index unless the record is actually stored in an array.</p>
+<h3 id="24-reading-data-into-a-record">2.4 Reading data into a record</h3>
+<p>Suppose a program must obtain details for one student.</p>
+<pre><code class="language-text">TYPE StudentRecord
+    DECLARE StudentID : STRING
+    DECLARE FirstName : STRING
+    DECLARE YearGroup : INTEGER
+    DECLARE HasPaid : BOOLEAN
+ENDTYPE
+
+DECLARE Student : StudentRecord
+
+INPUT Student.StudentID
+INPUT Student.FirstName
+INPUT Student.YearGroup
+INPUT Student.HasPaid</code></pre>
+<p>Each input is stored in the corresponding field.</p>
+<h3 id="25-outputting-data-from-a-record">2.5 Outputting data from a record</h3>
+<p>To display fields, refer to each field using dot notation.</p>
+<pre><code class="language-text">OUTPUT &quot;Student ID: &quot;, Student.StudentID
+OUTPUT &quot;Name: &quot;, Student.FirstName
+OUTPUT &quot;Year group: &quot;, Student.YearGroup
+OUTPUT &quot;Payment received: &quot;, Student.HasPaid</code></pre>
+<p>You can also assign values to fields after processing.</p>
+<h3 id="26-arrays-of-records">2.6 Arrays of records</h3>
+<p>A program often needs to store many records of the same structure. An array can store multiple elements of a record type.</p>
+<p>Example:</p>
+<pre><code class="language-text">TYPE LoanRecord
+    DECLARE StudentID : STRING
+    DECLARE BookID : STRING
+    DECLARE OnLoan : BOOLEAN
+ENDTYPE
+
+DECLARE Loan : ARRAY[1:100] OF LoanRecord</code></pre>
+<p>Each array element is a complete LoanRecord.</p>
+<p>Access a field of a particular record using both the array index and dot notation:</p>
+<pre><code class="language-text">Loan[1].StudentID ← &quot;S1042&quot;
+Loan[1].BookID ← &quot;B007&quot;
+Loan[1].OnLoan ← TRUE</code></pre>
+<p>A loop can process every record:</p>
+<pre><code class="language-text">DECLARE Index : INTEGER
+
+FOR Index ← 1 TO 100
+    OUTPUT Loan[Index].StudentID
+    OUTPUT Loan[Index].BookID
+    OUTPUT Loan[Index].OnLoan
+NEXT Index</code></pre>
+<h4 id="two-dimensional-arrays-of-records">Two-dimensional arrays of records</h4>
+<p>The two array dimensions can also be used when each position must store a record. This combines the 2D array structure with the fields of a record.</p>
+<p>Example: a school stores a record for each student&#39;s result in each subject.</p>
+<pre><code class="language-text">TYPE ResultRecord
+    DECLARE Mark : INTEGER
+    DECLARE Grade : CHAR
+    DECLARE IsAbsent : BOOLEAN
+ENDTYPE
+
+DECLARE Results : ARRAY[1:6,1:3] OF ResultRecord</code></pre>
+<p>The first index selects the student, the second selects the subject, and dot notation selects the field.</p>
+<pre><code class="language-text">Results[2,3].Mark ← 78
+Results[2,3].Grade ← &#39;A&#39;
+Results[2,3].IsAbsent ← FALSE</code></pre>
+<p>A nested loop can process every record and its fields:</p>
+<pre><code class="language-text">DECLARE Student : INTEGER
+DECLARE Subject : INTEGER
+
+FOR Student ← 1 TO 6
+    FOR Subject ← 1 TO 3
+        OUTPUT Results[Student, Subject].Mark
+        OUTPUT Results[Student, Subject].Grade
+    NEXT Subject
+NEXT Student</code></pre>
+<p>This is still a 2D array: it has two indices. Each element happens to be a record containing several fields.</p>
+<h4 id="reading-an-array-of-records-carefully">Reading an array of records carefully</h4>
+<ul><li>The array index selects which record.</li><li>The field name selects which item inside that record.</li><li>The dot notation must be applied to the selected record.</li><li>Every element in the array has the same record structure.</li></ul>
+<p>For example, <code>Loan[Index].OnLoan</code> is not the same as <code>Loan.OnLoan[Index]</code>.</p>
+<h4 id="record-and-array-worked-example">Record and array worked example</h4>
+<p>A library stores 500 loan records. Each record contains a student ID, book ID and whether the book is currently on loan.</p>
+<ol><li>Define a LoanRecord type with the three fields.</li><li>Declare an array with 500 elements of type LoanRecord.</li><li>Use an index to select the record.</li><li>Use dot notation to access or update the required field.</li></ol>
+<p>This structure is suitable because each loan has several related fields of different types, and the library needs to store many loans.</p>
+<hr>
+<h2 id="3-arrays">3. Arrays</h2>
+<h3 id="31-what-is-an-array">3.1 What is an array?</h3>
+<p>An <strong>array</strong> is a fixed-length data structure that stores multiple elements of the same data type. Each element is accessed using an index (also called a subscript).</p>
+<p>Arrays are useful when a program needs to store and process a collection of related values.</p>
+<p>Examples:</p>
+<ul><li>30 student marks;</li><li>12 monthly sales totals;</li><li>100 product prices;</li><li>a grid of seats in a cinema;</li><li>a 5 by 5 board of characters.</li></ul>
+<h4 id="key-array-properties">Key array properties</h4>
+<ul><li>An array has a fixed number of elements when it is declared.</li><li>Every element has the same data type.</li><li>Elements are accessed using consecutive index values.</li><li>The index identifies the position of an element.</li><li>The lower and upper bounds define the valid index range.</li></ul>
+<h3 id="32-array-terminology">3.2 Array terminology</h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">Term</th><th scope="col">Meaning</th><th scope="col">Example</th></tr></thead><tbody><tr><td>Array</td><td>Collection of elements of the same type</td><td><code>Marks</code></td></tr><tr><td>Element</td><td>One individual value stored in an array</td><td><code>Marks[3]</code></td></tr><tr><td>Index / subscript</td><td>The position used to access an element</td><td><code>3</code> in <code>Marks[3]</code></td></tr><tr><td>Lower bound</td><td>Smallest valid index</td><td><code>1</code> in <code>Marks[1:10]</code></td></tr><tr><td>Upper bound</td><td>Largest valid index</td><td><code>10</code> in <code>Marks[1:10]</code></td></tr><tr><td>Dimension</td><td>Number of indices needed to access an element</td><td>1D or 2D</td></tr></tbody></table></div>
+<h4 id="number-of-elements">Number of elements</h4>
+<p>For a one-dimensional array:</p>
+<p><code>Number of elements = upper bound - lower bound + 1</code></p>
+<p>Examples:</p>
+<ul><li><code>ARRAY[1:10]</code> contains 10 elements.</li><li><code>ARRAY[0:9]</code> contains 10 elements.</li><li><code>ARRAY[4:12]</code> contains 9 elements.</li></ul>
+<p>The bounds are inclusive. Both the lower and upper index are valid positions.</p>
+<h4 id="index-is-not-the-stored-value">Index is not the stored value</h4>
+<p>If <code>Marks[4] = 72</code>:</p>
+<ul><li>4 is the index.</li><li>72 is the value stored at that index.</li></ul>
+<p>Do not confuse the position with the data.</p>
+<h3 id="33-declaring-a-one-dimensional-array">3.3 Declaring a one-dimensional array</h3>
+<p>Cambridge pseudocode uses square brackets for array bounds.</p>
+<p>General form:</p>
+<pre><code class="language-text">DECLARE Identifier : ARRAY[LowerBound:UpperBound] OF DataType</code></pre>
+<p>Example:</p>
+<pre><code class="language-text">DECLARE Marks : ARRAY[1:30] OF INTEGER</code></pre>
+<p>This declares an array named Marks containing 30 INTEGER elements, indexed from 1 to 30.</p>
+<p>Another example:</p>
+<pre><code class="language-text">DECLARE Names : ARRAY[0:9] OF STRING</code></pre>
+<p>This array contains 10 STRING elements, indexed from 0 to 9.</p>
+<h4 id="accessing-an-element">Accessing an element</h4>
+<p>Use the array name followed by the index in square brackets.</p>
+<pre><code class="language-text">Marks[1] ← 64
+Marks[2] ← 78
+OUTPUT Marks[1]</code></pre>
+<p>An index can also be a variable or an expression, provided it evaluates to a valid integer index.</p>
+<pre><code class="language-text">Marks[Index] ← 85</code></pre>
+<h4 id="initialising-an-array">Initialising an array</h4>
+<p>Every element that will be used should have an appropriate value assigned before it is relied upon.</p>
+<p>Use a loop to initialise each element:</p>
+<pre><code class="language-text">DECLARE Index : INTEGER
+
+FOR Index ← 1 TO 30
+    Marks[Index] ← 0
+NEXT Index</code></pre>
+<p>Do not try to assign a whole range of array elements using a statement such as <code>Marks[1 TO 30] ← 0</code>. The pseudocode guide requires individual elements to be assigned, normally using a loop.</p>
+<h4>Assigning one complete array to another</h4>
+<p>The pseudocode guide also allows one whole array to be assigned to another, provided both arrays have the same number of elements and the same element data type.</p>
+<pre><code class="language-text">DECLARE Marks : ARRAY[1:5] OF INTEGER
+DECLARE SavedMarks : ARRAY[1:5] OF INTEGER
+
+SavedMarks ← Marks</code></pre>
+<p>This copies the complete array. It is different from assigning a range of elements using slice notation, which is not part of the guide's pseudocode. If the arrays do not have matching sizes and element types, do not use whole-array assignment; process individual elements with a loop when that is appropriate.</p>
+<h3 id="34-traversing-a-one-dimensional-array">3.4 Traversing a one-dimensional array</h3>
+<p><strong>Traversing</strong> an array means visiting its elements in sequence.</p>
+<p>Example: output every value in a 5-element array.</p>
+<pre><code class="language-text">DECLARE Index : INTEGER
+
+FOR Index ← 1 TO 5
+    OUTPUT Marks[Index]
+NEXT Index</code></pre>
+<p>The loop visits indices 1, 2, 3, 4 and 5. Cambridge FOR loops include both the starting and ending values, so this loop executes five times.</p>
+<h4 id="common-traversal-tasks">Common traversal tasks</h4>
+<ul><li>output every element;</li><li>calculate a total;</li><li>count elements meeting a condition;</li><li>find the maximum or minimum;</li><li>search for a value;</li><li>update elements;</li><li>copy values into another array.</li></ul>
+<h4 id="calculate-a-total">Calculate a total</h4>
+<pre><code class="language-text">DECLARE Total : INTEGER
+DECLARE Index : INTEGER
+
+Total ← 0
+
+FOR Index ← 1 TO 5
+    Total ← Total + Marks[Index]
+NEXT Index
+
+OUTPUT Total</code></pre>
+<p>The total must be initialised before the loop. Each element is added exactly once.</p>
+<h4 id="count-elements-meeting-a-condition">Count elements meeting a condition</h4>
+<pre><code class="language-text">DECLARE PassCount : INTEGER
+DECLARE Index : INTEGER
+
+PassCount ← 0
+
+FOR Index ← 1 TO 5
+    IF Marks[Index] &gt;= 50 THEN
+        PassCount ← PassCount + 1
+    ENDIF
+NEXT Index
+
+OUTPUT PassCount</code></pre>
+<p>The counter increases only when the current element meets the condition.</p>
+<h3 id="35-two-dimensional-arrays">3.5 Two-dimensional arrays</h3>
+<p>A <strong>two-dimensional array</strong> stores data arranged in rows and columns. Each element is accessed using two indices.</p>
+<p>Examples:</p>
+<ul><li>a classroom seating plan;</li><li>a timetable with days and lesson periods;</li><li>monthly sales for several branches;</li><li>a game board;</li><li>a table of student marks across different subjects.</li></ul>
+<h4 id="declaring-a-two-dimensional-array">Declaring a two-dimensional array</h4>
+<p>General form:</p>
+<pre><code class="language-text">DECLARE Identifier : ARRAY[LowerRow:UpperRow, LowerColumn:UpperColumn] OF DataType</code></pre>
+<p>Example:</p>
+<pre><code class="language-text">DECLARE Seats : ARRAY[1:5,1:8] OF BOOLEAN</code></pre>
+<p>This array contains:</p>
+<ul><li>5 rows;</li><li>8 columns;</li><li>40 BOOLEAN elements in total.</li></ul>
+<p>The first index represents the row and the second index represents the column.</p>
+<h4 id="accessing-a-2d-element">Accessing a 2D element</h4>
+<pre><code class="language-text">Seats[2,4] ← TRUE
+OUTPUT Seats[2,4]</code></pre>
+<p>This accesses row 2, column 4.</p>
+<h4 id="traversing-a-2d-array">Traversing a 2D array</h4>
+<p>Use nested loops: one loop for the rows and another for the columns.</p>
+<pre><code class="language-text">DECLARE Row : INTEGER
+DECLARE Column : INTEGER
+
+FOR Row ← 1 TO 5
+    FOR Column ← 1 TO 8
+        OUTPUT Seats[Row, Column]
+    NEXT Column
+NEXT Row</code></pre>
+<p>The inner loop processes all columns in one row. The outer loop then moves to the next row.</p>
+<h4 id="processing-each-row">Processing each row</h4>
+<p>A program may calculate a total for each row.</p>
+<pre><code class="language-text">DECLARE Sales : ARRAY[1:5,1:8] OF REAL
+DECLARE Row : INTEGER
+DECLARE Column : INTEGER
+DECLARE RowTotal : REAL
+
+FOR Row ← 1 TO 5
+    RowTotal ← 0.0
+    FOR Column ← 1 TO 8
+        RowTotal ← RowTotal + Sales[Row, Column]
+    NEXT Column
+    OUTPUT RowTotal
+NEXT Row</code></pre>
+<p>Notice that RowTotal is reset to zero at the start of each row. If it were initialised only before the outer loop, it would accumulate values from previous rows as well.</p>
+<h4 id="processing-each-column">Processing each column</h4>
+<p>To calculate totals for each column, reverse the loop roles:</p>
+<pre><code class="language-text">DECLARE Sales : ARRAY[1:5,1:8] OF REAL
+DECLARE Row : INTEGER
+DECLARE Column : INTEGER
+DECLARE ColumnTotal : REAL
+
+FOR Column ← 1 TO 8
+    ColumnTotal ← 0.0
+    FOR Row ← 1 TO 5
+        ColumnTotal ← ColumnTotal + Sales[Row, Column]
+    NEXT Row
+    OUTPUT ColumnTotal
+NEXT Column</code></pre>
+<h4 id="choosing-between-1d-and-2d-arrays">Choosing between 1D and 2D arrays</h4>
+<div class="table-wrap"><table><thead><tr><th scope="col">Task</th><th scope="col">Suitable structure</th><th scope="col">Reason</th></tr></thead><tbody><tr><td>Store 30 students&#39; ages</td><td>1D array</td><td>One value per student</td></tr><tr><td>Store marks for 30 students in 4 subjects</td><td>2D array</td><td>Two dimensions: student and subject</td></tr><tr><td>Store the seats in 5 rows of 8 seats</td><td>2D array</td><td>Row and column positions</td></tr><tr><td>Store 12 monthly totals</td><td>1D array</td><td>One value for each month</td></tr></tbody></table></div>
+<p>Choose the dimensions that match how the data is organised and accessed.</p>
+<h3 id="36-common-array-errors">3.6 Common array errors</h3>
+<ul><li>Using an index below the lower bound.</li><li>Using an index above the upper bound.</li><li>Confusing an index with the value stored at that position.</li><li>Declaring the wrong number of elements.</li><li>Using the wrong data type for the elements.</li><li>Forgetting to initialise a counter or total.</li><li>Forgetting to initialise an array element before using it.</li><li>Using only one loop when every element of a 2D array must be processed.</li><li>Reversing the row and column indices.</li><li>Resetting a total in the wrong place.</li><li>Using a loop bound that skips the first or last element.</li><li>Accessing an element such as <code>Array[Index + 1]</code> when Index is already at the upper bound.</li></ul>
+<p>Always compare the loop limits with the array&#39;s declared bounds.</p>
+<hr>
+<h2 id="4-sorting-bubble-sort">4. Sorting — bubble sort</h2>
+<h3 id="41-what-is-sorting">4.1 What is sorting?</h3>
+<p><strong>Sorting</strong> means arranging data into a particular order.</p>
+<p>Common orders include:</p>
+<ul><li>ascending: smallest to largest;</li><li>descending: largest to smallest.</li></ul>
+<p>The current Section 10 syllabus specifically requires sorting using a <strong>bubble sort</strong>.</p>
+<h3 id="42-what-is-bubble-sort">4.2 What is bubble sort?</h3>
+<p>Bubble sort repeatedly compares adjacent elements and swaps them if they are in the wrong order.</p>
+<p>For ascending order:</p>
+<ul><li>compare the current element with the next element;</li><li>if the current element is greater, swap them;</li><li>continue through the unsorted part of the array;</li><li>repeat passes until the values are in ascending order.</li></ul>
+<p>After one complete pass, the largest unsorted value has moved to the end of the unsorted section. This is why it is described as “bubbling” through the array.</p>
+<h3 id="43-bubble-sort-example-ascending-order">4.3 Bubble sort example — ascending order</h3>
+<p>Start with:</p>
+<p>[ [7, 3, 5, 2] ]</p>
+<p><strong>Pass 1</strong></p>
+<ol><li>Compare 7 and 3. They are in the wrong order, so swap: <code>[3, 7, 5, 2]</code></li><li>Compare 7 and 5. Swap: <code>[3, 5, 7, 2]</code></li><li>Compare 7 and 2. Swap: <code>[3, 5, 2, 7]</code></li></ol>
+<p>The largest value, 7, is now at the end.</p>
+<p><strong>Pass 2</strong></p>
+<ol><li>Compare 3 and 5. They are already in order: <code>[3, 5, 2, 7]</code></li><li>Compare 5 and 2. Swap: <code>[3, 2, 5, 7]</code></li></ol>
+<p>The two largest values are now in their final positions.</p>
+<p><strong>Pass 3</strong></p>
+<ol><li>Compare 3 and 2. Swap: <code>[2, 3, 5, 7]</code></li></ol>
+<p>The array is sorted.</p>
+<h3 id="44-bubble-sort-pseudocode">4.4 Bubble sort pseudocode</h3>
+<p>Assume an array Data contains N INTEGER elements, indexed from 1 to N.</p>
+<pre><code class="language-text">DECLARE Data : ARRAY[1:5] OF INTEGER
+DECLARE Pass : INTEGER
+DECLARE Index : INTEGER
+DECLARE Temp : INTEGER
+CONSTANT N = 5
+
+FOR Pass ← 1 TO N - 1
+    FOR Index ← 1 TO N - Pass
+        IF Data[Index] &gt; Data[Index + 1] THEN
+            Temp ← Data[Index]
+            Data[Index] ← Data[Index + 1]
+            Data[Index + 1] ← Temp
+        ENDIF
+    NEXT Index
+NEXT Pass</code></pre>
+<h4 id="understand-each-part">Understand each part</h4>
+<ul><li>The outer loop controls the number of passes.</li><li>The inner loop compares adjacent elements.</li><li><code>Data[Index]</code> and <code>Data[Index + 1]</code> are the adjacent elements.</li><li>The IF condition checks whether they are in the wrong order.</li><li>Temp temporarily stores one value so that the two values can be swapped without losing either one.</li><li>The inner loop stops at <code>N - Pass</code> because the largest values from earlier passes are already in their final positions.</li><li>The algorithm performs up to N−1 passes.</li></ul>
+<h4 id="why-is-temp-needed">Why is Temp needed?</h4>
+<p>Suppose:</p>
+<ul><li><code>Data[Index] = 7</code></li><li><code>Data[Index + 1] = 3</code></li></ul>
+<p>If you immediately assign the second value to the first, the original 7 is lost. Store it temporarily first:</p>
+<ol><li>Temp receives 7.</li><li>The first element receives 3.</li><li>The second element receives Temp (7).</li></ol>
+<p>The pair is now swapped.</p>
+<h3 id="45-bubble-sort-descending-order">4.5 Bubble sort — descending order</h3>
+<p>For descending order, the largest values should move towards the beginning.</p>
+<p>Change the comparison operator:</p>
+<ul><li>Ascending: swap when <code>Data[Index] &gt; Data[Index + 1]</code>.</li><li>Descending: swap when <code>Data[Index] &lt; Data[Index + 1]</code>.</li></ul>
+<p>The rest of the algorithm can remain the same.</p>
+<p>A common exam question asks you to change an ascending bubble sort into descending order. The key change is the comparison operator, not the entire structure.</p>
+<h3 id="46-bubble-sort-trace-table">4.6 Bubble sort trace table</h3>
+<p>For the array <code>[4, 1, 3, 2]</code>, an ascending bubble sort performs:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Pass</th><th scope="col">Comparisons and swaps</th><th scope="col">Array after pass</th></tr></thead><tbody><tr><td>Start</td><td>—</td><td>4, 1, 3, 2</td></tr><tr><td>1</td><td>4/1 swap; 4/3 swap; 4/2 swap</td><td>1, 3, 2, 4</td></tr><tr><td>2</td><td>1/3 no swap; 3/2 swap</td><td>1, 2, 3, 4</td></tr><tr><td>3</td><td>1/2 no swap</td><td>1, 2, 3, 4</td></tr></tbody></table></div>
+<p>When tracing a bubble sort:</p>
+<ol><li>Write the starting array.</li><li>Compare the adjacent pair specified by the inner loop.</li><li>Swap only if the condition is true.</li><li>Complete the pass before moving to the next pass.</li><li>Do not compare beyond the current inner-loop bound.</li><li>Record the array after each pass if the question asks for it.</li></ol>
+<h3 id="47-bubble-sort-and-efficiency">4.7 Bubble sort and efficiency</h3>
+<p>A basic bubble sort uses nested loops and may perform many comparisons.</p>
+<p>For N elements, the maximum number of adjacent comparisons in the basic version is:</p>
+<p><code>Maximum comparisons = N(N - 1) / 2</code></p>
+<p>This grows rapidly as N increases.</p>
+<p>An optimisation uses a Boolean flag to detect whether any swaps occurred during a pass. If a complete pass makes no swaps, the array is already sorted and the algorithm can stop early.</p>
+<p>Example of the optimisation:</p>
+<pre><code class="language-text">DECLARE Data : ARRAY[1:5] OF INTEGER
+DECLARE Swapped : BOOLEAN
+DECLARE Pass : INTEGER
+DECLARE Index : INTEGER
+DECLARE Temp : INTEGER
+CONSTANT N = 5
+
+Swapped ← TRUE
+Pass ← 1
+
+WHILE Pass &lt; N AND Swapped = TRUE
+    Swapped ← FALSE
+    FOR Index ← 1 TO N - Pass
+        IF Data[Index] &gt; Data[Index + 1] THEN
+            Temp ← Data[Index]
+            Data[Index] ← Data[Index + 1]
+            Data[Index + 1] ← Temp
+            Swapped ← TRUE
+        ENDIF
+    NEXT Index
+    Pass ← Pass + 1
+ENDWHILE</code></pre>
+<p>The flag is set to FALSE at the start of each pass. If any swap occurs, it becomes TRUE. If it remains FALSE after the pass, no pair was out of order, so the array is sorted.</p>
+<p>For an exam explanation about efficiency, be specific:</p>
+<ul><li>the inner loop performs adjacent comparisons;</li><li>the outer loop repeats passes;</li><li>reducing the number of passes or comparisons reduces work;</li><li>an early-stop flag can finish sooner when no swaps are needed.</li></ul>
+<p>Do not write only “the second algorithm is faster” without explaining why.</p>
+<hr>
+<h2 id="48-sorting-paired-data-and-using-an-early-exit-loop">4.8 Sorting paired data and using an early-exit loop</h2>
+<p>Sometimes one array stores a <strong>key value</strong> while another stores information that belongs to that value. If the readings are sorted, the identifiers must move with them; otherwise the final list associates readings with the wrong sensors.</p>
+<p>Example: sort five readings into ascending order, stopping early if a complete pass makes no swaps.</p>
+<pre><code class="language-text">DECLARE SensorReading : ARRAY[1:5] OF INTEGER
+DECLARE SensorID : ARRAY[1:5] OF STRING
+DECLARE Swapped : BOOLEAN
+DECLARE Pass : INTEGER
+DECLARE Index : INTEGER
+DECLARE TempReading : INTEGER
+DECLARE TempID : STRING
+CONSTANT N = 5
+
+Swapped ← TRUE
+Pass ← 1
+
+WHILE Pass &lt; N AND Swapped = TRUE
+    Swapped ← FALSE
+    FOR Index ← 1 TO N - Pass
+        IF SensorReading[Index] &gt; SensorReading[Index + 1] THEN
+            TempReading ← SensorReading[Index]
+            SensorReading[Index] ← SensorReading[Index + 1]
+            SensorReading[Index + 1] ← TempReading
+
+            TempID ← SensorID[Index]
+            SensorID[Index] ← SensorID[Index + 1]
+            SensorID[Index + 1] ← TempID
+
+            Swapped ← TRUE
+        ENDIF
+    NEXT Index
+    Pass ← Pass + 1
+ENDWHILE</code></pre>
+<ol><li>The outer WHILE loop stops when no swaps occur.</li><li>The inner FOR loop compares adjacent elements.</li><li>The inner upper bound decreases because the largest values are already in their final positions.</li><li>Swapped is reset before each pass and becomes TRUE only when a swap occurs.</li><li>Both SensorReading and SensorID are swapped together.</li><li>With five elements, the first inner pass ends at index 4, not 5, because Index + 1 must remain valid.</li></ol>
+<p>If the task asks for descending order, reverse the comparison. Use the bounds supplied by the question rather than assuming five.</p>
+<p><strong>Examiner-report connection:</strong> the May/June 2025 Paper 22 report described lost marks where candidates used one loop instead of two, chose the wrong outer-loop structure, failed to decrease the inner bound, omitted the stop condition, or swapped the key without its associated identifier.</p>
+<hr>
+<h2 id="5-searching-linear-search">5. Searching — linear search</h2>
+<h3 id="51-what-is-searching">5.1 What is searching?</h3>
+<p><strong>Searching</strong> means looking through stored data to find a particular value or item.</p>
+<p>The current Section 10 syllabus specifically requires a <strong>linear search</strong>.</p>
+<h3 id="52-what-is-linear-search">5.2 What is linear search?</h3>
+<p>A <strong>linear search</strong> checks each element in sequence until:</p>
+<ul><li>the target value is found; or</li><li>all relevant elements have been checked.</li></ul>
+<p>It starts at one end of the array and moves through the elements one by one.</p>
+<p>A linear search:</p>
+<ul><li>works with unsorted data;</li><li>compares the target with each element;</li><li>may stop as soon as a match is found;</li><li>must handle the case where the target is not present.</li></ul>
+<h3 id="53-linear-search-example">5.3 Linear search example</h3>
+<p>Array:</p>
+<p>[ [12, 8, 19, 5, 14] ]</p>
+<p>Target: 5</p>
+<ol><li>Compare 12 with 5 — no match.</li><li>Compare 8 with 5 — no match.</li><li>Compare 19 with 5 — no match.</li><li>Compare 5 with 5 — match found.</li><li>Stop searching.</li></ol>
+<p>The target is at index 4.</p>
+<h3 id="54-linear-search-pseudocode">5.4 Linear search pseudocode</h3>
+<pre><code class="language-text">DECLARE Data : ARRAY[1:5] OF INTEGER
+DECLARE Target : INTEGER
+DECLARE Index : INTEGER
+DECLARE Found : BOOLEAN
+
+INPUT Target
+Found ← FALSE
+Index ← 1
+
+WHILE Index &lt;= 5 AND Found = FALSE
+    IF Data[Index] = Target THEN
+        Found ← TRUE
+    ELSE
+        Index ← Index + 1
+    ENDIF
+ENDWHILE
+
+IF Found = TRUE THEN
+    OUTPUT &quot;Found at index &quot;, Index
+ELSE
+    OUTPUT &quot;Not found&quot;
+ENDIF</code></pre>
+<h4 id="understand-the-algorithm">Understand the algorithm</h4>
+<ul><li>Found is initialised to FALSE.</li><li>Index starts at the first array element.</li><li>The loop continues while the index is valid and the target has not been found.</li><li>The current element is compared with the target.</li><li>If equal, Found becomes TRUE and the index remains at the matching element.</li><li>Otherwise, the index is increased to check the next element.</li><li>If the index moves beyond the upper bound, the loop ends and the target was not found.</li><li>The final IF outputs the correct result.</li></ul>
+<h4 id="important-avoid-an-out-of-bounds-access">Important: avoid an out-of-bounds access</h4>
+<p>If the target is not present, Index becomes 6 after checking the fifth element. The algorithm must not then attempt to read <code>Data[6]</code>, because the valid indices are 1 to 5.</p>
+<p>The loop condition prevents this.</p>
+<h3 id="55-linear-search-with-duplicate-values">5.5 Linear search with duplicate values</h3>
+<p>If the array contains the target more than once, a linear search that stops as soon as Found becomes TRUE returns the first matching position.</p>
+<p>Example:</p>
+<p>[ [4, 9, 2, 9, 6] ]</p>
+<p>Searching for 9 finds index 2 first. The search stops; it does not continue to index 4.</p>
+<p>If the task asks for every occurrence or the number of occurrences, the algorithm must continue searching after a match and update an appropriate counter.</p>
+<h3 id="56-linear-search-trace-table">5.6 Linear search trace table</h3>
+<p>Search for 14 in:</p>
+<p>[ [12, 8, 19, 5, 14] ]</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Index</th><th scope="col">Current value</th><th scope="col">Equal to 14?</th><th scope="col">Found</th></tr></thead><tbody><tr><td>1</td><td>12</td><td>No</td><td>FALSE</td></tr><tr><td>2</td><td>8</td><td>No</td><td>FALSE</td></tr><tr><td>3</td><td>19</td><td>No</td><td>FALSE</td></tr><tr><td>4</td><td>5</td><td>No</td><td>FALSE</td></tr><tr><td>5</td><td>14</td><td>Yes</td><td>TRUE</td></tr></tbody></table></div>
+<p>The search ends at index 5.</p>
+<h4 id="best-and-worst-cases">Best and worst cases</h4>
+<ul><li>Best case: the target is the first element, so only one comparison is needed.</li><li>Worst case: the target is the last element or is not present, so all N elements are checked.</li></ul>
+<p>A linear search does not require the array to be sorted.</p>
+<h3 id="57-bubble-sort-versus-linear-search">5.7 Bubble sort versus linear search</h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">Bubble sort</th><th scope="col">Linear search</th></tr></thead><tbody><tr><td>Arranges values into an order</td><td>Looks for a target value</td></tr><tr><td>Compares adjacent elements</td><td>Compares each element with the target</td></tr><tr><td>May swap values</td><td>Does not need to change array values</td></tr><tr><td>Uses repeated passes</td><td>Moves through the array until found or exhausted</td></tr><tr><td>Current AS syllabus requirement</td><td>Current AS syllabus requirement</td></tr></tbody></table></div>
+<p>Do not confuse sorting with searching. Sorting changes the order of the data; searching checks whether a value is present.</p>
+<hr>
+<h2 id="6-files">6. Files</h2>
+<h3 id="61-why-are-files-needed">6.1 Why are files needed?</h3>
+<p>A variable or array stored in main memory is normally lost when the program ends or the computer is switched off. A file stores data in secondary storage so that it can be kept and used later.</p>
+<p>Files are needed to:</p>
+<ul><li>retain data after a program finishes;</li><li>store large amounts of information;</li><li>allow data to be retrieved in a later session;</li><li>share data between programs or users;</li><li>keep records such as bookings, transactions, student information or stock levels.</li></ul>
+<p>A file provides persistent storage. A variable is normally temporary storage during program execution.</p>
+<h3 id="62-text-files">6.2 Text files</h3>
+<p>A <strong>text file</strong> consists of one or more lines of text.</p>
+<p>In Cambridge pseudocode, each line is read or written consecutively as a STRING.</p>
+<p>A line may contain:</p>
+<ul><li>one data item; or</li><li>several data items joined using separators (delimiters).</li></ul>
+<p>The program may need to process a line after reading it, for example by comparing it with a search value or extracting individual fields.</p>
+<h3 id="63-file-handling-sequence">6.3 File handling sequence</h3>
+<p>A text file must be opened in a suitable mode before reading or writing. After the required operations, the file must be closed.</p>
+<p>A typical file operation follows this sequence:</p>
+<ol><li>Open the file in the correct mode.</li><li>Read from or write to the file.</li><li>Process each line as required.</li><li>Check for the end of the file when reading.</li><li>Close the file when it is no longer needed.</li></ol>
+<h3 id="64-opening-a-text-file">6.4 Opening a text file</h3>
+<p>Cambridge pseudocode:</p>
+<pre><code class="language-text">OPENFILE &quot;Students.txt&quot; FOR READ</code></pre>
+<p>The general form is:</p>
+<pre><code class="language-text">OPENFILE FileIdentifier FOR FileMode</code></pre>
+<p>The file identifier may be:</p>
+<ul><li>a literal string containing the file name; or</li><li>a STRING variable that contains the file name.</li></ul>
+<h4 id="file-modes">File modes</h4>
+<div class="table-wrap"><table><thead><tr><th scope="col">Mode</th><th scope="col">Purpose</th><th scope="col">Important effect</th></tr></thead><tbody><tr><td>READ</td><td>Read data from an existing file</td><td>Does not write to the file</td></tr><tr><td>WRITE</td><td>Write data to a file</td><td>Creates a new file; existing data is lost</td></tr><tr><td>APPEND</td><td>Add data to the end of a file</td><td>Existing data is retained</td></tr></tbody></table></div>
+<p>A file should be opened in only one mode at a time. Do not try to read from a file that is open in WRITE or APPEND mode.</p>
+<p><strong>Exam warning:</strong> WRITE and APPEND are not interchangeable. If the task says to preserve existing contents and add new lines, APPEND is appropriate. WRITE replaces the previous contents.</p>
+<h3 id="65-reading-a-line-readfile">6.5 Reading a line — READFILE</h3>
+<p>Use <code>READFILE</code> to read the next line from a file.</p>
+<pre><code class="language-text">READFILE &quot;Students.txt&quot;, LineOfText</code></pre>
+<p>The variable that receives the line must be of type STRING.</p>
+<p>Each execution reads the next line in sequence and stores it in the variable.</p>
+<h3 id="66-checking-for-the-end-of-a-file-eof">6.6 Checking for the end of a file — EOF</h3>
+<p>Use the EOF function to check whether there are any more lines to read.</p>
+<pre><code class="language-text">EOF(&quot;Students.txt&quot;)</code></pre>
+<ul><li>EOF returns TRUE when there are no more lines to read.</li><li>EOF returns TRUE if an empty file has been opened in READ mode.</li><li>EOF returns FALSE when another line is available.</li></ul>
+<p>A common safe pattern is to test EOF before attempting to read the next line.</p>
+<h3 id="67-reading-every-line-of-a-file">6.7 Reading every line of a file</h3>
+<p>Example: output every line in Students.txt.</p>
+<pre><code class="language-text">DECLARE LineOfText : STRING
+
+OPENFILE &quot;Students.txt&quot; FOR READ
+
+WHILE NOT EOF(&quot;Students.txt&quot;)
+    READFILE &quot;Students.txt&quot;, LineOfText
+    OUTPUT LineOfText
+ENDWHILE
+
+CLOSEFILE &quot;Students.txt&quot;</code></pre>
+<h4 id="understand-the-order">Understand the order</h4>
+<ol><li>Open the file in READ mode.</li><li>Test whether another line is available.</li><li>Read the next line into a STRING variable.</li><li>Process the line.</li><li>Return to the EOF test.</li><li>When no lines remain, leave the loop.</li><li>Close the file.</li></ol>
+<p>The EOF test occurs before READFILE, so an empty file does not cause an attempt to read a non-existent line.</p>
+<h3 id="68-writing-a-line-writefile">6.8 Writing a line — WRITEFILE</h3>
+<p>Use <code>WRITEFILE</code> to write data into a file opened in WRITE or APPEND mode.</p>
+<pre><code class="language-text">OPENFILE &quot;Report.txt&quot; FOR WRITE
+WRITEFILE &quot;Report.txt&quot;, &quot;Daily report complete&quot;
+CLOSEFILE &quot;Report.txt&quot;</code></pre>
+<p>The general form is:</p>
+<pre><code class="language-text">WRITEFILE FileIdentifier, Data</code></pre>
+<p>The file is a text file, so the value must be written in the required text form. Use a STRING or an expression that produces the required text; if a numeric value must be formatted as text, follow the conversion method supplied in the question or examination Insert.</p>
+<h3 id="69-appending-to-an-existing-file">6.9 Appending to an existing file</h3>
+<p>Suppose a program must add a new student ID to the end of a file without deleting the previous IDs.</p>
+<pre><code class="language-text">OPENFILE &quot;Students.txt&quot; FOR APPEND
+WRITEFILE &quot;Students.txt&quot;, &quot;S1042&quot;
+CLOSEFILE &quot;Students.txt&quot;</code></pre>
+<p>APPEND preserves the existing lines and adds the new data after them.</p>
+<h3 id="610-copying-or-processing-a-text-file">6.10 Copying or processing a text file</h3>
+<p>Example: read each line from an input file and write it to an output file.</p>
+<pre><code class="language-text">DECLARE LineOfText : STRING
+
+OPENFILE &quot;Input.txt&quot; FOR READ
+OPENFILE &quot;Output.txt&quot; FOR WRITE
+
+WHILE NOT EOF(&quot;Input.txt&quot;)
+    READFILE &quot;Input.txt&quot;, LineOfText
+    WRITEFILE &quot;Output.txt&quot;, LineOfText
+ENDWHILE
+
+CLOSEFILE &quot;Input.txt&quot;
+CLOSEFILE &quot;Output.txt&quot;</code></pre>
+<p>The input file is opened in READ mode; the output file is opened in WRITE mode. Both are closed after processing.</p>
+<h3 id="611-searching-a-text-file">6.11 Searching a text file</h3>
+<p>A program may need to find a particular ID in a file.</p>
+<pre><code class="language-text">DECLARE LineOfText : STRING
+DECLARE TargetID : STRING
+DECLARE Found : BOOLEAN
+
+Found ← FALSE
+INPUT TargetID
+
+OPENFILE &quot;Students.txt&quot; FOR READ
+
+WHILE NOT EOF(&quot;Students.txt&quot;) AND Found = FALSE
+    READFILE &quot;Students.txt&quot;, LineOfText
+    IF LineOfText = TargetID THEN
+        Found ← TRUE
+    ENDIF
+ENDWHILE
+
+CLOSEFILE &quot;Students.txt&quot;
+
+IF Found = TRUE THEN
+    OUTPUT &quot;ID found&quot;
+ELSE
+    OUTPUT &quot;ID not found&quot;
+ENDIF</code></pre>
+<p>This example assumes each line contains only the ID. If each line contains several fields, the algorithm must extract the relevant field before comparing it with TargetID.</p>
+<h4 id="file-search-marking-points">File-search marking points</h4>
+<p>When writing a file-search algorithm, check that it includes:</p>
+<ul><li>the correct file name;</li><li>READ mode;</li><li>a STRING variable for the line;</li><li>an EOF-controlled loop;</li><li>READFILE inside the loop;</li><li>a comparison with the target;</li><li>correct found/not-found handling;</li><li>early termination if the task requires stopping at the first match;</li><li>CLOSEFILE after reading is complete.</li></ul>
+<h3 id="612-delimiters-and-file-design">6.12 Delimiters and file design</h3>
+<p>A <strong>delimiter</strong> is a character or sequence of characters used to separate data items in a line.</p>
+<p>Example line:</p>
+<pre><code class="language-text">S1042|Amina Khan|12|TRUE</code></pre>
+<p>The pipe character separates the four fields.</p>
+<p>A delimiter should be chosen carefully. If the delimiter can appear inside a data item, it may become difficult to identify where one field ends and the next begins.</p>
+<h4 id="delimiter-collision">Delimiter collision</h4>
+<p>Suppose the backslash character <code>\</code> separates fields, but an encrypted field can also contain a backslash.</p>
+<p>A line such as:</p>
+<pre><code class="language-text">S1042\Amina\X7\Q2</code></pre>
+<p>may be ambiguous if the program cannot tell whether a backslash is a separator or part of the field.</p>
+<p>Possible design solutions include:</p>
+<ul><li>choose a separator that is not permitted in the data;</li><li>use an escape convention so that data occurrences are distinguished from separators;</li><li>store a field length before the field, so the program knows how many characters to extract.</li></ul>
+<h4 id="length-prefix-idea">Length-prefix idea</h4>
+<p>If a field can contain any separator character, store its length as well as its contents.</p>
+<p>For example, conceptually:</p>
+<ul><li>field length = 4;</li><li>field data = <code>A\B!</code>.</li></ul>
+<p>After reading the length, the program knows exactly how many characters belong to the field. It does not rely on finding a separator inside the field.</p>
+<p>The exact string-manipulation functions needed in an examination will be provided in the Insert. Focus on the logic of separating fields and handling possible delimiter collisions.</p>
+<h3 id="613-common-file-handling-errors">6.13 Common file-handling errors</h3>
+<ul><li>Opening a file in WRITE mode when existing data must be preserved.</li><li>Using APPEND when the task requires replacing the file.</li><li>Reading before opening the file.</li><li>Writing before opening the file in WRITE or APPEND mode.</li><li>Using a non-STRING variable for READFILE.</li><li>Reading after EOF is already TRUE.</li><li>Forgetting to close the file.</li><li>Opening a file in the wrong mode.</li><li>Reading only one line when all lines must be processed.</li><li>Skipping the first line or processing the same line twice.</li><li>Failing to handle an empty file.</li><li>Searching the whole line when the required field must first be extracted.</li><li>Choosing a delimiter that can occur in the stored data without a way to distinguish it.</li></ul>
+<hr>
+<h2 id="7-abstract-data-types-adts">7. Abstract Data Types (ADTs)</h2>
+<h3 id="71-what-is-an-adt">7.1 What is an ADT?</h3>
+<p>An <strong>Abstract Data Type (ADT)</strong> is a collection of data together with a defined set of operations that can be performed on that data.</p>
+<p>An ADT describes:</p>
+<ul><li>what data is stored;</li><li>what operations are available;</li><li>how those operations behave.</li></ul>
+<p>The ADT describes the behaviour and operations, not necessarily the exact way the data is stored internally.</p>
+<p>The current syllabus requires understanding three examples:</p>
+<ul><li>stack;</li><li>queue;</li><li>linked list.</li></ul>
+<h3 id="72-why-use-an-adt">7.2 Why use an ADT?</h3>
+<p>An ADT provides an organised way to store and manipulate data.</p>
+<p>The choice of ADT depends on the way data needs to be accessed or updated.</p>
+<p>Examples:</p>
+<ul><li>A stack is suitable when the most recently added item should be processed first.</li><li>A queue is suitable when items should be processed in arrival order.</li><li>A linked list is useful when items need to be inserted or removed by changing links between nodes.</li></ul>
+<hr>
+<h2 id="8-stack">8. Stack</h2>
+<h3 id="81-what-is-a-stack">8.1 What is a stack?</h3>
+<p>A <strong>stack</strong> is an ADT in which the last item added is the first item removed.</p>
+<p>This is called <strong>Last In, First Out (LIFO)</strong>.</p>
+<p>Think of a stack of trays:</p>
+<ul><li>a new tray is placed on the top;</li><li>the tray removed first is the one most recently placed on top.</li></ul>
+<h4 id="main-stack-operations">Main stack operations</h4>
+<div class="table-wrap"><table><thead><tr><th scope="col">Operation</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td>Push</td><td>Add an item to the top of the stack</td></tr><tr><td>Pop</td><td>Remove the top item</td></tr><tr><td>Peek / Top</td><td>View the top item without removing it</td></tr><tr><td>IsEmpty</td><td>Check whether the stack contains no items</td></tr><tr><td>IsFull</td><td>Check whether an array-based stack has reached capacity</td></tr></tbody></table></div>
+<p>The syllabus specifically requires understanding how data can be added, edited and deleted. Push adds data; pop deletes the top item; editing changes a stored value without changing the stack order.</p>
+<h3 id="82-stack-example">8.2 Stack example</h3>
+<p>Items are pushed in this order:</p>
+<ol><li>A</li><li>B</li><li>C</li></ol>
+<p>The top item is C.</p>
+<p>If one item is popped, C is removed first. B is now at the top.</p>
+<pre><code class="language-text">Top → C
+      B
+      A</code></pre>
+<p>The stack is LIFO because the last item added (C) is the first item removed.</p>
+<h3 id="83-when-is-a-stack-suitable">8.3 When is a stack suitable?</h3>
+<p>A stack is suitable when the most recent item must be handled first.</p>
+<p>Examples:</p>
+<ul><li>undo operations in an editor;</li><li>browser back history;</li><li>reversing a sequence;</li><li>keeping track of recent actions.</li></ul>
+<p>For browser history, the most recently visited page is the first page returned to when the Back operation is used.</p>
+<h3 id="84-implementing-a-stack-using-an-array">8.4 Implementing a stack using an array</h3>
+<p>An array can store the stack elements.</p>
+<p>A variable such as Top stores the index of the current top element.</p>
+<p>For an array with capacity 5:</p>
+<ul><li>Top = 0 can represent an empty stack;</li><li>the first pushed item is stored at index 1;</li><li>each new item is stored above the previous one;</li><li>the top index changes when items are added or removed.</li></ul>
+<p>Conceptually:</p>
+<p><strong>Push</strong></p>
+<ol><li>Check that the stack is not full.</li><li>Move Top to the next available index.</li><li>Store the new item at Stack[Top].</li></ol>
+<p><strong>Pop</strong></p>
+<ol><li>Check that the stack is not empty.</li><li>Read or remove Stack[Top].</li><li>Move Top down by one.</li></ol>
+<p><strong>Peek</strong></p>
+<ul><li>Read Stack[Top] without changing Top.</li></ul>
+<h4 id="adding-editing-and-deleting-stack-data">Adding, editing and deleting stack data</h4>
+<ul><li><strong>Add:</strong> push a new item onto the top of the stack.</li><li><strong>Delete:</strong> pop the top item from the stack.</li><li><strong>Edit:</strong> change the value stored in the required item without changing the stack&#39;s order. The top item is directly accessible through the normal stack interface. If a lower item must be edited, items above it may need to be temporarily removed and then restored in the same order.</li></ul>
+<p>The defining LIFO order must be preserved. Do not describe a stack as if every item can be removed from any position without affecting the items above it.</p>
+<h4 id="overflow-and-underflow">Overflow and underflow</h4>
+<ul><li><strong>Overflow:</strong> trying to push an item when the array-based stack is full.</li><li><strong>Underflow:</strong> trying to pop an item when the stack is empty.</li></ul>
+<p>These conditions must be recognised when describing an array implementation.</p>
+<p><strong>Syllabus boundary:</strong> you must understand the operations and array implementation, but you are not required to write pseudocode implementing the stack structure.</p>
+<hr>
+<h2 id="9-queue">9. Queue</h2>
+<h3 id="91-what-is-a-queue">9.1 What is a queue?</h3>
+<p>A <strong>queue</strong> is an ADT in which the first item added is the first item removed.</p>
+<p>This is called <strong>First In, First Out (FIFO)</strong>.</p>
+<p>Think of a line of people waiting:</p>
+<ul><li>a new person joins at the back;</li><li>the person at the front is served first.</li></ul>
+<h4 id="main-queue-operations">Main queue operations</h4>
+<div class="table-wrap"><table><thead><tr><th scope="col">Operation</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td>Enqueue</td><td>Add an item at the rear of the queue</td></tr><tr><td>Dequeue</td><td>Remove an item from the front of the queue</td></tr><tr><td>Front / Peek</td><td>View the item at the front without removing it</td></tr><tr><td>IsEmpty</td><td>Check whether the queue has no items</td></tr><tr><td>IsFull</td><td>Check whether an array-based queue has reached capacity</td></tr></tbody></table></div>
+<h3 id="92-queue-example">9.2 Queue example</h3>
+<p>Items arrive in this order:</p>
+<ol><li>A</li><li>B</li><li>C</li></ol>
+<p>The front item is A and the rear item is C.</p>
+<p>If one item is dequeued, A is removed first. B is now at the front.</p>
+<p>The queue is FIFO because the first item added is the first item removed.</p>
+<p>A queue can be represented visually as:</p>
+<pre><code class="language-text">Front                         Rear
+  |                             |
+  v                             v
+[A]          [B]               [C]</code></pre>
+<p>After a dequeue, A is removed and Front moves to B. A new item D is added at Rear, giving the order B, C, D.</p>
+<h3 id="93-when-is-a-queue-suitable">9.3 When is a queue suitable?</h3>
+<p>A queue is suitable when items should be processed in the order they arrive.</p>
+<p>Examples:</p>
+<ul><li>print jobs waiting for a printer;</li><li>customers waiting for service;</li><li>tasks waiting to be processed;</li><li>packets waiting to be transmitted.</li></ul>
+<p>If the order of arrival must be preserved, a queue is usually appropriate.</p>
+<h4 id="adding-editing-and-deleting-queue-data">Adding, editing and deleting queue data</h4>
+<ul><li><strong>Add:</strong> enqueue a new item at the rear.</li><li><strong>Delete:</strong> dequeue the item at the front.</li><li><strong>Edit:</strong> update the data stored at the required queue position while keeping Front, Rear and the relative order of the items unchanged. In an array-based representation, the relevant occupied position can be updated without moving the item to a different place.</li></ul>
+<p>The defining FIFO order must be preserved: editing an item does not make it jump to the front or rear. In a conceptual queue interface, only the front and rear operations are normally exposed; the array-based representation makes the stored position visible for a direct data update when the task requires an edit.</p>
+<h3 id="94-implementing-a-queue-using-an-array">9.4 Implementing a queue using an array</h3>
+<p>An array can store queue items. Two indices are commonly used:</p>
+<ul><li>Front: identifies the next item to be removed.</li><li>Rear: identifies the position of the most recently added item.</li></ul>
+<p><strong>Enqueue</strong></p>
+<ol><li>Check that the queue has space.</li><li>Move Rear to the next available position.</li><li>Store the new item at that position.</li></ol>
+<p><strong>Dequeue</strong></p>
+<ol><li>Check that the queue is not empty.</li><li>Remove or read the item at Front.</li><li>Move Front to the next item.</li></ol>
+<h4 id="linear-queue-limitation">Linear queue limitation</h4>
+<p>In a simple linear array queue, removing items moves Front forwards. Positions at the beginning may become unused, but Rear may eventually reach the end of the array.</p>
+<p>The queue can appear full even when there are unused positions at the beginning.</p>
+<h4 id="circular-queue">Circular queue</h4>
+<p>A circular queue treats the array as if its final position connects back to its first position.</p>
+<p>When Front or Rear reaches the last array position, it can wrap around to the first position if space is available.</p>
+<p>This allows positions freed by dequeuing to be reused.</p>
+<p>The important concepts are:</p>
+<ul><li>Front identifies the next item to remove.</li><li>In this chapter's convention, Rear stores the index of the most recently added item. The next enqueue advances Rear to the next available position before storing the new item.</li><li>Do not mix this with an alternative convention in which Rear points to the next free position; either convention can be used in a design, but the meaning of the variable must stay consistent.</li><li>The indices move as items are added and removed.</li><li>In a circular implementation, an index can wrap around to the beginning.</li><li>The queue must still distinguish between full and empty states.</li></ul>
+<h3>How a circular queue distinguishes full from empty</h3>
+<p>When Front and Rear wrap around, the index values can meet again. Depending on the chosen convention, that situation could represent an empty queue or a full queue. The implementation therefore needs a consistent way to distinguish the two states. Common approaches include:</p>
+<ul><li>maintaining a separate item count;</li><li>maintaining an explicit full/empty flag;</li><li>reserving one array position so that the full state is distinguishable from the empty state.</li></ul>
+<p>Do not assume that <code>Front = Rear</code> always means full or always means empty. Read the convention given in the question and keep it consistent throughout the trace.</p>
+<h4>Queue overflow, underflow and empty-state transitions</h4>
+<ul><li><strong>Overflow:</strong> attempting to enqueue when the queue is full. The item must not overwrite an occupied position.</li><li><strong>Underflow:</strong> attempting to dequeue when the queue is empty. There is no front item to remove.</li><li><strong>First enqueue:</strong> when an empty queue receives its first item, the implementation must establish both Front and Rear consistently so that both identify that item under the convention being used.</li><li><strong>Final dequeue:</strong> when the last item is removed, the queue must be recognised as empty. Reset or update Front, Rear, a count, or a state flag according to the stated implementation convention.</li><li><strong>Circular wrap-around:</strong> after a dequeue creates a free position, a later enqueue may reuse it when the circular queue is not full. Do not confuse a wrapped index with an automatic full or empty state.</li></ul>
+<p>These are boundary-state checks, not implementation pseudocode. If a question gives a particular empty/full convention, follow that convention rather than importing a different one.</p>
+<p><strong>Syllabus boundary:</strong> understand the array implementation and how Front/Rear change. You are not required to write pseudocode implementing the queue structure.</p>
+<hr>
+<h2 id="10-linked-list">10. Linked list</h2>
+<h3 id="101-what-is-a-linked-list">10.1 What is a linked list?</h3>
+<p>A <strong>linked list</strong> is a collection of nodes. Each node stores:</p>
+<ul><li>data;</li><li>a link to the next node.</li></ul>
+<p>The link identifies where the next node is located.</p>
+<p>A linked list conceptually has a start reference that identifies the first node. In the Paper 2 array implementation, Start stores an INTEGER array index, not an A Level POINTER data type.</p>
+<p>The final node has a null/end link because there is no next node. In the worked array example below, 0 is used as the end marker; it is not a real node index.</p>
+<p>Unlike an ordinary array traversal, the next item is found by following the link stored in the current node.</p>
+<h3 id="102-linked-list-example">10.2 Linked list example</h3>
+<p>A list may contain the values A, B and C:</p>
+<pre><code class="language-text">Start
+  |
+  v
+[A | link] → [B | link] → [C | NULL]</code></pre>
+<ul><li>Start identifies the first node.</li><li>Each node contains data and a link.</li><li>The link leads to the next node.</li><li>NULL indicates the end of the list.</li></ul>
+<h3 id="103-when-is-a-linked-list-suitable">10.3 When is a linked list suitable?</h3>
+<p>A linked list is useful when:</p>
+<ul><li>items need to be inserted or deleted;</li><li>the order of items can be changed by updating links;</li><li>the structure needs to grow or shrink as items are added or removed.</li></ul>
+<p>For example, a music playlist may need tracks to be inserted or removed between existing tracks.</p>
+<p>A linked list is not automatically better than an array. The best choice depends on the operations the program needs.</p>
+<h3 id="104-adding-editing-and-deleting-linked-list-data">10.4 Adding, editing and deleting linked-list data</h3>
+<h4 id="adding-a-node">Adding a node</h4>
+<p>To insert a new node:</p>
+<ol><li>Find or allocate a free node.</li><li>Store the new data in it.</li><li>Set its link to the node that should follow it.</li><li>Update the previous node&#39;s link (or Start if inserting at the beginning).</li></ol>
+<p>The order of link updates matters. If the original link is overwritten before it is saved, the rest of the list may become disconnected.</p>
+<h4 id="editing-a-node">Editing a node</h4>
+<p>To edit a value:</p>
+<ol><li>Start at the first node.</li><li>Follow links until the required node is found.</li><li>Change the data field.</li><li>Keep the links unchanged unless the order is also being changed.</li></ol>
+<h4 id="deleting-a-node">Deleting a node</h4>
+<p>To delete a node:</p>
+<ol><li>Locate the node to remove.</li><li>Update the previous node&#39;s link so it points to the node after the deleted node.</li><li>If the first node is deleted, update Start.</li><li>Make the removed node available for reuse if the implementation manages free nodes.</li></ol>
+<p>The node is removed from the chain by changing the links.</p>
+<h3>Special cases: beginning, end and empty list</h3>
+<p>The general insertion/deletion rules need a small adjustment at the ends of the list:</p>
+<table><thead><tr><th>Situation</th><th>Link/reference change</th><th>Result</th></tr></thead><tbody>
+<tr><td>Insert at the beginning</td><td>Set the new node's Next link to the old Start, then set Start to the new node's index</td><td>The new node becomes the first node</td></tr>
+<tr><td>Delete the first node</td><td>Set Start to the link stored in the current first node</td><td>The second node becomes the first</td></tr>
+<tr><td>Delete the final node</td><td>Set the previous node's Next link to 0</td><td>The previous node becomes the final node</td></tr>
+<tr><td>Insert into an empty list</td><td>Set the new node's Next link to 0 and set Start to its index</td><td>The new node is the only node</td></tr>
+<tr><td>Delete the only node</td><td>Set Start to 0</td><td>The list becomes empty</td></tr>
+</tbody></table>
+<p>For example, if <code>Start = 3</code> and <code>Next[3] = 5</code>, deleting the first node changes Start to 5. If the list contains only one node at index 3, deleting it changes Start to 0. In both cases, the removed array position may be reused if the implementation keeps track of free nodes.</p>
+<p>These cases are important because there is no previous node when deleting the first node, and no following node when deleting the last node. Always update Start or the final link as appropriate.</p>
+<h3 id="105-implementing-a-linked-list-using-arrays">10.5 Implementing a linked list using arrays</h3>
+<p>A linked list can be represented using two parallel arrays:</p>
+<ul><li>Data: stores the value in each node.</li><li>Next: stores the index of the next node.</li></ul>
+<p>A separate Start variable stores the index of the first node.</p>
+<p>For example:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Array index</th><th scope="col">Data</th><th scope="col">Next</th></tr></thead><tbody><tr><td>1</td><td>C</td><td>0</td></tr><tr><td>2</td><td>X</td><td>1</td></tr><tr><td>3</td><td>A</td><td>5</td></tr><tr><td>4</td><td>—</td><td>—</td></tr><tr><td>5</td><td>B</td><td>2</td></tr></tbody></table></div>
+<p>If Start = 3, the list is:</p>
+<pre><code class="language-text">Start = 3
+  |
+  v
+Index 3: A → Index 5: B → Index 2: X → Index 1: C → NULL (0)</code></pre>
+<p>Here:</p>
+<ul><li>Start = 3 means the first node is at array index 3.</li><li>Next[3] = 5 means the node after A is at index 5.</li><li>Next[5] = 2 means the node after B is at index 2.</li><li>Next[2] = 1 means the node after X is at index 1.</li><li>Next[1] = 0 means there is no next node.</li></ul>
+<p>The value 0 is being used as a special null-link marker in this example. It is not a real node index.</p>
+<h4 id="inserting-a-node-into-the-example">Inserting a node into the example</h4>
+<p>Suppose a new node Y is stored at the free array index 4 and must be inserted between B and the existing node X.</p>
+<p>Before insertion:</p>
+<ul><li>Next[5] = 2, so B links directly to X.</li></ul>
+<p>After insertion:</p>
+<ul><li>Data[4] = Y.</li><li>Next[4] = 2, so Y links to X.</li><li>Next[5] = 4, so B now links to Y.</li></ul>
+<p>The new chain is:</p>
+<pre><code class="language-text">A → B → Y → X → C → NULL</code></pre>
+<h4 id="deleting-a-node-from-the-example">Deleting a node from the example</h4>
+<p>To delete the newly inserted node Y:</p>
+<ul><li>change the link from B so that it points directly to X (Next[5] ← 2);</li><li>the node at index 4 is no longer part of the list and can be marked as free.</li></ul>
+<p>The chain becomes:</p>
+<pre><code class="language-text">A → B → X → C → NULL</code></pre>
+<h4 id="important-linked-list-terms">Important linked-list terms</h4>
+<div class="table-wrap"><table><thead><tr><th scope="col">Term</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td>Node</td><td>One item in the linked list</td></tr><tr><td>Data field</td><td>Stores the node&#39;s actual value</td></tr><tr><td>Link / Next field</td><td>Stores the location of the next node</td></tr><tr><td>Start</td><td>Identifies the first node</td></tr><tr><td>NULL</td><td>Indicates that there is no next node</td></tr><tr><td>Free node</td><td>An array position not currently used by the list</td></tr></tbody></table></div>
+<p><strong>Syllabus boundary:</strong> understand how the arrays represent nodes and links and how add/edit/delete operations change the structure. You are not required to write pseudocode implementing the linked list.</p>
+<hr>
+<h2 id="11-choosing-an-adt">11. Choosing an ADT</h2>
+<p>The correct ADT depends on how the data must be accessed and updated.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Situation</th><th scope="col">Suitable ADT</th><th scope="col">Reason</th></tr></thead><tbody><tr><td>Undo the most recent action first</td><td>Stack</td><td>LIFO</td></tr><tr><td>Process print jobs in arrival order</td><td>Queue</td><td>FIFO</td></tr><tr><td>Maintain a playlist where tracks can be inserted or removed</td><td>Linked list</td><td>Links can be changed to insert/delete nodes</td></tr><tr><td>Process customers in a waiting line</td><td>Queue</td><td>First arrival is served first</td></tr><tr><td>Return to the most recently visited page</td><td>Stack</td><td>Most recent page is removed first</td></tr></tbody></table></div>
+<h4 id="how-to-justify-an-adt-choice">How to justify an ADT choice</h4>
+<p>Do not simply write “use a queue because it is suitable”.</p>
+<p>Explain the required order or operation:</p>
+<blockquote><p>A queue is suitable because print jobs should be processed in the order they arrive. The first job added is the first job removed, so the queue provides FIFO behaviour.</p></blockquote>
+<p>Or:</p>
+<blockquote><p>A stack is suitable because the most recent action must be undone first. A stack removes the most recently added item before earlier items, providing LIFO behaviour.</p></blockquote>
+<p>For a linked list:</p>
+<blockquote><p>A linked list is suitable because tracks may be inserted or removed between existing tracks by changing the links between nodes.</p></blockquote>
+<hr>
+<h2 id="12-exam-technique-and-common-mistakes">12. Exam technique and common mistakes</h2>
+<h3 id="121-data-types-and-records">12.1 Data types and records</h3>
+<ul><li>Choose the type based on what the value represents, not just how it looks when displayed.</li><li>Distinguish CHAR from STRING.</li><li>Preserve leading zeros in codes by using STRING when the value is an identifier rather than a quantity.</li><li>Use REAL when a fractional part is possible.</li><li>Use BOOLEAN for true/false status.</li><li>Use DATE for calendar dates.</li><li>In a record declaration, include every required field with a suitable type.</li><li>Use dot notation to access a field.</li><li>For an array of records, use the index and the field name: <code>Loan[Index].StudentID</code>.</li></ul>
+<h3 id="122-arrays">12.2 Arrays</h3>
+<ul><li>Calculate the number of elements using upper bound − lower bound + 1.</li><li>State the lower and upper bounds clearly.</li><li>Use the correct number of indices.</li><li>Use one pair of square brackets with comma-separated indices, e.g. <code>Data[Row, Column]</code>; do not use double brackets or parentheses.</li><li>Use nested loops for a full 2D traversal.</li><li>Initialise counters and totals before processing.</li><li>Check that the loop limits do not skip the first or final element.</li><li>For arrays of records, use dot notation after the array index.</li></ul>
+<h3 id="123-bubble-sort">12.3 Bubble sort</h3>
+<ul><li>Compare adjacent elements, not random pairs.</li><li>Swap only when the comparison condition is true.</li><li>Use a temporary variable to avoid losing a value.</li><li>Check the inner loop bound carefully.</li><li>Remember that each pass places another extreme value in its final position.</li><li>For descending order, reverse the comparison operator.</li><li>For early exit, use a WHILE-controlled outer loop, a FOR-controlled inner loop, a decreasing bound and a swap flag.</li><li>If values have associated identifiers or records, swap the associated data as well as the key value.</li><li>If asked about efficiency, explain the number of comparisons/passes or how an early-stop flag reduces unnecessary passes.</li></ul>
+<h3 id="124-linear-search">12.4 Linear search</h3>
+<ul><li>Check elements one at a time.</li><li>Do not assume the array is sorted.</li><li>Initialise Found to FALSE.</li><li>Stop when the target is found if only one match is required.</li><li>Check the upper bound before accessing the next element.</li><li>Handle the not-found case.</li><li>If the task asks for all matches, do not stop at the first match.</li></ul>
+<h3 id="125-files">12.5 Files</h3>
+<ul><li>Open the file in the correct mode.</li><li>Use a STRING variable for a line read from a text file.</li><li>Test EOF before reading the next line.</li><li>Read each line once.</li><li>Close every file after use, including before reopening it in another mode.</li><li>Include the file identifier in every EOF and CLOSEFILE statement.</li><li>Quote a literal filename, but do not put quotation marks around a STRING variable that already contains the filename.</li><li>Remember that WRITE replaces existing contents; APPEND preserves them.</li><li>If a line contains multiple fields, identify how they are separated.</li><li>Explain delimiter collision if a data field may contain the chosen separator.</li></ul>
+<h3 id="126-adts">12.6 ADTs</h3>
+<ul><li>Stack = LIFO.</li><li>Queue = FIFO.</li><li>Linked list = nodes connected using links.</li><li>Do not confuse the front and rear of a queue.</li><li>Do not confuse the top of a stack with the bottom.</li><li>A linked list&#39;s Start identifies the first node; a null link identifies the end.</li><li>When describing an array implementation, identify what each array stores and what the index/link variable represents.</li><li>Apply the ADT to the scenario: describe actual data movement and how Top, Front and Rear change, rather than only defining LIFO/FIFO.</li><li>Do not write full ADT implementation pseudocode as though it is required by the current syllabus.</li></ul>
+<hr>
+<h2 id="13-original-exam-style-practice">13. Original exam-style practice</h2>
+<p>These questions are original practice for this chapter. They are not copied from Cambridge examination papers. The suggested marks are practice guidance.</p>
+<h3 id="question-1-data-type-selection-6">Question 1 — Data type selection [6]</h3>
+<p>Choose a suitable data type for each item and give a reason.</p>
+<p>(a) Number of books currently borrowed. [1]   (b) A student&#39;s average mark, which may contain decimals. [1]   (c) A single grade letter. [1]   (d) A student&#39;s full name. [1]   (e) Whether a book has been returned. [1]   (f) The date a book is due back. [1]</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<p>(a) INTEGER — it is a whole-number count.   (b) REAL — it may contain a fractional part.   (c) CHAR — it is one character.   (d) STRING — it contains multiple characters.   (e) BOOLEAN — it is TRUE or FALSE.   (f) DATE — it represents a calendar date.</p>
+</details>
+<h3 id="question-2-char-and-string-4">Question 2 — CHAR and STRING [4]</h3>
+<p>Explain the difference between CHAR and STRING. Give one suitable example of each.</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<ul><li>CHAR stores one character and is written using single quotes, e.g. <code>&#39;A&#39;</code>.</li><li>STRING stores a sequence of zero or more characters and is written using double quotes, e.g. <code>&quot;Amina&quot;</code>.</li></ul>
+<p>The key distinction is one character versus a sequence of characters.</p>
+</details>
+<h3 id="question-3-record-declaration-5">Question 3 — Record declaration [5]</h3>
+<p>A sports club stores each member&#39;s ID, name, membership start date and whether their membership is active.</p>
+<p>(a) Define a suitable record type. [4]   (b) State one reason why a record is suitable. [1]</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<pre><code class="language-text">TYPE MemberRecord
+    DECLARE MemberID : STRING
+    DECLARE MemberName : STRING
+    DECLARE StartDate : DATE
+    DECLARE IsActive : BOOLEAN
+ENDTYPE</code></pre>
+<p>Reason: the record groups related information about one member under one identifier, even though the fields have different data types.</p>
+</details>
+<h3 id="question-4-record-access-4">Question 4 — Record access [4]</h3>
+<p>A variable <code>Member</code> has been declared as type MemberRecord, with fields MemberID, MemberName, StartDate and IsActive.</p>
+<p>Write pseudocode statements to:</p>
+<ul><li>store the ID &quot;M104&quot; in the record;</li><li>store the name &quot;Amina&quot; in the record;</li><li>set IsActive to TRUE;</li><li>output the member&#39;s name.</li></ul>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<pre><code class="language-text">Member.MemberID ← &quot;M104&quot;
+Member.MemberName ← &quot;Amina&quot;
+Member.IsActive ← TRUE
+OUTPUT Member.MemberName</code></pre>
+<p>Use dot notation for each field.</p>
+</details>
+<h3 id="question-5-array-bounds-4">Question 5 — Array bounds [4]</h3>
+<p>An array is declared as:</p>
+<pre><code class="language-text">DECLARE Values : ARRAY[3:12] OF INTEGER</code></pre>
+<p>(a) State the lower bound. [1]   (b) State the upper bound. [1]   (c) Calculate the number of elements. [1]   (d) State whether index 13 is valid. [1]</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<p>(a) 3   (b) 12   (c) 12 − 3 + 1 = 10 elements   (d) No. The upper bound is 12.</p>
+</details>
+<h3 id="question-6-one-dimensional-array-5">Question 6 — One-dimensional array [5]</h3>
+<p>An array Scores stores 20 INTEGER values, indexed from 1 to 20.</p>
+<p>Write pseudocode to:</p>
+<ul><li>declare the array;</li><li>declare a loop counter;</li><li>initialise every element to zero.</li></ul>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<pre><code class="language-text">DECLARE Scores : ARRAY[1:20] OF INTEGER
+DECLARE Index : INTEGER
+
+FOR Index ← 1 TO 20
+    Scores[Index] ← 0
+NEXT Index</code></pre>
+<p>Check the array bounds, element type, loop bounds and assignment to each individual element.</p>
+</details>
+<h3 id="question-7-two-dimensional-array-5">Question 7 — Two-dimensional array [5]</h3>
+<p>A school stores marks for 6 students in 3 subjects. Each student has one mark for each subject.</p>
+<p>(a) Choose whether a 1D or 2D array is more suitable. [1]   (b) Declare a suitable array. [2]   (c) Write nested loops to output every mark. [2]</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<p>(a) A 2D array, because the data is organised by student and subject.</p>
+<p>(b)</p>
+<pre><code class="language-text">DECLARE Marks : ARRAY[1:6,1:3] OF INTEGER</code></pre>
+<p>(c)</p>
+<pre><code class="language-text">DECLARE Student : INTEGER
+DECLARE Subject : INTEGER
+
+FOR Student ← 1 TO 6
+    FOR Subject ← 1 TO 3
+        OUTPUT Marks[Student, Subject]
+    NEXT Subject
+NEXT Student</code></pre>
+<p>The outer loop processes students; the inner loop processes each subject for the current student.</p>
+</details>
+<h3 id="question-8-array-of-records-5">Question 8 — Array of records [5]</h3>
+<p>A library stores loan records. Each record contains StudentID (STRING), BookID (STRING) and OnLoan (BOOLEAN).</p>
+<p>(a) Define a suitable record type. [3]   (b) Declare an array to store 500 loan records. [1]   (c) Write a statement to set the OnLoan field of record 12 to FALSE. [1]</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<p>(a)</p>
+<pre><code class="language-text">TYPE LoanRecord
+    DECLARE StudentID : STRING
+    DECLARE BookID : STRING
+    DECLARE OnLoan : BOOLEAN
+ENDTYPE</code></pre>
+<p>(b)</p>
+<pre><code class="language-text">DECLARE Loans : ARRAY[1:500] OF LoanRecord</code></pre>
+<p>(c)</p>
+<pre><code class="language-text">Loans[12].OnLoan ← FALSE</code></pre>
+</details>
+<h3 id="question-9-bubble-sort-trace-5">Question 9 — Bubble sort trace [5]</h3>
+<p>An array contains:</p>
+<pre><code class="language-text">[6, 2, 5, 1]</code></pre>
+<p>Show the array after the first complete pass of an ascending bubble sort.</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<p>Start: <code>[6, 2, 5, 1]</code></p>
+<ol><li>Compare 6 and 2; swap → <code>[2, 6, 5, 1]</code></li><li>Compare 6 and 5; swap → <code>[2, 5, 6, 1]</code></li><li>Compare 6 and 1; swap → <code>[2, 5, 1, 6]</code></li></ol>
+<p>After the first pass: <code>[2, 5, 1, 6]</code>.</p>
+<p>The largest value, 6, has moved to the final position.</p>
+</details>
+<h3 id="question-10-bubble-sort-pseudocode-7">Question 10 — Bubble sort pseudocode [7]</h3>
+<p>Write pseudocode to sort an array of 8 INTEGER values into ascending order using bubble sort. All variables must be declared.</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<pre><code class="language-text">DECLARE Data : ARRAY[1:8] OF INTEGER
+DECLARE Pass : INTEGER
+DECLARE Index : INTEGER
+DECLARE Temp : INTEGER
+
+FOR Pass ← 1 TO 7
+    FOR Index ← 1 TO 8 - Pass
+        IF Data[Index] &gt; Data[Index + 1] THEN
+            Temp ← Data[Index]
+            Data[Index] ← Data[Index + 1]
+            Data[Index + 1] ← Temp
+        ENDIF
+    NEXT Index
+NEXT Pass</code></pre>
+<p>Marking points:</p>
+<ul><li>suitable declarations;</li><li>outer loop for passes;</li><li>inner loop with correct bound;</li><li>adjacent comparison;</li><li>correct comparison for ascending order;</li><li>temporary variable and correct swap;</li><li>correct loop endings.</li></ul>
+</details>
+<h3 id="question-11-descending-bubble-sort-2">Question 11 — Descending bubble sort [2]</h3>
+<p>An algorithm sorts an array into ascending order using:</p>
+<pre><code class="language-text">IF Data[Index] &gt; Data[Index + 1] THEN</code></pre>
+<p>State the change required to sort into descending order.</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<p>Change the comparison to:</p>
+<pre><code class="language-text">IF Data[Index] &lt; Data[Index + 1] THEN</code></pre>
+<p>The swap occurs when the left element is smaller than the right element.</p>
+</details>
+<h3 id="question-12-linear-search-6">Question 12 — Linear search [6]</h3>
+<p>An array Data stores 10 INTEGER values. Write pseudocode to search for Target. The algorithm must output the index if the value is found, or &quot;Not found&quot; otherwise. Stop at the first match.</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<pre><code class="language-text">DECLARE Data : ARRAY[1:10] OF INTEGER
+DECLARE Target : INTEGER
+DECLARE Index : INTEGER
+DECLARE Found : BOOLEAN
+
+INPUT Target
+Found ← FALSE
+Index ← 1
+
+WHILE Index &lt;= 10 AND Found = FALSE
+    IF Data[Index] = Target THEN
+        Found ← TRUE
+    ELSE
+        Index ← Index + 1
+    ENDIF
+ENDWHILE
+
+IF Found = TRUE THEN
+    OUTPUT Index
+ELSE
+    OUTPUT &quot;Not found&quot;
+ENDIF</code></pre>
+<p>Marking points:</p>
+<ul><li>declare the array and variables;</li><li>input Target;</li><li>initialise Found and Index;</li><li>use the correct loop bound and compare the current element with Target;</li><li>update Found or Index correctly and stop at the first match;</li><li>output the correct found/not-found result.</li></ul>
+</details>
+<h3 id="question-13-why-are-files-needed-3">Question 13 — Why are files needed? [3]</h3>
+<p>Give three reasons why a program may need to store data in a file rather than only in variables.</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<p>Any three:</p>
+<ul><li>data remains available after the program ends;</li><li>data can be retrieved in a later session;</li><li>files can store large amounts of information;</li><li>data can be shared between programs or users;</li><li>records can be maintained over time.</li></ul>
+</details>
+<h3 id="question-14-file-reading-6">Question 14 — File reading [6]</h3>
+<p>A text file <code>Members.txt</code> contains one member ID on each line. Write pseudocode to read every line and output it. All files must be closed.</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<pre><code class="language-text">DECLARE LineOfText : STRING
+
+OPENFILE &quot;Members.txt&quot; FOR READ
+
+WHILE NOT EOF(&quot;Members.txt&quot;)
+    READFILE &quot;Members.txt&quot;, LineOfText
+    OUTPUT LineOfText
+ENDWHILE
+
+CLOSEFILE &quot;Members.txt&quot;</code></pre>
+<p>Marking points:</p>
+<ul><li>STRING variable;</li><li>open correct file in READ mode;</li><li>EOF-controlled loop;</li><li>READFILE inside loop;</li><li>output/process each line;</li><li>close file.</li></ul>
+</details>
+<h3 id="question-15-file-modes-4">Question 15 — File modes [4]</h3>
+<p>A program must add a new line to an existing text file without deleting the previous contents.</p>
+<p>(a) State the correct file mode. [1]   (b) Write the OPENFILE statement for <code>Orders.txt</code>. [1]   (c) Write a WRITEFILE statement to add the string &quot;Order 104&quot;. [1]   (d) Write the statement to close the file. [1]</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<p>(a) APPEND.</p>
+<p>(b)</p>
+<pre><code class="language-text">OPENFILE &quot;Orders.txt&quot; FOR APPEND</code></pre>
+<p>(c)</p>
+<pre><code class="language-text">WRITEFILE &quot;Orders.txt&quot;, &quot;Order 104&quot;</code></pre>
+<p>(d)</p>
+<pre><code class="language-text">CLOSEFILE &quot;Orders.txt&quot;</code></pre>
+</details>
+<h3 id="question-16-delimiter-design-4">Question 16 — Delimiter design [4]</h3>
+<p>A text file stores a student ID, name and email address on one line, separated by the character <code>|</code>.</p>
+<p>Explain why this separator may be unsuitable if an email or other field is allowed to contain <code>|</code>, and describe one way to solve the problem.</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<ul><li>If a data field can contain the separator, the program may mistake a character inside the field for the end of that field.</li><li>The fields may then be extracted incorrectly.</li><li>One solution is to choose a separator that cannot occur in the data.</li><li>Another solution is to use an escape convention or store each field&#39;s length before its contents.</li></ul>
+</details>
+<h3 id="question-17-adt-identification-6">Question 17 — ADT identification [6]</h3>
+<p>For each situation, identify a suitable ADT and explain why.</p>
+<p>(a) A printer processes jobs in the order they arrive. [2]   (b) An application removes the most recent action first when Undo is selected. [2]   (c) A playlist allows tracks to be inserted or removed between existing tracks. [2]</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<p>(a) Queue — FIFO; the first print job added is the first job removed and printed.</p>
+<p>(b) Stack — LIFO; the most recent action is removed first.</p>
+<p>(c) Linked list — nodes can be inserted or removed by updating links between existing nodes.</p>
+</details>
+<h3 id="question-18-array-implementation-of-a-stack-3">Question 18 — Array implementation of a stack [3]</h3>
+<p>Describe how an array can be used to implement a stack. Include the purpose of a Top variable.</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<ul><li>The array stores the stack items.</li><li>Top stores the index of the current top item (or represents an empty stack using a chosen initial value).</li><li>When an item is pushed, Top moves to the next position and the item is stored there; when an item is popped, the top item is removed and Top moves back.</li></ul>
+</details>
+<h3 id="question-19-array-implementation-of-a-queue-3">Question 19 — Array implementation of a queue [3]</h3>
+<p>Describe the purpose of Front and Rear in an array-based queue.</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<ul><li>Front identifies the position of the next item to be removed.</li><li>Rear identifies the position of the most recently added item in the convention used in these notes. An enqueue moves Rear to the next available position before storing the new item.</li><li>Enqueue adds at the rear; dequeue removes from the front.</li></ul>
+</details>
+<h3 id="question-20-linked-list-arrays-4">Question 20 — Linked-list arrays [4]</h3>
+<p>A linked list is implemented using two arrays, Data and Next, and a variable Start.</p>
+<p>Explain the purpose of each and the meaning of a null link.</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<ul><li>Data stores the value held by each node.</li><li>Next stores the array index of the next node in the list.</li><li>Start stores the index of the first node.</li><li>A null link indicates that there is no next node; it marks the end of the list.</li></ul>
+</details>
+<h3 id="question-21-integrated-data-structure-choice-5">Question 21 — Integrated data-structure choice [5]</h3>
+<p>A school needs to:</p>
+<ul><li>store each student&#39;s ID, name and year group;</li><li>store many students;</li><li>process students in a waiting line in arrival order;</li><li>allow the administrator to update a student&#39;s year group.</li></ul>
+<p>Identify suitable structures for each requirement and justify them.</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<ul><li>Use a record for one student because the ID, name and year group are related fields that may have different data types.</li><li>Use an array of StudentRecord elements to store many students; each array element represents one student&#39;s complete record.</li><li>Use a queue for the waiting line because a queue processes items in arrival order (FIFO): the first student to join is the first student processed.</li><li>Update only the selected student&#39;s YearGroup field using dot notation, for example: <code>Students[StudentIndex].YearGroup ← NewYearGroup</code>.</li></ul>
+<p><strong>Marking guidance (5 marks):</strong> credit the record choice, the array-of-records choice, the queue choice, the FIFO reason linked to arrival order, and the field update using the selected record and dot notation.</p>
+</details>
+<hr>
+<h3 id="question-22-stack-operations-3">Question 22 — Stack operations [3]</h3>
+<p>A stack currently contains A at the bottom, then B, then C at the top.</p>
+<p>The following operations occur:</p>
+<ol><li>Push D.</li><li>Pop one item.</li><li>Edit the current top item so that it stores X.</li></ol>
+<p>State the final contents of the stack from bottom to top. [3]</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<ul><li>Push D: A, B, C, D.</li><li>Pop removes D: A, B, C.</li><li>Edit the top item C to X: A, B, X.</li></ul>
+<p>Final stack from bottom to top: <strong>A, B, X</strong>.</p>
+</details>
+<h3 id="question-23-queue-operations-3">Question 23 — Queue operations [3]</h3>
+<p>A queue contains A, B and C, with A at the front and C at the rear.</p>
+<p>The following operations occur:</p>
+<ol><li>Dequeue one item.</li><li>Enqueue D.</li><li>Edit the value B to X without changing the order.</li></ol>
+<p>State the final queue from front to rear. [3]</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<ul><li>Dequeue removes A: B, C.</li><li>Enqueue adds D at the rear: B, C, D.</li><li>Edit B to X without moving its position: X, C, D.</li></ul>
+<p>Final queue from front to rear: <strong>X, C, D</strong>.</p>
+</details>
+<h3 id="question-24-linked-list-insertion-4">Question 24 — Linked-list insertion [4]</h3>
+<p>A linked list is stored using Data and Next arrays. Start = 2.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Index</th><th scope="col">Data</th><th scope="col">Next</th></tr></thead><tbody><tr><td>1</td><td>C</td><td>0</td></tr><tr><td>2</td><td>A</td><td>4</td></tr><tr><td>3</td><td>—</td><td>—</td></tr><tr><td>4</td><td>B</td><td>1</td></tr></tbody></table></div>
+<p>A new value X is stored at unused index 3 and must be inserted between B and C.</p>
+<p>State the new values for: (a) Data[3] [1]   (b) Next[3] [1]   (c) Next[4] [1]   (d) Draw or state the new linked-list order. [1]</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<p>(a) Data[3] = X   (b) Next[3] = 1, because X must link to C at index 1.   (c) Next[4] = 3, because B at index 4 must now link to X at index 3.   (d) Start → A → B → X → C → NULL.</p>
+</details>
+<h3 id="question-25-search-a-text-file-6">Question 25 — Search a text file [6]</h3>
+<p>A text file <code>MemberIDs.txt</code> contains one member ID on each line. Write pseudocode to search for a TargetID. The algorithm must stop when the ID is found or when the end of the file is reached. It must output whether the ID was found and close the file.</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<pre><code class="language-text">DECLARE LineOfText : STRING
+DECLARE TargetID : STRING
+DECLARE Found : BOOLEAN
+
+INPUT TargetID
+Found ← FALSE
+
+OPENFILE &quot;MemberIDs.txt&quot; FOR READ
+
+WHILE NOT EOF(&quot;MemberIDs.txt&quot;) AND Found = FALSE
+    READFILE &quot;MemberIDs.txt&quot;, LineOfText
+    IF LineOfText = TargetID THEN
+        Found ← TRUE
+    ENDIF
+ENDWHILE
+
+CLOSEFILE &quot;MemberIDs.txt&quot;
+
+IF Found = TRUE THEN
+    OUTPUT &quot;ID found&quot;
+ELSE
+    OUTPUT &quot;ID not found&quot;
+ENDIF</code></pre>
+<p>Marking points:</p>
+<ul><li>suitable STRING and BOOLEAN declarations;</li><li>input TargetID and initialise Found;</li><li>open the correct file in READ mode;</li><li>EOF-controlled loop and READFILE inside the loop;</li><li>compare the line with TargetID and stop after a match;</li><li>close the file and output the correct result.</li></ul>
+</details>
+<h3 id="question-26-bubble-sort-efficiency-3">Question 26 — Bubble sort efficiency [3]</h3>
+<p>An improved bubble sort uses a Boolean variable Swapped. It is set to FALSE at the start of each pass and set to TRUE whenever two values are swapped.</p>
+<p>Explain how this can reduce the amount of processing. [3]</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<ul><li>If any swap occurs, Swapped becomes TRUE, showing that at least one pair was out of order.</li><li>If Swapped remains FALSE for a complete pass, no adjacent pair needed swapping, so the array is already sorted.</li><li>The algorithm can stop without performing the remaining passes, reducing unnecessary comparisons.</li></ul>
+</details>
+<h3 id="question-27-two-dimensional-array-of-records-4">Question 27 — Two-dimensional array of records [4]</h3>
+<p>A school stores a result record for each of 4 students in each of 3 subjects. Each record contains Mark (INTEGER) and Grade (CHAR).</p>
+<p>(a) Define the record type. [2]   (b) Declare a suitable 2D array. [1]   (c) Write a statement to store grade &#39;A&#39; for student 2, subject 3. [1]</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<p>(a)</p>
+<pre><code class="language-text">TYPE ResultRecord
+    DECLARE Mark : INTEGER
+    DECLARE Grade : CHAR
+ENDTYPE</code></pre>
+<p>(b)</p>
+<pre><code class="language-text">DECLARE Results : ARRAY[1:4,1:3] OF ResultRecord</code></pre>
+<p>(c)</p>
+<pre><code class="language-text">Results[2,3].Grade ← &#39;A&#39;</code></pre>
+<p>The two indices select the student and subject. Dot notation selects the Grade field inside that record.</p>
+</details>
+<h3 id="question-28-linked-list-deletion-3">Question 28 — Linked-list deletion [3]</h3>
+<p>A linked list is stored using Data and Next arrays. Start = 2.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Index</th><th scope="col">Data</th><th scope="col">Next</th></tr></thead><tbody><tr><td>1</td><td>C</td><td>0</td></tr><tr><td>2</td><td>A</td><td>4</td></tr><tr><td>3</td><td>—</td><td>—</td></tr><tr><td>4</td><td>B</td><td>1</td></tr></tbody></table></div>
+<p>The node containing B must be deleted.</p>
+<p>(a) State the new value of Next[2]. [1]   (b) State what happens to the node at index 4. [1]   (c) State the new linked-list order. [1]</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<p>(a) Next[2] becomes 1, so A links directly to C.   (b) Index 4 is no longer part of the list and can be marked as free for reuse.   (c) Start → A → C → NULL.</p>
+</details>
+<h3 id="question-29-process-a-one-dimensional-array-7">Question 29 — Process a one-dimensional array [7]</h3>
+<p>An array Temperatures stores 10 REAL values. Write pseudocode to:</p>
+<ul><li>calculate the total of all temperatures;</li><li>count how many temperatures are greater than 30;</li><li>output the total and the count.</li></ul>
+<p>All variables must be declared. [7]</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<pre><code class="language-text">DECLARE Temperatures : ARRAY[1:10] OF REAL
+DECLARE Index : INTEGER
+DECLARE HotCount : INTEGER
+DECLARE Total : REAL
+
+Total ← 0.0
+HotCount ← 0
+
+FOR Index ← 1 TO 10
+    Total ← Total + Temperatures[Index]
+    IF Temperatures[Index] &gt; 30 THEN
+        HotCount ← HotCount + 1
+    ENDIF
+NEXT Index
+
+OUTPUT Total
+OUTPUT HotCount</code></pre>
+<p>Marking points:</p>
+<ul><li>correct declarations and data types;</li><li>initialise Total and HotCount;</li><li>loop through all 10 elements;</li><li>add each element to Total;</li><li>test each element using the correct condition;</li><li>increment HotCount only when the condition is true;</li><li>output both results after the loop.</li></ul>
+</details>
+<h3 id="question-30-editing-linked-list-data-2">Question 30 — Editing linked-list data [2]</h3>
+<p>A linked list is stored using Data and Next arrays. The node containing B is at index 4. The node must be edited so that it stores X instead.</p>
+<p>State: (a) which array element must be changed; [1]   (b) whether any Next value needs to change. [1]</p>
+<details>
+<summary>Suggested answer and marking guidance</summary>
+<p>(a) Change <code>Data[4]</code> to X.   (b) No. The node remains in the same position in the linked list, so its link and the links to it do not need to change.</p>
+</details>
+<h3 id="question-31-bubble-sort-with-associated-data-8">Question 31 — Bubble sort with associated data [8]</h3>
+<p>A system stores five sensor readings in an INTEGER array called SensorReading. The corresponding sensor identifiers are stored at the same indexes in a STRING array called SensorID.</p>
+<p>Write pseudocode to sort the readings into ascending order using bubble sort. Your algorithm must:</p>
+<ul><li>use a conditional outer loop that stops when a complete pass makes no swaps;</li><li>use a count-controlled inner loop;</li><li>reduce the inner-loop upper bound after each pass;</li><li>keep every sensor identifier paired with its reading.</li></ul>
+<details><summary>Suggested answer and marking guidance</summary>
+<p>The five readings and their corresponding identifiers are already stored in the arrays. Sort them together so that each identifier remains paired with its original reading.</p>
+<pre><code>DECLARE SensorReading : ARRAY[1:5] OF INTEGER
+DECLARE SensorID : ARRAY[1:5] OF STRING
+DECLARE Swapped : BOOLEAN
+DECLARE Pass : INTEGER
+DECLARE Index : INTEGER
+DECLARE TempReading : INTEGER
+DECLARE TempID : STRING
+CONSTANT N = 5
+
+Swapped ← TRUE
+Pass ← 1
+
+WHILE Pass &lt; N AND Swapped = TRUE
+    Swapped ← FALSE
+    FOR Index ← 1 TO N - Pass
+        IF SensorReading[Index] &gt; SensorReading[Index + 1] THEN
+            TempReading ← SensorReading[Index]
+            SensorReading[Index] ← SensorReading[Index + 1]
+            SensorReading[Index + 1] ← TempReading
+
+            TempID ← SensorID[Index]
+            SensorID[Index] ← SensorID[Index + 1]
+            SensorID[Index + 1] ← TempID
+
+            Swapped ← TRUE
+        ENDIF
+    NEXT Index
+    Pass ← Pass + 1
+ENDWHILE</code></pre>
+<p><strong>Marking points:</strong></p>
+<ul><li>suitable declarations for both arrays and the working variables;</li><li>initialise the swap flag and pass counter before the outer loop;</li><li>use a conditional <code>WHILE</code> outer loop;</li><li>reset the swap flag before each pass;</li><li>use a <code>FOR</code> inner loop with the decreasing upper bound <code>N - Pass</code>;</li><li>compare adjacent readings and swap them when the left value is greater;</li><li>swap the corresponding identifiers at the same indexes;</li><li>set the swap flag to TRUE after a swap, then increment <code>Pass</code> so the algorithm stops after a no-swap pass or after the maximum required passes.</li></ul>
+<p>The arrays are not re-input in this answer because the question states that the readings and identifiers are already stored. The inner loop stops at <code>N - Pass</code>, ensuring that <code>Index + 1</code> remains within the array bounds.</p>
+</details>
+<h2 id="14-quick-revision-sheet">14. Quick revision sheet</h2>
+<h3 id="data-types">Data types</h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">Type</th><th scope="col">Stores</th></tr></thead><tbody><tr><td>INTEGER</td><td>Whole numbers</td></tr><tr><td>REAL</td><td>Numbers that may contain decimals</td></tr><tr><td>CHAR</td><td>One character</td></tr><tr><td>STRING</td><td>A sequence of characters</td></tr><tr><td>BOOLEAN</td><td>TRUE or FALSE</td></tr><tr><td>DATE</td><td>Calendar date</td></tr><tr><td>ARRAY</td><td>Fixed-length collection of same-type elements</td></tr><tr><td>FILE</td><td>File used for persistent storage and file operations</td></tr></tbody></table></div>
+<h3 id="records-and-arrays">Records and arrays</h3>
+<ul><li>Record: related fields, possibly different types, under one identifier.</li><li>Field access: <code>Record.Field</code>.</li><li>Array: fixed length, same element type, indexed.</li><li>Lower bound: smallest valid index.</li><li>Upper bound: largest valid index.</li><li>Number of elements: upper − lower + 1.</li><li>1D array: one index.</li><li>2D array: row and column indices.</li><li>Array of records: index selects a record; dot notation selects a field.</li></ul>
+<h3 id="algorithms">Algorithms</h3>
+<ul><li>Bubble sort: compare adjacent values and swap if out of order.</li><li>Ascending bubble sort swaps when left &gt; right.</li><li>Descending bubble sort swaps when left &lt; right.</li><li>Linear search: inspect one element at a time until found or all elements checked.</li><li>Linear search does not require sorted data.</li></ul>
+<h3 id="files">Files</h3>
+<ul><li>READ: retrieve existing data.</li><li>WRITE: create/replace file contents.</li><li>APPEND: add after existing contents.</li><li>OPENFILE before operations.</li><li>READFILE reads the next line into a STRING.</li><li>EOF is TRUE when no more lines remain.</li><li>WRITEFILE writes data.</li><li>CLOSEFILE when finished.</li></ul>
+<h3 id="adts">ADTs</h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">ADT</th><th scope="col">Defining behaviour</th><th scope="col">Typical operation</th></tr></thead><tbody><tr><td>Stack</td><td>LIFO</td><td>Push / Pop</td></tr><tr><td>Queue</td><td>FIFO</td><td>Enqueue / Dequeue</td></tr><tr><td>Linked list</td><td>Nodes connected by links</td><td>Insert / Edit / Delete</td></tr></tbody></table></div>
+<p>Array implementations:</p>
+<ul><li>Stack: array + Top.</li><li>Queue: array + Front and Rear.</li><li>Linked list: Data array + Next array + Start index.</li></ul>
+<hr>
+<h2 id="15-syllabus-coverage-checklist">15. Syllabus coverage checklist</h2>
+<p>Mark an objective complete only when you can explain it and answer a new question without looking at the notes.</p>
+<h4 id="101-data-types-and-records">10.1 Data types and records</h4>
+<ul><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Select and use INTEGER appropriately.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Select and use REAL appropriately.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Select and use CHAR appropriately.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Select and use STRING appropriately.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Select and use BOOLEAN appropriately.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Select and use DATE appropriately.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Recognise ARRAY and FILE as pseudocode data types.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Explain why a record groups different data types under one identifier.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Define a record using Cambridge pseudocode.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Read data into record fields.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Output or save data from record fields.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Access record fields using dot notation.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Use arrays of records where appropriate.</li></ul>
+<h4 id="102-arrays">10.2 Arrays</h4>
+<ul><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Use the terms index, lower bound and upper bound correctly.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Calculate the number of elements from array bounds.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Choose a suitable 1D array for a task.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Choose a suitable 2D array for a task.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Declare and initialise 1D arrays.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Declare and initialise 2D arrays.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Access individual array elements.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Traverse a 1D array.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Traverse a 2D array using nested loops.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Process array data using counters, totals and conditions.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Trace a bubble sort.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Write a bubble sort in pseudocode.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Change an ascending bubble sort into descending order.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Trace a linear search.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Write a linear search in pseudocode.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Handle found and not-found cases correctly.</li></ul>
+<h4 id="103-files">10.3 Files</h4>
+<ul><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Explain why files are needed.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Explain persistent storage.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Explain text files as lines of text.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Open a text file in READ mode.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Open a text file in WRITE mode.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Open a text file in APPEND mode.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Read lines using READFILE.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Use EOF correctly.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Write lines using WRITEFILE.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Close files using CLOSEFILE.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Process a file containing multiple lines.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Explain delimiters and delimiter collisions.</li></ul>
+<h4 id="104-abstract-data-types">10.4 Abstract Data Types</h4>
+<ul><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Define an ADT as data plus operations.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Explain stack features and LIFO.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Explain queue features and FIFO.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Explain linked-list nodes and links.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Choose a suitable ADT for a scenario.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Describe adding, editing and deleting data.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Describe a stack implemented using an array and Top.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Describe a queue implemented using an array and Front/Rear.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Describe a linked list implemented using Data and Next arrays and Start.</li><li class="check-item"><span class="check-symbol" aria-hidden="true">□</span> Explain the role of a null link.</li></ul>
+<p><strong>Mastery test:</strong> You should be able to choose an appropriate structure for an unfamiliar scenario, declare it correctly, access and process its data, trace the required algorithm and explain why the chosen structure suits the task.</p>
+<hr>
+<h3 id="scope-and-research-notes">Scope and research notes</h3>
+<ul><li>Section 10.1 requires INTEGER, REAL, CHAR, STRING, BOOLEAN, DATE and the pseudocode types ARRAY and FILE; it also requires record definition and access.</li><li>Section 10.2 explicitly requires bubble sort and linear search. Binary search and insertion sort are A Level scope, not Section 10 AS requirements.</li><li>Section 10.3 requires text-file handling for one or more lines. Random-file handling is not part of this AS section.</li><li>Section 10.4 explicitly states that candidates will not be required to write pseudocode for stack, queue or linked-list structures. Notes therefore teach concepts, operations and array implementations without treating implementation pseudocode as a required outcome.</li><li>Official pseudocode syntax is based on Cambridge&#39;s 2027–2029 guide. Use the exam Insert for provided built-in function signatures.</li><li>Detailed past-paper patterns, mark-scheme evidence and examiner-report findings are preserved in <code>cs/paper2/RESEARCH.md</code>, Sections 23–26.</li></ul>
+</article>
+</main>
+<footer class="wrap"><span>StudyHub · Independent student project · Not affiliated with Cambridge International.</span><span><a href="section-10-notes.md">Text version</a> · <a href="../index.html">All subjects</a></span></footer>
+</body></html>
