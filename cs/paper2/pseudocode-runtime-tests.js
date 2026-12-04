@@ -7,6 +7,7 @@ for(const file of ['pseudocode-lexer.js','pseudocode-parser.js','pseudocode-sema
  vm.runInContext(fs.readFileSync('cs/paper2/'+file,'utf8'),context,{filename:file});
 }
 function run(source,inputs,files){return context.PseudocodeRuntime.executeSource(source,{inputs:inputs||[],files:files||{}});}
+function runRuntime(source,inputs,files){const parsed=context.PseudocodeParser.parse(source);assert.ok(parsed.ast,JSON.stringify(parsed.diagnostics));return context.PseudocodeRuntime.create(parsed.ast,{inputs:inputs||[],files:files||{}}).run();}
 function ok(source,expected,inputs){
  const r=run(source,inputs);assert.equal(r.ok,true,JSON.stringify(r.error));assert.deepEqual(Array.from(r.output),expected);return r;
 }
@@ -35,7 +36,7 @@ const appendFile=run("OPENFILE \"Log.txt\" FOR APPEND\nWRITEFILE \"Log.txt\", \"
 assert.equal(appendFile.ok,true,JSON.stringify(appendFile.error));assert.deepEqual(Array.from(appendFile.files['LOG.TXT']),['first','second','third']);
 const overwriteFile=run("OPENFILE \"Log.txt\" FOR WRITE\nWRITEFILE \"Log.txt\", \"replacement\"\nCLOSEFILE \"Log.txt\"",[],{'Log.txt':['old','content']});
 assert.equal(overwriteFile.ok,true,JSON.stringify(overwriteFile.error));assert.deepEqual(Array.from(overwriteFile.files['LOG.TXT']),['replacement']);
-const missingFile=run("OPENFILE \"Missing.txt\" FOR READ\nCLOSEFILE \"Missing.txt\"");
+const missingFile=runRuntime("OPENFILE \"Missing.txt\" FOR READ\nCLOSEFILE \"Missing.txt\"");
 assert.equal(missingFile.ok,false);assert.equal(missingFile.error.code,'RUNTIME_FILE');
 const eofFile=run("DECLARE Line : STRING\nOPENFILE \"Input.txt\" FOR READ\nREADFILE \"Input.txt\", Line\nREADFILE \"Input.txt\", Line\nCLOSEFILE \"Input.txt\"",[],{'Input.txt':['only one']});
 assert.equal(eofFile.ok,false);assert.equal(eofFile.error.code,'RUNTIME_EOF');
@@ -45,10 +46,10 @@ const invalidDate=run("DECLARE StartDate : DATE\nINPUT StartDate",['29/02/2025']
 assert.equal(invalidDate.ok,false);assert.equal(invalidDate.error.code,'RUNTIME_INPUT_TYPE');
 const invalidInteger=run("DECLARE Count : INTEGER\nINPUT Count",['12.5']);
 assert.equal(invalidInteger.ok,false);assert.equal(invalidInteger.error.code,'RUNTIME_INPUT_TYPE');
-const wrongFileMode=run("OPENFILE \"Input.txt\" FOR READ\nWRITEFILE \"Input.txt\", \"no\"",[],{'Input.txt':['line']});
+const wrongFileMode=runRuntime("OPENFILE \"Input.txt\" FOR READ\nWRITEFILE \"Input.txt\", \"no\"",[],{'Input.txt':['line']});
 assert.equal(wrongFileMode.ok,false);assert.equal(wrongFileMode.error.code,'RUNTIME_FILE');
-const unclosedWrite=run("OPENFILE \"New.txt\" FOR WRITE\nWRITEFILE \"New.txt\", \"saved\"");
-assert.equal(unclosedWrite.ok,true,JSON.stringify(unclosedWrite.error));assert.deepEqual(Array.from(unclosedWrite.files.NEW),['saved']);
+const unclosedWrite=runRuntime("OPENFILE \"New.txt\" FOR WRITE\nWRITEFILE \"New.txt\", \"saved\"");
+assert.equal(unclosedWrite.ok,true,JSON.stringify(unclosedWrite.error));assert.deepEqual(Array.from(unclosedWrite.files['NEW.TXT']),['saved']);
 ok("DECLARE I : INTEGER\nFOR I ← 3 TO 1 STEP -1\n OUTPUT I\nNEXT I",['3','2','1']);
 ok("DECLARE I : INTEGER\nDECLARE Total : INTEGER\nI ← 0\nTotal ← 0\nWHILE I < 3\n I ← I + 1\n Total ← Total + I\nENDWHILE\nOUTPUT Total",['6']);
 ok("DECLARE I : INTEGER\nI ← 0\nREPEAT\n I ← I + 1\nUNTIL I = 3\nOUTPUT I",['3']);
