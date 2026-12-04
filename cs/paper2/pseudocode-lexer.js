@@ -32,11 +32,36 @@ var PseudocodeLexer = (function () {
     return year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
   }
 
-  function isValidDate(raw) {
+  var DATE_FORMATS = new Set([
+    "dd/mm/yyyy", "mm/dd/yyyy",
+    "dd-mm-yyyy", "mm-dd-yyyy",
+    "yyyy-mm-dd", "yyyy/mm/dd"
+  ]);
+
+  function datePattern(format) {
+    return format.replace(/[.*+?^${}()|[\]\\]/g, "\\  function isValidDate(raw) {
     var parts = raw.split("/");
     var day = Number(parts[0]);
     var month = Number(parts[1]);
     var year = Number(parts[2]);
+    if (year < 1 || month < 1 || month > 12 || day < 1) return false;
+    var monthDays = [31, isLeapYear(year) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    return day <= monthDays[month - 1];
+  }")
+      .replace("dd", "(\\\\d{2})")
+      .replace("mm", "(\\\\d{2})")
+      .replace("yyyy", "(\\\\d{4})");
+  }
+
+  function isValidDate(raw, format) {
+    var match = raw.match(new RegExp("^" + datePattern(format) + "$"));
+    if (!match) return false;
+    var tokens = format.match(/dd|mm|yyyy/g);
+    var values = {};
+    tokens.forEach(function (token, index) { values[token] = Number(match[index + 1]); });
+    var day = values.dd;
+    var month = values.mm;
+    var year = values.yyyy;
     if (year < 1 || month < 1 || month > 12 || day < 1) return false;
     var monthDays = [31, isLeapYear(year) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
     return day <= monthDays[month - 1];
@@ -51,7 +76,12 @@ var PseudocodeLexer = (function () {
     return error;
   }
 
-  function lex(sourceText) {
+  function lex(sourceText, options) {
+    options = options || {};
+    var dateFormat = options.dateFormat || "dd/mm/yyyy";
+    if (!DATE_FORMATS.has(dateFormat)) {
+      throw new Error("Unsupported DATE format '" + dateFormat + "'");
+    }
     var source = String(sourceText == null ? "" : sourceText);
     var tokens = [];
     var index = 0;
@@ -127,13 +157,13 @@ var PseudocodeLexer = (function () {
       var startColumn = column;
       var rest = source.slice(index);
 
-      // DATE literals take priority over slash operators when the exact
-      // dd/mm/yyyy form is present.
-      var dateMatch = rest.match(/^\d{2}\/\d{2}\/\d{4}(?![A-Za-z0-9_])/);
+      // A task may state a DATE format. The default is dd/mm/yyyy;
+      // only the configured exact shape takes priority over operators.
+      var dateMatch = rest.match(new RegExp("^" + datePattern(dateFormat) + "(?![A-Za-z0-9_])"));
       if (dateMatch) {
         var dateRaw = dateMatch[0];
-        if (!isValidDate(dateRaw)) {
-          fail("Invalid calendar DATE literal '" + dateRaw + "'", startLine, startColumn);
+        if (!isValidDate(dateRaw, dateFormat)) {
+          fail("Invalid calendar DATE literal '" + dateRaw + "' for format " + dateFormat, startLine, startColumn);
         }
         for (var d = 0; d < dateRaw.length; d += 1) advance();
         add("DATE_LITERAL", dateRaw, dateRaw, startLine, startColumn);
