@@ -2010,3 +2010,10 @@ Official sources: 2027–2029 syllabus PDF (change-history page 48); 2027–2029
 - All six implementation/test blobs match between the tested commit and current workshop branch head; subsequent changes are documentation-only.
 - The dynamic Insert function registry still receives metadata through analyser options; loading metadata from the active exam Insert and runtime date-function evaluation remain separate work.
 - PR01–PR68 appendix remains 68 rows, 205 exact references, 163 unique referenced names, zero unmatched.
+
+
+## 2026-12-04 — Active Insert registry evidence reconciliation
+
+A source-to-test review found that the semantic matrix understated existing SEM49/SEM51/SEM52 evidence. The current suite already tests valid Insert function registration; malformed registry containers/names; missing required metadata; invalid return types; unsupported/empty parameter unions; protection against replacing core functions; custom LEFT registration; accepted/rejected union arguments; and active Insert return-type checking. The remaining gap is integration with actual paper data: automatically load the active exam Insert metadata and validate the complete per-paper signature catalogue.
+
+The latest source/test inventory remains **405/405 passing** (83 lexer, 128 parser, 194 semantic; run `47351363821`). No source or test changes were made in this documentation reconciliation.
