@@ -1,0 +1,117 @@
+# Paper 2 semantic-analysis coverage matrix
+
+**Scope:** Cambridge 9618 Paper 2, syllabus Sections 9–12.  
+**Current status:** Initial static semantic analyser prototype; not an interpreter/runtime.
+
+## 1. Direct test baseline
+
+| Layer | Direct tests | Result |
+|---|---:|---:|
+| Lexer | 77 | 77 passed |
+| Parser | 81 | 81 passed |
+| Semantic analyser | 62 | 62 passed |
+
+Tests were executed directly against the current source files. This is not a claim that GitHub Actions/CI ran.
+
+## 2. SEM01–SEM53 status
+
+| ID | Requirement | Current status | Remaining work |
+|---|---|---|---|
+| SEM01 | / returns REAL, including INTEGER operands | Implemented statically | Runtime evaluation |
+| SEM02 | Division by zero | Pending | Runtime error and no-mutation tests |
+| SEM03 | DIV/MOD with INTEGER operands | Static operand typing implemented | Runtime quotient/remainder tests |
+| SEM04 | Negative DIV/MOD convention | Convention documented | Runtime tests for signs and zero |
+| SEM05 | INTEGER safe range | Lexer literal range implemented | Runtime arithmetic/input overflow |
+| SEM06 | REAL finite values | Lexer literal validation implemented | Runtime overflow/NaN tests |
+| SEM07 | Whole-array assignment compatibility | Static dimensions/size/element-type check implemented | Unknown runtime bounds and execution |
+| SEM08 | Incompatible whole-array assignment | Static rejection implemented | More edge-case tests |
+| SEM09 | Array slice assignment rejected | Parser grammar rejects slices | Add explicit parser regression if not already represented |
+| SEM10 | Array index type, dimension and bounds | Static INTEGER/dimension/constant-bound checks implemented | Dynamic index bounds at runtime |
+| SEM11 | Record field access and assignment | Static record/field/type checks implemented | Additional nested-record cases |
+| SEM12 | FOR control/bound/STEP types and inclusive endpoints | Static INTEGER checks implemented | Inclusive iteration runtime tests |
+| SEM13 | Negative STEP | Static INTEGER check accepts negative values | Runtime loop direction and termination |
+| SEM14 | NEXT identifier consistency | Static warning implemented | UI presentation of warning |
+| SEM15 | REPEAT executes at least once | Condition type checked | Runtime execution |
+| SEM16 | WHILE checks before body | Condition type checked | Runtime execution |
+| SEM17 | CASE first matching branch | Selector/label type checks implemented | Runtime first-match execution |
+| SEM18 | OTHERWISE is final and unique | Parser grammar check | Runtime fallback execution |
+| SEM19 | BYVAL default/copy semantics | Parser records default mode; static signatures checked | Runtime copy semantics |
+| SEM20 | BYREF actual argument assignability | Static l-value and type checks implemented | Runtime alias/reference behaviour |
+| SEM21 | BYREF marker continues across following parameters | Parser AST and semantic test implemented | More parameter-switching combinations |
+| SEM22 | BYREF prohibited in functions | Static rejection implemented | None for static rule |
+| SEM23 | RETURN exits immediately | Function context/type checks implemented | Runtime control flow |
+| SEM24 | Function return type and all-path return | Static checks implemented | More nested CASE/IF flow tests |
+| SEM25 | WRITE mode truncates | Pending | Virtual file-system runtime |
+| SEM26 | APPEND preserves existing lines | Pending | Virtual file-system runtime |
+| SEM27 | READFILE destination is STRING | Static destination check implemented | READ mode/lifecycle runtime |
+| SEM28 | EOF empty/no-remaining-line behaviour | Function signature/type check implemented | Runtime file cursor behaviour |
+| SEM29 | File open/read/write/close lifecycle | File identifier typing implemented | Static mode-flow analysis and runtime |
+| SEM30 | Guide core built-in signatures | Static registry implemented | Complete argument edge-case tests |
+| SEM31 | RAND range | Signature/type check implemented; guide range documented as [0,x) | Random runtime and boundary tests |
+| SEM32 | Task-stated DATE formats | Lexer/parser option implemented; case-insensitive tokens, consistent / - . separators, any dd/mm/yyyy order | More exam-specific format fixtures |
+| SEM33 | CONSTANT literal-only rule | Parser syntax and static symbol typing implemented | Constant use in more bound expressions |
+| SEM34 | Assignment type compatibility | Static exact-type checking implemented | Full array/record compatibility matrix |
+| SEM35 | FILE declaration wording | Explicit unresolved diagnostic implemented | Cambridge clarification; do not invent syntax |
+| SEM36 | String built-in behaviour | Static signatures implemented | Runtime function behaviour |
+| SEM37 | INT negative rounding | Positive type/signature handled | Negative rounding convention and runtime tests |
+| SEM38 | Routine call arity/type compatibility | Static procedure/function checks implemented | More BYVAL/BYREF combinations |
+| SEM39 | Routine/global scope | Static routine-local/global lookup implemented | Shadowing/block-scope convention |
+| SEM40 | Typed INPUT | Assignable target check implemented | Runtime parsing/validation and correction |
+| SEM41 | OUTPUT expression/separator behaviour | Static expression checks implemented | Runtime left-to-right formatting and line endings |
+| SEM42 | Malformed built-in calls | Static arity/type checks implemented | Complete Insert signature catalogue tests |
+| SEM43 | Procedure/function context | Static call-context checks implemented | More nested/forward-call cases |
+| SEM44 | File identifier typing | STRING literal/variable form statically enforced | File lifecycle |
+| SEM45 | CASE selector/label compatibility | Static scalar and label checks implemented | Duplicate/overlap semantics and runtime |
+| SEM46 | Arithmetic operator types | Static type inference implemented | Runtime numeric limits and division by zero |
+| SEM47 | String concatenation | Static STRING-only & check implemented | Runtime concatenation behaviour |
+| SEM48 | Function return completeness | Static IF/CASE path analysis implemented | More complex control-flow analysis |
+| SEM49 | Active Insert function registry | Implemented through analyze options | Load from real exam Insert metadata |
+| SEM50 | Historical DATE function signatures | Registry supports supplied signatures; MONTH tested | Add fixtures for all listed signatures |
+| SEM51 | Union parameter types | Implemented and tested with IS_NUM CHAR/STRING | Additional union combinations |
+| SEM52 | Additional string/character functions | Dynamic registry supports them | Exact current Insert signatures per paper |
+| SEM53 | Unknown historical function absent from active Insert | Implemented and tested | Load-time UX for active Insert |
+
+## 3. Semantic analyser API and boundaries
+
+API: PseudocodeSemanticAnalyzer.analyze(ast, options)
+
+Options include insertFunctions, an array of active Insert signatures. Example:
+
+~~~javascript
+{
+  insertFunctions: [
+    { name: "MONTH", parameters: [{ type: "DATE" }], returnType: "INTEGER" },
+    { name: "IS_NUM", parameters: [{ types: ["CHAR", "STRING"] }], returnType: "BOOLEAN" }
+  ]
+}
+~~~
+
+Guide functions are always present. Additional functions exist only when supplied in the active Insert metadata. Historical functions are not a universal global built-in list.
+
+Current static coverage includes declarations, scalar/array/record types, expression typing, assignments, conditions, loops, CASE label compatibility, routine signatures/calls/returns, BYREF assignability, file identifier types and WRITEFILE STRING data.
+
+Not implemented:
+- file open-mode lifecycle analysis;
+- virtual file system or real file I/O;
+- execution, INPUT/OUTPUT runtime, debugger or worker;
+- runtime numeric overflow and arithmetic;
+- CASE/loop execution semantics;
+- full control-flow analysis beyond basic function return paths.
+
+## 4. Known specification boundaries
+
+- FILE appears in the AS syllabus data-type list, but the guide does not define a FILE-typed declaration form. The analyser reports this unresolved use instead of inventing syntax.
+- Negative DIV/MOD and negative INT rounding are workshop conventions/open questions where the guide is silent.
+- Scope shadowing and declarations nested inside control blocks need a final explicit convention.
+- The date-format option defaults to dd/mm/yyyy. Task-stated formats may arrange dd, mm and yyyy in any order with two consistent separators chosen from /, - or .; token casing is ignored. The task format must be passed explicitly, never inferred from locale.
+
+## 5. Next implementation gates
+
+1. Add file mode/lifecycle analysis with branch-aware state tracking.
+2. Expand return-path analysis and test nested CASE/IF paths.
+3. Add complete core and active-Insert signature fixtures.
+4. Resolve shadowing and nested declaration scope conventions.
+5. Implement a bounded virtual file system before any file execution feature.
+6. Only then begin a restricted interpreter/runtime with execution budgets and comprehensive runtime tests.
+
+No production deployment or CI run is claimed.
