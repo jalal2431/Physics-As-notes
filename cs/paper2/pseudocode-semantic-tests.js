@@ -557,6 +557,37 @@
       return hasCode(analyze("DECLARE Choice : INTEGER\nCASE OF Choice\n5 TO 2: OUTPUT 1\nENDCASE"), "SEM008");
     });
 
+    test("IF condition must be BOOLEAN", function () {
+      return hasCode(analyze("IF 1 THEN\nOUTPUT 1\nENDIF"), "SEM007");
+    });
+
+    test("WHILE condition must be BOOLEAN", function () {
+      return hasCode(analyze("WHILE \"ready\"\nOUTPUT 1\nENDWHILE"), "SEM007");
+    });
+
+    test("UNTIL condition must be BOOLEAN", function () {
+      return hasCode(analyze("REPEAT\nOUTPUT 1\nUNTIL 0"), "SEM007");
+    });
+
+    test("mixed INTEGER and REAL relational operands are accepted", function () {
+      return noErrors(analyze("DECLARE Whole : INTEGER\nDECLARE Fraction : REAL\nIF Whole < Fraction THEN\nOUTPUT TRUE\nENDIF"));
+    });
+
+    test("function RETURN value must match its declared return type", function () {
+      var source = "FUNCTION GetCount() RETURNS INTEGER\nRETURN \"many\"\nENDFUNCTION";
+      return hasCode(analyze(source), "SEM012");
+    });
+
+    test("function arguments must match the declared parameter type", function () {
+      var source = "FUNCTION DoubleIt(Value : INTEGER) RETURNS INTEGER\nRETURN Value * 2\nENDFUNCTION\nOUTPUT DoubleIt(\"2\")";
+      return hasCode(analyze(source), "SEM010");
+    });
+
+    test("BYREF procedure arguments must be assignable variables", function () {
+      var source = "PROCEDURE Update(BYREF Value : INTEGER)\nValue ← Value + 1\nENDPROCEDURE\nCALL Update(3)";
+      return hasCode(analyze(source), "SEM011");
+    });
+
     return {
       total: results.length,
       passed: results.filter(function (item) { return item.passed; }).length,
