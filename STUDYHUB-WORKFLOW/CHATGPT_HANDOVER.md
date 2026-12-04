@@ -436,3 +436,14 @@
 - A diagnostic-only semantic sweep of the 169 programs produced 260 errors across 99 snippets, mainly SEM001 undeclared identifiers and SEM004 type/shape mismatches. Since many blocks are isolated examples without their surrounding declarations, this is not a full semantic correctness verdict; the diagnostics require contextual review and were not auto-fixed.
 - Current direct source suites: lexer **77/77**, parser **81/81**, semantic analyser **106/106** (264/264). No CI run is claimed.
 - Next: continue PR01–PR68 production-to-test mapping and independently add positive/negative parser cases where gaps are verified. Keep the two branches isolated and do not merge/deploy.
+
+
+## Section 14 — Latest parser conformance and semantic audit — 4 December 2026
+
+- Continued the PR01–PR68 audit and added seven targeted parser negatives: unexpected top-level token, missing ARRAY OF, empty record, missing IF THEN, duplicate ELSE, missing REPEAT UNTIL and missing WHILE ENDWHILE.
+- Added semantic tests for reversed constant array bounds, wrong procedure/function call arity, and computed STRING filename values that cannot be statically proven to equal a literal path.
+- Latest direct committed-source tests: lexer **77/77**, parser **88/88**, semantic analyser **110/110** (**275/275** total).
+- Re-ran the four chapter drafts: 212 text fences = 169 complete programs, 13 standalone expressions, 3 expression lists and 27 excluded non-source/incomplete blocks. All complete source/expression blocks parse. The diagnostic-only semantic sweep emitted 260 errors across 99 snippets, mainly undeclared identifiers and type/shape mismatches; because many snippets omit surrounding declarations, this is not a full semantic verdict and no diagnostics were auto-fixed.
+- The production traceability map now records the new targeted parser evidence and latest counts. PR01–PR68 remains a backlog, not an exhaustive certification.
+- Branch heads at this checkpoint: workshop cs/pseudocode-workshop = 165aa8b65db9fe0945d14583c751ba05af6166e5; notes/research cs/paper2-notes = this handover update's resulting commit.
+- No CI run, merge, production deployment, runtime execution or production branch modification is claimed.
