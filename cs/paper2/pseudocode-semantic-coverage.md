@@ -9,8 +9,8 @@
 |---|---:|---:|---:|
 | Lexer | 83 | 83/83 passed | 0 |
 | Parser | 128 | 128/128 passed | 0 |
-| Semantic analyser | 174 | 174/174 passed | 0 |
-| **Total** | **385** | **385/385 passed** | **0** |
+| Semantic analyser | 181 | 181/181 passed | 0 |
+| **Total** | **392** | **392/392 passed** | **0** |
 
 The 371/371 result is the last recorded direct execution before the 11 new regression cases were added (and before the later test-label-only cleanup). It is historical evidence, not a pass result for the current 382-case source inventory. The current 11 added cases have not yet been executed. No GitHub Actions run was returned for the latest commits. The Vercel status check on the latest documentation commit reported a build-rate-limit/upgrade failure; it is not a test result.
 
@@ -29,7 +29,7 @@ The 371/371 result is the last recorded direct execution before the 11 new regre
 | SEM09 | Array slice assignment rejected | Parser grammar rejects slices; named regression `array slice assignment is rejected` exists in parser suite | No additional syntax test currently identified; semantic runtime is not applicable |
 | SEM10 | Array index type, dimension and bounds | Static INTEGER/dimension/constant-bound checks implemented | Dynamic index bounds at runtime |
 | SEM11 | Record field access and assignment | Static record/field/type checks implemented | Additional nested-record cases |
-| SEM12 | FOR control/bound/STEP types and inclusive endpoints | Static INTEGER checks implemented; tests now cover control variable, start bound, end bound and STEP types, plus negative INTEGER STEP acceptance | Inclusive iteration runtime tests; current added cases await execution |
+| SEM12 | FOR control/bound/STEP types and inclusive endpoints | Static INTEGER checks; tests cover control variable, start/end bounds and STEP types, plus negative INTEGER STEP acceptance | Inclusive iteration runtime tests |
 | SEM13 | Negative STEP | Static INTEGER check accepts negative values | Runtime loop direction and termination |
 | SEM14 | NEXT identifier consistency | Static warning implemented | UI presentation of warning |
 | SEM15 | REPEAT executes at least once | Condition type checked | Runtime execution |
@@ -41,13 +41,13 @@ The 371/371 result is the last recorded direct execution before the 11 new regre
 | SEM21 | BYREF marker continues across following parameters | Parser AST and semantic test implemented | More parameter-switching combinations |
 | SEM22 | BYREF prohibited in functions | Static rejection implemented | None for static rule |
 | SEM23 | RETURN exits immediately | Function context/type checks implemented | Runtime control flow |
-| SEM24 | Function return type and all-path return | Static checks implemented | More nested CASE/IF flow tests |
+| SEM24 | Function return type and all-path return | Nested IF/CASE, missing OTHERWISE, fall-through, REPEAT and WHILE return-path cases tested | Additional complex mixed-control-flow cases |
 | SEM25 | WRITE mode truncates | Top-level and routine/interprocedural static analysis require WRITE mode for WRITEFILE | Runtime truncation semantics and virtual file-system tests |
 | SEM26 | APPEND preserves existing lines | Top-level and routine/interprocedural static analysis accept APPEND mode for WRITEFILE | Runtime persistence/append semantics and virtual file-system tests |
 | SEM27 | READFILE destination is STRING | Static STRING target and top-level plus routine/interprocedural READ-mode checks implemented | Runtime line reading and cursor behaviour |
 | SEM28 | EOF empty/no-remaining-line behaviour | Function signature, STRING file identifier and top-level plus routine/interprocedural READ-open state checks implemented | Runtime file cursor behaviour |
 | SEM29 | File open/read/write/close lifecycle | Branch-aware top-level and routine/interprocedural static mode-flow implemented; FILECALL01–FILECALL29 pass | Runtime lifecycle and actual file I/O |
-| SEM30 | Guide core built-in signatures | Static registry implemented | Complete argument edge-case tests |
+| SEM30 | Guide core built-in signatures | Positive and negative type/arity cases cover RIGHT, LENGTH, MID, LCASE/UCASE, INT, RAND and EOF | Runtime function behaviour and any further guide-specific edge cases |
 | SEM31 | RAND range | Signature/type check implemented; guide range documented as [0,x) | Random runtime and boundary tests |
 | SEM32 | Task-stated DATE formats | Lexer/parser option implemented; case-insensitive tokens, consistent / - . separators, any dd/mm/yyyy order | More exam-specific format fixtures |
 | SEM33 | CONSTANT literal-only rule | Parser syntax and static symbol typing implemented | Constant use in more bound expressions |
@@ -326,3 +326,19 @@ The new branch-scoped GitHub Actions workflow executed the current committed sou
 Workflow run ID: `47348907907`; job conclusion: `success`. The log records the exact suite totals. The initial run at workflow commit `5a88f7689f89a536fc71fc2b10f2e855e619531a` failed because one parser regression inspected the declaration rather than the following assignment and the runner assumed the semantic suite returned an array for its `failed` property. The test now inspects `ast.body[1]`; the runner now derives failed cases consistently from each suite's `results` array. The corrected run passed all 385 tests.
 
 This is a genuine direct source regression run in GitHub Actions. It is not browser acceptance, interpreter runtime testing, end-to-end file I/O, or proof that all Cambridge exam semantics are implemented.
+
+
+## SEM30 core built-in signature edge cases — 4 December 2026
+
+Added seven static-signature regressions:
+- RIGHT rejects a missing argument;
+- LENGTH rejects an extra argument;
+- MID rejects a REAL position argument;
+- LCASE/UCASE reject a missing argument;
+- INT rejects a STRING argument;
+- RAND rejects a missing argument;
+- EOF rejects an extra argument even when the file is open for READ.
+
+Together with existing positive and negative tests, the current core guide registry has direct type/arity evidence for RIGHT, LENGTH, MID, LCASE, UCASE, INT, RAND and EOF. This confirms static call signatures only; runtime string/numeric results, random range, file cursor and EOF behaviour remain outside the analyser.
+
+Latest direct CI run: **392/392 passed** (lexer 83/83, parser 128/128, semantic analyser 181/181), workflow run `47349243255`, source commit `7a048368380c80583d50e9b56020333be4e308a8`. No unexecuted test definitions remain in the current three suites.
