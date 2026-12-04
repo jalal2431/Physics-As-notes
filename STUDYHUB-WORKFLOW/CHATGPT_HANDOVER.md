@@ -447,3 +447,12 @@
 - The production traceability map now records the new targeted parser evidence and latest counts. PR01–PR68 remains a backlog, not an exhaustive certification.
 - Branch heads at this checkpoint: workshop cs/pseudocode-workshop = 165aa8b65db9fe0945d14583c751ba05af6166e5; notes/research cs/paper2-notes = this handover update's resulting commit.
 - No CI run, merge, production deployment, runtime execution or production branch modification is claimed.
+
+
+## Section 15 — Expanded malformed statement parser coverage — 4 December 2026
+
+- Added ten more parser negative tests for missing OPENFILE mode/filename, missing READFILE destination, missing WRITEFILE expression, missing CASE terminator, missing function RETURNS, malformed procedure parameter colon, missing INPUT target, missing OUTPUT expression and missing ARRAY element type.
+- Current direct committed-source suites: lexer **77/77**, parser **98/98**, semantic analyser **110/110** (**285/285** total).
+- This improves selected PR26, PR31, PR32, PR42, PR43, PR45 and PR52–PR55 rows. PR01–PR68 remains a broader partial/indirect conformance backlog.
+- Four-chapter parser integration remains 212 fences: 169 programs, 13 expressions, 3 expression lists, 27 exclusions. These chapter files were not changed during this parser test-only update.
+- No CI run, merge, deployment, runtime execution or production change is claimed.
