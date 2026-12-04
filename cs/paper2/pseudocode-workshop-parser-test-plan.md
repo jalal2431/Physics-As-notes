@@ -5,7 +5,7 @@
 **Status:** Parser prototype implemented; this document remains the test plan and conformance backlog.  
 **Related documents:** `pseudocode-workshop-grammar.md`, `pseudocode-workshop-grammar-coverage.md`, `pseudocode-workshop-test-vectors.md`
 
-This document turns the highest-risk grammar gaps into concrete parser-level tests. The recursive-descent parser prototype is implemented; the latest direct parser suite is 115/115 and the lexer suite is 77/77. The PR01–PR68 table remains a broader planned grammar conformance matrix; not every row is independently automated yet.
+This document turns the highest-risk grammar gaps into concrete parser-level tests. The recursive-descent parser prototype is implemented; the latest recorded direct parser suite is **123/123** and the lexer suite is **81/81**. Earlier counts below are historical checkpoints. The PR01–PR68 table remains a broader planned grammar conformance matrix; not every row is independently automated yet.
 
 ## 1. Parser test contract
 
