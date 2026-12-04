@@ -593,3 +593,8 @@ Latest workshop direct-source suites: lexer **81/81**, parser **123/123**, seman
 The next semantic analyser gap was malformed active examination Insert metadata. Previously malformed entries could be silently ignored and unsupported type names could be registered. The analyser now validates registry shape, function names, required fields, supported scalar return/parameter types, and non-empty parameter type unions. Invalid metadata produces SEM014; collisions with guide/core functions still produce SEM013. Six new negative regression tests were added.
 
 Latest direct-source test result on `cs/pseudocode-workshop`: lexer **81/81**, parser **123/123**, semantic analyser **167/167** (**371/371** total, zero failures). Executed from fetched committed source in an isolated JavaScript runtime; not CI. The code change and tests remain on the workshop branch. No production merge or deployment.
+
+
+## Paper 2 notes vocabulary cross-check — 4 December 2026
+
+A 79-term presence sweep across Sections 9–12 notes found all 79 selected syllabus/guide terms in their expected chapter file. This was a mechanical presence check only; it does not prove explanatory completeness or semantic correctness. The syllabus-to-notes matrix remains the detailed coverage record, and external teacher/learner review is still pending.
