@@ -14,6 +14,30 @@
 - Save durable checkpoints in GitHub so work can resume after a conversation ends.
 - Keep Paper 1, Paper 2 and the workshop isolated; do not merge, deploy or change production without explicit approval.
 
+## Latest resume checkpoint — 4 December 2026, continued audit
+
+This entry supersedes older test counts and next-action notes below.
+
+### Workshop source audit updates
+- Branch: `cs/pseudocode-workshop`; no lexer/parser/semantic implementation changes in this continuation.
+- Added seven lexer/parser regression definitions: negative INTEGER constant (PR04); ASCII `0`/`9` digit boundaries and rejection of Arabic-Indic/full-width numerals (PR16); assignment continuation after arrow, multiline ARRAY bounds, multiline procedure parameters and multiline built-in arguments (PR19).
+- Added seven semantic regression definitions: FOR control-variable/start/end/STEP type checks and negative INTEGER STEP acceptance (SEM12/13); division INTEGER/INTEGER result is REAL, DIV/MOD INTEGER results are INTEGER, and MOD rejects REAL (SEM01/03).
+- Current named test definitions: lexer **83**, parser **128**, semantic **174** (**385 total**). Last recorded direct execution baseline remains 81/81, 123/123, 167/167 (**371 total**). Fourteen new cases are unexecuted; do not claim 385/385.
+- Static checks: 83/83 lexer names, 128/128 parser names and 174/174 semantic names are unique; delimiter scan balanced in all three test files. Static checks are not execution.
+- No GitHub Actions runs were returned for the added test commits. One earlier Vercel status check reported build-rate-limit/upgrade failure; this is not a test result. Latest combined status query returned no statuses.
+- PR01–PR68 appendix still has 68 productions / 195 named references. New PR04, PR16 and PR19 tests need adding to the exact named-test appendix before the traceability audit can be considered current.
+- Semantic matrix: SEM09's stale parser-test TODO corrected; SEM12 test evidence expanded; SEM01/SEM03 result-type evidence added; SEM25/SEM26/SEM28 updated to accurately describe existing routine/interprocedural static file-flow analysis. Actual file I/O and runtime remain unimplemented.
+- Branch comparisons with main: `cs/notes-quality-upgrade` 148 ahead / 0 behind; `cs/paper2-notes` 671 ahead / 0 behind; `cs/pseudocode-workshop` 777 ahead / 0 behind; `ai-team/operating-handbook` 103 ahead / 0 behind.
+
+### Immediate next actions
+1. Add the 7 new PR/PR19 test names to the exact traceability appendix and re-run unmatched-reference and duplicate-name checks.
+2. Continue row-by-row SEM01–SEM53 evidence review; separate static analysis from runtime-pending requirements.
+3. Find a genuine execution route for the expanded 385-case source inventory. Do not infer test success from Vercel status.
+4. Reconcile research logs and continue Paper 1 Chapters 1–4 source/content audits.
+5. Preserve branch isolation. No merge, rebase, deletion, force update, deployment, production promotion or database mutation without explicit approval. Browser QA remains deferred.
+
+**Durable integration plan:** `STUDYHUB-WORKFLOW/BRANCH_INTEGRATION_PLAN.md`.
+
 ## Latest resume checkpoint — 4 December 2026, evening PKT
 
 This checkpoint supersedes the older status and next-action bullets below where they conflict.
