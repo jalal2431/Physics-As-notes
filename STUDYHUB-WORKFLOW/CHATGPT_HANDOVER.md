@@ -494,3 +494,12 @@
 Added four parser regressions for leading/doubled procedure-call argument commas, a leading function-call argument comma, and RETURN without a value. The parser suite is now **105/105**. Current direct suites: lexer **77/77**, parser **105/105**, semantic analyser **120/120** (**302/302** total).
 
 This strengthens PR37/PR38 negative evidence but does not complete PR01–PR68. Latest workshop branch head: 7a7b6b89423b21b684e9eba80d1120c69c0581a5. No CI, merge, deployment or production change is claimed.
+
+
+## Section 20 — Latest parser separator and file-target audit — 4 December 2026
+
+- Added six parser regressions: blank/comment-only separators between IF clauses and CASE branches; blank/comment separators before loop terminators; CLOSEFILE with literal and variable identifiers; READFILE with array-element and record-field destinations; and optional NEXT identifier preservation.
+- Current direct committed-source suites: lexer **77/77**, parser **111/111**, semantic analyser **120/120** (**308/308** total).
+- Re-ran Sections 9–12 text fences: 210 total = 167 complete programs, 13 standalone expressions, 3 expression lists, and 27 schematic/incomplete/non-source blocks. All 183 source programs/expressions parse. This supersedes the previous 212-fence count from a different extraction method.
+- PR19 and PR49/PR54/PR56 have stronger evidence, but the PR01–PR68 matrix remains partial/indirect where noted.
+- Latest workshop commit: 30e523b2c00ddd381396e2b6de0a6e3ce8abb2d2. No CI, merge, deployment, runtime execution or production change is claimed.
