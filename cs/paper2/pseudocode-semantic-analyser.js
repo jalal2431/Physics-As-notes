@@ -121,19 +121,52 @@
 
   Analyzer.prototype.installInsertFunctions = function (functions) {
     var self = this;
-    (functions || []).forEach(function (fn) {
-      if (!fn || !fn.name || !Array.isArray(fn.parameters) || !fn.returnType) return;
+    if (!Array.isArray(functions)) {
+      this.addDiagnostic("SEM014", "Insert function metadata must be supplied as an array.", null);
+      return;
+    }
+    functions.forEach(function (fn, index) {
+      function invalid(reason) {
+        self.addDiagnostic("SEM014", "Invalid Insert function metadata at index " + index + ": " + reason, null);
+      }
+      if (!fn || typeof fn !== "object") {
+        invalid("expected a function metadata object.");
+        return;
+      }
+      if (typeof fn.name !== "string" || !/^[A-Za-z][A-Za-z0-9_]*$/.test(fn.name)) {
+        invalid("name must be a valid non-empty identifier.");
+        return;
+      }
+      if (!Array.isArray(fn.parameters)) {
+        invalid("parameters must be an array.");
+        return;
+      }
+      if (typeof fn.returnType !== "string" || SCALAR_TYPES.indexOf(key(fn.returnType)) === -1) {
+        invalid("returnType must be one of the supported scalar types: " + SCALAR_TYPES.join(", ") + ".");
+        return;
+      }
+      var params = [];
+      for (var i = 0; i < fn.parameters.length; i += 1) {
+        var parameter = fn.parameters[i];
+        if (parameter && parameter.kind === "fileIdentifier") {
+          params.push({ kind: "fileIdentifier" });
+          continue;
+        }
+        var types = parameter && (parameter.types || parameter.type);
+        if (!Array.isArray(types)) types = [types];
+        if (!types.length || types.some(function (name) {
+          return typeof name !== "string" || SCALAR_TYPES.indexOf(key(name)) === -1;
+        })) {
+          invalid("parameter " + (i + 1) + " must declare a supported scalar type or a non-empty types array of supported scalar types.");
+          return;
+        }
+        params.push({ types: types.map(function (name) { return scalar(name); }) });
+      }
       var k = key(fn.name);
       if (self.functionRegistry[k]) {
         self.addDiagnostic("SEM013", "Insert function '" + fn.name + "' conflicts with an existing guide/Insert function signature.", null);
         return;
       }
-      var params = fn.parameters.map(function (parameter) {
-        if (parameter && parameter.kind === "fileIdentifier") return { kind: "fileIdentifier" };
-        var types = parameter && (parameter.types || parameter.type);
-        if (!Array.isArray(types)) types = [types];
-        return { types: types.map(function (name) { return scalar(name); }) };
-      });
       self.functionRegistry[k] = {
         name: fn.name,
         parameters: params,
