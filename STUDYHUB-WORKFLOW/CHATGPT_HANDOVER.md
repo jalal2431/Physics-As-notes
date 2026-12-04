@@ -1214,5 +1214,5 @@ A fresh comparison shows that `main` advanced independently by one commit, `7acf
 
 - No Pages settings, repository visibility, Vercel settings, Supabase settings or production data were changed.
 - No deployment, preview deployment, merge, rebase, force update or branch deletion was performed.
-- Documentation-only edits; no application tests were run because application source was not changed. The final GitHub file writes must be fetched again to verify their saved content before this checkpoint is considered complete.
+- Documentation-only edits; no application tests were run because application source was not changed. All three documentation files were fetched again from this branch and their saved contents were verified.
 - Critical rule going forward: because Pages publishes from `main`, every merge/push to `main` is a potential public release. Continue work on isolated branches and obtain explicit approval before updating `main`.
