@@ -532,3 +532,11 @@ This strengthens PR37/PR38 negative evidence but does not complete PR01–PR68. 
 - Direct committed-source suites rerun: lexer **77/77**, parser **118/118**, semantic analyser **122/122** (**317/317** total; zero failures).
 - Test execution was performed against fetched committed source in an isolated JavaScript runtime. This is not a GitHub Actions/CI claim.
 - Latest workshop branch documentation commit: `116570a82ec4f92cab16858923a9c4f9d4014afb`. No merge, deployment, runtime implementation or production modification.
+
+
+## Section 24 — DATE-width and quoted-literal lexical boundaries — 4 December 2026
+
+- Added four lexer regressions: short day/month components do not form DATE tokens; a five-digit year does not form a DATE token; apostrophe is ordinary content inside STRING; and a double quote is valid content inside CHAR.
+- Updated PR10, PR11 and PR13 from indirect to direct lexical evidence. PR16 remains indirect because `digit` is a scanner helper exercised through complete numeric token cases.
+- Latest direct-source suites: lexer **81/81**, parser **118/118**, semantic analyser **122/122** (**321/321** total, zero failures). Tests were run against fetched committed source in an isolated JavaScript runtime, not CI.
+- Latest workshop branch commit: `4a2dc16eecfa4fe64b679665592beb3e651977d6`. No merge, deployment, runtime implementation or production modification.
