@@ -12,6 +12,7 @@ const examples={
 'Text-file writing':['OPENFILE "Report.txt" FOR WRITE','WRITEFILE "Report.txt", "StudyHub pseudocode workshop"','WRITEFILE "Report.txt", "Virtual files stay in this run only."','CLOSEFILE "Report.txt"','OUTPUT "Two lines written to the virtual file."'].join('\n')
 };
 function showMessage(target,message,kind){target.textContent=message;target.className=kind||'';}
+function markWorkshopUsed(){try{const o=JSON.parse(localStorage.getItem('cs-sim')||'{}');o.p2s11=Array.isArray(o.p2s11)?o.p2s11:[];if(!o.p2s11.includes('pseudocode-workshop'))o.p2s11.push('pseudocode-workshop');localStorage.setItem('cs-sim',JSON.stringify(o));window.dispatchEvent(new Event('p2-tool-used'));}catch(e){}}
 function updateExampleMeta(){
  const task=window.PseudocodeTestCases&&window.PseudocodeTestCases.get($('pw-example').value);
  if(exampleLevel)exampleLevel.textContent=task?task.level+' · difficulty':'No test profile available';
@@ -19,6 +20,7 @@ function updateExampleMeta(){
 function runExampleTests(){
  if(!window.PseudocodeTestCases){testResults.textContent='Example test support did not load. Refresh the page and try again.';return;}
  const result=window.PseudocodeTestCases.run($('pw-example').value,source.value,window.PseudocodeRuntime);
+ markWorkshopUsed();
  testResults.textContent='';
  if(!result.available){testResults.textContent=result.error||'No test cases are available for this example.';return;}
  const summary=document.createElement('p');
@@ -65,13 +67,13 @@ function run(){
  renderVariables(result.initialVariables||[],result.variables||[]);renderTrace();
  const filesOut=$('pw-files-output');filesOut.textContent='';const saved=result.files||{};Object.keys(saved).forEach(name=>{const p=document.createElement('p');p.textContent=name+': '+saved[name].join('\n');filesOut.appendChild(p);});
  if(!Object.keys(saved).length)filesOut.textContent='No virtual files were created or changed.';
- try{const o=JSON.parse(localStorage.getItem('cs-sim')||'{}');o.p2s11=Array.isArray(o.p2s11)?o.p2s11:[];if(!o.p2s11.includes('pseudocode-workshop'))o.p2s11.push('pseudocode-workshop');localStorage.setItem('cs-sim',JSON.stringify(o));window.dispatchEvent(new Event('p2-tool-used'));}catch(e){}
+ markWorkshopUsed();
 }
 $('pw-run').addEventListener('click',run);
 $('pw-test').addEventListener('click',runExampleTests);
 $('pw-load').addEventListener('click',()=>{const name=$('pw-example').value;source.value=examples[name]||examples['Running total'];output.textContent='Example loaded. Add inputs if required, then run it.';testResults.textContent='Example loaded. Run its test cases to check this version.';showMessage(status,'Ready to run.','');});
 source.addEventListener('input',()=>{testResults.textContent='Code changed. Run the example test cases again to check this version.';});
-$('pw-reset').addEventListener('click',()=>{lastResult=null;traceIndex=-1;output.textContent='';diagnostics.textContent='';renderVariables([],[]);renderTrace();$('pw-files-output').textContent='';showMessage(status,'Workspace reset. Your source code is unchanged.','');});
+$('pw-reset').addEventListener('click',()=>{lastResult=null;traceIndex=-1;output.textContent='';diagnostics.textContent='';testResults.textContent='';renderVariables([],[]);renderTrace();$('pw-files-output').textContent='';showMessage(status,'Workspace results reset. Your source code is unchanged.','');});
 $('pw-prev').addEventListener('click',()=>selectTrace(Math.max(0,traceIndex-1)));
 $('pw-next').addEventListener('click',()=>selectTrace(Math.min((lastResult.trace||[]).length-1,traceIndex+1)));
 $('pw-example').addEventListener('change',()=>{$('pw-load').click();updateExampleMeta();});
