@@ -186,3 +186,8 @@ The parser was tightened to match the syllabus's 1D/2D array scope. It accepts o
 ## 57. Parser regression suite expansion — 4 December 2026
 
 Expanded parser tests with expression-valued array bounds, 2D array subscripts, empty function rejection, zero-argument procedure calls, WRITEFILE parsing and invalid OPENFILE mode rejection. Current parser suite: **56/56 passing**; lexer suite: **69/69 passing**. The parser is still syntax-only; semantic analysis/interpreter execution remain unimplemented.
+
+
+## 58. Latest lexer/parser and chapter integration results — 4 December 2026
+
+Re-fetched saved lexer/parser sources and their test suites and ran them together: lexer **71/71 passed**, parser **57/57 passed**. Repeated chapter integration: 210 fenced text blocks; 167 parsed as complete programs, 13 as expressions, 3 as expression lists; 27 non-complete teaching blocks excluded after review. End-to-end vector file: 13 pseudocode source blocks parse; one additional fenced block is a tabular expected-output fixture. No interpreter execution or output comparison is available.
