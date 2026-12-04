@@ -446,6 +446,34 @@ var PseudocodeParserTests = (function () {
       return rejected("FOR I ← 1 TO 2\nOUTPUT I", "Expected keyword NEXT");
     });
 
+    test("unexpected top-level token is rejected with a source location", function () {
+      return rejected("THEN", "Expected a statement");
+    });
+
+    test("array declaration missing OF is rejected", function () {
+      return rejected("DECLARE A : ARRAY[1:3] INTEGER", "Expected keyword OF");
+    });
+
+    test("empty record type is rejected", function () {
+      return rejected("TYPE R\nENDTYPE", "must declare at least one field");
+    });
+
+    test("IF missing THEN is rejected at the condition boundary", function () {
+      return rejected("IF TRUE\nOUTPUT 1\nENDIF", "Expected keyword THEN");
+    });
+
+    test("duplicate ELSE branch is rejected", function () {
+      return rejected("IF TRUE THEN\nOUTPUT 1\nELSE\nOUTPUT 2\nELSE\nOUTPUT 3\nENDIF", "Expected a statement");
+    });
+
+    test("REPEAT missing UNTIL is rejected", function () {
+      return rejected("REPEAT\nOUTPUT 1", "Expected keyword UNTIL");
+    });
+
+    test("WHILE missing ENDWHILE is rejected", function () {
+      return rejected("WHILE TRUE\nOUTPUT 1", "Expected keyword ENDWHILE");
+    });
+
     return {
       total: results.length,
       passed: results.filter(function (x) { return x.pass; }).length,
