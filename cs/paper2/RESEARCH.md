@@ -1934,3 +1934,14 @@ The earlier 214-block parser sweep counted triple-backtick fences but missed til
 
 ### Remaining boundaries
 The workshop remains a lexer, recursive-descent parser, AST and static semantic analyser with traceability and regression tests. Actual pseudocode execution, virtual/physical file I/O, input/output runtime, stepping/debugger, variable watch, editor/UI and browser acceptance remain future work. No merge, deployment, production promotion or database mutation was performed.
+
+
+## 2026-12-04 — Core built-in and parameter-mode regression expansion
+
+- Added seven SEM30 call-signature tests: RIGHT wrong arity; LENGTH extra argument; MID non-INTEGER position; LCASE/UCASE wrong arity; INT STRING argument; RAND wrong arity; EOF extra argument with a READ-open file.
+- Added two SEM21/SEM38 mode-switching tests: BYVAL resets a prior BYREF group for subsequent parameters; BYREF continues after a BYVAL-to-BYREF transition and rejects a literal actual argument for the trailing BYREF parameter.
+- Updated the semantic coverage matrix: SEM12 now reflects its tested static FOR checks; SEM24 notes existing nested IF/CASE, missing OTHERWISE, fall-through, REPEAT and WHILE return-path tests; SEM30 records positive/negative type and arity coverage across all eight core guide functions; SEM21/SEM38 record the explicit mode-switching evidence.
+- Current named test inventory: lexer **83**, parser **128**, semantic analyser **183** (**394 total**). All 394 names are unique.
+- Latest CI run **47349386421** on commit `03a373e58d019aabb3707608805e39f1826495e9`: lexer 83/83, parser 128/128, semantic 183/183; **394/394 passed, zero failures**.
+- The PR01–PR68 appendix remains 68 production rows, 205 exact references, 163 unique referenced test names, zero unmatched references. The two new semantic tests do not change the grammar-production map.
+- This pass still validates static signature/mode analysis only. Runtime BYVAL copying, BYREF aliasing, actual routine execution and core built-in result behaviour remain unimplemented.
