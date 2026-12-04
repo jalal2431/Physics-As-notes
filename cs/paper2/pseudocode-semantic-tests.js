@@ -304,6 +304,11 @@
       return hasCode(analyze("DECLARE A : ARRAY[1.5:3] OF INTEGER"), "SEM005");
     });
 
+    test("INTEGER constants and arithmetic expressions are accepted in array bounds", function () {
+      var source = "CONSTANT FirstIndex = 1\nCONSTANT LastIndex = 4\nDECLARE Values : ARRAY[FirstIndex:LastIndex + 1] OF INTEGER";
+      return noErrors(analyze(source));
+    });
+
     test("duplicate record fields are diagnosed", function () {
       return hasCode(analyze("TYPE R\nDECLARE X : INTEGER\nDECLARE x : REAL\nENDTYPE"), "SEM002");
     });
