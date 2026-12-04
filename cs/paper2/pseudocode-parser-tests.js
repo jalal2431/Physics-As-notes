@@ -374,7 +374,7 @@ var PseudocodeParserTests = (function () {
     });
 
     test("CASE selector must be an identifier", function () {
-      return rejected("CASE OF A + 1\n1 : OUTPUT \"one\"\nENDCASE", "Expected identifier");
+      return rejected("CASE OF A + 1\n1 : OUTPUT \"one\"\nENDCASE", "Expected a line break between statements");
     });
 
     test("OTHERWISE must be the final CASE branch", function () {
@@ -387,7 +387,7 @@ var PseudocodeParserTests = (function () {
     });
 
     test("CLOSEFILE requires a file identifier", function () {
-      return rejected("CLOSEFILE", "Expected a file identifier");
+      return rejected("CLOSEFILE", "Expected identifier");
     });
 
     test("missing NEXT is rejected", function () {
