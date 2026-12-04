@@ -645,7 +645,7 @@ Content corrections/additions in this review include duplicate declaration remov
 
 Recent work on `cs/paper2-notes`:
 
-- Expanded Section 12 structure-chart teaching to cover module rectangles, parent/child call relationships, selection diamonds for either/or branches, curved-arrow repetition, directional open-circle data parameter/return markers and filled-circle control/flag markers. Strengthened Question 27 to test selection and parameter/return direction.
+- Expanded Section 12 structure-chart teaching to cover module rectangles, parent/child call relationships, selection diamonds for either/or branches, curved-arrow repetition, directional open-circle data parameter/return markers and filled-circle control/flag markers. Strengthened Question 27 to test selection, a BOOLEAN control/flag parameter, and complete data/return direction.
 - Clarified Section 10 queue pointer convention: Rear means the last occupied position; the next enqueue advances it before storing.
 - Synchronized HTML and Markdown chapter examples. Restored whole-record and whole-array assignment, corrected the linked-list insertion/deletion example, changed REAL initial values to 0.0, restored the input statement in a nested IF example, removed a duplicate declaration from the CASE range example, formatted the RAND/INT composition as code, and aligned state-transition labels.
 
