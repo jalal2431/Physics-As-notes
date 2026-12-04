@@ -68,7 +68,8 @@ const zeroRandom=run("OUTPUT RAND(0)");
 assert.equal(zeroRandom.ok,true,JSON.stringify(zeroRandom.error));assert.deepEqual(Array.from(zeroRandom.output),['0']);
 const yearZero=run("DECLARE StartDate : DATE\\nINPUT StartDate",['01/01/0000']);
 assert.equal(yearZero.ok,false);assert.equal(yearZero.error.code,'RUNTIME_INPUT_TYPE');
-const eofWrite=runRuntime("OPENFILE \\"Output.txt\\" FOR WRITE\\nOUTPUT EOF(\\"Output.txt\\")");
+const eofWrite=runRuntime(`OPENFILE "Output.txt" FOR WRITE
+OUTPUT EOF("Output.txt")`);
 assert.equal(eofWrite.ok,false);assert.equal(eofWrite.error.code,'RUNTIME_FILE');
 const wrongFileMode=runRuntime("OPENFILE \"Input.txt\" FOR READ\nWRITEFILE \"Input.txt\", \"no\"",[],{'Input.txt':['line']});
 assert.equal(wrongFileMode.ok,false);assert.equal(wrongFileMode.error.code,'RUNTIME_FILE');
