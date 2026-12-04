@@ -20,7 +20,7 @@ This document converts the official pseudocode conventions into an implementatio
 - Integer and REAL numeric literals.
 - CHAR literals delimited by single quotes.
 - STRING literals delimited by double quotes; the empty string is valid.
-- DATE literals in `dd/mm/yyyy` form, subject to calendar validation.
+- DATE literals default to `dd/mm/yyyy` and must be calendar-valid. The guide says the question may state the format explicitly; support for non-default task-stated formats therefore requires a configurable date-format lexer/parser setting. The current lexer only recognises the default form, so this remains an implementation gap.
 - Operators and punctuation.
 - Newline/statement-boundary tokens.
 - Comments beginning with `//` and continuing to the end of the line.
@@ -44,7 +44,7 @@ This document converts the official pseudocode conventions into an implementatio
 | BOOLEAN | `TRUE` or `FALSE` | Logical value |
 | DATE | `dd/mm/yyyy`, e.g. `04/12/2026` | Must be a valid calendar date |
 
-The exam question may state a date format explicitly. The runtime must follow that format and retain DATE as a distinct type rather than treating it as arbitrary text.
+The exam question may state a date format explicitly. The runtime must follow that format and retain DATE as a distinct type rather than treating it as arbitrary text. Current lexer limitation: only strict `dd/mm/yyyy` literals are tokenised; add a configured format option before claiming full DATE-format conformance. The parser must still disambiguate date tokens from slash-division expressions.
 
 ### 1.4 Newlines and comments
 
