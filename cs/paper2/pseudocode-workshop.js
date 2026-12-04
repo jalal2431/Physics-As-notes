@@ -1,7 +1,7 @@
 (function(){
 'use strict';
 const $=id=>document.getElementById(id);
-const source=$('pw-source'),inputs=$('pw-inputs'),files=$('pw-files'),output=$('pw-output'),diagnostics=$('pw-diagnostics'),variables=$('pw-variables'),trace=$('pw-trace'),status=$('pw-status');
+const source=$('pw-source'),inputs=$('pw-inputs'),files=$('pw-files'),output=$('pw-output'),diagnostics=$('pw-diagnostics'),variables=$('pw-variables'),trace=$('pw-trace'),status=$('pw-status'),testResults=$('pw-test-results'),exampleLevel=$('pw-example-level');
 if(!source||!window.PseudocodeRuntime)return;
 const examples={
 'Running total':['DECLARE Total : INTEGER','DECLARE Counter : INTEGER','Total ← 0','FOR Counter ← 1 TO 5','    Total ← Total + Counter','NEXT Counter','OUTPUT "Total = ", Total'].join('\n'),
@@ -12,6 +12,27 @@ const examples={
 'Text-file writing':['OPENFILE "Report.txt" FOR WRITE','WRITEFILE "Report.txt", "StudyHub pseudocode workshop"','WRITEFILE "Report.txt", "Virtual files stay in this run only."','CLOSEFILE "Report.txt"','OUTPUT "Two lines written to the virtual file."'].join('\n')
 };
 function showMessage(target,message,kind){target.textContent=message;target.className=kind||'';}
+function updateExampleMeta(){
+ const task=window.PseudocodeTestCases&&window.PseudocodeTestCases.get($('pw-example').value);
+ if(exampleLevel)exampleLevel.textContent=task?task.level+' · difficulty':'No test profile available';
+}
+function runExampleTests(){
+ if(!window.PseudocodeTestCases){testResults.textContent='Example test support did not load. Refresh the page and try again.';return;}
+ const result=window.PseudocodeTestCases.run($('pw-example').value,source.value,window.PseudocodeRuntime);
+ testResults.textContent='';
+ if(!result.available){testResults.textContent=result.error||'No test cases are available for this example.';return;}
+ const summary=document.createElement('p');
+ summary.className=result.passed===result.total?'pass':'warning';
+ summary.textContent=result.passed+' of '+result.total+' test cases passed · '+result.level+' difficulty';
+ testResults.appendChild(summary);
+ result.results.forEach(item=>{
+  const p=document.createElement('p');
+  p.className=item.pass?'pass':'error';
+  p.textContent=(item.pass?'PASS':'CHECK')+' · '+item.name+' · '+item.detail;
+  testResults.appendChild(p);
+ });
+}
+
 function addRow(table,cells){const tr=document.createElement('tr');cells.forEach(v=>{const td=document.createElement('td');td.textContent=String(v);tr.appendChild(td);});table.appendChild(tr);}
 let lastResult=null,traceIndex=-1;
 function renderVariables(before,after){
@@ -47,10 +68,11 @@ function run(){
  try{const o=JSON.parse(localStorage.getItem('cs-sim')||'{}');o.p2s11=Array.isArray(o.p2s11)?o.p2s11:[];if(!o.p2s11.includes('pseudocode-workshop'))o.p2s11.push('pseudocode-workshop');localStorage.setItem('cs-sim',JSON.stringify(o));window.dispatchEvent(new Event('p2-tool-used'));}catch(e){}
 }
 $('pw-run').addEventListener('click',run);
+$('pw-test').addEventListener('click',runExampleTests);
 $('pw-load').addEventListener('click',()=>{const name=$('pw-example').value;source.value=examples[name]||examples['Running total'];output.textContent='Example loaded. Add inputs if required, then run it.';showMessage(status,'Ready to run.','');});
 $('pw-reset').addEventListener('click',()=>{lastResult=null;traceIndex=-1;output.textContent='';diagnostics.textContent='';renderVariables([],[]);renderTrace();$('pw-files-output').textContent='';showMessage(status,'Workspace reset. Your source code is unchanged.','');});
 $('pw-prev').addEventListener('click',()=>selectTrace(Math.max(0,traceIndex-1)));
 $('pw-next').addEventListener('click',()=>selectTrace(Math.min((lastResult.trace||[]).length-1,traceIndex+1)));
-$('pw-example').addEventListener('change',()=>$('pw-load').click());
-source.value=examples['Running total'];renderVariables([],[]);renderTrace();
+$('pw-example').addEventListener('change',()=>{$('pw-load').click();updateExampleMeta();});
+source.value=examples['Running total'];updateExampleMeta();renderVariables([],[]);renderTrace();
 })();
