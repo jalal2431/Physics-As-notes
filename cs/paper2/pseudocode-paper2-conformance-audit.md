@@ -261,3 +261,8 @@ The 224 blocks match the paired HTML PRE-block counts in the earlier rendering-p
 - Static lower-case reference scan: no unresolved grammar nonterminals after accounting for documented semantic aliases; only `a` and `z` appear as illustrative endpoints in the `letter` character-range notation.
 - Lexer regression suite: **65/65 passing**.
 - Parser, AST, semantic analyser and interpreter remain unimplemented; parser and semantic cases remain planned only.
+
+
+## Semantic test-plan expansion — 4 December 2026
+
+Expanded the semantic acceptance plan from SEM01–SEM37 to **SEM01–SEM48**. Added explicit cases for routine argument count/type compatibility, routine scope, typed INPUT and correction behaviour, OUTPUT formatting/evaluation convention, malformed built-in calls, procedure/function call context, file-identifier typing, CASE selector compatibility, arithmetic operand typing, string concatenation conversion policy and function return completeness. These are planned only and have not been executed; parser/runtime remain unimplemented.
