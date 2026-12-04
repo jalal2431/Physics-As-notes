@@ -418,3 +418,38 @@ A fresh comparison shows that `main` advanced independently by one commit, `7acf
 - The root portal independently resolves to `https://jalal2431.github.io/StudyHub/index.html`.
 - The hosting guide now documents both explicit redirect destinations. The owner has confirmed adding the new GitHub Pages redirect and retaining the old one, but the exact Supabase allowlist has not been read back. Confirm both destinations (or a correctly scoped supported wildcard) before declaring account confirmation/reset fully accepted.
 - Added two path regression checks to the chapter-storage suite. Latest successful CI is workflow `47386367733`, SHA `940d0daf613286eed11b2b53dc8c1529c0b26e13`: 414/414 pseudocode; 19 backup; 26 chapter storage/path; 12 sync; 313 Paper 1 checks.
+
+## Post-release branch and PR cleanup inventory — 4 December 2026
+
+### Branches already merged through closed PRs
+
+The following branches correspond to merged PRs and can be deleted after the CS release is approved and PR #21 is merged:
+- PRs #1–#9: `feat/resource-hub`, `feat/resource-library-upgrade`, `fix/resource-library-filtering-tests`, `fix/resource-provider-links`, `fix/resource-links-audit`, `privacy/remove-phone-number`, `resources/talha-as-level-direct-link`, `add-pmt-caie-resources`, `build-computer-science-foundation`.
+- PRs #11–#19: `cs/chapter-2-and-inline-labs`, `cs/chapter-3-hardware`, `cs/chapter-4-processor-fundamentals`, `physics/p3-practical-phase-0`, `physics/p3-practical-phase-1`, `physics/p3-spring-oscillation-lab`, `physics/p3-resistance-wire-lab`, `physics/p3-phase-3-force-equilibrium`, `physics/p4-open-laboratory`.
+
+### Superseded CS/documentation branches
+
+Exact tree comparison found no paths unique to `cs/pseudocode-workshop`, `cs/paper2-notes`, `cs/notes-quality-upgrade`, or `docs/github-pages-hosting` that are absent from `release/cs-integration-candidate`. The candidate also preserves current main's newer Maths files. After PR #21 is merged:
+- Create one archival tag at the final `cs/pseudocode-workshop` head to retain the detailed development history without keeping another active branch.
+- Delete the superseded CS/documentation branches above, plus `release/cs-integration-candidate` after confirming main equals the approved PR merge result.
+- The older chapter branches are already covered by merged PRs #11–#13.
+
+### No-diff branches
+
+- `platform` and `jalal2431-patch-1` compare as 0 commits ahead of main with no changed paths; PR #10 is closed unmerged. They can be deleted during cleanup after one final head check.
+
+### Preserve unrelated unfinished work
+
+Do not delete or merge these as part of the CS release:
+- `ai-team/operating-handbook`: 13 unique AI-team/workflow documentation paths, 103 commits ahead / 14 behind main.
+- `ai-team/phase-0-foundation`: one unique `STUDYHUB-AI/README.md` path.
+- `chapter-6-wip`: one unique `CH6_PROGRESS.md` path.
+
+These are separate unfinished workstreams and should remain until separately reviewed or explicitly abandoned.
+
+### PR cleanup state
+
+- PR #20 is closed as superseded; it was not merged.
+- PR #21 is the only open PR and remains draft until final acceptance and owner approval.
+- PRs #1–#19 are closed; all except #10 were merged.
+- After PR #21 merges, confirm no other open PRs remain, then delete only the merged/superseded/no-diff branches listed above. Do not delete unrelated unfinished branches.
