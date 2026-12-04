@@ -730,3 +730,15 @@ No duplicate HTML IDs or broken in-page anchors in any of the four pages. This i
 ## Section 10 contextual checks — 4 December 2026
 
 Four context-dependent data-structure answers were tested with their stated surrounding declarations/types: record-field access, nested 2D-array traversal, array-of-record assignment, and 2D-array-of-record field assignment. All 4/4 passed parser and semantic analysis with zero diagnostics. Detached fragments such as one field assignment or a single file command can produce expected context diagnostics and must not be mistaken for malformed complete programs. Standalone bubble-sort, linear-search, file-reading and array-processing examples passed the focused checks.
+
+
+## Latest continuation checkpoint — 4 December 2026
+
+- Continued the planned practice-answer audit against Cambridge Paper 2 examiner reports and the 2027–2029 pseudocode guide.
+- Found one concrete answerability defect in Section 10 Question 31: the prompt required a full bubble-sort algorithm with paired sensor identifiers, but the suggested answer only said to reuse Section 4.8. Replaced it with the complete solution (declarations, initialisation, early-exit WHILE, decreasing-bound FOR, adjacent key swap, paired identifier swap and pass update). Updated cs/paper2/section-10-notes.md and cs/paper2/section-10.html together.
+- Cross-checked Section 10 file practice against June 2024 Paper 22 examiner feedback: the examples correctly use quoted filename identifiers, EOF with the file identifier, an EOF-controlled WHILE, READFILE inside the loop, CLOSEFILE with the filename, and WRITE versus APPEND appropriately.
+- Cross-checked Section 11 function/parameter practice against June 2024 Paper 21/22 feedback and the official 2027–2029 guide §8.3: functions use RETURN and ENDFUNCTION; procedures use CALL; parameters are passed through the interface; a BYREF marker may cover subsequent parameters passed by the same method. No change was needed in the reviewed examples.
+- Section 12 test-data teaching explicitly requires expected results and isolation of the rule being tested; structure-chart Q27 includes the selection diamond and all parameter/return directions. No additional correction was justified in this pass.
+- Evidence and source URLs recorded in cs/paper2/RESEARCH.md. The June 2024 examiner report is an older-syllabus trend source, not proof of exact 2027–2029 question predictions.
+- Next: continue the remaining practice-answer audit, prioritising Section 9 flowchart branch labels and Section 12 test-data/model-choice explanations; then synchronize any justified changes and re-run exact Markdown/HTML parity and targeted parser/semantic checks.
+- No production changes, merges or deployments.
