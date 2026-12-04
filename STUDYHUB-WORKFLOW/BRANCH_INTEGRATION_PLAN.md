@@ -85,7 +85,7 @@ Integrate the 12 non-conflicting AI workflow/archive files from `ai-team/operati
 
 - Compare the integrated tree with `main`; review every changed path and every deletion/rename.
 - Re-run JavaScript syntax checks, pseudocode direct suites, chapter integration, duplicate-ID/anchor/static DOM checks, and all available project tests.
-- Verify the Supabase migration is present and documented, but do not apply it. Cloud account sync depends on it; guest/local progress is separate.
+- The CS migration is already applied to the live StudyHub Supabase project (history version `20261202150726`). Do not reapply it. Guest/local progress remains a fallback, not the only supported mode.
 - Inspect Vercel build configuration and the exact integration-branch preview. Do not treat an older preview as testing the current integration branch.
 - Perform the real-browser visual, responsive, keyboard and interactive acceptance pass later, as requested.
 - Produce a final merge report with passed, failed, blocked and untested checks.
@@ -111,24 +111,24 @@ No branches have been merged, rebased, deleted or force-updated. No Supabase mig
 
 A Vercel Git integration preview was automatically created for `cs/paper2-notes` at commit `cdf4663ab0a0a953274bd319929c5a97b3db33e3` (deployment `dpl_GWdbUmB631kCU3vmVqpn4CANtjmo`, READY, URL `https://studyhub-fwi9ul8u6-jalal2431.vercel.app`, branch alias `https://studyhub-git-cs-paper2-notes-jalal2431.vercel.app`). The branch is now **11 commits ahead** of that preview, so it is stale relative to current source and must not be used as final QA evidence. This preview was generated automatically by the Git integration; no manual deploy or browser test was performed.
 
-Read-only project inspection found no Vercel environment-variable entries. The CS page requests `../config.js` and the sync layer expects `window.ASP_CONFIG`; no tracked root `config.js` exists on the reviewed branch. Therefore cloud account sync should be treated as **not configured** on these Vercel copies unless a deliberate config-generation mechanism is added. Guest/local progress remains the expected working mode. The CS SQL migration is still unapplied. Vercel SSO protection is enabled for non-custom domains, so preview aliases may require authorized Vercel access.
+Read-only Vercel inspection found no environment-variable entries, but the tracked root `config.js` exists on `main` and all three active CS branches. Its project URL and publishable key match the active StudyHub Supabase project and key. The project is `ACTIVE_HEALTHY`; the `cs_tables` migration is already recorded as version `20261202150726`, and all eight `cs_*` tables have forced RLS, owner-scoped policies and authenticated-only grants. The shared `profiles` table, owner-scoped RLS and Auth sign-up trigger also exist. Cloud sync is configured in source; no Vercel env vars are required for this static config. Vercel SSO protection is enabled for non-custom domains, so browser testing still requires authorized access.
 
 
 ### Shared Supabase profile dependency
 
-The CS migration creates only the eight `cs_*` tables and deliberately does not create or alter `public.profiles`. However, `cs/sync.js` uses `profiles.display_name` in `setName()` and `getName()`. The repository's Maths migration comments say the shared `public.handle_new_user -> public.profiles` trigger already exists, and a test fixture documents the expected profile schema/RLS, but the actual shared profile migration was not found in the default-branch search. Before enabling account sync or applying the CS migration, verify the live Supabase project already has the `profiles` table, display_name column, sign-up trigger and owner-only RLS policies. Do not add a duplicate profile table/trigger or alter shared auth as part of the CS migration.
+Live read-only inspection confirmed `public.profiles` has `id`, `display_name`, timestamps, forced RLS and owner-scoped policies. The `auth.users` sign-up trigger `on_auth_user_created` invokes `public.handle_new_user()`, which inserts the profile. Its SECURITY DEFINER function has EXECUTE revoked from `anon` and `authenticated`; do not create a duplicate profile table/trigger or modify shared auth.
 
 
 ### Dashboard account and backup hardening — 4 December 2026
 
-- The account view now hides sign-up/sign-in forms when cloud sync is unconfigured or the Supabase client library is unavailable; it explains local-only saving and links to Progress & backup. `sync.js` auth/account methods now guard against a null client with a clear error.
+- The account view hides sign-up/sign-in forms only when cloud sync is unconfigured or the Supabase client library is unavailable; it explains local-only saving and links to Progress & backup. The live project config is present, so this is a fallback path rather than the expected normal state.
 - Backup import validates the known progress-key object/array shapes and note lengths before deleting any existing progress. Isolated checks passed: validator **10/10**; import-flow harness **3/3** (invalid backup leaves data untouched, cancelled import leaves data untouched, valid confirmed backup writes only allowed keys). `cs/app.js` and `cs/sync.js` syntax compilation passed.
-- This is a source-level/harness result, not browser QA. The Vercel copy remains local-only until cloud config and the shared Supabase profile/migration dependencies are deliberately verified.
+- This is a source-level/harness result, not browser QA. Cloud configuration, the applied CS schema and shared profile dependency have now been verified read-only; end-to-end sign-in and cloud persistence remain untested until the later browser QA phase.
 
 
 ### Objective-progress mapping regression fixed — 4 December 2026
 
-A static comparison found `sync.js`'s positional objective-code map was stale: Hardware omitted `3.2.5`; Processor omitted `4.1.9` and included an incorrect `4.2.6`, shifting cloud progress identity for later CPU objectives. Regenerated `LOC` from the dashboard's objective-code arrays and copied the corrected `cs/sync.js` to all three active CS branches. Exact mapping now passes for all 62 learning outcomes, and a simulated save/restore round trip passes 62/62. The CS migration remains unapplied; before enabling cloud sync, inspect for any pre-existing rows written under the old mapping and repair them if necessary.
+A static comparison found `sync.js`'s positional objective-code map was stale: Hardware omitted `3.2.5`; Processor omitted `4.1.9` and included an incorrect `4.2.6`, shifting cloud progress identity for later CPU objectives. Regenerated `LOC` from the dashboard's objective-code arrays and copied the corrected `cs/sync.js` to all three active CS branches. Exact mapping now passes for all 62 learning outcomes, and a simulated save/restore round trip passes 62/62. The CS migration is already applied. A read-only count showed zero rows in `cs_objective_progress` and one row in `cs_section_progress`; therefore no existing objective rows were found that could have been shifted by the old mapping. The section-progress row is unaffected.
 
 
 ### Chapter progress registry audit — 4 December 2026
