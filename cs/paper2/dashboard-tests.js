@@ -29,6 +29,7 @@ for (const tool of ['flowchart-studio','array-inspector','bubble-sort-stepper','
   assert.ok(p2App.includes(tool), 'Paper 2 dashboard must track available tool: ' + tool);
 }
 assert.ok(p2App.includes("usedN+' / 6'"), 'Paper 2 dashboard must report the correct total available tool count');
+assert.ok(p2App.includes("toolN+' / 6'"), 'Paper 2 progress summary must use the same six-tool total');
 assert.ok(fs.existsSync('cs/paper2/workshop.html'), 'Student-facing pseudocode workshop page must be published');
 assert.ok(p2.includes('href="workshop.html"'), 'Paper 2 navigation must expose the pseudocode workshop');
 assert.ok(read('cs/paper2/section-11.html').includes('href="workshop.html"'), 'Section 11 must link to the full pseudocode workshop');
