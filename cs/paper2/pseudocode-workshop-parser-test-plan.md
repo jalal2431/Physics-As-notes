@@ -217,7 +217,7 @@ These are not parser grammar tests. They are required semantic/interpreter accep
 | SEM31 | RAND boundary | Positive, zero and negative integer argument | Positive argument returns REAL in [0,x); zero/negative behaviour is not specified by guide and must be documented as workshop validation policy |
 | SEM32 | DATE format | Default dd/mm/yyyy and an explicitly task-stated alternative format | Default dd/mm/yyyy is supported. The lexer accepts any explicit format made from dd, mm and yyyy exactly once, in any order, separated consistently by /, - or .. The parser/runtime must pass the question's stated format through the lexer options; unsupported shapes are rejected. |
 | SEM33 | Constant literals | Each literal family; negative numeric; expression/identifier on RHS | Accept literal-only values; reject expressions, identifiers and repeated signs |
-| SEM34 | Assignment typing | Same type, incompatible scalar types, record/array values | Accept only type-compatible assignments; any permitted widening must be explicitly specified |
+| SEM34 | Assignment typing | Same type, incompatible scalar types, record/array values | Accept same-type assignments and compatible whole record/array assignments; reject implicit scalar conversion because the guide says the assigned expression must evaluate to the same data type. Any explicit conversion must use a function supplied by the question/Insert |
 | SEM35 | FILE type wording | Attempt a FILE declaration | Blocked pending clarification: AS syllabus §10.1 lists FILE, but guide §9.1 shows only filename string literals or STRING variables and gives no FILE declaration syntax. Do not invent a form. |
 
 | SEM38 | Routine call compatibility | Procedure/function call with correct, missing, extra and wrong-type arguments | Accept only matching parameter count and compatible argument types; BYREF arguments must be assignable |
@@ -228,8 +228,8 @@ These are not parser grammar tests. They are required semantic/interpreter accep
 | SEM43 | Procedure/function call context | Procedure used as expression; function called with CALL; valid procedure statement and function expression | Reject wrong call context; accept procedure only as CALL statement and function only within expression |
 | SEM44 | File identifier typing | Filename STRING literal; STRING variable; non-STRING variable; undeclared identifier | Accept filename literal and STRING variable; reject non-STRING or unresolved file identifier |
 | SEM45 | CASE selector compatibility | Selector with matching literal/range types; mismatched label type; invalid range ordering | Require compatible selector/label types and ordered range endpoints; report a semantic diagnostic |
-| SEM46 | Arithmetic operator types | INTEGER/REAL combinations for +, -, *, /, DIV and MOD | / returns REAL; DIV/MOD enforce the workshop's documented integer-operand rule; invalid types are diagnosed |
-| SEM47 | String concatenation types | STRING & STRING; CHAR & STRING; numeric & STRING | Follow the documented supported string conversion policy; never silently coerce without an explicit rule |
+| SEM46 | Arithmetic operator types | INTEGER/REAL combinations for +, -, *, /, DIV and MOD | / returns REAL; DIV/MOD require INTEGER operands as an explicit workshop semantic convention; invalid types and zero divisors are diagnosed |
+| SEM47 | String concatenation types | STRING & STRING; CHAR & STRING; numeric & STRING | Accept STRING & STRING only; reject implicit CHAR/numeric coercion. Use an explicit conversion routine only if the exam Insert supplies one |
 | SEM48 | Function return completeness | RETURN in every branch; missing RETURN on one control-flow path; RETURN outside function | Accept complete valid functions; reject or diagnose missing/invalid return paths |
 
 The built-in signatures to enforce are:
