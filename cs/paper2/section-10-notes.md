@@ -676,7 +676,7 @@ DECLARE Column : INTEGER
 DECLARE RowTotal : REAL
 
 FOR Row ← 1 TO 5
-    RowTotal ← 0
+    RowTotal ← 0.0
     FOR Column ← 1 TO 8
         RowTotal ← RowTotal + Sales[Row, Column]
     NEXT Column
@@ -697,7 +697,7 @@ DECLARE Column : INTEGER
 DECLARE ColumnTotal : REAL
 
 FOR Column ← 1 TO 8
-    ColumnTotal ← 0
+    ColumnTotal ← 0.0
     FOR Row ← 1 TO 5
         ColumnTotal ← ColumnTotal + Sales[Row, Column]
     NEXT Row
@@ -2623,7 +2623,7 @@ DECLARE Index : INTEGER
 DECLARE HotCount : INTEGER
 DECLARE Total : REAL
 
-Total ← 0
+Total ← 0.0
 HotCount ← 0
 
 FOR Index ← 1 TO 10
