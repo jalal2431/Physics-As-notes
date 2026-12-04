@@ -415,6 +415,8 @@ A condition is an expression that can be evaluated as TRUE or FALSE.
 Example: decide whether a student has passed.
 
 ```text
+DECLARE Mark : INTEGER
+
 INPUT Mark
 IF Mark >= 50 THEN
     OUTPUT "Pass"
@@ -1517,6 +1519,10 @@ An algorithm inputs the temperatures recorded over seven days. It counts how man
 (c)
 
 ```text
+DECLARE HotDays : INTEGER
+DECLARE Day : INTEGER
+DECLARE Temperature : REAL
+
 HotDays ← 0
 
 FOR Day ← 1 TO 7
@@ -1599,7 +1605,11 @@ Write equivalent pseudocode. [5]
 <summary>Suggested answer and marking guidance</summary>
 
 ```text
-Total ← 0
+DECLARE Total : REAL
+DECLARE Index : INTEGER
+DECLARE Number : REAL
+
+Total ← 0.0
 
 FOR Index ← 1 TO 5
     INPUT Number
