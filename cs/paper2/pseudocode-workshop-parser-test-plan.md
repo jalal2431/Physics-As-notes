@@ -463,8 +463,15 @@ Limitations: file lifecycle inside procedures/functions is not analysed interpro
 
 ## 16. Interprocedural file-lifecycle implementation checkpoint — 4 December 2026
 
-The FILECALL01–FILECALL18 cases in `pseudocode-interprocedural-file-analysis-design.md` are now implemented as direct semantic regression tests. The analyser propagates caller file state through procedures and user-defined functions, binds STRING filename parameters, distinguishes BYVAL/BYREF filename reassignment, qualifies routine locals and widens recursive call paths to UNKNOWN.
+The FILECALL01–FILECALL20 cases in `pseudocode-interprocedural-file-analysis-design.md` are now implemented as direct semantic regression tests. The analyser propagates caller file state through procedures and user-defined functions, binds STRING filename parameters, distinguishes BYVAL/BYREF filename reassignment, qualifies routine locals and widens recursive call paths to UNKNOWN.
 
-Latest direct suite results after implementation: lexer **77/77**, parser **81/81**, semantic analyser **95/95**. The semantic coverage metadata reports `routineFileLifecycle: true`.
+Latest direct suite results after implementation: lexer **77/77**, parser **81/81**, semantic analyser **97/97**. The semantic coverage metadata reports `routineFileLifecycle: true`.
 
 This completes the current static routine-level file-lifecycle gate only. It does not implement actual file contents, WRITE truncation, APPEND persistence, EOF cursor movement, runtime I/O, an interpreter, worker or debugger. The PR01–PR68 matrix remains a broader parser-conformance backlog; do not claim every grammar production has an independent positive/negative test.
+
+
+## 17. Return-flow file analysis regression checkpoint — 4 December 2026
+
+Added FILECALL19–FILECALL20 for unreachable file operations after IF/CASE constructs that return on every path. The static file-flow pass now terminates block analysis after guaranteed RETURN paths, preventing false leak reports from unreachable statements. A one-branch early return remains conservatively merged with the continuing path.
+
+Latest direct suites: lexer **77/77**, parser **81/81**, semantic analyser **97/97**.
