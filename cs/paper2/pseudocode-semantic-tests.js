@@ -749,19 +749,19 @@
     });
 
     test("active Insert function accepts its declared parameter types", function () {
-      var source = 'OUTPUT MAKE_LABEL("Room", Missing)';
+      var source = "OUTPUT MAKE_LABEL(\"Room\", 12)";
       var options = { insertFunctions: [{ name: "MAKE_LABEL", parameters: [{ type: "STRING" }, { type: "INTEGER" }], returnType: "STRING" }] };
       return noErrors(analyze(source, options));
     });
 
     test("active Insert function rejects an argument of the wrong type", function () {
-      var source = 'OUTPUT MAKE_LABEL("Room", Missing)';
+      var source = "OUTPUT MAKE_LABEL(12, \"Room\")";
       var options = { insertFunctions: [{ name: "MAKE_LABEL", parameters: [{ type: "STRING" }, { type: "INTEGER" }], returnType: "STRING" }] };
       return hasCode(analyze(source, options), "SEM010");
     });
 
     test("active Insert function enforces its declared argument count", function () {
-      var source = 'OUTPUT MAKE_LABEL("Room", Missing)';
+      var source = "OUTPUT MAKE_LABEL(\"Room\")";
       var options = { insertFunctions: [{ name: "MAKE_LABEL", parameters: [{ type: "STRING" }, { type: "INTEGER" }], returnType: "STRING" }] };
       return hasCode(analyze(source, options), "SEM010");
     });
