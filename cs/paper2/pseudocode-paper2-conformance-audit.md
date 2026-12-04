@@ -290,3 +290,11 @@ The grammar explicitly supports one or two dimensions. The first parser implemen
 ## Parser regression expansion — 4 December 2026
 
 Added parser tests for expression-valued array bounds, 2D subscripts, empty functions, zero-argument procedure calls, WRITEFILE statements and invalid OPENFILE modes. Direct parser suite: **56/56 passed**. Lexer suite: **69/69 passed**. The parser still does not perform semantic checks or execute programs.
+
+
+## Latest verified parser/lexer integration — 4 December 2026
+
+- Re-fetched and executed saved suites: lexer **71/71 passed**; parser **57/57 passed**.
+- Chapter integration repeated after the latest changes: 210 text fences; 167 complete programs, 13 expressions, 3 expression lists parsed; 27 intentionally incomplete/non-source examples remain excluded after manual review.
+- Vector file: 13/13 pseudocode source blocks parse. The 14th fenced block is expected-output fixture data and is correctly not parsed.
+- Parser remains syntax-only. No semantic analyser, interpreter, runtime execution, output comparison, debugger or UI exists yet.
