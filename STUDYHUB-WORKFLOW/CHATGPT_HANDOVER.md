@@ -367,3 +367,9 @@
 - Supported structure: dd, mm, yyyy exactly once, any order, with consistent /, - or . separators. Mixed separators or repeated/missing components are rejected. Default remains dd/mm/yyyy.
 - PseudocodeParser.parse(source, { dateFormat }) passes the task format to the lexer; parser test confirms uppercase format.
 - Current direct suites: lexer **77/77**, parser **81/81**. The six-format list in earlier checkpoint notes is superseded by this general rule.
+
+
+## Section 11 Insert-function refinement — 4 December 2026
+- Added historical Insert examples (IS_NUM, ASC, CHR, DAY, MONTH, YEAR, DAYINDEX, SETDATE, TODAY) as examples only, not guaranteed 2027 functions.
+- Confirmed the 2027–2029 guide's RAND(x) range is 0 ≤ result < x. For positive x, INT(RAND(x)) yields 0 through x−1. Negative INT rounding remains an explicit workshop convention question.
+- Added a DATE-versus-STRING common-mistake warning. The current Insert remains authoritative.
