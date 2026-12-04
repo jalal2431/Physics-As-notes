@@ -14,10 +14,11 @@ const examples={
 function showMessage(target,message,kind){target.textContent=message;target.className=kind||'';}
 function addRow(table,cells){const tr=document.createElement('tr');cells.forEach(v=>{const td=document.createElement('td');td.textContent=String(v);tr.appendChild(td);});table.appendChild(tr);}
 let lastResult=null,traceIndex=-1;
-function renderVariables(list){
- variables.textContent='';const head=document.createElement('tr');['Variable','Value'].forEach(v=>{const th=document.createElement('th');th.textContent=v;head.appendChild(th);});variables.appendChild(head);
- (list||[]).forEach(pair=>addRow(variables,pair));
- if(!(list||[]).length)addRow(variables,['—','No variables yet']);
+function renderVariables(before,after){
+ variables.textContent='';const head=document.createElement('tr');['Variable','Before','After'].forEach(v=>{const th=document.createElement('th');th.textContent=v;head.appendChild(th);});variables.appendChild(head);
+ const previous=new Map(before||[]),current=new Map(after||[]),names=Array.from(new Set([...previous.keys(),...current.keys()])).sort();
+ names.forEach(name=>addRow(variables,[name,previous.has(name)?previous.get(name):'—',current.has(name)?current.get(name):'—']));
+ if(!names.length)addRow(variables,['—','No variables yet','No variables yet']);
 }
 function renderTrace(){
  trace.textContent='';const head=document.createElement('tr');['Step','Line','Statement'].forEach(v=>{const th=document.createElement('th');th.textContent=v;head.appendChild(th);});trace.appendChild(head);
@@ -25,7 +26,7 @@ function renderTrace(){
  rows.forEach((r,i)=>{const tr=document.createElement('tr');if(i===traceIndex)tr.className='current';[r.step,r.line,r.statement].forEach(v=>{const td=document.createElement('td');td.textContent=String(v);tr.appendChild(td);});tr.addEventListener('click',()=>selectTrace(i));trace.appendChild(tr);});
  $('pw-trace-position').textContent=rows.length?('Trace event '+(traceIndex+1)+' of '+rows.length):'Run a program to create a trace.';
  $('pw-prev').disabled=traceIndex<=0;$('pw-next').disabled=traceIndex<0||traceIndex>=rows.length-1;
- if(rows[traceIndex])renderVariables(rows[traceIndex].variables);
+ if(rows[traceIndex])renderVariables(rows[traceIndex].beforeVariables,rows[traceIndex].variables);
 }
 function selectTrace(i){traceIndex=i;renderTrace();}
 function run(){
@@ -40,16 +41,16 @@ function run(){
  const ds=(result.diagnostics||[]).slice();if(result.error)ds.unshift(Object.assign({severity:'error'},result.error));
  let style=[];try{style=window.PseudocodeLexer?window.PseudocodeLexer.lintStyle(source.value):[];}catch(e){}style.forEach(d=>ds.push(d));
  if(!ds.length)diagnostics.textContent='No syntax, semantic or style diagnostics.';else ds.forEach(d=>{const p=document.createElement('p');p.className=d.severity==='warning'?'warning':'error';p.textContent=(d.severity||'info').toUpperCase()+' · Line '+(d.line||1)+', column '+(d.column||1)+' · '+(d.message||d.code);diagnostics.appendChild(p);});
- renderVariables(result.variables);renderTrace();
+ renderVariables(result.variables,result.variables);renderTrace();
  const filesOut=$('pw-files-output');filesOut.textContent='';const saved=result.files||{};Object.keys(saved).forEach(name=>{const p=document.createElement('p');p.textContent=name+': '+saved[name].join('\n');filesOut.appendChild(p);});
  if(!Object.keys(saved).length)filesOut.textContent='No virtual files were created or changed.';
  try{const o=JSON.parse(localStorage.getItem('cs-sim')||'{}');o.p2s11=Array.isArray(o.p2s11)?o.p2s11:[];['pseudocode-checker','pseudocode-runtime'].forEach(k=>{if(!o.p2s11.includes(k))o.p2s11.push(k);});localStorage.setItem('cs-sim',JSON.stringify(o));window.dispatchEvent(new Event('p2-tool-used'));}catch(e){}
 }
 $('pw-run').addEventListener('click',run);
 $('pw-load').addEventListener('click',()=>{const name=$('pw-example').value;source.value=examples[name]||examples['Running total'];output.textContent='Example loaded. Add inputs if required, then run it.';showMessage(status,'Ready to run.','');});
-$('pw-reset').addEventListener('click',()=>{lastResult=null;traceIndex=-1;output.textContent='';diagnostics.textContent='';renderVariables([]);renderTrace();$('pw-files-output').textContent='';showMessage(status,'Workspace reset. Your source code is unchanged.','');});
+$('pw-reset').addEventListener('click',()=>{lastResult=null;traceIndex=-1;output.textContent='';diagnostics.textContent='';renderVariables([],[]);renderTrace();$('pw-files-output').textContent='';showMessage(status,'Workspace reset. Your source code is unchanged.','');});
 $('pw-prev').addEventListener('click',()=>selectTrace(Math.max(0,traceIndex-1)));
 $('pw-next').addEventListener('click',()=>selectTrace(Math.min((lastResult.trace||[]).length-1,traceIndex+1)));
 $('pw-example').addEventListener('change',()=>$('pw-load').click());
-source.value=examples['Running total'];renderVariables([]);renderTrace();
+source.value=examples['Running total'];renderVariables([],[]);renderTrace();
 })();
