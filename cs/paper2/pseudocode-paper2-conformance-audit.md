@@ -196,3 +196,8 @@ These are acceptance criteria only. They have not been executed because parser, 
 
 - **Task-specific DATE format:** the guide says dates are normally dd/mm/yyyy but the question may state a format explicitly. The current lexer recognises only strict dd/mm/yyyy. A configurable date-format option is required before claiming full conformance for all task-stated formats. SEM32 now records this as an implementation gap; do not claim it is supported yet.
 - **Built-in semantics:** SEM36 adds the guide's concrete string-function examples and the rule that LCASE/UCASE return non-applicable characters unchanged. SEM37 flags negative INT behaviour for explicit policy because the guide defines the integer part but illustrates only a positive argument.
+
+
+## Final audit actions and current blockers — 4 December 2026
+
+The 50-case lexer inventory is complete. Remaining work is not more keyword counting: implement the parser and execute positive/negative cases for every grammar production; execute SEM01–SEM37; add configurable DATE literal formats (the current lexer supports only dd/mm/yyyy); resolve the syllabus FILE type/declaration mismatch without inventing syntax; add the exam-style case lint; and complete a deeper accuracy review of the Paper 2 notes' algorithm and software-development content. The 37 SEM cases are planned acceptance tests, not passing tests. The parser, AST, semantic analyser and interpreter remain unimplemented.
