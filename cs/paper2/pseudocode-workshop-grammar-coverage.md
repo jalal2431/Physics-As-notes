@@ -181,3 +181,8 @@ Added parser regressions for blank/comment-only separators, leading/doubled para
 ## DATE format casing integration
 
 The configurable DATE format option now normalises format tokens to lowercase before validation. This accepts uppercase/mixed-case task formats such as DD/MM/YYYY as well as lowercase forms. Supported structure remains exactly one dd, one mm and one yyyy token in any order, with two consistent separators chosen from /, - or .; arbitrary token spellings or mixed separators are rejected. Parser.parse(source, { dateFormat }) passes the option through to the lexer. Latest direct suites: lexer **77/77**, parser **81/81**.
+
+
+## Insert-supplied function registry gap
+
+The notes now teach that the Insert may provide functions beyond the guide's core set, including date functions. The parser already accepts these as ordinary function calls. The future semantic analyser must load the active Insert signatures, enforce their exact argument and return types, and must not assume that historical functions are available in every paper. SEM49–SEM53 document these requirements; none are implemented or passing yet.
