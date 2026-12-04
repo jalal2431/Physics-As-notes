@@ -206,8 +206,8 @@ $('flow-reset').addEventListener('click',()=>{flowStep=-1;flowResult=null;render
 function arrayValues(){return $('array-values').value.split(',').map(x=>Number(x.trim())).filter(Number.isFinite).slice(0,20);}
 function renderArray(){const a=arrayValues();if(!a.length){$('array-cells').innerHTML='';$('array-output').textContent='Enter at least one numeric array element.';return;}const i=Math.max(0,Math.min(a.length-1,Number($('array-index').value)||0));$('array-index').max=String(a.length-1);$('array-index').value=String(i);$('array-cells').innerHTML=a.map((v,j)=>'<div class="array-cell '+(j===i?'selected':'')+'"><small>Index '+j+'</small><b>'+v+'</b></div>').join('');$('array-output').textContent='Array['+i+'] = '+a[i]+' · '+a.length+' element'+(a.length===1?'':'s')+' · valid indexes 0 to '+(a.length-1)+'.';}
 $('array-values').addEventListener('input',()=>{renderArray();markTool('p2s10','array-inspector');});$('array-index').addEventListener('input',()=>{renderArray();markTool('p2s10','array-inspector');});
-$('array-first').addEventListener('click',()=>{$('array-index').value='0';renderArray();});
-$('array-last').addEventListener('click',()=>{$('array-index').value=String(Math.max(0,arrayValues().length-1));renderArray();});
+$('array-first').addEventListener('click',()=>{$('array-index').value='0';renderArray();markTool('p2s10','array-inspector');});
+$('array-last').addEventListener('click',()=>{$('array-index').value=String(Math.max(0,arrayValues().length-1));renderArray();markTool('p2s10','array-inspector');});
 
 /* Bubble sort: one adjacent comparison per click. */
 let sortA=[],sortI=0,sortJ=0,sortFinished=false,lastPair=null;
