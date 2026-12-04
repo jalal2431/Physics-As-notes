@@ -540,3 +540,11 @@ This strengthens PR37/PR38 negative evidence but does not complete PR01–PR68. 
 - Updated PR10, PR11 and PR13 from indirect to direct lexical evidence. PR16 remains indirect because `digit` is a scanner helper exercised through complete numeric token cases.
 - Latest direct-source suites: lexer **81/81**, parser **118/118**, semantic analyser **122/122** (**321/321** total, zero failures). Tests were run against fetched committed source in an isolated JavaScript runtime, not CI.
 - Latest workshop branch commit: `4a2dc16eecfa4fe64b679665592beb3e651977d6`. No merge, deployment, runtime implementation or production modification.
+
+
+## Section 25 — Expression precedence and associativity audit — 4 December 2026
+
+- Added five direct parser tests for multiplication-before-addition, left-associative subtraction, NOT/relational binding, AND-before-OR, and rejection of unparenthesised chained relational comparisons.
+- Updated grammar, grammar coverage and parser test plan. These tests assert the documented workshop convention; Cambridge does not publish a complete mandatory precedence table for every logical operator, so teaching examples should continue to use parentheses for compound Boolean expressions.
+- Latest direct-source suites: lexer **81/81**, parser **123/123**, semantic analyser **122/122** (**326/326** total, zero failures). Executed against fetched committed source in an isolated JavaScript runtime; no CI claim.
+- Latest workshop branch commit: `8871b27694ad505a2a01d27cede7cf41e226e2b1`. No production merge/deployment or runtime implementation.
