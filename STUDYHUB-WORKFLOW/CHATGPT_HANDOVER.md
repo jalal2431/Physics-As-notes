@@ -26,28 +26,28 @@
 
 ## Pseudocode workshop status
 
-- Work is isolated on `cs/pseudocode-workshop`; latest branch head at this checkpoint: `96b0aa1795cdc4abec8e5e1815f581991c2bbc66`.
+- Work is isolated on `cs/pseudocode-workshop`; verify the current branch head from GitHub before editing. The current parser/lexer/test SHAs are recorded in the latest checkpoint below.
 - Product specification, formal grammar and 31 end-to-end acceptance vectors are saved under `cs/paper2/pseudocode-workshop-*.md`.
 - A production-by-production positive/negative parser test matrix is saved at `cs/paper2/pseudocode-workshop-grammar-coverage.md`. A detailed parser conformance plan is saved at `cs/paper2/pseudocode-workshop-parser-test-plan.md`, with expression AST cases EX01–EX20, DATE/division cases DT01–DT10, signed-constant cases SG01–SG12, CASE cases CS01–CS15 and nested-block cases NB01–NB10. It also specifies statement-sequence, top-level separator, source-span and parser-recovery assertions.
 - A standalone lexer prototype exists at `cs/paper2/pseudocode-lexer.js`; regression suite: `cs/paper2/pseudocode-lexer-tests.js`.
-- The saved source and tests were executed together in an isolated JavaScript runtime: **46/46 tests passed**. Added edge cases cover CR-only newlines/comments, Gregorian century leap years, DATE year 0001, DATE punctuation boundaries, malformed DATE-shaped identifier suffixes, TRUE/FALSE token classes and numeric overflow/underflow boundaries.
+- Latest verified direct suites: lexer **71/71**, parser **62/62**; see the newest checkpoint below for the exact re-fetched SHA values. Added edge cases cover CR-only newlines/comments, Gregorian century leap years, DATE year 0001, DATE punctuation boundaries, malformed DATE-shaped identifier suffixes, TRUE/FALSE token classes and numeric overflow/underflow boundaries.
 - Lexer supports keywords/operators, identifiers, numeric/CHAR/STRING/DATE literals, comments, source positions, line continuations inside parentheses and square brackets, valid calendar dates, and exactly one Unicode code point in CHAR literals.
 - The guide lists six basic scalar types (INTEGER, REAL, CHAR, STRING, BOOLEAN, DATE), and its text-file syntax uses a filename string literal or STRING variable. However, AS syllabus §10.1 also lists FILE among pseudocode data types. This wording/syntax mismatch remains unresolved; the current lexer leaves FILE as an ordinary identifier because the guide shows no FILE-typed declaration. Do not claim the discrepancy is settled.
 - Grammar/runtime design records explicit workshop conventions for logical precedence, negative DIV/MOD, typed INPUT, OUTPUT/WRITEFILE formatting and debugger stepping. These are clearly distinguished from Cambridge requirements. The grammar was corrected so negative constants match the actual minus-token + unsigned-number lexer output, CASE branches are explicitly non-empty, and top-level/block statement sequences have explicit NEWLINE boundaries. Blank lines and comment-only lines are accepted between statements; LF, CRLF and CR are explicitly defined. A static EBNF consistency check reports 68 productions and zero unresolved lower-case references; the grammar's newline rule directly matches the lexer's normalised NEWLINE token. INTEGER and REAL token range limits are documented and tested.
-- **Not implemented:** parser, AST builder, semantic analyser, interpreter, execution worker, editor UI, debugger or deployment. The 31 end-to-end vectors have not yet been executed. No CI run is claimed.
+- **Implemented:** lexer and recursive-descent syntax parser with AST nodes and structured diagnostics. **Not implemented:** semantic analyser, interpreter/runtime, execution worker, editor UI, debugger or deployment. No CI run is claimed.
 
 ## Next actions
 
 1. Continue the grammar and runtime-semantics audit against the official 2027–2029 pseudocode guide and the four completed chapter notes.
 2. Resolve/document the remaining decisions: logical operator precedence, negative DIV/MOD convention, DATE/CHAR input validation, deterministic OUTPUT/WRITEFILE formatting and debugger step granularity.
 3. Add lexer regression cases for any remaining lexical forms found during the audit.
-4. Only after the grammar gate is closed, implement a source-located recursive-descent parser and AST. Do not execute student code with `eval`, `Function` or JavaScript.
-5. Run parser tests against every grammar production and invalid example before implementing the bounded interpreter.
+4. Continue expanding automated parser tests against PR01–PR68 and keep semantic/runtime cases in SEM01–SEM48 separate. Do not claim exhaustive grammar conformance until mapped.
+5. Implement semantic analysis and a bounded interpreter only after the grammar and semantics gates are reviewed. Do not execute student code with `eval`, `Function` or JavaScript.
 6. Keep execution local and sandboxed, with virtual in-memory text files and explicit limits. Do not add cloud execution, paid APIs, source-code sync, database changes or production deployment.
 
 ## Resume phrase
 
-**Resume StudyHub from this handover. Continue the Cambridge 9618 Paper 2 quality-first workflow, verify the repository state, and finish the pseudocode workshop grammar/semantics audit before implementing the parser.**
+**Resume StudyHub from this handover. Continue the Cambridge 9618 Paper 2 quality-first workflow, verify the repository state, expand parser conformance tests against the 68-production matrix, and complete the semantic/runtime audit without touching Paper 1 or production.**
 
 ## Paper 2 pseudocode guide audit — 4 December 2026
 - Completed a first cross-check of the official 2027–2029 pseudocode guide against Paper 2 syllabus Sections 9–12. Detailed audit is saved in cs/paper2/pseudocode-paper2-conformance-audit.md on the workshop branch and Section 40 of cs/paper2/RESEARCH.md.
@@ -264,3 +264,11 @@
 - Full ascending bubble-sort program parses; isolated IF fragments are intentionally incomplete teaching snippets.
 - PR01–PR68 remains the planned production-level conformance matrix. The 59 parser tests are not exhaustive production-by-production positive/negative coverage.
 - DATE formats: explicit task context is passed as `PseudocodeParser.parse(source, {dateFormat})`; accepts `dd`, `mm`, `yyyy` exactly once in any order with consistent `/`, `-` or `.` separator; default `dd/mm/yyyy`. Never infer locale.
+
+
+## Current source-of-truth checkpoint — 4 December 2026
+- Paper boundary: Paper 2 assesses Sections 9–12; Paper 3 assesses 13–18; Paper 4 assesses 19–20. Workshop excludes Paper 4 OOP and all non-Paper-2 A Level guide syntax. Paper 2 retains record syntax, text-file handling and conceptual ADT coverage; stack/queue/linked-list pseudocode implementation is not required.
+- Syllabus version: the 2027–2029 syllabus update identifies Version 2 (December 2025); it clarifies paper routes and calculator use on page 11. The linked base subject-content PDF is labelled Version 1 and should be used with the Version 2 update. Pseudocode guide remains Version 1 (September 2024).
+- Parser now supports `CALL Beep` without parentheses because this exact form appears in the guide's CASE example; it also retains `CALL Beep()` and argument-bearing calls. Exact CASE and text-file examples are covered by parser tests.
+- Latest direct tests: lexer **71/71**, parser **62/62**. Chapter integration from the current four chapter Markdown files: 210 text fences = 167 complete programs + 13 expressions + 3 expression lists + 27 intentionally schematic/incomplete/non-source teaching examples.
+- Parser is syntax-only. Semantic analysis/interpreter/runtime, file lifecycle execution, debugger and UI are not implemented. PR01–PR68 remains the parser coverage backlog; SEM01–SEM48 remain semantic/runtime acceptance requirements.
