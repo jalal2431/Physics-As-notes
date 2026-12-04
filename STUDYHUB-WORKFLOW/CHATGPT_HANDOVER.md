@@ -883,3 +883,11 @@ Four context-dependent data-structure answers were tested with their stated surr
 - Supporting files include `cs/app.js`, `cs/chapter.js`, `cs/communication.js`, `cs/hardware.js`, `cs/processor-fundamentals.js`, `cs/sync.js`, and `cs/cs.css`. The branch README says guest/local progress works without the CS Supabase migration, while account cloud reads/writes require `source/cs/supabase/migrations/20261202000000_cs_tables.sql`. Do not apply that migration or alter Supabase without explicit approval; deployment checks must account for this dependency.
 - Initial Chapter 1 text review found the expected coverage of binary prefixes, number systems, BCD, signed representations/overflow, character encoding, bitmap/vector graphics, sound sampling and compression/RLE. Detailed calculation checks, interactive-tool behaviour and examiner-style practice review remain outstanding. Chapters 2–4 still need the same detailed audit.
 - No Paper 1 files were edited. No merge, deployment, database migration or production change was made.
+
+
+## Paper 1 Chapter 4 correction — 4 December 2026
+
+- During the Chapter 4 audit, the key-instruction table described `LDM #n` as accepting denary/binary/hexadecimal values, but Cambridge's example instruction set specifies `LDM #n` and separately defines `#` as denary, `B` as binary and `&` as hexadecimal. The page also compressed the distinct memory-address and immediate forms of ADD/SUB into one row.
+- Corrected `cs/processor-fundamentals.html` on `cs/notes-quality-upgrade` at new head `d03a9325599e57e1a2d95531a48d48aaf4066a7e`: separated ADD/SUB address and immediate forms, clarified LDM/LDR/CMP immediate denary operands, and added the numeric-prefix key. Checked against Cambridge 2027–2029 Version 3 syllabus PDF pp. 21–22, §4.2–4.3: https://www.cambridgeinternational.org/Images/721397-2027-2029-syllabus.pdf.
+- Branch still has 258 paths; comparison with main still shows only 12 differing tree entries, all within `cs/`. No paths were added or removed.
+- The Paper 1 audit is ongoing. No merge, deployment, database migration or production change was made.
