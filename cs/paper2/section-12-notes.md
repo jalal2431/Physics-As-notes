@@ -1844,7 +1844,7 @@ A program must:
 
 `ReadOrder` supplies `OrderTotal : REAL` and `IsMember : BOOLEAN` to Main, and `ValidateOrder` checks them. Main then calls `CalculateFinalCost`, passing both values. The function returns `FinalCost : REAL`, which is passed to `DisplayResult`.
 
-Inside `CalculateFinalCost`, the program calls **either** `ApplyDiscount` or `KeepStandardPrice`, depending on `IsMember`. Both alternative modules receive `OrderTotal : REAL` and return `FinalCost : REAL`.
+Inside `CalculateFinalCost`, the program calls **either** `ApplyDiscount` or `KeepStandardPrice`, depending on `IsMember`. Both alternative modules are functions: each receives `OrderTotal : REAL` and returns `FinalCost : REAL`.
 
 Draw or describe a suitable structure chart. Include the selection symbol and show the direction and type of every parameter/return marker.
 
