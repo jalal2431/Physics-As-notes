@@ -136,3 +136,8 @@ Added `PseudocodeLexer.lintStyle(source, options)`. It reports non-blocking warn
 ## 47. Complete EBNF production test traceability — 4 December 2026
 
 Added a 68-row positive/negative test matrix (PR01–PR68) to the parser test plan, matching every named EBNF production in order. Helper productions may be exercised through enclosing constructs but must be identified in test reports. These are planned parser cases, not executed tests. The implementation gate remains closed until the cases are automated or a specific non-independent negative case is justified. The lexer regression suite now passes 59/59 after configurable DATE support and non-blocking keyword-case lint; this is not parser coverage.
+
+
+## 48. Mixed-case identifier presentation lint — 4 December 2026
+
+Extended the style linter to warn on multi-character identifiers lacking both uppercase and lowercase letters (`STYLE_IDENTIFIER_MIXED_CASE`), while accepting PascalCase/camelCase and exempting single-character conventional identifiers. Parsing and case-insensitive identifier identity are unchanged. Direct lexer suite: 62/62 passed.
