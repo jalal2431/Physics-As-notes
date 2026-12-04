@@ -352,3 +352,11 @@
 - Parser remains syntax-only. Semantic analyser/interpreter/runtime, file execution, debugger, worker and production deployment are not implemented. SEM01–SEM48 are still planned; PR01–PR68 has a separate traceability matrix and is not claimed exhaustive.
 - FILE declaration syntax remains unresolved: syllabus §10.1 lists FILE, but the guide shows filename STRING literals/variables and no FILE-typed declaration. Do not invent a syntax.
 - No CI run or browser visual acceptance is claimed.
+
+
+## Final linked-list scope and repository checkpoint — 4 December 2026
+- Section 10's linked-list explanation now explicitly states that Paper 2 uses parallel arrays and an INTEGER Start index; this is not the A Level POINTER data type. Markdown and HTML both updated.
+- Latest notes branch head before this handover update: `7f1d5e96d93ad9a13918ad995bf10a3b3e3b100b`. Workshop branch head: `66bb3fd530ddd9289f37c013437dff9f9548d3fe`.
+- Latest Section 10 Markdown SHA `027f8a962355778c93eaf56efceddfab868bb8ff`; Section 10 HTML SHA `964250663e21ee8c59727382792bdf4197d15aac`.
+- Syllabus coverage audit SHA `ca89d70af9d3c0a209ea45266137c5467920566b`; examiner trends SHA `524a4e410346f9781f250a77453e252d94e6a4bc`.
+- Latest test baseline remains lexer **72/72**, parser **80/80**; 68 grammar productions; 103 original practice questions; 13/13 vector source examples parse.
