@@ -238,4 +238,9 @@ These tests strengthen PR41/PR57 and aggregate semantic checks. The wider produc
 
 ## REPEAT and CASE semantic-flow tests — 4 December 2026
 
-The semantic suite now has **118/118** passing cases. Added CASE filename alias branch-merge tests and REPEAT lifecycle cases for its mandatory first iteration, a possible second iteration, and the literal TRUE termination case. This is bounded static flow analysis, not runtime simulation.
+The semantic suite now has **120/120** passing cases. Added CASE filename alias branch-merge tests and REPEAT lifecycle cases for its mandatory first iteration, a possible second iteration, and the literal TRUE termination case. This is bounded static flow analysis, not runtime simulation.
+
+
+## Branch-sensitive BYREF alias merge update — 4 December 2026
+
+The semantic analyser now stores routine parameter alias bindings in the branch-merged file state. BYREF changes in one branch cannot leak into another branch; identical branch outcomes remain definite, conflicting outcomes become unknown. Added two regression cases. Semantic suite: **120/120**; parser: **101/101**; lexer: **77/77**.
