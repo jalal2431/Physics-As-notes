@@ -15,5 +15,5 @@ function paint(){
 }
 const btn=el('p2-chapter-mark');
 if(btn)btn.addEventListener('click',()=>{const o=read();o[section]=Array.isArray(o[section])?o[section]:[];if(!o[section].includes('overview'))o[section].push('overview');localStorage.setItem('cs-sec',JSON.stringify(o));paint();});
-window.addEventListener('storage',paint);window.addEventListener('cs-status',paint);paint();
+window.addEventListener('storage',paint);window.addEventListener('cs-status',paint);window.addEventListener('p2-tool-used',paint);paint();
 })();
