@@ -19,7 +19,7 @@
 ### Latest verified state — quality-first consolidation phase (4 December 2026)
 
 - **Quality is the priority.** Continue detailed content, source, conformance and consistency audits; do not rush to merge. The user has deferred browser acceptance tests until the later stage.
-- **Paper 1 source:** `cs/notes-quality-upgrade`. Its 11 changed CS source files have been compared blob-for-blob with the corresponding files on `cs/paper2-notes`; all 11 now match exactly. This includes the corrected Chapter 4 instruction table and the accompanying explanation of `#`, `B` and `&` numeric prefixes.
+- **Paper 1 source:** `cs/notes-quality-upgrade`. Its 12 changed CS source files have been compared blob-for-blob with the corresponding files on `cs/paper2-notes`; all 12 now match exactly. This includes the corrected Chapter 4 instruction table and the accompanying explanation of `#`, `B` and `&` numeric prefixes.
 - **Paper 2 notes:** `cs/paper2-notes` is the current content/integration base. It contains the latest Section 9–12 notes, HTML, research log and handover.
 - **Pseudocode workshop:** `cs/pseudocode-workshop` contains the 17 workshop-specific source/design/test files. Its older Paper 2 chapter notes must not overwrite the newer versions on `cs/paper2-notes`. Workshop research logs also need a deliberate reconciliation so neither research history is lost.
 - **Recorded direct-source tests:** lexer 81/81, parser 123/123 and static semantic analyser 167/167 (371 total) in the latest execution record in the workshop conformance audit. Current committed test sources contain 81, 123 and 167 named cases respectively. This turn re-ran all three suites in an isolated JavaScript runtime: 371/371 passed, zero failures. These are not GitHub Actions/CI results.
