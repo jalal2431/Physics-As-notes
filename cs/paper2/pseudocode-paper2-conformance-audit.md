@@ -439,3 +439,8 @@ Latest direct-source suites: lexer **81/81**, parser **123/123**, semantic analy
 The optional active-Insert registry is now validated before signatures are registered. Invalid registry shapes, names, missing fields, unsupported scalar types, and empty parameter unions produce SEM015 rather than silently disappearing or entering the registry as unknown types. SEM014 remains reserved for file-identifier and file-lifecycle diagnostics. Guide/core-function collisions continue to produce SEM013. This validates the analyser's metadata input contract; it does not claim that a particular examination's Insert has been retrieved or verified.
 
 Six new negative regressions pass. Latest direct-source suites: lexer **81/81**, parser **123/123**, semantic analyser **167/167** (**371/371** total, zero failures). Not CI.
+
+
+## Semantic diagnostic-code separation — 4 December 2026
+
+Insert metadata validation uses **SEM015**. **SEM014** remains reserved for file-identifier and file-lifecycle diagnostics. This separation was added after detecting that the first implementation reused SEM014 and would have made unrelated errors ambiguous. Six Insert metadata tests assert SEM015; existing file-operation tests retain SEM014. Current direct-source suites: **371/371**, not CI.
