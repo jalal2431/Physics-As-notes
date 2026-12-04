@@ -475,6 +475,42 @@ ENDWHILE</code></pre>
 <ul><li>the inner loop performs adjacent comparisons;</li><li>the outer loop repeats passes;</li><li>reducing the number of passes or comparisons reduces work;</li><li>an early-stop flag can finish sooner when no swaps are needed.</li></ul>
 <p>Do not write only “the second algorithm is faster” without explaining why.</p>
 <hr>
+<h2 id="48-sorting-paired-data-and-using-an-early-exit-loop">4.8 Sorting paired data and using an early-exit loop</h2>
+<p>Sometimes one array stores a <strong>key value</strong> while another stores information that belongs to that value. If the readings are sorted, the identifiers must move with them; otherwise the final list associates readings with the wrong sensors.</p>
+<p>Example: sort five readings into ascending order, stopping early if a complete pass makes no swaps.</p>
+<pre><code class="language-text">DECLARE SensorReading : ARRAY[1:5] OF INTEGER
+DECLARE SensorID : ARRAY[1:5] OF STRING
+DECLARE Swapped : BOOLEAN
+DECLARE Pass : INTEGER
+DECLARE Index : INTEGER
+DECLARE TempReading : INTEGER
+DECLARE TempID : STRING
+CONSTANT N = 5
+
+Swapped ← TRUE
+Pass ← 1
+
+WHILE Pass &lt; N AND Swapped = TRUE
+    Swapped ← FALSE
+    FOR Index ← 1 TO N - Pass
+        IF SensorReading[Index] &gt; SensorReading[Index + 1] THEN
+            TempReading ← SensorReading[Index]
+            SensorReading[Index] ← SensorReading[Index + 1]
+            SensorReading[Index + 1] ← TempReading
+
+            TempID ← SensorID[Index]
+            SensorID[Index] ← SensorID[Index + 1]
+            SensorID[Index + 1] ← TempID
+
+            Swapped ← TRUE
+        ENDIF
+    NEXT Index
+    Pass ← Pass + 1
+ENDWHILE</code></pre>
+<ol><li>The outer WHILE loop stops when no swaps occur.</li><li>The inner FOR loop compares adjacent elements.</li><li>The inner upper bound decreases because the largest values are already in their final positions.</li><li>Swapped is reset before each pass and becomes TRUE only when a swap occurs.</li><li>Both SensorReading and SensorID are swapped together.</li><li>With five elements, the first inner pass ends at index 4, not 5, because Index + 1 must remain valid.</li></ol>
+<p>If the task asks for descending order, reverse the comparison. Use the bounds supplied by the question rather than assuming five.</p>
+<p><strong>Examiner-report connection:</strong> the May/June 2025 Paper 22 report described lost marks where candidates used one loop instead of two, chose the wrong outer-loop structure, failed to decrease the inner bound, omitted the stop condition, or swapped the key without its associated identifier.</p>
+<hr>
 <h2 id="5-searching-linear-search">5. Searching — linear search</h2>
 <h3 id="51-what-is-searching">5.1 What is searching?</h3>
 <p><strong>Searching</strong> means looking through stored data to find a particular value or item.</p>
@@ -851,15 +887,15 @@ Index 3: A → Index 5: B → Index 2: X → Index 1: C → NULL (0)</code></pre
 <h3 id="121-data-types-and-records">12.1 Data types and records</h3>
 <ul><li>Choose the type based on what the value represents, not just how it looks when displayed.</li><li>Distinguish CHAR from STRING.</li><li>Preserve leading zeros in codes by using STRING when the value is an identifier rather than a quantity.</li><li>Use REAL when a fractional part is possible.</li><li>Use BOOLEAN for true/false status.</li><li>Use DATE for calendar dates.</li><li>In a record declaration, include every required field with a suitable type.</li><li>Use dot notation to access a field.</li><li>For an array of records, use the index and the field name: <code>Loan[Index].StudentID</code>.</li></ul>
 <h3 id="122-arrays">12.2 Arrays</h3>
-<ul><li>Calculate the number of elements using upper bound − lower bound + 1.</li><li>State the lower and upper bounds clearly.</li><li>Use the correct number of indices.</li><li>Use nested loops for a full 2D traversal.</li><li>Initialise counters and totals before processing.</li><li>Check that the loop limits do not skip the first or final element.</li><li>For arrays of records, use dot notation after the array index.</li></ul>
+<ul><li>Calculate the number of elements using upper bound − lower bound + 1.</li><li>State the lower and upper bounds clearly.</li><li>Use the correct number of indices.</li><li>Use one pair of square brackets with comma-separated indices, e.g. <code>Data[Row, Column]</code>; do not use double brackets or parentheses.</li><li>Use nested loops for a full 2D traversal.</li><li>Initialise counters and totals before processing.</li><li>Check that the loop limits do not skip the first or final element.</li><li>For arrays of records, use dot notation after the array index.</li></ul>
 <h3 id="123-bubble-sort">12.3 Bubble sort</h3>
-<ul><li>Compare adjacent elements, not random pairs.</li><li>Swap only when the comparison condition is true.</li><li>Use a temporary variable to avoid losing a value.</li><li>Check the inner loop bound carefully.</li><li>Remember that each pass places another extreme value in its final position.</li><li>For descending order, reverse the comparison operator.</li><li>If asked about efficiency, explain the number of comparisons/passes or how an early-stop flag reduces unnecessary passes.</li></ul>
+<ul><li>Compare adjacent elements, not random pairs.</li><li>Swap only when the comparison condition is true.</li><li>Use a temporary variable to avoid losing a value.</li><li>Check the inner loop bound carefully.</li><li>Remember that each pass places another extreme value in its final position.</li><li>For descending order, reverse the comparison operator.</li><li>For early exit, use a WHILE-controlled outer loop, a FOR-controlled inner loop, a decreasing bound and a swap flag.</li><li>If values have associated identifiers or records, swap the associated data as well as the key value.</li><li>If asked about efficiency, explain the number of comparisons/passes or how an early-stop flag reduces unnecessary passes.</li></ul>
 <h3 id="124-linear-search">12.4 Linear search</h3>
 <ul><li>Check elements one at a time.</li><li>Do not assume the array is sorted.</li><li>Initialise Found to FALSE.</li><li>Stop when the target is found if only one match is required.</li><li>Check the upper bound before accessing the next element.</li><li>Handle the not-found case.</li><li>If the task asks for all matches, do not stop at the first match.</li></ul>
 <h3 id="125-files">12.5 Files</h3>
-<ul><li>Open the file in the correct mode.</li><li>Use a STRING variable for a line read from a text file.</li><li>Test EOF before reading the next line.</li><li>Read each line once.</li><li>Close every file after use.</li><li>Remember that WRITE replaces existing contents; APPEND preserves them.</li><li>If a line contains multiple fields, identify how they are separated.</li><li>Explain delimiter collision if a data field may contain the chosen separator.</li></ul>
+<ul><li>Open the file in the correct mode.</li><li>Use a STRING variable for a line read from a text file.</li><li>Test EOF before reading the next line.</li><li>Read each line once.</li><li>Close every file after use, including before reopening it in another mode.</li><li>Include the file identifier in every EOF and CLOSEFILE statement.</li><li>Quote a literal filename, but do not put quotation marks around a STRING variable that already contains the filename.</li><li>Remember that WRITE replaces existing contents; APPEND preserves them.</li><li>If a line contains multiple fields, identify how they are separated.</li><li>Explain delimiter collision if a data field may contain the chosen separator.</li></ul>
 <h3 id="126-adts">12.6 ADTs</h3>
-<ul><li>Stack = LIFO.</li><li>Queue = FIFO.</li><li>Linked list = nodes connected using links.</li><li>Do not confuse the front and rear of a queue.</li><li>Do not confuse the top of a stack with the bottom.</li><li>A linked list&#39;s Start identifies the first node; a null link identifies the end.</li><li>When describing an array implementation, identify what each array stores and what the index/link variable represents.</li><li>Do not write full ADT implementation pseudocode as though it is required by the current syllabus.</li></ul>
+<ul><li>Stack = LIFO.</li><li>Queue = FIFO.</li><li>Linked list = nodes connected using links.</li><li>Do not confuse the front and rear of a queue.</li><li>Do not confuse the top of a stack with the bottom.</li><li>A linked list&#39;s Start identifies the first node; a null link identifies the end.</li><li>When describing an array implementation, identify what each array stores and what the index/link variable represents.</li><li>Apply the ADT to the scenario: describe actual data movement and how Top, Front and Rear change, rather than only defining LIFO/FIFO.</li><li>Do not write full ADT implementation pseudocode as though it is required by the current syllabus.</li></ul>
 <hr>
 <h2 id="13-original-exam-style-practice">13. Original exam-style practice</h2>
 <p>These questions are original practice for this chapter. They are not copied from Cambridge examination papers. The suggested marks are practice guidance.</p>
@@ -1234,6 +1270,13 @@ OUTPUT HotCount</code></pre>
 <details>
 <summary>Suggested answer and marking guidance</summary>
 <p>(a) Change <code>Data[4]</code> to X.   (b) No. The node remains in the same position in the linked list, so its link and the links to it do not need to change.</p>
+</details>
+<h3 id="question-31-bubble-sort-with-associated-data-8">Question 31 — Bubble sort with associated data [8]</h3>
+<p>A system stores five sensor readings in an INTEGER array called SensorReading. The corresponding sensor identifiers are stored at the same indexes in a STRING array called SensorID.</p>
+<p>Write pseudocode to sort the readings into ascending order using bubble sort. Your algorithm must:</p>
+<ul><li>use a conditional outer loop that stops when a complete pass makes no swaps;</li><li>use a count-controlled inner loop;</li><li>reduce the inner-loop upper bound after each pass;</li><li>keep every sensor identifier paired with its reading.</li></ul>
+<details><summary>Suggested answer and marking guidance</summary>
+<p>Use the algorithm in Section 4.8. Award marks for initialising the swap flag and pass counter, using a WHILE-controlled outer loop, resetting the flag before each pass, using a FOR loop with a decreasing upper bound, comparing adjacent readings, swapping both readings and identifiers, setting the flag after a swap, and stopping when no swaps occur or all required passes are complete.</p>
 </details>
 <h2 id="14-quick-revision-sheet">14. Quick revision sheet</h2>
 <h3 id="data-types">Data types</h3>
