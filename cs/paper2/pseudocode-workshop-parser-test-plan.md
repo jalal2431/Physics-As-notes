@@ -299,7 +299,7 @@ The current grammar has **68 named productions**. Every production must have at 
 | PR23 | `variableDeclaration` | DECLARE Count : INTEGER | missing identifier, colon or type |
 | PR24 | `typeReference` | scalar, array or declared record type | missing type reference |
 | PR25 | `scalarType` | INTEGER / REAL / CHAR / STRING / BOOLEAN / DATE | unsupported scalar type token; FILE declaration remains blocked pending clarification |
-| PR26 | `arrayType` | ARRAY[1:10] OF INTEGER | missing bound, colon, closing bracket or OF |
+| PR26 | `arrayType` | ARRAY[1:10] OF INTEGER or ARRAY[1:10, 1:5] OF INTEGER | missing bound, colon, closing bracket or OF; reject 3D arrays because AS Paper 2 requires 1D/2D only |
 | PR27 | `arrayElementType` | INTEGER or record type identifier | malformed element type |
 | PR28 | `bound` | integer expression such as 1 or N + 1 | real or Boolean bound rejected semantically |
 | PR29 | `recordTypeDeclaration` | TYPE Student ... ENDTYPE | missing field or ENDTYPE |
@@ -331,7 +331,7 @@ The current grammar has **68 named productions**. Every production must have at 
 | PR55 | `writeFileStatement` | WRITEFILE F, Text | missing expression or malformed target |
 | PR56 | `closeFileStatement` | CLOSEFILE F | missing file identifier |
 | PR57 | `assignable` | A, A[I], Student.Score, A[I].Score | literal or function-call result as assignment target |
-| PR58 | `arraySubscript` | [I] or [I, J] | missing index or bracket |
+| PR58 | `arraySubscript` | [I] or [I, J] | missing index/bracket or three-or-more indices (AS Paper 2 supports 1D/2D only) |
 | PR59 | `fieldAccess` | .Score | dot without field identifier |
 | PR60 | `primaryExpression` | literal, identifier, call or parenthesised expression | empty parentheses or unsupported primary |
 | PR61 | `unaryExpression` | -A or primary expression | dangling unary minus |
@@ -385,3 +385,8 @@ All 27 failures were inspected. No complete pseudocode program block failed pars
 ## Parser regression update — 4 December 2026
 
 The parser regression suite now has **48/48 passing** after adding standalone expression and expression-list APIs, explicit continuation-line parsing, and enforcement of line breaks before block terminators. The lexer suite now has **69/69 passing** after continuation-line tokenisation. The parser suite remains a partial production coverage suite; PR01–PR68 are still the exhaustive planned test matrix.
+
+
+## Array dimensionality conformance rule
+
+The parser now enforces the AS Paper 2 boundary: array declarations may have one or two dimensions only, and an array access may contain one or two indices only. Three-dimensional arrays and three-index accesses are rejected with a source-located syntax diagnostic. This mirrors syllabus Section 10.2's explicit 1D/2D requirement; it is not a runtime bounds check.
