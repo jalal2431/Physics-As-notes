@@ -78,7 +78,7 @@ function applyRows(map){ // rebuild local keys from merged rows
   const w=(k,v)=>desired.set(k,JSON.stringify(v));
   w('cs-lo',lo);w('cs-sec',sec);w('cs-sim',sim);w('cs-quiz',qz);w('cs-hq',hq);
   qh.sort((a,b)=>a.at-b.at);w('cs-qh',qh);bm.sort((a,b)=>a.at-b.at);w('cs-bm',bm);w('cs-notes',nt);pp.sort((a,b)=>a.at-b.at);w('cs-papers',pp);
-  Object.entries(PREF).forEach(([k,pk])=>{if(pk in pf)w(k,JSON.stringify(pf[pk]));else desired.set(k,null);});
+  Object.entries(PREF).forEach(([k,pk])=>{if(pk in pf)desired.set(k,JSON.stringify(pf[pk]));else desired.set(k,null);});
   const previous=new Map(SYNC_KEYS.map(k=>[k,ls.get(k)]));
   const wasSuppress=suppress;suppress=true;
   try{
