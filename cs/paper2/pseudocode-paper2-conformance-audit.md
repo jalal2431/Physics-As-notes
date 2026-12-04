@@ -224,3 +224,8 @@ Added `PseudocodeLexer.lintStyle(source, options)`. It warns when a reserved key
 ## Mixed-case identifier style lint checkpoint — 4 December 2026
 
 Extended `PseudocodeLexer.lintStyle` to report multi-character identifiers that are all-uppercase or all-lowercase using `STYLE_IDENTIFIER_MIXED_CASE`. PascalCase/camelCase forms and single-character conventional identifiers are accepted. Warnings are non-blocking and preserve source spelling. Direct lexer regression suite: **62/62 passed**. This is a presentation convention check; symbol resolution remains case-insensitive.
+
+
+## Built-in function style-lint correction — 4 December 2026
+
+The guide presents its built-in functions in uppercase, even though the lexer correctly treats function names as identifiers rather than reserved keywords. The identifier-case linter now exempts exactly RIGHT, LENGTH, MID, LCASE, UCASE, INT, RAND and EOF. They remain IDENTIFIER tokens and can be parsed as function calls. Additional Insert-provided functions can be registered in a future configurable lint list. Regression suite: **63/63 passing**.
