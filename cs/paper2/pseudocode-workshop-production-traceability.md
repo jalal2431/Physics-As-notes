@@ -6,8 +6,9 @@
 ## Current verified baseline
 
 - Grammar: 68 named productions.
-- Lexer suite: 72/72 passing.
-- Parser suite: 80/80 passing.
+- Lexer suite: 77/77 passing.
+- Parser suite: 81/81 passing.
+- Static semantic suite: 95/95 passing (tracked separately from grammar production coverage).
 - Four-chapter syntax integration: 210 text fences = 167 complete programs, 13 standalone expressions, 3 expression lists, and 27 deliberately schematic/incomplete/non-source teaching blocks.
 - The parser is syntax-only. This matrix does not prove type correctness, runtime behaviour, algorithm correctness or full Paper 2 syllabus coverage.
 - “Direct” means a named test specifically exercises the production or its central construct. “Indirect” means the production is exercised through a containing production. “Partial” means at least one important positive/negative path remains to be added.
@@ -118,3 +119,13 @@ DATE lexer coverage now includes uppercase and mixed-case format tokens, dot sep
 
 
 Top-level file lifecycle static analysis is now included in pseudocode-semantic-analyser.js and covered by pseudocode-semantic-tests.js. Direct suite: **77/77**. Routine/interprocedural file state and runtime file I/O remain pending.
+
+
+## Latest verified checkpoint — 4 December 2026
+
+- Lexer: **77/77** direct tests passing.
+- Parser: **81/81** direct tests passing.
+- Semantic analyser: **95/95** direct tests passing, including FILECALL01–FILECALL18 for routine/interprocedural file lifecycle.
+- Four-chapter parser integration rerun: 210 text fences = 167 complete programs, 13 standalone expressions, 3 expression lists and 27 excluded non-source/incomplete blocks.
+- These results do not establish exhaustive PR01–PR68 coverage. The map remains conservative: direct, indirect and partial statuses are distinct, and untested production-level positive/negative cases remain backlog.
+- Runtime, virtual files, real I/O, debugger and execution UI remain unimplemented.
