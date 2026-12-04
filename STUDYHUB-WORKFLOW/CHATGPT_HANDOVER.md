@@ -14,6 +14,17 @@
 - Save durable checkpoints in GitHub so work can resume after a conversation ends.
 - Keep Paper 1, Paper 2 and the workshop isolated; do not merge, deploy or change production without explicit approval.
 
+## Latest resume checkpoint — 4 December 2026, 402-case verification
+
+- Added SEM34 tests for 2D arrays with equal dimension sizes but different lower bounds, and arrays of the same declared record type.
+- Current test inventory: lexer 83, parser 128, semantic 191 (**402 total**); all 402 names are unique.
+- Successful CI run **47350799688**, tested source commit `3d984d110143eaeaffbbf4b780d2303deec6053e`: **402/402 passed, zero failures**.
+- All six implementation/test source blobs match between the tested commit and current workshop branch head; later commits changed documentation only.
+- PR01–PR68 appendix remains 68 rows, 205 references, 163 unique referenced names, zero unmatched.
+- SEM34 static compatibility matrix covers equal-size arrays despite different lower bounds, 1D/2D dimensions, size/type mismatches, same/different record types and arrays of same/different record types. Runtime copy semantics remain future work.
+- Latest branch comparisons with main: Paper 1 150/0, Paper 2 691/0, workshop 811/0, AI handbook 103/0 (ahead/behind).
+- Cambridge syllabus version metadata inconsistency and PR19 continuation-line extension status are documented. No merge, deployment, or production mutation.
+
 ## Latest resume checkpoint — 4 December 2026, 400-case verification
 
 - Added SEM39 tests for routine-local CONSTANT visibility in its own routine, isolation from another routine, and global CONSTANT visibility inside a routine. Same-name shadowing/nested-block scope remain unresolved because Cambridge does not specify those policies in the guide.
