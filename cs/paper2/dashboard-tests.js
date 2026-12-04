@@ -1,0 +1,75 @@
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const read = path => fs.readFileSync(path, 'utf8');
+
+const chooser = read('cs/index.html');
+const p1 = read('cs/paper1.html');
+const p1App = read('cs/app.js');
+const p2 = read('cs/paper2/index.html');
+const p2App = read('cs/paper2/app.js');
+const sync = read('cs/sync.js');
+
+assert.ok(chooser.includes('href="paper1.html"') && chooser.includes('href="paper2/index.html"'), 'Computer Science entry must offer separate Paper 1 and Paper 2 choices');
+assert.ok(chooser.includes('Choose your paper'), 'Computer Science entry must explain the paper choice');
+assert.ok(p1.includes('id="v-syllabus"') && p1.includes('id="v-practice"') && p1.includes('id="v-progress"'), 'Paper 1 must retain the full subject dashboard');
+assert.ok(p1App.includes("function toolCount(c){return Array.isArray(c.labs)?c.labs.length:0;}"), 'Paper 1 chapter cards must count available tools, not previously used tools');
+
+const p2Tabs = ['Dashboard', 'Syllabus tracker', 'Pseudocode reference', 'Pseudocode workshop', 'Definitions', 'Interactive tools', 'Practice', 'Worksheets', 'Past papers', 'Revise', 'Bookmarks', 'Progress &amp; backup', 'Account'];
+for (const label of p2Tabs) assert.ok(p2.includes(label), 'Paper 2 dashboard missing tab: ' + label);
+for (const path of ['section-9.html','section-10.html','section-11.html','section-12.html']) {
+  assert.ok(fs.existsSync('cs/paper2/' + path), 'Missing Paper 2 section page: ' + path);
+  assert.ok(p2App.includes("href:'" + path + "'"), 'Paper 2 dashboard data must link to ' + path);
+}
+const ids = [...sync.matchAll(/P2-(?:09|10|11|12)-\d{2}/g)].map(x => x[0]);
+assert.equal(new Set(ids).size, 41, 'Paper 2 sync map must contain 41 unique learning-outcome IDs');
+assert.ok(['p2s9','p2s10','p2s11','p2s12'].every(x => sync.includes('"'+x+'"')), 'All four Paper 2 sections must be included in CS cloud progress mapping');
+
+for (const tool of ['flowchart-studio','array-inspector','bubble-sort-stepper','pseudocode-checker','pseudocode-workshop','test-data-explorer']) {
+  assert.ok(p2App.includes(tool), 'Paper 2 dashboard must track available tool: ' + tool);
+}
+assert.ok(p2App.includes("usedN+' / 6'"), 'Paper 2 dashboard must report the correct total available tool count');
+assert.ok(p2App.includes("toolN+' / 6'"), 'Paper 2 progress summary must use the same six-tool total');
+assert.ok(p2App.includes("$('array-first').addEventListener('click',()=>{$('array-index').value='0';renderArray();markTool('p2s10','array-inspector');});") && p2App.includes("$('array-last').addEventListener('click',()=>{$('array-index').value=String(Math.max(0,arrayValues().length-1));renderArray();markTool('p2s10','array-inspector');});"), 'Array first/last controls must count as tool use');
+assert.ok(fs.existsSync('cs/paper2/workshop.html'), 'Student-facing pseudocode workshop page must be published');
+assert.ok(p2.includes('href="workshop.html"'), 'Paper 2 navigation must expose the pseudocode workshop');
+assert.ok(read('cs/paper2/section-11.html').includes('href="workshop.html"'), 'Section 11 must link to the full pseudocode workshop');
+assert.ok(p2.includes('103 original exam-style questions'), 'Paper 2 dashboard must disclose the total original practice bank size');
+assert.ok(p2.includes('<option value="p2">General Paper 2</option>'), 'General Paper 2 attempts must be tagged separately from Paper 1');
+assert.ok(p2App.includes('function isPaper2Attempt(x)') && p2App.includes('&&isPaper2Attempt(x)'), 'Paper 2 attempt log must exclude Paper 1 entries and retain unassigned Paper 2 component entries');
+assert.ok(p2App.includes("x=>x&&x.rev&&isPaper2Attempt(x)") && p2App.includes('filter(isPaper2Attempt).length'), 'Paper 2 revision queue and progress totals must use the same attempt classifier as the log');
+const matcherStart = p2App.indexOf('function isPaper2Attempt(x){');
+const matcherEnd = p2App.indexOf('\n', matcherStart);
+const matcherSource = matcherStart >= 0 ? p2App.slice(matcherStart, matcherEnd) : '';
+assert.ok(matcherSource, 'Paper 2 attempt classifier must be present');
+const isPaper2Attempt = vm.runInNewContext('(' + matcherSource + ')');
+assert.equal(isPaper2Attempt({ ch: 'p2s12', paper: '9618/22' }), true, 'Section-linked Paper 2 attempts must be included');
+assert.equal(isPaper2Attempt({ ch: 'p2', paper: '9618/22' }), true, 'General Paper 2 attempts must be included');
+assert.equal(isPaper2Attempt({ ch: '', paper: '9618/22' }), true, 'Legacy unassigned Paper 2 component attempts must be included');
+assert.equal(isPaper2Attempt({ ch: 'ir', paper: '9618/12' }), false, 'Paper 1 attempts must not appear in the Paper 2 log');
+assert.equal(isPaper2Attempt({ ch: 'com', paper: '9618/22' }), false, 'A Paper 1 chapter tag must take precedence over a component-like paper label');
+assert.equal(isPaper2Attempt({ ch: '', paper: '9618/12' }), false, 'Unassigned Paper 1 attempts must not appear in the Paper 2 log');
+assert.equal(isPaper2Attempt(null), false, 'Malformed null records must be ignored safely');
+assert.equal(isPaper2Attempt('9618/22'), false, 'Non-object records must be ignored safely');
+const workshopSource = read('cs/paper2/pseudocode-workshop.js');
+assert.ok(workshopSource.includes("o.p2s11.push('pseudocode-workshop')") && !workshopSource.includes("'pseudocode-runtime'"), 'Running the workshop must count as one available tool, not create a seventh phantom tool');
+assert.ok(workshopSource.includes("button.className='pw-trace-select'") && workshopSource.includes("button.type='button'") && workshopSource.includes("button.addEventListener('click'"), 'Execution trace events must use native keyboard-operable buttons');
+assert.ok(workshopSource.includes('selectTrace(i,true)') && workshopSource.includes('buttons[i].focus()'), 'Selecting a trace event must restore focus to the selected native button');
+assert.ok(read('cs/paper2/workshop.html').includes('.pw-trace-select:focus-visible{outline:2px solid var(--ac)'), 'Keyboard-focused trace buttons must have a visible focus indicator');
+
+const s9 = read('cs/paper2/section-9.html');
+const s10 = read('cs/paper2/section-10.html');
+const s11 = read('cs/paper2/section-11.html');
+const s12 = read('cs/paper2/section-12.html');
+assert.ok(s9.includes('id="ch-flow-svg"') && s9.includes('id="ch-flow-next"'), 'Section 9 must contain a controllable step-through flowchart');
+assert.ok(s10.includes('id="ch-array-index"') && s10.includes('id="ch-sort-next"'), 'Section 10 must contain an array inspector and bubble-sort stepper');
+assert.ok(s11.includes('id="p2-code-input"') && s11.includes('pseudocode-parser.js') && s11.includes('pseudocode-semantic-analyser.js'), 'Section 11 must contain the syntax and semantic checker preview');
+assert.ok(s11.includes('href="workshop.html"'), 'Section 11 must link to the full executable workshop');
+assert.ok(s12.includes('id="ch-test-value"') && s12.includes('id="ch-test-output"'), 'Section 12 must contain the test-data explorer');
+for (const page of [s9,s10,s11,s12]) {
+  assert.ok(page.includes('id="p2-chapter-mark"'), 'Every Paper 2 chapter must support mark-as-read progress');
+  assert.ok(page.includes('Paper 1 dashboard'), 'Every Paper 2 chapter must link back to Paper 1');
+  assert.ok(page.includes('platform/switcher.js'), 'Every Paper 2 chapter must include the shared subject switcher');
+}
+console.log('Paper 2 dashboard, subject routing, progress mapping and interactive chapter tools checks passed.');

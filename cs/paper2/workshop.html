@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pseudocode Workshop · StudyHub</title>
+<meta name="description" content="Write, check and run Cambridge 9618 AS Paper 2 pseudocode in a bounded browser interpreter.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../cs.css">
+<style>
+.pw-hero{padding:1.4rem 0 1rem}.pw-hero h1{font-size:clamp(2rem,5vw,3.2rem);margin:.2rem 0}.pw-hero p{max-width:850px;color:var(--mut)}
+.pw-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:1rem;align-items:start}
+.pw-panel{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:1rem;min-width:0;margin:.8rem 0}
+.pw-panel h2,.pw-panel h3{margin:.1rem 0 .6rem}.pw-row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin:.7rem 0}
+.pw-row select{min-width:190px;max-width:100%}.pw-editor{width:100%;min-height:390px;resize:vertical;background:#07130e;color:#e5f4e9;border:1px solid var(--line);border-radius:10px;padding:1rem;font: .9rem/1.6 'JetBrains Mono',monospace;tab-size:4;white-space:pre;overflow:auto}
+.pw-input{width:100%;min-height:100px;background:#07130e;color:#e5f4e9;border:1px solid var(--line);border-radius:9px;padding:.7rem;font: .86rem/1.5 'JetBrains Mono',monospace}
+.pw-output{white-space:pre-wrap;min-height:90px;background:#07130e;border:1px solid var(--line);border-radius:9px;padding:.8rem;font: .9rem/1.55 'JetBrains Mono',monospace;overflow-wrap:anywhere}
+.pw-status{padding:.65rem .8rem;border-radius:9px;background:#10251a;color:#c8f7d4;margin:.7rem 0}.pw-status.error{background:#351719;color:#ffd9d9}.pw-status.success{background:#10251a;color:#c8f7d4}
+.pw-diag p{padding:.55rem .7rem;border-left:3px solid #ef7777;background:#241416;border-radius:5px;margin:.4rem 0}.pw-diag p.warning{border-color:#eabf52;background:#241f12}
+.pw-table-wrap{overflow:auto;max-width:100%}.pw-table{border-collapse:collapse;width:100%;font-size:.84rem}.pw-table th,.pw-table td{border-bottom:1px solid var(--line);padding:.5rem;text-align:left;white-space:normal}.pw-table tr.current{background:#183b27}.pw-trace-select{width:100%;text-align:left;background:transparent;border:0;color:inherit;font:inherit;padding:0;cursor:pointer}.pw-trace-select:focus-visible{outline:2px solid var(--ac);outline-offset:2px;border-radius:3px}.pw-muted{color:var(--mut);font-size:.85rem}.pw-callout{padding:.75rem;border:1px solid var(--line);border-radius:9px;color:var(--mut);font-size:.85rem}
+@media(max-width:800px){.pw-grid{grid-template-columns:1fr}.pw-editor{min-height:300px}.pw-panel{padding:.8rem}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to workshop</a>
+<header class="top"><div class="wrap"><div class="bar">
+<a class="brand" href="index.html"><i></i>AS Computer Science · Paper 2</a>
+<a class="btn g" href="index.html">← Paper 2 dashboard</a>
+<a class="btn g" href="section-11.html">Section 11 notes</a>
+</div></div></header>
+<main class="wrap" id="main" tabindex="-1">
+<section class="pw-hero"><div class="eyebrow">Cambridge International · 9618 · Paper 2</div><h1>Pseudocode Workshop</h1>
+<p>Write Cambridge-style pseudocode, run it in a bounded interpreter, supply input, inspect the output and review the execution trace and variable values. The interpreter works locally in this page; your source code is not uploaded or synced.</p>
+<div class="row"><span class="tag">Editor</span><span class="tag">Syntax + semantic checks</span><span class="tag">Run + output</span><span class="tag">Trace review</span><span class="tag">Virtual text files</span></div>
+<div id="pw-status" class="pw-status" role="status">Ready. Load an example or write your own program.</div></section>
+<div class="pw-grid">
+<section class="pw-panel">
+<div class="pw-row"><label for="pw-example"><strong>Start with an example</strong></label><select id="pw-example">
+<option>Running total</option><option>Interactive input</option><option>Array traversal</option><option>Procedure and BYREF</option><option>Function</option><option>Text-file writing</option>
+</select><button class="btn g" id="pw-load" type="button">Load example</button></div>
+<label for="pw-source"><strong>Your pseudocode</strong></label>
+<textarea id="pw-source" class="pw-editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Cambridge pseudocode editor"></textarea>
+<div class="pw-row"><button class="btn" id="pw-run" type="button">▶ Run program</button><button class="btn g" id="pw-reset" type="button">Reset results</button></div>
+<div class="pw-callout">Safety: this is an interpreter for the supported Cambridge AS pseudocode subset. It does not execute JavaScript, access your files, use the network or connect to your account. Execution has step, output, array and recursion limits.</div>
+<div class="pw-panel"><h3>Input values</h3><p class="pw-muted">Enter one value per line, in the same order as the program's INPUT statements. Use TRUE/FALSE for BOOLEAN and dd/mm/yyyy for DATE.</p><textarea id="pw-inputs" class="pw-input" spellcheck="false" aria-label="Program input values" placeholder="Amina&#10;72"></textarea></div>
+<div class="pw-panel"><h3>Virtual text files</h3><p class="pw-muted">Optional initial files, one per line: <code>filename.txt=first line|second line</code>. These files exist only for this run.</p><textarea id="pw-files" class="pw-input" spellcheck="false" aria-label="Initial virtual text files" placeholder="Input.txt=alpha|beta"></textarea></div>
+</section>
+<aside>
+<section class="pw-panel"><h2>Program output</h2><div id="pw-output" class="pw-output" aria-live="polite">Your program's OUTPUT statements will appear here.</div></section>
+<section class="pw-panel"><h2>Diagnostics</h2><div id="pw-diagnostics" class="pw-diag" aria-live="polite">Syntax, semantic and style feedback will appear here.</div></section>
+<section class="pw-panel"><h2>Variable changes</h2><div class="pw-table-wrap"><table id="pw-variables" class="pw-table"><tr><th>Variable</th><th>Before</th><th>After</th></tr></table></div></section>
+<section class="pw-panel"><h2>Execution trace</h2><p class="pw-muted">Run the program, then select a statement event to compare variable values immediately before and after that statement. This is recorded-trace review, not live pause/resume debugging.</p>
+<div class="pw-row"><button class="btn g" id="pw-prev" type="button" disabled>← Previous</button><button class="btn g" id="pw-next" type="button" disabled>Next →</button><span id="pw-trace-position" class="pw-muted">Run a program to create a trace.</span></div>
+<div class="pw-table-wrap"><table id="pw-trace" class="pw-table"></table></div></section>
+<section class="pw-panel"><h2>Virtual file results</h2><div id="pw-files-output" class="pw-output">No virtual files have been changed.</div></section>
+</aside>
+</div>
+</main>
+<footer class="wrap"><span>StudyHub · Independent student project · Cambridge 9618 AS subset.</span></footer>
+<script defer src="../../config.js"></script><script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+<script defer src="../sync.js"></script><script defer src="../../platform/switcher.js"></script>
+<script defer src="pseudocode-lexer.js"></script><script defer src="pseudocode-parser.js"></script><script defer src="pseudocode-semantic-analyser.js"></script><script defer src="pseudocode-runtime.js"></script><script defer src="pseudocode-workshop.js"></script>
+</body></html>

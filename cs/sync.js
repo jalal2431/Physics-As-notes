@@ -2,8 +2,21 @@
    Works without any backend: when config.js has no keys, or the library cannot load,
    everything stays in this browser exactly as before. */
 (function(){'use strict';
-// Keep this order exactly aligned with the dashboard CH.codes arrays in app.js; local progress is stored by index.
-const LOC={"ir":["1.1.1","1.1.2","1.1.3","1.1.4","1.1.5","1.1.6","1.1.7","1.2.1","1.2.2","1.2.3","1.2.4","1.2.5","1.2.6","1.2.7","1.3.1","1.3.2","1.3.3"],"com":["2.1.1","2.1.2","2.1.3","2.1.4","2.1.5","2.1.6","2.1.7","2.1.8","2.1.9","2.1.10","2.1.11","2.1.12","2.1.13","2.1.14","2.1.15"],"hw":["3.1.1","3.1.2","3.1.3","3.1.4","3.1.5","3.1.6","3.1.7","3.1.8","3.2.1","3.2.2","3.2.3","3.2.4","3.2.5"],"cpu":["4.1.1","4.1.2","4.1.3","4.1.4","4.1.5","4.1.6","4.1.7","4.1.8","4.1.9","4.2.1","4.2.2","4.2.3","4.2.4","4.2.5","4.3.1","4.3.2","4.3.3"]};
+// Stable objective identifiers for Paper 1 and Paper 2 dashboards; local progress is stored by index.
+const LOC={"ir":["1.1.1","1.1.2","1.1.3","1.1.4","1.1.5","1.1.6","1.1.7","1.2.1","1.2.2","1.2.3","1.2.4","1.2.5","1.2.6","1.2.7","1.3.1","1.3.2","1.3.3"],"com":["2.1.1","2.1.2","2.1.3","2.1.4","2.1.5","2.1.6","2.1.7","2.1.8","2.1.9","2.1.10","2.1.11","2.1.12","2.1.13","2.1.14","2.1.15"],"hw":["3.1.1","3.1.2","3.1.3","3.1.4","3.1.5","3.1.6","3.1.7","3.1.8","3.2.1","3.2.2","3.2.3","3.2.4","3.2.5"],"cpu":["4.1.1","4.1.2","4.1.3","4.1.4","4.1.5","4.1.6","4.1.7","4.1.8","4.1.9","4.2.1","4.2.2","4.2.3","4.2.4","4.2.5","4.3.1","4.3.2","4.3.3"],"p2s9":["P2-09-01","P2-09-02","P2-09-03","P2-09-04","P2-09-05","P2-09-06","P2-09-07","P2-09-08","P2-09-09","P2-09-10","P2-09-11"],"p2s10":["P2-10-01","P2-10-02","P2-10-03","P2-10-04","P2-10-05","P2-10-06","P2-10-07","P2-10-08","P2-10-09"],"p2s11":["P2-11-01","P2-11-02","P2-11-03","P2-11-04","P2-11-05","P2-11-06","P2-11-07","P2-11-08","P2-11-09","P2-11-10","P2-11-11"],"p2s12":["P2-12-01","P2-12-02","P2-12-03","P2-12-04","P2-12-05","P2-12-06","P2-12-07","P2-12-08","P2-12-09","P2-12-10"]};
+// Paper 2 uses readable local IDs, but the existing CS table constraint accepts
+// numeric three-part objective codes. Map those IDs at the cloud boundary only.
+const P2GROUP={p2s9:1,p2s10:2,p2s11:3,p2s12:4};
+function cloudObjectiveCode(chapter,code){
+  const group=P2GROUP[chapter],parts=String(code).split('-');
+  if(!group||parts.length!==3||parts[0]!=='P2'||parts[1]!==String(Number(chapter.slice(3))).padStart(2,'0')||!/^[0-9]{2}$/.test(parts[2]))return code;
+  return '9.'+group+'.'+Number(parts[2]);
+}
+function localObjectiveCode(chapter,code){
+  const group=P2GROUP[chapter],parts=String(code).split('.');
+  if(!group||parts.length!==3||parts[0]!=='9'||Number(parts[1])!==group||!/^[0-9]{1,2}$/.test(parts[2]))return code;
+  return 'P2-'+String(Number(chapter.slice(3))).padStart(2,'0')+'-'+String(Number(parts[2])).padStart(2,'0');
+}
 const CFG=window.ASP_CONFIG||{};
 const SYNC_KEYS=['cs-lo','cs-sec','cs-sim','cs-quiz','cs-hq','cs-qh','cs-bm','cs-notes','cs-papers','cs-open','cs-last','cs-ws','cs-wslimit'];
 const CHAPS=Object.keys(LOC);
@@ -47,7 +60,7 @@ function ensureIds(){ // give old past-paper records and bookmarks stable ids
 function localRows(){
   const m=new Map();const add=(k,t,row)=>m.set(k,{t,row});
   const lo=asRecord(jget('cs-lo',{})),validStatuses=new Set(['learning','practised','done','revise']);
-  CHAPS.forEach(c=>{asArray(lo[c]).forEach((st,i)=>{const code=LOC[c][i];if(code&&validStatuses.has(st))add('lo|'+c+'|'+code,'objective_progress',{chapter:c,objective_code:code,status:st});});});
+  CHAPS.forEach(c=>{asArray(lo[c]).forEach((st,i)=>{const code=LOC[c][i];if(code&&validStatuses.has(st))add('lo|'+c+'|'+code,'objective_progress',{chapter:c,objective_code:cloudObjectiveCode(c,code),status:st});});});
   [['cs-sec','read'],['cs-sim','tool']].forEach(([key,kind])=>{const o=asRecord(jget(key,{}));CHAPS.forEach(c=>{asArray(o[c]).forEach(id=>{if(typeof id==='string'&&id.length<=128)add('sec|'+c+'|'+id+'|'+kind,'section_progress',{chapter:c,section_id:id,kind});});});});
   const q=asRecord(jget('cs-quiz',{}));CHAPS.forEach(c=>{const v=q[c];if(isRecord(v)){const answered=safeInt(v.answered),correct=safeInt(v.correct),total=safeInt(v.total);if(answered||correct||total)add('qr|'+c+'|chapter','quiz_results',{chapter:c,source:'chapter',answered,correct,total,attempts:0,best:null,last:null,wrong_ids:[]});}});
   const h=asRecord(jget('cs-hq',{}));CHAPS.forEach(c=>{const v=h[c];if(isRecord(v)){const attempts=safeInt(v.attempts),best=safeInt(v.best),last=safeString(v.last,12),wrong=safeStringArray(v.wrong);if(attempts||best||last||wrong.length)add('qr|'+c+'|hub','quiz_results',{chapter:c,source:'hub',answered:0,correct:0,total:0,attempts,best,last:last||null,wrong_ids:wrong});}});
@@ -65,7 +78,7 @@ function localRows(){
   return m;
 }
 function cloudKey(t,r){switch(t){
-  case 'objective_progress':return 'lo|'+r.chapter+'|'+r.objective_code;
+  case 'objective_progress':return 'lo|'+r.chapter+'|'+localObjectiveCode(r.chapter,r.objective_code);
   case 'section_progress':return 'sec|'+r.chapter+'|'+r.section_id+'|'+r.kind;
   case 'quiz_results':return 'qr|'+r.chapter+'|'+r.source;
   case 'quiz_attempts':return 'qa|'+r.id;case 'bookmarks':return 'bm|'+r.item_id;case 'notes':return 'nt|'+r.chapter;
@@ -74,7 +87,7 @@ function applyRows(map){ // rebuild local keys from merged rows
   const lo={},sec={},sim={},qz={},hq={},qh=[],bm=[],nt={},pp=[],pf={};
   CHAPS.forEach(c=>{lo[c]=LOC[c].map(()=>'none');});
   map.forEach(({t,row,ts,at})=>{
-    if(t==='objective_progress'){const i=(LOC[row.chapter]||[]).indexOf(row.objective_code);if(i>=0)lo[row.chapter][i]=row.status;}
+    if(t==='objective_progress'){const code=localObjectiveCode(row.chapter,row.objective_code),i=(LOC[row.chapter]||[]).indexOf(code);if(i>=0)lo[row.chapter][i]=row.status;}
     else if(t==='section_progress'){const o=row.kind==='read'?sec:sim;(o[row.chapter]=o[row.chapter]||[]).push(row.section_id);}
     else if(t==='quiz_results'){if(row.source==='chapter')qz[row.chapter]={answered:row.answered,correct:row.correct,total:row.total};else hq[row.chapter]={attempts:row.attempts,best:row.best||0,last:row.last,wrong:row.wrong_ids||[]};}
     else if(t==='quiz_attempts')qh.push({id:row.id,ch:row.chapter,score:row.score,total:row.total,wrong:row.wrong_ids||[],at:Date.parse(row.taken_at)||ts});
@@ -277,7 +290,7 @@ const ASP=window.ASPSync={
     if(!user)return;requireCloud();for(const t of TABLES){const {error}=await sb.from(TN(t)).delete().eq('user_id',user.id);if(error)throw new Error(friendly(error));}
     suppress=true;clearLocal();suppress=false;ls.set('cs-owner',user.id);snap=new Map();state.lastSaved=Date.now();setState('saved');window.dispatchEvent(new CustomEvent('cs-synced',{detail:{changed:true}}));},
   id:newId,ensureIds,
-  _test:{localRows,getDirty,chooseImportRow,applyRows,resolveDirtyRow}
+  _test:{localRows,getDirty,chooseImportRow,applyRows,resolveDirtyRow,cloudKey,cloudObjectiveCode,localObjectiveCode}
 };
 
 /* ---------- status pill ---------- */

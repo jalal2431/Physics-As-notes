@@ -1,6 +1,6 @@
 # Computer Science Paper 2 — Research and scope baseline
 
-## Current hosting and release boundary — 4 December 2026
+## Current hosting and release boundary — 5 December 2026
 
 The canonical site is now GitHub Pages at https://jalal2431.github.io/StudyHub/, from the public `jalal2431/StudyHub` repository's `main` branch. The owner confirms that this URL has been added to Supabase Auth Redirect URLs and the previous Vercel redirect was retained. The Supabase Site URL was not independently verified. Vercel is the retired host: all older references below to Vercel previews, preview builds or Vercel production are historical records, not current tasks. Do not create Vercel deployments.
 
@@ -9,8 +9,9 @@ GitHub Pages publishes from `main`. Keep all current work isolated; do not merge
 **Qualification:** Cambridge International AS & A Level Computer Science 9618  
 **Exam target:** May/June 2027, Administrative Zone 4  
 **Syllabus authority:** 2027–2029 syllabus, latest update version 2 (December 2025; rechecked 4 December 2026)  
-**Project branch:** `cs/paper2-notes`  
-**Status:** Paper 2 Sections 9–12 chapter drafts and global internal audit are complete. The pseudocode workshop is now implemented on isolated development branches: lexer 83/83, parser 128/128 and static semantic analysis 203/203 pass. Full runtime execution, authentic active-Insert catalogue integration and browser/mobile acceptance remain outstanding.
+**Active integration branch:** `redesign/cs-subject-experience` (PR #23; isolated, not published)  
+**Research/source branch:** `cs/paper2-notes`  
+**Status (5 December 2026):** Paper 2 Sections 9–12 chapter drafts and the global internal content audit are complete. The workshop now includes a bounded AST interpreter with regression-tested declarations, expressions, control flow, procedures/functions, parameter passing, arrays, records, typed input/output and in-memory text files. Lexer, parser and static-semantic suites report 414/414 combined assertions. The Section 12 test-data explorer now has dedicated behaviour tests. Remaining work includes live browser/mobile/accessibility acceptance, external teacher and timed-student review, active examination Insert-catalogue integration, and true live debugger controls; the current trace is recorded-event review.
 
 ## 1. Project boundary and phases
 
@@ -27,7 +28,7 @@ This is a separate Paper 2 workstream. Paper 1 remains active in parallel: the c
 ### Phase 2 — pseudocode workshop (deferred until Phase 1 notes are complete)
 Plan an original, responsive, fast, browser-based Cambridge pseudocode learning environment. The idea is inspired by the learning problem solved by Pseudocode Pro, not a request to copy its source code or interface.
 
-**Current implementation status:** This phase is underway and has progressed beyond the original planning stage. The lexer, parser, static semantic analyser and file-lifecycle analysis are implemented and regression-tested on `cs/pseudocode-workshop`. The workshop is not yet merged into the live site; runtime execution, real active-Insert metadata loading, browser acceptance and final integration remain open.
+**Current implementation status (5 December 2026):** This phase is implemented as an isolated development branch and PR #23, but is not yet merged into the live site. The lexer, parser, static semantic analyser, bounded AST runtime and in-memory text-file lifecycle are implemented and regression-tested. Active examination Insert metadata loading, live browser/mobile/accessibility acceptance and final integration remain open. The trace viewer reviews recorded before/after statement snapshots; true pause/resume execution and breakpoints are not implemented.
 
 Potential features to investigate and prioritise only where useful:
 - Cambridge 9618 pseudocode editor with syntax-aware validation and helpful, location-specific errors.
@@ -81,7 +82,7 @@ The four chapter mapping is therefore:
 
 ## 3. Critical syllabus-version controls
 
-The 2027–2029 syllabus update page identifies **version 3 (October 2026)** as the latest version. Version 3 only updates a web link on page 43; version 2 clarified paper entry and calculator information. Recheck the current official document before final syllabus sign-off.
+The official 2027–2029 syllabus update notice identifies **Version 2 (December 2025)** as the latest update. It clarifies which papers are taken for each level and the use of calculators; it does not change Paper 2 topic scope. The currently served syllabus PDF cover and change-history still display Version 1 (September 2024), so record that metadata discrepancy rather than claiming a later Version 3.
 
 Do not assume older Paper 2 questions map perfectly to the 2027–2029 AS scope. Earlier papers remain valuable for problem-solving style, Cambridge pseudocode conventions and transferable skills, but some content may now sit in A Level sections or be outside the AS pseudocode-writing requirement. For example:
 - Binary search and insertion sort are specified in A Level section 19.1, not as the explicit AS array algorithms in section 10.2.
@@ -134,7 +135,7 @@ Potential differentiators for our later tool should be based on genuine learning
 
 ### Official primary sources
 - 2027–2029 syllabus: https://www.cambridgeinternational.org/Images/721397-2027-2029-syllabus.pdf
-- 2027–2029 syllabus update (latest version 3, October 2026): https://www.cambridgeinternational.org/Images/747147-2027-2029-syllabus-update.pdf
+- 2027–2029 syllabus update (latest Version 2, December 2025): https://www.cambridgeinternational.org/Images/747147-2027-2029-syllabus-update.pdf
 - 2027–2029 pseudocode guide: https://www.cambridgeinternational.org/Images/721401-2027-2029-pseudocode-guide.pdf
 - Cambridge 9618 published/endorsed resources: https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-computer-science-9618/published-resources/
 - Cambridge 9618 qualification page and School Support Hub entry point: https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-computer-science-9618/
@@ -1311,7 +1312,7 @@ The evidence base is deliberately recorded with its limits:
 - 3 Mermaid diagrams.
 - 52 Markdown code-fence delimiters; count is even, so fences are balanced.
 - Automated term/coverage checks passed for abstraction, decomposition, algorithm, identifiers, IPO, sequence/selection/iteration, structured English, flowcharts, pseudocode, stepwise refinement and logic.
-- No stale Version 3 / October 2026 syllabus claim remains in the notes.
+- Syllabus version references are reconciled to the official Version 2 update notice (December 2025), with the served PDF's Version 1 metadata discrepancy recorded.
 
 ### Important status
 - This is a **complete first teaching draft**, not yet approved as final notes.
@@ -1726,9 +1727,9 @@ The global cross-chapter audit is complete. The next phase is to design the Camb
 | Section 9 — Algorithm design and problem-solving | `section-9-notes.md` | `section-9.html` | 15 | 21 | Coverage and answerability review passed |
 | Section 10 — Data types and structures | `section-10-notes.md` | `section-10.html` | 30 | 51 | Coverage and answerability review passed |
 | Section 11 — Programming | `section-11-notes.md` | `section-11.html` | 26 | 34 | Coverage and answerability review passed |
-| Section 12 — Software development | `section-12-notes.md` | `section-12.html` | 31 | 47 | Coverage and answerability review passed |
+| Section 12 — Software development | `section-12-notes.md` | `section-12.html` | 31 | 49 | Coverage and answerability review passed |
 
-**Total:** 102 original practice questions and 153 syllabus checklist items across the four chapters.
+**Total:** 102 original practice questions and 155 syllabus checklist items across the four chapters.
 
 Latest content references:
 - Section 9 Markdown blob: `ff52e74be24b601ce79fc7ac303af7a21032b5d2`; HTML blob: `faabb5d112fb9e1641547458fea410a7be15e9e0`.
@@ -1803,9 +1804,9 @@ The next task is a final editorial proofread of all four chapters, followed by t
 | Section 9 — Algorithm Design and Problem-solving | `e71ea25e74b2c2001137ba662236d5801054029a` | `f76e5a9e09749f412c14328d463f6fd85c442e61` | 15 | 21 |
 | Section 10 — Data Types and Structures | `7fe52cb7742d269d25e849343ebe38f5df11a5b7` | `2a42934593859bc64f56f101d31747fb71c203a8` | 30 | 51 |
 | Section 11 — Programming | `ebd90fc07948dfb48c8b856936afd0f1a0f01d52` | `6f87a35d65effd7645d47a3899a3f6612dd5472c` | 26 | 34 |
-| Section 12 — Software Development | `c9742e063483ba23554255855b80ebe9f88f0e99` | `9274432fec06ec65e86658fa452bdfefd2018626` | 31 | 47 |
+| Section 12 — Software Development | `c9742e063483ba23554255855b80ebe9f88f0e99` | `9274432fec06ec65e86658fa452bdfefd2018626` | 31 | 49 |
 
-**Combined:** 102 original practice questions, 153 syllabus checklist items, 224 balanced Markdown code blocks, 102 expandable answer sections and 14 Mermaid diagrams.
+**Combined:** 102 original practice questions, 155 syllabus checklist items, 224 balanced Markdown code blocks, 102 expandable answer sections and 14 Mermaid diagrams.
 
 ### 34.2 Cross-chapter scope and consistency checks
 
@@ -1824,7 +1825,7 @@ The next task is a final editorial proofread of all four chapters, followed by t
 - All four HTML pages have one H1, unique IDs, valid in-page navigation, balanced details/summary and pre/code blocks, and valid code-language class markup.
 - The Paper 2 overview links all four chapters; Section 11 links forward to Section 12.
 - Static HTML counts: Section 9 = 28 pre blocks / 4 Mermaid diagrams; Section 10 = 71 / 0; Section 11 = 100 / 3; Section 12 = 25 / 7.
-- The Section 12 page has 31 questions, 47 checklist items, 13 tables and 7 Mermaid diagrams.
+- The Section 12 page has 31 questions, 49 checklist items, 13 tables and 7 Mermaid diagrams.
 - The Paper 2 branch compares 98 commits ahead and 0 behind `cs/notes-quality-upgrade`; the compare lists only the ten `cs/paper2/` files. No Paper 1 or production files were changed.
 
 ### 34.4 Internal quality decision and limitations
@@ -1977,10 +1978,9 @@ The workshop remains a lexer, recursive-descent parser, AST and static semantic 
 
 ## 2026-12-04 — Official Cambridge source-version and scope clarification
 
-A fresh check of the official Cambridge 2027–2029 documents found a version-label inconsistency that supersedes earlier notes describing Version 2 as the current syllabus:
-- The currently served 2027–2029 syllabus PDF's change-history page 48 identifies **Version 3, published October 2026**, and says its only change is an updated weblink on page 43.
-- The same PDF cover still displays **Version 2**, and the separate syllabus-update PDF still describes Version 2 (December 2025). Record this as an internal version-metadata inconsistency rather than silently choosing one label.
-- The Version 2 assessment clarification (which papers are taken at each level and calculator use) remains part of the current syllabus text. The Version 3 note reports no teaching/content change, so the established Paper 2 Sections 9–12 pseudocode scope and Paper 4 Sections 19–20 code scope are unchanged.
+A fresh check of the official Cambridge 2027–2029 documents confirms that the separate syllabus update notice identifies **Version 2, published December 2025**, as the latest update. It clarifies which papers are taken for each level and the use of calculators; it does not add or remove Paper 2 topics.
+- The currently served syllabus PDF cover and its change-history page still display **Version 1, published September 2024**. The separate official update notice says Version 2 is current, so the two served documents contain a version-metadata discrepancy. Do not claim Version 3.
+- The Version 2 update does not change the established Paper 2 Sections 9–12 content scope or the 2027–2029 pseudocode conventions.
 - The official 2027–2029 Pseudocode Guide for Teachers remains **Version 1 (September 2024)**.
 - The pseudocode guide says continuation lines should align and are not numbered; it does not prescribe every legal line-break position. Accordingly, the new parser tests for line breaks after an assignment operator and inside delimiters are recorded as implementation robustness/formatting support, not as claims that Cambridge explicitly requires those exact continuation positions.
 - For SEM39, the guide says constants are normally declared at the start unless it is desirable to restrict their scope. It does not state a general same-name local/global variable shadowing or nested-block scope policy. Keep that convention unresolved; do not enforce a guessed shadowing rule.
@@ -1996,7 +1996,7 @@ Official sources: 2027–2029 syllabus PDF (change-history page 48); 2027–2029
 - Re-fetched all six lexer/parser/semantic implementation and test files at the tested commit and current branch head; all six blob SHAs match exactly. Later commits changed documentation only.
 - SEM39 now documents routine-local/global variable and constant lookup. Same-name shadowing and nested-block scope remain unresolved because the official guide does not define those policies; no guessed rule is enforced.
 - The PR01–PR68 appendix remains 68 production rows, 205 exact references, 163 unique referenced names, zero unmatched references.
-- Cambridge source refresh: the current 2027–2029 syllabus PDF's change-history page identifies Version 3 (October 2026), whose only stated change is a page-43 weblink. Its cover and the separate update notice still say Version 2, so this is recorded as a metadata inconsistency. The 2027–2029 Pseudocode Guide remains Version 1 (September 2024).
+- Cambridge source refresh: the official 2027–2029 syllabus update notice identifies Version 2 (December 2025) as latest, while the currently served syllabus PDF cover and change-history still display Version 1 (September 2024). This is a metadata discrepancy between the two official documents; no Version 3 claim is supported. The 2027–2029 Pseudocode Guide remains Version 1 (September 2024).
 - PR19 line-wrap tests are implementation robustness tests; the guide only says continuation lines should align and are not numbered, not which exact break positions are allowed.
 - The successful suite remains static lexer/parser/semantic regression testing, not actual runtime execution, file I/O, debugger, browser or accessibility acceptance.
 
@@ -2034,3 +2034,64 @@ The latest source/test inventory remains **405/405 passing** (83 lexer, 128 pars
 - Successful CI run `47355445294` at commit `5709a07eb2a14e25d5e3c85a204751941359b634`: lexer 83/83, parser 128/128, semantic 198/198; **409/409 passed**.
 - All 409 test names are unique. All six implementation/test blobs match the tested commit and current workshop branch head.
 - Function return completeness remains a bounded static path analysis, not full control-flow analysis or runtime execution.
+
+
+## 2026-12-05 — Section 12 checklist inventory reconciliation
+
+The current `section-12-notes.md` contains **49** checklist entries, not 47. The latest four-chapter inventory and combined total above now use 49 for Section 12 and **155** checklist entries overall (21 + 51 + 34 + 49). The 47-item count in the earlier Section 33.4 audit is retained as a historical snapshot of that earlier file state, not the current count. The rendered Section 12 page status has also been synchronised: internal syllabus coverage and notes-only answerability review passed; external teacher, timed-student, live-browser and accessibility acceptance remain pending.
+
+
+## 2026-12-05 — Subject experience and interactive-tool audit update
+
+- Section 12 test-data explorer now treats empty numeric fields as invalid instead of coercing them to zero. It also writes the fixed result text through `textContent`, rejects reversed ranges, and records use without duplicate markers. Dedicated VM-based behaviour tests cover normal, boundary, abnormal, blank, non-numeric and reversed-range cases.
+- Paper 2 progress totals now use the correct six available tools consistently. The pseudocode workshop records one `pseudocode-workshop` use rather than adding a separate phantom `pseudocode-runtime` tool. Section 10 first/last array navigation controls also record use.
+- Paper 2 attempt logging now distinguishes Paper 1 records from Paper 2 records. The General Paper 2 option is explicitly tagged; section-linked attempts and legacy unassigned 9618/2x component entries are retained, while Paper 1 chapter-tagged entries and 9618/1x entries are excluded. Dynamic classifier tests cover these cases.
+- Pseudocode execution trace rows now support keyboard focus and Enter/Space selection, with a visible focus indicator. This is a source-level accessibility improvement; full screen-reader and assistive-technology testing remains outstanding.
+- Updated Paper 2 progress/research baseline to describe the implemented bounded runtime accurately. Historical entries below and above remain dated snapshots of earlier implementation states, not claims about the current branch.
+- Successful GitHub Actions run **#234** at code head `f23e3442ca3b74131d4c0b39b3bb9056e0df3124`: all workflow steps passed, including the dedicated Section 12 behaviour suite and dashboard regression tests. Lexer/parser/semantic suites remain **414/414** passing assertions.
+- PR #23 remains draft and unpublished. At this checkpoint the branch is 132 commits ahead of `main`, 0 behind, with 29 changed files; root `index.html` remains outside the PR diff. Live browser/mobile/accessibility acceptance, external teacher review, timed student trial, active Insert catalogue integration and true live debugger controls remain release gates.
+
+
+## 2026-12-05 — Trace-control accessibility refinement
+
+- Refined the execution trace selector from a clickable table row with a simulated button role to a native `button type="button"` inside the statement cell. This preserves table row semantics and gives keyboard users the browser's native Enter/Space activation behaviour.
+- Added a visible `:focus-visible` outline to trace-selection buttons and source-level regression assertions for the native control and focus style.
+- Successful GitHub Actions run **#239** at code head `0b14f13e7a566931c32d02de597b39120cdba7c2`: all workflow steps passed, including the Section 12 behaviour suite, Paper 2 dashboard regression suite, pseudocode checker/runtime and the 414/414 lexer/parser/semantic assertions.
+- PR #23 remains draft and unpublished. At this checkpoint it is 136 commits ahead of `main`, 0 behind, with 29 changed files. No root `index.html`, production database, hosting or deployment changes were made.
+- Keyboard-operable controls are now present in source, but screen-reader testing, mobile browser acceptance, external teacher review and timed student trial remain outstanding.
+
+
+## 2026-12-05 — Paper 2 attempt-log and trace-focus regression pass
+
+- Consolidated Paper 2 past-paper classification across the log, revision queue and progress totals. All three now use the same classifier: section-tagged Paper 2 records and unassigned 9618/2x records are included; Paper 1 chapter-tagged and 9618/1x records are excluded. Null and non-object records are ignored safely. The General Paper 2 form option stores an explicit `p2` tag.
+- The workshop trace selector now uses a native button within each statement cell rather than assigning button semantics to a table row. Selection restores focus to the corresponding newly rendered button, preserving keyboard position; the focus indicator remains visible.
+- The workshop records one available tool marker (`pseudocode-workshop`), while the embedded Section 11 checker records its own marker. No separate phantom runtime tool is counted. The six-tool denominator is consistent across dashboard and progress summary.
+- Successful GitHub Actions run **#249** at code head `50b886a3121a382bb2d1fed25a43c413cfa231bc`: all workflow steps passed, including dashboard classifier assertions, Section 12 behaviour, pseudocode checker/runtime and 414/414 lexer/parser/semantic assertions.
+- PR #23 remains a draft and is not published. Current branch comparison: 143 commits ahead of `main`, 0 behind, 29 changed files. Root `index.html`, production database, hosting and deployment configuration remain untouched.
+- Source-level keyboard controls are implemented, but live mobile/browser acceptance, screen-reader testing, teacher review and timed student trial remain outstanding.
+
+
+## 2026-12-05 — DATE runtime comparison correction
+
+- Source review found that the semantic analyser permits relational comparisons between same-typed DATE expressions, while the runtime had been comparing their `dd/mm/yyyy` strings lexicographically. That produced incorrect ordering across month/year boundaries.
+- Added calendar-date normalization to a sortable `YYYYMMDD` value for DATE-to-DATE relational operators. The runtime validates DATE input and assignment with the same calendar-date rule; variable, array-element, record-field and user-defined DATE-returning function operands can expose their DATE type to the comparison path.
+- Added regression cases for comparisons across year boundaries in both directions, a user-defined function returning DATE, and rejection of an invalid DATE assignment. Existing leap-day, invalid-date, year-0001 and year-0000 cases remain.
+- The official guide defines DATE as a valid calendar date and separately defines relational operators. Chronological ordering is the runtime's interpretation for comparing two DATE values, not a separately quoted worked example from the guide.
+- Successful GitHub Actions run **#258** at code head `7f9dd0b2b490122eb7e8dc0cff1f44ada435423a`: all workflow steps passed, including runtime acceptance, dashboard and Section 12 tests, and 414/414 lexer/parser/semantic assertions.
+
+
+## 2026-12-05 — DATE comparison coverage across composite values
+
+- Extended chronological DATE comparison regression coverage beyond scalar variables and user-defined DATE-returning functions to DATE array elements and DATE fields inside records. All four expression forms now pass cross-year ordering tests.
+- Successful GitHub Actions run **#261** at code head `9dce9cd2c90bbc265231a775953129518211ca60`: all workflow steps passed, including the runtime suite with the new array/record cases, Section 12 behaviour, dashboard regression and 414/414 lexer/parser/semantic assertions.
+
+
+## 2026-12-05 — Paper 1 metrics and Paper 2 cloud-sync compatibility audit
+
+- Source audit found that the Paper 1 dashboard computed both available-tool and used-tool counts, but displayed only the available count. The dashboard now shows both separately; the Paper 1 audit suite includes assertions for the display and count source.
+- Read-only inspection of the connected Supabase project found that `cs_objective_progress.objective_code` accepts numeric three-part codes, while the Paper 2 local progress IDs use readable `P2-09-01`-style identifiers. Sending those local identifiers directly would violate the live table constraint and leave Paper 2 objective progress queued rather than saved.
+- Updated `cs/sync.js` to translate the four Paper 2 sections into unique schema-compatible cloud codes (`9.1.x` through `9.4.x`) and reverse-map them on pull. Added a 41-objective round-trip regression test. Direct read-only SQL confirmed the four generated code families satisfy the current constraint and the old local format does not.
+- Read-only Supabase checks confirm the `cs_*` tables have RLS enabled and authenticated-user SELECT/INSERT/UPDATE/DELETE policies scoped to `auth.uid()`. No database migration, schema mutation, user-data mutation or account-setting change was made. The security advisor still reports that leaked-password protection is disabled; this is a separate project setting and was not changed.
+- Successful GitHub Actions run **#273** at code head `aff2ff2f14fd797f93affe0eb5ac911e93c69bb7`: all 14 workflow steps passed; lexer/parser/semantic suites **414/414**, Paper 1 source audit **343 checks**, and the new Paper 2 41-objective cloud-code round-trip test passed.
+- PR #23 remains draft and unpublished. The branch is ahead of `main` with no divergence; root `index.html` remains outside the PR diff. No merge, GitHub Pages publication, intentional Vercel deployment or Supabase mutation occurred.
+- Remaining release gates: live browser acceptance of the unpublished branch, mobile and assistive-technology acceptance, external teacher review, timed student trial, and disconnecting the still-linked Vercel Git project before merge. Section 12 remains a teaching draft; trace review is not live pause/resume debugging.

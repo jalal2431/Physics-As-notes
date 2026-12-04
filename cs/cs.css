@@ -110,3 +110,27 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .cheat-content ul,.cheat-content ol{padding-left:1.25rem;margin:.4rem 0 .8rem}
 .cheat-content li{margin:.25rem 0}
 .cheat-content .note{margin:.8rem 0}
+
+/* Paper 2 interactive chapter labs */
+.p2-lab{margin:1.2rem 0;padding:1rem;background:var(--card);border:1px solid var(--line);border-radius:16px}
+.p2-lab h2{margin:.3rem 0 .5rem}.p2-lab p{color:var(--mut)}
+.p2-lab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:.85rem;margin-top:.8rem}
+.p2-lab-card{padding:.9rem;background:#0b1911;border:1px solid var(--line);border-radius:12px;min-width:0}
+.p2-toolctrl{display:flex;gap:.6rem;flex-wrap:wrap;align-items:end;margin:.7rem 0}
+.p2-toolctrl label{display:grid;gap:.25rem;min-width:120px;flex:1;font-size:.82rem;color:var(--mut)}
+.p2-toolctrl input,.p2-toolctrl select{width:100%}
+.p2-tool-output{padding:.7rem .8rem;border-radius:10px;background:#091810;border:1px solid var(--line);min-height:2.7rem;margin:.65rem 0}
+.p2-flow-svg{width:100%;height:auto;background:#091810;border:1px solid var(--line);border-radius:12px}
+.p2-flow-svg .flow-node{fill:#12251c;stroke:#315c41;stroke-width:2}
+.p2-flow-svg .flow-node.active{fill:#245c38;stroke:#a3e635;stroke-width:3}
+.p2-flow-svg .flow-label{fill:#e9f5ed;font:600 12px Inter,sans-serif;text-anchor:middle}
+.p2-flow-svg .flow-small{fill:#a4bcae;font:11px Inter,sans-serif;text-anchor:middle}
+.p2-flow-svg .flow-link{stroke:#4ade80;stroke-width:2;fill:none}
+.p2-array-cells{display:flex;gap:.4rem;flex-wrap:wrap;margin:.8rem 0}
+.p2-array-cell{display:grid;gap:.15rem;min-width:48px;text-align:center;padding:.55rem .35rem;background:#091810;border:1px solid var(--line);border-radius:9px}
+.p2-array-cell b{font:700 1.05rem 'JetBrains Mono',monospace}
+.p2-array-cell small{color:var(--mut);font-size:.7rem}
+.p2-array-cell.selected{border-color:var(--ac2);background:#24432b}
+.p2-array-cell.swap{border-color:#fbbf24;background:#3a2c13}
+.p2-code-input{width:100%;min-height:230px;font: .9rem/1.55 'JetBrains Mono',monospace;white-space:pre;tab-size:2}
+.p2-code-result{margin-top:.7rem;padding:.8rem;background:#091810;border:1px solid var(--line);border-radius:10px;min-height:3rem}
