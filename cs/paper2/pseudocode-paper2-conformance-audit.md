@@ -323,3 +323,8 @@ The official guide's CASE example uses `OTHERWISE : CALL Beep` without parenthes
 ### Remaining implementation boundary
 
 The recursive-descent parser exists and produces syntax ASTs/diagnostics. It is not a semantic analyser or interpreter. Type checking, procedure resolution/arity, loop control-variable typing, array assignment compatibility, built-in argument signatures, file lifecycle and runtime execution remain in SEM01–SEM48 and are not passing runtime tests. PR01–PR68 remains a grammar conformance backlog, not proof of complete production-by-production automated coverage.
+
+
+## Guide example follow-up — 4 December 2026
+
+The parser now accepts the exact guide CASE example's `CALL Beep` form without parentheses, in addition to `CALL Beep()` and argument-bearing calls. This resolves a concrete mismatch between the guide's general procedure-call template and its CASE example. Exact parser tests cover the full CASE example and the full text-file example. Current direct tests: lexer **71/71**, parser **62/62**. The recursive-descent parser exists; semantic analysis and execution remain unimplemented.
