@@ -191,3 +191,8 @@ Expanded parser tests with expression-valued array bounds, 2D array subscripts, 
 ## 58. Latest lexer/parser and chapter integration results — 4 December 2026
 
 Re-fetched saved lexer/parser sources and their test suites and ran them together: lexer **71/71 passed**, parser **57/57 passed**. Repeated chapter integration: 210 fenced text blocks; 167 parsed as complete programs, 13 as expressions, 3 as expression lists; 27 non-complete teaching blocks excluded after review. End-to-end vector file: 13 pseudocode source blocks parse; one additional fenced block is a tabular expected-output fixture. No interpreter execution or output comparison is available.
+
+
+## 59. Scalar declaration and constant-literal parser coverage — 4 December 2026
+
+Added parser tests for all six basic scalar data types and constant declarations using STRING, BOOLEAN, CHAR and DATE literals. Current direct suites: lexer 71/71, parser 59/59. Expression-valued constants remain rejected. This remains syntax coverage only; semantic analysis/runtime work remains outstanding.
