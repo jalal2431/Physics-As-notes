@@ -302,11 +302,11 @@ Infinite loops, runaway recursion, oversized arrays, excessive output and oversi
 
 Student pseudocode cannot access the network, DOM, cookies, Supabase, browser account data, arbitrary local files or JavaScript globals. Attempts to use JavaScript syntax result only in pseudocode parser errors.
 
-### T030 — Whole-record INPUT
+### T030 — INPUT into record fields
 
-Use a record with a STRING Name field and INTEGER Score field. Execute INPUT Student and supply Amina and 82 in the corresponding field prompts.
+Use a record with a STRING Name field and INTEGER Score field. Execute INPUT Student.Name followed by INPUT Student.Score; supply Amina and 82.
 
-Expected result: Student.Name is Amina and Student.Score is 82; the runtime validates each field's type and resumes only when all required fields are valid.
+Expected result: Student.Name is Amina and Student.Score is 82; each assignable field is validated against its declared type.
 
 ## Acceptance gate
 
@@ -372,7 +372,7 @@ Expected output: 12|3.5|Q|Hello|TRUE|04/12/2026. Each input is validated against
 | T027 | Debugger controls | Parsed statements/control-flow productions; runtime integration | Step, trace, input pause, breakpoint, continue, reset |
 | T028 | Execution limits | All executable constructs | Runtime limits and responsiveness |
 | T029 | Isolation boundary | Parser rejects JavaScript syntax; no direct grammar production | Security/isolation review |
-| T030 | Whole-record INPUT | PR22–PR30, PR42; SEM11, SEM40 | Field-level typed input |
+| T030 | INPUT into record fields | PR22–PR30, PR42, PR57, PR59; SEM11, SEM40 | Field-level typed input |
 | T031 | Typed scalar INPUT | PR22–PR27, PR42; SEM32, SEM40 | Input conversion and exact output |
 
 **Status:** this table maps all 31 end-to-end vectors to the relevant grammar/semantic cases or explicitly identifies their runtime/UI/security scope. It is traceability only; none of the parser/interpreter/UI vectors have been executed.
