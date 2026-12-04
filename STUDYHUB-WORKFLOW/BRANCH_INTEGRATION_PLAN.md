@@ -117,3 +117,10 @@ Read-only project inspection found no Vercel environment-variable entries. The C
 ### Shared Supabase profile dependency
 
 The CS migration creates only the eight `cs_*` tables and deliberately does not create or alter `public.profiles`. However, `cs/sync.js` uses `profiles.display_name` in `setName()` and `getName()`. The repository's Maths migration comments say the shared `public.handle_new_user -> public.profiles` trigger already exists, and a test fixture documents the expected profile schema/RLS, but the actual shared profile migration was not found in the default-branch search. Before enabling account sync or applying the CS migration, verify the live Supabase project already has the `profiles` table, display_name column, sign-up trigger and owner-only RLS policies. Do not add a duplicate profile table/trigger or alter shared auth as part of the CS migration.
+
+
+### Dashboard account and backup hardening — 4 December 2026
+
+- The account view now hides sign-up/sign-in forms when cloud sync is unconfigured or the Supabase client library is unavailable; it explains local-only saving and links to Progress & backup. `sync.js` auth/account methods now guard against a null client with a clear error.
+- Backup import validates the known progress-key object/array shapes and note lengths before deleting any existing progress. Isolated checks passed: validator **10/10**; import-flow harness **3/3** (invalid backup leaves data untouched, cancelled import leaves data untouched, valid confirmed backup writes only allowed keys). `cs/app.js` and `cs/sync.js` syntax compilation passed.
+- This is a source-level/harness result, not browser QA. The Vercel copy remains local-only until cloud config and the shared Supabase profile/migration dependencies are deliberately verified.
