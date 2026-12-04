@@ -1367,3 +1367,11 @@ No deployment, preview deployment, merge, rebase, production DB mutation, Supaba
 - Main-only Maths Chapter 4 and hosting commits have been inspected and must be preserved in final integration. No merge/rebase has occurred.
 - Branch comparisons: workshop 884 ahead / 2 behind main; Paper 2 743/2; notes-quality 172/2; operating-handbook 103/2. Main remains `88b61bbf39169798fdbffbbb44c12c283aa76dfa`.
 - No deployment, Pages publication, merge, rebase, Supabase change, production DB mutation, Vercel setting change, force update or branch deletion occurred.
+
+
+## Current handover pointer — 4 December 2026
+
+- The workshop branch's Paper 2 research status was refreshed at commit `5c7daaa7d900f9133a6b153c4f1e89f07eaa32ab`: pseudocode workshop implemented; lexer 83/83, parser 128/128, semantic 203/203; runtime execution, authentic active Insert metadata loading and browser/mobile acceptance remain outstanding.
+- Latest code/test commit: `be1a32abb65ad0abaf67c559744d6d457ea90da4`; latest successful CI: https://github.com/jalal2431/StudyHub/actions/runs/47380430904.
+- Current ahead/behind main: workshop 885/2; Paper 2 744/2; notes-quality 172/2; operating-handbook 103/2.
+- No merge, rebase, deployment or Pages publication has occurred.

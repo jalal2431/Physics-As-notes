@@ -470,3 +470,11 @@ A fresh comparison shows that `main` advanced independently by one commit, `7acf
 - Hosting docs on workshop branch were updated at `e3e8bcc606c6d38d57b23b1c180c28eebb3fb646` and `2cbd3426758faf88c836fc0b0f5befe6efd317af`.
 - Current branch comparisons: workshop 884/2; Paper 2 743/2; notes-quality 172/2; operating-handbook 103/2. Main remains `88b61bbf39169798fdbffbbb44c12c283aa76dfa`.
 - No deployment, Pages publication, merge, rebase, production DB mutation, Supabase change, Vercel setting change, force update or branch deletion occurred.
+
+
+## Latest research/handover reconciliation — 4 December 2026
+
+- Updated `cs/paper2/RESEARCH.md` on the workshop branch to state that the pseudocode workshop is implemented (lexer 83/83, parser 128/128, static semantic analyser 203/203), while full runtime execution, authentic active-Insert catalogue integration and browser/mobile acceptance remain outstanding.
+- Latest workshop branch documentation commit: `5c7daaa7d900f9133a6b153c4f1e89f07eaa32ab`. Latest code/test commit remains `be1a32abb65ad0abaf67c559744d6d457ea90da4`.
+- Latest complete CI for that code commit: `47380430904`, success (414/414 lexer/parser/semantic; backup 19; sync 12; Paper 1 audit 290). Subsequent commits were documentation-only.
+- Current branch comparisons: workshop 885 ahead / 2 behind main; Paper 2 744/2; notes-quality 172/2; operating-handbook 103/2. Main remains `88b61bbf39169798fdbffbbb44c12c283aa76dfa`.
