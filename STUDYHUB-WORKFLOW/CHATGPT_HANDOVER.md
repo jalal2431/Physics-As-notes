@@ -683,3 +683,10 @@ Final verification after these edits:
 - The three newly completed Section 9 pseudocode answers parse and pass semantic analysis with zero diagnostics.
 
 Continue with a final pass over explanatory examples and then external teacher/timed learner review. No production merge or deployment.
+
+
+## Latest correction — Section 12 structure-chart interfaces — 4 December 2026
+
+A further manual audit found Question 27's ReadOrder outputs were described as supplied to Main but were not shown in the answer's parameter/return list. It also included a ValidateOrder child without a specified interface. Fixed the task: ReadOrder reads and validates, returns OrderTotal and IsMember to Main, and ValidateOrder was removed. The suggested answer now explicitly shows the two return arrows and all subsequent parameter/return flows. Markdown and HTML were updated.
+
+Grounding: 9618/21/M/J/23 Paper 2 Question 7(b)(ii) and its mark scheme require correct module interconnections, all and only parameters, and a selection diamond. The official examiner report notes the selection diamond was commonly omitted where the prompt said "either". The official 2027–2029 pseudocode guide does not itself specify structure-chart symbol conventions. Focused HTML check: 19 Section 12 text fences and 19 PRE blocks; seven Mermaid diagrams are rendered separately. Full parity is not claimed from this focused check.
