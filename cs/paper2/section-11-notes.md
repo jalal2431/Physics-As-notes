@@ -543,6 +543,18 @@ The official guide includes examples such as:
 
 The examination Insert is authoritative. It may provide additional functions or a different signature for a question.
 
+**Important:** the Insert may include functions that are not listed in the pseudocode guide, such as LEFT in a particular examination. Do not assume that a function has the same signature as a similarly named function in another language. Read the supplied name, parameter types, parameter order and return type before using it.
+
+The guide's LENGTH function accepts a STRING and returns an INTEGER. It is not a general array-length function. For an ARRAY, use the declared or question-provided lower and upper bounds. Similarly, EOF returns BOOLEAN, so it must not be used as an INTEGER FOR-loop bound; use a condition-controlled file-reading loop instead.
+
+Example, if the Insert gives RAND(Maximum : INTEGER) returning REAL and INT(Value : REAL) returning INTEGER:
+
+~~~text
+RandomWhole ← INT(RAND(36))
+~~~
+
+This uses one INTEGER argument for RAND and one REAL result as the argument to INT. Do not invent extra RAND parameters or put a type declaration inside a function call.
+
 ## 6.3 Using string functions
 
 Example: find the length of a name.
@@ -1072,6 +1084,10 @@ The implementation is the statements inside the procedure.
 
 A procedure with a clear interface can be called by other modules without needing to know every detail of its internal implementation.
 
+### Procedure-interface discipline
+
+If the design specifies parameters, pass the required values through the procedure or function interface. Do not replace the parameter interface with repeated prompts and INPUT statements inside the subroutine unless the question explicitly requires the subroutine itself to obtain input. The main program or calling module should normally obtain the data and pass it as arguments.
+
 ## 9.7 Calling a procedure
 
 A procedure call uses CALL and must match the definition.
@@ -1527,6 +1543,14 @@ The function returns the result; the main program decides what to do with it.
 | Passing arguments in the wrong order | Values may be assigned to the wrong parameters | Match order and data types |
 | Assuming BYREF by default | BYVAL is the default | Specify BYREF when the original variable must change |
 | Using BYREF in a function | The pseudocode guide says parameters should not be BYREF in functions | Use BYVAL for function parameters |
+| Using LENGTH on an ARRAY | LENGTH in the guide accepts a STRING, not an ARRAY | Use the array's declared or question-provided bounds |
+| Using EOF as a FOR-loop bound | EOF returns BOOLEAN, not INTEGER | Use WHILE NOT EOF(FileIdentifier) for a file-reading loop |
+| Calling RAND with invented parameters | The Insert defines the available signature | Read the Insert; RAND may take one INTEGER maximum and return REAL |
+| Using AND to separate OUTPUT values | AND is a logical operator | Use commas between OUTPUT items or & for string concatenation |
+| Using a keyword such as STRING as an identifier | Reserved words cannot be variable names | Choose a distinct meaningful identifier such as LineOfText |
+| Omitting ENDIF, ENDWHILE, ENDFUNCTION or ENDPROCEDURE | The block is incomplete | Check every opening construct has its matching terminator |
+| Swapping a sort key but not its associated identifier | The data relationship is corrupted | Swap all associated values at the same index together |
+| Replacing required parameters with prompts inside a subroutine | The interface no longer matches the design | Pass arguments through the declared parameters |
 | Using REPEAT when the body must not execute at all | REPEAT always executes at least once | Use WHILE if zero executions are possible |
 | Using WHILE when an action must happen at least once | WHILE may execute zero times | Use REPEAT |
 | Incorrect FOR bounds | The loop may skip or repeat too many times | Remember start and end are inclusive |
