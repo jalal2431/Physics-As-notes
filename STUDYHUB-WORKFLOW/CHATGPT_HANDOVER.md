@@ -14,6 +14,17 @@
 - Save durable checkpoints in GitHub so work can resume after a conversation ends.
 - Keep Paper 1, Paper 2 and the workshop isolated; do not merge, deploy or change production without explicit approval.
 
+## Latest resume checkpoint — 4 December 2026, Paper 1 source audit
+
+- Completed an additional Chapter 1 read-only content/source pass: 15 MCQs, 13 structured questions (48 marks); answer indices and mark allocations valid; checked the calculations and interactive tool logic.
+- Chapter 1 static page checks: 74 IDs, no duplicates, 12 local anchors/no broken anchors, 45 literal JS DOM references all resolve, 22/22 controls wrapped in labels.
+- Four-chapter dashboard audit found stale Communication objective wording in `cs/app.js` (old CSMA/CD “collision detection and avoidance” wording). Corrected it to collision detection, jam signalling and random back-off. Aligned client-server wording and expanded WWW to World Wide Web. Chapter scripts/dashboard now match all 62 objectives exactly (17/15/13/17).
+- Dashboard lab/tool registries match 9/9, 11/11, 8/8 and 11/11. All four pages have no duplicate IDs, broken local anchors or unresolved literal JS DOM refs; 65/65 controls are label-wrapped.
+- Shared source blobs for `app.js`, `communication.js`, `chapter.js`, `hardware.js`, `processor-fundamentals.js` and `sync.js` are identical across all three product branches.
+- Changes to `app.js` and `communication.js` were made on `cs/notes-quality-upgrade` and synchronized to `cs/paper2-notes` and `cs/pseudocode-workshop`.
+- Latest branch comparisons with main: Paper 1 150/0, Paper 2 682/0, workshop 781/0, AI handbook 103/0 (ahead/behind).
+- Static checks only; no browser, screen-reader, live cloud-sync or fresh JavaScript runtime test. No merge, deployment, migration or production change.
+
 ## Latest resume checkpoint — 4 December 2026, research-log preservation
 
 The two Paper 2 research logs were compared and found to be materially different:
