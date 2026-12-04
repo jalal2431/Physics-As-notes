@@ -183,3 +183,10 @@ The four Markdown chapter files and their paired HTML pages were re-fetched and 
 This verifies code-block count parity only, not byte-for-byte equivalence or visual/browser rendering. Heading counts differ because the quick comparison counted only HTML h1–h3 while Markdown includes deeper heading levels.
 
 **Workshop branch checkpoint at this audit:** fad0b8ac52ea85a000ceb9324274670ff0b294f5. **Lexer suite:** 50/50 direct tests passed. **Chapter lexer integration:** 200/210 candidate text/pseudocode fences accepted; all ten failures manually classified as non-pseudocode diagrams/data examples.
+
+
+## Semantic acceptance plan expanded — 4 December 2026
+
+The parser test plan now contains SEM01–SEM35. The new cases explicitly cover: REAL result from /; DIV/MOD conventions; numeric range errors; compatible whole-array assignment and rejected slices; records; FOR inclusive/negative-step behaviour and invalid control values; REPEAT/WHILE execution counts; CASE first-match and final OTHERWISE; BYVAL/BYREF behaviour and mode continuation; immediate RETURN and function return types; WRITE truncation, APPEND preservation, READFILE STRING destination and EOF; exact built-in signatures; RAND edge policy; task-stated DATE formats; constant literal-only and assignment typing; and FILE declaration as blocked pending authoritative syntax clarification.
+
+These are acceptance criteria only. They have not been executed because parser, semantic analyser and interpreter are not implemented.
