@@ -12,14 +12,12 @@ The parser is a pure, bounded syntax component. It does not execute source text.
 PseudocodeParser.parse(sourceText, options)
 PseudocodeParser.parseExpression(sourceText, options)
 PseudocodeParser.parseExpressionList(sourceText, options)
-PseudocodeParser.parseExpressionList(sourceText, options)
 ```
 
 - Uses `PseudocodeLexer.lex(sourceText, options)`.
 - `options.dateFormat` is passed unchanged to the lexer.
 - `parse` parses a complete program and returns `{ ast, diagnostics: [] }` on success.
 - `parseExpression` parses one standalone expression fragment.
-- `parseExpressionList` parses multiple standalone expressions separated by line breaks.
 - `parseExpressionList` parses multiple standalone expressions separated by line breaks.
 - On failure, returns `{ ast: null, diagnostics: [diagnostic] }`.
 - A diagnostic contains `code`, `severity: "error"`, `message`, `line`, `column`.
@@ -121,8 +119,8 @@ Do not put semantic checks into parser code merely to make a syntax test pass.
 
 1. Initial parser now includes token cursor, source spans, diagnostics, program parsing, declarations/types/arrays/records, statements, IF/CASE/loops, procedures/functions, file statements and expression precedence.
 2. Standalone expression and expression-list APIs support learning snippets that are not complete programs.
-3. Parser regression suite currently contains 46 executable tests; all pass.
-4. Remaining work is broader production-level negative testing, AST-shape/source-span expansion, semantic analyser, interpreter, runtime tests and UI integration.
+3. The latest recorded parser regression suite contains **123/123** passing direct cases; earlier smaller counts are historical checkpoints.
+4. Remaining work includes broader production-level coverage where PR01–PR68 is marked partial/indirect, additional AST/source-span tests, interpreter, runtime tests and UI integration.
 5. Run all 31 end-to-end vectors through the complete interpreter once it exists; parser-only checks cannot verify outputs.
 
 Each slice must include executable positive and negative tests before moving to the next. This document is a contract, not evidence that any parser feature has been implemented.
