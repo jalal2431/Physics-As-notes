@@ -54,9 +54,11 @@ For example:
 - Whether a payment has been received is a TRUE/FALSE value, so BOOLEAN is suitable.
 - A date of birth is a calendar date, so DATE is suitable.
 
-## 1.2 The six basic data types
+## 1.2 The six basic scalar data types
 
-The current syllabus names six basic data types: INTEGER, REAL, CHAR, STRING, BOOLEAN and DATE.
+The pseudocode guide identifies six basic scalar data types: INTEGER, REAL, CHAR, STRING, BOOLEAN and DATE.
+
+**Important syllabus wording:** AS syllabus §10.1 also lists ARRAY and FILE in its parenthetical list of pseudocode data types. ARRAY is a structured type rather than a scalar type. For FILE, follow the concrete text-file syntax in the pseudocode guide: a file identifier is a filename string literal or a STRING variable, and the guide does not show a declaration such as DECLARE FileHandle : FILE. This is a terminology difference between the syllabus list and the guide's examples; do not invent a FILE variable declaration unless an examination question explicitly supplies one.
 
 | Pseudocode type | What it stores | Example | Typical use |
 |---|---|---|---|
@@ -292,6 +294,17 @@ RecordIdentifier.FieldName
 For example, `Student.YearGroup` means the YearGroup field belonging to the Student record.
 
 Do not use an array index unless the record is actually stored in an array.
+
+### Assigning one record to another
+
+Two variables declared using the same record type can be assigned as complete records. The assignment copies the record's field values.
+
+```text
+DECLARE StudentCopy : StudentRecord
+StudentCopy ← Student
+```
+
+Both variables must have the same record type. Use dot notation when only selected fields need to be changed; use whole-record assignment when the complete record should be copied.
 
 ## 2.4 Reading data into a record
 
@@ -543,6 +556,19 @@ NEXT Index
 
 Do not try to assign a whole range of array elements using a statement such as `Marks[1 TO 30] ← 0`. The pseudocode guide requires individual elements to be assigned, normally using a loop.
 
+### Assigning one complete array to another
+
+The pseudocode guide also allows one whole array to be assigned to another, provided both arrays have the same number of elements and the same element data type.
+
+```text
+DECLARE Marks : ARRAY[1:5] OF INTEGER
+DECLARE SavedMarks : ARRAY[1:5] OF INTEGER
+
+SavedMarks ← Marks
+```
+
+This copies the complete array. It is different from assigning a range of elements using slice notation, which is not part of the guide's pseudocode. If the arrays do not have matching sizes and element types, do not use whole-array assignment; process individual elements with a loop when that is appropriate.
+
 ## 3.4 Traversing a one-dimensional array
 
 **Traversing** an array means visiting its elements in sequence.
@@ -674,7 +700,7 @@ DECLARE Column : INTEGER
 DECLARE RowTotal : REAL
 
 FOR Row ← 1 TO 5
-    RowTotal ← 0
+    RowTotal ← 0.0
     FOR Column ← 1 TO 8
         RowTotal ← RowTotal + Sales[Row, Column]
     NEXT Column
@@ -695,7 +721,7 @@ DECLARE Column : INTEGER
 DECLARE ColumnTotal : REAL
 
 FOR Column ← 1 TO 8
-    ColumnTotal ← 0
+    ColumnTotal ← 0.0
     FOR Row ← 1 TO 5
         ColumnTotal ← ColumnTotal + Sales[Row, Column]
     NEXT Row
@@ -916,6 +942,61 @@ Do not write only “the second algorithm is faster” without explaining why.
 
 ---
 
+## 4.8 Sorting paired data and using an early-exit loop
+
+Sometimes one array stores a **key value** while another stores information that belongs to that value. For example, SensorReading[Index] may store a reading while SensorID[Index] stores the sensor that produced it.
+
+If the readings are sorted, the identifiers must move with them. Otherwise the final list would associate readings with the wrong sensors.
+
+Example: sort five readings into ascending order, stopping early if a complete pass makes no swaps.
+
+~~~text
+DECLARE SensorReading : ARRAY[1:5] OF INTEGER
+DECLARE SensorID : ARRAY[1:5] OF STRING
+DECLARE Swapped : BOOLEAN
+DECLARE Pass : INTEGER
+DECLARE Index : INTEGER
+DECLARE TempReading : INTEGER
+DECLARE TempID : STRING
+CONSTANT N = 5
+
+Swapped ← TRUE
+Pass ← 1
+
+WHILE Pass < N AND Swapped = TRUE
+    Swapped ← FALSE
+    FOR Index ← 1 TO N - Pass
+        IF SensorReading[Index] > SensorReading[Index + 1] THEN
+            TempReading ← SensorReading[Index]
+            SensorReading[Index] ← SensorReading[Index + 1]
+            SensorReading[Index + 1] ← TempReading
+
+            TempID ← SensorID[Index]
+            SensorID[Index] ← SensorID[Index + 1]
+            SensorID[Index + 1] ← TempID
+
+            Swapped ← TRUE
+        ENDIF
+    NEXT Index
+    Pass ← Pass + 1
+ENDWHILE
+~~~
+
+Why each part matters:
+
+1. The outer WHILE loop allows the algorithm to stop when no swaps occur.
+2. The inner FOR loop compares adjacent elements.
+3. The inner upper bound decreases because the largest values are already in their final positions after each pass.
+4. Swapped is reset before each pass and becomes TRUE only when a swap occurs.
+5. Both SensorReading and SensorID are swapped together, preserving their relationship.
+6. With five elements, the first inner pass ends at index 4, not 5, because Index + 1 must remain valid.
+
+If the task asks for descending order, reverse the comparison. If the task asks for a different number of elements, use the bounds supplied by the question rather than assuming five.
+
+**Examiner-report connection:** the May/June 2025 Paper 22 report described lost marks where candidates used one loop instead of two, chose the wrong outer-loop structure, failed to decrease the inner bound, omitted the stop condition, or swapped the key without swapping its associated identifier. Trace the full data movement, not just the key array.
+
+---
+
 # 5. Searching — linear search
 
 ## 5.1 What is searching?
@@ -1121,7 +1202,7 @@ The file identifier may be:
 
 A file should be opened in only one mode at a time. Do not try to read from a file that is open in WRITE or APPEND mode.
 
-**Exam warning:** WRITE and APPEND are not interchangeable. If the task says to preserve existing contents and add new lines, APPEND is appropriate. WRITE replaces the previous contents.
+**Exam warning:** WRITE and APPEND are not interchangeable. If the task says to preserve existing contents and add new lines, APPEND is appropriate. WRITE replaces the previous contents. Always pass the file identifier to EOF, close every opened file, and quote a literal filename (for example, “Students.txt”). Do not put quotation marks around a STRING variable that already contains the filename.
 
 ## 6.5 Reading a line — READFILE
 
@@ -1207,6 +1288,17 @@ CLOSEFILE "Students.txt"
 ```
 
 APPEND preserves the existing lines and adds the new data after them.
+
+### Choosing a mode when the file may be empty or not yet exist
+
+Read the scenario carefully before choosing the first write operation:
+
+- If an existing file contains data that must be preserved, use APPEND.
+- If the task is to create a new file or deliberately replace all previous contents, WRITE is appropriate.
+- If the file may or may not already exist, do not assume that APPEND alone handles every case. Follow the existence check or file-creation method stated in the question or supplied Insert. Do not invent a file-existence function that has not been provided.
+- After reading an existing file to decide what to do, close it before reopening it in another mode.
+
+The key is to preserve existing records when required and avoid accidentally erasing them with WRITE.
 
 ## 6.10 Copying or processing a text file
 
@@ -1437,6 +1529,18 @@ For an array with capacity 5:
 - each new item is stored above the previous one;
 - the top index changes when items are added or removed.
 
+Example state changes:
+
+| Operation | Stack[1] | Stack[2] | Stack[3] | Top |
+|---|---|---|---|---:|
+| Initially empty | — | — | — | 0 |
+| Push A | A | — | — | 1 |
+| Push B | A | B | — | 2 |
+| Push C | A | B | C | 3 |
+| Pop C | A | B | — | 2 |
+
+The pop removes the item at the current Top, then Top decreases. The remaining stack order is A below B.
+
 Conceptually:
 
 **Push**
@@ -1570,12 +1674,46 @@ When Front or Rear reaches the last array position, it can wrap around to the fi
 
 This allows positions freed by dequeuing to be reused.
 
+Example using a five-element array:
+
+| Operation | Array contents by index 1–5 | Front | Rear |
+|---|---|---:|---:|
+| Initially empty | —, —, —, —, — | 1 | 0 |
+| Enqueue A, B, C | A, B, C, —, — | 1 | 3 |
+| Dequeue A | —, B, C, —, — | 2 | 3 |
+| Enqueue D, E | —, B, C, D, E | 2 | 5 |
+| Dequeue B | —, —, C, D, E | 3 | 5 |
+| Enqueue F (wrap around) | F, —, C, D, E | 3 | 1 |
+
+After the final operation, the logical queue order is C, D, E, F. Rear wraps from index 5 to index 1, reusing the position freed by the earlier dequeue. A simple linear queue would not reuse that position without shifting data; it could appear full when Rear reaches the final index.
+
 The important concepts are:
 - Front identifies the next item to remove.
-- Rear identifies where the next item is added.
+- In this chapter's convention, Rear stores the index of the most recently added item. The next enqueue advances Rear to the next available position before storing the new item.
+- Do not mix this with an alternative convention in which Rear points to the next free position; either convention can be used in a design, but the meaning of the variable must stay consistent.
 - The indices move as items are added and removed.
 - In a circular implementation, an index can wrap around to the beginning.
 - The queue must still distinguish between full and empty states.
+
+### How a circular queue distinguishes full from empty
+
+When Front and Rear wrap around, the index values can meet again. Depending on the chosen convention, that situation could represent an empty queue or a full queue. The implementation therefore needs a consistent way to distinguish the two states. Common approaches include:
+- maintaining a separate item count;
+- maintaining an explicit full/empty flag;
+- reserving one array position so that the full state is distinguishable from the empty state.
+
+Do not assume that `Front = Rear` always means full or always means empty. Read the convention given in the question and keep it consistent throughout the trace.
+
+### Queue overflow, underflow and empty-state transitions
+
+- **Overflow:** attempting to enqueue when the queue is full. The item must not overwrite an occupied position.
+- **Underflow:** attempting to dequeue when the queue is empty. There is no front item to remove.
+- **First enqueue:** when an empty queue receives its first item, the implementation must establish both Front and Rear consistently so that both identify that item under the convention being used.
+- **Final dequeue:** when the last item is removed, the queue must be recognised as empty. Reset or update Front, Rear, a count, or a state flag according to the stated implementation convention.
+- **Circular wrap-around:** after a dequeue creates a free position, a later enqueue may reuse it when the circular queue is not full. Do not confuse a wrapped index with an automatic full or empty state.
+
+These are boundary-state checks, not implementation pseudocode. If a question gives a particular empty/full convention, follow that convention rather than importing a different one.
+
 
 **Syllabus boundary:** understand the array implementation and how Front/Rear change. You are not required to write pseudocode implementing the queue structure.
 
@@ -1591,9 +1729,9 @@ A **linked list** is a collection of nodes. Each node stores:
 
 The link identifies where the next node is located.
 
-A linked list normally has a start pointer or start reference that identifies the first node.
+A linked list conceptually has a start reference that identifies the first node. In the Paper 2 array implementation, Start stores an INTEGER array index, not an A Level POINTER data type.
 
-The final node has a null link because there is no next node.
+The final node has a null/end link because there is no next node. In the worked array example below, 0 is used as the end marker; it is not a real node index.
 
 Unlike an ordinary array traversal, the next item is found by following the link stored in the current node.
 
@@ -1654,6 +1792,22 @@ To delete a node:
 
 The node is removed from the chain by changing the links.
 
+### Special cases: beginning, end and empty list
+
+The general insertion/deletion rules need a small adjustment at the ends of the list:
+
+| Situation | Link/reference change | Result |
+|---|---|---|
+| Insert at the beginning | Set the new node's Next link to the old Start, then set Start to the new node's index | The new node becomes the first node |
+| Delete the first node | Set Start to the link stored in the current first node | The second node becomes the first |
+| Delete the final node | Set the previous node's Next link to 0 | The previous node becomes the final node |
+| Insert into an empty list | Set the new node's Next link to 0 and set Start to its index | The new node is the only node |
+| Delete the only node | Set Start to 0 | The list becomes empty |
+
+For example, if `Start = 3` and `Next[3] = 5`, deleting the first node changes Start to 5. If the list contains only one node at index 3, deleting it changes Start to 0. In both cases, the removed array position may be reused if the implementation keeps track of free nodes.
+
+These cases are important because there is no previous node when deleting the first node, and no following node when deleting the last node. Always update Start or the final link as appropriate.
+
 ## 10.5 Implementing a linked list using arrays
 
 A linked list can be represented using two parallel arrays:
@@ -1689,36 +1843,36 @@ Here:
 - Next[2] = 1 means the node after X is at index 1.
 - Next[1] = 0 means there is no next node.
 
-The value 0 is being used as a special null-link marker in this example. It is not a real node index.
+The value 0 is being used as a special null-link marker in this example. It is not a real node index. This is an array index convention, not pointer declaration syntax.
 
 ### Inserting a node into the example
 
-Suppose a new node X is stored at index 4 and must be inserted between B and C.
+Suppose a new node Y is stored at the free array index 4 and must be inserted between B and the existing node X.
 
 Before insertion:
-- Next[5] = 1, so B links directly to C.
+- Next[5] = 2, so B links directly to X.
 
 After insertion:
-- Data[4] = X.
-- Next[4] = 1, so X links to C.
-- Next[5] = 4, so B now links to X.
+- Data[4] = Y.
+- Next[4] = 2, so Y links to X.
+- Next[5] = 4, so B now links to Y.
 
 The new chain is:
 
 ```text
-A → B → X → C → NULL
+A → B → Y → X → C → NULL
 ```
 
 ### Deleting a node from the example
 
-To delete X:
-- change the link from B so that it points directly to C;
+To delete the newly inserted node Y:
+- change the link from B so that it points directly to X (Next[5] ← 2);
 - the node at index 4 is no longer part of the list and can be marked as free.
 
 The chain becomes:
 
 ```text
-A → B → C → NULL
+A → B → X → C → NULL
 ```
 
 ### Important linked-list terms
@@ -1785,6 +1939,7 @@ For a linked list:
 - Calculate the number of elements using upper bound − lower bound + 1.
 - State the lower and upper bounds clearly.
 - Use the correct number of indices.
+- Use one pair of square brackets with comma-separated indices, e.g. Data[Row, Column]; do not use double brackets or parentheses.
 - Use nested loops for a full 2D traversal.
 - Initialise counters and totals before processing.
 - Check that the loop limits do not skip the first or final element.
@@ -1793,6 +1948,9 @@ For a linked list:
 ## 12.3 Bubble sort
 
 - Compare adjacent elements, not random pairs.
+- Use the loop structure requested by the question; an early-exit design may require WHILE outside and FOR inside.
+- Decrease the inner-loop bound after each pass.
+- If values have associated identifiers or records, swap the associated data as well as the key value.
 - Swap only when the comparison condition is true.
 - Use a temporary variable to avoid losing a value.
 - Check the inner loop bound carefully.
@@ -1816,7 +1974,8 @@ For a linked list:
 - Use a STRING variable for a line read from a text file.
 - Test EOF before reading the next line.
 - Read each line once.
-- Close every file after use.
+- Close every file after use, including before reopening the same file in a different mode.
+- Include the file identifier in every EOF and CLOSEFILE statement.
 - Remember that WRITE replaces existing contents; APPEND preserves them.
 - If a line contains multiple fields, identify how they are separated.
 - Explain delimiter collision if a data field may contain the chosen separator.
@@ -1830,6 +1989,7 @@ For a linked list:
 - Do not confuse the top of a stack with the bottom.
 - A linked list's Start identifies the first node; a null link identifies the end.
 - When describing an array implementation, identify what each array stores and what the index/link variable represents.
+- Apply the ADT to the scenario: describe the actual movement of items and how Top, Front and Rear change, rather than only defining LIFO or FIFO.
 - Do not write full ADT implementation pseudocode as though it is required by the current syllabus.
 
 ---
@@ -2336,10 +2496,12 @@ Identify suitable structures for each requirement and justify them.
 <details>
 <summary>Suggested answer and marking guidance</summary>
 
-- Use a record for one student because the ID, name and year group are related fields and may have different data types.
-- Use an array of records to store many students because each element is one StudentRecord.
-- Use a queue for the waiting line because it processes students in arrival order (FIFO).
-- Update the YearGroup field of the selected student's record using dot notation.
+- Use a record for one student because the ID, name and year group are related fields that may have different data types.
+- Use an array of StudentRecord elements to store many students; each array element represents one student's complete record.
+- Use a queue for the waiting line because a queue processes items in arrival order (FIFO): the first student to join is the first student processed.
+- Update only the selected student's YearGroup field using dot notation, for example: `Students[StudentIndex].YearGroup ← NewYearGroup`.
+
+**Marking guidance (5 marks):** credit the record choice, the array-of-records choice, the queue choice, the FIFO reason linked to arrival order, and the field update using the selected record and dot notation.
 
 </details>
 
@@ -2560,7 +2722,7 @@ DECLARE Index : INTEGER
 DECLARE HotCount : INTEGER
 DECLARE Total : REAL
 
-Total ← 0
+Total ← 0.0
 HotCount ← 0
 
 FOR Index ← 1 TO 10
@@ -2602,6 +2764,67 @@ State:
 
 </details>
 
+## Question 31 — Bubble sort with associated data [8]
+
+A system stores five sensor readings in an INTEGER array called SensorReading. The corresponding sensor identifiers are stored at the same indexes in a STRING array called SensorID.
+
+Write pseudocode to sort the readings into ascending order using bubble sort. Your algorithm must:
+- use a conditional outer loop that stops when a complete pass makes no swaps;
+- use a count-controlled inner loop;
+- reduce the inner-loop upper bound after each pass;
+- keep every sensor identifier paired with its reading.
+
+<details>
+<summary>Suggested answer and marking guidance</summary>
+
+The five readings and their corresponding identifiers are already stored in the arrays. Sort them together so that each identifier remains paired with its original reading.
+
+```text
+DECLARE SensorReading : ARRAY[1:5] OF INTEGER
+DECLARE SensorID : ARRAY[1:5] OF STRING
+DECLARE Swapped : BOOLEAN
+DECLARE Pass : INTEGER
+DECLARE Index : INTEGER
+DECLARE TempReading : INTEGER
+DECLARE TempID : STRING
+CONSTANT N = 5
+
+Swapped ← TRUE
+Pass ← 1
+
+WHILE Pass < N AND Swapped = TRUE
+    Swapped ← FALSE
+    FOR Index ← 1 TO N - Pass
+        IF SensorReading[Index] > SensorReading[Index + 1] THEN
+            TempReading ← SensorReading[Index]
+            SensorReading[Index] ← SensorReading[Index + 1]
+            SensorReading[Index + 1] ← TempReading
+
+            TempID ← SensorID[Index]
+            SensorID[Index] ← SensorID[Index + 1]
+            SensorID[Index + 1] ← TempID
+
+            Swapped ← TRUE
+        ENDIF
+    NEXT Index
+    Pass ← Pass + 1
+ENDWHILE
+```
+
+**Marking points:**
+- suitable declarations for both arrays and the working variables;
+- initialise the swap flag and pass counter before the outer loop;
+- use a conditional WHILE outer loop;
+- reset the swap flag before each pass;
+- use a FOR inner loop with the decreasing upper bound N - Pass;
+- compare adjacent readings and swap them when the left value is greater;
+- swap the corresponding identifiers at the same indexes;
+- set the swap flag to TRUE after a swap, then increment Pass so the algorithm stops after a no-swap pass or after the maximum required passes.
+
+The arrays are not re-input in this answer because the question states that the readings and identifiers are already stored. The inner loop stops at N - Pass, ensuring that Index + 1 remains within the array bounds.
+
+</details>
+
 # 14. Quick revision sheet
 
 ## Data types
@@ -2632,6 +2855,8 @@ State:
 ## Algorithms
 
 - Bubble sort: compare adjacent values and swap if out of order.
+- Early-exit bubble sort: WHILE-controlled outer loop, FOR-controlled inner loop, decreasing bound and swap flag.
+- When sorting paired arrays, swap the associated identifier/data as well as the key.
 - Ascending bubble sort swaps when left > right.
 - Descending bubble sort swaps when left < right.
 - Linear search: inspect one element at a time until found or all elements checked.
@@ -2698,6 +2923,8 @@ Mark an objective complete only when you can explain it and answer a new questio
 - [ ] Trace a bubble sort.
 - [ ] Write a bubble sort in pseudocode.
 - [ ] Change an ascending bubble sort into descending order.
+- [ ] Use an early-exit swap flag with an outer conditional loop.
+- [ ] Keep associated data arrays aligned when swapping a key value.
 - [ ] Trace a linear search.
 - [ ] Write a linear search in pseudocode.
 - [ ] Handle found and not-found cases correctly.
