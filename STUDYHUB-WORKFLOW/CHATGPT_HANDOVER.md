@@ -14,6 +14,26 @@
 - Save durable checkpoints in GitHub so work can resume after a conversation ends.
 - Keep Paper 1, Paper 2 and the workshop isolated; do not merge, deploy or change production without explicit approval.
 
+## Current resume state — 4 December 2026 (supersedes older chronological status bullets below)
+
+### Latest independently verified workshop state
+- Current workshop source: `cs/pseudocode-workshop`; current checkpoint at resume was commit `5eb452e877831867e99aabc148955d854f36a488`. Subsequent design/coverage documentation commits are recorded on that same isolated branch.
+- Re-fetched and directly executed the committed suites together: lexer **77/77**, parser **81/81**, semantic analyser **77/77** (235/235 total). This was direct execution in an isolated JavaScript runtime, not GitHub Actions/CI.
+- Re-ran parser integration against all four current Markdown chapter drafts on `cs/paper2-notes`: 167 complete programs parsed, 13 standalone expressions parsed, 3 expression lists parsed, and 27 other text/code blocks excluded as diagrams/data/templates/non-source examples. The exclusions are not parser failures.
+- Parser and static semantic analyser are implemented. Top-level file lifecycle analysis is implemented. Interpreter/runtime, virtual file system, worker, debugger and editor execution interface remain unimplemented.
+- A direct probe found a real remaining gap: file state is not propagated through procedure/function calls. Four reproductions confirmed missing caller/callee OPENFILE/CLOSEFILE propagation and missing EOF validation inside functions. Design and FILECALL01–FILECALL18 acceptance cases are saved in `cs/paper2/pseudocode-interprocedural-file-analysis-design.md` on the workshop branch.
+- Semantic coverage remains **77/77 direct tests**; this does not cover routine/interprocedural file effects. `coverage.routineFileLifecycle` must remain false until the new acceptance matrix passes.
+- The FILE-vs-STRING filename specification wording mismatch remains unresolved. Do not invent a FILE-typed declaration.
+- Latest semantic coverage update is committed on the workshop branch; do not merge branches or deploy.
+
+### Immediate next actions
+1. Implement interprocedural file-state propagation according to `pseudocode-interprocedural-file-analysis-design.md`, beginning with parameter-to-caller file-key binding and procedure calls.
+2. Add FILECALL01–FILECALL18 as automated tests. Cover user-defined function calls inside expressions, BYVAL/BYREF filename parameter mutation, nested calls, branch merges and recursion.
+3. Re-run the full lexer/parser/semantic suites and all four chapter integration checks after every implementation change. Do not claim success based on a subset.
+4. Keep `routineFileLifecycle` false until all acceptance cases pass; keep runtime file I/O explicitly unimplemented.
+5. Continue the Paper 2 notes research/mark-scheme cross-audit independently on `cs/paper2-notes`; preserve the research-first workflow and the four chapter drafts.
+6. Keep Paper 1 frozen and do not merge, deploy, alter production, add cloud execution, or change databases.
+
 ## Paper 2 notes status
 
 - Target: Cambridge International AS & A Level Computer Science 9618, May/June 2027, Zone 4.
@@ -34,7 +54,7 @@
 - Lexer supports keywords/operators, identifiers, numeric/CHAR/STRING/DATE literals, comments, source positions, line continuations inside parentheses and square brackets, valid calendar dates, and exactly one Unicode code point in CHAR literals.
 - The guide lists six basic scalar types (INTEGER, REAL, CHAR, STRING, BOOLEAN, DATE), and its text-file syntax uses a filename string literal or STRING variable. However, AS syllabus §10.1 also lists FILE among pseudocode data types. This wording/syntax mismatch remains unresolved; the current lexer leaves FILE as an ordinary identifier because the guide shows no FILE-typed declaration. Do not claim the discrepancy is settled.
 - Grammar/runtime design records explicit workshop conventions for logical precedence, negative DIV/MOD, typed INPUT, OUTPUT/WRITEFILE formatting and debugger stepping. These are clearly distinguished from Cambridge requirements. The grammar was corrected so negative constants match the actual minus-token + unsigned-number lexer output, CASE branches are explicitly non-empty, and top-level/block statement sequences have explicit NEWLINE boundaries. Blank lines and comment-only lines are accepted between statements; LF, CRLF and CR are explicitly defined. A static EBNF consistency check reports 68 productions and zero unresolved lower-case references; the grammar's newline rule directly matches the lexer's normalised NEWLINE token. INTEGER and REAL token range limits are documented and tested.
-- **Implemented:** lexer and recursive-descent syntax parser with AST nodes and structured diagnostics. **Not implemented:** semantic analyser, interpreter/runtime, execution worker, editor UI, debugger or deployment. No CI run is claimed.
+- **Implemented:** lexer, recursive-descent syntax parser, AST/diagnostics and a static semantic analyser with top-level file lifecycle analysis. **Not implemented:** interprocedural file lifecycle analysis, interpreter/runtime, virtual file system, execution worker, debugger or execution UI. No CI run is claimed.
 
 ## Next actions
 
