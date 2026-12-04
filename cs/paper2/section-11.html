@@ -280,6 +280,19 @@ INPUT Mark</code></pre>
 <p><strong>Additional Insert functions:</strong> a question may supply functions not listed in the pseudocode guide, including LEFT or date-manipulation functions. Read the exact name, parameter types, order and return type. A June 2023 examiner report specifically noted that candidates found date functions less familiar than string functions; when a DATE value is supplied, use the Insert's date function rather than treating the date as a STRING.</p>
 <p>The guide's LENGTH function accepts a STRING and returns an INTEGER; it is not an array-length operation. For an ARRAY, use the declared or question-provided bounds. EOF returns BOOLEAN, so it must not be used as an INTEGER FOR-loop bound; use a condition-controlled file-reading loop.</p>
 <p>If the Insert gives RAND(Maximum : INTEGER) returning REAL and INT(Value : REAL) returning INTEGER, a composition such as <code>RandomWhole ← INT(RAND(36))</code> uses one INTEGER argument for RAND and the REAL result as INT's argument. Do not invent extra parameters or add a type declaration to a function call.</p>
+<p>The 2027–2029 guide defines RAND(x : INTEGER) as returning a REAL in the range 0 to x, not including x. For positive x, INT(RAND(x)) therefore produces an integer from 0 to x − 1. INT returns the integer part; negative-value rounding remains a separately documented workshop convention.</p>
+<h4>Historical examples of Insert-supplied functions</h4>
+<p>These appeared in past examination Inserts and are examples only, not a promise that every 2027 paper will contain them:</p>
+<ul>
+<li>IS_NUM(value : CHAR or STRING) RETURNS BOOLEAN — check whether text represents a valid number.</li>
+<li>ASC(character : CHAR) RETURNS INTEGER — return the character's ASCII value.</li>
+<li>CHR(value : INTEGER) RETURNS CHAR — return the character for an ASCII value.</li>
+<li>DAY, MONTH and YEAR accept DATE and return INTEGER.</li>
+<li>DAYINDEX(date : DATE) RETURNS INTEGER — return the day index (Sunday = 1 in the cited Insert).</li>
+<li>SETDATE(Day, Month, Year : INTEGER) RETURNS DATE — construct a DATE value.</li>
+<li>TODAY() RETURNS DATE — return the current date.</li>
+</ul>
+<p>If one appears in the current Insert, use that exact signature. Do not assume a historical function is available, and do not replace a supplied DATE function with string manipulation.</p>
 <h3 id="63-using-string-functions">6.3 Using string functions</h3>
 <p>Example: find the length of a name.</p>
 <pre><code class="language-text">DECLARE Name : STRING
@@ -777,7 +790,7 @@ OUTPUT DeliveryCharge</code></pre>
 <tr><td>Using + to concatenate strings</td><td>+ is arithmetic addition</td><td>Use &amp; for string concatenation</td></tr>
 <tr><td>Using a comma instead of AND in a Boolean condition</td><td>Commas separate OUTPUT items, not Boolean tests</td><td>Write each comparison explicitly and join with AND</td></tr>
 <tr><td>Treating a STRING as an ARRAY</td><td>String positions are accessed with string functions</td><td>Use MID/LEFT/RIGHT as specified by the guide or Insert</td></tr>
-</tbody></table></div>
+<tr><td>Treating a DATE as a STRING</td><td>The Insert may provide DATE-specific functions</td><td>Use the supplied DATE function and its signature; do not extract date parts as text unless required</td></tr></tbody></table></div>
 <hr>
 <h2 id="15-original-exam-style-practice">15. Original exam-style practice</h2>
 <p>These questions are original practice for Section 11. They are not copied from Cambridge examination papers. Suggested marks are practice guidance.</p>
