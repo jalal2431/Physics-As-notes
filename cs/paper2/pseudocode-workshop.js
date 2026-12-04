@@ -30,7 +30,7 @@ function renderTrace(){
 function selectTrace(i){traceIndex=i;renderTrace();}
 function run(){
  output.textContent='';diagnostics.textContent='';variables.textContent='';trace.textContent='';
- const inputValues=inputs.value.split(/\r?\n/).filter((v,i,a)=>v.length>0||i<a.length-1);
+ const inputValues=inputs.value===''?[]:inputs.value.split(/\r?\n/);
  const virtualFiles={};files.value.split(/\r?\n/).forEach(line=>{const p=line.indexOf('=');if(p>0){const name=line.slice(0,p).trim();virtualFiles[name]=line.slice(p+1).split('|');}});
  const result=window.PseudocodeRuntime.executeSource(source.value,{inputs:inputValues,files:virtualFiles,maxSteps:10000,maxOutput:1000});
  lastResult=result;traceIndex=result.trace&&result.trace.length?0:-1;
@@ -38,7 +38,7 @@ function run(){
  if(result.ok)showMessage(status,'Program completed · '+result.steps+' execution steps · '+result.trace.length+' trace events','success');
  else showMessage(status,'Program stopped · '+(result.error.code||'ERROR')+' · line '+(result.error.line||1)+', column '+(result.error.column||1),'error');
  const ds=(result.diagnostics||[]).slice();if(result.error)ds.unshift(Object.assign({severity:'error'},result.error));
- const style=window.PseudocodeLexer?window.PseudocodeLexer.lintStyle(source.value):[];style.forEach(d=>ds.push(d));
+ let style=[];try{style=window.PseudocodeLexer?window.PseudocodeLexer.lintStyle(source.value):[];}catch(e){}style.forEach(d=>ds.push(d));
  if(!ds.length)diagnostics.textContent='No syntax, semantic or style diagnostics.';else ds.forEach(d=>{const p=document.createElement('p');p.className=d.severity==='warning'?'warning':'error';p.textContent=(d.severity||'info').toUpperCase()+' · Line '+(d.line||1)+', column '+(d.column||1)+' · '+(d.message||d.code);diagnostics.appendChild(p);});
  renderVariables(result.variables);renderTrace();
  const filesOut=$('pw-files-output');filesOut.textContent='';const saved=result.files||{};Object.keys(saved).forEach(name=>{const p=document.createElement('p');p.textContent=name+': '+saved[name].join('\n');filesOut.appendChild(p);});
