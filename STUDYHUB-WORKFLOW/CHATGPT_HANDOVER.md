@@ -67,3 +67,13 @@
 - Section 10 ADT notes retain conceptual/array-implementation coverage but explicitly state that stack, queue and linked-list pseudocode implementations are not required.
 - Current lexer evidence remains 46/46 direct tests passed; static grammar scan is 68 productions with zero unresolved references. Parser/runtime remain unimplemented.
 - Static pseudocode-example scan across all four Paper 2 chapter Markdown files covered 224 fenced code blocks (~1,362 lines) and found no matches for selected non-Cambridge/out-of-scope patterns (WHILE ... DO, BYVALUE, ELSEIF, INPUT prompt arguments, multiple identifiers in DECLARE, random-file/OOP syntax, FILE-typed declarations). This is a heuristic scan, not a full parse.
+
+
+## Full Paper 2 pseudocode/syllabus audit continuation — 4 December 2026
+- Rechecked official guide Version 1 and syllabus Version 1 directly. Paper 2 assesses Sections 9–12; guide §9.2 random files and §10 OOP align to A2 syllabus material and are excluded from the Paper 2 interpreter.
+- Paper 2 notes/practice must cover abstraction/decomposition, identifier tables, structured English, flowcharts, stepwise refinement, records, arrays, bubble sort, linear search, text files, conceptual ADTs, procedures/functions, software life cycles, structure charts, state-transition diagrams, testing and maintenance.
+- Added detailed syllabus-skill and guide-semantics audit to pseudocode-paper2-conformance-audit.md, plus grammar/spec/coverage updates.
+- Semantic test requirements include / returning REAL, whole-array assignment constraints/no slices, CASE first-match behaviour, FOR inclusive bounds and negative STEP, REPEAT/WHILE semantics, BYREF restrictions and propagation, immediate RETURN, and full text-file mode/EOF behaviour.
+- The AS syllabus §10.1 explicitly lists FILE as a pseudocode data type; guide §9.1 does not show a FILE-typed declaration and instead uses filename string literals or STRING variables. This remains a genuine unresolved specification gap.
+- Latest lexer suite: 46/46 passed. No parser/semantic/runtime test has yet run. Static 224-code-block scan is heuristic only.
+- Base syllabus PDF is Version 1 (September 2024); do not mislabel it Version 2.
