@@ -325,3 +325,30 @@
 - Section 11 now highlights Insert-supplied DATE functions, exact signatures, no CALL before functions, no function headers in calls, use of & for concatenation, Boolean comparisons, and no string-as-array indexing.
 - Section 12 now reinforces selection notation in structure charts, initial state-transition arrows, transition labels and stubs producing known/expected results.
 - Section 10 reinforces literal filename quoting, variable file identifiers, EOF arguments and closing every opened file. Section 9 requires scenario-specific decomposition justification.
+
+
+## Full Paper 2 audit and current source-of-truth — 4 December 2026
+
+### Branches
+- Workshop branch: `cs/pseudocode-workshop`, current head at this checkpoint `66bb3fd530ddd9289f37c013437dff9f9548d3fe`.
+- Notes branch: `cs/paper2-notes`; verify its head after this handover commit.
+
+### Paper scope and notes
+- Paper 2 = syllabus Sections 9–12 only. Paper 3 = Sections 13–20. Paper 4 Practical = Sections 19–20, overlapping Paper 3 A Level content. Do not add any Sections 13–20 content to Paper 2 notes/interpreter.
+- Added `cs/paper2/paper2-syllabus-coverage-audit.md`: every named Section 9–12 objective mapped to note sections and practice questions; **103 total questions** (15, 31, 26, 31).
+- Added `cs/paper2/paper2-2025-examiner-report-audit.md` and `cs/paper2/paper2-examiner-report-trends-2023-2025.md`; integrated recurring examiner feedback into all four chapter notes.
+- Section 10 now has early-exit bubble sort with paired arrays and original Question 31. Section 11 includes Insert-driven DATE functions and exact signatures; Section 12 includes precise structure/state diagram and testing guidance; Section 9 distinguishes stepwise refinement from testing.
+- Updated Markdown and HTML for all four chapters and the index. HTML duplicate-ID scan found none.
+
+### Latest verified content integration
+- Four chapter Markdown files: 212 fenced text blocks = 169 complete programs, 13 expressions, 3 expression lists, 27 schematic/incomplete/non-source examples excluded after review.
+- Workshop vectors: 13/13 source examples parse; one expected-output fixture is not source.
+- 12 representative official pseudocode guide examples parse.
+
+### Current code status
+- Lexer **72/72** passing; parser **80/80** passing.
+- Grammar: 68 productions, zero unresolved references after documented aliases/lexical classes.
+- Reserved-word audit: 45 Paper 2 keywords, five word operators, built-in function names remain identifiers, TRUE/FALSE are Boolean literal tokens. A Level-only guide words are not reserved.
+- Parser remains syntax-only. Semantic analyser/interpreter/runtime, file execution, debugger, worker and production deployment are not implemented. SEM01–SEM48 are still planned; PR01–PR68 has a separate traceability matrix and is not claimed exhaustive.
+- FILE declaration syntax remains unresolved: syllabus §10.1 lists FILE, but the guide shows filename STRING literals/variables and no FILE-typed declaration. Do not invent a syntax.
+- No CI run or browser visual acceptance is claimed.
