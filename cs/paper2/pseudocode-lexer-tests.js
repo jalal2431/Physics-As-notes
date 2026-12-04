@@ -364,7 +364,7 @@ var PseudocodeLexerTests = (function () {
 
     test("unsupported DATE format is rejected explicitly", function () {
       try {
-        PseudocodeLexer.lex("D ← 2026.12.04", { dateFormat: "yyyy.mm.dd" });
+        PseudocodeLexer.lex("D ← 2026:12:04", { dateFormat: "yyyy:mm:dd" });
         return "Expected unsupported DATE format error";
       } catch (error) {
         return error.message.indexOf("Unsupported DATE format") !== -1;
