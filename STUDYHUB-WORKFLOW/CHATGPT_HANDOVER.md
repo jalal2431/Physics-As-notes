@@ -164,3 +164,11 @@
 - Gregorian date validation is based on the selected component order. Unsupported or malformed format strings are rejected explicitly.
 - Regression suite: **65/65 passed** after testing all three component orders and all three supported separators.
 - Parser/editor must pass the task-stated format; no locale inference. No parser exists yet.
+
+
+## Consolidated latest state — 4 December 2026
+- Lexer direct regression suite re-fetched and executed: **65/65 passed**. Current lexer SHA `120834a53e5210d29d8c6924ea910e389015adea`; tests SHA `1eb9162eceaa51d0a2e84d5d501882d7405c461e`.
+- DATE format option accepts dd/mm/yyyy components exactly once in any order, with a consistent `/`, `-` or `.` separator. Default dd/mm/yyyy. Parser/editor must pass the format explicitly.
+- Style linter warns on non-uppercase keywords and all-uppercase/all-lowercase multi-character identifiers; exempts the eight guide built-ins (RIGHT, LENGTH, MID, LCASE, UCASE, INT, RAND, EOF).
+- All 68 grammar productions have planned positive/negative cases PR01–PR68; SEM01–SEM37 are planned semantic tests. Neither suite has been executed because parser/runtime are not implemented.
+- Paper 2 scope: Sections 9–12 only. Guide's random-file and OOP sections remain A2/out of scope for this parser. FILE type wording remains an unresolved syllabus/guide discrepancy.
