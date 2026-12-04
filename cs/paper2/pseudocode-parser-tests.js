@@ -307,6 +307,18 @@ var PseudocodeParserTests = (function () {
         statement.name === "Beep" && statement.arguments.length === 0;
     });
 
+    test("Cambridge guide CASE example with CALL Beep parses verbatim", function () {
+      var source = "INPUT Move\nCASE OF Move\n    'W' : Position ← Position - 10\n    'S' : Position ← Position + 10\n    'A' : Position ← Position - 1\n    'D' : Position ← Position + 1\n    OTHERWISE : CALL Beep\nENDCASE";
+      var result = PseudocodeParser.parse(source);
+      return !!result.ast && result.diagnostics.length === 0;
+    });
+
+    test("Cambridge guide text-file example parses verbatim", function () {
+      var source = "DECLARE LineOfText : STRING\nOPENFILE \"FileA.txt\" FOR READ\nOPENFILE \"FileB.txt\" FOR WRITE\nWHILE NOT EOF(\"FileA.txt\")\n    READFILE \"FileA.txt\", LineOfText\n    IF LineOfText = \"\" THEN\n        WRITEFILE \"FileB.txt\", \"------------------------------\"\n    ELSE\n        WRITEFILE \"FileB.txt\", LineOfText\n    ENDIF\nENDWHILE\nCLOSEFILE \"FileA.txt\"\nCLOSEFILE \"FileB.txt\"";
+      var result = PseudocodeParser.parse(source);
+      return !!result.ast && result.diagnostics.length === 0;
+    });
+
     test("procedure call uses CALL statement", function () {
       var node = firstStatement("CALL Update(A, B)");
       return node.type === "ProcedureCall" && node.arguments.length === 2;
