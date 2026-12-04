@@ -90,3 +90,10 @@
 - Re-fetched all four Paper 2 chapter Markdown files and ran 210 text/pseudocode/unspecified-language fenced blocks through the saved lexer: **200 accepted, 10 excluded**.
 - Manually inspected all ten failures: they are two data/delimiter examples and eight ASCII diagrams (stack/queue/linked list/structure charts), not pseudocode examples. No pseudocode failure was found in this pass.
 - This is lexer-only. It does not prove parser acceptance, type correctness or algorithm correctness. Many blocks are fragments rather than standalone programs.
+
+
+## Latest chapter/rendering audit checkpoint — 4 December 2026
+- Section 9–12 Markdown and HTML pages have matching code-block counts: 28/28, 71/71, 100/100 and 25/25 respectively (224 total). This is count parity only, not visual/browser or byte-for-byte verification.
+- Current pseudocode workshop branch head at checkpoint: fad0b8ac52ea85a000ceb9324274670ff0b294f5.
+- Lexer regression suite: 50/50 passed; chapter text/pseudocode block integration: 200/210 accepted, with all ten failures manually identified as non-pseudocode data/diagram blocks.
+- Official base syllabus Version 1 plus December 2025 Version 2 update reviewed; update clarifies routes/calculator use only, with no pseudocode feature inventory change.
