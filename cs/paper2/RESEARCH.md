@@ -126,3 +126,8 @@ Expanded `pseudocode-workshop-parser-test-plan.md` with SEM01–SEM35 covering g
 ## 45. Configurable task-stated DATE formats — 4 December 2026
 
 The guide says DATE literals are normally `dd/mm/yyyy`, but an examination question may state a different format. The lexer previously hard-coded only the default. It now exposes `PseudocodeLexer.lex(source, { dateFormat })`, defaults to `dd/mm/yyyy`, and supports six explicit numeric patterns: `dd/mm/yyyy`, `mm/dd/yyyy`, `dd-mm-yyyy`, `mm-dd-yyyy`, `yyyy-mm-dd`, `yyyy/mm/dd`. The configured pattern determines component order and exact separators; calendar validity is checked with Gregorian leap-year rules. No locale inference is permitted. Unsupported patterns fail explicitly. Regression suite after this change: 56/56 direct tests pass. Parser/editor propagation of task-stated format remains future work; no parser exists yet.
+
+
+## 46. Exam-style keyword case lint — 4 December 2026
+
+Added `PseudocodeLexer.lintStyle(source, options)`. It reports non-blocking warnings for non-uppercase reserved keywords, including a diagnostic code, severity, message and source line/column. Normal lexing remains permissive and case-insensitive. Three tests cover lowercase, mixed case and canonical uppercase. The full direct lexer suite now passes 59/59. This does not yet lint indentation, line numbering, monospaced rendering or all exam presentation conventions; those belong to the editor/UI.
