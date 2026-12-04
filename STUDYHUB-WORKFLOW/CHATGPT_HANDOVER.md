@@ -690,3 +690,12 @@ Continue with a final pass over explanatory examples and then external teacher/t
 A further manual audit found Question 27's ReadOrder outputs were described as supplied to Main but were not shown in the answer's parameter/return list. It also included a ValidateOrder child without a specified interface. Fixed the task: ReadOrder reads and validates, returns OrderTotal and IsMember to Main, and ValidateOrder was removed. The suggested answer now explicitly shows the two return arrows and all subsequent parameter/return flows. Markdown and HTML were updated.
 
 Grounding: 9618/21/M/J/23 Paper 2 Question 7(b)(ii) and its mark scheme require correct module interconnections, all and only parameters, and a selection diamond. The official examiner report notes the selection diamond was commonly omitted where the prompt said "either". The official 2027–2029 pseudocode guide does not itself specify structure-chart symbol conventions. Focused HTML check: 19 Section 12 text fences and 19 PRE blocks; seven Mermaid diagrams are rendered separately. Full parity is not claimed from this focused check.
+
+
+## Latest checkpoint — Section 10 ADT edge cases — 4 December 2026
+
+Section 10 now explains how an array-based circular queue must distinguish full and empty states when indices wrap, and includes linked-list boundary cases: insert at head, delete head, delete tail, insert into empty list, delete only node. No ADT implementation pseudocode has been added; the syllabus only requires understanding and using these structures, including add/edit/delete and array implementation.
+
+Found and corrected a Markdown/HTML ordering mismatch: the whole-record assignment example was in a different position in HTML. Section 10 now passes focused exact-order parity: 74 Markdown text fences match 74 HTML PRE blocks after entity decoding; zero duplicate HTML IDs. New queue and linked-list explanations are synchronized.
+
+Latest workshop tests re-run from fetched committed source: lexer 81/81, parser 123/123, semantic 167/167 = 371/371, zero failures. Isolated execution, not CI. No production merge/deployment.
