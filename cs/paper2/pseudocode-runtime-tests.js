@@ -84,4 +84,66 @@ const unclosedWrite=run('OPENFILE "New.txt" FOR WRITE
 WRITEFILE "New.txt", "saved"');
 assert.equal(unclosedWrite.ok,true,JSON.stringify(unclosedWrite.error));assert.deepEqual(Array.from(unclosedWrite.files.NEW),['saved']);
 
-console.log('Pseudocode runtime tests passed: core execution, nested calls, virtual-file lifecycle, date/input validation, safety guards and trace assertions.');
+
+ok('DECLARE I : INTEGER
+FOR I ← 3 TO 1 STEP -1
+ OUTPUT I
+NEXT I',['3','2','1']);
+ok('DECLARE I : INTEGER
+DECLARE Total : INTEGER
+I ← 0
+Total ← 0
+WHILE I < 3
+ I ← I + 1
+ Total ← Total + I
+ENDWHILE
+OUTPUT Total',['6']);
+ok('DECLARE I : INTEGER
+I ← 0
+REPEAT
+ I ← I + 1
+UNTIL I = 3
+OUTPUT I',['3']);
+ok('DECLARE Grid : ARRAY[1:2,1:2] OF INTEGER
+Grid[1,1] ← 3
+Grid[1,2] ← 4
+Grid[2,1] ← 5
+Grid[2,2] ← 6
+OUTPUT Grid[1,2], "|", Grid[2,1]',['4|5']);
+ok('PROCEDURE Increase(BYREF Number : INTEGER)
+ Number ← Number + 1
+ENDPROCEDURE
+DECLARE Values : ARRAY[1:2] OF INTEGER
+Values[1] ← 10
+Values[2] ← 20
+CALL Increase(Values[2])
+OUTPUT Values[1], "|", Values[2]',['10|21']);
+ok('FUNCTION Bigger(A : INTEGER, B : INTEGER) RETURNS INTEGER
+ IF A > B THEN
+  RETURN A
+ ELSE
+  RETURN B
+ ENDIF
+ENDFUNCTION
+OUTPUT Bigger(7, 9)',['9']);
+const earlyDate=run('DECLARE StartDate : DATE
+INPUT StartDate
+OUTPUT StartDate',['01/01/0001']);
+assert.equal(earlyDate.ok,true,JSON.stringify(earlyDate.error));assert.deepEqual(Array.from(earlyDate.output),['01/01/0001']);
+const stepAst=context.PseudocodeParser.parse('WHILE TRUE
+ OUTPUT "x"
+ENDWHILE').ast;
+const stepLimit=context.PseudocodeRuntime.create(stepAst,{maxSteps:100}).run();
+assert.equal(stepLimit.ok,false);assert.equal(stepLimit.error.code,'RUNTIME_STEP_LIMIT');
+const outputAst=context.PseudocodeParser.parse(Array.from({length:11},()=> 'OUTPUT "x"').join('\n')).ast;
+const outputLimit=context.PseudocodeRuntime.create(outputAst,{maxOutput:10}).run();
+assert.equal(outputLimit.ok,false);assert.equal(outputLimit.error.code,'RUNTIME_OUTPUT_LIMIT');
+const recursionAst=context.PseudocodeParser.parse('FUNCTION Recurse(N : INTEGER) RETURNS INTEGER
+ RETURN Recurse(N + 1)
+ENDFUNCTION
+DECLARE Answer : INTEGER
+Answer ← Recurse(0)').ast;
+const recursionLimit=context.PseudocodeRuntime.create(recursionAst,{maxDepth:5}).run();
+assert.equal(recursionLimit.ok,false);assert.equal(recursionLimit.error.code,'RUNTIME_RECURSION');
+
+console.log('Pseudocode runtime acceptance tests passed: loops, nested calls, multidimensional arrays, BYREF, virtual files, date/input validation and execution limits.');
