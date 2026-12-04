@@ -778,8 +778,6 @@ Example:
 
 ```text
 DECLARE Mark : INTEGER
-
-DECLARE Mark : INTEGER
 INPUT Mark
 
 CASE OF Mark
