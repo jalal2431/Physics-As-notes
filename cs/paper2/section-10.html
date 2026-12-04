@@ -856,6 +856,17 @@ ENDIF</code></pre>
 <p>To delete a node:</p>
 <ol><li>Locate the node to remove.</li><li>Update the previous node&#39;s link so it points to the node after the deleted node.</li><li>If the first node is deleted, update Start.</li><li>Make the removed node available for reuse if the implementation manages free nodes.</li></ol>
 <p>The node is removed from the chain by changing the links.</p>
+<h3>Special cases: beginning, end and empty list</h3>
+<p>The general insertion/deletion rules need a small adjustment at the ends of the list:</p>
+<table><thead><tr><th>Situation</th><th>Link/reference change</th><th>Result</th></tr></thead><tbody>
+<tr><td>Insert at the beginning</td><td>Set the new node's Next link to the old Start, then set Start to the new node's index</td><td>The new node becomes the first node</td></tr>
+<tr><td>Delete the first node</td><td>Set Start to the link stored in the current first node</td><td>The second node becomes the first</td></tr>
+<tr><td>Delete the final node</td><td>Set the previous node's Next link to 0</td><td>The previous node becomes the final node</td></tr>
+<tr><td>Insert into an empty list</td><td>Set the new node's Next link to 0 and set Start to its index</td><td>The new node is the only node</td></tr>
+<tr><td>Delete the only node</td><td>Set Start to 0</td><td>The list becomes empty</td></tr>
+</tbody></table>
+<p>For example, if <code>Start = 3</code> and <code>Next[3] = 5</code>, deleting the first node changes Start to 5. If the list contains only one node at index 3, deleting it changes Start to 0. In both cases, the removed array position may be reused if the implementation keeps track of free nodes.</p>
+<p>These cases are important because there is no previous node when deleting the first node, and no following node when deleting the last node. Always update Start or the final link as appropriate.</p>
 <h3 id="105-implementing-a-linked-list-using-arrays">10.5 Implementing a linked list using arrays</h3>
 <p>A linked list can be represented using two parallel arrays:</p>
 <ul><li>Data: stores the value in each node.</li><li>Next: stores the index of the next node.</li></ul>
