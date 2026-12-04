@@ -210,11 +210,11 @@ Rules:
 
 ```ebnf
 procedureDefinition ::= "PROCEDURE" identifier "(" [ parameterList ] ")"
-                        lineSeparators [ statementSequence lineSeparators ] "ENDPROCEDURE"
+                        lineSeparators statementSequence lineSeparators "ENDPROCEDURE"
 
 functionDefinition  ::= "FUNCTION" identifier "(" [ parameterList ] ")"
                         "RETURNS" typeReference
-                        lineSeparators [ statementSequence lineSeparators ] "ENDFUNCTION"
+                        lineSeparators statementSequence lineSeparators "ENDFUNCTION"
 
 parameterList       ::= parameter { "," parameter }
 
@@ -238,6 +238,7 @@ Parameter passing semantics:
 - A BYREF argument must be an assignable variable, array element or record field, not a calculated expression.
 - A procedure call is a complete statement and uses `CALL`.
 - A function call is an expression and must not use `CALL`.
+- Procedure and function bodies must contain at least one statement, matching the guide notation `<statement(s)>`; an empty routine body is rejected.
 - A function returns one value. Executing `RETURN` exits that function immediately.
 - A RETURN statement outside a function is invalid.
 - A function that finishes without returning a value must produce a clear runtime/semantic diagnostic.
