@@ -5,6 +5,8 @@
 **Primary Paper 2 branch:** `cs/paper2-notes`  
 **Pseudocode workshop branch:** `cs/pseudocode-workshop`
 
+**Current canonical website:** https://jalal2431.github.io/StudyHub/ (GitHub Pages project site; publishing source selected by owner: `main`). See [HOSTING.md](HOSTING.md) for path, Supabase Auth and release safeguards.
+
 ## User's standing requirements
 
 - Quality takes priority over speed. Produce complete, independently useful Cambridge 9618 notes.
@@ -170,7 +172,7 @@ This checkpoint supersedes the older status and next-action bullets below where 
 - **Syllabus version:** the latest official 2027–2029 syllabus update found is Version 2 (December 2025), not Version 3. Use the base syllabus plus the official Version 2 update notice.
 - **Paper 1 content audit:** Chapters 2–4 exam-practice and worked examples were reviewed (Ch. 2: 20 MCQs/12 structured; Ch. 3: 25/16; Ch. 4: 20/13). Key subnetting, streaming, buffer, assembly trace and addressing examples were checked. Chapter 4's interrupt sequence now includes source/priority identification, saving state, loading the ISR address into PC, ISR execution, restore and lower-priority re-enable. The fetch-cycle answer now matches the RTN stepper. Static script-to-HTML references resolved 30/30, 56/56 and 62/62. No live browser testing was performed.
 - **Sync source review:** guest/local progress and account cloud-sync paths are present. The CS migration is applied to the live project. The asynchronous `beforeunload` flush is not guaranteed to complete and remains a later browser acceptance check. Cloud reads now use stable primary-key pagination in 1,000-row pages rather than a single capped query.
-- **Vercel snapshot (read-only):** project `studyhub` is on the Hobby plan. Production is READY on `main` commit `8c084c09bd8a2d575c805c0f8bfde58489512356`. Latest READY preview found for `cs/notes-quality-upgrade` is deployment `dpl_C9Z7Uc2tfS2hqo4jSbnMhqy3yCns`, commit `d8f7a407f58fd17bf9a64d21b9c53fcebf72de8c`, URL https://studyhub-mvu9hsvnp-jalal2431.vercel.app, branch alias https://studyhub-git-cs-notes-quality-upgrade-jalal2431.vercel.app. The branch is 10 commits ahead of that preview, so the READY preview is stale and is not final acceptance evidence. No deployment was created in this turn.
+- **Historical Vercel snapshot (read-only; superseded as canonical hosting):** project `studyhub` was on the Hobby plan. Production is READY on `main` commit `8c084c09bd8a2d575c805c0f8bfde58489512356`. Latest READY preview found for `cs/notes-quality-upgrade` is deployment `dpl_C9Z7Uc2tfS2hqo4jSbnMhqy3yCns`, commit `d8f7a407f58fd17bf9a64d21b9c53fcebf72de8c`, URL https://studyhub-mvu9hsvnp-jalal2431.vercel.app, branch alias https://studyhub-git-cs-notes-quality-upgrade-jalal2431.vercel.app. The branch is 10 commits ahead of that preview, so the READY preview is stale and is not final acceptance evidence. No deployment was created in this turn.
 - **Branch inventory:** see [BRANCH_INTEGRATION_PLAN.md](BRANCH_INTEGRATION_PLAN.md) for all 26 branches, their comparison status and the proposed consolidation sequence. Several chapter/resource/physics branches are older or already represented in main; do not merge them blindly.
 - No merge, rebase, branch deletion, force-update, database migration, production deployment, promotion, rollback or Vercel settings change has been made.
 
@@ -1074,13 +1076,13 @@ Paper 1 Chapter 2–4 exam-practice and interaction review continued on `cs/note
 ### Next work
 1. Continue source-level review of Chapter 2–4 syllabus coverage and edge cases, then Chapter 1 consistency.
 2. Audit dashboard interactions and sync state transitions (guest import prompt, account switching, sign-out with pending changes, offline/retry, deletion) and test them in a real browser when an approved preview is available.
-3. Prepare a preview deployment plan separately from production; inspect existing Vercel project settings and root/build configuration before any deployment action.
+3. Use the GitHub Pages hosting checklist in HOSTING.md. Do not create Vercel previews; any update to the Pages publishing source on main is a public release and requires explicit owner approval.
 
 
 Dashboard integration follow-up (2026-12-04): checked `cs/app.js` guest-import prompt registration, import/discard event handlers, sync-status subscription, dashboard refresh on `cs-synced`, guarded sign-out and different-account local-data clearing. The intended flows are wired at source level; no runtime/auth/RLS test was run. Keep the asynchronous `beforeunload` flush and migration-dependent cloud behaviour on the preview-test checklist.
 
 
-### Vercel follow-up — 4 December 2026
+### Historical Vercel follow-up — 4 December 2026 (superseded by GitHub Pages)
 
 Vercel automatically created a READY Git preview for `cs/paper2-notes` at commit `cdf4663ab0a0a953274bd319929c5a97b3db33e3` (deployment `dpl_GWdbUmB631kCU3vmVqpn4CANtjmo`, branch alias `https://studyhub-git-cs-paper2-notes-jalal2431.vercel.app`). The branch is now 11 commits ahead of that preview. It is stale; no browser tests were run and it is not final acceptance evidence.
 
@@ -1182,3 +1184,35 @@ A fresh comparison shows that `main` advanced independently by one commit, `7acf
 - Latest workshop CI run 47366437858 was pending at note time. Previous successful run 47365730258 predates the final validation and IPv6 additions; do not treat it as verification of the newest commits.
 - Branches remain separate. Current ahead/behind versus main: Paper 1 172/1, Paper 2 733/1, workshop 848/1, AI handbook 103/1. main has one independent Physics Chapter 4 commit not yet assessed for integration.
 - No merge, rebase, deployment, database mutation, force update or branch deletion. Browser acceptance and real Insert-source integration remain outstanding.
+
+
+
+## Latest resume checkpoint — GitHub Pages hosting transition — 4 December 2026
+
+### Hosting decision and owner actions
+
+- The owner made `jalal2431/StudyHub` public, selected GitHub Pages publishing from `main`, and supplied **https://jalal2431.github.io/StudyHub/** as the canonical website URL.
+- This is a **project site**: the repository path `/StudyHub/` is part of the public URL. The intended publishing folder is `/(root)`, since `index.html` is at the repository root; the folder selection itself was not independently verified.
+- GitHub Pages is now the canonical host. Supabase remains the backend. The old Vercel project remains untouched and may be retained as a fallback; do not disconnect or delete it unless the owner separately requests that.
+- The owner previously said they would update Supabase themselves. No Supabase Auth setting was changed or read back in this task. See `STUDYHUB-WORKFLOW/HOSTING.md` for the expected Site URL and redirect URL checklist.
+- The URL was supplied by the owner, but the available browser inspection could not load it. Live availability, selected Pages folder, Supabase redirect configuration and full browser acceptance remain unverified.
+
+### Source compatibility spot-check
+
+- Read-only inspection of `main` confirmed root `index.html` uses relative local navigation/assets and the Maths entry page uses parent-relative references.
+- `platform/portal.js` derives its email-confirmation/password-reset return URL from the current page directory. From the root project page it resolves to `https://jalal2431.github.io/StudyHub/index.html`, retaining the project path.
+- This is a source spot-check, not full route, responsive, sign-up, reset or browser acceptance.
+
+### Documentation work
+
+- Created isolated branch: `docs/github-pages-hosting`, based on `cs/paper2-notes`.
+- Added `STUDYHUB-WORKFLOW/HOSTING.md` with the canonical URL, project-site path requirements, Pages publishing/release boundary, Supabase Auth checklist, Vercel fallback status and future acceptance checks.
+- Updated `STUDYHUB-WORKFLOW/BRANCH_INTEGRATION_PLAN.md` and this handover to mark Vercel deployment records as historical and make GitHub Pages the canonical hosting plan.
+- At branch creation, `cs/paper2-notes` compared with `main` at 735 ahead / 1 behind. The independent main commit `7acf28ecaa80424afedb1d99f29539daf46dbb1a` is not included in this documentation branch and remains for separate integration assessment.
+
+### Safety and validation status
+
+- No Pages settings, repository visibility, Vercel settings, Supabase settings or production data were changed.
+- No deployment, preview deployment, merge, rebase, force update or branch deletion was performed.
+- Documentation-only edits; no application tests were run because application source was not changed. The final GitHub file writes must be fetched again to verify their saved content before this checkpoint is considered complete.
+- Critical rule going forward: because Pages publishes from `main`, every merge/push to `main` is a potential public release. Continue work on isolated branches and obtain explicit approval before updating `main`.
