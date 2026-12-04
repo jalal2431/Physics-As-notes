@@ -5,12 +5,12 @@
 
 ## 1. Direct test baseline and current source inventory
 
-| Layer | Current named test definitions | Last recorded executed baseline | Added cases not yet executed |
+| Layer | Current named test definitions | Latest direct CI execution | Unexecuted cases |
 |---|---:|---:|---:|
-| Lexer | 83 | 81/81 passed | 2 |
-| Parser | 128 | 123/123 passed | 5 |
-| Semantic analyser | 174 | 167/167 passed | 7 |
-| **Total** | **385** | **371/371 passed** | **14** |
+| Lexer | 83 | 83/83 passed | 0 |
+| Parser | 128 | 128/128 passed | 0 |
+| Semantic analyser | 174 | 174/174 passed | 0 |
+| **Total** | **385** | **385/385 passed** | **0** |
 
 The 371/371 result is the last recorded direct execution before the 11 new regression cases were added (and before the later test-label-only cleanup). It is historical evidence, not a pass result for the current 382-case source inventory. The current 11 added cases have not yet been executed. No GitHub Actions run was returned for the latest commits. The Vercel status check on the latest documentation commit reported a build-rate-limit/upgrade failure; it is not a test result.
 
@@ -312,3 +312,17 @@ These tests directly exercise the analyser's expression-type rules; they do not 
 Updated SEM25, SEM26 and SEM28 to reflect the already-implemented routine/interprocedural abstract file-state propagation. The implementation and FILECALL01–FILECALL29 tests cover caller/callee state propagation, WRITE/APPEND/READ mode checks, EOF state, branch merges and filename alias identity. The coverage rows had retained older top-level-only wording.
 
 This is still static analysis. The following remain unimplemented and must not be implied by these rows: WRITE truncating actual contents, APPEND preserving actual lines, READFILE consuming lines, EOF cursor advancement/empty-file behaviour, and physical or virtual file persistence.
+
+
+## Expanded-suite execution result — 4 December 2026
+
+The new branch-scoped GitHub Actions workflow executed the current committed source at `c25e28c643cd180deab3e892fe9a1694a18ce433` on Node.js 20.20.2:
+
+- Lexer: **83/83 passed**
+- Parser: **128/128 passed**
+- Semantic analyser: **174/174 passed**
+- Total: **385/385 passed, zero failures**
+
+Workflow run ID: `47348907907`; job conclusion: `success`. The log records the exact suite totals. The initial run at workflow commit `5a88f7689f89a536fc71fc2b10f2e855e619531a` failed because one parser regression inspected the declaration rather than the following assignment and the runner assumed the semantic suite returned an array for its `failed` property. The test now inspects `ast.body[1]`; the runner now derives failed cases consistently from each suite's `results` array. The corrected run passed all 385 tests.
+
+This is a genuine direct source regression run in GitHub Actions. It is not browser acceptance, interpreter runtime testing, end-to-end file I/O, or proof that all Cambridge exam semantics are implemented.
