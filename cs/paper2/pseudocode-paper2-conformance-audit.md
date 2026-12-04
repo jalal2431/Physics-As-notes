@@ -87,3 +87,7 @@ The guide states keywords are presented in uppercase and identifiers in mixed ca
 6. Implement and test arithmetic, arrays/records, control flow, routines and virtual text files independently.
 7. Compare representative Paper 2 questions, mark schemes and examiner reports against the completed grammar and notes.
 8. Keep all Paper 4/A2 syntax excluded unless explicitly requested as a separate feature.
+
+## 8. Routine-body grammar audit
+
+A final syntax pass found that the draft grammar allowed empty procedure and function bodies, while the guide describes each body as containing statement(s). Both productions now require a non-empty statementSequence. The parser test plan adds RT01–RT12 for routine definitions, parameter modes, procedure/function calls, expression use, and rejection of empty routine bodies. These are planned parser cases only; no parser exists yet.
