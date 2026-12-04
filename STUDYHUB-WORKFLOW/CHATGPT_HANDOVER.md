@@ -17,22 +17,23 @@
 ## Current resume state — 4 December 2026 (supersedes older chronological status bullets below)
 
 ### Latest independently verified workshop state
-- Current workshop source: `cs/pseudocode-workshop`; current checkpoint at resume was commit `5eb452e877831867e99aabc148955d854f36a488`. Subsequent design/coverage documentation commits are recorded on that same isolated branch.
-- Re-fetched and directly executed the committed suites together: lexer **77/77**, parser **81/81**, semantic analyser **77/77** (235/235 total). This was direct execution in an isolated JavaScript runtime, not GitHub Actions/CI.
-- Re-ran parser integration against all four current Markdown chapter drafts on `cs/paper2-notes`: 167 complete programs parsed, 13 standalone expressions parsed, 3 expression lists parsed, and 27 other text/code blocks excluded as diagrams/data/templates/non-source examples. The exclusions are not parser failures.
-- Parser and static semantic analyser are implemented. Top-level file lifecycle analysis is implemented. Interpreter/runtime, virtual file system, worker, debugger and editor execution interface remain unimplemented.
-- A direct probe found a real remaining gap: file state is not propagated through procedure/function calls. Four reproductions confirmed missing caller/callee OPENFILE/CLOSEFILE propagation and missing EOF validation inside functions. Design and FILECALL01–FILECALL18 acceptance cases are saved in `cs/paper2/pseudocode-interprocedural-file-analysis-design.md` on the workshop branch.
-- Semantic coverage remains **77/77 direct tests**; this does not cover routine/interprocedural file effects. `coverage.routineFileLifecycle` must remain false until the new acceptance matrix passes.
+- Active isolated branch: `cs/pseudocode-workshop`. Latest implementation sequence includes interprocedural file analysis and the FILECALL01–FILECALL18 suite; verify current branch head before further edits.
+- Re-fetched and directly executed committed source/test files after the implementation: lexer **77/77**, parser **81/81**, semantic analyser **95/95** (253/253 total). This is direct execution in an isolated JavaScript runtime, not GitHub Actions/CI.
+- Re-ran parser integration against all four current Markdown chapter drafts on `cs/paper2-notes`: 210 `text` fences; 167 complete programs parsed, 13 standalone expressions parsed, 3 expression lists parsed, and 27 other text/code blocks excluded as diagrams/data/templates/non-source examples. The exclusions are not parser failures.
+- The 167 complete chapter programs were also passed through semantic analysis. Many are intentionally context fragments without their surrounding declarations, so undeclared-identifier diagnostics are expected for those fragments and must not be counted as note defects. This is not a chapter-wide semantic correctness pass.
+- Implemented: lexer, recursive-descent syntax parser, AST/diagnostics, static semantic analyser, top-level file lifecycle and routine/interprocedural file lifecycle.
+- Routine file analysis now propagates caller state through procedures and user-defined functions in expressions; maps STRING filename parameters to caller file identities; qualifies routine locals; handles BYVAL/BYREF filename reassignment; processes nested calls/branch merges; and widens recursive call paths to UNKNOWN with a warning. FILECALL01–FILECALL18 are automated and passing. `coverage.routineFileLifecycle` is true.
+- Still unimplemented: virtual file system, actual file contents/I/O, WRITE truncation, APPEND persistence, EOF cursor behaviour, interpreter/runtime, execution worker, debugger and execution UI.
+- Parser PR01–PR68 remains a broader conformance matrix; do not claim every production has an independent positive/negative automated test.
 - The FILE-vs-STRING filename specification wording mismatch remains unresolved. Do not invent a FILE-typed declaration.
-- Latest semantic coverage update is committed on the workshop branch; do not merge branches or deploy.
+- The direct test runs are not a CI result. No production deployment or merge has been made.
 
 ### Immediate next actions
-1. Implement interprocedural file-state propagation according to `pseudocode-interprocedural-file-analysis-design.md`, beginning with parameter-to-caller file-key binding and procedure calls.
-2. Add FILECALL01–FILECALL18 as automated tests. Cover user-defined function calls inside expressions, BYVAL/BYREF filename parameter mutation, nested calls, branch merges and recursion.
-3. Re-run the full lexer/parser/semantic suites and all four chapter integration checks after every implementation change. Do not claim success based on a subset.
-4. Keep `routineFileLifecycle` false until all acceptance cases pass; keep runtime file I/O explicitly unimplemented.
-5. Continue the Paper 2 notes research/mark-scheme cross-audit independently on `cs/paper2-notes`; preserve the research-first workflow and the four chapter drafts.
-6. Keep Paper 1 frozen and do not merge, deploy, alter production, add cloud execution, or change databases.
+1. Continue expanding parser conformance against PR01–PR68 and test exact Cambridge guide examples plus every complete chapter pseudocode example.
+2. Audit semantic analyser edge cases beyond FILECALL01–FILECALL18: parameter aliasing, recursion with file state already open, nested function side effects, and flow through early RETURN/other terminating control flow. Add regressions for any confirmed gaps.
+3. Complete the Paper 2 notes research/mark-scheme cross-audit on `cs/paper2-notes`; preserve research-first workflow and validate all Sections 9–12 syllabus objectives.
+4. Keep runtime design separate. Before implementation, specify a bounded virtual file system and runtime semantics for WRITE, APPEND, READFILE, EOF, INPUT/OUTPUT and numeric edge cases.
+5. Re-run all direct suites and chapter integration after changes. Keep Paper 1 frozen and do not merge, deploy, alter production, add cloud execution or change databases.
 
 ## Paper 2 notes status
 
