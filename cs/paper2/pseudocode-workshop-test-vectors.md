@@ -1,10 +1,10 @@
 # StudyHub Pseudocode Workshop — Regression Test Vectors
 
 **Branch:** cs/pseudocode-workshop  
-**Status:** Acceptance-test design (31 end-to-end vectors). The lexer and recursive-descent parser prototypes have 72/72 lexer and 80/80 parser direct regression tests passing; semantic analyser, interpreter and UI are not yet implemented.  
+**Status:** Acceptance-test design (31 end-to-end vectors). As of 4 December 2026, the lexer (81/81), recursive-descent parser (123/123) and static semantic analyser (167/167) direct regression suites pass. These vectors remain end-to-end acceptance targets for a future interpreter/runtime and user interface; no interpreter, virtual file system, runtime I/O, debugger or execution UI is implemented.  
 **Authority:** Cambridge 9618 pseudocode guide, 2027–2029.
 
-These are original test cases for the future lexer, parser, interpreter and UI. Expected output follows the workshop display convention: values in one OUTPUT statement are concatenated without automatic separators; each OUTPUT statement creates one line.
+These are original end-to-end acceptance cases for the future integrated execution pipeline. The lexer, parser and static semantic analyser are implemented and directly tested separately; the vectors are not yet runtime-executed. Expected output follows the workshop display convention: values in one OUTPUT statement are concatenated without automatic separators; each OUTPUT statement creates one line.
 
 ## A. Expressions and built-ins
 
