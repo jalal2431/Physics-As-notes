@@ -285,3 +285,8 @@ The parser now requires a physical line break before block terminators such as E
 ## Array dimensionality boundary — 4 December 2026
 
 The grammar explicitly supports one or two dimensions. The first parser implementation initially accepted arbitrary comma-separated dimensions/indices; this was corrected. It now rejects 3D array declarations and three-index subscripts, with dedicated regression tests. Parser suite: **50/50 passing**; lexer suite: **69/69 passing**. The Paper 2 chapter integration counts remain 167 complete programs, 13 expressions, 3 expression lists and 27 intentionally incomplete/non-source examples.
+
+
+## Parser regression expansion — 4 December 2026
+
+Added parser tests for expression-valued array bounds, 2D subscripts, empty functions, zero-argument procedure calls, WRITEFILE statements and invalid OPENFILE modes. Direct parser suite: **56/56 passed**. Lexer suite: **69/69 passed**. The parser still does not perform semantic checks or execute programs.
