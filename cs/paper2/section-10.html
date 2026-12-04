@@ -805,7 +805,7 @@ ENDIF</code></pre>
 <p>When Front or Rear reaches the last array position, it can wrap around to the first position if space is available.</p>
 <p>This allows positions freed by dequeuing to be reused.</p>
 <p>The important concepts are:</p>
-<ul><li>Front identifies the next item to remove.</li><li>Rear identifies where the next item is added.</li><li>The indices move as items are added and removed.</li><li>In a circular implementation, an index can wrap around to the beginning.</li><li>The queue must still distinguish between full and empty states.</li></ul>
+<ul><li>Front identifies the next item to remove.</li><li>In this chapter's convention, Rear stores the index of the most recently added item. The next enqueue advances Rear to the next available position before storing the new item.</li><li>Do not mix this with an alternative convention in which Rear points to the next free position; either convention can be used in a design, but the meaning of the variable must stay consistent.</li><li>The indices move as items are added and removed.</li><li>In a circular implementation, an index can wrap around to the beginning.</li><li>The queue must still distinguish between full and empty states.</li></ul>
 <p><strong>Syllabus boundary:</strong> understand the array implementation and how Front/Rear change. You are not required to write pseudocode implementing the queue structure.</p>
 <hr>
 <h2 id="10-linked-list">10. Linked list</h2>
