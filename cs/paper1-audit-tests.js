@@ -4,7 +4,7 @@ const fs = require("node:fs");
 const vm = require("node:vm");
 
 const expected = {
-  "communication.js": { mcq: 20, structured: 12, marks: 50 },
+  "communication.js": { mcq: 21, structured: 13, marks: 53 },
   "hardware.js": { mcq: 25, structured: 16, marks: 70 },
   "processor-fundamentals.js": { mcq: 20, structured: 13, marks: 58 }
 };
