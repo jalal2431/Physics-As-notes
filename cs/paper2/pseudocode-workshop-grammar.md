@@ -2,7 +2,7 @@
 
 **Parent specification:** `pseudocode-workshop-spec.md`  
 **Authority:** Cambridge 9618 Pseudocode Guide for Teachers, 2027–2029  
-**Status:** Grammar design draft — lexer (77/77), recursive-descent parser (81/81) and static semantic analyser (95/95) are implemented and directly tested. Top-level and routine/interprocedural file-lifecycle analysis is implemented; interpreter/runtime is not. Original concrete test vectors are in `pseudocode-workshop-test-vectors.md`.  
+**Status:** Grammar design draft — lexer (81/81), recursive-descent parser (123/123) and static semantic analyser (122/122) are implemented and directly tested. Top-level and routine/interprocedural file-lifecycle analysis is implemented; interpreter/runtime is not. Original concrete test vectors are in `pseudocode-workshop-test-vectors.md`.  
 **Target:** Paper 2 AS subset, Sections 9–12
 
 This document converts the official pseudocode conventions into an implementation-oriented grammar. It is a design aid, not a replacement for the Cambridge guide. Any syntax not explicitly required by the AS syllabus is excluded unless a later documented decision adds it.
@@ -630,9 +630,9 @@ The PR01–PR68 production map remains the authoritative conformance backlog; a 
 
 ## Latest verified parser test status — 4 December 2026
 
-- Lexer: **77/77** direct tests.
-- Parser: **111/111** direct tests.
-- Semantic analyser: **120/120** direct tests.
+- Lexer: **81/81** direct tests.
+- Parser: **123/123** direct tests.
+- Semantic analyser: **122/122** direct tests.
 - Latest Sections 9–12 text-fence integration: 210 fences = 167 complete programs, 13 standalone expressions, 3 expression lists, and 27 excluded schematic/incomplete/non-source blocks.
 - Additional parser tests cover blank/comment-only separators between IF clauses and CASE branches, loop terminators, literal/variable CLOSEFILE operands, array/record-field READFILE destinations, and optional NEXT identifiers.
 - This remains a workshop implementation; PR01–PR68 still has partial/indirect rows and is not certified exhaustive.
@@ -641,3 +641,10 @@ The PR01–PR68 production map remains the authoritative conformance backlog; a 
 ## CASE branch line-separator fix — 4 December 2026
 
 The parser now accepts the first statement in a CASE branch or OTHERWISE branch on the line after its colon. Blank lines and comment-only lines between the colon and first statement are also accepted. Four parser regressions cover both branch types. Current direct suites: lexer **77/77**, parser **115/115**, semantic analyser **122/122** (**314/314** total).
+
+
+## Expression precedence and associativity regressions — 4 December 2026
+
+Added five parser tests asserting multiplication binds more tightly than addition, subtraction is left-associative, NOT binds less tightly than relational comparison, AND binds more tightly than OR, and unparenthesised chained relational comparisons are rejected. These tests directly exercise the documented workshop precedence convention; they do not imply Cambridge mandates the full logical precedence table.
+
+Latest direct-source suites: lexer **81/81**, parser **123/123**, semantic analyser **122/122** (**326/326** total, zero failures). Tests were executed in an isolated JavaScript runtime from fetched committed source, not CI.
