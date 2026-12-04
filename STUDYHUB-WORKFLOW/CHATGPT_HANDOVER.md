@@ -255,3 +255,12 @@
 - Chapter integration: 210 text fences; 167 complete programs, 13 expressions and 3 expression lists parsed; 27 intentional non-complete/non-source teaching blocks excluded after review.
 - Vector file: 13 pseudocode source blocks parse; one of 14 fenced blocks is expected-output fixture data.
 - Parser is syntax-only. Semantic analyser, interpreter, execution engine, debugger and UI are still not implemented. No production merge/deployment.
+
+
+## Parser and chapter integration checkpoint — 4 December 2026
+- Current verified lexer suite: **71/71 passed**; parser suite: **59/59 passed**. Both were re-fetched from GitHub and executed. Parser must be loaded with the lexer dependency; do not use the dependency-free harness.
+- Parser is a recursive-descent syntax parser and returns AST plus diagnostics. Semantic analyser, interpreter/runtime, file I/O execution, debugger and UI are still outstanding.
+- Re-ran integration on the four current chapter Markdown files: 210 `text` fences; 167 parsed as complete programs, 13 as standalone expressions, 3 as expression lists; 27 schematic/incomplete/non-source teaching blocks excluded after manual review. This is parser acceptance, not semantic execution or browser rendering.
+- Full ascending bubble-sort program parses; isolated IF fragments are intentionally incomplete teaching snippets.
+- PR01–PR68 remains the planned production-level conformance matrix. The 59 parser tests are not exhaustive production-by-production positive/negative coverage.
+- DATE formats: explicit task context is passed as `PseudocodeParser.parse(source, {dateFormat})`; accepts `dd`, `mm`, `yyyy` exactly once in any order with consistent `/`, `-` or `.` separator; default `dd/mm/yyyy`. Never infer locale.
