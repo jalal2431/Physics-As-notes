@@ -390,3 +390,8 @@ The parser regression suite now has **48/48 passing** after adding standalone ex
 ## Array dimensionality conformance rule
 
 The parser now enforces the AS Paper 2 boundary: array declarations may have one or two dimensions only, and an array access may contain one or two indices only. Three-dimensional arrays and three-index accesses are rejected with a source-located syntax diagnostic. This mirrors syllabus Section 10.2's explicit 1D/2D requirement; it is not a runtime bounds check.
+
+
+## Parser test suite expansion — 4 December 2026
+
+The parser regression suite now has **56/56 passing**. Added direct cases for identifier-expression array bounds, 2D array access, empty function rejection, zero-argument procedure calls, WRITEFILE parsing and invalid OPENFILE mode rejection. The suite remains a partial implementation-level suite; PR01–PR68 is the full production test backlog, and SEM01–SEM48 remain planned semantic/interpreter tests.
