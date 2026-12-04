@@ -482,6 +482,25 @@
       return noErrors(analyze(source));
     });
 
+    test("array lower bound greater than upper bound is diagnosed", function () {
+      return hasCode(analyze("DECLARE A : ARRAY[3:1] OF INTEGER"), "SEM005");
+    });
+
+    test("user-defined function call rejects the wrong number of arguments", function () {
+      var source = "FUNCTION F(X : INTEGER) RETURNS INTEGER\nRETURN X\nENDFUNCTION\nOUTPUT F()";
+      return hasCode(analyze(source), "SEM010");
+    });
+
+    test("procedure call rejects the wrong number of arguments", function () {
+      var source = "PROCEDURE P(X : INTEGER)\nOUTPUT X\nENDPROCEDURE\nCALL P()";
+      return hasCode(analyze(source), "SEM010");
+    });
+
+    test("computed filename values are not guessed to equal a literal path", function () {
+      var source = "DECLARE F : STRING\nDECLARE Line : STRING\nF ← LEFT(\"abc\", 1)\nOPENFILE \"a\" FOR READ\nREADFILE F, Line\nCLOSEFILE \"a\"";
+      return hasCode(analyze(source), "SEM014");
+    });
+
     return {
       total: results.length,
       passed: results.filter(function (item) { return item.passed; }).length,
