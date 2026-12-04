@@ -37,6 +37,9 @@ assert.ok(read('cs/paper2/section-11.html').includes('href="workshop.html"'), 'S
 assert.ok(p2.includes('103 original exam-style questions'), 'Paper 2 dashboard must disclose the total original practice bank size');
 assert.ok(p2.includes('<option value="p2">General Paper 2</option>'), 'General Paper 2 attempts must be tagged separately from Paper 1');
 assert.ok(p2App.includes('function isPaper2Attempt(x)') && p2App.includes('&&isPaper2Attempt(x)'), 'Paper 2 attempt log must exclude Paper 1 entries and retain unassigned Paper 2 component entries');
+const workshopSource = read('cs/paper2/pseudocode-workshop.js');
+assert.ok(workshopSource.includes('tr.tabIndex=0') && workshopSource.includes("tr.setAttribute('role','button')") && workshopSource.includes("addEventListener('keydown'"), 'Execution trace events must be keyboard-operable');
+assert.ok(read('cs/paper2/workshop.html').includes(':focus-visible{outline:2px solid var(--ac)'), 'Keyboard-focused trace events must have a visible focus indicator');
 
 const s9 = read('cs/paper2/section-9.html');
 const s10 = read('cs/paper2/section-10.html');
