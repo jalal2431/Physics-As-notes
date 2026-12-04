@@ -297,7 +297,7 @@ forStatement       ::= "FOR" identifier "←" integerExpression
                         "TO" integerExpression
                         [ "STEP" integerExpression ]
                         lineSeparators statementSequence
-                        lineSeparators "NEXT" identifier
+                        lineSeparators "NEXT" [ identifier ]
 
 repeatStatement    ::= "REPEAT" lineSeparators statementSequence
                         lineSeparators "UNTIL" booleanExpression
@@ -614,3 +614,8 @@ Cambridge examples present keywords in uppercase. The lexer remains case-insensi
 ### Procedure-call form shown in the guide's examples
 
 The guide's general call templates show parentheses, including `CALL Name()` for a zero-parameter procedure. Its formatted CASE example also writes `CALL Beep` without parentheses. To accept both the formal template and the explicit example, the parser accepts `CALL Name`, `CALL Name()` and `CALL Name(arguments)`. A no-parentheses call has zero arguments; semantic analysis must still verify that the named procedure exists and has no required parameters.
+
+
+### Optional identifier after NEXT
+
+The guide's FOR template shows `NEXT <identifier>`, then explicitly describes repeating the identifier as *good practice*. Accordingly, the parser accepts both `NEXT` and `NEXT <identifier>`. If present, the identifier is preserved in the AST so a future semantic/style diagnostic can compare it with the FOR control variable; its absence is not a syntax error.
