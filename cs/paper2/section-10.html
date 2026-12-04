@@ -1174,7 +1174,8 @@ CLOSEFILE &quot;Members.txt&quot;</code></pre>
 <p>Identify suitable structures for each requirement and justify them.</p>
 <details>
 <summary>Suggested answer and marking guidance</summary>
-<ul><li>Use a record for one student because the ID, name and year group are related fields and may have different data types.</li><li>Use an array of records to store many students because each element is one StudentRecord.</li><li>Use a queue for the waiting line because it processes students in arrival order (FIFO).</li><li>Update the YearGroup field of the selected student&#39;s record using dot notation.</li></ul>
+<ul><li>Use a record for one student because the ID, name and year group are related fields that may have different data types.</li><li>Use an array of StudentRecord elements to store many students; each array element represents one student&#39;s complete record.</li><li>Use a queue for the waiting line because a queue processes items in arrival order (FIFO): the first student to join is the first student processed.</li><li>Update only the selected student&#39;s YearGroup field using dot notation, for example: <code>Students[StudentIndex].YearGroup ← NewYearGroup</code>.</li></ul>
+<p><strong>Marking guidance (5 marks):</strong> credit the record choice, the array-of-records choice, the queue choice, the FIFO reason linked to arrival order, and the field update using the selected record and dot notation.</p>
 </details>
 <hr>
 <h3 id="question-22-stack-operations-3">Question 22 — Stack operations [3]</h3>
