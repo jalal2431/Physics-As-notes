@@ -233,3 +233,8 @@ Implemented in pseudocode-semantic-analyser.js:
 - filename STRING literal/variable checks, READFILE STRING destination and WRITEFILE STRING data.
 
 Direct semantic regression suite: **62/62 passed**. File open-mode lifecycle, branch-sensitive file state, complete runtime semantics, numeric runtime overflow, INPUT parsing, OUTPUT formatting, and execution remain unimplemented. The semantic coverage matrix lists each SEM01–SEM53 requirement and its current status.
+
+
+## 16. Branch-aware top-level file lifecycle prototype — 4 December 2026
+
+Top-level program flow now tracks filename literals and STRING variable identifiers through sequential statements, IF/CASE branch merges, and conservative WHILE/FOR/REPEAT loop merges. It checks OPENFILE double-open, READFILE mode, WRITEFILE mode, EOF READ-mode state, CLOSEFILE state, files left open at program exit, and reassignment of an open filename variable. It deliberately does not claim interprocedural file-state analysis inside procedures/functions; that remains false in the returned coverage flags. The static analyser still performs no real file I/O and cannot prove truncation, append persistence or EOF cursor behaviour.
