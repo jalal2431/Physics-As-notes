@@ -702,6 +702,30 @@
       return noErrors(analyze(source, options));
     });
 
+    test("active Insert function supports a parameter with multiple accepted types", function () {
+      var source = "OUTPUT FORMAT_VALUE(12)";
+      var options = { insertFunctions: [{ name: "FORMAT_VALUE", parameters: [{ types: ["INTEGER", "REAL"] }], returnType: "STRING" }] };
+      return noErrors(analyze(source, options));
+    });
+
+    test("active Insert function rejects a value outside its accepted type union", function () {
+      var source = "OUTPUT FORMAT_VALUE(TRUE)";
+      var options = { insertFunctions: [{ name: "FORMAT_VALUE", parameters: [{ types: ["INTEGER", "REAL"] }], returnType: "STRING" }] };
+      return hasCode(analyze(source, options), "SEM010");
+    });
+
+    test("active Insert return type is enforced in assignment", function () {
+      var source = "DECLARE Count : INTEGER\nCount ← MAKE_LABEL(\"Room\", 12)";
+      var options = { insertFunctions: [{ name: "MAKE_LABEL", parameters: [{ type: "STRING" }, { type: "INTEGER" }], returnType: "STRING" }] };
+      return hasCode(analyze(source, options), "SEM004");
+    });
+
+    test("active Insert cannot silently replace a core guide function", function () {
+      var source = "OUTPUT LENGTH(\"abc\")";
+      var options = { insertFunctions: [{ name: "LENGTH", parameters: [{ type: "INTEGER" }], returnType: "STRING" }] };
+      return hasCode(analyze(source, options), "SEM013");
+    });
+
     return {
       total: results.length,
       passed: results.filter(function (item) { return item.passed; }).length,
