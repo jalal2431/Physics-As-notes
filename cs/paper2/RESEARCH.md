@@ -1831,3 +1831,16 @@ The next task is a final editorial proofread of all four chapters, followed by t
 ### 34.5 Next phase
 
 Design the Cambridge AS pseudocode workshop specification before implementation. Define the exact 2027–2029 supported syntax subset, a safe bounded local execution model, input/output behaviour, step-through and trace-table requirements, error reporting, syllabus-relevant examples/snippets and acceptance tests. Keep implementation and production integration separate; do not deploy or merge without explicit owner approval.
+
+
+## 2026-12-04 — Consolidation reconnaissance and documentation reconciliation
+
+- The latest committed test sources contain 81 lexer, 123 parser and 167 semantic-analyser named direct cases. The latest recorded isolated execution is 81/81, 123/123 and 167/167 (371/371 total), documented in `pseudocode-paper2-conformance-audit.md`. This is not GitHub Actions/CI. No test suite was rerun in this branch-inventory pass.
+- Updated stale summary counts and implementation descriptions in the grammar coverage, production traceability, semantic design/coverage, parser AST contract, grammar, parser test plan and workshop specification. Historical lower counts remain historical checkpoints; the latest status is explicit.
+- Diagnostic-code contract corrected in the semantic design: SEM014 remains for file identifiers/lifecycle; SEM015 is now used for malformed active-Insert registry metadata. Numeric runtime overflow has no assigned code yet.
+- The 68-production PR01–PR68 matrix still distinguishes direct, indirect and partial evidence. It is not an exhaustive conformance certificate. SEM01–SEM53 also retains partial/pending requirements. Static analysis is not runtime execution; virtual files, actual I/O, interpreter, worker, debugger and UI remain unimplemented.
+- Compared all 11 Paper 1 source files against `cs/notes-quality-upgrade`. The 11 blobs on `cs/paper2-notes` now match exactly, including the Chapter 4 instruction-table correction. The Paper 2 notes branch contains newer Section 9–12 note content than this branch; do not overwrite those notes during consolidation.
+- This branch has 17 workshop-specific implementation/design/test files not present on `cs/paper2-notes`. Preserve these files and preserve this more extensive workshop research log separately when integrating. The complete branch inventory and merge plan is in `STUDYHUB-WORKFLOW/BRANCH_INTEGRATION_PLAN.md` on `cs/paper2-notes`.
+- The current Paper 2 branch also has a newer handover at `STUDYHUB-WORKFLOW/CHATGPT_HANDOVER.md`; the older long handover on `ai-team/operating-handbook` must be reconciled or archived, not allowed to overwrite the current status.
+- Vercel read-only inspection: production remains READY on `main` commit `8c084c09bd8a2d575c805c0f8bfde58489512356`. The latest READY preview found for `cs/notes-quality-upgrade` is 7 commits behind that branch. It is not suitable as final acceptance evidence. Browser QA is intentionally deferred; no new deployment was created.
+- No merge, rebase, branch deletion, force update, Supabase migration or production change was performed.
