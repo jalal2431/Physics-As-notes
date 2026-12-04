@@ -215,3 +215,8 @@ Cambridge's current qualification page links the 2027–2029 syllabus and its up
 Paper boundaries verified from the syllabus: Paper 2 = Sections 9–12; Paper 3 = Sections 13–18; Paper 4 = Sections 19–20. The Paper 2 pseudocode subset is guide §§1–3, record syntax from §4, §§5–8 and §9.1 text files. Exclude guide §9.2 random files (syllabus §13.2), guide §10 OOP (syllabus §20), and enum/pointer/set syntax from guide §4 (syllabus §13.1). Keep conceptual ADT content from AS §10.4 but do not implement stack/queue/linked-list pseudocode, as Cambridge explicitly says it is not required. Paper 2 candidates write pseudocode rather than programming-language code; the exam Insert supplies built-in functions and operators.
 
 Guide example audit: the guide's CASE sample writes `OTHERWISE : CALL Beep` without parentheses. Parser now accepts both no-parentheses zero-argument CALL and the parenthesised forms. Exact CASE and text-file examples are now parser regressions. Current suites: lexer **71/71**, parser **62/62**. Parser remains syntax-only; semantic/runtime tests are still planned.
+
+
+## 53. Guide example compatibility regression and current parser count — 4 December 2026
+
+The guide's CASE example includes `OTHERWISE : CALL Beep` without parentheses. Parser was updated to accept this exact zero-argument call form, while retaining the parenthesised form from the general template. Added direct tests for the guide's full CASE sample and full §9.1 text-file sample. Re-fetched and executed current suites: lexer **71/71**, parser **62/62**. Re-ran chapter integration after the parser change: 210 text fences; 167 complete programs, 13 expressions, 3 expression lists; 27 schematic/incomplete/non-source teaching blocks excluded. Parser remains syntax-only.
