@@ -298,3 +298,8 @@ Added parser tests for expression-valued array bounds, 2D subscripts, empty func
 - Chapter integration repeated after the latest changes: 210 text fences; 167 complete programs, 13 expressions, 3 expression lists parsed; 27 intentionally incomplete/non-source examples remain excluded after manual review.
 - Vector file: 13/13 pseudocode source blocks parse. The 14th fenced block is expected-output fixture data and is correctly not parsed.
 - Parser remains syntax-only. No semantic analyser, interpreter, runtime execution, output comparison, debugger or UI exists yet.
+
+
+## Scalar-type and constant-literal parser checks — 4 December 2026
+
+Parser regression suite now includes all six scalar declaration types and STRING/BOOLEAN/CHAR/DATE constants, in addition to negative numeric constants and expression-valued constant rejection. Latest direct suites: lexer **71/71**, parser **59/59** passed.
