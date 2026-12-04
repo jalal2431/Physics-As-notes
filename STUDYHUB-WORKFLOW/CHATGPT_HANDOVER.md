@@ -1318,3 +1318,10 @@ These are separate unfinished workstreams and should remain until separately rev
 - Checked 62 local href/src references across those pages; no missing targets and no root-absolute local paths were found.
 - Shared `cs/cs.css` contains responsive breakpoints at 760px, 520px and 420px, focus-visible styling, and a reduced-motion media rule.
 - This is static source acceptance only. It does not replace real desktop/mobile browser rendering, keyboard interaction or screen-reader testing.
+
+## Latest Paper 1 answer-key checkpoint — 4 December 2026
+
+- All 98 MCQ correct-answer selections/explanations and 68 structured suggested answers across the four developed Paper 1 chapters have now received a source-level review. One CSMA/CD answer was clarified to state the jam signal.
+- Targeted answer-key regression checks now include Chapter 1 binary/denary/hex/BCD, signed ranges, Unicode, sampling and bitmap/audio size calculations; Communication bit-rate/subnetting/CSMA-CD; Hardware buffer arithmetic; Processor branch/indexed traces and fetch register-transfer notation.
+- Latest successful CI: run `47387287405`, SHA `2396cb40a2d2a6c6ca795f306c9efc50c90538ce`: pseudocode 414/414; backup 19; chapter storage/redirect 26; sync 12; Paper 1 audit 341.
+- Still not claimed: independent examiner approval of every distractor/mark allocation, browser/mobile/keyboard acceptance, or live Supabase sign-up/reset/save/reload/cross-device acceptance.
