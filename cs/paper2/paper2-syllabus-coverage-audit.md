@@ -96,3 +96,10 @@ Re-scanned the current Section 9–12 Markdown files against the current committ
 - The remaining 12 are intentionally schematic, diagrammatic or incomplete examples and should not be counted as complete pseudocode programs.
 
 This is a syntax-only check. It does not prove semantic correctness of every example or replace syllabus/content review. The previous 183 complete program/expression fence result remains the documented baseline; this scan confirms the apparent parser failures are expected from using the whole-program entry point on non-program fragments.
+
+
+## Record and Insert-signature semantic verification — 4 December 2026
+
+The isolated pseudocode workshop now has direct semantic regression coverage for nested record fields, array elements containing records, incompatible record assignments, and active examination Insert function metadata. The test set also verifies the eight guide-listed callable functions and their parameter/return contracts, confirms LEFT is only accepted when supplied by the active Insert, checks Insert parameter type unions and return types, and rejects Insert definitions that conflict with guide core functions.
+
+Latest direct-source suites on `cs/pseudocode-workshop`: lexer **81/81**, parser **123/123**, semantic analyser **157/157** (**361/361** total, zero failures). This was isolated direct-source execution, not CI. The Section 11 notes already explain that the current examination Insert is authoritative, that LEFT/date functions may be Insert-supplied, and that historical signatures are not guaranteed in a future paper; no chapter rewrite was necessary for this finding.
