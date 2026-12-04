@@ -135,7 +135,7 @@ function renderWorksheets(){
 }
 function renderPapers(){
  const rows=get('cs-papers',[]).filter(x=>x&&typeof x==='object'&&typeof x.paper==='string'&&(String(x.ch||'').startsWith('p2')||/9618/.test(x.paper)));
- $('p2-paper-list').innerHTML=rows.length?'<div class="panel"><div style="overflow-x:auto"><table><thead><tr><th>Paper</th><th>Session</th><th>Question</th><th>Section</th><th>Marks</th><th>Status</th></tr></thead><tbody>'+rows.slice().reverse().map(x=>'<tr><td>'+esc(x.paper)+'</td><td>'+esc(x.session)+'</td><td>'+esc(x.q||'—')+'</td><td>'+esc(SECTIONS.find(s=>s.id===x.ch)?.title||'General')+'</td><td>'+(x.mo!==''&&x.mt?esc(x.mo)+' / '+esc(x.mt):'—')+'</td><td>'+(x.rev?'Needs revision':'Recorded')+'</td></tr>').join('')+'</tbody></table></div></div>':'<div class="empty">No Paper 2 past-paper attempts logged yet.</div>';
+ $('p2-paper-list').innerHTML=rows.length?'<div class="panel"><div style="overflow-x:auto"><table><thead><tr><th>Paper</th><th>Session</th><th>Question</th><th>Section</th><th>Marks</th><th>Status</th><th></th></tr></thead><tbody>'+rows.slice().reverse().map(x=>'<tr><td>'+esc(x.paper)+'</td><td>'+esc(x.session)+'</td><td>'+esc(x.q||'—')+'</td><td>'+esc(SECTIONS.find(s=>s.id===x.ch)?.title||'General')+'</td><td>'+(x.mo!==''&&x.mt?esc(x.mo)+' / '+esc(x.mt):'—')+'</td><td>'+(x.rev?'Needs revision':'Recorded')+'</td><td><button class="btn g" type="button" data-delete-paper="'+esc(x.id)+'">Delete</button></td></tr>').join('')+'</tbody></table></div></div>':'<div class="empty">No Paper 2 past-paper attempts logged yet.</div>';
 }
 function renderBookmarks(){
  const rows=get('cs-bm',[]).filter(x=>x&&typeof x==='object'&&String(x.id||'').startsWith('p2'));
@@ -150,9 +150,9 @@ function addBookmark(id,label){
  const list=get('cs-bm',[]).filter(x=>x&&typeof x==='object');if(list.some(x=>x.id===id))return;
  list.push({id,label,at:Date.now()});put('cs-bm',list);renderBookmarks();renderCards();
 }
-function renderRevision(){
- const items=[];SECTIONS.forEach(s=>s.outcomes.forEach((o,i)=>{if((stateFor(s.id)[i]||'none')==='revise')items.push('<li><span class="tag">Section '+s.n+'</span> '+esc(o)+' <a href="'+s.href+'">Review notes →</a></li>');}));
- $('p2-revision').innerHTML=items.length?'<ul>'+items.join('')+'</ul>':'<div class="empty">Nothing in your revision queue yet. Mark an outcome “Needs revision” in the syllabus tracker to add it here.</div>';
+function renderRevision(){const items=[];SECTIONS.forEach(s=>s.outcomes.forEach((o,i)=>{if((stateFor(s.id)[i]||'none')==='revise')items.push('<li><span class="tag">Section '+s.n+'</span> '+esc(o)+' <a href="'+s.href+'">Review notes →</a></li>');}));
+ get('cs-papers',[]).filter(x=>x&&x.rev&&String(x.ch||'').startsWith('p2')).forEach(x=>items.push('<li><span class="tag">Past paper</span> '+esc(x.paper)+' '+esc(x.session)+' '+esc(x.q||'')+' — '+esc(x.notes||'Flagged for revision')+'</li>'));
+ $('p2-revision').innerHTML=items.length?'<ul>'+items.join('')+'</ul>':'<div class="empty">Nothing in your revision queue yet. Mark an outcome “Needs revision” or flag a past-paper attempt.</div>';
 }
 function renderProgress(){
  const total=SECTIONS.reduce((n,s)=>n+s.outcomes.length,0),done=SECTIONS.reduce((n,s)=>n+doneCount(s),0),readN=SECTIONS.filter(s=>(read()[s.id]||[]).length>0).length,toolN=SECTIONS.reduce((n,s)=>n+(used()[s.id]||[]).length,0);
