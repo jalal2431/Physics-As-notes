@@ -1,7 +1,7 @@
 # Pseudocode Parser — AST and API Contract
 
 **Target:** Cambridge 9618 AS Paper 2 (2027–2029)  
-**Status:** Contract for the first recursive-descent parser implementation  
+**Status:** Implemented first recursive-descent parser slice; this document defines its AST/API contract and remaining scope  
 **Depends on:** `pseudocode-lexer.js`, `pseudocode-workshop-grammar.md`, `pseudocode-workshop-parser-test-plan.md`
 
 ## 1. Public API
@@ -10,11 +10,15 @@ The parser is a pure, bounded syntax component. It does not execute source text.
 
 ```js
 PseudocodeParser.parse(sourceText, options)
+PseudocodeParser.parseExpression(sourceText, options)
+PseudocodeParser.parseExpressionList(sourceText, options)
 ```
 
 - Uses `PseudocodeLexer.lex(sourceText, options)`.
 - `options.dateFormat` is passed unchanged to the lexer.
-- On success, returns `{ ast, diagnostics: [] }`.
+- `parse` parses a complete program and returns `{ ast, diagnostics: [] }` on success.
+- `parseExpression` parses one standalone expression fragment.
+- `parseExpressionList` parses multiple standalone expressions separated by line breaks.
 - On failure, returns `{ ast: null, diagnostics: [diagnostic] }`.
 - A diagnostic contains `code`, `severity: "error"`, `message`, `line`, `column`.
 - No `eval`, `Function`, browser APIs, DOM access, network access or dynamic execution.
@@ -112,11 +116,10 @@ Do not put semantic checks into parser code merely to make a syntax test pass.
 
 ## 7. First implementation slices
 
-1. Token cursor, source spans, parse diagnostics and empty/simple Program.
-2. Literal, primary, unary and binary expressions; AST-shape tests EX01–EX20.
-3. Declarations, types, arrays and records.
-4. Simple statements, IF, loops and CASE.
-5. Procedures, functions and file statements.
-6. Run PR01–PR68 and all 31 end-to-end vectors as the parser/interpreter slices become available.
+1. Initial parser now includes token cursor, source spans, diagnostics, program parsing, declarations/types/arrays/records, statements, IF/CASE/loops, procedures/functions, file statements and expression precedence.
+2. Standalone expression and expression-list APIs support learning snippets that are not complete programs.
+3. Parser regression suite currently contains 46 executable tests; all pass.
+4. Remaining work is broader production-level negative testing, AST-shape/source-span expansion, semantic analyser, interpreter, runtime tests and UI integration.
+5. Run all 31 end-to-end vectors through the complete interpreter once it exists; parser-only checks cannot verify outputs.
 
 Each slice must include executable positive and negative tests before moving to the next. This document is a contract, not evidence that any parser feature has been implemented.
