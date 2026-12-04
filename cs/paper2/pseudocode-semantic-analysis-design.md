@@ -1,6 +1,6 @@
 # Paper 2 pseudocode semantic-analysis design
 
-**Status:** Initial static semantic analyser prototype implemented and tested. File lifecycle and runtime remain unimplemented.  
+**Status:** Static semantic analyser prototype implemented and tested. Top-level file lifecycle checks are implemented; routine/interprocedural file state and runtime remain unimplemented.  
 **Scope:** Cambridge 9618 Paper 2, syllabus Sections 9–12 only.  
 **Inputs:** Syntax AST from pseudocode-parser.js plus optional active-examination Insert metadata.  
 **Outputs:** Structured diagnostics and inferred symbol/type information. No code execution.
@@ -157,13 +157,15 @@ Function names remain ordinary identifiers in the lexer/parser; they are not res
 
 The documented file identifier is a filename STRING literal or a STRING variable. A non-STRING variable or unresolved identifier is invalid.
 
-Static checks can validate:
-- READFILE is used with a file opened FOR READ;
-- WRITEFILE is used with a file opened FOR WRITE or APPEND;
-- CLOSEFILE refers to an open file;
-- EOF receives a valid file identifier.
+Top-level static flow analysis validates:
+- READFILE is used with a file definitely open FOR READ;
+- WRITEFILE is used with a file definitely open FOR WRITE or APPEND;
+- CLOSEFILE refers to a definitely open file;
+- EOF receives a valid file identifier that is definitely open FOR READ;
+- double-open, files left open at program exit, and filename-variable reassignment while open are diagnosed;
+- IF/CASE branches are merged and loops are merged conservatively.
 
-Actual file existence, line contents, EOF state, truncation, append behaviour and close lifecycle are runtime concerns. No real file access occurs during semantic analysis.
+File lifecycle inside procedures/functions is not analysed interprocedurally. Actual file existence, line contents, EOF cursor behaviour, WRITE truncation, APPEND persistence and real file I/O remain runtime concerns.
 
 ## 11. Numeric implementation model
 
@@ -232,9 +234,14 @@ Implemented in pseudocode-semantic-analyser.js:
 - guide core function signatures and active Insert function registry;
 - filename STRING literal/variable checks, READFILE STRING destination and WRITEFILE STRING data.
 
-Direct semantic regression suite: **62/62 passed**. File open-mode lifecycle, branch-sensitive file state, complete runtime semantics, numeric runtime overflow, INPUT parsing, OUTPUT formatting, and execution remain unimplemented. The semantic coverage matrix lists each SEM01–SEM53 requirement and its current status.
+Direct semantic regression suite: **77/77 passed**. Top-level file open-mode lifecycle and branch-sensitive file state are implemented. Routine/interprocedural file state, complete runtime semantics, numeric runtime overflow, INPUT parsing, OUTPUT formatting, and execution remain unimplemented. The semantic coverage matrix lists each SEM01–SEM53 requirement and its current status.
 
 
 ## 16. Branch-aware top-level file lifecycle prototype — 4 December 2026
 
 Top-level program flow now tracks filename literals and STRING variable identifiers through sequential statements, IF/CASE branch merges, and conservative WHILE/FOR/REPEAT loop merges. It checks OPENFILE double-open, READFILE mode, WRITEFILE mode, EOF READ-mode state, CLOSEFILE state, files left open at program exit, and reassignment of an open filename variable. It deliberately does not claim interprocedural file-state analysis inside procedures/functions; that remains false in the returned coverage flags. The static analyser still performs no real file I/O and cannot prove truncation, append persistence or EOF cursor behaviour.
+
+
+### File-identifier correlation limitation
+
+Static file-state keys distinguish a filename literal from a STRING variable name. Reusing the same identifier form is tracked. If a variable and a literal happen to contain the same path, or two variables contain the same path, the current analyser does not perform string-value alias analysis and cannot prove they refer to the same file. This limitation must be surfaced rather than silently assuming equivalence.
