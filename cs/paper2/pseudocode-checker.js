@@ -12,7 +12,7 @@ run.addEventListener('click',()=>{
  const diagnostics=[...(parsed.diagnostics||[])];
  if(parsed.ast){const result=window.PseudocodeSemanticAnalyzer.analyze(parsed.ast);diagnostics.push(...(result.diagnostics||[]));}
  show(diagnostics);
- try{const o=JSON.parse(localStorage.getItem('cs-sim')||'{}');o.p2s11=Array.isArray(o.p2s11)?o.p2s11:[];if(!o.p2s11.includes('pseudocode-checker'))o.p2s11.push('pseudocode-checker');localStorage.setItem('cs-sim',JSON.stringify(o));}catch(e){}
+ try{const o=JSON.parse(localStorage.getItem('cs-sim')||'{}');o.p2s11=Array.isArray(o.p2s11)?o.p2s11:[];if(!o.p2s11.includes('pseudocode-checker'))o.p2s11.push('pseudocode-checker');localStorage.setItem('cs-sim',JSON.stringify(o));window.dispatchEvent(new Event('p2-tool-used'));}catch(e){}
 });
 $('p2-code-sample').addEventListener('click',()=>{input.value=sample;out.textContent='Example loaded. Select Check pseudocode to analyse it.';});
 })();
