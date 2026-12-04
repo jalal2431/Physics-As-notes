@@ -1265,6 +1265,7 @@ Even if the new feature works, the change may have affected another part of the 
 - Adapting software to new hardware or an operating system is maintenance.
 - Customer acceptance testing is not the same as beta testing.
 - When comparing models, connect each advantage or disadvantage to the scenario.
+- If asked why different life-cycle models are needed, explain how different constraints (such as stable requirements, changing requirements or rapid prototyping) make different models suitable. Do not merely list generic benefits of having a life cycle.
 
 ## 11.2 Structure charts
 
@@ -1282,6 +1283,7 @@ Even if the new feature works, the change may have affected another part of the 
 - Follow the arrow direction.
 - Include all required transitions.
 - Do not add irrelevant states or events.
+- Represent each distinct state once; several events or table rows may lead to the same next state. Do not duplicate a state merely to make every transition row look separate.
 
 ## 11.4 Testing
 
@@ -1290,17 +1292,22 @@ Even if the new feature works, the change may have affected another part of the 
 - White-box testing examines internal logic; black-box testing checks input/output against requirements.
 - Integration testing checks modules working together.
 - A stub is a dummy replacement module, not the finished module.
+- A stub stands in for an unfinished module so the calling module can be tested; it is not itself a test of the whole program. Do not confuse stub testing with integration testing.
 - Alpha testing is internal; beta testing uses selected external users; acceptance testing is the customer's decision.
 - A test strategy is high-level; a test plan contains specific tests and results.
 - Do not only name a testing method; explain what it checks and why it is suitable for the scenario.
 - Test data must be chosen to test the required rule.
+- If asked for test values, give specific values rather than a range.
+- Use the technical labels normal, abnormal and extreme/boundary accurately; words such as low, high or limit do not replace the syllabus terminology.
+- Respect the scenario's constraints. If a sensor cannot read a negative value, a negative test input is not a valid test of that sensor's accepted range.
 - When testing one validation rule, avoid violating several other rules at the same time.
 
 ## 11.5 Maintenance
 
 - Corrective = fix a fault.
-- Adaptive = respond to a changed environment.
+- Adaptive = respond to a changed environment or requirement.
 - Perfective = improve or enhance the system.
+- Do not call a bug fix adaptive or a requested feature perfective unless the scenario supports that classification.
 - Explain the reason for the change, not just the category name.
 
 ---
