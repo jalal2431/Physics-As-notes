@@ -937,3 +937,10 @@ Paper 1 Chapter 2–4 exam-practice and interaction review continued on `cs/note
 
 
 Dashboard integration follow-up (2026-12-04): checked `cs/app.js` guest-import prompt registration, import/discard event handlers, sync-status subscription, dashboard refresh on `cs-synced`, guarded sign-out and different-account local-data clearing. The intended flows are wired at source level; no runtime/auth/RLS test was run. Keep the asynchronous `beforeunload` flush and migration-dependent cloud behaviour on the preview-test checklist.
+
+
+### Vercel follow-up — 4 December 2026
+
+Vercel automatically created a READY Git preview for `cs/paper2-notes` at commit `cdf4663ab0a0a953274bd319929c5a97b3db33e3` (deployment `dpl_GWdbUmB631kCU3vmVqpn4CANtjmo`, branch alias `https://studyhub-git-cs-paper2-notes-jalal2431.vercel.app`). The branch is now 9 commits ahead of that preview. It is stale; no browser tests were run and it is not final acceptance evidence.
+
+Read-only Vercel project inspection found no environment-variable entries. The CS page requests `../config.js`, while `sync.js` expects `window.ASP_CONFIG`; no tracked root `config.js` exists on the reviewed branch. Treat cloud account sync as unconfigured on the current Vercel copies until configuration is deliberately added. Guest/local progress remains the expected mode. The SQL migration has not been applied. Vercel SSO protection is enabled for non-custom domains. No production deployment, promotion or settings change was made.
