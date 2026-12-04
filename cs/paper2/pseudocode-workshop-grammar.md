@@ -2,7 +2,7 @@
 
 **Parent specification:** `pseudocode-workshop-spec.md`  
 **Authority:** Cambridge 9618 Pseudocode Guide for Teachers, 2027–2029  
-**Status:** Grammar design draft — lexer (81/81), recursive-descent parser (123/123) and static semantic analyser (122/122) are implemented and directly tested. Top-level and routine/interprocedural file-lifecycle analysis is implemented; interpreter/runtime is not. Original concrete test vectors are in `pseudocode-workshop-test-vectors.md`.  
+**Status:** Grammar design draft — lexer (81/81), recursive-descent parser (123/123) and static semantic analyser (167/167 latest recorded) are implemented and directly tested. Top-level and routine/interprocedural file-lifecycle analysis is implemented; interpreter/runtime is not. Original concrete test vectors are in `pseudocode-workshop-test-vectors.md`.  
 **Target:** Paper 2 AS subset, Sections 9–12
 
 This document converts the official pseudocode conventions into an implementation-oriented grammar. It is a design aid, not a replacement for the Cambridge guide. Any syntax not explicitly required by the AS syllabus is excluded unless a later documented decision adds it.
