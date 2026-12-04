@@ -80,3 +80,8 @@ The May/June 2025 Paper 22 mark scheme states that, due to a series-specific iss
 - Cambridge Principal Examiner Report for Teachers, May/June 2025, Paper 9618/22: https://dynamicpapers.com/paper/2015/09/9618_s25_er/
 - May/June 2025 Paper 22 question paper and mark scheme: https://dynamicpapers.com/paper/2015/09/9618_s25_qp_22/ and https://dynamicpapers.com/paper/2015/09/9618_s25_ms_22/
 - Official 9618 2027–2029 syllabus and pseudocode guide remain the primary authority for scope and syntax.
+
+
+## 2023–2024 recurring examiner-report additions — 4 December 2026
+
+The multi-year trend audit in `paper2-examiner-report-trends-2023-2025.md` records additional recurring points from the June 2023 and June 2024 Paper 22 reports: date functions supplied in the Insert, no CALL before function calls, no header/return type in function calls, no language-specific functions absent from the Insert, explicit Boolean comparisons, use of & rather than + for string concatenation, strings are not arrays, precise structure-chart selection notation, initial state-transition arrows and labelled input/output, file identifiers in EOF, and stubs producing known/expected results. These have been added to the relevant chapter notes.
