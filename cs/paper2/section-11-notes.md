@@ -2014,9 +2014,11 @@ State:
 <details>
 <summary>Suggested answer and marking guidance</summary>
 
-(a) 11.  
-(b) 10.  
-(c) BYVAL passes a copy of the value, so changing the local parameter does not change the original variable.
+(a) `Number` becomes **11** inside the procedure.  
+(b) `Score` remains **10** after the call.  
+(c) BYVAL passes a separate copy of the value to the parameter. The procedure changes that local copy, not the caller's original variable.
+
+**Four-mark check:** correct local value, correct original value, copy is passed, and the original is unaffected by changes to the copy.
 
 </details>
 
@@ -2027,9 +2029,11 @@ Repeat Question 20, but the parameter is BYREF.
 <details>
 <summary>Suggested answer and marking guidance</summary>
 
-(a) Number becomes 11.  
-(b) Score becomes 11.  
-(c) BYREF allows the parameter to refer to the original variable, so the assignment changes the caller's variable.
+(a) `Number` becomes **11** inside the procedure.  
+(b) `Score` also becomes **11** after the call.  
+(c) BYREF allows the parameter to refer to the caller's original variable. The assignment through the parameter therefore changes `Score` itself.
+
+**Four-mark check:** correct parameter value, correct caller value, parameter refers to the original variable, and the update is visible after the call.
 
 </details>
 
@@ -2049,7 +2053,9 @@ PROCEDURE SwapValues(BYREF First : INTEGER, Second : INTEGER)
 ENDPROCEDURE
 ```
 
-Both parameters are BYREF, so the original arguments are changed.
+Both parameters are BYREF, so the original arguments are changed. The guide allows one BYREF keyword to apply to subsequent parameters in the same parameter list when they use the same passing method.
+
+**Five-mark check:** correct procedure header and two INTEGER parameters, BYREF mode, temporary variable, save the first value, then complete the two assignments that exchange the values.
 
 </details>
 
@@ -2068,7 +2074,7 @@ Explain the error and correct the function.
 <details>
 <summary>Suggested answer and marking guidance</summary>
 
-The function should return the calculated value, not only display it. OUTPUT sends a value to the user; RETURN sends the value back to the calling expression.
+The function should return the calculated value, not only display it. OUTPUT sends a value to the user; RETURN sends the value back to the calling expression. Because the header promises a REAL return value, the function must use RETURN to supply that value.
 
 Correct:
 
@@ -2077,6 +2083,8 @@ FUNCTION CalculateCost(Price : REAL, Quantity : INTEGER) RETURNS REAL
     RETURN Price * Quantity
 ENDFUNCTION
 ```
+
+**Four-mark check:** identify that OUTPUT is the wrong operation for returning a function result, explain the difference between OUTPUT and RETURN, replace OUTPUT with RETURN, and retain a valid function body and return type.
 
 </details>
 
