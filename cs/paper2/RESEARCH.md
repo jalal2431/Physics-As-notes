@@ -564,3 +564,10 @@ A final review caught that SEM014 was already used for file-identifier and file-
 Manual review of the Section 9 practice set found three pseudocode answers that omitted declarations: the seven-day temperature counter, the five-number total, and the flowchart-to-pseudocode pass/fail example. Added complete declarations and appropriate types. REAL totals now initialise with 0.0. The three revised programs pass the current parser and semantic analyser with no diagnostics.
 
 Section 12 structure-chart selection, iteration and parameter/return markers are now reflected in the learning objectives, Question 7 answer, quick revision and mastery checklist. Markdown/HTML block parity and anchor checks remain clean.
+
+
+## Final structure-chart practice checkpoint — 4 December 2026
+
+Question 27 has been made a six-mark complete interface exercise: ReadOrder supplies OrderTotal and IsMember; Main passes OrderTotal using an open-circle data marker and IsMember using a filled-circle control/flag marker to CalculateFinalCost; the selected alternative function returns FinalCost; CalculateFinalCost returns it to Main; Main passes it to DisplayResult. This tests selection, control/data marker distinction and arrow direction in one scenario.
+
+Final verification after the change: direct-source suites **371/371** with zero failures (not CI); syntax inventory **215** text/pseudocode fences (171 programs, 13 expressions, 3 expression lists, 28 intentional non-source teaching blocks); Markdown/HTML block parity **229/229**; zero duplicate HTML IDs and broken in-page anchors. Three completed Section 9 answer programs pass parser and semantic analysis without diagnostics.
