@@ -1580,6 +1580,8 @@ The function returns the result; the main program decides what to do with it.
 | Using CALL before a function name | CALL is for procedures; a function returns a value | Use the function directly in an expression or assignment |
 | Adding RETURNS and parameter types to a function call | The header defines the function interface; the call supplies arguments only | Write Result ← FunctionName(Argument1, Argument2) |
 | Using a language-specific method not shown in the Insert | It may not be valid Cambridge pseudocode | Use only guide functions or functions/operators supplied in the Insert |
+| Using `X` as a multiplication symbol | `X` is not the pseudocode multiplication operator | Use `*` |
+| Using `LEFT` when the Insert specifies `MID` | The required function and its parameters are question-specific | Use the exact function name and signature in the Insert |
 | Using + to concatenate strings | + is arithmetic addition | Use & for string concatenation |
 | Using a comma instead of AND in a Boolean condition | Commas separate OUTPUT items, not Boolean tests | Write each comparison explicitly and join with AND |
 | Treating a STRING as an ARRAY | String positions are accessed with string functions | Use MID/LEFT/RIGHT as specified by the guide or Insert |
@@ -1608,7 +1610,7 @@ Correct, if the intention is to test whether both values are negative:
 IF Num1 < 0 AND Num2 < 0 THEN
 ```
 
-AND joins BOOLEAN expressions. A numeric variable such as `Num1` is not itself a BOOLEAN condition; write the comparison explicitly.
+AND joins BOOLEAN expressions, not assignments or OUTPUT items. A numeric variable such as `Num1` is not itself a BOOLEAN condition; write the comparison explicitly.
 
 **2. Do not use EOF as a FOR-loop limit**
 
