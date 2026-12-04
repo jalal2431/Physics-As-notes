@@ -60,6 +60,31 @@ run("maps valid local progress into canonical sync rows", () => {
   assert.equal(rows.get("pf|last").row.value, "ir");
 });
 
+run("Paper 2 objective IDs round-trip through the existing cloud code constraint", () => {
+  const seed = { "cs-lo": JSON.stringify({
+    p2s9: Array(11).fill("done"),
+    p2s10: Array(9).fill("learning"),
+    p2s11: Array(11).fill("practised"),
+    p2s12: Array(10).fill("revise")
+  }) };
+  const x = createSync(seed);
+  const rows = x.api._test.localRows();
+  const p2Rows = Array.from(rows.entries()).filter(([, value]) => value.t === "objective_progress" && value.row.chapter.startsWith("p2s"));
+  assert.equal(p2Rows.length, 41, "all 41 Paper 2 objectives are included");
+  for (const [key, value] of p2Rows) {
+    const { chapter, objective_code } = value.row;
+    assert.match(objective_code, /^[1-9]\\.[0-9]{1,2}\\.[0-9]{1,2}$/, "cloud code satisfies the existing database constraint");
+    assert.equal(x.api._test.cloudKey("objective_progress", value.row), key, "cloud rows map back to their local stable IDs");
+  }
+  x.api._test.applyRows(new Map(p2Rows.map(([key, value]) => [key, value])));
+  const restored = JSON.parse(x.storage.getItem("cs-lo"));
+  assert.equal(restored.p2s9[0], "done");
+  assert.equal(restored.p2s10[0], "learning");
+  assert.equal(restored.p2s11[0], "practised");
+  assert.equal(restored.p2s12[0], "revise");
+  assert.equal(x.api._test.localRows().size, 41, "restored Paper 2 objectives retain all 41 stable IDs");
+});
+
 run("malformed root values and chapter collections do not crash sync mapping", () => {
   const x = createSync({
     "cs-lo": JSON.stringify({ ir: "done", com: ["learning"], hw: { bad: true } }),
