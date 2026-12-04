@@ -389,3 +389,12 @@ Added SEM43 forward-call tests for a procedure calling a later-declared procedur
 Successful direct CI run **47349632259**, commit `03dd5e9f9ceec06fbeee9053723d5be804048fdc`: lexer 83/83, parser 128/128, semantic 185/185; **396/396 passed, zero failures**. Re-fetched all six implementation/test source files at the tested commit and current workshop branch head: all six blob SHAs are identical. Subsequent commits changed documentation only.
 
 The PR01–PR68 appendix remains 68/68 production rows, 205 exact references, 163 unique referenced names, zero unmatched references. The two new SEM43 cases do not alter grammar-production references. Passing this suite does not validate recursive execution, runtime call-stack behaviour, actual parameter copying/aliasing, file I/O or browser UI.
+
+
+## Latest SEM33 and regression-inventory refresh — 4 December 2026
+
+Added a SEM33 regression proving that integer CONSTANT identifiers and arithmetic expressions are accepted in ARRAY bounds while CONSTANT declarations themselves remain literal-only.
+
+Current named test inventory: lexer **83**, parser **128**, semantic analyser **186** (**397 total**); all names are unique. Successful CI run **47349925175**, tested commit `2879150d12feaee659ea3afbd317181e531b63f0`: lexer 83/83, parser 128/128, semantic 186/186; **397/397 passed, zero failures**. The six implementation/test blobs should be rechecked against this commit after future source changes.
+
+PR01–PR68 appendix remains 68 production rows, 205 references, 163 unique referenced names, zero unmatched references. SEM33 evidence does not change the grammar-production reference count.
