@@ -367,7 +367,7 @@ A fresh comparison shows that `main` advanced independently by one commit, `7acf
 
 - **Canonical hosting update from owner:** GitHub Pages URL is `https://jalal2431.github.io/StudyHub/`, with publishing source selected as `main`. Owner reports adding the new GitHub Pages redirect URL in Supabase Auth and retaining the previous redirect URL. The exact Site URL and full redirect allow-list have not been independently read back. Owner confirms Claude's Mathematics Chapter 4 push is now live on the site.
 - **Main branch:** latest observed `main` head is `88b61bbf39169798fdbffbbb44c12c283aa76dfa`. The active CS branches are 2 commits behind main; do not merge/rebase yet. The independent main commits include the owner-confirmed Chapter 4 release and the newer hosting documentation state; inspect both during final integration.
-- **Paper 1 source expansion on `cs/pseudocode-workshop`:** current inventory is 98 MCQs, 66 structured questions and 278 labelled practice marks across Information Representation, Communication, Hardware and Processor Fundamentals. Added targeted practice for network interface hardware, WAP/bridge/repeater roles, thick clients, cloud trade-offs, transmission media, PSTN/dedicated/cellular access, RAM/ROM, sensor types, all six logic gates, ALU/CU/IAS, bus roles, VGA and register-transfer notation.
+- **Paper 1 source expansion on `cs/pseudocode-workshop`:** current inventory is 98 MCQs, 68 structured questions and 286 labelled practice marks across Information Representation, Communication, Hardware and Processor Fundamentals. Added targeted practice for network interface hardware, WAP/bridge/repeater roles, thick clients, cloud trade-offs, transmission media, PSTN/dedicated/cellular access, RAM/ROM, sensor types, all six logic gates, ALU/CU/IAS, bus roles, VGA and register-transfer notation.
 - Added `cs/paper1/coverage-audit.md`. It explicitly records that current Paper 1 development covers sections 1–4 only; sections 5–8 are still outstanding, so the project must not be described as full Paper 1 coverage.
 - Extended `cs/paper1-audit-tests.js` to include the object-based Chapter 1 bank in `cs/chapter.js`, as well as the array-based banks. Latest Paper 1 audit: **174 structural checks passed**.
 - **SEM extra-argument analysis:** `cs/paper2/pseudocode-semantic-analyser.js` now semantically inspects surplus arguments after reporting an arity mismatch, so undeclared identifiers or invalid nested expressions in extra arguments are not silently skipped. Added function and procedure regressions. Semantic suite is now 200 tests.
@@ -432,3 +432,14 @@ A fresh comparison shows that `main` advanced independently by one commit, `7acf
 - Latest workshop commit: `ef64f2642ba3cf312d7a11ec7129034b59382c42`.
 - Latest successful CI: workflow `47379234953`: lexer 83/83, parser 128/128, semantic **202/202** (413/413 total), 19 backup tests, 12 sync tests and 288 Paper 1 structural checks.
 - Current branch comparisons to main: workshop 878/2; Paper 2 740/2; notes-quality 172/2; operating-handbook 103/2. Main remains `88b61bbf39169798fdbffbbb44c12c283aa76dfa`.
+
+
+## Processor Fundamentals syllabus gap closure — 4 December 2026
+
+- Cross-check against Cambridge 9618 syllabus 2027–2029 section 4.2 showed that the chapter checklist mentioned instruction groups, but the practice bank did not directly test classification into the five groups.
+- Added a 5-mark structured question classifying `LDD`, `IN`, `ADD`, `JPE` and `CMP` as data movement, input/output, arithmetic, conditional control flow and compare instructions. The opcodes and group names are grounded in the official syllabus instruction-set table.
+- Section 4.3 specifies left and right logical, arithmetic and cyclic shifts. Existing practice concentrated on right shifts, so added a structured question comparing logical-left and cyclic-left results.
+- Added explicit source-audit assertions for both new questions and key expected results.
+- Processor Fundamentals inventory is now 26 MCQs / 17 structured questions / 75 labelled marks. Four current banks total **98 MCQs / 68 structured questions / 286 labelled practice marks**.
+- Latest workshop commit: `27215ac75ba6aee1722eac3c00816a2d47e22715`.
+- Latest successful CI: workflow `47379543718`: lexer 83/83, parser 128/128, semantic 202/202 (413/413 total), 19 backup tests, 12 sync tests and **290 Paper 1 structural checks**.

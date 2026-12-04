@@ -1259,7 +1259,7 @@ No deployment, preview deployment, merge, rebase, production DB mutation, Supaba
 - Latest workshop code commit at the time of this checkpoint: `755ca2fbf88f77aa083fc424b6d0d7697acbfcc4`.
 - The Paper 1 audit now rejects duplicate MCQ prompts, duplicate structured-question prompts and duplicate options within a four-option MCQ. Negative signs are preserved during normalisation to avoid false positives for arithmetic distractors.
 - Latest verified CI: workflow run `47375550879`, **411/411** lexer/parser/semantic tests (83 lexer, 128 parser, 200 semantic), backup suite passed, four sync-state resilience tests passed, and **279 Paper 1 structural checks passed**.
-- Paper 1 inventory: 98 MCQs, 66 structured questions, 278 labelled practice marks across Information Representation, Communication, Hardware and Processor Fundamentals. This is explicitly partial coverage of syllabus sections 1–4; sections 5–8 are not yet developed.
+- Paper 1 inventory: 98 MCQs, 68 structured questions, 286 labelled practice marks across Information Representation, Communication, Hardware and Processor Fundamentals. This is explicitly partial coverage of syllabus sections 1–4; sections 5–8 are not yet developed.
 - The latest Paper 1 coverage audit is saved on `cs/pseudocode-workshop` at `c51b020e122cbb6926a5fee88573ea0b14ca6984`.
 - No application deployment, Pages publication, merge, rebase, Supabase mutation, Vercel setting change, production DB mutation, force update or branch deletion occurred.
 - Main remains at `88b61bbf39169798fdbffbbb44c12c283aa76dfa` and the workshop branch was 864 commits ahead / 2 behind at the latest comparison. Recheck exact ahead/behind values before final integration.
@@ -1296,7 +1296,7 @@ No deployment, preview deployment, merge, rebase, production DB mutation, Supaba
   - Lexer 83/83; parser 128/128; semantic 200/200; total 411/411.
   - Backup suite passed (19 tests).
   - Sync resilience suite passed (12 tests).
-  - Paper 1 structural source audit: 288 checks passed.
+  - Paper 1 structural source audit: 290 checks passed.
 - Main remains `88b61bbf39169798fdbffbbb44c12c283aa76dfa`. Branch comparisons: workshop 874/2; Paper 2 738/2; notes-quality 172/2; operating-handbook 103/2 (ahead/behind main).
 - No deployment, Pages publication, merge, rebase, production DB mutation, Supabase setting change, Vercel setting change, force update or branch deletion occurred.
 
@@ -1325,3 +1325,14 @@ No deployment, preview deployment, merge, rebase, production DB mutation, Supaba
   - Paper 1 structural source audit: 288 checks.
 - Branch comparisons: workshop 878 ahead / 2 behind main; Paper 2 740/2; notes-quality 172/2; operating-handbook 103/2. Main remains `88b61bbf39169798fdbffbbb44c12c283aa76dfa`.
 - No deployment, merge, rebase, production DB mutation, Supabase setting change, Vercel setting change, Pages publication, force update or branch deletion occurred.
+
+
+## Processor Fundamentals syllabus review follow-up — 4 December 2026
+
+- Cambridge 9618 syllabus 2027–2029 section 4.2 lists five instruction groups: data movement, input/output, arithmetic, unconditional/conditional and compare. The chapter objective map mentioned grouping, but the practice bank did not directly test it.
+- Added a 5-mark structured classification question using syllabus-listed example opcodes: LDD 300, IN, ADD #5, JPE 10 and CMP #0.
+- Section 4.3 includes left and right logical, arithmetic and cyclic shifts. Existing structured practice concentrated on right shifts, so added a question comparing logical-left and cyclic-left results.
+- Added targeted audit assertions for the instruction groups and left-shift results.
+- Processor Fundamentals: 26 MCQs, 17 structured questions, 75 labelled marks. Overall four-bank inventory: **98 MCQs, 68 structured questions, 286 labelled practice marks**.
+- Latest workshop commit: `27215ac75ba6aee1722eac3c00816a2d47e22715`.
+- Latest CI: https://github.com/jalal2431/StudyHub/actions/runs/47379543718 — success; lexer 83, parser 128, semantic 202 (413 total); backup 19; sync 12; Paper 1 audit 290.
