@@ -50,3 +50,7 @@ The full Pseudocode Guide also contains random-file handling and object-oriented
 A passing CI run proves that the listed automated source tests passed at the recorded commit. It does **not** prove complete Cambridge conformance, live browser acceptance, mobile/keyboard accessibility, external teacher approval or a timed student trial. Those checks remain separate release gates.
 
 Do not describe the workshop as a complete Cambridge interpreter or as a live debugger.
+
+## Latest regression checkpoint — 5 December 2026
+
+The expanded workshop example-test and progress-tracking implementation passed GitHub Actions run **47446449306** at commit `6383e591b42390d6210d81602d89086429fed3ea`. All 15 project checks completed successfully, including the dedicated workshop example test-case suite and the existing runtime, lexer, parser, semantic, backup, sync and Paper 1 audit suites. This is automated source-level evidence; it does not replace live browser acceptance, external teacher review or a timed learner trial.
