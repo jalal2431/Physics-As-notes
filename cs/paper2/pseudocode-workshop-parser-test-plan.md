@@ -178,30 +178,64 @@ Also assert that a missing ENDPROCEDURE/ENDFUNCTION is diagnosed at a useful loc
 
 ## 9. Semantic tests that follow parsing
 
-These are not parser grammar tests, but the parser/semantic acceptance suite must keep them distinct:
+These are not parser grammar tests. They are required semantic/interpreter acceptance cases and must remain separate from lexer/parser results. Use the following IDs in the eventual executable suite.
 
-1. INTEGER and REAL assignment compatibility.
-2. BOOLEAN-only IF, WHILE, REPEAT and logical operands.
-3. INTEGER-only array indices, FOR bounds and STEP.
-4. DATE/STRING/CHAR type separation.
-5. Constant assignment rejection.
-6. Procedure versus function call context.
-7. BYREF actual argument assignability.
-8. Function return type and all-path return analysis (if implemented).
-9. Array dimensionality and declared bounds.
-10. Record field existence and field type.
-11. CASE selector/label/range compatibility and duplicate labels.
-12. File identifier STRING requirement and READFILE STRING destination.
-13. Built-in arity and argument types, especially RAND and EOF.
-14. INTEGER arithmetic and input conversion at the safe-integer boundary; overflow must stop with a source-located diagnostic rather than round.
-15. REAL arithmetic overflow must stop with a numeric-range diagnostic; finite REAL values must remain usable.
+| ID | Area | Source/setup | Required outcome |
+|---|---|---|---|
+| SEM01 | Division result | INTEGER operands with / | Result is REAL, even when mathematically integral |
+| SEM02 | Division by zero | Any numeric expression divided by zero | Runtime diagnostic; no crash or non-finite value |
+| SEM03 | DIV/MOD | Positive operands with non-zero divisor | DIV gives integer quotient; MOD gives remainder |
+| SEM04 | Negative DIV/MOD | Negative dividend and/or divisor | Apply the documented workshop convention (truncate toward zero; remainder follows dividend); label it as a convention because the guide does not define negative-operand behaviour |
+| SEM05 | INTEGER range | Arithmetic/input at safe-integer boundary and one step beyond | Exact in-range result; source-located runtime error for overflow/precision loss |
+| SEM06 | REAL range | Arithmetic yielding finite and non-finite results | Finite result accepted; overflow/NaN rejected |
+| SEM07 | Whole-array assignment | Same dimensions, bounds/size and element type | Accept and copy all elements |
+| SEM08 | Array assignment mismatch | Different size/bounds or element type | Reject incompatible assignment |
+| SEM09 | Array slice | Attempt A[1 TO 5] ← value | Reject; guide says not to assign groups of elements individually |
+| SEM10 | Array indices | Literal and expression indices; below/above bounds; wrong dimension count | Valid integer in-range index accepted; otherwise diagnostic |
+| SEM11 | Record assignment/access | Compatible record assignment, valid field, unknown field | Copy compatible record; reject unknown/incompatible field |
+| SEM12 | FOR inclusive bounds | Start=end; start<end; start>end with positive STEP | One, repeated, or zero body executions according to guide |
+| SEM13 | FOR negative STEP | Start greater than end with negative STEP; overshoot | Inclusive sequence; terminate when next increment passes endpoint |
+| SEM14 | FOR invalid values | Non-INTEGER control/bounds/STEP; STEP zero; NEXT identifier mismatch | Reject with a useful diagnostic; zero STEP is a workshop safety rule |
+| SEM15 | REPEAT | Condition initially TRUE | Body still executes once before condition test |
+| SEM16 | WHILE | Condition initially FALSE | Body executes zero times |
+| SEM17 | CASE first match | Two overlapping labels/ranges in source order | First matching branch only; later matching branches are not executed |
+| SEM18 | CASE OTHERWISE | OTHERWISE present/absent, not final, or duplicated | Execute only when no earlier branch matches; enforce final/unique OTHERWISE |
+| SEM19 | BYVAL | Procedure changes a BYVAL parameter | Caller variable remains unchanged |
+| SEM20 | BYREF | Procedure changes a BYREF parameter | Caller variable is updated; actual argument must be assignable |
+| SEM21 | Parameter mode continuation | BYREF/BYVAL marker before several parameters, then another marker | Mode applies to following parameters until changed |
+| SEM22 | Function BYREF | BYREF parameter in function header | Reject; guide prohibits passing function parameters by reference |
+| SEM23 | RETURN | RETURN inside nested branch with later statements | Function exits immediately; later statements in that function do not run |
+| SEM24 | Function return type | Correct type, wrong type, and function path with no RETURN | Accept correct type; diagnose mismatch or missing return |
+| SEM25 | Text-file WRITE | Open existing file FOR WRITE | Existing contents are replaced |
+| SEM26 | Text-file APPEND | Open existing file FOR APPEND | Existing contents remain; new lines added after them |
+| SEM27 | Text-file READ | READFILE in READ mode into STRING | Next line assigned exactly; reject non-STRING destination or wrong mode |
+| SEM28 | EOF | Empty file, last line consumed, and more lines remaining | TRUE for empty/no-more-lines; FALSE while a line remains |
+| SEM29 | File lifecycle | Operation before OPENFILE, conflicting open mode, operation after CLOSEFILE | Reject invalid lifecycle use |
+| SEM30 | Built-in signatures | RIGHT, LENGTH, MID, LCASE, UCASE, INT, RAND, EOF | Enforce exact argument count/types and return types listed in the official guide |
+| SEM31 | RAND boundary | Positive, zero and negative integer argument | Positive argument returns REAL in [0,x); zero/negative behaviour is not specified by guide and must be documented as workshop validation policy |
+| SEM32 | DATE format | Default dd/mm/yyyy and an explicitly task-stated alternative format | Default is supported; task-specific formats must be configured rather than silently parsed using the wrong locale |
+| SEM33 | Constant literals | Each literal family; negative numeric; expression/identifier on RHS | Accept literal-only values; reject expressions, identifiers and repeated signs |
+| SEM34 | Assignment typing | Same type, incompatible scalar types, record/array values | Accept only type-compatible assignments; any permitted widening must be explicitly specified |
+| SEM35 | FILE type wording | Attempt a FILE declaration | Blocked pending clarification: AS syllabus §10.1 lists FILE, but guide §9.1 shows only filename string literals or STRING variables and gives no FILE declaration syntax. Do not invent a form. |
+
+The built-in signatures to enforce are:
+- RIGHT(STRING, INTEGER) RETURNS STRING
+- LENGTH(STRING) RETURNS INTEGER
+- MID(STRING, INTEGER, INTEGER) RETURNS STRING
+- LCASE(CHAR) RETURNS CHAR
+- UCASE(CHAR) RETURNS CHAR
+- INT(REAL) RETURNS INTEGER
+- RAND(INTEGER) RETURNS REAL
+- EOF(fileIdentifier) RETURNS BOOLEAN
+
+Do not hard-code extra functions as required memorisation: the syllabus says functions not given in the guide will be provided, and string manipulation functions will always be given. The Insert supplied with an exam remains authoritative for extra function signatures.
 
 ## 10. Implementation gate
 
 Do not begin parser implementation until:
 
-- the grammar is updated to resolve the signed-constant token/grammar mismatch;
-- the empty CASE branch decision is made and documented;
+- signed constants match the lexer token contract;
+- the empty CASE branch rule is explicit and CS11 tests rejection;
 - every grammar production has at least one positive and relevant negative parser test;
 - EX01–EX20, DT01–DT10, SG01–SG12, CS01–CS15 and NB01–NB10 are represented in automated parser/semantic test files or explicitly justified as not applicable;
 - AST-shape, source-span and malformed-input tests are specified;
