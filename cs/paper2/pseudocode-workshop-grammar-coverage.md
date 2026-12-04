@@ -165,7 +165,7 @@ Latest direct tests: lexer 71/71 and parser 57/57. Chapter integration remains 1
 
 ## FOR/NEXT guide nuance
 
-Cambridge's guide says repeating the control identifier after NEXT is good practice. The parser now accepts both `NEXT` and `NEXT I`; if an identifier is present it is retained in the AST for a future consistency diagnostic. Missing the NEXT keyword itself remains a parser error. Direct parser suite: **80/80**; lexer: **72/72**.
+Cambridge's guide says repeating the control identifier after NEXT is good practice. The parser now accepts both `NEXT` and `NEXT I`; if an identifier is present it is retained in the AST for a future consistency diagnostic. Missing the NEXT keyword itself remains a parser error. Direct parser suite: **81/81**; lexer: **77/77**.
 
 
 ## Production-level traceability file
@@ -176,3 +176,8 @@ A separate 68-row implementation-to-test map is maintained in `pseudocode-worksh
 ## Latest parser/lexer negative-case expansion — 4 December 2026
 
 Added parser regressions for blank/comment-only separators, leading/doubled parameter commas, doubled argument commas, function-call assignment-target rejection, missing field identifiers, and missing NOT/AND/OR/additive operands. Added a lexer regression that rejects STRING literals crossing a physical newline. Direct suites now pass **72/72 lexer** and **80/80 parser**. These remain lexical/syntax checks; semantic/runtime tests are separate.
+
+
+## DATE format casing integration
+
+The configurable DATE format option now normalises format tokens to lowercase before validation. This accepts uppercase/mixed-case task formats such as DD/MM/YYYY as well as lowercase forms. Supported structure remains exactly one dd, one mm and one yyyy token in any order, with two consistent separators chosen from /, - or .; arbitrary token spellings or mixed separators are rejected. Parser.parse(source, { dateFormat }) passes the option through to the lexer. Latest direct suites: lexer **77/77**, parser **81/81**.
