@@ -719,7 +719,7 @@
     });
 
     test("FOR containing RETURN does not prove function completeness", function () {
-      var source = "FUNCTION MaybeFor() RETURNS INTEGER\nDECLARE I : INTEGER\nFOR I <- 1 TO 3\nRETURN I\nNEXT I\nENDFUNCTION";
+      var source = "FUNCTION MaybeFor() RETURNS INTEGER\nDECLARE I : INTEGER\nFOR I ← 1 TO 3\nRETURN I\nNEXT I\nENDFUNCTION";
       return hasCode(analyze(source), "SEM012");
     });
 
