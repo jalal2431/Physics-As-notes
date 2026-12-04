@@ -432,3 +432,10 @@ Cumulative new coverage in this record/Insert audit: **23 tests**. Latest direct
 Four regression tests exposed a genuine semantic-analysis gap: the function return-path checker treated every loop as potentially executing zero times, but a REPEAT loop executes its body at least once. Therefore a REPEAT whose body returns on every path does satisfy function return completeness. Updated `statementAlwaysReturns` to recognise this property while leaving WHILE (and count-controlled FOR) non-guaranteed because they may execute zero times. Tests cover unconditional RETURN in REPEAT, nested IF where both paths return, a REPEAT body with no return, and RETURN inside WHILE.
 
 Latest direct-source suites: lexer **81/81**, parser **123/123**, semantic analyser **161/161** (**365/365** total, zero failures). Executed in an isolated JavaScript runtime from fetched committed source; not CI.
+
+
+## Insert metadata contract validation — 4 December 2026
+
+The optional active-Insert registry is now validated before signatures are registered. Invalid registry shapes, names, missing fields, unsupported scalar types, and empty parameter unions produce SEM014 rather than silently disappearing or entering the registry as unknown types. Guide/core-function collisions continue to produce SEM013. This validates the analyser's metadata input contract; it does not claim that a particular examination's Insert has been retrieved or verified.
+
+Six new negative regressions pass. Latest direct-source suites: lexer **81/81**, parser **123/123**, semantic analyser **167/167** (**371/371** total, zero failures). Not CI.
