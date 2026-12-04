@@ -473,8 +473,8 @@
     });
 
     test("FILECALL28 BYREF filename reassignment updates the caller's known literal value", function () {
-      var source = "PROCEDURE Change(BYREF F : STRING)\nF ← \"b.txt\"\nENDPROCEDURE\nDECLARE F : STRING\nF ← \"a.txt\"\nCALL Change(F)\nOPENFILE \"b.txt\" FOR READ\nREADFILE F, F\nCLOSEFILE F";
-      return hasCode(analyze(source), "SEM014") === false;
+      var source = "PROCEDURE Change(BYREF F : STRING)\nF ← \"b.txt\"\nENDPROCEDURE\nDECLARE F : STRING\nDECLARE Line : STRING\nF ← \"a.txt\"\nCALL Change(F)\nOPENFILE \"b.txt\" FOR READ\nREADFILE F, Line\nCLOSEFILE F";
+      return noErrors(analyze(source));
     });
 
     test("FILECALL29 nested BYREF filename reassignment propagates to the original caller", function () {
