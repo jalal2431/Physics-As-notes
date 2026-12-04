@@ -146,3 +146,8 @@ Extended the style linter to warn on multi-character identifiers lacking both up
 ## 49. Built-in function style convention correction — 4 December 2026
 
 The mixed-case identifier linter initially warned on uppercase guide built-ins because they are lexed as IDENTIFIER tokens, not keywords. Corrected by exempting the eight guide-defined built-in function names RIGHT, LENGTH, MID, LCASE, UCASE, INT, RAND and EOF. They remain identifiers for parser purposes. A regression test confirms no warnings for calls to LENGTH, RIGHT and EOF. Suite: 63/63 passing.
+
+
+## 50. Generalized DATE formats and style-lint final check — 4 December 2026
+
+DATE configuration now accepts `dd`, `mm`, `yyyy` exactly once in any order, with one consistent separator chosen from `/`, `-` and `.`. The default is `dd/mm/yyyy`; calendar validity is checked. The style linter reports keyword-case and identifier-case warnings but exempts the guide's uppercase built-ins RIGHT, LENGTH, MID, LCASE, UCASE, INT, RAND and EOF. The full saved lexer regression suite was re-fetched and directly executed: **65/65 passed**. The 68-production parser matrix is a specification only; parser/semantic/runtime work remains unimplemented.
