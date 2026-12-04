@@ -371,7 +371,8 @@ var PseudocodeParser = (function () {
   Parser.prototype.parseCaseStatement = function () {
     var start = this.expectKeyword("CASE");
     this.expectKeyword("OF");
-    var selector = this.parseIdentifier();
+    var selectorToken = this.parseIdentifier();
+    var selector = this.node("Identifier", { name: selectorToken.value }, selectorToken, selectorToken);
     this.requireNewlines();
     this.skipNewlines();
     var branches = [];
@@ -409,7 +410,7 @@ var PseudocodeParser = (function () {
       }
     }
     this.expectKeyword("ENDCASE");
-    return this.finishNode("CaseStatement", { selector: selector.value, branches: branches, otherwiseBody: otherwiseBody }, start);
+    return this.finishNode("CaseStatement", { selector: selector, branches: branches, otherwiseBody: otherwiseBody }, start);
   };
 
   Parser.prototype.parseForStatement = function () {
@@ -541,8 +542,9 @@ var PseudocodeParser = (function () {
         target = this.node("ArrayAccess", { target: target, indices: indices }, start, close);
       } else if (this.is("PUNCTUATION", ".")) {
         this.consume();
-        var field = this.parseIdentifier();
-        target = this.node("FieldAccess", { target: target, field: field.value }, start, field);
+        var fieldToken = this.parseIdentifier();
+        var field = this.node("Identifier", { name: fieldToken.value }, fieldToken, fieldToken);
+        target = this.node("FieldAccess", { target: target, field: field }, start, fieldToken);
       } else {
         break;
       }
@@ -665,8 +667,9 @@ var PseudocodeParser = (function () {
           target = this.node("ArrayAccess", { target: target, indices: indices }, id, this.tokens[this.index - 1]);
         } else if (this.is("PUNCTUATION", ".")) {
           this.consume();
-          var field = this.parseIdentifier();
-          target = this.node("FieldAccess", { target: target, field: field.value }, id, field);
+          var fieldToken = this.parseIdentifier();
+          var field = this.node("Identifier", { name: fieldToken.value }, fieldToken, fieldToken);
+          target = this.node("FieldAccess", { target: target, field: field }, id, fieldToken);
         } else {
           break;
         }
