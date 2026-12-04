@@ -3,7 +3,7 @@
 **Project:** StudyHub · Cambridge International AS & A Level Computer Science 9618  
 **Target:** AS Paper 2, syllabus 2027–2029  
 **Design branch:** `cs/pseudocode-workshop`  
-**Status:** Specification draft — lexer and initial recursive-descent parser prototypes exist; lexer 69/69 and parser 46/46 direct tests pass; semantic analyser, interpreter and UI remain unimplemented  
+**Status:** Specification draft — lexer and initial recursive-descent parser prototypes exist; lexer 69/69 and parser 48/48 direct tests pass; semantic analyser, interpreter and UI remain unimplemented  
 **Research authority:** `cs/paper2/RESEARCH.md`, especially Sections 1–18, 25–26 and 33–34  
 **Official syntax authority:** [Cambridge 9618 Pseudocode Guide for Teachers (2027–2029)](https://www.cambridgeinternational.org/Images/721401-2027-2029-pseudocode-guide.pdf)  
 **Official syllabus:** [Cambridge 9618 syllabus (2027–2029)](https://www.cambridgeinternational.org/Images/721397-2027-2029-syllabus.pdf)  
@@ -42,7 +42,7 @@ A student should be able to:
 - Target AS Paper 2 only. Clearly label any future A2 feature as out of scope rather than silently adding it.
 - Do not copy Pseudocode Pro source code, proprietary assets, private implementation details or paid content. Use only its public feature descriptions as product inspiration.
 - Do not use `eval()`, `Function()`, dynamic JavaScript execution, or execute user text as JavaScript.
-- Parse pseudocode into an internal representation and interpret that representation using our own bounded runtime. The first parser prototype is implemented; the interpreter remains future work.
+- Parse pseudocode into an internal representation and interpret that representation using our own bounded runtime. The first parser prototype is implemented; it now supports complete programs and standalone expression fragments. The interpreter remains future work.
 - Run locally in the browser. No AI API, paid API, subscription, trial, metered service or external execution service.
 - Do not add Supabase tables, change authentication, alter RLS, or sync student source code to the cloud.
 - Keep the workshop on `cs/pseudocode-workshop`, separate from the frozen Paper 1 code and the completed notes branch.
