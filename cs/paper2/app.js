@@ -134,8 +134,9 @@ function renderDefinitions(){
 function renderWorksheets(){
  $('p2-worksheets').innerHTML=SECTIONS.map(s=>'<article class="card"><div class="n">SECTION '+s.n+'</div><h3>'+esc(s.title)+'</h3><p>'+esc(s.desc)+'</p><span class="tag">'+(s.n===9?'15':s.n===10?'31':s.n===11?'26':'31')+' original questions</span><a class="btn" href="'+s.href+'#'+s.anchor+'">Open practice pack →</a></article>').join('');
 }
+function isPaper2Attempt(x){const ch=String(x.ch||'');return ch.startsWith('p2')||(!ch&&/^9618\\/2[23](?:\\b|$)/i.test(String(x.paper||'')));}
 function renderPapers(){
- const rows=asArray(get('cs-papers',[])).filter(x=>x&&typeof x==='object'&&typeof x.paper==='string'&&(String(x.ch||'').startsWith('p2')||/9618/.test(x.paper)));
+ const rows=asArray(get('cs-papers',[])).filter(x=>x&&typeof x==='object'&&typeof x.paper==='string'&&isPaper2Attempt(x));
  $('p2-paper-list').innerHTML=rows.length?'<div class="panel"><div style="overflow-x:auto"><table><thead><tr><th>Paper</th><th>Session</th><th>Question</th><th>Section</th><th>Marks</th><th>Status</th><th></th></tr></thead><tbody>'+rows.slice().reverse().map(x=>'<tr><td>'+esc(x.paper)+'</td><td>'+esc(x.session)+'</td><td>'+esc(x.q||'—')+'</td><td>'+esc(SECTIONS.find(s=>s.id===x.ch)?.title||'General')+'</td><td>'+(x.mo!==''&&x.mt?esc(x.mo)+' / '+esc(x.mt):'—')+'</td><td>'+(x.rev?'Needs revision':'Recorded')+'</td><td><button class="btn g" type="button" data-delete-paper="'+esc(x.id)+'">Delete</button></td></tr>').join('')+'</tbody></table></div></div>':'<div class="empty">No Paper 2 past-paper attempts logged yet.</div>';
 }
 function renderBookmarks(){
