@@ -71,3 +71,18 @@ Do not start the parser until the following are completed:
 - Nested FOR/WHILE/REPEAT loops and matching NEXT identifiers.
 - Whole-array and whole-record assignment compatibility.
 - Typed INPUT retry tests that verify invalid input leaves the target unchanged.
+
+
+## Additional guide-derived semantic test requirements
+
+- / always produces REAL, including integer operands.
+- Whole-array assignment is valid only when both arrays have equal size and element type; array slices are not valid assignment targets.
+- CASE checks branches in source order and executes only the first matching branch; OTHERWISE is last.
+- FOR endpoints are inclusive; the control variable, bounds and STEP are INTEGER; negative STEP is allowed; NEXT identifier should match.
+- REPEAT executes at least once; WHILE may execute zero times.
+- A function RETURN exits immediately; BYREF is prohibited for function parameters.
+- BYVAL/BYREF marker applies to following parameters until another marker appears.
+- Text-file WRITE truncates/creates; APPEND preserves and adds; READFILE target is STRING; EOF is TRUE for empty file or no remaining lines.
+- Guide built-ins: RIGHT(STRING, INTEGER)->STRING; LENGTH(STRING)->INTEGER; MID(STRING, INTEGER, INTEGER)->STRING; LCASE(CHAR)->CHAR; UCASE(CHAR)->CHAR; INT(REAL)->INTEGER; RAND(INTEGER)->REAL; EOF(fileIdentifier)->BOOLEAN.
+
+These are required parser/semantic/runtime tests; current lexer tests cannot prove them.
