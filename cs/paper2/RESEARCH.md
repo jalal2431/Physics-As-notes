@@ -870,3 +870,8 @@ Live read-only inspection confirmed `public.profiles` has `id`, `display_name`, 
 - Executed the actual subnet calculator implementation in an isolated harness: /8, /16, /24, /30, /31 and /32 outputs correct; invalid octet rejected. Executed the actual streaming calculator: 5 Mbit/s × 30 min = 9000 Mbit = 1125 MB, ideal 20 Mbit/s download = 7.50 min. All six logic-gate truth tables and shift/mask spot checks passed.
 - Static accessibility pass across the five CS pages: 94 input/select/textarea controls all have an associated or wrapping label; 51 buttons have accessible text; no icon-only unlabeled buttons found. All five pages include viewport metadata and shared responsive CSS; breakpoints, reduced-motion handling and horizontal scrolling for the wide F-E diagram are present. This is source inspection, not screen-reader or browser QA.
 - Recompiled all six shared JavaScript files after the latest fixes; all pass and remain byte-identical across the three active CS branches.
+
+
+## 2026-12-04 — Correction: include tilde-fenced pseudocode blocks
+
+The earlier 214-block parser sweep counted triple-backtick fences but missed tilde-fenced text examples. Re-running both fence styles against the current Markdown and HTML gives 222/222 text code blocks in exact order, plus 14/14 Mermaid diagrams. The parser classifies 175 complete programs, 13 standalone expressions and 3 expression lists as parseable (191 total); 31 remaining blocks are intentionally non-source templates, data, diagrams, incomplete fragments or deliberately invalid teaching examples. All 191 included cases parse successfully. This supersedes the earlier 214 / 170-program / 28-excluded checkpoint counts.
