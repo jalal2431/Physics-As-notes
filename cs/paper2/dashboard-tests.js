@@ -51,8 +51,8 @@ assert.equal(isPaper2Attempt({ ch: 'com', paper: '9618/22' }), false, 'A Paper 1
 assert.equal(isPaper2Attempt({ ch: '', paper: '9618/12' }), false, 'Unassigned Paper 1 attempts must not appear in the Paper 2 log');
 const workshopSource = read('cs/paper2/pseudocode-workshop.js');
 assert.ok(workshopSource.includes("o.p2s11.push('pseudocode-workshop')") && !workshopSource.includes("'pseudocode-runtime'"), 'Running the workshop must count as one available tool, not create a seventh phantom tool');
-assert.ok(workshopSource.includes('tr.tabIndex=0') && workshopSource.includes("tr.setAttribute('role','button')") && workshopSource.includes("addEventListener('keydown'"), 'Execution trace events must be keyboard-operable');
-assert.ok(read('cs/paper2/workshop.html').includes(':focus-visible{outline:2px solid var(--ac)'), 'Keyboard-focused trace events must have a visible focus indicator');
+assert.ok(workshopSource.includes("button.className='pw-trace-select'") && workshopSource.includes("button.type='button'") && workshopSource.includes("button.addEventListener('click'"), 'Execution trace events must use native keyboard-operable buttons');
+assert.ok(read('cs/paper2/workshop.html').includes('.pw-trace-select:focus-visible{outline:2px solid var(--ac)'), 'Keyboard-focused trace buttons must have a visible focus indicator');
 
 const s9 = read('cs/paper2/section-9.html');
 const s10 = read('cs/paper2/section-10.html');
