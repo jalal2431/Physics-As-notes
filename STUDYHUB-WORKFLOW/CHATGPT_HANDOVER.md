@@ -373,3 +373,10 @@
 - Added historical Insert examples (IS_NUM, ASC, CHR, DAY, MONTH, YEAR, DAYINDEX, SETDATE, TODAY) as examples only, not guaranteed 2027 functions.
 - Confirmed the 2027–2029 guide's RAND(x) range is 0 ≤ result < x. For positive x, INT(RAND(x)) yields 0 through x−1. Negative INT rounding remains an explicit workshop convention question.
 - Added a DATE-versus-STRING common-mistake warning. The current Insert remains authoritative.
+
+
+## Insert-supplied function registry checkpoint — 4 December 2026
+- Section 11 now includes historical examples from past Inserts: IS_NUM, ASC, CHR, DAY, MONTH, YEAR, DAYINDEX, SETDATE and TODAY. They are explicitly not guaranteed 2027 functions; the current Insert is authoritative.
+- Added SEM49–SEM53 for active Insert registry loading, historical DATE signatures, union argument types, additional string/character functions and unknown historical functions.
+- Design rule: guide functions are core; Insert additions are per-question context. Function names remain identifiers, not lexer keywords. Future semantic analysis must check exact arity, argument types and return types.
+- No semantic analyser has been implemented yet; SEM49–SEM53 are planned acceptance cases only.
