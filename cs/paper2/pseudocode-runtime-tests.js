@@ -156,6 +156,19 @@ ELSE
  OUTPUT "Wrong order"
 ENDIF`,['02/01/2025','31/12/2024']);
 assert.equal(reversedChronologicalDates.ok,true,JSON.stringify(reversedChronologicalDates.error));assert.deepEqual(Array.from(reversedChronologicalDates.output),['Chronological']);
+const dateFunctionComparison=run(`FUNCTION IdentityDate(Value : DATE) RETURNS DATE
+ RETURN Value
+ENDFUNCTION
+DECLARE Earlier : DATE
+DECLARE Later : DATE
+INPUT Earlier
+INPUT Later
+IF IdentityDate(Earlier) < Later THEN
+ OUTPUT "Function date"
+ELSE
+ OUTPUT "Wrong order"
+ENDIF`,['31/12/2025','01/01/2026']);
+assert.equal(dateFunctionComparison.ok,true,JSON.stringify(dateFunctionComparison.error));assert.deepEqual(Array.from(dateFunctionComparison.output),['Function date']);
 assert.equal(earlyDate.ok,true,JSON.stringify(earlyDate.error));assert.deepEqual(Array.from(earlyDate.output),['01/01/0001']);
 const stepAst=context.PseudocodeParser.parse("WHILE TRUE\n OUTPUT \"x\"\nENDWHILE").ast;
 const stepLimit=context.PseudocodeRuntime.create(stepAst,{maxSteps:100}).run();
