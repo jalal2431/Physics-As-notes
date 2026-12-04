@@ -220,3 +220,9 @@
 - Parser tests: **48/48 passed**. Lexer tests: **69/69 passed**.
 - Parser API includes `parse`, `parseExpression`, `parseExpressionList`; AST includes explicit parenthesized-expression nodes.
 - Lexer line continuation is suppressed after operators, commas, TO, STEP and RETURNS; ordinary statement line breaks remain NEWLINE tokens.
+
+
+## AS array dimensionality enforcement checkpoint — 4 December 2026
+- Parser now enforces only 1D/2D array declarations and one/two-index array accesses; 3D forms are rejected.
+- Added tests for 3D declarations and 3-index accesses.
+- Current suites: lexer 69/69, parser 50/50.
