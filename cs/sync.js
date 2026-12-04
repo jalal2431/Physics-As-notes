@@ -205,7 +205,7 @@ async function flush(){
   try{
     for(const t of Object.keys(ups)){
       const rows=ups[t].map(x=>{const r=x.row;if(t==='quiz_attempts'||t==='paper_records'||t==='bookmarks'){/* keep created/taken stamps */}return r;});
-      for(let i=0;i<rows.length;i+=200){const {data,error}=await sb.from(TN(t)).upsert(rows.slice(i,i+200),{onConflict:['user_id'].concat(PK[t]).join(',')}).select();if(error)throw error;(data||[]).forEach(row=>{const k=cloudKey(t,row),ts=Date.parse(row.updated_at);if(k&&typeof row.updated_at==='string'&&row.updated_at.length<=64)cloudVersions[k]=row.updated_at;});}
+      for(let i=0;i<rows.length;i+=200){const batch=rows.slice(i,i+200);const {data,error}=await sb.from(TN(t)).upsert(batch,{onConflict:['user_id'].concat(PK[t]).join(',')}).select();if(error)throw error;if(!Array.isArray(data)||data.length!==batch.length||data.some(row=>typeof row.updated_at!=='string'||row.updated_at.length>64))throw new Error('The cloud save did not return complete server-version metadata. Your changes remain queued on this device and will be retried.');data.forEach(row=>{const k=cloudKey(t,row);if(k)cloudVersions[k]=row.updated_at;});}
     }
     for(const x of dels){let q=sb.from(TN(x.t)).delete().eq('user_id',user.id);PK[x.t].forEach(c=>{q=q.eq(c,x.row[c]);});const {error}=await q;if(error)throw error;delete cloudVersions[x.k];}
     saveCloudVersions();
