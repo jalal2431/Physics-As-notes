@@ -357,3 +357,17 @@ Re-ran the source-to-appendix name check after adding the seven regression tests
 This appendix is a production-evidence map, not a list of every test in the repository: 222 test names are not separately cited in a production row because many cover semantic, runtime-boundary, style, diagnostics or integration concerns outside a single grammar production. Zero unmatched references means every cited name exists; it does not mean every test is cited or every production is exhaustively covered.
 
 The 7 new cases are explicitly included under PR04, PR16 and PR19. The 14 added test definitions since the last recorded execution remain unexecuted.
+
+
+## Current expanded-suite execution confirmation — 4 December 2026
+
+The previous note that the 14 added cases were unexecuted is superseded. The branch-scoped regression workflow ran successfully against commit `c25e28c643cd180deab3e892fe9a1694a18ce433` (run `47348907907`, job `regression`):
+
+- Lexer **83/83**
+- Parser **128/128**
+- Semantic analyser **174/174**
+- Total **385/385 passed; zero failures**
+
+The first CI attempt exposed only a parser-test selection mistake and a suite-result-shape assumption in the runner; both were corrected before the successful run. The parser test now inspects the assignment at `ast.body[1]` after the declaration. The workflow derives failure details from each suite's `results` array, accommodating the different `failed` property shapes.
+
+The exact named-test appendix remains 68/68 production rows, 205 references, 163 unique referenced test names, zero unmatched references; all 385 test names are unique. Passing these tests confirms the current lexer/parser/static-semantic regression suites only. It does not implement or validate actual execution, runtime file I/O, debugger/UI behaviour, or browser acceptance.
