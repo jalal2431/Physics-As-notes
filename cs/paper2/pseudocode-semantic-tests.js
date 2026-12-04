@@ -524,6 +524,21 @@
       return hasCode(analyze(source), "SEM014");
     });
 
+    test("REPEAT executes at least once and preserves a definite filename assignment", function () {
+      var source = "DECLARE F : STRING\nDECLARE Line : STRING\nREPEAT\nF ← \"a.txt\"\nUNTIL TRUE\nOPENFILE \"a.txt\" FOR READ\nREADFILE F, Line\nCLOSEFILE F";
+      return noErrors(analyze(source));
+    });
+
+    test("REPEAT file open-and-close effects remain safe across another iteration", function () {
+      var source = "REPEAT\nOPENFILE \"a.txt\" FOR READ\nCLOSEFILE \"a.txt\"\nUNTIL FALSE";
+      return noErrors(analyze(source));
+    });
+
+    test("REPEAT that may iterate again diagnoses reopening a still-open file", function () {
+      var source = "REPEAT\nOPENFILE \"a.txt\" FOR READ\nUNTIL FALSE";
+      return hasCode(analyze(source), "SEM014");
+    });
+
     return {
       total: results.length,
       passed: results.filter(function (item) { return item.passed; }).length,
