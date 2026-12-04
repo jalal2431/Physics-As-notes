@@ -93,7 +93,7 @@ The latest additions strengthen explicit ALU/CU/IAS, bus, VGA and general-purpos
 
 For Chapter 1, the audit handles its object-based MCQ/structured format; the other three banks use their existing array-based format.
 
-Latest explicit CI structural count: **290 Paper 1 source-audit checks passed** on workflow run `47380430904`, tested source SHA `be1a32abb65ad0abaf67c559744d6d457ea90da4`. That run also passed 83/83 lexer, 128/128 parser and 203/203 semantic tests (414/414 combined), 19 transactional backup tests and 12 local sync-state resilience tests. The later PR regression run `47383731634` also completed successfully against the release snapshot.
+Latest CI result: **313 Paper 1 source-audit and targeted answer-key checks passed** on workflow run `47385836314`, tested source SHA `13a30ed1eed534969dad97a5f95b36e9dc1031fa`. The run also passed 83/83 lexer, 128/128 parser and 203/203 semantic tests (414/414 combined), 19 transactional backup tests, 24 chapter-storage resilience tests across all four chapter pages, and 12 local sync-state resilience tests. Targeted answer-key checks cover the CSMA/CD jam-signal sequence, a bit-rate calculation, IPv4 subnetting, buffer-capacity arithmetic, conditional and indexed processor traces, and register-transfer fetch notation.
 
 **Important:** these checks validate source structure and inventory, not subject correctness. They cannot prove that the selected MCQ answer is right, that every distractor is unambiguous, that each suggested marking point deserves the stated mark, or that the question demand is appropriate for the current syllabus. Those require item-by-item examiner-style review.
 
