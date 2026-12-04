@@ -209,3 +209,14 @@ Next work:
 - Latest branch comparisons with main: Paper 1 `148/0`, Paper 2 `673/0`, workshop `779/0`, AI handbook `103/0` (ahead/behind).
 - No workflow runs were returned for the new test commits. A Vercel build-rate-limit failure on an earlier documentation commit is not a test failure or a test pass. The current expanded suites have not been executed.
 - No merge, rebase, deletion, force update, deployment, promotion or database mutation was performed.
+
+
+### Research-log reconciliation — 4 December 2026
+
+The two `cs/paper2/RESEARCH.md` files are materially different histories and must not overwrite one another:
+- Canonical Paper 2 log on `cs/paper2-notes`: blob `d7846744af976135120b92737757ac4484ad06c8`, 120,148 characters, begins at Section 40 and carries the later Paper 2 / Paper 1 audit continuation.
+- Cumulative research log on `cs/pseudocode-workshop`: blob `894e6ce09c8fda63c93a1f99054a777e28f031e0`, 195,932 characters, begins with the original Paper 2 scope/research baseline and preserves the earlier numbered research history plus later updates.
+- Preserved the workshop-branch source verbatim on `cs/paper2-notes` as `cs/paper2/RESEARCH_WORKSHOP_SNAPSHOT_2026-12-04.md`. Its archival header records the source branch/blob and warns that historical status statements are superseded. Verification confirms the snapshot body is byte-for-byte identical to the source file. The canonical `RESEARCH.md` was not changed.
+- Future integration should keep the canonical Paper 2 log and archived cumulative snapshot distinct; do not concatenate blindly or replace either file. If later synthesis is needed, create a separate index/summary with links to both histories.
+
+Latest live branch comparisons: Paper 1 148/0, Paper 2 676/0, workshop 779/0, AI handbook 103/0 (ahead/behind main). No merge or deployment.
