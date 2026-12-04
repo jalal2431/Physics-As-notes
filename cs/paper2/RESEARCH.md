@@ -387,3 +387,10 @@ The PR01–PR68 map now includes new evidence for malformed top-level tokens, AR
 Added ten negative parser tests for incomplete OPENFILE, READFILE and WRITEFILE statements, missing CASE terminator, missing function RETURNS, malformed procedure parameter syntax, missing INPUT/OUTPUT operands and missing ARRAY element type. Current direct suites: lexer **77/77**, parser **98/98**, semantic analyser **110/110** (285/285 total).
 
 These tests strengthen selected grammar productions but do not complete PR01–PR68. The four chapter files are unchanged from the last integration run (212 text fences: 169 programs, 13 expressions, 3 expression lists, 27 exclusions). No CI, merge, deployment or production modification is claimed.
+
+
+## 74. Aggregate assignment and assignable-target regression update — 4 December 2026
+
+Added positive parser tests for 2D array-element assignment, array-of-record field assignment, and whole-array/record variable assignment. Added semantic checks for assignment to CONSTANT, mismatched whole-array element types and array-of-record field assignment. Current direct suites: lexer **77/77**, parser **101/101**, semantic analyser **113/113** (291/291 total).
+
+These cases strengthen PR41/PR57 and the aggregate assignment semantic gate, but do not complete every possible assignment target or the PR01–PR68 grammar matrix. Chapter files remain unchanged from the last integration (212 text fences). No CI, merge, deployment, runtime execution or production modification is claimed.
