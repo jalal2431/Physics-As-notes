@@ -444,3 +444,23 @@ Six new negative regressions pass. Latest direct-source suites: lexer **81/81**,
 ## Semantic diagnostic-code separation — 4 December 2026
 
 Insert metadata validation uses **SEM015**. **SEM014** remains reserved for file-identifier and file-lifecycle diagnostics. This separation was added after detecting that the first implementation reused SEM014 and would have made unrelated errors ambiguous. Six Insert metadata tests assert SEM015; existing file-operation tests retain SEM014. Current direct-source suites: **371/371**, not CI.
+
+
+## Latest direct execution and chapter-fence integration — 4 December 2026
+
+Re-executed the committed source and direct suites together in an isolated JavaScript runtime:
+
+| Suite | Passed | Total |
+|---|---:|---:|
+| Lexer | 81 | 81 |
+| Parser | 123 | 123 |
+| Static semantic analyser | 167 | 167 |
+| **Total** | **371** | **371** |
+
+No failures were returned. This is an isolated direct-source test run, not GitHub Actions/CI and not browser acceptance.
+
+Re-fetched the four current Paper 2 chapter Markdown files from `cs/paper2-notes`. The current `text`-fence inventory is **214** (Section 9: 24; Section 10: 74; Section 11: 97; Section 12: 19). Of these, **170** parse as complete programs, **13** parse as standalone expressions, **3** parse as expression lists, and **28** are intentionally excluded teaching/data/diagram/incomplete blocks. No included program or expression fixture failed parsing. This supersedes earlier extraction totals of 210, 212 and 215 fences.
+
+A diagnostic-only semantic sweep of the 170 complete-program blocks produced 231 diagnostics across 85 snippets: SEM001 184, SEM003 7, SEM004 24, SEM014 5, SEM010 5, SEM013 5, SEM012 1. These are isolated teaching examples that often depend on declarations or definitions in adjacent fences, plus one deliberately invalid OUTPUT-instead-of-RETURN function example. The sweep is not a complete semantic correctness verdict; no automatic note changes were made from these diagnostics.
+
+The 68-production and SEM01–SEM53 matrices remain the authoritative row-by-row evidence maps. Their direct/indirect/partial/pending states must not be inferred from the aggregate test count. Runtime execution, virtual file contents, actual I/O, EOF cursor behaviour, interpreter, worker, debugger and execution UI remain unimplemented.
