@@ -41,7 +41,7 @@ const s12 = read('cs/paper2/section-12.html');
 assert.ok(s9.includes('id="ch-flow-svg"') && s9.includes('id="ch-flow-next"'), 'Section 9 must contain a controllable step-through flowchart');
 assert.ok(s10.includes('id="ch-array-index"') && s10.includes('id="ch-sort-next"'), 'Section 10 must contain an array inspector and bubble-sort stepper');
 assert.ok(s11.includes('id="p2-code-input"') && s11.includes('pseudocode-parser.js') && s11.includes('pseudocode-semantic-analyser.js'), 'Section 11 must contain the syntax and semantic checker preview');
-assert.ok(s11.includes('does not execute the program'), 'Section 11 must not imply that the incomplete runtime is available');
+assert.ok(s11.includes('href="workshop.html"'), 'Section 11 must link to the full executable workshop');
 assert.ok(s12.includes('id="ch-test-value"') && s12.includes('id="ch-test-output"'), 'Section 12 must contain the test-data explorer');
 for (const page of [s9,s10,s11,s12]) {
   assert.ok(page.includes('id="p2-chapter-mark"'), 'Every Paper 2 chapter must support mark-as-read progress');
