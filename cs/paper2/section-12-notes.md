@@ -1573,9 +1573,11 @@ For each situation, identify the error type and give a suitable correction.
 <details>
 <summary>Suggested answer and marking guidance</summary>
 
-(a) Syntax error — add the missing `ENDIF` to close the IF statement.  
-(b) Logic error — change the divisor to `Count`, after ensuring `Count` is greater than zero.  
-(c) Run-time error — change the loop bounds to match the declared array bounds, 1 to 5.
+(a) **Syntax error.** The IF structure is incomplete because its required closing keyword is missing. Add `ENDIF` to close the IF statement.
+
+(b) **Logic error.** The program can execute, but the average is calculated incorrectly because `Count + 1` is not the number of values. Divide by `Count` instead, after ensuring `Count` is greater than zero.
+
+(c) **Run-time error.** The loop attempts to access index 0, which is outside the declared array bounds of 1 to 5. Change the loop to use indices 1 to 5.
 
 </details>
 
