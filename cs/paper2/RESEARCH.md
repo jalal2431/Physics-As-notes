@@ -536,3 +536,19 @@ Section 10 now distinguishes first-file creation/replacement from appending to a
 
 
 The Section 12 state-transition diagram practice question now specifies the initial state and the output associated with each event; its answer includes the initial arrow and input/output labels, matching the examiner-report precision guidance.
+
+
+## 4 December 2026 — deeper content and HTML consistency checkpoint
+
+A content-quality pass identified two important teaching/delivery issues and corrected them:
+
+1. Structure-chart notation was not explained explicitly enough. Section 12 now teaches module rectangles, call connectors, selection diamonds for either/or branches, curved-arrow repetition, open-circle data parameters/returns and filled-circle control/flag values. Question 27 now tests selection and parameter direction rather than only a hierarchy tree. Evidence checked against Cambridge Paper 2 questions/mark schemes including 9618/21/M/J/23 and 9618/22/O/N/23.
+2. Section 10's queue description mixed two Rear conventions. The chapter now consistently defines Rear as the last occupied position and explains that the next enqueue advances it. Alternative next-free conventions must not be mixed with this model.
+
+The HTML versions had drifted from the Markdown source. Synchronized all four pages, including whole-record and whole-array assignment, linked-list insertion/deletion chains, REAL initial values (0.0), nested-IF input, the CASE range declaration, RAND/INT presentation, and state-transition labels. Exact code/diagram block parity is now 229/229 after HTML entity normalization; no duplicate IDs or broken in-page anchors were found.
+
+Latest syntax inventory: 215 text/pseudocode fences = 171 complete programs, 13 standalone expressions, 3 expression lists and 28 intentional teaching fragments/diagrams/data representations. Direct-source regression tests remain lexer 81/81, parser 123/123, semantic 167/167 = 371/371 (not CI).
+
+A contextual limitation remains: semantic analysis of isolated chapter snippets produces undeclared-identifier, missing-routine and open-file diagnostics where declarations or surrounding operations are intentionally shown in separate examples. The sole return-completeness diagnostic was the deliberate incorrect OUTPUT-instead-of-RETURN sample in Question 23. No SEM002 type-compatibility or SEM005 array-bound diagnostics appeared. Do not describe this sweep as complete semantic proof.
+
+Next: continue a section-by-section manual check of each worked solution and practice answer against the syllabus, guide and sampled mark schemes; external teacher and timed learner review remain open.
