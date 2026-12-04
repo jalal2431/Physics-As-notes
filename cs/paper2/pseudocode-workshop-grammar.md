@@ -220,7 +220,7 @@ parameterList       ::= parameter { "," parameter }
 
 parameter           ::= [ "BYVAL" | "BYREF" ] identifier ":" typeReference
 
-procedureCall       ::= "CALL" identifier "(" [ argumentList ] ")"
+procedureCall       ::= "CALL" identifier [ "(" [ argumentList ] ")" ]
 
 functionCall        ::= identifier "(" [ argumentList ] ")"
 
@@ -609,3 +609,8 @@ Cambridge examples present keywords in uppercase. The lexer remains case-insensi
 - The style linter also reports `STYLE_IDENTIFIER_MIXED_CASE` for multi-character identifiers that are entirely uppercase or entirely lowercase. It accepts names containing both cases and exempts one-character conventional identifiers. This warning never changes identifier identity or parsing.
 
 - The style linter exempts the guide-defined uppercase function names `RIGHT`, `LENGTH`, `MID`, `LCASE`, `UCASE`, `INT`, `RAND` and `EOF` from identifier-case warnings. They remain ordinary identifier tokens for function-call parsing. Any additional function supplied in an exam Insert should be registered by the caller if it requires a style exemption.
+
+
+### Procedure-call form shown in the guide's examples
+
+The guide's general call templates show parentheses, including `CALL Name()` for a zero-parameter procedure. Its formatted CASE example also writes `CALL Beep` without parentheses. To accept both the formal template and the explicit example, the parser accepts `CALL Name`, `CALL Name()` and `CALL Name(arguments)`. A no-parentheses call has zero arguments; semantic analysis must still verify that the named procedure exists and has no required parameters.
