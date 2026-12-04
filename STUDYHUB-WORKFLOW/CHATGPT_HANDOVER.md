@@ -14,6 +14,16 @@
 - Save durable checkpoints in GitHub so work can resume after a conversation ends.
 - Keep Paper 1, Paper 2 and the workshop isolated; do not merge, deploy or change production without explicit approval.
 
+## Latest resume checkpoint — 4 December 2026, successful pseudocode CI
+
+- Branch-scoped GitHub Actions workflow added on `cs/pseudocode-workshop` at `.github/workflows/pseudocode-workshop-tests.yml`; action versions refreshed to `checkout@v7.0.1` and `setup-node@v7.2.0`.
+- First run identified two test-harness issues (parser test selected the declaration node; runner assumed all suites return `failed` as an array). Both fixed; no production parser/analyser changes were needed.
+- Successful run **47348907907**, tested source commit `c25e28c643cd180deab3e892fe9a1694a18ce433`: lexer 83/83, parser 128/128, semantic 174/174; **385/385 passed, zero failures**. Later commits only updated documentation, so this test result still applies to the current source/test inventory.
+- Current named-test appendix: 68/68 grammar production rows, 205 references, 163 unique referenced test names, zero unmatched references. All 385 test names unique.
+- Runtime execution, actual file I/O, debugger/stepper, browser, accessibility and end-to-end cloud-sync checks remain separate future acceptance gates.
+- Latest branch comparisons with main: Paper 1 150/0, Paper 2 684/0, workshop 788/0, AI handbook 103/0 (ahead/behind).
+- No merge, rebase, deletion, force update, deployment, production promotion or database mutation.
+
 ## Latest resume checkpoint — 4 December 2026, Paper 1 source audit
 
 - Completed an additional Chapter 1 read-only content/source pass: 15 MCQs, 13 structured questions (48 marks); answer indices and mark allocations valid; checked the calculations and interactive tool logic.
