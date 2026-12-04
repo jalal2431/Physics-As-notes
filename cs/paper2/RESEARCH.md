@@ -171,3 +171,8 @@ Mapped all 31 end-to-end vectors T001–T031 to grammar production IDs, semantic
 ## 54. Initial recursive-descent parser implementation and chapter integration — 4 December 2026
 
 Implemented `pseudocode-parser.js` with complete-program parsing, standalone expression parsing and standalone expression-list parsing. It emits AST nodes with one-based, end-exclusive source spans and structured diagnostics. Parser suite: **46/46 passing**; lexer suite: **69/69 passing**. A fresh pass over all 210 fenced text blocks in the four Paper 2 chapter notes parsed 167 as complete programs, 13 as standalone expressions and 3 as expression lists. The remaining 27 were manually inspected: 11 data/diagram examples, 15 templates/incomplete fragments and one deliberately invalid constant-expression teaching example. No complete pseudocode program block failed. All 13 actual pseudocode source blocks in the 31-vector file parse; one extra fenced block is expected output text. Interpreter, semantic analyser and UI remain unimplemented, so outputs and semantics have not been tested.
+
+
+## 55. Parser block-boundary hardening and current tests — 4 December 2026
+
+Fixed a parser permissiveness issue: block terminators (ENDIF, ENDCASE, NEXT, UNTIL, ENDWHILE, ENDPROCEDURE, ENDFUNCTION) and CASE branch boundaries must be on a new line after the preceding statement. Added parser regressions for IF and CASE. Parser suite: 48/48 passed. Lexer suite: 69/69 passed, including continuation after operators, commas and selected continuation keywords.
