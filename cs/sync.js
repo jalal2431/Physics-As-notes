@@ -74,9 +74,9 @@ const getDirty=()=>jget('cs-dirty',{})||{};
 const setDirty=d=>ls.set('cs-dirty',JSON.stringify(d));
 function onLocalChange(){
   if(!user||suppress||state.needsImport)return;
-  const now=localRows(),d=getDirty(),t=Date.now();let ch=false;
-  now.forEach((v,k)=>{const o=snap.get(k);if(!o||JSON.stringify(o.row)!==JSON.stringify(v.row)){d[k]={op:'up',ts:t};ch=true;}});
-  snap.forEach((v,k)=>{if(!now.has(k)){d[k]={op:'del',ts:t,t:v.t,row:v.row};ch=true;}});
+  const now=localRows(),d=getDirty();let ch=false;
+  now.forEach((v,k)=>{const o=snap.get(k);if(!o||JSON.stringify(o.row)!==JSON.stringify(v.row)){d[k]={op:'up',ts:Math.max(Date.now(),(d[k]&&d[k].ts||0)+1)};ch=true;}});
+  snap.forEach((v,k)=>{if(!now.has(k)){d[k]={op:'del',ts:Math.max(Date.now(),(d[k]&&d[k].ts||0)+1),t:v.t,row:v.row};ch=true;}});
   snap=now;
   if(ch){setDirty(d);setState('pending','Saving soon');clearTimeout(flushTimer);flushTimer=setTimeout(flush,1800);}
 }
@@ -165,6 +165,7 @@ async function onSession(session){
   ensureIds();
   const owner=ls.get('cs-owner');
   if(owner&&owner!==u.id){clearLocal();}   // a different student used this browser before: never mix accounts
+  else if(owner===u.id){onLocalChange();}   // capture edits made before the restored session callback arrived
   if(!owner&&hasGuestData()){state.needsImport=true;snap=localRows();setState('guest-data','Choose whether to import the progress saved on this device.');const ask=ASP.onImportPrompt||window.ASP_onImport;if(!ask)return;
     const yes=await ask(localRows().size);state.needsImport=false;
     if(yes)return syncNow(true,u.id);clearLocal();}
