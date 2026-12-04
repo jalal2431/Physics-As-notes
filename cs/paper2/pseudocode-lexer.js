@@ -304,6 +304,19 @@ var PseudocodeLexer = (function () {
           column: token.column
         });
       }
+      if (token.type === "IDENTIFIER" && token.raw.length > 1) {
+        var isPascalCase = /^[A-Z][A-Za-z0-9_]*$/.test(token.raw);
+        var isCamelCase = /^[a-z][A-Za-z0-9_]*[A-Z][A-Za-z0-9_]*$/.test(token.raw);
+        if (!isPascalCase && !isCamelCase) {
+          diagnostics.push({
+            code: "STYLE_IDENTIFIER_MIXED_CASE",
+            severity: "warning",
+            message: "Cambridge pseudocode identifiers should use mixed case (camelCase or PascalCase).",
+            line: token.line,
+            column: token.column
+          });
+        }
+      }
     });
     return diagnostics;
   }
