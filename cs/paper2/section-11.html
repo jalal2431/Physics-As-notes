@@ -440,7 +440,7 @@ FOR Number ← 1 TO 5
     OUTPUT Number
 NEXT Number</code></pre>
 <h4 id="for-loop-rules">FOR loop rules</h4>
-<ul><li>The loop variable must be INTEGER.</li><li>The start and end values must evaluate to integers.</li><li>Both the start and end values are included.</li><li>If start = end, the loop executes once.</li><li>If start &gt; end, the loop does not execute.</li><li>The loop variable changes automatically; do not manually update it inside the loop unless the question explicitly requires a different design.</li></ul>
+<ul><li>The loop variable must be INTEGER.</li><li>The start and end values must evaluate to integers.</li><li>Both the start and end values are included.</li><li>If start = end, the loop executes once.</li><li>In the basic <code>FOR ... TO ... NEXT</code> form (without an explicit STEP), if the start value is greater than the end value, the loop does not execute. When STEP is specified, the counter advances by that increment until it reaches or passes the end value; a negative STEP therefore supports a descending sequence such as 10 TO 1 STEP -1.</li><li>The loop variable changes automatically; do not manually update it inside the loop unless the question explicitly requires a different design.</li></ul>
 <h4 id="step">STEP</h4>
 <p>STEP changes the increment between loop values.</p>
 <p>Count in steps of 2:</p>
