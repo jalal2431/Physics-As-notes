@@ -9,8 +9,8 @@
 |---|---:|---:|---:|
 | Lexer | 83 | 83/83 passed | 0 |
 | Parser | 128 | 128/128 passed | 0 |
-| Semantic analyser | 183 | 183/183 passed | 0 |
-| **Total** | **394** | **394/394 passed** | **0** |
+| Semantic analyser | 185 | 185/185 passed | 0 |
+| **Total** | **396** | **396/396 passed** | **0** |
 
 The 371/371 result is the last recorded direct execution before the 11 new regression cases were added (and before the later test-label-only cleanup). It is historical evidence, not a pass result for the current 382-case source inventory. The current 11 added cases have not yet been executed. No GitHub Actions run was returned for the latest commits. The Vercel status check on the latest documentation commit reported a build-rate-limit/upgrade failure; it is not a test result.
 
@@ -60,7 +60,7 @@ The 371/371 result is the last recorded direct execution before the 11 new regre
 | SEM40 | Typed INPUT | Assignable target check implemented | Runtime parsing/validation and correction |
 | SEM41 | OUTPUT expression/separator behaviour | Static expression checks implemented | Runtime left-to-right formatting and line endings |
 | SEM42 | Malformed built-in calls | Static arity/type checks implemented | Complete Insert signature catalogue tests |
-| SEM43 | Procedure/function context | Static call-context checks implemented | More nested/forward-call cases |
+| SEM43 | Procedure/function context | Static call-context checks plus forward-declared procedure and function call tests implemented | More nested-call combinations and runtime call-stack behaviour |
 | SEM44 | File identifier typing | STRING literal/variable form statically enforced | File lifecycle |
 | SEM45 | CASE selector/label compatibility | Static scalar and label checks implemented | Duplicate/overlap semantics and runtime |
 | SEM46 | Arithmetic operator types | Static type inference implemented | Runtime numeric limits and division by zero |
@@ -353,3 +353,10 @@ Added two regressions for the mode-marker state machine:
 The parser already verifies marker inheritance in the parameter AST; the new semantic tests verify that call-site assignability follows the inherited modes. Runtime copy/alias behaviour is still unimplemented.
 
 Latest direct CI run: **394/394 passed** (lexer 83/83, parser 128/128, semantic 183/183), workflow run `47349386421`, source commit `03a373e58d019aabb3707608805e39f1826495e9`. No current test definitions remain unexecuted.
+
+
+## SEM43 forward routine resolution — 4 December 2026
+
+Added two regressions proving that a procedure can call a later-declared procedure and a function can call a later-declared function. This validates the analyser's two-phase routine-signature collection before routine-body analysis. It does not test recursive execution, call-stack behaviour, runtime parameter passing or function evaluation.
+
+Latest direct CI run: **396/396 passed** (lexer 83/83, parser 128/128, semantic 185/185), workflow run `47349632259`, tested source commit `03dd5e9f9ceec06fbeee9053723d5be804048fdc`. All current test definitions have executed successfully.
