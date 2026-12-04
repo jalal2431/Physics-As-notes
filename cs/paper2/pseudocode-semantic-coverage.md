@@ -268,3 +268,10 @@ Cumulative new coverage in this record/Insert audit: **23 tests**. Latest direct
 Four regression tests exposed a genuine semantic-analysis gap: the function return-path checker treated every loop as potentially executing zero times, but a REPEAT loop executes its body at least once. Therefore a REPEAT whose body returns on every path does satisfy function return completeness. Updated `statementAlwaysReturns` to recognise this property while leaving WHILE (and count-controlled FOR) non-guaranteed because they may execute zero times. Tests cover unconditional RETURN in REPEAT, nested IF where both paths return, a REPEAT body with no return, and RETURN inside WHILE.
 
 Latest direct-source suites: lexer **81/81**, parser **123/123**, semantic analyser **161/161** (**365/365** total, zero failures). Executed in an isolated JavaScript runtime from fetched committed source; not CI.
+
+
+## Insert metadata validation — 4 December 2026
+
+A follow-up contract audit found that malformed Insert registries or signatures could previously be silently skipped, and unsupported scalar names could enter the function registry as if valid. The analyser now emits **SEM014** for an invalid registry container, malformed function names, missing required fields, unsupported return types, unsupported parameter types, and empty type unions. Invalid entries are not installed. The existing **SEM013** conflict diagnostic remains responsible for attempts to override guide/core functions.
+
+Six regression tests cover malformed registry containers, invalid return types, unsupported parameter types, empty unions, missing fields, and malformed names. Latest direct-source results: lexer **81/81**, parser **123/123**, semantic analyser **167/167** (**371/371** total, zero failures). Isolated JavaScript execution from fetched committed source; not CI.
