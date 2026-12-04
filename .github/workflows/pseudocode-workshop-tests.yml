@@ -62,6 +62,9 @@ jobs:
       - name: Run pseudocode interpreter execution tests
         run: node cs/paper2/pseudocode-runtime-tests.js
 
+      - name: Run pseudocode workshop example test-case tests
+        run: node cs/paper2/pseudocode-test-cases-tests.js
+
       - name: Run lexer, parser and semantic regression suites
         shell: bash
         run: |
