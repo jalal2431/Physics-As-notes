@@ -249,6 +249,34 @@ var PseudocodeLexerTests = (function () {
     });
 
 
+    test("line continuation after binary operator suppresses NEWLINE", function () {
+      return tokens("IF A AND\nB THEN", [
+        "KEYWORD:IF", "IDENTIFIER:A", "OPERATOR:AND", "IDENTIFIER:B",
+        "KEYWORD:THEN", "EOF:null"
+      ]);
+    });
+
+    test("line continuation after comma suppresses NEWLINE", function () {
+      return tokens("OUTPUT A,\nB", [
+        "KEYWORD:OUTPUT", "IDENTIFIER:A", "PUNCTUATION:,",
+        "IDENTIFIER:B", "EOF:null"
+      ]);
+    });
+
+    test("line continuation after TO suppresses NEWLINE", function () {
+      return tokens("FOR I ← 1 TO\n3", [
+        "KEYWORD:FOR", "IDENTIFIER:I", "OPERATOR:←", "INTEGER_LITERAL:1",
+        "KEYWORD:TO", "INTEGER_LITERAL:3", "EOF:null"
+      ]);
+    });
+
+    test("line break after completed statement remains NEWLINE", function () {
+      return tokens("A ← 1\nB ← 2", [
+        "IDENTIFIER:A", "OPERATOR:←", "INTEGER_LITERAL:1", "NEWLINE:\n",
+        "IDENTIFIER:B", "OPERATOR:←", "INTEGER_LITERAL:2", "EOF:null"
+      ]);
+    });
+
     test("CR-only newline", function () {
       return tokens("A ← 1\rB ← 2", [
         "IDENTIFIER:A", "OPERATOR:←", "INTEGER_LITERAL:1", "NEWLINE:\n",
