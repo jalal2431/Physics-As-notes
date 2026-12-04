@@ -3,6 +3,7 @@
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const get=(key,fallback)=>{try{const v=JSON.parse(localStorage.getItem(key)||'null');return v==null?fallback:v;}catch(e){return fallback;}};
+const asArray=value=>Array.isArray(value)?value:[];
 const put=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));}catch(e){}};
 const STATUS=[['none','Not started'],['learning','In progress'],['practised','Practised'],['done','Completed'],['revise','Needs revision']];
 const SECTIONS=[
@@ -111,7 +112,7 @@ function renderStats(){
 }
 function renderCards(){
  $('p2-cards').innerHTML=SECTIONS.map(s=>{const p=progress(s),r=(read()[s.id]||[]).length,u=(used()[s.id]||[]).length;
- return '<article class="card" data-section-card="'+s.id+'"><div class="n">SECTION '+s.n+(s.draft?' · DRAFT':'')+'</div><h3>'+esc(s.title)+'</h3><p>'+esc(s.desc)+'</p><div class="pb" role="img" aria-label="'+p.done+' of '+p.total+' outcomes completed"><i class="d" style="width:'+p.pct+'%"></i></div><div class="meta"><span>'+p.done+'/'+p.total+' outcomes completed</span><span>'+p.pct+'%</span></div><div class="meta"><span>Tools available: '+s.tools.length+'</span><span>Tools used: '+u+'</span></div><div class="meta"><span>'+(r?'Section opened':'Not opened yet')+'</span><span>'+(s.draft?'Teaching draft':'Teaching notes')+'</span></div><div class="row"><a class="btn" data-open-section="'+s.id+'" href="'+s.href+'">'+(s.draft?'Open draft':'Open section')+' →</a><button class="btn g" type="button" data-bookmark-section="'+s.id+'">'+(get('cs-bm',[]).some(b=>b&&b.id===s.id+'-overview')?'★ Bookmarked':'☆ Bookmark')+'</button></div></article>';
+ return '<article class="card" data-section-card="'+s.id+'"><div class="n">SECTION '+s.n+(s.draft?' · DRAFT':'')+'</div><h3>'+esc(s.title)+'</h3><p>'+esc(s.desc)+'</p><div class="pb" role="img" aria-label="'+p.done+' of '+p.total+' outcomes completed"><i class="d" style="width:'+p.pct+'%"></i></div><div class="meta"><span>'+p.done+'/'+p.total+' outcomes completed</span><span>'+p.pct+'%</span></div><div class="meta"><span>Tools available: '+s.tools.length+'</span><span>Tools used: '+u+'</span></div><div class="meta"><span>'+(r?'Section opened':'Not opened yet')+'</span><span>'+(s.draft?'Teaching draft':'Teaching notes')+'</span></div><div class="row"><a class="btn" data-open-section="'+s.id+'" href="'+s.href+'">'+(s.draft?'Open draft':'Open section')+' →</a><button class="btn g" type="button" data-bookmark-section="'+s.id+'">'+(asArray(get('cs-bm',[])).some(b=>b&&b.id===s.id+'-overview')?'★ Bookmarked':'☆ Bookmark')+'</button></div></article>';
  }).join('');
 }
 function renderSyllabus(){
@@ -134,11 +135,11 @@ function renderWorksheets(){
  $('p2-worksheets').innerHTML=SECTIONS.map(s=>'<article class="card"><div class="n">SECTION '+s.n+'</div><h3>'+esc(s.title)+'</h3><p>'+esc(s.desc)+'</p><span class="tag">'+(s.n===9?'15':s.n===10?'31':s.n===11?'26':'31')+' original questions</span><a class="btn" href="'+s.href+'#'+s.anchor+'">Open practice pack →</a></article>').join('');
 }
 function renderPapers(){
- const rows=get('cs-papers',[]).filter(x=>x&&typeof x==='object'&&typeof x.paper==='string'&&(String(x.ch||'').startsWith('p2')||/9618/.test(x.paper)));
+ const rows=asArray(get('cs-papers',[])).filter(x=>x&&typeof x==='object'&&typeof x.paper==='string'&&(String(x.ch||'').startsWith('p2')||/9618/.test(x.paper)));
  $('p2-paper-list').innerHTML=rows.length?'<div class="panel"><div style="overflow-x:auto"><table><thead><tr><th>Paper</th><th>Session</th><th>Question</th><th>Section</th><th>Marks</th><th>Status</th><th></th></tr></thead><tbody>'+rows.slice().reverse().map(x=>'<tr><td>'+esc(x.paper)+'</td><td>'+esc(x.session)+'</td><td>'+esc(x.q||'—')+'</td><td>'+esc(SECTIONS.find(s=>s.id===x.ch)?.title||'General')+'</td><td>'+(x.mo!==''&&x.mt?esc(x.mo)+' / '+esc(x.mt):'—')+'</td><td>'+(x.rev?'Needs revision':'Recorded')+'</td><td><button class="btn g" type="button" data-delete-paper="'+esc(x.id)+'">Delete</button></td></tr>').join('')+'</tbody></table></div></div>':'<div class="empty">No Paper 2 past-paper attempts logged yet.</div>';
 }
 function renderBookmarks(){
- const rows=get('cs-bm',[]).filter(x=>x&&typeof x==='object'&&String(x.id||'').startsWith('p2'));
+ const rows=asArray(get('cs-bm',[])).filter(x=>x&&typeof x==='object'&&String(x.id||'').startsWith('p2'));
  $('p2-bookmarks').innerHTML=rows.length?rows.map(x=>{const sec=SECTIONS.find(s=>String(x.id).startsWith(s.id));return '<div class="row panel"><span style="flex:1">'+esc(x.label||'Paper 2 bookmark')+'</span>'+(sec?'<a class="btn g" href="'+sec.href+'">Open</a>':'')+'<button class="btn g" data-remove-p2-bookmark="'+esc(x.id)+'">Remove</button></div>';}).join(''):'<div class="empty">No Paper 2 bookmarks yet. Bookmark a section from its chapter page or dashboard card.</div>';
 }
 function renderAccount(){
@@ -147,15 +148,15 @@ function renderAccount(){
  const st=A.state();box.textContent=st.mode==='cloud'?'Cloud sync active for Computer Science · '+(st.pending||0)+' pending changes':st.mode==='syncing'?'Synchronising Computer Science progress…':st.mode==='error'?'Cloud sync needs attention: '+(st.msg||'Local progress remains saved.'):'Progress is saved locally. Sign in through Computer Science account settings to enable cross-device sync.';
 }
 function addBookmark(id,label){
- const list=get('cs-bm',[]).filter(x=>x&&typeof x==='object');if(list.some(x=>x.id===id))return;
+ const list=asArray(get('cs-bm',[])).filter(x=>x&&typeof x==='object');if(list.some(x=>x.id===id))return;
  list.push({id,label,at:Date.now()});put('cs-bm',list);renderBookmarks();renderCards();
 }
 function renderRevision(){const items=[];SECTIONS.forEach(s=>s.outcomes.forEach((o,i)=>{if((stateFor(s.id)[i]||'none')==='revise')items.push('<li><span class="tag">Section '+s.n+'</span> '+esc(o)+' <a href="'+s.href+'">Review notes →</a></li>');}));
- get('cs-papers',[]).filter(x=>x&&x.rev&&String(x.ch||'').startsWith('p2')).forEach(x=>items.push('<li><span class="tag">Past paper</span> '+esc(x.paper)+' '+esc(x.session)+' '+esc(x.q||'')+' — '+esc(x.notes||'Flagged for revision')+'</li>'));
+ asArray(get('cs-papers',[])).filter(x=>x&&x.rev&&String(x.ch||'').startsWith('p2')).forEach(x=>items.push('<li><span class="tag">Past paper</span> '+esc(x.paper)+' '+esc(x.session)+' '+esc(x.q||'')+' — '+esc(x.notes||'Flagged for revision')+'</li>'));
  $('p2-revision').innerHTML=items.length?'<ul>'+items.join('')+'</ul>':'<div class="empty">Nothing in your revision queue yet. Mark an outcome “Needs revision” or flag a past-paper attempt.</div>';
 }
 function renderProgress(){
- const total=SECTIONS.reduce((n,s)=>n+s.outcomes.length,0),done=SECTIONS.reduce((n,s)=>n+doneCount(s),0),readN=SECTIONS.filter(s=>(read()[s.id]||[]).length>0).length,toolN=SECTIONS.reduce((n,s)=>n+(used()[s.id]||[]).length,0),paperN=get('cs-papers',[]).filter(x=>x&&String(x.ch||'').startsWith('p2')).length,bookmarkN=get('cs-bm',[]).filter(x=>x&&String(x.id||'').startsWith('p2')).length;
+ const total=SECTIONS.reduce((n,s)=>n+s.outcomes.length,0),done=SECTIONS.reduce((n,s)=>n+doneCount(s),0),readN=SECTIONS.filter(s=>(read()[s.id]||[]).length>0).length,toolN=SECTIONS.reduce((n,s)=>n+(used()[s.id]||[]).length,0),paperN=asArray(get('cs-papers',[])).filter(x=>x&&String(x.ch||'').startsWith('p2')).length,bookmarkN=asArray(get('cs-bm',[])).filter(x=>x&&String(x.id||'').startsWith('p2')).length;
  $('p2-progress-stats').innerHTML=[[done+' / '+total,'Learning outcomes completed'],[readN+' / 4','Sections opened'],[toolN+' / 5','Interactive tools used'],[paperN,'Past-paper attempts'],[bookmarkN,'Bookmarks']].map(x=>'<div class="stat"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('');
  $('p2-progress-table').innerHTML='<div style="overflow-x:auto"><table><thead><tr><th>Section</th><th>Objectives</th><th>Read</th><th>Tools available</th><th>Tools used</th></tr></thead><tbody>'+SECTIONS.map(s=>'<tr><td>'+s.n+'. '+esc(s.title)+(s.draft?' · Draft':'')+'</td><td>'+doneCount(s)+' / '+s.outcomes.length+'</td><td>'+(read()[s.id]||[]).length+'</td><td>'+s.tools.length+'</td><td>'+(used()[s.id]||[]).length+'</td></tr>').join('')+'</tbody></table></div>';
 }
@@ -172,8 +173,8 @@ $('p2-syllabus').addEventListener('click',e=>{const a=e.target.closest('[data-op
 
 $('p2-ref-search').addEventListener('input',renderReference);
 $('p2-paper-form').addEventListener('submit',e=>{e.preventDefault();const paper=$('p2-paper').value.trim(),session=$('p2-session').value.trim(),q=$('p2-question').value.trim(),ch=$('p2-chapter').value,mo=$('p2-marks').value,mt=$('p2-total').value,notes=$('p2-paper-notes').value.trim();if(!paper||!session){$('p2-paper-msg').textContent='Paper and session are required.';return;}if((mo!==''||mt!=='')&&(mo===''||mt===''||Number(mo)<0||Number(mt)<1||Number(mo)>Number(mt))){$('p2-paper-msg').textContent='Enter valid marks obtained and total marks, with obtained not greater than total.';return;}const rows=get('cs-papers',[]);rows.push({id:'p2-'+Date.now().toString(36),paper,session,q,ch,mo:mo===''?'':Number(mo),mt:mt===''?'':Number(mt),rev:$('p2-paper-revise').checked,notes,at:Date.now()});put('cs-papers',rows);$('p2-paper-form').reset();$('p2-paper-msg').textContent='Past-paper attempt saved.';renderPapers();renderRevision();renderProgress();});
-$('p2-paper-list').addEventListener('click',e=>{const b=e.target.closest('[data-delete-paper]');if(!b)return;put('cs-papers',get('cs-papers',[]).filter(x=>x&&x.id!==b.dataset.deletePaper));renderPapers();renderRevision();renderProgress();});
-$('p2-bookmarks').addEventListener('click',e=>{const b=e.target.closest('[data-remove-p2-bookmark]');if(!b)return;put('cs-bm',get('cs-bm',[]).filter(x=>x&&x.id!==b.dataset.removeP2Bookmark));renderBookmarks();renderProgress();});
+$('p2-paper-list').addEventListener('click',e=>{const b=e.target.closest('[data-delete-paper]');if(!b)return;put('cs-papers',asArray(get('cs-papers',[])).filter(x=>x&&x.id!==b.dataset.deletePaper));renderPapers();renderRevision();renderProgress();});
+$('p2-bookmarks').addEventListener('click',e=>{const b=e.target.closest('[data-remove-p2-bookmark]');if(!b)return;put('cs-bm',asArray(get('cs-bm',[])).filter(x=>x&&x.id!==b.dataset.removeP2Bookmark));renderBookmarks();renderProgress();});
 $('p2-cards').addEventListener('click',e=>{const b=e.target.closest('[data-bookmark-section]');if(!b)return;e.preventDefault();e.stopPropagation();const sec=SECTIONS.find(x=>x.id===b.dataset.bookmarkSection);if(sec)addBookmark(sec.id+'-overview','Paper 2 · Section '+sec.n+' · '+sec.title);});
 /* Interactive flowchart studio: input and comparison are user-controlled; each step highlights the executed path. */
 let flowStep=-1,flowResult=null;
