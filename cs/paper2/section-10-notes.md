@@ -1689,7 +1689,8 @@ After the final operation, the logical queue order is C, D, E, F. Rear wraps fro
 
 The important concepts are:
 - Front identifies the next item to remove.
-- Rear identifies where the next item is added.
+- In this chapter's convention, Rear stores the index of the most recently added item. The next enqueue advances Rear to the next available position before storing the new item.
+- Do not mix this with an alternative convention in which Rear points to the next free position; either convention can be used in a design, but the meaning of the variable must stay consistent.
 - The indices move as items are added and removed.
 - In a circular implementation, an index can wrap around to the beginning.
 - The queue must still distinguish between full and empty states.
