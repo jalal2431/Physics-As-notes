@@ -89,6 +89,11 @@ var PseudocodeParserTests = (function () {
         node.parameters.map(function (p) { return p.mode; }).join(",") === "BYREF,BYREF,BYVAL,BYVAL";
     });
 
+    test("function return type may continue after RETURNS", function () {
+      var node = firstStatement("FUNCTION F() RETURNS\nINTEGER\nRETURN 1\nENDFUNCTION");
+      return node.type === "FunctionDeclaration" && node.returnType.name === "INTEGER";
+    });
+
     test("function definition and RETURN statement", function () {
       var node = firstStatement("FUNCTION Square(N : INTEGER) RETURNS INTEGER\nRETURN N * N\nENDFUNCTION");
       return node.type === "FunctionDeclaration" && node.returnType.name === "INTEGER" &&
