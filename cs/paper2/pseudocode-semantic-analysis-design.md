@@ -1,6 +1,6 @@
 # Paper 2 pseudocode semantic-analysis design
 
-**Status:** Static semantic analyser prototype implemented and tested. Top-level file lifecycle checks are implemented; routine/interprocedural file state and runtime remain unimplemented.  
+**Status:** Static semantic analyser prototype implemented and directly tested (167/167 latest recorded semantic cases). Top-level and routine/interprocedural file-lifecycle analysis are implemented statically. Interpreter/runtime, virtual files and real I/O remain unimplemented.  
 **Scope:** Cambridge 9618 Paper 2, syllabus Sections 9–12 only.  
 **Inputs:** Syntax AST from pseudocode-parser.js plus optional active-examination Insert metadata.  
 **Outputs:** Structured diagnostics and inferred symbol/type information. No code execution.
@@ -195,7 +195,7 @@ Suggested stable diagnostic families:
 - SEM012 function return mismatch or missing return;
 - SEM013 invalid built-in/Insert function call;
 - SEM014 invalid file identifier/mode/lifecycle;
-- SEM015 numeric range/overflow.
+- SEM015 invalid active-Insert function-registry metadata (malformed registry/signature, missing fields, unsupported scalar types or empty type unions). Numeric range/overflow has no assigned diagnostic code yet and remains a runtime requirement.
 
 Diagnostic codes may be refined, but they must remain deterministic and source-located. Multiple diagnostics should be reported where safe; avoid cascading errors after an unknown type/identifier.
 
@@ -216,7 +216,7 @@ The acceptance requirements are in pseudocode-workshop-parser-test-plan.md:
 - SEM01–SEM48 cover numeric, arrays, records, loops, CASE, routines, files, core built-ins, DATE, assignment and typed INPUT/OUTPUT.
 - SEM49–SEM53 cover active Insert function registry, historical DATE signatures, union parameter types, additional string/character functions and unknown Insert functions.
 
-These are requirements, not all passing tests. The current static prototype has 62/62 direct regression tests passing, but the full SEM01–SEM53 matrix is not complete. File lifecycle and runtime execution are not implemented.
+These are requirements, not all passing tests. The latest recorded static semantic regression suite has 167/167 direct cases passing. The full SEM01–SEM53 matrix is not complete. Static file lifecycle includes routine/interprocedural flow; runtime execution and real file I/O are not implemented.
 
 
 ## 15. Current prototype implementation status — 4 December 2026
@@ -234,7 +234,7 @@ Implemented in pseudocode-semantic-analyser.js:
 - guide core function signatures and active Insert function registry;
 - filename STRING literal/variable checks, READFILE STRING destination and WRITEFILE STRING data.
 
-Direct semantic regression suite: **77/77 passed**. Top-level file open-mode lifecycle and branch-sensitive file state are implemented. Routine/interprocedural file state, complete runtime semantics, numeric runtime overflow, INPUT parsing, OUTPUT formatting, and execution remain unimplemented. The semantic coverage matrix lists each SEM01–SEM53 requirement and its current status.
+Historical checkpoint: direct semantic regression suite **77/77**. This was superseded by later routine/interprocedural file-state work and the 167/167 latest recorded semantic suite. Runtime numeric overflow, INPUT parsing, OUTPUT formatting and execution remain unimplemented. The semantic coverage matrix lists each SEM01–SEM53 requirement and its current status.
 
 
 ## 16. Branch-aware top-level file lifecycle prototype — 4 December 2026
