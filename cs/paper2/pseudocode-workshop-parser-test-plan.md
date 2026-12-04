@@ -400,3 +400,8 @@ The parser regression suite now has **56/56 passing**. Added direct cases for id
 ## Latest lexer/parser regression results — 4 December 2026
 
 Re-fetched the committed sources and ran both saved suites together: lexer **71/71 passed**, parser **57/57 passed**. The chapter integration was repeated after line-continuation and array-dimension changes: 210 `text` fences = 167 complete programs, 13 standalone expressions, 3 expression lists, 27 intentionally incomplete/non-source examples manually classified. The end-to-end vector file has 14 fenced blocks: 13 source-code blocks parse; the remaining block is a tabular expected-output fixture and is not pseudocode.
+
+
+## Scalar type and constant-literal parser coverage — 4 December 2026
+
+Added direct parser tests for all six basic scalar declarations (INTEGER, REAL, CHAR, STRING, BOOLEAN, DATE) and CONSTANT values across STRING, BOOLEAN, CHAR and DATE, in addition to negative INTEGER/REAL constant coverage. Parser suite now **59/59 passing**; lexer suite **71/71 passing**.
