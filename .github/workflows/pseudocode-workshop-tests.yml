@@ -62,8 +62,9 @@ jobs:
             console.log(name + ": " + result.passed + "/" + result.total);
             total += result.total;
             passed += result.passed;
-            failed += result.failed.length;
-            for (const item of result.failed) {
+            const failedItems = result.results.filter(item => item.pass === false || item.passed === false);
+            failed += failedItems.length;
+            for (const item of failedItems) {
               console.error(name + " FAILED: " + item.name + " — " + (item.detail || "no detail"));
             }
           }
