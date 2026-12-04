@@ -309,3 +309,10 @@ Current verified state remains: 103 practice questions across four chapters; 212
 ## 63. DATE format casing and parser-option regression — 4 December 2026
 
 The lexer already supported configurable component order and separators, but its format tokens were case-sensitive. This was tightened after checking Cambridge Inserts that display the date format as DD/MM/YYYY while the guide's canonical form is dd/mm/yyyy. The lexer now lowercases the option before validation; uppercase/mixed-case tokens are accepted. Supported structure: dd, mm and yyyy exactly once, any order, two identical separators chosen from /, - or .; mixed separators and repeated/missing components are rejected. PseudocodeParser.parse(source, { dateFormat }) already forwards options to the lexer and now has an uppercase-format regression. Direct suites: lexer **77/77**, parser **81/81**.
+
+
+## 64. RAND range and historical Insert function examples — 4 December 2026
+
+Rechecked the 2027–2029 pseudocode guide's numeric function definition: RAND(x : INTEGER) returns a REAL in the range 0 to x, not including x. For positive x, INT(RAND(x)) therefore produces 0 through x−1. Updated Section 11 with this precise range and kept negative INT behaviour as an explicit workshop convention question.
+
+Reviewed the June 2024 Insert's additional functions: IS_NUM, ASC, CHR, DAY, MONTH, YEAR, DAYINDEX, SETDATE and TODAY. Added them to Section 11 as historical examples only, with a clear warning that the current examination Insert is authoritative and the historical set is not guaranteed in 2027. The 2023/2024 examiner reports' advice to use date functions from the Insert is now reflected in the notes.
