@@ -9,7 +9,7 @@
 |---|---:|---:|
 | Lexer | 77 | 77 passed |
 | Parser | 81 | 81 passed |
-| Semantic analyser | 62 | 62 passed |
+| Semantic analyser | 77 | 77 passed |
 
 Tests were executed directly against the current source files. This is not a claim that GitHub Actions/CI ran.
 
@@ -41,11 +41,11 @@ Tests were executed directly against the current source files. This is not a cla
 | SEM22 | BYREF prohibited in functions | Static rejection implemented | None for static rule |
 | SEM23 | RETURN exits immediately | Function context/type checks implemented | Runtime control flow |
 | SEM24 | Function return type and all-path return | Static checks implemented | More nested CASE/IF flow tests |
-| SEM25 | WRITE mode truncates | Pending | Virtual file-system runtime |
-| SEM26 | APPEND preserves existing lines | Pending | Virtual file-system runtime |
-| SEM27 | READFILE destination is STRING | Static destination check implemented | READ mode/lifecycle runtime |
-| SEM28 | EOF empty/no-remaining-line behaviour | Function signature/type check implemented | Runtime file cursor behaviour |
-| SEM29 | File open/read/write/close lifecycle | File identifier typing implemented | Static mode-flow analysis and runtime |
+| SEM25 | WRITE mode truncates | Top-level WRITE mode is statically required for WRITEFILE | Runtime truncation semantics and virtual file-system tests |
+| SEM26 | APPEND preserves existing lines | Top-level APPEND mode is statically accepted for WRITEFILE | Runtime persistence/append semantics and virtual file-system tests |
+| SEM27 | READFILE destination is STRING | Static STRING target and top-level READ mode checks implemented | Runtime line reading and routine/interprocedural file state |
+| SEM28 | EOF empty/no-remaining-line behaviour | Function signature, STRING file identifier and top-level READ-open state checks implemented | Runtime file cursor behaviour |
+| SEM29 | File open/read/write/close lifecycle | Branch-aware top-level static mode-flow implemented | Routine/interprocedural file state and runtime lifecycle |
 | SEM30 | Guide core built-in signatures | Static registry implemented | Complete argument edge-case tests |
 | SEM31 | RAND range | Signature/type check implemented; guide range documented as [0,x) | Random runtime and boundary tests |
 | SEM32 | Task-stated DATE formats | Lexer/parser option implemented; case-insensitive tokens, consistent / - . separators, any dd/mm/yyyy order | More exam-specific format fixtures |
@@ -88,10 +88,10 @@ Options include insertFunctions, an array of active Insert signatures. Example:
 
 Guide functions are always present. Additional functions exist only when supplied in the active Insert metadata. Historical functions are not a universal global built-in list.
 
-Current static coverage includes declarations, scalar/array/record types, expression typing, assignments, conditions, loops, CASE label compatibility, routine signatures/calls/returns, BYREF assignability, file identifier types and WRITEFILE STRING data.
+Current static coverage includes declarations, scalar/array/record types, expression typing, assignments, conditions, loops, CASE label compatibility, routine signatures/calls/returns, BYREF assignability, file identifier types, WRITEFILE STRING data, and branch-aware top-level file open/mode/close tracking.
 
 Not implemented:
-- file open-mode lifecycle analysis;
+- interprocedural file open-mode lifecycle analysis inside procedures/functions;
 - virtual file system or real file I/O;
 - execution, INPUT/OUTPUT runtime, debugger or worker;
 - runtime numeric overflow and arithmetic;
@@ -115,3 +115,6 @@ Not implemented:
 6. Only then begin a restricted interpreter/runtime with execution budgets and comprehensive runtime tests.
 
 No production deployment or CI run is claimed.
+
+
+Top-level file lifecycle regression suite is included in the semantic tests. Latest direct semantic suite: **77/77 passed**. File I/O remains simulated only by static state analysis; no actual file is opened or read.
