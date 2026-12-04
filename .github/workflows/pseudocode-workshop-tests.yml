@@ -83,3 +83,6 @@ jobs:
           NODE
 
           node /tmp/pseudocode-workshop-tests.js
+
+      - name: Run transactional backup restore tests
+        run: node cs/backup-tests.js
