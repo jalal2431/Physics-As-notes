@@ -1292,7 +1292,8 @@ Even if the new feature works, the change may have affected another part of the 
 - White-box testing examines internal logic; black-box testing checks input/output against requirements.
 - Integration testing checks modules working together.
 - A stub is a dummy replacement module, not the finished module.
-- A stub stands in for an unfinished module so the calling module can be tested; it is not itself a test of the whole program. Do not confuse stub testing with integration testing.
+- A stub stands in for an unfinished module so the calling module can be tested; it should produce a known or expected result.
+- It is not itself a test of the whole program. Do not confuse stub testing with integration testing. Do not confuse stub testing with integration testing.
 - Alpha testing is internal; beta testing uses selected external users; acceptance testing is the customer's decision.
 - A test strategy is high-level; a test plan contains specific tests and results.
 - Do not only name a testing method; explain what it checks and why it is suitable for the scenario.
@@ -2092,3 +2093,10 @@ Mark an objective complete only when you can explain it and answer a new questio
 - The distinction between test strategy and test plan is taught from the syllabus requirement and standard testing practice; the saved recent-paper sample did not contain a complete direct test-strategy/test-plan question.
 - The 2025 Paper 22 mark scheme's curved-arrow structure-chart notation indicates repeated module calls in the order shown.
 - Detailed past-paper evidence and examiner-report limitations are preserved in `cs/paper2/RESEARCH.md`, Sections 25–26.
+
+
+### Examiner-report diagram precision
+
+For structure charts, if the wording says a module calls **either** one module or another, show the selection relationship using the appropriate structure-chart notation; do not draw both as unconditional sequential calls. Label module relationships clearly and show repetition when a module is called repeatedly.
+
+For state-transition diagrams, include the initial transition arrow when a starting state is specified. Label each transition with the required input/event and output, and position the label close enough to the arrow that its meaning is unambiguous. Represent each distinct state once, even if several transitions lead to it.
