@@ -427,3 +427,12 @@
 - The direct tests were executed in an isolated JS runtime after fetching committed GitHub source; this is not a GitHub Actions/CI result.
 - Remaining alias limitation: computed/runtime STRING values and path equality without static evidence are unresolved. Runtime file contents, actual file I/O, interpreter, worker, debugger and UI remain unimplemented.
 - Continue PR01–PR68 independent positive/negative parser conformance audit. Keep `cs/pseudocode-workshop` and `cs/paper2-notes` isolated. No production merge/deployment or production branch change.
+
+
+## Section 13 — Chapter integration rerun — 4 December 2026
+
+- Re-fetched the current Sections 9–12 Markdown drafts and re-ran all fenced \`text\` blocks against the workshop parser.
+- **212** text fences total: **169** complete programs, **13** standalone expressions, **3** expression lists, **27** excluded diagrams/data/templates/non-source or incomplete blocks. No included complete source or expression fixture failed parsing.
+- A diagnostic-only semantic sweep of the 169 programs produced 260 errors across 99 snippets, mainly SEM001 undeclared identifiers and SEM004 type/shape mismatches. Since many blocks are isolated examples without their surrounding declarations, this is not a full semantic correctness verdict; the diagnostics require contextual review and were not auto-fixed.
+- Current direct source suites: lexer **77/77**, parser **81/81**, semantic analyser **106/106** (264/264). No CI run is claimed.
+- Next: continue PR01–PR68 production-to-test mapping and independently add positive/negative parser cases where gaps are verified. Keep the two branches isolated and do not merge/deploy.
