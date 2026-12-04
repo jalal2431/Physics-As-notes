@@ -598,13 +598,13 @@ Do not label an event as a state.
 ```mermaid
 stateDiagram-v2
     [*] --> Available
-    Available --> OnLoan: Book borrowed
-    OnLoan --> Available: Book returned on time
-    OnLoan --> Overdue: Due date reached
-    Overdue --> Available: Book returned
+    Available --> OnLoan: Borrow request / Loan confirmed
+    OnLoan --> Available: Return on time / Loan closed
+    OnLoan --> Overdue: Due date reached / Mark overdue
+    Overdue --> Available: Return book / Loan closed
 ```
 
-The arrows show the direction of the transition. The label on each arrow identifies the event that causes the change.
+The initial arrow from the start marker identifies the system's starting state. Each later arrow shows the direction of a transition. The label gives the input or event that triggers the transition and, where the scenario specifies it, the resulting output or system action. Keep the label close to its arrow and use the input/output format requested by the question.
 
 ## 4.4 Reading a state-transition diagram
 
