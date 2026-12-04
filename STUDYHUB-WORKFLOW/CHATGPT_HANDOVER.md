@@ -226,3 +226,9 @@
 - Parser now enforces only 1D/2D array declarations and one/two-index array accesses; 3D forms are rejected.
 - Added tests for 3D declarations and 3-index accesses.
 - Current suites: lexer 69/69, parser 50/50.
+
+
+## Parser regression suite expanded — 4 December 2026
+- Added parser tests for expression-valued array bounds, 2D subscripts, empty functions, zero-argument procedure calls, WRITEFILE and invalid OPENFILE modes.
+- Current direct suites: lexer **69/69**, parser **56/56** passing.
+- Semantic analyser/interpreter/UI remain unimplemented; PR01–PR68 and SEM01–SEM48 are not all individually executed.
