@@ -5,7 +5,7 @@
 **Status:** Parser prototype implemented; this document remains the test plan and conformance backlog.  
 **Related documents:** `pseudocode-workshop-grammar.md`, `pseudocode-workshop-grammar-coverage.md`, `pseudocode-workshop-test-vectors.md`
 
-This document turns the highest-risk grammar gaps into concrete parser-level tests. The recursive-descent parser prototype is implemented; the latest direct parser suite is 80/80 and the lexer suite is 72/72. The PR01–PR68 table remains a broader planned grammar conformance matrix; not every row is independently automated yet.
+This document turns the highest-risk grammar gaps into concrete parser-level tests. The recursive-descent parser prototype is implemented; the latest direct parser suite is 88/88 and the lexer suite is 77/77. The PR01–PR68 table remains a broader planned grammar conformance matrix; not every row is independently automated yet.
 
 ## 1. Parser test contract
 
@@ -482,3 +482,10 @@ Latest direct suites: lexer **77/77**, parser **81/81**, semantic analyser **97/
 Added FILECALL21–FILECALL29 for known STRING filename-value propagation: literal assignment aliases, STRING-to-STRING aliases, branch agreement/disagreement, BYVAL-local reassignment, and direct/nested BYREF write-back to caller variables. The analyser records only statically proven literal identities and does not guess when control-flow paths disagree.
 
 Latest direct committed-source suites: lexer **77/77**, parser **81/81**, semantic analyser **106/106**. This remains static analysis; computed runtime STRING values and actual file contents are outside the current implementation.
+
+
+## 19. Malformed construct negative-case expansion — 4 December 2026
+
+Added seven parser tests for unexpected top-level tokens, missing ARRAY OF, empty record declarations, missing IF THEN, duplicate ELSE, missing REPEAT UNTIL, and missing WHILE ENDWHILE. These improve negative evidence for PR20, PR26, PR29, PR44, PR50 and PR51, with separator evidence also informing PR19. Parser suite: **88/88**.
+
+Added semantic cases for reversed constant array bounds, function/procedure call arity, and refusing to infer literal filename identity from a computed STRING expression. Semantic suite: **110/110**; lexer suite: **77/77**. Runtime semantics remain separate and unimplemented.
