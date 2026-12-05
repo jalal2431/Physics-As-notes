@@ -35,14 +35,37 @@
 #notes-content .check-item{list-style:none;margin-left:-1rem}
 #notes-content .check-symbol{display:inline-block;color:var(--ac);font:600 1rem JetBrains Mono,monospace;margin-right:.45rem}
 @media(max-width:640px){#notes-content{margin-inline:.15rem}#notes-content pre{font-size:.78rem;padding:.75rem}#notes-content table{font-size:.82rem}}
+
+#scenario-practice{margin:1.4rem 0;padding:clamp(1rem,2.5vw,1.5rem);border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,var(--card),var(--bg))}
+#scenario-practice .practice-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap}
+#scenario-practice .practice-kicker{color:var(--ac);font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+#scenario-practice .practice-progress{height:7px;background:var(--card2);border-radius:99px;overflow:hidden;margin:1rem 0}
+#scenario-practice .practice-progress>span{display:block;height:100%;width:0;background:var(--ac);transition:width .2s ease}
+#scenario-practice .practice-question{font-size:1.08rem;line-height:1.55;font-weight:650;margin:.7rem 0 1rem}
+#scenario-practice .practice-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+#scenario-practice .practice-option{display:flex;gap:.7rem;align-items:flex-start;text-align:left;padding:.85rem;border:1px solid var(--line);border-radius:11px;background:var(--card2);color:var(--fg);font:inherit;cursor:pointer;min-height:60px}
+#scenario-practice .practice-option:hover:not(:disabled),#scenario-practice .practice-option:focus-visible{border-color:var(--ac);outline:2px solid transparent}
+#scenario-practice .practice-option:disabled{cursor:default;opacity:1}
+#scenario-practice .practice-option.correct{border-color:#4ade80;background:rgba(74,222,128,.12)}
+#scenario-practice .practice-option.incorrect{border-color:#f87171;background:rgba(248,113,113,.1)}
+#scenario-practice .practice-letter{display:grid;place-items:center;flex:0 0 1.65rem;height:1.65rem;border:1px solid var(--line);border-radius:7px;font:600 .8rem 'JetBrains Mono',monospace}
+#scenario-practice .practice-feedback{padding:.9rem 1rem;margin:1rem 0;border-radius:11px;border:1px solid var(--line);background:var(--card2);line-height:1.55}
+#scenario-practice .practice-feedback.good{border-color:#4ade80}
+#scenario-practice .practice-feedback.bad{border-color:#f87171}
+#scenario-practice .practice-actions{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin-top:1rem}
+#scenario-practice .practice-meta{color:var(--mut);font-size:.85rem}
+#scenario-practice .practice-result{padding:1rem;border:1px solid var(--line);border-radius:12px;background:var(--card2)}
+#scenario-practice button:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+@media(max-width:620px){#scenario-practice .practice-options{grid-template-columns:1fr}#scenario-practice .practice-option{min-height:52px}}
+
 </style>
 </head>
-<body data-p2-section="p2s12" data-section-title="Software Development" data-objective-count="10" data-tool-count="1">
+<body data-p2-section="p2s12" data-section-title="Software Development" data-objective-count="10" data-tool-count="2">
 <a class="skip" href="#main">Skip to notes</a>
 <header class="top"><div class="wrap">
 <div class="bar"><a class="brand" href="index.html"><i></i>AS Computer Science · Paper 2</a><a class="btn g" href="index.html">← Paper 2 overview</a><a class="btn g" href="../paper1.html">Paper 1 dashboard</a><a class="btn g" href="section-11.html">← Section 11</a><span class="tag">9618 · Section 12</span><span class="draft-status">Teaching draft · internal audit passed</span></div>
 <nav class="paper2-nav" aria-label="Section 12 navigation">
-<a href="#1-program-development-life-cycle">Life cycle</a><a href="#2-development-life-cycle-models">Models</a><a href="#3-structure-charts">Structure charts</a><a href="#4-state-transition-diagrams">State diagrams</a><a href="#5-errors-and-debugging">Errors</a><a href="#6-testing-methods">Testing</a><a href="#7-test-strategy-and-test-plan">Strategy/plan</a><a href="#8-test-data">Test data</a><a href="#9-maintenance">Maintenance</a><a href="#12-original-exam-style-practice">Practice</a><a href="#14-syllabus-coverage-checklist">Checklist</a>
+<a href="#1-program-development-life-cycle">Life cycle</a><a href="#2-development-life-cycle-models">Models</a><a href="#3-structure-charts">Structure charts</a><a href="#4-state-transition-diagrams">State diagrams</a><a href="#5-errors-and-debugging">Errors</a><a href="#6-testing-methods">Testing</a><a href="#7-test-strategy-and-test-plan">Strategy/plan</a><a href="#8-test-data">Test data</a><a href="#9-maintenance">Maintenance</a><a href="#scenario-practice">Practice lab</a><a href="#12-original-exam-style-practice">Practice</a><a href="#14-syllabus-coverage-checklist">Checklist</a>
 </nav></div></header>
 <main class="wrap" id="main" tabindex="-1">
 <header class="hero"><div><div class="eyebrow">Cambridge International · 9618 · Paper 2</div><h1>Software Development</h1><p>Understand life cycle models, structure charts, state-transition diagrams, debugging, testing methods, test data and software maintenance.</p><p class="sub">Paper 2 · Section 12 · Syllabus 2027–2029</p><div class="row"><span class="tag">12.1 Life cycle</span><span class="tag">12.2 Program design</span><span class="tag">12.3 Testing and maintenance</span></div></div><div class="hero-art"><svg viewBox="0 0 420 220" role="img" aria-label="Software development cycle from analysis through design, coding, testing and maintenance"><g fill="#10251c" stroke="#4ade80" stroke-width="2"><rect x="15" y="24" width="105" height="42" rx="9"/><rect x="155" y="24" width="105" height="42" rx="9"/><rect x="295" y="24" width="105" height="42" rx="9"/><rect x="155" y="145" width="105" height="42" rx="9"/><rect x="15" y="145" width="105" height="42" rx="9"/></g><g stroke="#a3e635" stroke-width="2" fill="none"><path d="M120 45 H155 M260 45 H295 M347 66 V166 H260 M155 166 H120 M67 145 V66"/></g><g fill="#d1fae5" font-family="Inter,sans-serif" font-size="12" text-anchor="middle"><text x="67" y="50">ANALYSIS</text><text x="207" y="50">DESIGN</text><text x="347" y="50">CODING</text><text x="207" y="171">TESTING</text><text x="67" y="171">MAINTENANCE</text></g></svg></div></header>
@@ -57,6 +80,17 @@
 <p>By the end of this chapter, you should be able to:</p>
 <ol><li>Explain the purpose of a program development life cycle.</li><li>Describe the Waterfall, Iterative and Rapid Application Development (RAD) models.</li><li>Compare the benefits and drawbacks of each model.</li><li>Identify and explain the analysis, design, coding, testing and maintenance stages.</li><li>Use structure charts to decompose a problem into modules.</li><li>Interpret and construct structure charts, including selection, iteration, and parameter/return notation.</li><li>Derive procedure/function headers and suitable pseudocode from a structure chart.</li><li>Explain the purpose of state-transition diagrams.</li><li>Identify states, events and transitions in a state-transition diagram.</li><li>Identify and correct syntax, logic and run-time errors.</li><li>Explain and select suitable testing methods.</li><li>Explain the purpose and likely contents of a test strategy and test plan.</li><li>Choose normal, abnormal and extreme/boundary test data.</li><li>Explain corrective, adaptive and perfective maintenance.</li><li>Analyse an existing program and amend it to improve its functionality.</li></ol>
 <section class="p2-lab" id="interactive-lab"><div class="eyebrow">Interactive tool · Section 12</div><h2>Test-data explorer</h2><p>Set the valid input range and test a value. The tool distinguishes normal data, allowed boundary values (extreme data) and values outside the valid range (abnormal data).</p><div class="p2-toolctrl"><label>Minimum accepted value<input id="ch-test-min" type="number" value="1"></label><label>Maximum accepted value<input id="ch-test-max" type="number" value="100"></label><label>Test value<input id="ch-test-value" type="number" value="50"></label></div><div id="ch-test-output" class="p2-tool-output" aria-live="polite"></div></section>
+
+<section class="p2-lab" id="scenario-practice" aria-labelledby="scenario-practice-title">
+ <div class="practice-head"><div><div class="practice-kicker">Interactive practice · Section 12</div><h2 id="scenario-practice-title">Software development scenario trainer</h2><p>Apply the ideas to short exam-style situations. Choose an answer, read the reasoning, and move on. Questions cover life-cycle decisions, design diagrams, errors, testing and maintenance.</p></div><span class="tag">12 questions · instant feedback</span></div>
+ <div class="practice-progress" role="progressbar" aria-label="Practice progress" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" id="s12-practice-progress"><span id="s12-practice-bar"></span></div>
+ <div class="practice-meta" id="s12-practice-count" aria-live="polite">Question 1 of 12 · Score 0/0</div>
+ <div class="practice-question" id="s12-practice-question">Loading practice…</div>
+ <div class="practice-options" id="s12-practice-options"></div>
+ <div id="s12-practice-feedback" aria-live="polite"></div>
+ <div class="practice-actions"><button class="btn" type="button" id="s12-practice-next" disabled>Next question →</button><button class="btn g" type="button" id="s12-practice-restart">Restart practice</button><span class="practice-meta" id="s12-practice-note">Your score is for this session; it is not added to your saved syllabus progress.</span></div>
+</section>
+
 <hr>
 <h2 id="1-program-development-life-cycle">1. Program development life cycle</h2>
 <h3 id="11-what-is-a-program-development-life-cycle">1.1 What is a program development life cycle?</h3>
