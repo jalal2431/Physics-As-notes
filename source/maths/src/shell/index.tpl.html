@@ -2,6 +2,13 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
 <link rel="stylesheet" href="katex/katex.min.css"><link rel="stylesheet" href="maths.css">
+<style>
+.exam-ref-tab{position:fixed;right:0;top:42%;z-index:45;border:1px solid #52634f;border-right:0;border-radius:12px 0 0 12px;padding:.8rem .65rem;background:linear-gradient(160deg,#183d2b,#10291e);color:#e8ffe9;text-decoration:none;font:700 .73rem/1.25 Inter,system-ui,sans-serif;letter-spacing:.075em;writing-mode:vertical-rl;transform:rotate(180deg);box-shadow:0 8px 28px #0007}
+.exam-ref-tab:hover{background:linear-gradient(160deg,#24583b,#173b2a);border-color:#75c995}
+.exam-ref-tab:focus-visible{outline:2px solid #a3e635;outline-offset:3px}
+@media(max-width:600px){.exam-ref-tab{top:auto;right:12px;bottom:18px;writing-mode:horizontal-tb;transform:none;border:1px solid #52634f;border-radius:999px;padding:.7rem 1rem;box-shadow:0 8px 28px #0009}}
+</style>
+<a class="exam-ref-tab" href="#formulas" aria-label="Jump to the official Mathematics examination formula reference">EXAM FORMULAE</a>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
 <div class="bar"><a class="brand" href="#home"><i></i>AS Maths P1 Hub</a>
@@ -25,6 +32,7 @@
  <div class="row"><b id="sylall"></b><label>Show <select id="sf"><option value="all">All statuses</option><option value="none">Not started</option><option value="learning">In progress</option><option value="practised">Practised</option><option value="done">Completed</option><option value="revise">Needs revision</option></select></label></div>
  <div id="sylbox"></div></section>
 <section class="view" id="v-formulas"><h2>Master formula sheet</h2><p class="sub">Formulas for the chapters that are written so far, with symbols, conditions and the mistake that costs marks. Cambridge supplies its own formula list (MF19) in the exam, so check which results you must remember.</p>
+ <div class="note"><b>What Cambridge gives you in the exam:</b> the MF19 List of Formulae and Statistical Tables is supplied for 9709 examinations, including Pure Mathematics 1. It is a combined booklet for Mathematics (9709) and Further Mathematics (9231), so it contains sections you will not need for P1. Use the <a href="https://www.cambridgeinternational.org/Images/697427-2026-2027-syllabus.pdf#page=43" target="_blank" rel="noopener noreferrer">official 2026–2027 syllabus, Section 5 (MF19)</a> as the reference copy; Cambridge's examination copy is the one to use in the exam.</div>
  <div class="row"><input type="text" id="fq" placeholder="Search formulas" aria-label="Search formulas"><select id="fc" aria-label="Chapter"></select><span class="tag" id="fcount"></span></div><div id="flist"></div></section>
 <section class="view" id="v-definitions"><h2>Master definition sheet</h2><p class="sub">Definitions in clear wording, for the chapters written so far. They are paraphrases for learning, not exact mark-scheme wording.</p>
  <div class="row"><input type="text" id="dq" placeholder="Search definitions" aria-label="Search definitions"><select id="dc" aria-label="Chapter"></select><span class="tag" id="dcount"></span></div><div id="dlist"></div></section>
