@@ -28,7 +28,7 @@ const referenceOperators = ['+','-','*','/','DIV','MOD','=','<>','<','<=','>','>
 for (const operator of referenceOperators) assert.ok(referenceSource.includes(",'"+operator+"'"), 'Pseudocode reference missing operator: '+operator);
 for (const fn of ['LENGTH','MID','RIGHT','LCASE','UCASE','INT','RAND','EOF']) assert.ok(referenceSource.includes(",'"+fn+"'"), 'Pseudocode reference missing guide function: '+fn);
 for (const fn of ['LEFT','NUM_TO_STR','STR_TO_NUM','TO_UPPER','TO_LOWER','IS_NUM','ASC','CHR','DAY','MONTH','YEAR','DAYINDEX','SETDATE','TODAY']) assert.ok(referenceSource.includes("['Exam Insert examples','"+fn+"'"), 'Reference should include this illustrative exam Insert function: '+fn);
-assert.ok(referenceSource.split(/\\r?\\n/).filter(line=>line.startsWith("['")).length >= 95, 'Pseudocode reference should remain a broad searchable catalogue, not a short sample list');
+assert.ok(referenceSource.split(/\r?\n/).filter(line=>line.startsWith("['")).length >= 95, 'Pseudocode reference should remain a broad searchable catalogue, not a short sample list');
 assert.ok(referenceSource.includes('RAND(x : INTEGER)')===false && referenceSource.includes('random REAL'), 'RAND must be described as returning a REAL, not an integer');
 assert.ok(referenceSource.includes('WHILE Count < 10') && !referenceSource.includes('WHILE Count < 10 DO'), 'WHILE example must follow the 2027–2029 9618 guide format');
 assert.ok(referenceSource.includes('LCASE(Initial)') && referenceSource.includes('UCASE(Initial)'), 'Guide LCASE/UCASE examples must use CHAR arguments as defined');
