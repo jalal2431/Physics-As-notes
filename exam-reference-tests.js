@@ -71,6 +71,8 @@ check("Computer Science Paper 1 includes the full example 9618 assembly set", ()
   assert.match(cs, /ACC/);
   assert.match(cs, /IX/);
   assert.match(cs, /class="exam-ref-tab" href="#cheatsheets"/);
+  assert.match(cs, /target\.closest\('details'\)/);
+  assert.match(cs, /target\.scrollIntoView\(\{block:'start'\}\)/);
 });
 check("Computer Science subject chooser links to both paper references", () => {
   assert.match(csHome, /paper1\.html#cheatsheets/);
