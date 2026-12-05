@@ -9,8 +9,8 @@ GitHub Pages publishes from `main`. The repository owner has explicitly authoris
 **Qualification:** Cambridge International AS & A Level Computer Science 9618  
 **Exam target:** May/June 2027, Administrative Zone 4  
 **Syllabus authority:** 2027–2029 syllabus, latest update version 2 (December 2025; rechecked 4 December 2026)  
-**Active integration branch:** `redesign/cs-subject-experience` (PR #23; isolated, not published)  
-**Research/source branch:** `cs/paper2-notes`  
+**Integration status:** PR #23 is merged; the canonical Paper 2 implementation is on `main`. No active Paper 2 integration branch remains.  
+**Research/source branch:** `cs/paper2-notes` is a historical research branch, not the deployment source.  
 **Status (5 December 2026):** Paper 2 Sections 9–12 chapter drafts and the global internal content audit are complete. The dashboard redesign and workshop are merged into `main` and published through GitHub Pages. The workshop includes a bounded AST interpreter with regression-tested declarations, expressions, control flow, procedures/functions, parameter passing, arrays, records, typed input/output and in-memory text files, plus six runnable example test profiles. Lexer, parser and static-semantic suites report 414/414 combined assertions. The Paper 2 dashboard now contains a 97-entry searchable pseudocode reference, cross-checked against the official 2027–2029 guide and publicly available 2025–2026 Paper 2 Inserts. The Section 12 test-data explorer has dedicated behaviour tests. Remaining engineering work includes active examination Insert metadata ingestion and true live debugger controls; the current trace is recorded-event review. External teacher review is unavailable, so content has instead been independently cross-checked against the official syllabus/guide, recent question papers, mark schemes, Inserts and examiner-report observations. Live browser acceptance is intentionally deferred at the owner's request; Section 12 remains a teaching draft.
 
 ## 1. Project boundary and phases
@@ -1371,7 +1371,7 @@ The draft was then checked against the representative Section 9 question forms r
 
 **Internal result:** every current Section 9 syllabus bullet has a teaching location, and every representative question family in the saved research has an explanation or practice task. The notes-only answerability audit passes this first internal review.
 
-**Limitations:** this is an internal review against the saved syllabus and sampled evidence, not an external teacher review or a live timed student trial. Continue proofreading for clarity, correctness and unnecessary repetition. Do not describe the chapter as externally validated.
+**Validation boundary:** external teacher review is not available. The chapter has been independently cross-checked against the official 2027–2029 syllabus and pseudocode guide, publicly available recent Paper 2 question papers, mark schemes, Inserts and examiner-report observations. This is stronger source triangulation, not external teacher approval or a timed student trial. Live browser acceptance is intentionally deferred at the owner's request.
 
 ### 28.3 StudyHub page created and static QA
 
