@@ -27,6 +27,11 @@ for (const keyword of referenceKeywords) assert.ok(referenceSource.includes(",'"
 const referenceOperators = ['+','-','*','/','DIV','MOD','=','<>','<','<=','>','>=','AND','OR','NOT','&','←'];
 for (const operator of referenceOperators) assert.ok(referenceSource.includes(",'"+operator+"'"), 'Pseudocode reference missing operator: '+operator);
 for (const fn of ['LENGTH','MID','RIGHT','LCASE','UCASE','INT','RAND','EOF']) assert.ok(referenceSource.includes(",'"+fn+"'"), 'Pseudocode reference missing guide function: '+fn);
+for (const fn of ['LEFT','NUM_TO_STR','STR_TO_NUM','TO_UPPER','TO_LOWER','IS_NUM','ASC','CHR','DAY','MONTH','YEAR','DAYINDEX','SETDATE','TODAY']) assert.ok(referenceSource.includes(fn), 'Reference should include this illustrative exam Insert function: '+fn);
+assert.ok(referenceSource.includes('RAND(x : INTEGER)')===false && referenceSource.includes('random REAL'), 'RAND must be described as returning a REAL, not an integer');
+assert.ok(referenceSource.includes('WHILE Count < 10') && !referenceSource.includes('WHILE Count < 10 DO'), 'WHILE example must follow the 2027–2029 9618 guide format');
+assert.ok(referenceSource.includes('LCASE(Initial)') && referenceSource.includes('UCASE(Initial)'), 'Guide LCASE/UCASE examples must use CHAR arguments as defined');
+assert.ok(referenceSource.includes('Exam Insert examples') && referenceSource.includes('exact signatures vary by paper'), 'Insert functions must be labelled as variable per examination, not a memorisation list');
 assert.ok(referenceSource.includes(",'FILE'") && referenceSource.includes("syllabus lists FILE"), 'Reference must transparently explain the syllabus/guide FILE terminology mismatch');
 assert.ok(p2.includes('Official 2027–2029 pseudocode guide') && p2.includes('Official 2027–2029 syllabus'), 'Pseudocode reference must link its primary Cambridge sources');
 assert.ok(p2.includes('not required to write pseudocode for stack, queue or linked-list structures'), 'Reference must not imply AS candidates must write ADT implementation pseudocode');
