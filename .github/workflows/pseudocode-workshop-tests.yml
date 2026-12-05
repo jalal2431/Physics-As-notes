@@ -1,4 +1,4 @@
-name: Pseudocode workshop regression tests
+name: StudyHub regression and exam-reference tests
 # Runtime acceptance suite expanded
 
 on:
@@ -11,6 +11,11 @@ on:
       - "cs/paper2/pseudocode-*.js"
       - "cs/*.js"
       - "cs/**/*.js"
+      - "index.html"
+      - "maths/index.html"
+      - "physics/p1-p2.html"
+      - "cs/paper1.html"
+      - "exam-reference-tests.js"
       - ".github/workflows/pseudocode-workshop-tests.yml"
   pull_request:
     branches:
@@ -19,6 +24,11 @@ on:
       - "cs/paper2/pseudocode-*.js"
       - "cs/*.js"
       - "cs/**/*.js"
+      - "index.html"
+      - "maths/index.html"
+      - "physics/p1-p2.html"
+      - "cs/paper1.html"
+      - "exam-reference-tests.js"
       - ".github/workflows/pseudocode-workshop-tests.yml"
   workflow_dispatch:
 
@@ -26,7 +36,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: pseudocode-workshop-${{ github.ref }}
+  group: studyhub-regression-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -114,3 +124,6 @@ jobs:
 
       - name: Run Paper 1 source inventory and answer-data audit
         run: node cs/paper1-audit-tests.js
+
+      - name: Run homepage timetable and official reference regression checks
+        run: node exam-reference-tests.js
