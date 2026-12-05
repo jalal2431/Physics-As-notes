@@ -54,7 +54,7 @@ check("Maths hub links the supplied MF19 list and explains its combined scope", 
 check("Physics hub links the official data/formula list and distinguishes Paper 3", () => {
   assert.match(physics, /664565-2025-2027-syllabus\.pdf#page=58/);
   assert.match(physics, /page 2 of Papers 1 and 2/);
-  assert.match(physics, /not printed for the Paper 3 practical examination/);
+  assert.match(physics, /<b>not<\\/b> printed for the Paper 3 practical examination/);
 });
 
 check("Computer Science Paper 1 includes the full example 9618 assembly set", () => {
