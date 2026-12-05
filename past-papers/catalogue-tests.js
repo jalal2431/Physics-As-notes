@@ -6,6 +6,7 @@ const window = {};
 const document = { addEventListener() {} };
 vm.runInNewContext(source, { window, document });
 const papers = window.StudyHubPaperCatalogue;
+const subjects = window.StudyHubPaperSubjects;
 assert.ok(Array.isArray(papers), 'catalogue is exposed for the finder');
 assert.equal(papers.length, 7, 'the initial verified catalogue has seven paper records');
 const keys = new Set();
@@ -27,5 +28,7 @@ for (const paper of papers) {
   }
 }
 assert.ok(papers.some(p => p.subject === 'cs' && p.component === '21' && p.insert), 'Computer Science Paper 2 insert is indexed');
+assert.equal(subjects.maths.components.find(([code]) => code === '42')[1], 'Mechanics 1', '42 is Mechanics 1, variant 2');
+assert.ok(subjects.cs.components.some(([code]) => code === '22'), 'Computer Science Paper 2 variant 2 is selectable');
 assert.ok(papers.some(p => p.subject === 'physics' && p.component === '31' && !p.ms), 'missing practical mark scheme is not fabricated');
 console.log('Past-paper catalogue tests passed: ' + papers.length + ' records checked.');
