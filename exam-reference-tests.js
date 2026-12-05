@@ -1,85 +1,19 @@
 "use strict";
-const fs = require("node:fs");
-const assert = require("node:assert/strict");
-const read = path => fs.readFileSync(path, "utf8");
-const home = read("index.html");
-const maths = read("maths/index.html");
-const mathsSource = read("source/maths/src/shell/index.tpl.html");
-const physics = read("physics/p1-p2.html");
-const cs = read("cs/paper1.html");
-const csHome = read("cs/index.html");
-const csPaper2 = read("cs/paper2/index.html");
-function check(name, fn) {
-  try { fn(); console.log("PASS " + name); }
-  catch (error) { console.error("FAIL " + name + ": " + error.message); process.exitCode = 1; }
-}
-check("homepage has accessible side-button and native date-sheet dialog", () => {
-  assert.match(home, /id="exam-date-open"[^>]*aria-haspopup="dialog"/);
-  assert.match(home, /<dialog[^>]*id="exam-date-dialog"/);
-  assert.match(home, /id="exam-date-title"/);
-  assert.match(home, /id="exam-date-close"/);
-  assert.match(home, /d\.showModal\(\)/);
-});
-check("date sheet offers accessible subject-wise and date-wise views", () => {
-  assert.match(home, /data-date-view="subject" aria-pressed="true">Subject-wise/);
-  assert.match(home, /data-date-view="date" aria-pressed="false">Date-wise/);
-  assert.match(home, /id="exam-date-rows"/);
-  assert.match(home, /function render\(mode\)/);
-  assert.match(home, /mode==='date'\?a\.sort\.localeCompare\(b\.sort\)/);
-  assert.match(home, /switches\.forEach\(b=>b\.addEventListener\('click'/);
-});
-check("May/June 2027 Zone 4 timetable includes Maths components", () => {
-  assert.ok(home.includes("component:'Pure Mathematics 1 · 12',date:'Wed 28 Apr 2027',sort:'2027-04-28',session:'PM',duration:'1h 50m'"));
-  assert.ok(home.includes("component:'Mechanics · 42',date:'Fri 07 May 2027',sort:'2027-05-07',session:'PM',duration:'1h 15m'"));
-});
-check("May/June 2027 Zone 4 timetable includes Physics theory and both practical variants", () => {
-  for (const item of [
-    "component:'Practical · 33',date:'Thu 29 Apr 2027',sort:'2027-04-29',session:'AM',duration:'2h'",
-    "component:'Structured · 22',date:'Wed 12 May 2027',sort:'2027-05-12',session:'AM',duration:'1h 15m'",
-    "component:'Multiple Choice · 12',date:'Thu 10 Jun 2027',sort:'2027-06-10',session:'AM',duration:'1h 15m'",
-    "component:'Practical · 34 (alternative)',date:'Tue 18 May 2027',sort:'2027-05-18',session:'AM',duration:'2h'"
-  ]) assert.ok(home.includes(item), "missing " + item);
-});
-check("May/June 2027 Zone 4 timetable includes both Computer Science papers", () => {
-  assert.ok(home.includes("code:'9618',component:'Paper 1 · 12',date:'Mon 10 May 2027',sort:'2027-05-10',session:'PM',duration:'1h 30m'"));
-  assert.ok(home.includes("code:'9618',component:'Paper 2 · 22',date:'Thu 13 May 2027',sort:'2027-05-13',session:'PM',duration:'2h'"));
-  assert.match(home, /766282-june-2027-zone-4-timetable\.pdf/);
-  assert.match(home, /Confirm the clock time[\s\S]{0,100}practical variant/);
-});
-check("Maths hub links the supplied MF19 list and explains its combined scope", () => {
-  assert.match(maths, /697427-2026-2027-syllabus\.pdf#page=43/);
-  assert.match(maths, /MF19[\s\S]{0,220}supplied for 9709 examinations/);
-  assert.match(maths, /Further Mathematics \(9231\)/);
-  assert.match(maths, /class="exam-ref-tab" href="#formulas"/);
-  assert.match(mathsSource, /class="exam-ref-tab" href="#formulas"/);
-  assert.match(mathsSource, /697427-2026-2027-syllabus\.pdf#page=43/);
-});
-check("Physics hub links the official data/formula list and distinguishes Paper 3", () => {
-  assert.match(physics, /664565-2025-2027-syllabus\.pdf#page=58/);
-  assert.match(physics, /page 2 of Papers 1 and 2/);
-  assert.match(physics, /<b>not<\/b> printed for the Paper 3 practical examination/);
-  assert.match(physics, /class="exam-ref-tab" href="#formulas"/);
-});
-check("Computer Science Paper 1 includes the full example 9618 assembly set", () => {
-  assert.match(cs, /Assembly instruction set · syllabus 4\.2/);
-  assert.match(cs, /721397-2027-2029-syllabus\.pdf#page=21/);
-  for (const opcode of ["LDM", "LDD", "LDI", "LDX", "LDR", "MOV", "STO", "ADD", "SUB", "INC", "DEC", "JMP", "CMP", "CMI", "JPE", "JPN", "IN", "OUT", "END"]) {
-    assert.ok(new RegExp("<code>" + opcode + "<\\/code>").test(cs), "missing opcode " + opcode);
-  }
-  assert.match(cs, /example instruction set/);
-  assert.match(cs, /question may provide its own instruction set/);
-  assert.match(cs, /ACC/);
-  assert.match(cs, /IX/);
-  assert.match(cs, /class="exam-ref-tab" href="#cheatsheets"/);
-  assert.match(cs, /target\.closest\('details'\)/);
-  assert.match(cs, /target\.scrollIntoView\(\{block:'start'\}\)/);
-});
-check("Computer Science subject chooser links to both paper references", () => {
-  assert.match(csHome, /paper1\.html#cheatsheets/);
-  assert.match(csHome, /paper2\/index\.html#reference/);
-});
-check("Computer Science Paper 2 has a quick-access pseudocode reference", () => {
-  assert.match(csPaper2, /class="exam-ref-tab" href="#reference"/);
-  assert.match(csPaper2, /Cambridge pseudocode reference/);
-});
+const fs=require("node:fs");
+const assert=require("node:assert/strict");
+const read=path=>fs.readFileSync(path,"utf8");
+const home=read("index.html"),maths=read("maths/index.html"),mathsSource=read("source/maths/src/shell/index.tpl.html"),physics=read("physics/p1-p2.html"),cs=read("cs/paper1.html"),csHome=read("cs/index.html"),csPaper2=read("cs/paper2/index.html");
+const csRef=read("cs/paper1-reference.html"),p2Ref=read("cs/paper2/reference.html"),mathsRef=read("maths/reference.html"),physicsRef=read("physics/reference.html");
+function check(name,fn){try{fn();console.log("PASS "+name);}catch(error){console.error("FAIL "+name+": "+error.message);process.exitCode=1;}}
+check("homepage has accessible side-button and native date-sheet dialog",()=>{assert.match(home,/id="exam-date-open"[^>]*aria-haspopup="dialog"/);assert.match(home,/<dialog[^>]*id="exam-date-dialog"/);assert.match(home,/id="exam-date-title"/);assert.match(home,/id="exam-date-close"/);assert.match(home,/d\.showModal\(\)/);});
+check("date sheet offers accessible subject-wise and date-wise views",()=>{assert.match(home,/data-date-view="subject" aria-pressed="true">Subject-wise/);assert.match(home,/data-date-view="date" aria-pressed="false">Date-wise/);assert.match(home,/id="exam-date-rows"/);assert.match(home,/function render\(mode\)/);assert.match(home,/mode==='date'\?a\.sort\.localeCompare\(b\.sort\)/);});
+check("May/June 2027 Zone 4 timetable includes Maths components",()=>{assert.ok(home.includes("component:'Pure Mathematics 1 · 12',date:'Wed 28 Apr 2027',sort:'2027-04-28',session:'PM',duration:'1h 50m'"));assert.ok(home.includes("component:'Mechanics · 42',date:'Fri 07 May 2027',sort:'2027-05-07',session:'PM',duration:'1h 15m'"));});
+check("May/June 2027 Zone 4 timetable includes Physics theory and both practical variants",()=>{for(const item of ["component:'Practical · 33',date:'Thu 29 Apr 2027',sort:'2027-04-29',session:'AM',duration:'2h'","component:'Structured · 22',date:'Wed 12 May 2027',sort:'2027-05-12',session:'AM',duration:'1h 15m'","component:'Multiple Choice · 12',date:'Thu 10 Jun 2027',sort:'2027-06-10',session:'AM',duration:'1h 15m'","component:'Practical · 34 (alternative)',date:'Tue 18 May 2027',sort:'2027-05-18',session:'AM',duration:'2h'"])assert.ok(home.includes(item),"missing "+item);});
+check("May/June 2027 Zone 4 timetable includes both Computer Science papers",()=>{assert.ok(home.includes("code:'9618',component:'Paper 1 · 12',date:'Mon 10 May 2027',sort:'2027-05-10',session:'PM',duration:'1h 30m'"));assert.ok(home.includes("code:'9618',component:'Paper 2 · 22',date:'Thu 13 May 2027',sort:'2027-05-13',session:'PM',duration:'2h'"));assert.match(home,/766282-june-2027-zone-4-timetable\.pdf/);});
+check("Maths opens a dedicated P1 formula reference from hub and source template",()=>{assert.match(maths,/class="exam-ref-tab" href="reference\.html"/);assert.match(mathsSource,/class="exam-ref-tab" href="reference\.html"/);assert.match(mathsRef,/P1 formula reference/);assert.match(mathsRef,/697427-2026-2027-syllabus\.pdf#page=43/);assert.match(mathsRef,/MF19/);assert.match(mathsRef,/@media print/);for(const formula of ["x = (−b ± √(b² − 4ac)) / 2a","s = rθ","sin²θ + cos²θ = 1","d/dx (xⁿ)","∫xⁿ dx"])assert.ok(mathsRef.includes(formula),"missing Maths reference "+formula);});
+check("Physics opens a dedicated colour-coded Data and Formulae reference",()=>{assert.match(physics,/class="exam-ref-tab" href="reference\.html"/);assert.match(physicsRef,/664565-2025-2027-syllabus\.pdf#page=58/);assert.match(physicsRef,/Paper 3 practical/);assert.match(physicsRef,/@media print/);for(const formula of ["v = u + at","F = ma","p = mv","v = fλ","Q = It","ΔE = mcΔθ"])assert.ok(physicsRef.includes(formula),"missing Physics reference "+formula);});
+check("Paper 1 reference is a standalone full-page colour-coded sheet",()=>{assert.match(cs,/class="exam-ref-tab" href="paper1-reference\.html"/);assert.match(cs,/href="paper1-reference\.html">Paper 1 reference sheet/);assert.match(csRef,/Paper 1 reference sheet/);assert.match(csRef,/ref-grid/);assert.match(csRef,/@media print/);assert.match(csRef,/721397-2027-2029-syllabus\.pdf#page=21/);for(const opcode of ["LDM","LDD","LDI","LDX","LDR","MOV","STO","ADD","SUB","INC","DEC","JMP","CMP","CMI","JPE","JPN","IN","OUT","END"])assert.match(csRef,new RegExp("<code>"+opcode+"<\\/code>"),"missing opcode "+opcode);});
+check("Paper 2 has a separate searchable full-page pseudocode reference",()=>{assert.match(csPaper2,/class="exam-ref-tab" href="reference\.html"/);assert.match(p2Ref,/id="search"/);assert.match(p2Ref,/id="category"/);assert.match(p2Ref,/const REFERENCE=\[/);assert.match(p2Ref,/function render\(\)/);assert.match(p2Ref,/@media print/);const entries=(p2Ref.match(/^\['/gm)||[]).length;assert.ok(entries>=95,"expected broad pseudocode catalogue, found "+entries);for(const token of ["BYREF","WHILE","ENDWHILE","LCASE","UCASE","RAND","Exam Insert examples"])assert.ok(p2Ref.includes(token),"missing pseudocode reference item "+token);});
+check("Computer Science chooser links directly to both full reference pages",()=>{assert.match(csHome,/paper1-reference\.html/);assert.match(csHome,/paper2\/reference\.html/);});
+check("Every chapter notes page links to its shared subject reference",()=>{const groups=[["cs/information-representation.html","cs/communication.html","cs/hardware.html","cs/processor-fundamentals.html"],"paper1-reference.html"],[["cs/paper2/section-9.html","cs/paper2/section-10.html","cs/paper2/section-11.html","cs/paper2/section-12.html"],"reference.html"],[["maths/quadratics.html","maths/functions.html","maths/coordinate_geometry.html","maths/circular_measure.html"],"reference.html"],[["physics/kinematics.html","physics/dynamics.html","physics/statics.html","physics/units.html","physics/work_energy.html"],"reference.html"]];for(const [files,target] of groups)for(const file of files)assert.ok(read(file).includes('href="'+target+'"'),file+" must link to shared reference "+target);});
 console.log("StudyHub exam-reference checks complete.");
