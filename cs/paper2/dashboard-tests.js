@@ -18,7 +18,7 @@ assert.ok(home.includes('href="cs/index.html"'), 'Homepage Computer Science card
 assert.ok(p1.includes('id="v-syllabus"') && p1.includes('id="v-practice"') && p1.includes('id="v-progress"'), 'Paper 1 must retain the full subject dashboard');
 assert.ok(p1App.includes("function toolCount(c){return Array.isArray(c.labs)?c.labs.length:0;}"), 'Paper 1 chapter cards must count available tools, not previously used tools');
 
-const p2Tabs = ['Dashboard', 'Syllabus tracker', 'Pseudocode reference', 'Pseudocode workshop', 'Definitions', 'Interactive tools', 'Practice', 'Worksheets', 'Past papers', 'Revise', 'Bookmarks', 'Progress &amp; backup', 'Account'];
+const p2Tabs = ['Dashboard', 'Syllabus tracker', 'Paper 2 cheat sheet', 'Pseudocode workshop', 'Definitions', 'Interactive tools', 'Practice', 'Worksheets', 'Past papers', 'Revise', 'Bookmarks', 'Progress &amp; backup', 'Account'];
 for (const label of p2Tabs) assert.ok(p2.includes(label), 'Paper 2 dashboard missing tab: ' + label);
 const referenceSource = p2App.slice(p2App.indexOf('const REFERENCE=['), p2App.indexOf('const DEFINITIONS='));
 assert.ok(referenceSource.length > 0, 'Paper 2 must define a dedicated pseudocode reference catalogue');
