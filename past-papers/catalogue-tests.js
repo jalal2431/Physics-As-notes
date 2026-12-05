@@ -46,4 +46,5 @@ for (const paper of papa) {
 }
 assert.ok(!source.includes('externalArchiveCard'), 'archive landing-page links are not rendered as paper results');
 assert.ok(!source.includes('getExternalArchiveLinks'), 'archive-page routing is removed');
+assert.ok(!papers.some(p => p.year === '27'), 'unlisted future year 2027 is not fabricated');
 console.log('Past-paper catalogue tests passed: ' + papers.length + ' direct PDF records checked; no archive-page fallback exists.');
