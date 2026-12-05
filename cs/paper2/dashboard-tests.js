@@ -73,6 +73,12 @@ assert.ok(runtimeSource.includes('initialVariables:initialVariables'), 'Runtime 
 assert.ok(workshopSource.includes("button.className='pw-trace-select'") && workshopSource.includes("button.type='button'") && workshopSource.includes("button.addEventListener('click'"), 'Execution trace events must use native keyboard-operable buttons');
 assert.ok(workshopSource.includes('selectTrace(i,true)') && workshopSource.includes('buttons[i].focus()'), 'Selecting a trace event must restore focus to the selected native button');
 assert.ok(read('cs/paper2/workshop.html').includes('.pw-trace-select:focus-visible{outline:2px solid var(--ac)'), 'Keyboard-focused trace buttons must have a visible focus indicator');
+const workshopHtml = read('cs/paper2/workshop.html');
+assert.ok(workshopHtml.includes('id="pw-test"') && workshopHtml.includes('id="pw-test-results" aria-live="polite"'), 'Example test runner must expose a live region for accessible result announcements');
+assert.ok(workshopHtml.includes('id="pw-example-level"'), 'Workshop must expose the selected example difficulty');
+assert.ok(workshopHtml.indexOf('src="pseudocode-examples.js"') < workshopHtml.indexOf('src="pseudocode-test-cases.js"') && workshopHtml.indexOf('src="pseudocode-test-cases.js"') < workshopHtml.indexOf('src="pseudocode-workshop.js"'), 'Example data and test profiles must load before the workshop controller');
+assert.ok(workshopSource.includes("source.addEventListener('input'") && workshopSource.includes("testResults.textContent='Code changed."), 'Editing source must invalidate stale example-test feedback');
+assert.ok(workshopSource.includes("$('pw-example').addEventListener('change'") && workshopSource.includes("updateExampleMeta()"), 'Changing the example must refresh its difficulty metadata and test feedback');
 
 const s9 = read('cs/paper2/section-9.html');
 const s10 = read('cs/paper2/section-10.html');
