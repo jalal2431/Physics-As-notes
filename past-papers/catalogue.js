@@ -16,17 +16,40 @@ const SUBJECTS = {
  cs:{label:'Computer Science',code:'9618',components:[['11','Paper 1 · Theory Fundamentals'],['12','Paper 1 · Theory Fundamentals'],['13','Paper 1 · Theory Fundamentals'],['21','Paper 2 · Problem-solving and Programming'],['22','Paper 2 · Problem-solving and Programming'],['23','Paper 2 · Problem-solving and Programming'],['31','Paper 3 · Advanced Theory'],['32','Paper 3 · Advanced Theory'],['33','Paper 3 · Advanced Theory'],['41','Paper 4 · Practical'],['42','Paper 4 · Practical'],['43','Paper 4 · Practical']]}
 };
 if (typeof window !== 'undefined') window.StudyHubPaperSubjects = SUBJECTS;
+
+// External archive indexes broaden historical coverage without copying or rehosting papers.
+// E2A session pages list the available components and resources; opening some PDFs may
+// require a free E2A account. These links are deliberately labelled as archive pages,
+// not direct PDF URLs.
+const ARCHIVES = {
+ maths:{code:'9709',label:'Mathematics',firstYear:2016,lastYear:2025,url:'https://educateachange.com/past-papers/as-a-level/mathematics-9709/',e2a:true},
+ physics:{code:'9702',label:'Physics',firstYear:2016,lastYear:2025,url:'https://educateachange.com/past-papers/as-a-level/physics-9702/',e2a:true},
+ cs:{code:'9618',label:'Computer Science',firstYear:2021,lastYear:2025,url:'https://educateachange.com/past-papers/as-a-level/computer-science-for-first-examination-in-2021-9618/',e2a:true}
+};
+if (typeof window !== 'undefined') window.StudyHubPaperArchives = ARCHIVES;
 const $=id=>document.getElementById(id);
 let resource='qp';
 function updateComponents(){const subject=$('subject').value,select=$('component');select.innerHTML='<option value="all">All available papers</option>'+SUBJECTS[subject].components.map(([code,label])=>'<option value="'+code+'">'+code+' · '+label+'</option>').join('');}
-function resourceLinks(p){const docs=[['qp','Question paper'],['ms','Mark scheme'],['insert','Insert']];return docs.filter(([key])=>p[key]&&(resource==='all'||resource===key)).map(([key,label])=>'<a class="pp-doc '+(key==='qp'?'primary':'')+'" href="'+p[key]+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>').join('')+(p.qp&&p.ms?'<button class="pp-doc" type="button" data-open-both="'+p.subject+'-'+p.component+'">Open both ↗</button>':'');}
+function resourceLinks(p){const docs=[['qp','Question paper'],['ms','Mark scheme'],['insert','Insert']];return docs.filter(([key])=>p[key]&&(resource==='all'||resource===key||(resource==='in'&&key==='insert'))).map(([key,label])=>'<a class="pp-doc '+(key==='qp'?'primary':'')+'" href="'+p[key]+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>').join('')+(p.qp&&p.ms&&(resource==='all'||resource==='qp'||resource==='ms')?'<button class="pp-doc" type="button" data-open-both="'+p.subject+'-'+p.component+'">Open both ↗</button>':'');}
+function externalArchiveCard(subject,year,session,component){
+ const archive=ARCHIVES[subject],numericYear=2000+Number(year);
+ if(!archive||numericYear<archive.firstYear||numericYear>archive.lastYear)return '';
+ const sessionPath={m:'fm',s:'mj',w:'on'}[session];
+ const sessionLabel={m:'February / March',s:'May / June',w:'October / November'}[session];
+ if(!sessionPath)return '';
+ const e2a='https://e2alearning.com/past-papers/caie/as-a-level/'+archive.code+'/'+numericYear+'/'+sessionPath;
+ const componentLabel=component==='all'?'all components':'component '+component;
+ return '<article class="pp-result pp-external" data-subject="'+subject+'"><div class="pp-result-top"><div><div class="pp-code">EXTERNAL ARCHIVE · '+archive.code+'</div><h3>'+archive.label+' · '+numericYear+'</h3></div><span class="pp-pill">INDEX PAGE</span></div><p>'+sessionLabel+' · '+componentLabel+'. Browse the archive page for matching question papers, mark schemes and any inserts or reports it lists. Some PDFs may require a free account with the archive provider.</p><div class="pp-docs"><a class="pp-doc primary" href="'+e2a+'" target="_blank" rel="noopener noreferrer">Browse this exam series ↗</a><a class="pp-doc" href="'+archive.url+'" target="_blank" rel="noopener noreferrer">Full subject archive ↗</a></div></article>';
+}
 function search(e){if(e)e.preventDefault();const subject=$('subject').value,year=$('year').value.trim(),session=$('session').value,component=$('component').value;const s=SUBJECTS[subject];if(!/^\d{2}$/.test(year)){$('year').setAttribute('aria-invalid','true');$('result-summary').textContent='Enter the last two digits of the year, for example 24.';$('results').innerHTML='<div class="pp-empty"><h3>Check the year</h3><p>Please enter exactly two digits, such as 24 for 2024.</p></div>';$('year').focus();return;}$('year').removeAttribute('aria-invalid');
  const matches=CATALOGUE.filter(p=>p.subject===subject&&p.year===year&&p.session===session&&(component==='all'||p.component===component)&&(resource==='all'||Boolean(p[resource])));
  const sessionLabel={s:'May / June',w:'October / November',m:'February / March',spec:'Specimen'}[session];
  $('result-summary').textContent=s.label+' · '+s.code+' · 20'+year+' · '+sessionLabel+' · '+(component==='all'?'All components':'Component '+component);
- if(!matches.length){$('results').innerHTML='<div class="pp-empty"><h3>No verified direct PDF in the current catalogue</h3><p>We have not indexed this exact combination yet. This is not confirmation that the paper is unavailable. Try another component or use Cambridge’s official resource centre. Some materials are available only through your school’s School Support Hub.</p><p><a href="https://www.cambridgeinternational.org/resource-centre/" target="_blank" rel="noopener noreferrer">Open Cambridge Resource Centre ↗</a></p></div>';return;}
- $('results').innerHTML=matches.map(p=>'<article class="pp-result" data-subject="'+p.subject+'"><div class="pp-result-top"><div><div class="pp-code">'+s.code+' / '+p.component+'</div><h3>'+p.title+'</h3></div><span class="pp-pill">M/J 20'+p.year+'</span></div><p>Cambridge International · Official PDF links</p><div class="pp-docs">'+resourceLinks(p)+'</div></article>').join('');
- $('result-summary').textContent+=' · '+matches.length+' matching component'+(matches.length===1?'':'s')+' found';
+ const archiveCard=externalArchiveCard(subject,year,session,component);
+ const officialCards=matches.map(p=>'<article class="pp-result" data-subject="'+p.subject+'"><div class="pp-result-top"><div><div class="pp-code">'+s.code+' / '+p.component+'</div><h3>'+p.title+'</h3></div><span class="pp-pill">M/J 20'+p.year+'</span></div><p>Cambridge International · Official direct PDF links</p><div class="pp-docs">'+resourceLinks(p)+'</div></article>').join('');
+ const noOfficial=matches.length?'':'<div class="pp-empty"><h3>No direct Cambridge PDF is indexed in StudyHub yet</h3><p>This does not mean the paper is unavailable. The external archive card below may list the selected exam series and its components. You can also check Cambridge’s official resource centre; some materials require School Support Hub access.</p><p><a href="https://www.cambridgeinternational.org/resource-centre/" target="_blank" rel="noopener noreferrer">Open Cambridge Resource Centre ↗</a></p></div>';
+ $('results').innerHTML=officialCards+noOfficial+archiveCard;
+ $('result-summary').textContent+=' · '+matches.length+' direct Cambridge component'+(matches.length===1?'':'s')+' indexed'+(archiveCard?' · external archive link available':' · outside current archive coverage');
 }
 document.addEventListener('DOMContentLoaded',()=>{const requestedSubject=window.location&&new URLSearchParams(window.location.search).get('subject');if(SUBJECTS[requestedSubject])$('subject').value=requestedSubject;updateComponents();$('subject').addEventListener('change',updateComponents);$('finder').addEventListener('submit',search);document.querySelectorAll('[data-resource]').forEach(b=>b.addEventListener('click',()=>{resource=b.dataset.resource;document.querySelectorAll('[data-resource]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));if($('results').querySelector('.pp-result'))search();}));$('results').addEventListener('click',e=>{const b=e.target.closest('[data-open-both]');if(!b)return;const p=CATALOGUE.find(x=>x.subject+'-'+x.component===b.dataset.openBoth);if(p&&p.qp&&p.ms){window.open(p.qp,'_blank','noopener');window.open(p.ms,'_blank','noopener');}});search();});
 })();
