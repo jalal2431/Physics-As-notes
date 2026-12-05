@@ -13,7 +13,7 @@ const keys = new Set();
 for (const paper of papers) {
   assert.ok(['maths', 'physics', 'cs'].includes(paper.subject), 'known subject');
   assert.match(paper.year, /^\d{2}$/, 'two-digit year');
-  assert.ok(['22','23','24','25'].includes(paper.year), 'indexed years are in the current multi-year set');
+  assert.ok(['21','22','23','24','25'].includes(paper.year), 'indexed years are in the current multi-year set');
   assert.ok(['s','w'].includes(paper.session), 'indexed session is May/June or October/November');
   assert.match(paper.component, /^\d{2}$/, 'two-digit component');
   assert.equal(paper.source, 'PapaCambridge', 'single-source catalogue');
@@ -37,6 +37,11 @@ assert.ok(papers.some(p => p.subject === 'maths' && p.year === '23' && p.session
 assert.ok(papers.some(p => p.subject === 'maths' && p.year === '22' && p.session === 's' && p.component === '63'), 'Maths 2022 May/June component is indexed');
 assert.ok(papers.some(p => p.subject === 'physics' && p.year === '24' && p.session === 'w' && p.component === '36'), 'Physics 2024 Oct/Nov variant 36 is indexed');
 assert.ok(papers.some(p => p.subject === 'physics' && p.year === '23' && p.session === 'w' && p.component === '36'), 'Physics 2023 Oct/Nov variant 36 is indexed');
+assert.ok(papers.some(p => p.subject === 'maths' && p.year === '25' && p.session === 'w' && p.component === '65'), 'Maths 2025 October/November variant 65 is indexed');
+assert.ok(papers.some(p => p.subject === 'maths' && p.year === '21' && p.session === 's' && p.component === '63'), 'Maths 2021 May/June component is indexed');
+assert.ok(papers.some(p => p.subject === 'maths' && p.year === '22' && p.session === 'w' && p.component === '63'), 'Maths 2022 October/November component is indexed');
+assert.ok(papers.some(p => p.subject === 'physics' && p.year === '21' && p.session === 'w' && p.component === '36'), 'Physics 2021 October/November practical variant is indexed');
+assert.ok(papers.some(p => p.subject === 'physics' && p.year === '25' && p.session === 'w' && p.component === '38'), 'Physics 2025 October/November practical variant is indexed');
 assert.ok(papers.some(p => p.subject === 'maths' && p.year === '25' && p.component === '65'), 'Maths 2025 May/June variant 65 is indexed');
 assert.ok(papers.some(p => p.subject === 'physics' && p.year === '25' && p.component === '38'), 'Physics 2025 May/June variant 38 is indexed');
 assert.ok(papers.some(p => p.subject === 'maths' && p.year === '25' && p.component === '15'), 'Maths 2025 May/June variant 15 is indexed');
