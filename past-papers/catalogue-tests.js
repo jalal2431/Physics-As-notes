@@ -13,7 +13,7 @@ const keys = new Set();
 for (const paper of papers) {
   assert.ok(['maths', 'physics', 'cs'].includes(paper.subject), 'known subject');
   assert.match(paper.year, /^\d{2}$/, 'two-digit year');
-  assert.ok(['21','22','23','24','25'].includes(paper.year), 'indexed years are in the current multi-year set');
+  assert.ok(['18','19','20','21','22','23','24','25'].includes(paper.year), 'indexed years are in the expanded multi-year set');
   assert.ok(['s','w'].includes(paper.session), 'indexed session is May/June or October/November');
   assert.match(paper.component, /^\d{2}$/, 'two-digit component');
   assert.equal(paper.source, 'PapaCambridge', 'single-source catalogue');
@@ -56,6 +56,11 @@ assert.ok(papers.some(p => p.subject === 'cs' && p.year === '22' && p.session ==
 assert.ok(papers.some(p => p.subject === 'cs' && p.year === '23' && p.session === 'w' && p.component === '33'), 'Computer Science 2023 October/November is indexed');
 assert.ok(papers.some(p => p.subject === 'cs' && p.year === '24' && p.session === 'w' && p.component === '43'), 'Computer Science 2024 October/November is indexed');
 assert.ok(papers.some(p => p.subject === 'cs' && p.year === '25' && p.session === 'w' && p.component === '43'), 'Computer Science 2025 October/November is indexed');
+assert.ok(papers.some(p => p.subject === 'cs' && p.year === '21' && p.session === 'w' && p.component === '42'), 'Computer Science 2021 October/November is indexed');
+assert.ok(papers.some(p => p.subject === 'maths' && p.year === '20' && p.session === 'w' && p.component === '63'), 'Maths 2020 October/November is indexed');
+assert.ok(papers.some(p => p.subject === 'physics' && p.year === '20' && p.session === 'w' && p.component === '36'), 'Physics 2020 October/November practical variant is indexed');
+assert.ok(papers.some(p => p.subject === 'maths' && p.year === '18' && p.session === 's' && p.component === '63'), 'Maths 2018 May/June is indexed');
+assert.ok(papers.some(p => p.subject === 'physics' && p.year === '18' && p.session === 'w' && p.component === '36'), 'Physics 2018 October/November practical variant is indexed');
 assert.ok(!source.includes('www.cambridgeinternational.org'), 'Cambridge-hosted URLs are removed');
 assert.ok(!source.includes('externalArchiveCard'), 'archive landing-page links are not rendered as paper results');
 assert.ok(!source.includes('getExternalArchiveLinks'), 'archive-page routing is removed');
