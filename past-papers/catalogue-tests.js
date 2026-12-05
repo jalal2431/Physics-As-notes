@@ -14,7 +14,7 @@ for (const paper of papers) {
   assert.ok(['maths', 'physics', 'cs'].includes(paper.subject), 'known subject');
   assert.match(paper.year, /^\d{2}$/, 'two-digit year');
   assert.ok(['22','23','24','25'].includes(paper.year), 'indexed years are in the current multi-year set');
-  assert.equal(paper.session, 's', 'current indexed session is May/June');
+  assert.ok(['s','w'].includes(paper.session), 'indexed session is May/June or October/November');
   assert.match(paper.component, /^\d{2}$/, 'two-digit component');
   assert.equal(paper.source, 'PapaCambridge', 'single-source catalogue');
   const key = [paper.subject, paper.year, paper.session, paper.component].join(':');
