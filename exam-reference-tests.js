@@ -4,6 +4,7 @@ const assert = require("node:assert/strict");
 const read = path => fs.readFileSync(path, "utf8");
 const home = read("index.html");
 const maths = read("maths/index.html");
+const mathsSource = read("source/maths/src/shell/index.tpl.html");
 const physics = read("physics/p1-p2.html");
 const cs = read("cs/paper1.html");
 const csHome = read("cs/index.html");
@@ -50,6 +51,8 @@ check("Maths hub links the supplied MF19 list and explains its combined scope", 
   assert.match(maths, /MF19[\s\S]{0,220}supplied for 9709 examinations/);
   assert.match(maths, /Further Mathematics \(9231\)/);
   assert.match(maths, /class="exam-ref-tab" href="#formulas"/);
+  assert.match(mathsSource, /class="exam-ref-tab" href="#formulas"/);
+  assert.match(mathsSource, /697427-2026-2027-syllabus\\.pdf#page=43/);
 });
 check("Physics hub links the official data/formula list and distinguishes Paper 3", () => {
   assert.match(physics, /664565-2025-2027-syllabus\.pdf#page=58/);
