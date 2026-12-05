@@ -42,9 +42,36 @@ a{color:#86efac}
 input,select{background:#091810;border-color:#315c41;color:#e9f5ed}
 button:focus-visible,a:focus-visible,input:focus-visible{outline-color:#4ade80}
 @media print{body{background:#fff;color:#111}.chapter-head{background:#e8f5eb!important}.topic{background:#fff;border-color:#888}}
+
+/* Compact, non-sticky reference header: follow the Maths and Physics reference-page rhythm. */
+.topbar{position:relative;top:auto;backdrop-filter:none}
+.top-inner{min-height:0;padding:1rem 0}
+.brand{display:block}
+.brand i{display:none}
+.hero{padding:2.2rem 0 1rem;background:radial-gradient(ellipse at 15% 0,#14532d44,transparent 38%),#08130f}
+.hero h1{font-size:clamp(2rem,5vw,3.3rem);letter-spacing:-.035em;margin:.4rem 0}
+.hero p{font-size:.9rem;line-height:1.6;max-width:800px;margin:.5rem 0}
+.hero-meta{margin:.8rem 0}
+.hero-callout{margin:.9rem 0 1.1rem;padding:.85rem 1rem;font-size:.86rem}
+.layout{display:block;padding:0 0 2rem}
+.side{position:static;top:auto;display:flex;align-items:center;flex-wrap:wrap;gap:.35rem;margin:0 0 1.2rem;padding:.65rem}
+.side strong{width:100%;margin:0 8px 4px}
+.side a{padding:.45rem .6rem}
+.side .tools{display:flex;gap:.4rem;align-items:center;margin:.25rem 0 0;padding:.4rem 0 0;width:100%}
+.side button{width:auto;flex:1;margin:0}
+.introline{margin-bottom:.8rem}
+.chapter{scroll-margin-top:1rem}
+@media(max-width:600px){
+ .hero{padding:1.5rem 0 .8rem}
+ .top-inner{align-items:flex-start;flex-direction:column;padding:.75rem 0}
+ .top-links{gap:12px}
+ .side{gap:.25rem}
+ .side a{flex:1 1 145px}
+}
+
 </style></head>
 <body>
-<div class="topbar"><div class="shell top-inner"><a class="brand" href="index.html"><i></i>AS Computer Science · Paper 1</a><nav class="top-links"><a href="index.html">Paper 1 dashboard</a><a href="paper2/index.html">Paper 2</a><a href="../index.html">All subjects</a></nav></div></div>
+<div class="topbar"><div class="shell top-inner"><a class="brand" href="index.html">AS Computer Science · Paper 1</a><nav class="top-links"><a href="index.html">Paper 1 dashboard</a><a href="paper2/index.html">Paper 2</a><a href="../index.html">All subjects</a></nav></div></div>
 <header class="hero"><div class="shell"><div class="eyebrow">Cambridge International · 9618 · AS Level · Paper 1</div><h1>Paper 1 quick reference</h1><p>A proper companion to the chapter notes: key terms, comparisons, processes, calculations, logic tables and the Cambridge example instruction set, organised by syllabus chapter. Use the notes when you need the full explanation or interactive practice.</p><div class="hero-meta"><span class="chip">Chapters 1–4</span><span class="chip">Syllabus 2027–2029</span><span class="chip">Searchable topics</span><span class="chip">Print-ready</span></div><div class="hero-callout"><b>Important:</b> this is a StudyHub revision aid, not an official Cambridge insert. If an exam question supplies its own data, instruction set or conventions, follow the question. This page covers the four Paper 1 chapter workspaces currently available on StudyHub.</div></div></header>
 <div class="shell layout">
 <aside class="side" aria-label="Reference navigation"><strong>Jump to chapter</strong><a href="#ch1"><i class="dot c1"></i>01 · Information representation</a><a href="#ch2"><i class="dot c2"></i>02 · Communication</a><a href="#ch3"><i class="dot c3"></i>03 · Hardware</a><a href="#ch4"><i class="dot c4"></i>04 · Processor fundamentals</a><div class="tools"><button type="button" onclick="document.getElementById('ref-search').focus()">Search this reference</button><button type="button" onclick="window.print()">Print / save PDF</button></div></aside>
