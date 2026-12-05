@@ -14,7 +14,7 @@ for (const paper of papers) {
   assert.ok(['maths', 'physics', 'cs'].includes(paper.subject), 'known subject');
   assert.match(paper.year, /^\d{2}$/, 'two-digit year');
   assert.ok(['18','19','20','21','22','23','24','25'].includes(paper.year), 'indexed years are in the expanded multi-year set');
-  assert.ok(['s','w'].includes(paper.session), 'indexed session is May/June or October/November');
+  assert.ok(['s','w','m'].includes(paper.session), 'indexed session is a listed exam series');
   assert.match(paper.component, /^\d{2}$/, 'two-digit component');
   assert.equal(paper.source, 'PapaCambridge', 'single-source catalogue');
   const key = [paper.subject, paper.year, paper.session, paper.component].join(':');
@@ -61,6 +61,10 @@ assert.ok(papers.some(p => p.subject === 'maths' && p.year === '20' && p.session
 assert.ok(papers.some(p => p.subject === 'physics' && p.year === '20' && p.session === 'w' && p.component === '36'), 'Physics 2020 October/November practical variant is indexed');
 assert.ok(papers.some(p => p.subject === 'maths' && p.year === '18' && p.session === 's' && p.component === '63'), 'Maths 2018 May/June is indexed');
 assert.ok(papers.some(p => p.subject === 'physics' && p.year === '18' && p.session === 'w' && p.component === '36'), 'Physics 2018 October/November practical variant is indexed');
+assert.ok(papers.some(p => p.subject === 'maths' && p.year === '25' && p.session === 'm' && p.component === '62'), 'Maths 2025 February/March is indexed');
+assert.ok(papers.some(p => p.subject === 'physics' && p.year === '25' && p.session === 'm' && p.component === '33'), 'Physics 2025 February/March practical is indexed');
+assert.ok(papers.some(p => p.subject === 'maths' && p.year === '21' && p.session === 'm' && p.component === '12'), 'Maths 2021 February/March is indexed');
+assert.ok(papers.some(p => p.subject === 'physics' && p.year === '22' && p.session === 'm' && p.component === '52'), 'Physics 2022 February/March is indexed');
 assert.ok(!source.includes('www.cambridgeinternational.org'), 'Cambridge-hosted URLs are removed');
 assert.ok(!source.includes('externalArchiveCard'), 'archive landing-page links are not rendered as paper results');
 assert.ok(!source.includes('getExternalArchiveLinks'), 'archive-page routing is removed');
