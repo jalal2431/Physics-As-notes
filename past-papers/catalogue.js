@@ -11,12 +11,18 @@ const CATALOGUE = [
 
 ];
 
+const SUBJECTS = {
+ maths:{label:'Mathematics',code:'9709',components:[['11','Pure Mathematics 1'],['12','Pure Mathematics 1'],['13','Pure Mathematics 1'],['21','Pure Mathematics 2'],['22','Pure Mathematics 2'],['23','Pure Mathematics 2'],['31','Pure Mathematics 3'],['32','Pure Mathematics 3'],['33','Pure Mathematics 3'],['41','Mechanics 1'],['42','Mechanics 1'],['43','Mechanics 1'],['51','Probability & Statistics 1'],['52','Probability & Statistics 1'],['53','Probability & Statistics 1'],['61','Probability & Statistics 2'],['62','Probability & Statistics 2'],['63','Probability & Statistics 2']]},
+ physics:{label:'Physics',code:'9702',components:[['11','Multiple Choice'],['12','Multiple Choice'],['13','Multiple Choice'],['21','AS Structured Questions'],['22','AS Structured Questions'],['23','AS Structured Questions'],['31','Advanced Practical Skills'],['32','Advanced Practical Skills'],['33','Advanced Practical Skills'],['34','Advanced Practical Skills'],['35','Advanced Practical Skills'],['41','A Level Structured Questions'],['42','A Level Structured Questions'],['43','A Level Structured Questions'],['51','Planning, Analysis and Evaluation'],['52','Planning, Analysis and Evaluation'],['53','Planning, Analysis and Evaluation']]},
+ cs:{label:'Computer Science',code:'9618',components:[['11','Paper 1 · Theory Fundamentals'],['12','Paper 1 · Theory Fundamentals'],['13','Paper 1 · Theory Fundamentals'],['21','Paper 2 · Problem-solving and Programming'],['22','Paper 2 · Problem-solving and Programming'],['23','Paper 2 · Problem-solving and Programming'],['31','Paper 3 · Advanced Theory'],['32','Paper 3 · Advanced Theory'],['33','Paper 3 · Advanced Theory'],['41','Paper 4 · Practical'],['42','Paper 4 · Practical'],['43','Paper 4 · Practical']]}
+};
+if (typeof window !== 'undefined') window.StudyHubPaperSubjects = SUBJECTS;
 // PapaCambridge files below are drawn from its published 2024 May/June
 // session listings. Only listed filenames are added; no component URLs are guessed.
 const PAPACAMBRIDGE_BASE='https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/';
 const PAPACAMBRIDGE_2024={
  maths:{code:'9709',components:['11','12','13','21','22','23','31','32','33','41','42','43','51','52','53','61','62','63'],resources:['qp','ms']},
- physics:{code:'9702',components:['11','12','13','21','22','23','31','32','33','34','35','41','42','43','51','52','53'],resources:['qp','ms'],inserts:['ci31','ci32','ci33','ci34','ci35']},
+ physics:{code:'9702',components:['11','12','13','21','22','23','31','32','33','34','35','41','42','43','51','52','53'],resources:['qp','ms']},
  cs:{code:'9618',components:['11','12','13','21','22','23','31','32','33','41','42','43'],resources:['qp','ms'],inserts:['in21','in22','in23']}
 };
 for(const [subject,manifest] of Object.entries(PAPACAMBRIDGE_2024)){
@@ -29,17 +35,10 @@ for(const [subject,manifest] of Object.entries(PAPACAMBRIDGE_2024)){
    if(!record[key])record[key]=PAPACAMBRIDGE_BASE+manifest.code+'_s24_'+kind+'_'+component+'.pdf';
   }
   if(manifest.inserts?.includes('in'+component))record.insert=PAPACAMBRIDGE_BASE+manifest.code+'_s24_in_'+component+'.pdf';
-  if(manifest.inserts?.includes('ci'+component))record.insert=PAPACAMBRIDGE_BASE+manifest.code+'_s24_ci_'+component+'.pdf';
   if(!existing)CATALOGUE.push(record);
  }
 }
-if (typeof window !== 'undefined') window.StudyHubPaperCatalogue = CATALOGUE;
-const SUBJECTS = {
- maths:{label:'Mathematics',code:'9709',components:[['11','Pure Mathematics 1'],['12','Pure Mathematics 1'],['13','Pure Mathematics 1'],['21','Pure Mathematics 2'],['22','Pure Mathematics 2'],['23','Pure Mathematics 2'],['31','Pure Mathematics 3'],['32','Pure Mathematics 3'],['33','Pure Mathematics 3'],['41','Mechanics 1'],['42','Mechanics 1'],['43','Mechanics 1'],['51','Probability & Statistics 1'],['52','Probability & Statistics 1'],['53','Probability & Statistics 1'],['61','Probability & Statistics 2'],['62','Probability & Statistics 2'],['63','Probability & Statistics 2']]},
- physics:{label:'Physics',code:'9702',components:[['11','Multiple Choice'],['12','Multiple Choice'],['13','Multiple Choice'],['21','AS Structured Questions'],['22','AS Structured Questions'],['23','AS Structured Questions'],['31','Advanced Practical Skills'],['32','Advanced Practical Skills'],['33','Advanced Practical Skills'],['34','Advanced Practical Skills'],['41','A Level Structured Questions'],['42','A Level Structured Questions'],['43','A Level Structured Questions'],['51','Planning, Analysis and Evaluation'],['52','Planning, Analysis and Evaluation'],['53','Planning, Analysis and Evaluation']]},
- cs:{label:'Computer Science',code:'9618',components:[['11','Paper 1 · Theory Fundamentals'],['12','Paper 1 · Theory Fundamentals'],['13','Paper 1 · Theory Fundamentals'],['21','Paper 2 · Problem-solving and Programming'],['22','Paper 2 · Problem-solving and Programming'],['23','Paper 2 · Problem-solving and Programming'],['31','Paper 3 · Advanced Theory'],['32','Paper 3 · Advanced Theory'],['33','Paper 3 · Advanced Theory'],['41','Paper 4 · Practical'],['42','Paper 4 · Practical'],['43','Paper 4 · Practical']]}
-};
-if (typeof window !== 'undefined') window.StudyHubPaperSubjects = SUBJECTS;
+
 
 const $=id=>document.getElementById(id);
 let resource='qp';
