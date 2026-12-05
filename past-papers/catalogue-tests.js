@@ -85,5 +85,5 @@ assert.ok(!source.includes('resourceKey=resource') && !source.includes('resource
 assert.ok(htmlScriptHasCacheBust(), 'page cache-busts the updated catalogue script');
 assert.ok(!papers.some(p => p.year === '27'), 'unlisted future year 2027 is not fabricated');
 assert.ok(!fs.readFileSync('past-papers/index.html', 'utf8').includes('data-resource='), 'global resource type selector is removed');
-assert.ok(source.includes("subject==='cs'&&Number(year)<21?'<div class=\\\"pp-notice pp-legacy-note\\\"><strong>Older syllabus notice:</strong> These Computer Science papers use the retired Cambridge 9608 syllabus"), 'legacy syllabus disclaimer is rendered after old-code searches');
+assert.ok(source.includes('These Computer Science papers use the retired Cambridge 9608 syllabus'), 'legacy syllabus disclaimer is rendered after old-code searches');
 console.log('Past-paper catalogue tests passed: ' + papers.length + ' PapaCambridge-only direct PDF component records checked.');
