@@ -14,6 +14,8 @@ on:
       - "cs/**/*.html"
       - "maths/**/*.html"
       - "physics/**/*.html"
+      - "past-papers/**/*.html"
+      - "past-papers/**/*.js"
       - "index.html"
       - "maths/index.html"
       - "source/maths/src/shell/index.tpl.html"
@@ -77,6 +79,9 @@ jobs:
         run: |
           set -euo pipefail
           find cs -type f -name '*.js' -print0 | xargs -0 -n1 node --check
+
+      - name: Check past-paper finder catalogue
+        run: node past-papers/catalogue-tests.js
 
       - name: Run Paper 2 discovery and practice navigation tests
         run: node cs/navigation-tests.js
