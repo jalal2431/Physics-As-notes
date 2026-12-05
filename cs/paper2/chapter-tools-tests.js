@@ -19,7 +19,7 @@ class Element {
   set innerHTML(value) {
     this._innerHTML = String(value);
     this.children = [];
-    const pattern = /<button type="button" class="practice-option" data-answer="(\\d+)">([\\s\\S]*?)<\\/button>/g;
+    const pattern = /<button type="button" class="practice-option" data-answer="(\d+)">([\s\S]*?)<\/button>/g;
     let match;
     while ((match = pattern.exec(this._innerHTML))) {
       const child = new Element('practice-option');
