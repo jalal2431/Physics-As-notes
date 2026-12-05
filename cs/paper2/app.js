@@ -146,7 +146,7 @@ const REFERENCE=[
 ['Exam Insert examples','TO_UPPER','Converts a CHAR or STRING to uppercase.','UpperText ← TO_UPPER(InputText)'],
 ['Exam Insert examples','TO_LOWER','Converts a CHAR or STRING to lowercase.','LowerText ← TO_LOWER(InputText)'],
 ['Exam Insert examples','IS_NUM','Returns TRUE when a CHAR or STRING represents a valid numeric value.','IF IS_NUM(InputText) THEN'],
-['Exam Insert examples','ASC','Returns the ASCII integer code for a CHAR.','Code ← ASC("A")'],
+['Exam Insert examples','ASC','Returns the ASCII integer code for a CHAR.',"Code ← ASC('A')"],
 ['Exam Insert examples','CHR','Returns the CHAR represented by an ASCII integer code.','Letter ← CHR(65)'],
 ['Exam Insert examples','DAY','Returns the day number from a DATE.','DayNumber ← DAY(Birthday)'],
 ['Exam Insert examples','MONTH','Returns the month number from a DATE.','MonthNumber ← MONTH(Birthday)'],
