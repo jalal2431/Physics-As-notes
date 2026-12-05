@@ -59,19 +59,95 @@ const SECTIONS=[
 ];
 const TOOL_NAMES={'flowchart-studio':'Flowchart studio','array-inspector':'Array inspector','bubble-sort-stepper':'Bubble sort stepper','pseudocode-checker':'Pseudocode syntax checker','pseudocode-workshop':'Pseudocode workshop','test-data-explorer':'Test-data explorer'};
 const REFERENCE=[
-['Declarations','DECLARE Identifier : DataType','Declare a variable before using it. Use INTEGER, REAL, CHAR, STRING, BOOLEAN or DATE as appropriate.'],
-['Assignment','Identifier ← Expression','The arrow assigns the evaluated expression to the variable on the left.'],
-['Input and output','INPUT Identifier · OUTPUT Expression','INPUT obtains a value; OUTPUT displays a value or expression.'],
-['Selection','IF Condition THEN … ELSE … ENDIF','Use selection when the next action depends on a condition. ELSE is optional.'],
-['CASE','CASE OF … OTHERWISE … ENDCASE','Use CASE for a choice between several values or ranges of one expression.'],
-['Count-controlled iteration','FOR Counter ← Start TO End STEP Increment … NEXT Counter','Use FOR when the number of repetitions is known or controlled by a counter.'],
-['Pre-condition iteration','WHILE Condition … ENDWHILE','The condition is checked before each iteration; the body may execute zero times.'],
-['Post-condition iteration','REPEAT … UNTIL Condition','The body executes at least once; the condition is checked at the end.'],
-['Procedure','PROCEDURE Name(Parameters) … ENDPROCEDURE','A procedure performs an action and does not return a value.'],
-['Function','FUNCTION Name(Parameters) RETURNS Type … RETURN Value … ENDFUNCTION','A function returns a value of its declared type.'],
-['Arrays','DECLARE Name : ARRAY[Lower:Upper] OF DataType','An array stores multiple values of one declared element type, accessed by index.'],
-['Records','TYPE RecordName … ENDTYPE','A record groups related fields, which may have different data types.'],
-['Text files','OPENFILE Name FOR READ/WRITE/APPEND · READFILE · WRITEFILE · CLOSEFILE','Use the Cambridge guide and the examination Insert for exact file-operation conventions.']
+/* Presentation and foundational syntax */
+['Conventions','//','Start a comment; the rest of the line is ignored.','// explain the purpose of this step'],
+['Conventions','Identifier','A programmer-chosen name. Begin with a letter; use meaningful names and consistent mixed case.','TotalMarks'],
+['Conventions','←','Assignment arrow. Evaluate the right-hand expression and store the result in the left-hand variable.','Total ← Total + Mark'],
+['Conventions','Literals','Fixed values written directly in the program: integer, real, character, string, Boolean and date values.','42 · 3.5 · "Hello" · TRUE · 25/12/2026'],
+['Declarations','DECLARE','Declares a variable and its data type.','DECLARE Score : INTEGER'],
+['Declarations','CONSTANT','Declares a named value that must not be reassigned.','CONSTANT PassMark = 50'],
+['Declarations','TYPE','Begins a user-defined record type declaration.','TYPE Student'],
+['Declarations','ENDTYPE','Ends a TYPE declaration.','ENDTYPE'],
+['Declarations','ARRAY','Declares an indexed collection of elements of one element type.','DECLARE Marks : ARRAY[1:30] OF INTEGER'],
+['Declarations','OF','Introduces the element type in an array declaration; also appears in CASE OF.','ARRAY[1:5] OF STRING'],
+['Data types','INTEGER','Whole-number values.','DECLARE Count : INTEGER'],
+['Data types','REAL','Numbers that may contain a fractional part.','DECLARE Average : REAL'],
+['Data types','CHAR','A single character.','DECLARE Initial : CHAR'],
+['Data types','STRING','A sequence of characters.','DECLARE Name : STRING'],
+['Data types','BOOLEAN','A logical value: TRUE or FALSE.','DECLARE Passed : BOOLEAN'],
+['Data types','DATE','A calendar date using Cambridge pseudocode date conventions.','DECLARE DueDate : DATE'],
+['Data types','FILE','The AS syllabus lists FILE in its pseudocode data-type list. The guide describes text-file identifiers as filename strings; see the scope note below.','OPENFILE "Data.txt" FOR READ'],
+['Data types','TRUE / FALSE','Boolean literals representing true and false.','IsValid ← (Score >= 50)'],
+['Records and arrays','Record fields','A record groups fields of different types; access a field using dot notation.','StudentRecord.Name ← "Amina"'],
+['Records and arrays','Array index','Select one element using square brackets; 2D arrays use two indexes.','Grid[Row, Column] ← "X"'],
+/* Input, output and control flow */
+['Input and output','INPUT','Reads a value from the keyboard into a variable.','INPUT StudentName'],
+['Input and output','OUTPUT','Displays one or more values or expressions.','OUTPUT "Total: ", Total'],
+['Selection','IF','Begins a conditional statement.','IF Score >= PassMark THEN'],
+['Selection','THEN','Separates an IF condition from its true branch.','IF Found THEN'],
+['Selection','ELSE','Begins the alternative branch of an IF statement.','ELSE'],
+['Selection','ENDIF','Ends an IF statement, including nested IF blocks.','ENDIF'],
+['Selection','CASE','Begins a multi-way selection structure.','CASE OF Grade'],
+['Selection','OTHERWISE','Provides the default CASE branch when no listed label matches.','OTHERWISE : OUTPUT "Invalid"'],
+['Selection','ENDCASE','Ends a CASE structure.','ENDCASE'],
+['Iteration','FOR','Begins a count-controlled loop.','FOR Index ← 1 TO 10'],
+['Iteration','TO','Sets the end value of a FOR loop; also introduces a CASE range.','FOR Index ← 1 TO 10'],
+['Iteration','STEP','Sets the increment or decrement for a FOR loop.','FOR Index ← 10 TO 1 STEP -1'],
+['Iteration','NEXT','Ends a FOR loop and advances its control variable.','NEXT Index'],
+['Iteration','WHILE','Begins a pre-condition loop; the condition is checked before each iteration.','WHILE Count < 10 DO'],
+['Iteration','ENDWHILE','Ends a WHILE loop.','ENDWHILE'],
+['Iteration','REPEAT','Begins a post-condition loop; its body runs at least once.','REPEAT'],
+['Iteration','UNTIL','Ends a REPEAT loop when the condition becomes TRUE.','UNTIL InputValue >= 1'],
+/* Subroutines */
+['Procedures and functions','PROCEDURE','Defines a named routine that performs an action and does not return a value.','PROCEDURE ShowTotal(Amount : INTEGER)'],
+['Procedures and functions','ENDPROCEDURE','Ends a procedure definition.','ENDPROCEDURE'],
+['Procedures and functions','CALL','Calls a procedure.','CALL ShowTotal(Total)'],
+['Procedures and functions','FUNCTION','Defines a routine that returns a value.','FUNCTION Double(Value : INTEGER) RETURNS INTEGER'],
+['Procedures and functions','RETURNS','Declares the return type in a function header.','FUNCTION GetScore() RETURNS INTEGER'],
+['Procedures and functions','RETURN','Returns a value from a function.','RETURN Value * 2'],
+['Procedures and functions','ENDFUNCTION','Ends a function definition.','ENDFUNCTION'],
+['Procedures and functions','BYVAL','Passes a copy of an argument value to a parameter.','PROCEDURE Display(BYVAL Value : INTEGER)'],
+['Procedures and functions','BYREF','Passes a reference; changes through the parameter affect the original variable.','PROCEDURE Update(BYREF Score : INTEGER)'],
+/* Operators: the guide's full Paper 2 operator inventory */
+['Arithmetic operators','+','Addition; also used with strings only where the guide defines the relevant operation.','Total ← A + B'],
+['Arithmetic operators','-','Subtraction or unary negative sign.','Difference ← A - B'],
+['Arithmetic operators','*','Multiplication.','Area ← Width * Height'],
+['Arithmetic operators','/','Division; produces a real-number result.','Average ← Total / Count'],
+['Arithmetic operators','DIV','Integer division: quotient without the fractional part.','Groups ← Items DIV GroupSize'],
+['Arithmetic operators','MOD','Remainder after integer division.','IF Number MOD 2 = 0 THEN'],
+['Relational operators','=','Tests whether two values are equal.','IF Answer = "Y" THEN'],
+['Relational operators','<>','Tests whether two values are not equal.','IF Choice <> "Q" THEN'],
+['Relational operators','<','Tests whether the left value is less than the right value.','IF Score < PassMark THEN'],
+['Relational operators','<=','Tests whether the left value is less than or equal to the right value.','IF Index <= UpperBound THEN'],
+['Relational operators','>','Tests whether the left value is greater than the right value.','IF Age > 17 THEN'],
+['Relational operators','>=','Tests whether the left value is greater than or equal to the right value.','IF Mark >= 50 THEN'],
+['Logical operators','AND','TRUE only when both conditions are TRUE.','IF Age >= 16 AND Age <= 18 THEN'],
+['Logical operators','OR','TRUE when at least one condition is TRUE.','IF Choice = "Y" OR Choice = "y" THEN'],
+['Logical operators','NOT','Reverses a Boolean condition.','IF NOT Found THEN'],
+['String operator','&','Joins strings (concatenation).','FullName ← FirstName & " " & LastName'],
+['Assignment and notation','←','Assignment symbol; not an equality test.','Counter ← Counter + 1'],
+['Grouping and indexing','( )','Group expressions, pass arguments and write function calls.','Result ← (A + B) * C'],
+['Grouping and indexing','[ ]','Declare array bounds and access array elements.','Marks[3]'],
+['Grouping and indexing',',','Separates parameters, arguments, array indexes and output items.','OUTPUT Name, Score'],
+['Grouping and indexing',':','Separates a declared identifier from its type.','DECLARE Age : INTEGER'],
+['Grouping and indexing','.','Selects a named field in a record.','Student.Name'],
+/* Guide functions: exam Insert still takes precedence */
+['Guide built-in functions','LENGTH','Returns the number of characters in a string.','NameLength ← LENGTH(Name)'],
+['Guide built-in functions','MID','Returns part of a string; use the exact argument order supplied by the guide/Insert.','Part ← MID(Text, Start, Count)'],
+['Guide built-in functions','RIGHT','Returns characters from the right-hand end of a string.','Suffix ← RIGHT(Code, 2)'],
+['Guide built-in functions','LCASE','Returns a lowercase version of a string.','Normalised ← LCASE(InputText)'],
+['Guide built-in functions','UCASE','Returns an uppercase version of a string.','Normalised ← UCASE(InputText)'],
+['Guide built-in functions','INT','Converts a numeric value to an integer according to the guide definition.','WholePart ← INT(Value)'],
+['Guide built-in functions','RAND','Generates a random integer using the guide-defined argument form.','Die ← RAND(6)'],
+/* AS text-file operations */
+['Text-file operations','OPENFILE','Opens a text file in one mode before file operations.','OPENFILE "Input.txt" FOR READ'],
+['Text-file operations','READ','File mode for reading existing text-file lines.','OPENFILE FileName FOR READ'],
+['Text-file operations','WRITE','File mode for writing; existing file contents are replaced.','OPENFILE FileName FOR WRITE'],
+['Text-file operations','APPEND','File mode for adding data after existing contents.','OPENFILE FileName FOR APPEND'],
+['Text-file operations','READFILE','Reads the next line of an open text file into a STRING variable.','READFILE FileName, LineText'],
+['Text-file operations','WRITEFILE','Writes data as a line to an open text file.','WRITEFILE FileName, LineText'],
+['Text-file operations','EOF','Returns TRUE when no more lines remain to be read from the open text file.','WHILE NOT EOF(FileName)'],
+['Text-file operations','CLOSEFILE','Closes an open text file when file operations are complete.','CLOSEFILE FileName']
 ];
 const DEFINITIONS=[
 ['Abstraction','Removing irrelevant detail while keeping the information needed for a stated purpose.'],
@@ -126,7 +202,9 @@ function renderPractice(){
 function renderReference(){
  const q=($('p2-ref-search').value||'').trim().toLowerCase();
  const rows=REFERENCE.filter(x=>!q||x.join(' ').toLowerCase().includes(q));
- $('p2-reference-list').innerHTML=rows.map(x=>'<article class="card"><h3>'+esc(x[0])+'</h3><p><code>'+esc(x[1])+'</code></p><p>'+esc(x[2])+'</p></article>').join('')||'<div class="empty">No matching syntax items.</div>';
+ const groups=[];
+ rows.forEach(x=>{let g=groups.find(y=>y.name===x[0]);if(!g){g={name:x[0],items:[]};groups.push(g);}g.items.push(x);});
+ $('p2-reference-list').innerHTML=groups.map(g=>'<section class="section ref-group"><h3>'+esc(g.name)+' <span class="tag">'+g.items.length+'</span></h3><div class="grid">'+g.items.map(x=>'<article class="card"><h4>'+esc(x[1])+'</h4><p><code>'+esc(x[2])+'</code></p><p>'+esc(x[3])+'</p></article>').join('')+'</div></section>').join('')||'<div class="empty">No matching syntax items.</div>';
 }
 function renderDefinitions(){
  $('p2-definitions').innerHTML=DEFINITIONS.map(x=>'<article class="card"><h3>'+esc(x[0])+'</h3><p>'+esc(x[1])+'</p></article>').join('');
