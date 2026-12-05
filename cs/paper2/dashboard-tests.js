@@ -20,6 +20,17 @@ assert.ok(p1App.includes("function toolCount(c){return Array.isArray(c.labs)?c.l
 
 const p2Tabs = ['Dashboard', 'Syllabus tracker', 'Pseudocode reference', 'Pseudocode workshop', 'Definitions', 'Interactive tools', 'Practice', 'Worksheets', 'Past papers', 'Revise', 'Bookmarks', 'Progress &amp; backup', 'Account'];
 for (const label of p2Tabs) assert.ok(p2.includes(label), 'Paper 2 dashboard missing tab: ' + label);
+const referenceSource = p2App.slice(p2App.indexOf('const REFERENCE=['), p2App.indexOf('\\nconst DEFINITIONS='));
+assert.ok(referenceSource.length > 0, 'Paper 2 must define a dedicated pseudocode reference catalogue');
+const referenceKeywords = ['DECLARE','CONSTANT','TYPE','ENDTYPE','ARRAY','INTEGER','REAL','CHAR','STRING','BOOLEAN','DATE','PROCEDURE','ENDPROCEDURE','FUNCTION','RETURNS','ENDFUNCTION','BYVAL','BYREF','CALL','RETURN','INPUT','OUTPUT','IF','THEN','ELSE','ENDIF','CASE','OF','OTHERWISE','ENDCASE','FOR','TO','STEP','NEXT','REPEAT','UNTIL','WHILE','ENDWHILE','OPENFILE','READ','WRITE','APPEND','READFILE','WRITEFILE','CLOSEFILE'];
+for (const keyword of referenceKeywords) assert.ok(referenceSource.includes(",'"+keyword+"'"), 'Pseudocode reference missing Paper 2 keyword: '+keyword);
+const referenceOperators = ['+','-','*','/','DIV','MOD','=','<>','<','<=','>','>=','AND','OR','NOT','&','←'];
+for (const operator of referenceOperators) assert.ok(referenceSource.includes(",'"+operator+"'"), 'Pseudocode reference missing operator: '+operator);
+for (const fn of ['LENGTH','MID','RIGHT','LCASE','UCASE','INT','RAND','EOF']) assert.ok(referenceSource.includes(",'"+fn+"'"), 'Pseudocode reference missing guide function: '+fn);
+assert.ok(referenceSource.includes(",'FILE'") && referenceSource.includes("syllabus lists FILE"), 'Reference must transparently explain the syllabus/guide FILE terminology mismatch');
+assert.ok(p2.includes('Official 2027–2029 pseudocode guide') && p2.includes('Official 2027–2029 syllabus'), 'Pseudocode reference must link its primary Cambridge sources');
+assert.ok(p2.includes('not required to write pseudocode for stack, queue or linked-list structures'), 'Reference must not imply AS candidates must write ADT implementation pseudocode');
+assert.ok(p2App.includes('groups.map(g=>') && p2App.includes('x[3]'), 'Pseudocode reference must render grouped searchable entries with explanations');
 for (const path of ['section-9.html','section-10.html','section-11.html','section-12.html']) {
   assert.ok(fs.existsSync('cs/paper2/' + path), 'Missing Paper 2 section page: ' + path);
   assert.ok(p2App.includes("href:'" + path + "'"), 'Paper 2 dashboard data must link to ' + path);
