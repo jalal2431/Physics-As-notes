@@ -55,9 +55,9 @@ const SECTIONS=[
 'Choose normal, abnormal and extreme test data for stated validation rules.',
 'Explain corrective, adaptive and perfective maintenance and regression testing.',
 'Explain how test and debugging activities expose and help avoid faults.'
-],tools:['test-data-explorer'],draft:true}
+],tools:['test-data-explorer','scenario-practice'],draft:true}
 ];
-const TOOL_NAMES={'flowchart-studio':'Flowchart studio','array-inspector':'Array inspector','bubble-sort-stepper':'Bubble sort stepper','pseudocode-checker':'Pseudocode syntax checker','pseudocode-workshop':'Pseudocode workshop','test-data-explorer':'Test-data explorer'};
+const TOOL_NAMES={'flowchart-studio':'Flowchart studio','array-inspector':'Array inspector','bubble-sort-stepper':'Bubble sort stepper','pseudocode-checker':'Pseudocode syntax checker','pseudocode-workshop':'Pseudocode workshop','test-data-explorer':'Test-data explorer','scenario-practice':'Scenario practice'};
 const REFERENCE=[
 /* Presentation and foundational syntax */
 ['Conventions','//','Start a comment; the rest of the line is ignored.','// explain the purpose of this step'],
