@@ -51,6 +51,11 @@ assert.ok(subjects.cs.components.some(([code]) => code === '22'), 'Computer Scie
 assert.ok(papers.some(p => p.subject === 'physics' && p.component === '31' && p.ms), 'Physics practical mark scheme is indexed');
 assert.ok(papers.some(p => p.subject === 'physics' && p.component === '35'), 'Physics variant 35 is selectable');
 assert.ok(papers.some(p => p.subject === 'cs' && p.component === '22' && p.insert?.endsWith('/9618_s24_in_22.pdf')), 'Computer Science insert uses direct PDF filename');
+assert.ok(papers.some(p => p.subject === 'cs' && p.year === '21' && p.session === 's' && p.component === '43'), 'Computer Science 9618 first examination year is indexed');
+assert.ok(papers.some(p => p.subject === 'cs' && p.year === '22' && p.session === 'w' && p.insert?.endsWith('/9618_w22_in_23.pdf')), 'Computer Science 2022 October/November insert is indexed');
+assert.ok(papers.some(p => p.subject === 'cs' && p.year === '23' && p.session === 'w' && p.component === '33'), 'Computer Science 2023 October/November is indexed');
+assert.ok(papers.some(p => p.subject === 'cs' && p.year === '24' && p.session === 'w' && p.component === '43'), 'Computer Science 2024 October/November is indexed');
+assert.ok(papers.some(p => p.subject === 'cs' && p.year === '25' && p.session === 'w' && p.component === '43'), 'Computer Science 2025 October/November is indexed');
 assert.ok(!source.includes('www.cambridgeinternational.org'), 'Cambridge-hosted URLs are removed');
 assert.ok(!source.includes('externalArchiveCard'), 'archive landing-page links are not rendered as paper results');
 assert.ok(!source.includes('getExternalArchiveLinks'), 'archive-page routing is removed');
