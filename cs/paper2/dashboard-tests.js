@@ -60,7 +60,7 @@ assert.ok(p2.includes('href="workshop.html"'), 'Paper 2 navigation must expose t
 assert.ok(p2.includes('Use the pseudocode workshop to write, run and trace complete programs.'), 'Paper 2 help must accurately describe the published pseudocode workshop');
 assert.ok(p2.includes('separate workshop to execute supported Paper 2 pseudocode') && p2.includes('href="workshop.html">Open executable workshop</a>'), 'Paper 2 dashboard must link to the executable workshop and describe its bounded runtime');
 assert.ok(!p2.includes('execution engine and debugger are still in development') && !p2.includes('Preview · no program execution yet'), 'Paper 2 dashboard must not show obsolete pre-runtime status');
-assert.ok(read('cs/paper2/section-11.html').includes('The separate <a href="workshop.html">Pseudocode Workshop</a> now provides bounded execution'), 'Section 11 must point students to the published runtime workshop');
+assert.ok(read('cs/paper2/section-11.html').includes('The separate <a href="workshop.html">Pseudocode Workshop</a> provides bounded execution'), 'Section 11 must point students to the published runtime workshop');
 assert.ok(!p2.includes('The pseudocode workshop is not yet available'), 'Paper 2 help must not describe the published workshop as unavailable');
 assert.ok(read('cs/paper2/section-11.html').includes('href="workshop.html"'), 'Section 11 must link to the full pseudocode workshop');
 assert.ok(p2.includes('103 original exam-style questions'), 'Paper 2 dashboard must disclose the total original practice bank size');
