@@ -24,7 +24,8 @@ if (typeof window !== 'undefined') window.StudyHubPaperSubjects = SUBJECTS;
 const ARCHIVES = {
  maths:{code:'9709',label:'Mathematics',firstYear:2001,lastYear:2025,url:'https://educateachange.com/past-papers/as-a-level/mathematics-9709/',e2a:true},
  physics:{code:'9702',label:'Physics',firstYear:2002,lastYear:2025,url:'https://educateachange.com/past-papers/as-a-level/physics-9702/',e2a:true},
- cs:{code:'9618',label:'Computer Science',firstYear:2021,lastYear:2025,url:'https://educateachange.com/past-papers/as-a-level/computer-science-for-first-examination-in-2021-9618/',e2a:true}
+ cs:{code:'9618',label:'Computer Science',firstYear:2021,lastYear:2025,url:'https://educateachange.com/past-papers/as-a-level/computer-science-for-first-examination-in-2021-9618/',e2a:true},
+ csLegacy:{code:'9608',label:'Computer Science · previous syllabus',firstYear:2015,lastYear:2020,url:'https://educateachange.com/past-papers/as-a-level/computer-science-9608/',e2a:false}
 };
 if (typeof window !== 'undefined') window.StudyHubPaperArchives = ARCHIVES;
 const $=id=>document.getElementById(id);
@@ -32,7 +33,8 @@ let resource='qp';
 function updateComponents(){const subject=$('subject').value,select=$('component');select.innerHTML='<option value="all">All available papers</option>'+SUBJECTS[subject].components.map(([code,label])=>'<option value="'+code+'">'+code+' · '+label+'</option>').join('');}
 function resourceLinks(p){const docs=[['qp','Question paper'],['ms','Mark scheme'],['insert','Insert']];return docs.filter(([key])=>p[key]&&(resource==='all'||resource===key||(resource==='in'&&key==='insert'))).map(([key,label])=>'<a class="pp-doc '+(key==='qp'?'primary':'')+'" href="'+p[key]+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>').join('')+(p.qp&&p.ms&&(resource==='all'||resource==='qp'||resource==='ms')?'<button class="pp-doc" type="button" data-open-both="'+p.subject+'-'+p.component+'">Open both ↗</button>':'');}
 function getExternalArchiveLinks(subject,year,session,component){
- const archive=ARCHIVES[subject],numericYear=2000+Number(year);
+ const numericYear=2000+Number(year);
+ const archive=subject==='cs'&&numericYear>=ARCHIVES.csLegacy.firstYear&&numericYear<=ARCHIVES.csLegacy.lastYear?ARCHIVES.csLegacy:ARCHIVES[subject];
  if(!archive||numericYear<archive.firstYear||numericYear>archive.lastYear)return null;
  const sessionPath={m:'fm',s:'mj',w:'on'}[session];
  const sessionSlug={m:'feb-mar',s:'may-june',w:'oct-nov'}[session];
@@ -40,17 +42,19 @@ function getExternalArchiveLinks(subject,year,session,component){
  const yearUrl=archive.url+numericYear+'/';
  const sessionUrl=yearUrl+sessionSlug+'/';
  const componentUrl=component==='all'?sessionUrl:sessionUrl+'component-'+component+'/';
- const e2aUrl='https://e2alearning.com/past-papers/caie/as-a-level/'+archive.code+'/'+numericYear+'/'+sessionPath;
- return {yearUrl,sessionUrl,componentUrl,e2aUrl};
+ const e2aUrl=archive.e2a?'https://e2alearning.com/past-papers/caie/as-a-level/'+archive.code+'/'+numericYear+'/'+sessionPath:'';
+ return {yearUrl,sessionUrl,componentUrl,e2aUrl,legacy:archive.code==='9608'};
 }
 if (typeof window !== 'undefined') window.StudyHubPaperArchiveLinks = getExternalArchiveLinks;
 function externalArchiveCard(subject,year,session,component){
- const archive=ARCHIVES[subject],numericYear=2000+Number(year),links=getExternalArchiveLinks(subject,year,session,component);
- if(!archive||!links)return '';
+ const numericYear=2000+Number(year),links=getExternalArchiveLinks(subject,year,session,component);
+ if(!links)return '';
+ const archive=links.legacy?ARCHIVES.csLegacy:ARCHIVES[subject];
  const sessionLabel={m:'February / March',s:'May / June',w:'October / November'}[session];
  const componentLabel=component==='all'?'all components':'component '+component;
  const primaryLabel=component==='all'?'Open session archive ↗':'Open selected component ↗';
- return '<article class="pp-result pp-external" data-subject="'+subject+'"><div class="pp-result-top"><div><div class="pp-code">EDUCATE A CHANGE · '+archive.code+'</div><h3>'+archive.label+' · '+numericYear+'</h3></div><span class="pp-pill">EXTERNAL SOURCE</span></div><p>'+sessionLabel+' · '+componentLabel+'. The component page groups the matching question paper and mark scheme, with inserts or other resources where listed. If that exact component is not indexed, use the session page. These are archive pages, not Cambridge-hosted direct PDF URLs.</p><div class="pp-docs">'+(component==='all'?'':'<a class="pp-doc primary" href="'+links.componentUrl+'" target="_blank" rel="noopener noreferrer">'+primaryLabel+'</a>')+'<a class="pp-doc '+(component==='all'?'primary':'')+'" href="'+links.sessionUrl+'" target="_blank" rel="noopener noreferrer">Browse this session ↗</a><a class="pp-doc" href="'+links.e2aUrl+'" target="_blank" rel="noopener noreferrer">Alternative archive ↗</a><a class="pp-doc" href="'+archive.url+'" target="_blank" rel="noopener noreferrer">Full subject archive ↗</a></div></article>';
+ const warning=links.legacy?'<strong>Legacy syllabus notice:</strong> this is 9608, not the current 9618 syllabus. Use it only as additional practice; content and assessment may differ. ':'');
+ return '<article class="pp-result pp-external" data-subject="'+subject+'"><div class="pp-result-top"><div><div class="pp-code">EDUCATE A CHANGE · '+archive.code+'</div><h3>'+archive.label+' · '+numericYear+'</h3></div><span class="pp-pill">EXTERNAL SOURCE</span></div><p>'+warning+sessionLabel+' · '+componentLabel+'. The component page groups the matching question paper and mark scheme, with inserts or other resources where listed. If that exact component is not indexed, use the session page. These are archive pages, not Cambridge-hosted direct PDF URLs.</p><div class="pp-docs">'+(component==='all'?'':'<a class="pp-doc primary" href="'+links.componentUrl+'" target="_blank" rel="noopener noreferrer">'+primaryLabel+'</a>')+'<a class="pp-doc '+(component==='all'?'primary':'')+'" href="'+links.sessionUrl+'" target="_blank" rel="noopener noreferrer">Browse this session ↗</a>'+(links.e2aUrl?'<a class="pp-doc" href="'+links.e2aUrl+'" target="_blank" rel="noopener noreferrer">Alternative archive ↗</a>':'')+'<a class="pp-doc" href="'+archive.url+'" target="_blank" rel="noopener noreferrer">Full subject archive ↗</a></div></article>';
 }
 function search(e){if(e)e.preventDefault();const subject=$('subject').value,year=$('year').value.trim(),session=$('session').value,component=$('component').value;const s=SUBJECTS[subject];if(!/^\d{2}$/.test(year)){$('year').setAttribute('aria-invalid','true');$('result-summary').textContent='Enter the last two digits of the year, for example 24.';$('results').innerHTML='<div class="pp-empty"><h3>Check the year</h3><p>Please enter exactly two digits, such as 24 for 2024.</p></div>';$('year').focus();return;}$('year').removeAttribute('aria-invalid');
  const resourceKey=resource==='in'?'insert':resource;const matches=CATALOGUE.filter(p=>p.subject===subject&&p.year===year&&p.session===session&&(component==='all'||p.component===component)&&(resource==='all'||Boolean(p[resourceKey])));
