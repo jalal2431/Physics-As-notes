@@ -3,7 +3,7 @@
 
 **Exam target:** May/June 2027  
 **Syllabus:** 2027–2029 (latest published update: Version 2, December 2025)  
-**Status:** Editorial pass complete; internal syllabus coverage and notes-only answerability checks passed; external review pending  
+**Status:** Editorial pass and internal syllabus coverage/answerability checks passed; online cross-check against the official guide and recent Paper 2 Inserts completed; external teacher review unavailable; live browser acceptance deferred at owner's request
 **Research source:** `cs/paper2/RESEARCH.md`, Sections 1–18, 25–26 and 31  
 **Pseudocode authority:** Cambridge 9618 Pseudocode Guide for Teachers for examinations in 2027–2029.
 
