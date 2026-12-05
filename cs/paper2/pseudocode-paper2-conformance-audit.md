@@ -3,7 +3,7 @@
 **Target:** 2027–2029 syllabus, Paper 2, May/June 2027 preparation
 **Scope:** Pseudocode syntax and the AS features needed by syllabus Sections 9–12
 **Authority:** Official 2027–2029 syllabus (latest linked update: Version 2, December 2025) and official 2027–2029 Pseudocode Guide for Teachers (Version 1, September 2024)
-**Current status (2026-12-05):** Paper 2 lexer, parser, static semantic analyser and bounded interpreter are implemented. The published workshop supports run-to-completion execution, input/output, arrays, records, procedures/functions, virtual text files and recorded-trace review within the documented AS subset. The FILE terminology mismatch remains unresolved. See [`PSEUDOCODE_RUNTIME_ACCEPTANCE.md`](PSEUDOCODE_RUNTIME_ACCEPTANCE.md) for the current runtime matrix and release limitations. Browser/mobile/keyboard acceptance and external teacher review remain open.
+**Current status (2026-12-05):** Paper 2 lexer, parser, static semantic analyser and bounded interpreter are implemented. The published workshop supports run-to-completion execution, input/output, arrays, records, procedures/functions, virtual text files and recorded-trace review within the documented AS subset. The FILE terminology mismatch remains unresolved. See [`PSEUDOCODE_RUNTIME_ACCEPTANCE.md`](PSEUDOCODE_RUNTIME_ACCEPTANCE.md) for the current runtime matrix and release limitations. Live browser/mobile/keyboard acceptance is intentionally deferred at the owner's request. External teacher review is unavailable; recent public question papers, mark schemes, Inserts and examiner-report observations are used as independent online cross-checks alongside the official syllabus and guide.
 
 
 
