@@ -12,9 +12,26 @@ class Element {
     this.disabled = false;
     this.style = {};
     this.listeners = {};
+    this.dataset = {};
+    this.classList = { add: (...names) => { this.classes ||= new Set(); names.forEach(name => this.classes.add(name)); } };
+    this.children = [];
   }
+  set innerHTML(value) {
+    this._innerHTML = String(value);
+    this.children = [];
+    const pattern = /<button type="button" class="practice-option" data-answer="(\\d+)">([\\s\\S]*?)<\\/button>/g;
+    let match;
+    while ((match = pattern.exec(this._innerHTML))) {
+      const child = new Element('practice-option');
+      child.dataset.answer = match[1];
+      child.addEventListener = Element.prototype.addEventListener;
+      this.children.push(child);
+    }
+  }
+  get innerHTML() { return this._innerHTML || ''; }
   setAttribute(name, value) { (this.attributes ||= {})[name] = String(value); }
   append(...nodes) { this.children = [...(this.children || []), ...nodes]; }
+  querySelectorAll(selector) { return selector === 'button' ? this.children : []; }
   addEventListener(type, callback) {
     (this.listeners[type] ||= []).push(callback);
   }
@@ -85,4 +102,15 @@ assert.ok(progress.p2s12.includes('test-data-explorer'), 'interacting with the e
 assert.equal(progress.p2s12.filter(x => x === 'test-data-explorer').length, 1, 'tool-use tracking must not duplicate entries');
 assert.match(elements['s12-practice-question'].textContent, /hospital has fixed legal requirements/, 'scenario trainer should load its first scenario');
 assert.match(elements['s12-practice-count'].textContent, /Question 1 of 12/, 'scenario trainer should show session progress');
+const correctAnswers = [0,1,2,1,1,0,2,0,1,2,1,2];
+for (let i = 0; i < correctAnswers.length; i++) {
+  const option = elements['s12-practice-options'].children[correctAnswers[i]];
+  assert.ok(option, 'each question should render four answer buttons');
+  option.dispatch('click');
+  assert.match(elements['s12-practice-count'].textContent, new RegExp('Score ' + (i + 1) + '/' + (i + 1) + ' correct'), 'correct answer should update the session score');
+  elements['s12-practice-next'].dispatch('click');
+}
+assert.match(elements['s12-practice-count'].textContent, /12 \/ 12 correct/, 'trainer should show the final score');
+const completedProgress = JSON.parse(localStorage.getItem('cs-sim'));
+assert.ok(completedProgress.p2s12.includes('scenario-practice'), 'finishing the trainer should record tool use');
 console.log('Section 12 test-data explorer behaviour checks passed.');
