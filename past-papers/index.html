@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Past Paper Finder · StudyHub</title>
+<meta name="description" content="Find Cambridge AS and A Level Mathematics, Physics and Computer Science past papers and mark schemes. Open official PDFs directly.">
+<meta name="theme-color" content="#090b14">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../platform/platform.css">
+<style>
+:root{--pp-bg:#090d18;--pp-panel:#111a2d;--pp-line:#283a55;--pp-text:#edf4ff;--pp-muted:#9eacc4;--pp-cyan:#48e5e0;--pp-violet:#a78bfa;--pp-lime:#c4f36b;--pp-pink:#f28acb}
+body{background:var(--pp-bg);color:var(--pp-text);padding-bottom:3rem}
+body:before{background:radial-gradient(760px 430px at 12% -12%,#214e6380,transparent 65%),radial-gradient(620px 460px at 92% 4%,#5b328b55,transparent 64%),linear-gradient(145deg,#090d18,#0b1020 58%,#0a111b)}
+body:after{opacity:.18;background-size:36px 36px;mask-image:linear-gradient(#000,transparent 78%)}
+.pp-wrap{max-width:1160px;margin:0 auto}
+.pp-nav{display:flex;align-items:center;gap:1rem;padding:1rem 0;border-bottom:1px solid #26344b}
+.pp-brand{display:flex;align-items:center;gap:.65rem;color:var(--pp-text);text-decoration:none;font:700 1.08rem 'Space Grotesk',sans-serif}
+.pp-brand-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--pp-cyan),#7c7cff 62%,var(--pp-pink));color:#08111d;box-shadow:0 0 28px #48e5e044}
+.pp-navlinks{margin-left:auto;display:flex;gap:.4rem;flex-wrap:wrap}.pp-navlinks a{color:var(--pp-muted);text-decoration:none;padding:.45rem .75rem;border-radius:999px;font-size:.86rem}.pp-navlinks a:hover,.pp-navlinks a[aria-current=page]{color:var(--pp-text);background:#ffffff10}
+.pp-hero{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);gap:1.4rem;align-items:center;margin:1.4rem 0 1rem;padding:clamp(1.3rem,4vw,2.4rem);border:1px solid #314760;border-radius:26px;background:linear-gradient(120deg,#14263b 0%,#171b36 58%,#211a38 100%);box-shadow:0 24px 70px #0005}
+.pp-hero:after{content:"";position:absolute;width:320px;height:320px;right:-130px;top:-170px;border:1px solid #48e5e044;border-radius:50%;box-shadow:0 0 0 25px #48e5e00b,0 0 0 55px #a78bfa0b,0 0 0 85px #f28acb08;pointer-events:none}
+.pp-hero-copy{position:relative;z-index:1}.pp-kicker{font:700 .72rem 'JetBrains Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--pp-cyan)}
+.pp-hero h1{font:700 clamp(2.2rem,5.2vw,3.8rem)/1.02 'Space Grotesk',sans-serif;letter-spacing:-.045em;max-width:12ch;margin:.55rem 0 .8rem}
+.pp-hero p{color:#bfcee3;max-width:58ch;margin:0;font-size:1rem}
+.pp-hero-tags{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.2rem}.pp-pill{border:1px solid #ffffff20;border-radius:99px;padding:.3rem .65rem;background:#09111b70;color:#d5e5f5;font:600 .7rem 'JetBrains Mono',monospace}
+.pp-art{width:100%;max-width:390px;justify-self:end;position:relative;z-index:1}.pp-art svg{width:100%;height:auto;display:block;filter:drop-shadow(0 20px 24px #0007)}
+.pp-stage{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:1.2rem 0 .7rem;color:var(--pp-muted);font:600 .72rem 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase}
+.pp-stage b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--pp-cyan),var(--pp-violet));color:#08111d}
+.pp-finder{display:grid;grid-template-columns:1.1fr .75fr 1fr 1fr;gap:.85rem;padding:1.1rem;border:1px solid var(--pp-line);border-radius:22px;background:linear-gradient(145deg,#121d31,#101728);box-shadow:0 18px 50px #0004}
+.pp-field{display:grid;gap:.38rem;min-width:0}.pp-field label{font:700 .68rem 'JetBrains Mono',monospace;letter-spacing:.09em;color:#aebed4;text-transform:uppercase}
+.pp-field select,.pp-field input{width:100%;min-width:0;min-height:48px;border:1px solid #344862;border-radius:12px;background:#0a1423;color:var(--pp-text);padding:.7rem .8rem;font:600 .92rem Inter,system-ui,sans-serif}
+.pp-field select:focus-visible,.pp-field input:focus-visible{outline:2px solid var(--pp-cyan);outline-offset:2px}
+.pp-year-wrap{position:relative}.pp-year-wrap:after{content:"’";position:absolute;right:13px;top:8px;color:#6f849e;font:700 1.4rem 'JetBrains Mono';pointer-events:none}
+.pp-resource-row{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap;border-top:1px solid #26374e;padding-top:.85rem;margin-top:.1rem}
+.pp-resource-options{display:flex;gap:.45rem;flex-wrap:wrap}.pp-resource{border:1px solid #344862;background:#0b1524;color:#b6c6db;border-radius:999px;padding:.52rem .8rem;font:650 .78rem Inter,system-ui,sans-serif;cursor:pointer}.pp-resource[aria-pressed=true]{color:#08111d;background:linear-gradient(110deg,var(--pp-cyan),#9be7d5);border-color:transparent;box-shadow:0 0 20px #48e5e022}
+.pp-search{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:46px;border:0;border-radius:12px;padding:.7rem 1.1rem;background:linear-gradient(110deg,#48e5e0,#9ee8b4 55%,#c4f36b);color:#08111d;font:800 .9rem Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 28px #48e5e026;transition:transform .16s,box-shadow .16s}.pp-search:hover{transform:translateY(-2px);box-shadow:0 12px 34px #48e5e044}
+.pp-shortcuts{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin:.85rem 0 1.4rem;color:var(--pp-muted);font-size:.8rem}.pp-shortcuts a{color:#8de8e4;text-decoration:none}.pp-shortcuts a:hover{text-decoration:underline}
+.pp-results-head{display:flex;align-items:end;justify-content:space-between;gap:1rem;margin:1.6rem 0 .7rem}.pp-results-head h2{font:700 1.45rem 'Space Grotesk',sans-serif;margin:0}.pp-results-head p{margin:.25rem 0 0;color:var(--pp-muted);font-size:.84rem}
+.pp-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+.pp-result{--accent:var(--pp-cyan);position:relative;overflow:hidden;display:flex;flex-direction:column;gap:.7rem;min-width:0;padding:1rem 1.05rem;border:1px solid #2b405b;border-radius:18px;background:linear-gradient(145deg,#14243a,#101a2b 78%);transition:transform .18s,border-color .18s}
+.pp-result:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--accent);box-shadow:0 0 20px var(--accent)}
+.pp-result[data-subject=maths]{--accent:#b5a1ff}.pp-result[data-subject=physics]{--accent:#68c9ff}.pp-result[data-subject=cs]{--accent:#8ee7a4}
+.pp-result:hover{transform:translateY(-2px);border-color:var(--accent)}
+.pp-result-top{display:flex;justify-content:space-between;gap:.7rem;align-items:flex-start}.pp-code{font:700 .73rem 'JetBrains Mono',monospace;color:var(--accent);letter-spacing:.08em}.pp-result h3{font:700 1.08rem 'Space Grotesk',sans-serif;margin:.15rem 0 0}.pp-result p{color:var(--pp-muted);font-size:.82rem;margin:0}
+.pp-docs{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:auto}.pp-doc{display:inline-flex;align-items:center;gap:.35rem;padding:.5rem .7rem;border:1px solid #3b536e;border-radius:10px;background:#0a1524;color:#dceaf8;text-decoration:none;font-size:.78rem;font-weight:700}.pp-doc:hover{border-color:var(--accent);color:white;background:#16283d}.pp-doc.primary{border-color:transparent;background:var(--accent);color:#091421}
+.pp-doc.disabled{opacity:.4;cursor:not-allowed;text-decoration:none}
+.pp-empty{grid-column:1/-1;padding:1.2rem 1.3rem;border:1px dashed #3b536e;border-radius:18px;background:#101a2b;color:#c0cee1}
+.pp-empty h3{font:700 1.05rem 'Space Grotesk';margin:0 0 .35rem}.pp-empty p{margin:.25rem 0;color:var(--pp-muted);font-size:.88rem}.pp-empty a{color:var(--pp-cyan)}
+.pp-notice{margin:1rem 0;padding:.9rem 1rem;border:1px solid #3b536e;border-radius:14px;background:#111e30;color:#b9c9dd;font-size:.82rem}.pp-notice strong{color:#e6f1ff}
+.pp-footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-top:1px solid #26374e;margin-top:2rem;padding:1.2rem 0;color:#8e9fb7;font-size:.78rem}.pp-footer a{color:#a7d9e2}
+@media(max-width:800px){.pp-hero{grid-template-columns:1fr}.pp-art{max-width:300px;justify-self:center;margin-top:.2rem}.pp-finder{grid-template-columns:repeat(2,minmax(0,1fr))}.pp-resource-row{align-items:stretch}.pp-search{flex:1}}
+@media(max-width:560px){.pp-nav{align-items:flex-start;flex-wrap:wrap}.pp-navlinks{margin-left:0;width:100%}.pp-finder{grid-template-columns:1fr}.pp-results{grid-template-columns:1fr}.pp-hero{padding:1.25rem}.pp-art{max-width:260px}.pp-resource-row{display:grid}.pp-resource-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.pp-resource{width:100%}.pp-results-head{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="pp-wrap">
+<header class="pp-nav"><a class="pp-brand" href="../index.html"><span class="pp-brand-mark">↗</span>StudyHub <span style="color:#8196b2;font-weight:500">/ Past papers</span></a><nav class="pp-navlinks" aria-label="Main navigation"><a href="../index.html">Home</a><a href="../resources.html">Resources</a><a href="./index.html" aria-current="page">Past papers</a></nav></header>
+<main id="main" tabindex="-1">
+<section class="pp-hero">
+<div class="pp-hero-copy"><div class="pp-kicker">Cambridge · AS &amp; A Level</div><h1>Your paper.<br>One search away.</h1><p>Skip the folder maze. Choose your subject, series and component to jump straight to the official PDF whenever it is publicly available.</p><div class="pp-hero-tags"><span class="pp-pill">9709 · MATHEMATICS</span><span class="pp-pill">9702 · PHYSICS</span><span class="pp-pill">9618 · COMPUTER SCIENCE</span></div></div>
+<div class="pp-art" aria-hidden="true"><svg viewBox="0 0 420 280" fill="none"><defs><linearGradient id="paperGlow" x1="65" y1="35" x2="350" y2="250"><stop stop-color="#48e5e0"/><stop offset=".55" stop-color="#a78bfa"/><stop offset="1" stop-color="#f28acb"/></linearGradient><linearGradient id="sheet" x1="100" y1="35" x2="290" y2="245"><stop stop-color="#f5fbff"/><stop offset="1" stop-color="#b9c9e2"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="10"/></filter></defs><circle cx="215" cy="140" r="112" stroke="#48e5e0" stroke-opacity=".18" stroke-dasharray="3 8"/><circle cx="215" cy="140" r="82" stroke="#a78bfa" stroke-opacity=".24"/><path d="M82 224L330 42" stroke="url(#paperGlow)" stroke-width="2" stroke-dasharray="4 8" opacity=".7"/><g transform="rotate(-9 204 139)"><rect x="116" y="35" width="170" height="214" rx="14" fill="#48e5e0" opacity=".2" filter="url(#glow)"/><rect x="116" y="35" width="170" height="214" rx="14" fill="url(#sheet)" stroke="#fff" stroke-opacity=".75"/><rect x="134" y="56" width="134" height="24" rx="6" fill="#17263b"/><text x="145" y="72" fill="#48e5e0" font-size="10" font-family="monospace" font-weight="700">EXAM SERIES</text><path d="M137 101H264M137 113H250M137 125H258" stroke="#7c8da7" stroke-width="4" stroke-linecap="round" opacity=".55"/><rect x="137" y="144" width="58" height="54" rx="7" fill="#d7e4f2"/><path d="M145 184L157 166L168 174L185 153" stroke="#5b70a0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M208 151H260M208 163H250M208 175H256M137 211H264" stroke="#8a9bb3" stroke-width="4" stroke-linecap="round" opacity=".5"/></g><g><circle cx="320" cy="194" r="36" fill="#152b3e" stroke="#48e5e0" stroke-opacity=".7"/><path d="M308 194L317 203L334 183" stroke="#8ee7a4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="98" cy="75" r="5" fill="#f28acb"/><circle cx="342" cy="82" r="4" fill="#a78bfa"/><circle cx="78" cy="190" r="3" fill="#48e5e0"/></g></svg></div>
+</section>
+<div class="pp-stage"><b>1</b> Set your paper <span style="opacity:.5">━━━━━━━━</span> <b>2</b> Open the PDF</div>
+<form class="pp-finder" id="finder">
+<div class="pp-field"><label for="subject">Subject</label><select id="subject" name="subject"><option value="cs">Computer Science · 9618</option><option value="physics">Physics · 9702</option><option value="maths">Mathematics · 9709</option></select></div>
+<div class="pp-field"><label for="year">Year · last two digits</label><div class="pp-year-wrap"><input id="year" name="year" inputmode="numeric" pattern="[0-9]{2}" maxlength="2" placeholder="24" value="24" aria-describedby="year-help"></div></div>
+<div class="pp-field"><label for="session">Exam session</label><select id="session" name="session"><option value="s">May / June</option><option value="w">October / November</option><option value="m">February / March</option><option value="spec">Specimen</option></select></div>
+<div class="pp-field"><label for="component">Paper / component</label><select id="component" name="component"><option value="all">All available papers</option></select></div>
+<div class="pp-resource-row"><div><div class="pp-field"><label>Resource type</label><div class="pp-resource-options" role="group" aria-label="Resource type"><button class="pp-resource" type="button" data-resource="qp" aria-pressed="true">Question paper</button><button class="pp-resource" type="button" data-resource="ms" aria-pressed="false">Mark scheme</button><button class="pp-resource" type="button" data-resource="in" aria-pressed="false">Insert</button><button class="pp-resource" type="button" data-resource="all" aria-pressed="false">All resources</button></div></div></div><button class="pp-search" type="submit">Find my paper <span aria-hidden="true">↗</span></button></div>
+</form>
+<div class="pp-shortcuts"><span>Quick access:</span><a href="../maths/index.html">Maths hub</a><span>·</span><a href="../physics/p1-p2.html">Physics hub</a><span>·</span><a href="../cs/index.html">Computer Science hub</a></div>
+<section aria-labelledby="results-title"><div class="pp-results-head"><div><div class="pp-kicker">Paper catalogue</div><h2 id="results-title">Matching papers</h2><p id="result-summary" aria-live="polite">Choose your options and search the catalogue.</p></div><span class="pp-pill" id="catalogue-status">PUBLIC INDEX · PHASE 1</span></div><div class="pp-results" id="results" aria-live="polite"><div class="pp-empty"><h3>Ready when you are.</h3><p>Pick a subject, year, session and component, then find the matching PDFs.</p></div></div></section>
+<div class="pp-notice"><strong>About availability:</strong> this first catalogue contains verified direct Cambridge PDF links for selected May/June 2024 papers. A missing result does not mean the paper does not exist. Cambridge keeps some older and restricted resources in the School Support Hub, so StudyHub will never invent a PDF URL or pretend an unavailable paper was found. The catalogue will be expanded in the next stages.</div>
+</main>
+<footer class="pp-footer"><span>StudyHub · Independent student project · Cambridge is not affiliated with this site.</span><span><a href="https://www.cambridgeinternational.org/resource-centre/" target="_blank" rel="noopener noreferrer">Cambridge official resource centre ↗</a></span></footer>
+</div>
+<script defer src="catalogue.js"></script>
+</body></html>
