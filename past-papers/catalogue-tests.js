@@ -8,13 +8,13 @@ vm.runInNewContext(source, { window, document });
 const papers = window.StudyHubPaperCatalogue;
 const subjects = window.StudyHubPaperSubjects;
 assert.ok(Array.isArray(papers), 'catalogue is exposed for the finder');
-assert.equal(papers.length, 47, 'all listed components across the three subjects are indexed');
+assert.ok(papers.length > 100, 'expanded multi-year subject catalogue is indexed');
 const keys = new Set();
 for (const paper of papers) {
   assert.ok(['maths', 'physics', 'cs'].includes(paper.subject), 'known subject');
   assert.match(paper.year, /^\d{2}$/, 'two-digit year');
-  assert.equal(paper.year, '24');
-  assert.equal(paper.session, 's', 'initial catalogue is May/June');
+  assert.ok(['23','24','25'].includes(paper.year), 'indexed years are in the current multi-year set');
+  assert.equal(paper.session, 's', 'current indexed session is May/June');
   assert.match(paper.component, /^\d{2}$/, 'two-digit component');
   assert.equal(paper.source, 'PapaCambridge', 'single-source catalogue');
   const key = [paper.subject, paper.year, paper.session, paper.component].join(':');
@@ -31,7 +31,11 @@ for (const paper of papers) {
   }
   assert.ok(paper.qp && paper.ms, 'each listed component has QP and MS links');
 }
-assert.ok(papers.some(p => p.subject === 'cs' && p.component === '21' && p.insert?.endsWith('/9618_s24_in_21.pdf')), 'Computer Science Paper 2 insert is indexed');
+assert.ok(papers.some(p => p.subject === 'cs' && p.component === '21' && p.insert?.endsWith('/9618_s24_in_21.pdf')), 'Computer Science 2024 Paper 2 insert is indexed');
+assert.ok(papers.some(p => p.subject === 'cs' && p.component === '21' && p.insert?.endsWith('/9618_s25_in_21.pdf')), 'Computer Science 2025 Paper 2 insert is indexed');
+assert.ok(papers.some(p => p.subject === 'maths' && p.year === '23' && p.component === '63'), 'Maths 2023 May/June component is indexed');
+assert.ok(papers.some(p => p.subject === 'maths' && p.year === '25' && p.component === '65'), 'Maths 2025 May/June variant 65 is indexed');
+assert.ok(papers.some(p => p.subject === 'physics' && p.year === '25' && p.component === '38'), 'Physics 2025 May/June variant 38 is indexed');
 assert.equal(subjects.maths.components.find(([code]) => code === '42')[1], 'Mechanics 1', '42 is Mechanics 1, variant 2');
 assert.ok(subjects.cs.components.some(([code]) => code === '22'), 'Computer Science Paper 2 variant 2 is selectable');
 assert.ok(papers.some(p => p.subject === 'physics' && p.component === '31' && p.ms), 'Physics practical mark scheme is indexed');
