@@ -34,6 +34,9 @@ on:
       - "cs/paper2/pseudocode-*.js"
       - "cs/*.js"
       - "cs/**/*.js"
+      - "cs/**/*.html"
+      - "maths/**/*.html"
+      - "physics/**/*.html"
       - "index.html"
       - "maths/index.html"
       - "source/maths/src/shell/index.tpl.html"
@@ -42,6 +45,10 @@ on:
       - "cs/index.html"
       - "cs/paper2/index.html"
       - "exam-reference-tests.js"
+      - "cs/paper1-reference.html"
+      - "cs/paper2/reference.html"
+      - "maths/reference.html"
+      - "physics/reference.html"
       - ".github/workflows/pseudocode-workshop-tests.yml"
   workflow_dispatch:
 
