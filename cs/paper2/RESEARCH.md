@@ -25,10 +25,10 @@ This is the Paper 2 workstream, now integrated into the canonical `main` branch.
 5. Write four complete chapter notes, one per Paper 2 syllabus section (9–12), with carefully chosen diagrams, worked examples, exam-style practice and concise revision sheets where genuinely useful.
 6. Audit every chapter against the syllabus and the researched exam requirements before calling Phase 1 complete.
 
-### Phase 2 — pseudocode workshop (deferred until Phase 1 notes are complete)
-Plan an original, responsive, fast, browser-based Cambridge pseudocode learning environment. The idea is inspired by the learning problem solved by Pseudocode Pro, not a request to copy its source code or interface.
+### Phase 2 — pseudocode workshop
+Plan and maintain an original, responsive, fast, browser-based Cambridge pseudocode learning environment. The idea is inspired by the learning problem solved by Pseudocode Pro, not a request to copy its source code or interface.
 
-**Current implementation status (5 December 2026):** This phase is implemented as an isolated development branch and PR #23, but is not yet merged into the live site. The lexer, parser, static semantic analyser, bounded AST runtime and in-memory text-file lifecycle are implemented and regression-tested. Active examination Insert metadata loading, live browser/mobile/accessibility acceptance and final integration remain open. The trace viewer reviews recorded before/after statement snapshots; true pause/resume execution and breakpoints are not implemented.
+**Current implementation status (5 December 2026):** This phase is implemented, merged into main and published through GitHub Pages. The lexer, parser, static semantic analyser, bounded AST runtime and in-memory text-file lifecycle are implemented and regression-tested. Six student-facing example profiles have automated expected-output and virtual-file checks. Remaining work includes active examination Insert metadata loading and live browser/mobile/accessibility acceptance. The trace viewer reviews recorded before/after statement snapshots; true pause/resume execution and breakpoints are not implemented.
 
 Potential features to investigate and prioritise only where useful:
 - Cambridge 9618 pseudocode editor with syntax-aware validation and helpful, location-specific errors.
@@ -1839,7 +1839,7 @@ The next task is a final editorial proofread of all four chapters, followed by t
 
 ### 34.5 Next phase
 
-Design the Cambridge AS pseudocode workshop specification before implementation. Define the exact 2027–2029 supported syntax subset, a safe bounded local execution model, input/output behaviour, step-through and trace-table requirements, error reporting, syllabus-relevant examples/snippets and acceptance tests. Keep implementation and production integration separate; do not deploy or merge without explicit owner approval.
+Maintain the Cambridge AS pseudocode workshop against the exact 2027–2029 supported syntax subset, safe bounded local execution model, input/output behaviour, trace-table requirements, error reporting, syllabus-relevant examples and regression tests. Keep future additions targeted and verify them before publication.
 
 
 ## 2026-12-04 — Consolidation reconnaissance and documentation reconciliation
