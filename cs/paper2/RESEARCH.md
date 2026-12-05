@@ -13,6 +13,35 @@ GitHub Pages publishes from `main`. The repository owner has explicitly authoris
 **Research/source branch:** `cs/paper2-notes` is a historical research branch, not the deployment source.  
 **Status (5 December 2026):** Paper 2 Sections 9–12 chapter drafts and the global internal content audit are complete. The dashboard redesign and workshop are merged into `main` and published through GitHub Pages. The workshop includes a bounded AST interpreter with regression-tested declarations, expressions, control flow, procedures/functions, parameter passing, arrays, records, typed input/output and in-memory text files, plus six runnable example test profiles. Lexer, parser and static-semantic suites report 414/414 combined assertions. The Paper 2 dashboard now contains a 97-entry searchable pseudocode reference, cross-checked against the official 2027–2029 guide and publicly available 2025–2026 Paper 2 Inserts. The Section 12 test-data explorer has dedicated behaviour tests. Remaining engineering work includes active examination Insert metadata ingestion and true live debugger controls; the current trace is recorded-event review. External teacher review is unavailable, so content has instead been independently cross-checked against the official syllabus/guide, recent question papers, mark schemes, Inserts and examiner-report observations. Live browser acceptance is intentionally deferred at the owner's request; Section 12 remains a teaching draft.
 
+## Independent online cross-check — 5 December 2026
+
+External teacher review is not available for this project. To strengthen the internal review without pretending it is external approval, the current Paper 2 material was triangulated against the official syllabus and pseudocode guide, recent question papers, mark schemes, Inserts and examiner-report observations.
+
+### Primary scope and syntax checks
+- [Official 9618 syllabus, 2027–2029](https://www.cambridgeinternational.org/Images/721397-2027-2029-syllabus.pdf): confirms Paper 2 assesses Sections 9–12, candidates write pseudocode, and the exam Insert supplies functions/operators. Section 10.4 explicitly says candidates are not required to write pseudocode for stack, queue and linked-list structures.
+- [Official 9618 pseudocode guide, 2027–2029](https://www.cambridgeinternational.org/Images/721401-2027-2029-pseudocode-guide.pdf): confirms Cambridge's declarations, data types, operators, selection, loop, routine and text-file conventions. In particular, the 9618 WHILE form is `WHILE condition` followed by the body and `ENDWHILE`; do not import a `DO` token from a different Cambridge pseudocode specification.
+- The guide's index also includes A Level material. Random-file operations and OOP constructs are deliberately excluded from this Paper 2 reference and workshop subset.
+
+### Recent assessment-material checks
+- May/June 2025, 9618/22 mark scheme and Insert: cross-checks text-file processing with `OPENFILE`, `READFILE`, `EOF`, `CLOSEFILE`, array counting, string/numeric conversion and date functions. The mark scheme awards separate algorithm steps for opening/closing, looping to EOF, reading, extracting/converting data, updating counts and producing output.
+- October/November 2025, 9618/22 mark scheme: cross-checks recognition of selection, iteration and subroutine calls in combined examples, as well as data types and expression evaluation.
+- May/June 2026, 9618/21 Insert: cross-checks the current range of supplied string/character functions (`LEFT`, `RIGHT`, `MID`, `LENGTH`, `TO_UPPER`, `TO_LOWER`, `NUM_TO_STR`, `STR_TO_NUM`, `IS_NUM`, `ASC`, `CHR`), numeric functions (`INT`, `RAND`), date functions (`DAY`, `MONTH`, `YEAR`, `DAYINDEX`, `SETDATE`, `TODAY`), `EOF`, and the listed operators.
+- May/June 2026, 9618/21 examiner report: stresses accurate technical terminology, clear and well-structured pseudocode, and making effective use of the supplied Insert.
+
+Public paper/mark-scheme/Insert mirrors used as convenient reading copies (the documents themselves are Cambridge assessment materials):
+- [May/June 2025 Paper 22 mark scheme](https://dynamicpapers.com/paper/2015/09/9618_s25_ms_22/)
+- [May/June 2025 Paper 22 Insert](https://dynamicpapers.com/paper/2015/09/9618_s25_in_22/)
+- [October/November 2025 Paper 22 mark scheme](https://dynamicpapers.com/paper/2015/09/9618_w25_ms_22/)
+- [May/June 2026 Paper 21 Insert](https://dynamicpapers.com/paper/2026/11/9618%20Computer%20Science%20June%202026%20Insert%20%2021/)
+- [May/June 2026 Paper 21 examiner report](https://dynamicpapers.com/paper/2026/11/9618%20Computer%20Science%20June%202026%20Examiner%20Report/)
+
+### Consequences for StudyHub
+1. The Pseudocode Reference now lists the AS Paper 2 reserved words, operators, data types, guide functions and illustrative functions found in recent Inserts. Insert functions are labelled as examples because the exact catalogue and signatures vary by examination.
+2. The reference explicitly separates AS requirements from A Level-only random-file/OOP syntax and records the syllabus/guide FILE wording mismatch instead of inventing a declaration form.
+3. Section 10.4 remains conceptual and does not demand stack/queue/linked-list implementation pseudocode.
+4. Section 12 remains a teaching draft. The online checks support syllabus and assessment alignment, but they do not substitute for a timed learner trial or an external teacher's judgement.
+5. Live browser acceptance is intentionally deferred at the owner's request.
+
 ## 1. Project boundary and phases
 
 This is the Paper 2 workstream, now integrated into the canonical `main` branch. Paper 1 remains active in parallel: the current four chapter banks are undergoing examiner-style content review, and syllabus sections 5–8 are not yet developed. Browser acceptance is intentionally deferred at the owner's request; automated source-level regression remains the current verification boundary. Older Vercel preview/build notes in this research log are historical; the current host is GitHub Pages from `main`. The owner has authorised routine direct commits to `main`; keep changes targeted, preserve existing content and data, and verify each commit.
