@@ -139,7 +139,7 @@ const REFERENCE=[
 ['Guide built-in functions','UCASE','Returns the uppercase equivalent of a CHAR; a non-lowercase character is returned unchanged.','UpperInitial ← UCASE(Initial)'],
 ['Guide built-in functions','INT','Returns the integer part of a REAL value.','WholePart ← INT(Value)'],
 ['Guide built-in functions','RAND','Returns a random REAL in the range 0 to the supplied INTEGER limit, not including that limit.','RandomValue ← RAND(87)'],
-/* Exam Insert examples: these appeared in 2025/2026 Inserts; exact availability/signatures vary by paper. */
+/* Exam Insert examples: these appeared in 2025/2026 Inserts; exact signatures vary by paper and the current Insert is authoritative. */
 ['Exam Insert examples','LEFT','Returns the leftmost requested number of characters from a string.','Prefix ← LEFT(Code, 3)'],
 ['Exam Insert examples','NUM_TO_STR','Converts an INTEGER or REAL to its string representation.','TextValue ← NUM_TO_STR(Total)'],
 ['Exam Insert examples','STR_TO_NUM','Converts a numeric string/CHAR to an INTEGER or REAL.','NumericValue ← STR_TO_NUM(TextValue)'],
