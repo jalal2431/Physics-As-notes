@@ -6,7 +6,7 @@ const window = {};
 const document = { addEventListener() {} };
 vm.runInNewContext(source, { window, document });
 const html = fs.readFileSync('past-papers/index.html', 'utf8');
-const htmlScriptHasCacheBust = () => /catalogue\\.js\\?v=/.test(html);
+const htmlScriptHasCacheBust = () => /catalogue\.js\?v=/.test(html);
 const papers = window.StudyHubPaperCatalogue;
 const subjects = window.StudyHubPaperSubjects;
 assert.ok(Array.isArray(papers), 'catalogue is exposed for the finder');
