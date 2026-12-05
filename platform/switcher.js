@@ -14,7 +14,7 @@ st.textContent='#plt-bar{background:#080a12;border-bottom:1px solid #262b44;colo
 '#plt-bar .home{font-weight:700;color:#fff}';
 document.head.appendChild(st);
 var b=document.createElement('nav');b.id='plt-bar';b.setAttribute('aria-label','Switch subject');
-var h='<div class="in"><a class="home" href="'+base+'index.html">◂ All subjects</a><span class="sp"></span>';
+var h='<div class="in"><a class="home" href="'+base+'index.html">◂ All subjects</a><a href="'+base+'useful-tools/index.html">Useful Tools</a><span class="sp"></span>';
 subs.forEach(function(x){h+='<a href="'+base+x[0]+'/index.html"'+(cur===x[0]?' aria-current="page"':'')+'><i style="background:'+x[2]+'"></i>'+x[1]+'</a>';});
 b.innerHTML=h+'</div>';
 function put(){document.body.insertBefore(b,document.body.firstChild);}
