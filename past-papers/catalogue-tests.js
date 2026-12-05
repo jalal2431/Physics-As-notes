@@ -40,7 +40,8 @@ for (const paper of papa) {
     if (paper[key]) {
       const url = new URL(paper[key]);
       assert.equal(url.hostname, 'pastpapers.papacambridge.com');
-      assert.match(url.pathname, /\\/directories\\/CAIE\\/CAIE-pastpapers\\/upload\\/\\d{4}_s24_(qp|ms|in)_\\d{2}\\.pdf$/);
+      assert.ok(url.pathname.includes("/directories/CAIE/CAIE-pastpapers/upload/"));
+      assert.match(url.pathname, /\d{4}_s24_(qp|ms|in)_\d{2}\.pdf$/);
     }
   }
 }
