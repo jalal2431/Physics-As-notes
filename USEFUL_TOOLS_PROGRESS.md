@@ -94,7 +94,10 @@ Status: Complete (5 Dec 2026).
 - Owner requested durable progress/handover notes to avoid context loss.
 
 ### Milestone 1 — Useful Tools interface and design foundation
-Status: Initial implementation committed; release verification pending.
+Status: Initial implementation committed; static route checks passed; visual browser verification pending.
+- Foundation commit: 8028811d305287da10cbdc95b0d66ade4ef81f48.
+- Static checks: five HTML pages have balanced tag nesting; all internal links resolve to repository paths; shared CSS braces balance; root nav entries are present; subject switcher link is present and the switcher is loaded on Maths, Physics and CS entry pages.
+- Live visual browser verification was not performed. Do not mark deployment/visual QA complete without a successful live check.
 - Added /useful-tools/ landing page.
 - Added individual design-area routes:
   - /useful-tools/grade-calculator/
