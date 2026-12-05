@@ -3,7 +3,23 @@
 <title>A-Level Study Hub</title>
 <meta name="description" content="Free A-Level study hub: Cambridge AS Mathematics, Physics and Computer Science notes, practice and progress tracking with one account.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
-<link rel="stylesheet" href="platform/platform.css">
+<link rel="stylesheet" href="platform/platform.css"><style>
+.exam-date-tab{position:fixed;right:0;top:42%;z-index:40;border:1px solid #59618b;border-right:0;border-radius:12px 0 0 12px;padding:.8rem .65rem;background:linear-gradient(160deg,#28264f,#123044);color:#f4f5ff;font:700 .78rem/1.2 Inter,system-ui,sans-serif;letter-spacing:.08em;writing-mode:vertical-rl;transform:rotate(180deg);cursor:pointer;box-shadow:0 8px 28px #0007}
+.exam-date-tab:hover{background:linear-gradient(160deg,#39336c,#16455b)}
+.exam-date-dialog{width:min(760px,calc(100vw - 28px));max-height:min(82vh,850px);overflow:auto;border:1px solid #3a4268;border-radius:20px;padding:1.25rem;background:#10152a;color:#eceef8;box-shadow:0 24px 90px #000b}
+.exam-date-dialog::backdrop{background:#050711c9;backdrop-filter:blur(4px)}
+.exam-date-dialog h2{font:700 1.6rem 'Source Serif 4',Georgia,serif}
+.exam-date-dialog p{color:#a9afcc}
+.exam-date-dialog .date-actions{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1rem}
+.exam-date-dialog .date-table-wrap{overflow-x:auto}
+.exam-date-dialog table{width:100%;border-collapse:collapse;font-size:.9rem}
+.exam-date-dialog th,.exam-date-dialog td{padding:.65rem .55rem;border-bottom:1px solid #2a3050;text-align:left;white-space:nowrap}
+.exam-date-dialog th{color:#c4b5fd;font-size:.76rem;text-transform:uppercase;letter-spacing:.06em}
+.exam-date-dialog td small{display:block;color:#a9afcc}
+.exam-date-dialog .date-note{margin-top:1rem;padding:.8rem 1rem;border:1px solid #34405f;border-radius:12px;background:#151d35;color:#c9d3ed;font-size:.88rem}
+.exam-date-dialog a{color:#b9a8ff}
+@media(max-width:600px){.exam-date-tab{top:auto;right:12px;bottom:18px;writing-mode:horizontal-tb;transform:none;border:1px solid #59618b;border-radius:999px;padding:.7rem 1rem;box-shadow:0 8px 28px #0009}.exam-date-dialog{padding:1rem}.exam-date-dialog table{font-size:.82rem}.exam-date-dialog th,.exam-date-dialog td{padding:.55rem .4rem}}
+</style>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
@@ -28,6 +44,24 @@
 </main>
 <footer><span>A-Level Study Hub. Independent and not affiliated with Cambridge.</span><span><a href="about.html">About</a> · <a href="resources.html">Resources</a></span></footer>
 </div>
+<button class="exam-date-tab" id="exam-date-open" type="button" aria-haspopup="dialog" aria-controls="exam-date-dialog">EXAM DATES</button>
+<dialog class="exam-date-dialog" id="exam-date-dialog" aria-labelledby="exam-date-title">
+ <div class="date-actions"><div><h2 id="exam-date-title">May / June 2027 exam dates</h2><p>Cambridge International AS Level · Administrative Zone 4</p></div><button class="btn" id="exam-date-close" type="button">Close</button></div>
+ <div class="date-table-wrap"><table><thead><tr><th>Subject</th><th>Component</th><th>Date</th><th>Session</th><th>Duration</th></tr></thead><tbody>
+ <tr><td>Mathematics <small>9709</small></td><td>Pure Mathematics 1 · 12</td><td>Wed 28 Apr 2027</td><td>PM</td><td>1h 50m</td></tr>
+ <tr><td>Mathematics <small>9709</small></td><td>Mechanics · 42</td><td>Fri 07 May 2027</td><td>PM</td><td>1h 15m</td></tr>
+ <tr><td>Physics <small>9702</small></td><td>Practical · 33</td><td>Thu 29 Apr 2027</td><td>AM</td><td>2h</td></tr>
+ <tr><td>Physics <small>9702</small></td><td>Structured · 22</td><td>Wed 12 May 2027</td><td>AM</td><td>1h 15m</td></tr>
+ <tr><td>Physics <small>9702</small></td><td>Multiple Choice · 12</td><td>Thu 10 Jun 2027</td><td>AM</td><td>1h 15m</td></tr>
+ <tr><td>Physics <small>9702</small></td><td>Practical · 34 <small>Alternative variant</small></td><td>Tue 18 May 2027</td><td>AM</td><td>2h</td></tr>
+ <tr><td>Computer Science <small>9618</small></td><td>Paper 1 · 12</td><td>Mon 10 May 2027</td><td>PM</td><td>1h 30m</td></tr>
+ <tr><td>Computer Science <small>9618</small></td><td>Paper 2 · 22</td><td>Thu 13 May 2027</td><td>PM</td><td>2h</td></tr>
+ </tbody></table></div>
+ <div class="date-note"><b>Important:</b> Cambridge publishes AM / PM sessions, not your centre's exact start time. Confirm the clock time and your allocated Physics practical variant (33 or 34) with your school. This is the official <a href="https://www.cambridgeinternational.org/Images/766282-june-2027-zone-4-timetable.pdf" target="_blank" rel="noopener noreferrer">June 2027 Zone 4 final timetable</a> (Version 1, November 2026).</div>
+</dialog>
+<script>
+(()=>{const d=document.getElementById('exam-date-dialog'),o=document.getElementById('exam-date-open'),c=document.getElementById('exam-date-close');if(!d||!o||!c)return;o.addEventListener('click',()=>d.showModal());c.addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close();});})();
+</script>
 <dialog id="dlg" aria-labelledby="dt"><h2 id="dt">Account</h2><div id="dbody"></div><p style="margin:1rem 0 0"><button class="btn" id="dclose" type="button">Close</button></p></dialog>
 <script defer src="config.js"></script><script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script defer src="platform/portal.js"></script>
 </body></html>
