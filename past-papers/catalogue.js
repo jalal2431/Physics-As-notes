@@ -38,7 +38,7 @@ for(const [subject,manifest] of Object.entries(PAPACAMBRIDGE_2024)){
   if(!existing)CATALOGUE.push(record);
  }
 }
-
+if (typeof window !== 'undefined') window.StudyHubPaperCatalogue = CATALOGUE;
 
 const $=id=>document.getElementById(id);
 let resource='qp';
