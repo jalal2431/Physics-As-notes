@@ -68,7 +68,7 @@ The following content is intentionally not part of this Paper 2 notes/interprete
 
 1. **FILE data type wording:** syllabus §10.1 lists FILE, but the guide's text-file section shows a filename STRING literal or STRING variable and does not define a FILE-typed declaration. Notes preserve the syllabus requirement and flag the syntax ambiguity rather than inventing a declaration.
 2. **Past-paper evidence is not uniform:** some syllabus objectives, notably stepwise refinement and test strategy/test plan, have less direct standalone evidence in the publicly sampled recent papers. They remain taught and practised because they are explicit syllabus objectives.
-3. **External validation remains open:** a teacher review, timed learner trial and final browser/accessibility review are still required before claiming classroom readiness.
+3. **Validation boundary:** external teacher review is unavailable. The chapter materials have been cross-checked against the official syllabus and pseudocode guide, recent public Paper 2 question papers, mark schemes, Inserts and examiner-report observations. A timed learner trial has not been conducted; live browser/accessibility acceptance is intentionally deferred at the owner's request.
 
 ## Official sources
 
