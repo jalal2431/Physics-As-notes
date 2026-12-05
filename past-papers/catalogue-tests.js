@@ -12,10 +12,10 @@ assert.equal(papers.length, 47, 'all listed components across the three subjects
 const keys = new Set();
 for (const paper of papers) {
   assert.ok(['maths', 'physics', 'cs'].includes(paper.subject), 'known subject');
-  assert.match(paper.year, /^\\d{2}$/, 'two-digit year');
+  assert.match(paper.year, /^\d{2}$/, 'two-digit year');
   assert.equal(paper.year, '24');
   assert.equal(paper.session, 's', 'initial catalogue is May/June');
-  assert.match(paper.component, /^\\d{2}$/, 'two-digit component');
+  assert.match(paper.component, /^\d{2}$/, 'two-digit component');
   assert.equal(paper.source, 'PapaCambridge', 'single-source catalogue');
   const key = [paper.subject, paper.year, paper.session, paper.component].join(':');
   assert.ok(!keys.has(key), 'no duplicate subject/session/component record');
@@ -26,7 +26,7 @@ for (const paper of papers) {
       assert.equal(url.protocol, 'https:');
       assert.equal(url.hostname, 'pastpapers.papacambridge.com', 'all papers use PapaCambridge');
       assert.ok(url.pathname.includes('/directories/CAIE/CAIE-pastpapers/upload/'));
-      assert.match(url.pathname, /\\.pdf$/i, 'resource is a direct PDF URL');
+      assert.match(url.pathname, /\.pdf$/i, 'resource is a direct PDF URL');
     }
   }
   assert.ok(paper.qp && paper.ms, 'each listed component has QP and MS links');
