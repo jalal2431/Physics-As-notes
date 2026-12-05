@@ -68,5 +68,8 @@ assert.ok(papers.some(p => p.subject === 'physics' && p.year === '22' && p.sessi
 assert.ok(!source.includes('www.cambridgeinternational.org'), 'Cambridge-hosted URLs are removed');
 assert.ok(!source.includes('externalArchiveCard'), 'archive landing-page links are not rendered as paper results');
 assert.ok(!source.includes('getExternalArchiveLinks'), 'archive-page routing is removed');
+assert.ok(!source.includes('data-open-both') && !source.includes('window.open('), 'no multi-tab open-both action remains');
+assert.ok(source.includes('Open question paper') && source.includes('Open marking scheme') && source.includes('Open insert'), 'each paper card offers separate direct document links');
 assert.ok(!papers.some(p => p.year === '27'), 'unlisted future year 2027 is not fabricated');
+assert.ok(!fs.readFileSync('past-papers/index.html', 'utf8').includes('data-resource='), 'global resource type selector is removed');
 console.log('Past-paper catalogue tests passed: ' + papers.length + ' PapaCambridge-only direct PDF component records checked.');
