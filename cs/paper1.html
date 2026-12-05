@@ -71,4 +71,18 @@
 <footer class="wrap"><span>StudyHub · Independent student project · Not affiliated with Cambridge International.</span><span><a href="../index.html">All subjects</a> · <a href="../resources.html">Resources</a></span></footer>
 <script>window.ASP_HUB=true;</script><script defer src="../config.js"></script><script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script><script defer src="backup.js"></script>
 <script defer src="sync.js"></script><script defer src="app.js"></script><script defer src="../platform/switcher.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const jumpToAssembly=()=>{
+    if(location.hash!=='#cheatsheets')return;
+    const target=document.getElementById('assembly-instruction-set');
+    if(!target)return;
+    const details=target.closest('details');
+    if(details)details.open=true;
+    target.scrollIntoView({block:'start'});
+  };
+  window.addEventListener('hashchange',jumpToAssembly);
+  if(location.hash==='#cheatsheets')jumpToAssembly();
+});
+</script>
 </body></html>
