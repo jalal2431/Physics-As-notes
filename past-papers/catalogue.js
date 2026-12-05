@@ -60,7 +60,7 @@ const MANIFESTS=[
  {subject:'physics',code:'9702',year:'24',session:'m',components:['12','22','33','42','52'],resources:['qp','ms']},
  {subject:'physics',code:'9702',year:'23',session:'m',components:['12','22','33','42','52'],resources:['qp','ms']},
  {subject:'physics',code:'9702',year:'22',session:'m',components:['12','22','33','42','52'],resources:['qp','ms']},
- {subject:'physics',code:'9702',year:'21',session:'m',components:['12','22','33','42','52'],resources:['qp','ms']}
+ {subject:'physics',code:'9702',year:'21',session:'m',components:['12','22','33','42','52'],resources:['qp','ms']},
 
  // Earlier years complete the ten-year archive. Components are limited to those listed
  // for the corresponding PapaCambridge session pages; June 2020 is omitted (cancelled).
