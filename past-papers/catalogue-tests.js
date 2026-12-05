@@ -8,7 +8,13 @@ vm.runInNewContext(source, { window, document });
 const papers = window.StudyHubPaperCatalogue;
 const subjects = window.StudyHubPaperSubjects;
 assert.ok(Array.isArray(papers), 'catalogue is exposed for the finder');
-assert.equal(papers.length, 7, 'the initial verified catalogue has seven paper records');
+assert.equal(papers.length, 7, 'the verified Cambridge-direct catalogue retains its seven confirmed records');
+const archives = window.StudyHubPaperArchives;
+assert.equal(archives.maths.firstYear, 2016, 'Mathematics external archive starts with the 10-year target window');
+assert.equal(archives.physics.lastYear, 2025, 'Physics external archive includes the latest indexed year');
+assert.equal(archives.cs.firstYear, 2021, '9618 current syllabus archive starts with its first examination year');
+assert.equal(archives.cs.lastYear, 2025, '9618 archive includes 2025');
+assert.match(archives.maths.url, /^https:\/\/educateachange\.com\//, 'external archive index is clearly external');
 const keys = new Set();
 for (const paper of papers) {
   assert.ok(['maths', 'physics', 'cs'].includes(paper.subject), 'known subject');
@@ -31,4 +37,7 @@ assert.ok(papers.some(p => p.subject === 'cs' && p.component === '21' && p.inser
 assert.equal(subjects.maths.components.find(([code]) => code === '42')[1], 'Mechanics 1', '42 is Mechanics 1, variant 2');
 assert.ok(subjects.cs.components.some(([code]) => code === '22'), 'Computer Science Paper 2 variant 2 is selectable');
 assert.ok(papers.some(p => p.subject === 'physics' && p.component === '31' && !p.ms), 'missing practical mark scheme is not fabricated');
-console.log('Past-paper catalogue tests passed: ' + papers.length + ' records checked.');
+assert.equal(archives.maths.code, '9709');
+assert.equal(archives.physics.code, '9702');
+assert.equal(archives.cs.code, '9618');
+console.log('Past-paper catalogue tests passed: ' + papers.length + ' verified direct records and external archive coverage metadata checked.');
