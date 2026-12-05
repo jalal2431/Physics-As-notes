@@ -49,6 +49,18 @@ const MANIFESTS=[
  {subject:'physics',code:'9702',year:'18',session:'s',components:['11','12','13','21','22','23','31','32','33','34','35','41','42','43','51','52','53'],resources:['qp','ms']},
  {subject:'physics',code:'9702',year:'18',session:'w',components:['11','12','13','21','22','23','31','33','34','35','36','41','42','43','51','52','53'],resources:['qp','ms']},
  {subject:'cs',code:'9618',year:'21',session:'w',components:['11','12','13','21','22','23','31','32','41','42'],resources:['qp','ms'],inserts:['21','22','23']}
+
+ ,
+ {subject:'maths',code:'9709',year:'25',session:'m',components:['12','22','32','42','52','62'],resources:['qp','ms']},
+ {subject:'maths',code:'9709',year:'24',session:'m',components:['12','22','32','42','52','62'],resources:['qp','ms']},
+ {subject:'maths',code:'9709',year:'23',session:'m',components:['12','22','32','42','52','62'],resources:['qp','ms']},
+ {subject:'maths',code:'9709',year:'22',session:'m',components:['12','22','32','42','52','62'],resources:['qp','ms']},
+ {subject:'maths',code:'9709',year:'21',session:'m',components:['12','22','32','42','52','62'],resources:['qp','ms']},
+ {subject:'physics',code:'9702',year:'25',session:'m',components:['12','22','33','42','52'],resources:['qp','ms']},
+ {subject:'physics',code:'9702',year:'24',session:'m',components:['12','22','33','42','52'],resources:['qp','ms']},
+ {subject:'physics',code:'9702',year:'23',session:'m',components:['12','22','33','42','52'],resources:['qp','ms']},
+ {subject:'physics',code:'9702',year:'22',session:'m',components:['12','22','33','42','52'],resources:['qp','ms']},
+ {subject:'physics',code:'9702',year:'21',session:'m',components:['12','22','33','42','52'],resources:['qp','ms']}
 ];
 for(const manifest of MANIFESTS){
  for(const component of manifest.components){
