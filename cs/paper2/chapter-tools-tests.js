@@ -50,7 +50,7 @@ const elements = {
   's12-practice-bar': new Element('s12-practice-bar'),
   's12-practice-count': new Element('s12-practice-count'),
   's12-practice-question': new Element('s12-practice-question'),
-  's12-practice-options': Object.assign(new Element('s12-practice-options'), { querySelectorAll(){ return []; } }),
+  's12-practice-options': new Element('s12-practice-options'),
   's12-practice-feedback': Object.assign(new Element('s12-practice-feedback'), { append(...nodes){this.children=[...(this.children||[]),...nodes];} }),
   's12-practice-next': new Element('s12-practice-next'),
   's12-practice-restart': new Element('s12-practice-restart')
