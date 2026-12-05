@@ -1,7 +1,7 @@
 # Section 9 — Algorithm Design and Problem-solving
 ## Paper 2 Chapter 1 · Cambridge International AS & A Level Computer Science 9618
 **Exam target:** May/June 2027 · Syllabus: 2027–2029 (latest published update: Version 2, December 2025)  
-**Status:** Internal syllabus coverage and notes-only answerability checks passed; external acceptance pending  
+**Status:** Internal syllabus coverage and notes-only answerability checks passed; online cross-check against the official syllabus/guide and recent Paper 2 assessment materials completed; external teacher review unavailable; live browser acceptance deferred at owner's request
 **Research source:** `cs/paper2/RESEARCH.md`, Sections 1–22 and 26
 
 > These are original teaching notes aligned to the current Cambridge syllabus. They explain the ideas from first principles and use original examples and practice. They do not reproduce Cambridge examination questions or mark schemes.
