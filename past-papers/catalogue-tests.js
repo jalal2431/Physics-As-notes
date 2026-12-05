@@ -36,6 +36,8 @@ assert.ok(papers.some(p => p.subject === 'cs' && p.component === '21' && p.inser
 assert.ok(papers.some(p => p.subject === 'maths' && p.year === '23' && p.component === '63'), 'Maths 2023 May/June component is indexed');
 assert.ok(papers.some(p => p.subject === 'maths' && p.year === '25' && p.component === '65'), 'Maths 2025 May/June variant 65 is indexed');
 assert.ok(papers.some(p => p.subject === 'physics' && p.year === '25' && p.component === '38'), 'Physics 2025 May/June variant 38 is indexed');
+assert.ok(papers.some(p => p.subject === 'maths' && p.year === '25' && p.component === '15'), 'Maths 2025 May/June variant 15 is indexed');
+assert.ok(papers.some(p => p.subject === 'physics' && p.year === '25' && p.component === '14'), 'Physics 2025 May/June variant 14 is indexed');
 assert.equal(subjects.maths.components.find(([code]) => code === '42')[1], 'Mechanics 1', '42 is Mechanics 1, variant 2');
 assert.ok(subjects.cs.components.some(([code]) => code === '22'), 'Computer Science Paper 2 variant 2 is selectable');
 assert.ok(papers.some(p => p.subject === 'physics' && p.component === '31' && p.ms), 'Physics practical mark scheme is indexed');
