@@ -47,7 +47,7 @@ The full Pseudocode Guide also contains random-file handling and object-oriented
 
 ## Release interpretation
 
-A passing CI run proves that the listed automated source tests passed at the recorded commit. It does **not** prove complete Cambridge conformance, live browser acceptance, mobile/keyboard accessibility, external teacher approval or a timed student trial. Those checks remain separate release gates.
+A passing CI run proves that the listed automated source tests passed at the recorded commit. It does **not** prove complete Cambridge conformance or classroom readiness. At the owner's request, live browser/mobile/keyboard acceptance is deferred. External teacher review is unavailable; content is cross-checked against the official syllabus and guide plus recent public Paper 2 question papers, mark schemes, Inserts and examiner-report observations. A timed student trial has not been conducted.
 
 Do not describe the workshop as a complete Cambridge interpreter or as a live debugger.
 
