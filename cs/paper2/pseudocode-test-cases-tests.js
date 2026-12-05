@@ -17,5 +17,10 @@ for(const [name,source] of Object.entries(examples)){
 }
 const mismatch=tests.run('Running total','OUTPUT "wrong"',context.PseudocodeRuntime);
 assert.equal(mismatch.passed,0,'Incorrect output must fail an example test');
+const wrongFile=examples['Text-file writing'].replace('Virtual files stay in this run only.','Incorrect file content.');
+const fileMismatch=tests.run('Text-file writing',wrongFile,context.PseudocodeRuntime);
+assert.equal(fileMismatch.passed,0,'Incorrect virtual-file contents must fail even when output text matches');
+assert.match(fileMismatch.results[0].detail,/Virtual file contents/,'File mismatch should explain the failed check');
+assert.equal(tests.run('Running total','',null).available,false,'Missing runtime must fail safely');
 assert.equal(tests.run('Unknown','',context.PseudocodeRuntime).available,false,'Unknown examples must not invent tests');
-console.log('Workshop example test cases: all six profiles pass; incorrect and unknown profiles are handled.');
+console.log('Workshop example test cases: six profiles pass; output mismatch, file mismatch, missing runtime and unknown profiles are handled.');
