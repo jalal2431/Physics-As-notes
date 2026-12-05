@@ -37,8 +37,7 @@ const MANIFESTS=[
  {subject:'cs',code:'9618',year:'23',session:'s',components:['11','12','13','21','22','23','31','32','33','41','42','43'],resources:['qp','ms'],inserts:['21','22','23']},
  {subject:'cs',code:'9618',year:'23',session:'w',components:['11','12','13','21','22','23','31','32','33','41','42','43'],resources:['qp','ms'],inserts:['21','22','23']},
  {subject:'cs',code:'9618',year:'24',session:'w',components:['11','12','13','21','22','23','31','32','33','41','42','43'],resources:['qp','ms'],inserts:['21','22','23']},
- {subject:'cs',code:'9618',year:'25',session:'w',components:['11','12','13','21','22','23','31','32','33','41','42','43'],resources:['qp','ms'],inserts:['21','22','23']}
-
+ {subject:'cs',code:'9618',year:'25',session:'w',components:['11','12','13','21','22','23','31','32','33','41','42','43'],resources:['qp','ms'],inserts:['21','22','23']},
  {subject:'maths',code:'9709',year:'20',session:'w',components:['11','12','13','21','22','23','31','32','33','41','42','43','51','52','53','61','62','63'],resources:['qp','ms']},
  {subject:'maths',code:'9709',year:'19',session:'s',components:['11','12','13','21','22','23','31','32','33','41','42','43','51','52','53','61','62','63'],resources:['qp','ms']},
  {subject:'maths',code:'9709',year:'19',session:'w',components:['11','12','13','21','22','23','31','32','33','41','42','43','51','52','53','61','62','63'],resources:['qp','ms']},
