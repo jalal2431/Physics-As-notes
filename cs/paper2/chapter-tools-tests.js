@@ -10,6 +10,7 @@ class Element {
     this.textContent = '';
     this.innerHTML = '';
     this.disabled = false;
+    this.style = {};
     this.listeners = {};
   }
   setAttribute(name, value) { (this.attributes ||= {})[name] = String(value); }
