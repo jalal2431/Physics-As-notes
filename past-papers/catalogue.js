@@ -8,7 +8,31 @@ const CATALOGUE = [
  {subject:'physics',year:'24',session:'s',component:'31',title:'Advanced Practical Skills',qp:'https://www.cambridgeinternational.org/Images/567869-june-2024-question-paper-31.pdf'},
  {subject:'cs',year:'24',session:'s',component:'11',title:'Paper 1 · Theory Fundamentals',qp:'https://www.cambridgeinternational.org/Images/673628-june-2024-question-paper-11.pdf',ms:'https://www.cambridgeinternational.org/Images/673620-june-2024-mark-scheme-paper-11.pdf'},
  {subject:'cs',year:'24',session:'s',component:'21',title:'Paper 2 · Problem-solving and Programming',qp:'https://www.cambridgeinternational.org/Images/673630-june-2024-question-paper-21.pdf',ms:'https://www.cambridgeinternational.org/Images/673622-june-2024-mark-scheme-paper-21.pdf',insert:'https://www.cambridgeinternational.org/Images/673618-june-2024-insert-paper-21.pdf'}
+
 ];
+
+// PapaCambridge files below are drawn from its published 2024 May/June
+// session listings. Only listed filenames are added; no component URLs are guessed.
+const PAPACAMBRIDGE_BASE='https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/';
+const PAPACAMBRIDGE_2024={
+ maths:{code:'9709',components:['11','12','13','21','22','23','31','32','33','41','42','43','51','52','53','61','62','63'],resources:['qp','ms']},
+ physics:{code:'9702',components:['11','12','13','21','22','23','31','32','33','34','35','41','42','43','51','52','53'],resources:['qp','ms'],inserts:['ci31','ci32','ci33','ci34','ci35']},
+ cs:{code:'9618',components:['11','12','13','21','22','23','31','32','33','41','42','43'],resources:['qp','ms'],inserts:['in21','in22','in23']}
+};
+for(const [subject,manifest] of Object.entries(PAPACAMBRIDGE_2024)){
+ for(const component of manifest.components){
+  const existing=CATALOGUE.find(p=>p.subject===subject&&p.year==='24'&&p.session==='s'&&p.component===component);
+  const title=SUBJECTS[subject].components.find(([code])=>code===component)?.[1]||'Examination paper';
+  const record=existing||{subject,year:'24',session:'s',component,title,source:'PapaCambridge'};
+  for(const kind of manifest.resources){
+   const key=kind==='qp'?'qp':'ms';
+   if(!record[key])record[key]=PAPACAMBRIDGE_BASE+manifest.code+'_s24_'+kind+'_'+component+'.pdf';
+  }
+  if(manifest.inserts?.includes('in'+component))record.insert=PAPACAMBRIDGE_BASE+manifest.code+'_s24_in_'+component+'.pdf';
+  if(manifest.inserts?.includes('ci'+component))record.insert=PAPACAMBRIDGE_BASE+manifest.code+'_s24_ci_'+component+'.pdf';
+  if(!existing)CATALOGUE.push(record);
+ }
+}
 if (typeof window !== 'undefined') window.StudyHubPaperCatalogue = CATALOGUE;
 const SUBJECTS = {
  maths:{label:'Mathematics',code:'9709',components:[['11','Pure Mathematics 1'],['12','Pure Mathematics 1'],['13','Pure Mathematics 1'],['21','Pure Mathematics 2'],['22','Pure Mathematics 2'],['23','Pure Mathematics 2'],['31','Pure Mathematics 3'],['32','Pure Mathematics 3'],['33','Pure Mathematics 3'],['41','Mechanics 1'],['42','Mechanics 1'],['43','Mechanics 1'],['51','Probability & Statistics 1'],['52','Probability & Statistics 1'],['53','Probability & Statistics 1'],['61','Probability & Statistics 2'],['62','Probability & Statistics 2'],['63','Probability & Statistics 2']]},
@@ -26,7 +50,7 @@ function search(e){if(e)e.preventDefault();const subject=$('subject').value,year
  const sessionLabel={s:'May / June',w:'October / November',m:'February / March',spec:'Specimen'}[session];
  $('result-summary').textContent=s.label+' · '+s.code+' · 20'+year+' · '+sessionLabel+' · '+(component==='all'?'All components':'Component '+component);
  const sessionCode={s:'M/J',w:'O/N',m:'F/M',spec:'Specimen'}[session];
- const officialCards=matches.map(p=>'<article class="pp-result" data-subject="'+p.subject+'"><div class="pp-result-top"><div><div class="pp-code">'+s.code+' / '+p.component+'</div><h3>'+p.title+'</h3></div><span class="pp-pill">'+sessionCode+' 20'+p.year+'</span></div><p>Verified direct PDF resources</p><div class="pp-docs">'+resourceLinks(p)+'</div></article>').join('');
+ const officialCards=matches.map(p=>'<article class="pp-result" data-subject="'+p.subject+'"><div class="pp-result-top"><div><div class="pp-code">'+s.code+' / '+p.component+'</div><h3>'+p.title+'</h3></div><span class="pp-pill">'+sessionCode+' 20'+p.year+'</span></div><p>'+(p.source==='PapaCambridge'?'PapaCambridge · direct PDF files':'Cambridge International · direct PDF files')+'</p><div class="pp-docs">'+resourceLinks(p)+'</div></article>').join('');
  const noDirect=matches.length?'':'<div class="pp-empty"><h3>No verified direct PDF for this selection yet</h3><p>StudyHub only lists a paper when it has a verified direct PDF URL. We will not send you to an archive page, folder, search result, sign-in screen or unverified redirect instead. Try another component or session, or check with your teacher for school-access resources.</p></div>';
  $('results').innerHTML=officialCards+noDirect;
  $('result-summary').textContent+=' · '+matches.length+' component'+(matches.length===1?'':'s')+' with verified direct PDFs';
