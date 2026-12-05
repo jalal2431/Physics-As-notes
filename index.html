@@ -18,6 +18,7 @@
 .exam-date-dialog td small{display:block;color:#a9afcc}
 .exam-date-dialog .date-note{margin-top:1rem;padding:.8rem 1rem;border:1px solid #34405f;border-radius:12px;background:#151d35;color:#c9d3ed;font-size:.88rem}
 .exam-date-dialog a{color:#b9a8ff}
+.date-view-switch{display:inline-flex;gap:.25rem;padding:.25rem;border:1px solid #343b60;border-radius:12px;background:#151a31;margin:.1rem 0 .35rem}.date-view-btn{border:0;border-radius:8px;padding:.55rem .85rem;background:transparent;color:#bdc4e0;font:600 .86rem Inter,system-ui,sans-serif;cursor:pointer}.date-view-btn[aria-pressed="true"]{background:#3a356c;color:#fff}.date-view-btn:focus-visible{outline:2px solid #a78bfa;outline-offset:2px}.date-view-description{font-size:.82rem;margin:.2rem 0 .7rem;color:#a9afcc}
 @media(max-width:600px){.exam-date-tab{top:auto;right:12px;bottom:18px;writing-mode:horizontal-tb;transform:none;border:1px solid #59618b;border-radius:999px;padding:.7rem 1rem;box-shadow:0 8px 28px #0009}.exam-date-dialog{padding:1rem}.exam-date-dialog table{font-size:.82rem}.exam-date-dialog th,.exam-date-dialog td{padding:.55rem .4rem}}
 </style>
 </head><body>
@@ -47,20 +48,29 @@
 <button class="exam-date-tab" id="exam-date-open" type="button" aria-haspopup="dialog" aria-controls="exam-date-dialog">EXAM DATES</button>
 <dialog class="exam-date-dialog" id="exam-date-dialog" aria-labelledby="exam-date-title">
  <div class="date-actions"><div><h2 id="exam-date-title">May / June 2027 exam dates</h2><p>Cambridge International AS Level · Administrative Zone 4</p></div><button class="btn" id="exam-date-close" type="button">Close</button></div>
- <div class="date-table-wrap"><table><thead><tr><th>Subject</th><th>Component</th><th>Date</th><th>Session</th><th>Duration</th></tr></thead><tbody>
- <tr><td>Mathematics <small>9709</small></td><td>Pure Mathematics 1 · 12</td><td>Wed 28 Apr 2027</td><td>PM</td><td>1h 50m</td></tr>
- <tr><td>Mathematics <small>9709</small></td><td>Mechanics · 42</td><td>Fri 07 May 2027</td><td>PM</td><td>1h 15m</td></tr>
- <tr><td>Physics <small>9702</small></td><td>Practical · 33</td><td>Thu 29 Apr 2027</td><td>AM</td><td>2h</td></tr>
- <tr><td>Physics <small>9702</small></td><td>Structured · 22</td><td>Wed 12 May 2027</td><td>AM</td><td>1h 15m</td></tr>
- <tr><td>Physics <small>9702</small></td><td>Multiple Choice · 12</td><td>Thu 10 Jun 2027</td><td>AM</td><td>1h 15m</td></tr>
- <tr><td>Physics <small>9702</small></td><td>Practical · 34 <small>Alternative variant</small></td><td>Tue 18 May 2027</td><td>AM</td><td>2h</td></tr>
- <tr><td>Computer Science <small>9618</small></td><td>Paper 1 · 12</td><td>Mon 10 May 2027</td><td>PM</td><td>1h 30m</td></tr>
- <tr><td>Computer Science <small>9618</small></td><td>Paper 2 · 22</td><td>Thu 13 May 2027</td><td>PM</td><td>2h</td></tr>
- </tbody></table></div>
+ <div class="date-view-switch" role="group" aria-label="Organise exam dates">
+  <button class="date-view-btn" type="button" data-date-view="subject" aria-pressed="true">Subject-wise</button>
+  <button class="date-view-btn" type="button" data-date-view="date" aria-pressed="false">Date-wise</button>
+ </div>
+ <p id="date-view-description" class="date-view-description" aria-live="polite">Grouped by subject, with each subject's papers kept together.</p>
+ <div class="date-table-wrap"><table><thead><tr><th>Subject</th><th>Component</th><th>Date</th><th>Session</th><th>Duration</th></tr></thead><tbody id="exam-date-rows"></tbody></table></div>
  <div class="date-note"><b>Important:</b> Cambridge publishes AM / PM sessions, not your centre's exact start time. Confirm the clock time and your allocated Physics practical variant (33 or 34) with your school. This panel is for Zone 4; confirm your centre's administrative zone and exact clock time with your school. This is the official <a href="https://www.cambridgeinternational.org/Images/766282-june-2027-zone-4-timetable.pdf" target="_blank" rel="noopener noreferrer">June 2027 Zone 4 final timetable</a> (Version 1, November 2026).</div>
 </dialog>
 <script>
-(()=>{const d=document.getElementById('exam-date-dialog'),o=document.getElementById('exam-date-open'),c=document.getElementById('exam-date-close');if(!d||!o||!c)return;o.addEventListener('click',()=>d.showModal());c.addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close();});})();
+(()=>{const d=document.getElementById('exam-date-dialog'),o=document.getElementById('exam-date-open'),c=document.getElementById('exam-date-close'),body=document.getElementById('exam-date-rows'),desc=document.getElementById('date-view-description'),switches=[...document.querySelectorAll('[data-date-view]')];if(!d||!o||!c||!body)return;
+const rows=[
+{subject:'Mathematics',code:'9709',component:'Pure Mathematics 1 · 12',date:'Wed 28 Apr 2027',sort:'2027-04-28',session:'PM',duration:'1h 50m',order:0},
+{subject:'Mathematics',code:'9709',component:'Mechanics · 42',date:'Fri 07 May 2027',sort:'2027-05-07',session:'PM',duration:'1h 15m',order:0},
+{subject:'Physics',code:'9702',component:'Practical · 33',date:'Thu 29 Apr 2027',sort:'2027-04-29',session:'AM',duration:'2h',order:1},
+{subject:'Physics',code:'9702',component:'Structured · 22',date:'Wed 12 May 2027',sort:'2027-05-12',session:'AM',duration:'1h 15m',order:1},
+{subject:'Physics',code:'9702',component:'Multiple Choice · 12',date:'Thu 10 Jun 2027',sort:'2027-06-10',session:'AM',duration:'1h 15m',order:1},
+{subject:'Physics',code:'9702',component:'Practical · 34 (alternative)',date:'Tue 18 May 2027',sort:'2027-05-18',session:'AM',duration:'2h',order:1},
+{subject:'Computer Science',code:'9618',component:'Paper 1 · 12',date:'Mon 10 May 2027',sort:'2027-05-10',session:'PM',duration:'1h 30m',order:2},
+{subject:'Computer Science',code:'9618',component:'Paper 2 · 22',date:'Thu 13 May 2027',sort:'2027-05-13',session:'PM',duration:'2h',order:2}
+];
+function render(mode){const ordered=[...rows].sort((a,b)=>mode==='date'?a.sort.localeCompare(b.sort)||a.order-b.order:a.order-b.order||a.sort.localeCompare(b.sort));body.innerHTML=ordered.map(r=>'<tr><td>'+r.subject+' <small>'+r.code+'</small></td><td>'+r.component+'</td><td>'+r.date+'</td><td>'+r.session+'</td><td>'+r.duration+'</td></tr>').join('');switches.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.dateView===mode)));desc.textContent=mode==='date'?'All components in chronological order, from the first examination to the last.':'Grouped by subject, with each subject’s papers kept together.';}
+switches.forEach(b=>b.addEventListener('click',()=>render(b.dataset.dateView)));render('subject');
+o.addEventListener('click',()=>d.showModal());c.addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close();});})();
 </script>
 <dialog id="dlg" aria-labelledby="dt"><h2 id="dt">Account</h2><div id="dbody"></div><p style="margin:1rem 0 0"><button class="btn" id="dclose" type="button">Close</button></p></dialog>
 <script defer src="config.js"></script><script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script defer src="platform/portal.js"></script>
