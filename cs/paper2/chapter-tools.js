@@ -43,5 +43,65 @@ function initTestData(){
  function paint(){const min=readNumber('ch-test-min'),max=readNumber('ch-test-max'),v=readNumber('ch-test-value');let category,why;if(![min,max,v].every(Number.isFinite)||min>max){$('ch-test-output').textContent='Enter valid limits with minimum no greater than maximum.';return;}if(v<min||v>max){category='Abnormal';why='The value is outside the accepted range and should be rejected.';}else if(v===min||v===max){category='Extreme / boundary';why='The value is on an allowed boundary. It checks whether the boundary is handled correctly.';}else{category='Normal';why='The value is within the accepted range and away from the boundaries.';}$('ch-test-output').textContent=category+' test data — '+why;}
  ['ch-test-min','ch-test-max','ch-test-value'].forEach(id=>$(id).addEventListener('input',()=>{paint();mark('p2s12','test-data-explorer');}));paint();
 }
-initFlow();initArray();initSort();initTestData();
+
+function initScenarioPractice(){
+ const root=$('scenario-practice');if(!root)return;
+ const questions=[
+  {topic:'Life-cycle models',q:'A hospital has fixed legal requirements, formal approval at each stage and a detailed specification that is unlikely to change. Which model is the strongest fit?',opts:['Waterfall','RAD','Iterative','No life-cycle model is suitable'],a:0,why:'Waterfall fits stable, well-understood requirements and projects where formal stages, documentation and approval are important. The justification comes from the scenario, not simply from calling the project “large”.'},
+  {topic:'Life-cycle models',q:'A client wants to see a working prototype quickly, give frequent feedback and refine the interface in short, time-limited cycles. Which approach best matches this?',opts:['Waterfall','RAD','A strict one-pass sequence','Maintenance only'],a:1,why:'RAD emphasises rapid prototypes, short time-boxed cycles and close user involvement. Iterative development also uses feedback, but the rapid-prototyping emphasis points specifically to RAD.'},
+  {topic:'Program design',q:'A structure chart shows that a module calls either CalculateDiscount or KeepFullPrice, depending on a condition. Which notation represents this choice?',opts:['A repetition arrow','A state-transition arrow','A selection diamond','A data-return marker'],a:2,why:'The selection diamond indicates that one alternative module is chosen. It does not mean both modules are called sequentially.'},
+  {topic:'Program design',q:'A system can be Locked or Unlocked. “Correct code entered” changes it from Locked to Unlocked. What is “Correct code entered”?',opts:['A state','An event','A module','A test strategy'],a:1,why:'A state describes the current condition (Locked or Unlocked). An event is what happens and triggers the transition.'},
+  {topic:'Errors',q:'A program runs but calculates an average using Total / (Count + 1), producing an incorrect answer. What type of error is this?',opts:['Syntax error','Logic error','Run-time error','Integration error'],a:1,why:'The statements are syntactically valid and execute, but the algorithm produces the wrong result. That is a logic error.'},
+  {topic:'Errors',q:'An algorithm accesses Values[6], but the array is declared with indexes 1 to 5. What is the most likely error type?',opts:['Run-time error','Perfective error','Syntax error','A beta-testing error'],a:0,why:'Index 6 is outside the declared bounds. The invalid access occurs during execution, so it is a run-time error.'},
+  {topic:'Testing',q:'A tester checks that both the TRUE and FALSE branches of an IF statement execute. Which method is being used?',opts:['Black-box testing','Acceptance testing','White-box testing','Beta testing'],a:2,why:'White-box testing examines internal code structure, including branches, loops and paths.'},
+  {topic:'Testing',q:'Two modules work correctly separately, but the value passed from the first module is interpreted incorrectly by the second. Which testing level is most relevant?',opts:['Integration testing','Alpha testing','Boundary testing','Acceptance testing'],a:0,why:'Integration testing checks whether combined modules communicate and exchange data correctly.'},
+  {topic:'Testing',q:'The development team uses a simple temporary module that returns a known value because the real module is unfinished. What is this temporary module?',opts:['A test plan','A stub','A prototype of the final interface only','A regression test'],a:1,why:'A stub is a dummy replacement module that provides a predictable response so other modules can be tested before the real module is ready.'},
+  {topic:'Testing',q:'Which item belongs most directly in a test plan rather than a high-level test strategy?',opts:['Overall testing objectives','Team-wide testing responsibilities','A specific input and its expected result','The general test environment'],a:2,why:'A test plan records specific test cases, including inputs and expected results. A strategy describes the overall approach, scope, methods and organisation.'},
+  {topic:'Maintenance',q:'A program is changed so it works with a newly installed operating system. Which type of maintenance is this?',opts:['Corrective','Adaptive','Perfective','Regression'],a:1,why:'Adaptive maintenance responds to a changed operating or hardware/software environment.'},
+  {topic:'Maintenance',q:'A developer adds a requested search filter to improve an existing application. Which type of maintenance is this?',opts:['Corrective','Adaptive','Perfective','Alpha'],a:2,why:'Perfective maintenance improves or enhances an existing system. No fault is being fixed and no changed environment is specified.'}
+ ];
+ let index=0,score=0,answered=0,locked=false,missed=[];
+ const letters=['A','B','C','D'];
+ function paint(){
+  const q=questions[index];locked=false;
+  $('s12-practice-count').textContent='Question '+(index+1)+' of '+questions.length+' · Score '+score+'/'+answered+' correct';
+  $('s12-practice-progress').setAttribute('aria-valuenow',String(index));
+  $('s12-practice-bar').style.width=(index/questions.length*100)+'%';
+  $('s12-practice-question').textContent=q.q;
+  $('s12-practice-feedback').innerHTML='';
+  $('s12-practice-options').innerHTML=q.opts.map((v,i)=>'<button type="button" class="practice-option" data-answer="'+i+'"><span class="practice-letter">'+letters[i]+'</span><span>'+v+'</span></button>').join('');
+  $('s12-practice-options').querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>choose(Number(btn.dataset.answer))));
+  $('s12-practice-next').disabled=true;
+  $('s12-practice-next').textContent=index===questions.length-1?'See results →':'Next question →';
+ }
+ function choose(choice){
+  if(locked)return;locked=true;answered++;
+  const q=questions[index],correct=choice===q.a;if(correct)score++;else missed.push(index);
+  $('s12-practice-options').querySelectorAll('button').forEach((btn,i)=>{btn.disabled=true;if(i===q.a)btn.classList.add('correct');else if(i===choice)btn.classList.add('incorrect');});
+  const box=document.createElement('div');box.className='practice-feedback '+(correct?'good':'bad');
+  const heading=document.createElement('strong');heading.textContent=correct?'Correct — '+q.topic:'Not quite — '+q.topic;
+  const explanation=document.createElement('p');explanation.textContent=q.why;
+  box.append(heading,explanation);$('s12-practice-feedback').append(box);
+  $('s12-practice-count').textContent='Question '+(index+1)+' of '+questions.length+' · Score '+score+'/'+answered+' correct';
+  $('s12-practice-next').disabled=false;
+ }
+ function finish(){
+  $('s12-practice-progress').setAttribute('aria-valuenow',String(questions.length));
+  $('s12-practice-bar').style.width='100%';
+  $('s12-practice-count').textContent='Practice complete · '+score+' / '+questions.length+' correct';
+  $('s12-practice-question').textContent='Your session result';
+  $('s12-practice-options').innerHTML='';
+  const result=document.createElement('div');result.className='practice-result';
+  const title=document.createElement('h3');title.textContent=Math.round(score/questions.length*100)+'% · '+(score>=10?'Strong command':score>=7?'Good progress':'Review and try again');
+  const detail=document.createElement('p');detail.textContent=score+' correct out of '+questions.length+'. '+(missed.length?('Review the explanations for '+missed.length+' missed question(s), then restart to practise again.'):'You answered every question correctly. Try explaining each choice without looking at the feedback next time.');
+  result.append(title,detail);$('s12-practice-feedback').innerHTML='';$('s12-practice-feedback').append(result);
+  $('s12-practice-next').disabled=true;$('s12-practice-next').textContent='Practice complete';
+  mark('p2s12','scenario-practice');
+ }
+ $('s12-practice-next').addEventListener('click',()=>{if(!locked)return;if(index===questions.length-1){finish();return;}index++;paint();});
+ $('s12-practice-restart').addEventListener('click',()=>{index=0;score=0;answered=0;missed=[];paint();});
+ paint();
+}
+
+initFlow();initArray();initSort();initTestData();initScenarioPractice();
 })();
