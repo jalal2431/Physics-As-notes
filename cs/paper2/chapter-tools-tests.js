@@ -12,6 +12,8 @@ class Element {
     this.disabled = false;
     this.listeners = {};
   }
+  setAttribute(name, value) { (this.attributes ||= {})[name] = String(value); }
+  append(...nodes) { this.children = [...(this.children || []), ...nodes]; }
   addEventListener(type, callback) {
     (this.listeners[type] ||= []).push(callback);
   }
@@ -24,7 +26,16 @@ const elements = {
   'ch-test-min': new Element('ch-test-min', '1'),
   'ch-test-max': new Element('ch-test-max', '100'),
   'ch-test-value': new Element('ch-test-value', '50'),
-  'ch-test-output': new Element('ch-test-output')
+  'ch-test-output': new Element('ch-test-output'),
+  'scenario-practice': new Element('scenario-practice'),
+  's12-practice-progress': Object.assign(new Element('s12-practice-progress'), { setAttribute(name,value){this.attributes ||= {};this.attributes[name]=String(value);} }),
+  's12-practice-bar': new Element('s12-practice-bar'),
+  's12-practice-count': new Element('s12-practice-count'),
+  's12-practice-question': new Element('s12-practice-question'),
+  's12-practice-options': Object.assign(new Element('s12-practice-options'), { querySelectorAll(){ return []; } }),
+  's12-practice-feedback': Object.assign(new Element('s12-practice-feedback'), { append(...nodes){this.children=[...(this.children||[]),...nodes];} }),
+  's12-practice-next': new Element('s12-practice-next'),
+  's12-practice-restart': new Element('s12-practice-restart')
 };
 const store = new Map();
 const localStorage = {
@@ -33,7 +44,7 @@ const localStorage = {
 };
 const window = { dispatchEvent() {} };
 const context = {
-  document: { getElementById(id) { return elements[id] || null; } },
+  document: { getElementById(id) { return elements[id] || null; }, createElement(tag) { return new Element(tag); } },
   localStorage,
   window,
   Event: function Event(type) { this.type = type; }
@@ -71,4 +82,6 @@ assert.match(output.textContent, /minimum no greater than maximum/, 'reversed li
 const progress = JSON.parse(localStorage.getItem('cs-sim'));
 assert.ok(progress.p2s12.includes('test-data-explorer'), 'interacting with the explorer must record its use');
 assert.equal(progress.p2s12.filter(x => x === 'test-data-explorer').length, 1, 'tool-use tracking must not duplicate entries');
+assert.match(elements['s12-practice-question'].textContent, /hospital has fixed legal requirements/, 'scenario trainer should load its first scenario');
+assert.match(elements['s12-practice-count'].textContent, /Question 1 of 12/, 'scenario trainer should show session progress');
 console.log('Section 12 test-data explorer behaviour checks passed.');
