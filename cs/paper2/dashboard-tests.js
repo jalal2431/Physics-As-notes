@@ -20,7 +20,7 @@ assert.ok(p1App.includes("function toolCount(c){return Array.isArray(c.labs)?c.l
 
 const p2Tabs = ['Dashboard', 'Syllabus tracker', 'Pseudocode reference', 'Pseudocode workshop', 'Definitions', 'Interactive tools', 'Practice', 'Worksheets', 'Past papers', 'Revise', 'Bookmarks', 'Progress &amp; backup', 'Account'];
 for (const label of p2Tabs) assert.ok(p2.includes(label), 'Paper 2 dashboard missing tab: ' + label);
-const referenceSource = p2App.slice(p2App.indexOf('const REFERENCE=['), p2App.indexOf('\\nconst DEFINITIONS='));
+const referenceSource = p2App.slice(p2App.indexOf('const REFERENCE=['), p2App.indexOf('const DEFINITIONS='));
 assert.ok(referenceSource.length > 0, 'Paper 2 must define a dedicated pseudocode reference catalogue');
 const referenceKeywords = ['DECLARE','CONSTANT','TYPE','ENDTYPE','ARRAY','INTEGER','REAL','CHAR','STRING','BOOLEAN','DATE','PROCEDURE','ENDPROCEDURE','FUNCTION','RETURNS','ENDFUNCTION','BYVAL','BYREF','CALL','RETURN','INPUT','OUTPUT','IF','THEN','ELSE','ENDIF','CASE','OF','OTHERWISE','ENDCASE','FOR','TO','STEP','NEXT','REPEAT','UNTIL','WHILE','ENDWHILE','OPENFILE','READ','WRITE','APPEND','READFILE','WRITEFILE','CLOSEFILE'];
 for (const keyword of referenceKeywords) assert.ok(referenceSource.includes(",'"+keyword+"'"), 'Pseudocode reference missing Paper 2 keyword: '+keyword);
