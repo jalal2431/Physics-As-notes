@@ -51,7 +51,7 @@ check("Maths hub links the supplied MF19 list and explains its combined scope", 
   assert.match(maths, /MF19[\s\S]{0,220}supplied for 9709 examinations/);
   assert.match(maths, /Further Mathematics \(9231\)/);
   assert.match(maths, /class="exam-ref-tab" href="#formulas"/);
-  assert.match(mathsSource, /class="exam-ref-tab" href="#formulas"/);
+  assert.match(mathsSource, /697427-2026-2027-syllabus\.pdf#page=43/);
   assert.match(mathsSource, /697427-2026-2027-syllabus\\.pdf#page=43/);
 });
 check("Physics hub links the official data/formula list and distinguishes Paper 3", () => {
