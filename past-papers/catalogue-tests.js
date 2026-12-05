@@ -15,11 +15,15 @@ assert.equal(archives.physics.firstYear, 2002, 'Physics external archive exposes
 assert.equal(archives.physics.lastYear, 2025, 'Physics external archive includes the latest indexed year');
 assert.equal(archives.cs.firstYear, 2021, '9618 current syllabus archive starts with its first examination year');
 assert.equal(archives.cs.lastYear, 2025, '9618 archive includes 2025');
+assert.equal(archives.csLegacy.code, '9608', 'legacy Computer Science uses its own syllabus code');
+assert.equal(archives.csLegacy.firstYear, 2015);
+assert.equal(archives.csLegacy.lastYear, 2020);
 assert.match(archives.maths.url, /^https:\/\/educateachange\.com\//, 'external archive index is clearly external');
 const archiveLink = window.StudyHubPaperArchiveLinks('maths', '24', 's', '12');
 assert.equal(archiveLink.componentUrl, 'https://educateachange.com/past-papers/as-a-level/mathematics-9709/2024/may-june/component-12/');
 assert.equal(archiveLink.e2aUrl, 'https://e2alearning.com/past-papers/caie/as-a-level/9709/2024/mj');
-assert.equal(window.StudyHubPaperArchiveLinks('cs', '20', 's', '22'), null, 'do not mix pre-9618 papers into current Computer Science');
+assert.equal(window.StudyHubPaperArchiveLinks('cs', '20', 's', '22').legacy, true, 'older Computer Science papers are clearly routed to the legacy syllabus');
+assert.equal(window.StudyHubPaperArchiveLinks('cs', '21', 's', '22').legacy, false, '2021 onward uses the current 9618 syllabus');
 const keys = new Set();
 for (const paper of papers) {
   assert.ok(['maths', 'physics', 'cs'].includes(paper.subject), 'known subject');
