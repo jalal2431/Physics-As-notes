@@ -38,6 +38,18 @@ const MANIFESTS=[
  {subject:'cs',code:'9618',year:'23',session:'w',components:['11','12','13','21','22','23','31','32','33','41','42','43'],resources:['qp','ms'],inserts:['21','22','23']},
  {subject:'cs',code:'9618',year:'24',session:'w',components:['11','12','13','21','22','23','31','32','33','41','42','43'],resources:['qp','ms'],inserts:['21','22','23']},
  {subject:'cs',code:'9618',year:'25',session:'w',components:['11','12','13','21','22','23','31','32','33','41','42','43'],resources:['qp','ms'],inserts:['21','22','23']}
+
+ {subject:'maths',code:'9709',year:'20',session:'w',components:['11','12','13','21','22','23','31','32','33','41','42','43','51','52','53','61','62','63'],resources:['qp','ms']},
+ {subject:'maths',code:'9709',year:'19',session:'s',components:['11','12','13','21','22','23','31','32','33','41','42','43','51','52','53','61','62','63'],resources:['qp','ms']},
+ {subject:'maths',code:'9709',year:'19',session:'w',components:['11','12','13','21','22','23','31','32','33','41','42','43','51','52','53','61','62','63'],resources:['qp','ms']},
+ {subject:'maths',code:'9709',year:'18',session:'s',components:['11','12','13','21','22','23','31','32','33','41','42','43','51','52','53','61','62','63'],resources:['qp','ms']},
+ {subject:'maths',code:'9709',year:'18',session:'w',components:['11','12','13','21','22','23','31','32','33','41','42','43','51','52','53','61','62','63'],resources:['qp','ms']},
+ {subject:'physics',code:'9702',year:'20',session:'w',components:['11','12','13','21','22','23','31','33','34','35','36','41','42','43','51','52','53'],resources:['qp','ms']},
+ {subject:'physics',code:'9702',year:'19',session:'s',components:['11','12','13','21','22','23','31','32','33','34','35','41','42','43','51','52','53'],resources:['qp','ms']},
+ {subject:'physics',code:'9702',year:'19',session:'w',components:['11','12','13','21','22','23','31','33','34','35','36','41','42','43','51','52','53'],resources:['qp','ms']},
+ {subject:'physics',code:'9702',year:'18',session:'s',components:['11','12','13','21','22','23','31','32','33','34','35','41','42','43','51','52','53'],resources:['qp','ms']},
+ {subject:'physics',code:'9702',year:'18',session:'w',components:['11','12','13','21','22','23','31','33','34','35','36','41','42','43','51','52','53'],resources:['qp','ms']},
+ {subject:'cs',code:'9618',year:'21',session:'w',components:['11','12','13','21','22','23','31','32','41','42'],resources:['qp','ms'],inserts:['21','22','23']}
 ];
 for(const manifest of MANIFESTS){
  for(const component of manifest.components){
@@ -52,7 +64,7 @@ if (typeof window !== 'undefined') window.StudyHubPaperCatalogue = CATALOGUE;
 
 const $=id=>document.getElementById(id);
 let resource='qp';
-function updateComponents(){const subject=$('subject').value,year=$('year').value.trim(),session=$('session').value,select=$('component');document.body.dataset.subject=subject;const available=[...new Set(CATALOGUE.filter(p=>p.subject===subject&&(!/^\\d{2}$/.test(year)||p.year===year)&&p.session===session).map(p=>p.component))];const options=SUBJECTS[subject].components.filter(([code])=>available.includes(code));select.innerHTML='<option value="all">All available papers</option>'+options.map(([code,label])=>'<option value="'+code+'">'+code+' · '+label+'</option>').join('');select.disabled=options.length===0;}
+function updateComponents(){const subject=$('subject').value,year=$('year').value.trim(),session=$('session').value,select=$('component');document.body.dataset.subject=subject;const available=[...new Set(CATALOGUE.filter(p=>p.subject===subject&&(!/^\d{2}$/.test(year)||p.year===year)&&p.session===session).map(p=>p.component))];const options=SUBJECTS[subject].components.filter(([code])=>available.includes(code));select.innerHTML='<option value="all">All available papers</option>'+options.map(([code,label])=>'<option value="'+code+'">'+code+' · '+label+'</option>').join('');select.disabled=options.length===0;}
 function resourceLinks(p){const docs=[['qp','Question paper'],['ms','Mark scheme'],['insert','Insert']];return docs.filter(([key])=>p[key]&&(resource==='all'||resource===key||(resource==='in'&&key==='insert'))).map(([key,label])=>'<a class="pp-doc '+(key==='qp'?'primary':'')+'" href="'+p[key]+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>').join('')+(p.qp&&p.ms&&(resource==='all'||resource==='qp'||resource==='ms')?'<button class="pp-doc" type="button" data-open-both="'+p.subject+'-'+p.component+'">Open both ↗</button>':'');}
 function search(e){if(e)e.preventDefault();const subject=$('subject').value,year=$('year').value.trim(),session=$('session').value,component=$('component').value;const s=SUBJECTS[subject];if(!/^\d{2}$/.test(year)){$('year').setAttribute('aria-invalid','true');$('result-summary').textContent='Enter the last two digits of the year, for example 24.';$('results').innerHTML='<div class="pp-empty"><h3>Check the year</h3><p>Please enter exactly two digits, such as 24 for 2024.</p></div>';$('year').focus();return;}$('year').removeAttribute('aria-invalid');
  const resourceKey=resource==='in'?'insert':resource;const matches=CATALOGUE.filter(p=>p.subject===subject&&p.year===year&&p.session===session&&(component==='all'||p.component===component)&&(resource==='all'||Boolean(p[resourceKey])));
